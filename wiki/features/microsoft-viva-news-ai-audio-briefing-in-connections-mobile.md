@@ -40,7 +40,7 @@ sources:
   - title: "Set-SPOTenant"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
     kind: "learn"
-  - title: "Which users can use the SharePoint app in Teams (Viva Connections): everyone, specific users or groups, or no one (Teams admin center)"
+  - title: "Use app centric management to manage access to apps"
     url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
     kind: "learn"
   - title: "Which users can use the SharePoint app in Teams (Viva Connections): everyone, specific users or groups, or no one (PowerShell)"
@@ -59,7 +59,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group-ids>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Governs the whole app, not the audio briefing alone. Changes take up to 24 hours; in rare cases up to six days to reach the client."
+    note: "Governs the whole app, not the audio alone. This route requires app centric management; if the tenant still shows app permission policies, continue using those policies or migrate first."
   - governs: "Tenant-wide or per-user switch for the AI audio briefing of top news"
     scope: "tenant"
     ui: null
@@ -67,26 +67,30 @@ controls:
     note: "Viva feature access management lists no Viva Connections feature, and Set-SPOTenant lists no such parameter, at the time of writing (December 2026)."
 confidence: "low"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-12"
 roadmapModified: "2026-03-11T23:30:17"
 changes:
   - date: "2026-12-11"
     note: "New briefing: AI audio briefing of top news in Viva Connections on Teams mobile, with app availability as the nearest documented control."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: Why it matters now says the roadmap describes a new way to consume existing news; the app availability route now notes it requires app centric management, with permission policies as the alternative."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-11"
-  version: 1
+  status: "verified"
+  date: "2026-12-12"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 41
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "187d440c5be4f640672c0d636e8f9e4a"
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "6ec1c0a22324b2df18e0554721b96615"
 ---
 
 ## What's changing
@@ -99,7 +103,7 @@ The roadmap item is Launched, with a target of September CY2025, for General Ava
 
 ## Why it matters
 
-This is a new way to consume SharePoint news, not a new place where news is published or a change to who can read it. The audio is generated from the posts, so communicators who publish legally reviewed or sensitive announcements should expect some mobile readers to hear an AI rendition instead of reading the post, and may want to say that the post remains the authoritative version.
+The roadmap describes a new way to consume existing SharePoint news. The audio is generated from the posts, so communicators who publish legally reviewed or sensitive announcements should expect some mobile readers to hear an AI rendition instead of reading the post, and may want to say that the post remains the authoritative version.
 
 Microsoft has not stated what happens on arrival: whether every user of the app on Teams mobile sees the audio briefing, or only users with a particular licence. No source says that existing news, permissions or audience targeting change. The decision an administrator can take today is who has the SharePoint app in Teams at all, because Microsoft Learn documents no switch for the audio briefing itself.
 
@@ -138,7 +142,7 @@ Microsoft has not stated what happens on arrival: whether every user of the app 
 ## Governance guidance
 
 ### Before rollout
-- Check who can open the SharePoint app in Teams by reviewing its availability on the app's details page in the Teams admin center (row 1).
+- Check who can open the SharePoint app in Teams by reviewing its availability on the app's details page in the Teams admin center (row 1). This route requires app centric management; if the tenant still shows app permission policies, continue using those policies or migrate to app centric management first.
 - Brief corporate communications and intranet owners that mobile readers may hear an AI audio overview of top news posts.
 - Decide whether high-stakes news posts should state that the post itself is the authoritative version.
 
@@ -157,7 +161,7 @@ Microsoft has not stated what happens on arrival: whether every user of the app 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users can use the SharePoint app in Teams (Viva Connections): everyone, specific users or groups, or no one</strong><br><small>App</small><br><small class="controls__note">Governs the whole app, not the audio briefing alone. Changes take up to 24 hours; in rare cases up to six days to reach the client.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -AppAssignmentType UsersAndGroups -OperationType Add -Groups &lt;group-ids&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users can use the SharePoint app in Teams (Viva Connections): everyone, specific users or groups, or no one</strong><br><small>App</small><br><small class="controls__note">Governs the whole app, not the audio alone. This route requires app centric management; if the tenant still shows app permission policies, continue using those policies or migrate first.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -AppAssignmentType UsersAndGroups -OperationType Add -Groups &lt;group-ids&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide or per-user switch for the AI audio briefing of top news</strong><br><small>Tenant</small><br><small class="controls__note">Viva feature access management lists no Viva Connections feature, and Set-SPOTenant lists no such parameter, at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -176,11 +180,4 @@ Microsoft has not stated what happens on arrival: whether every user of the app 
 risk: Low. The audio is made from news the user's feed already shows, which Learn says is filtered by audience membership, and the roadmap describes no new data source, sharing or action; Microsoft documents no switch for the audio alone.
 cost: Low. Learn ties Viva Connections to an Enterprise (E), Frontline (F) or Academic (A) licence; no licence or meter specific to the audio briefing is published, so the known cost is communications time.
 impact: Medium. Users of Viva Connections on Teams mobile get a new audio option, and corporate communicators' news posts can be heard as AI overviews.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: The audio briefing is not a change to who can read the news. | Found: Searched: Viva Connections audio briefing news permissions audience targeting who can read; read roadmap, Learn news-reader, app overview and linked Copilot support FAQ. The sources describe existing filtering and desktop-summary permissions, not this audio feature's permission behavior. | Fix: Replace the first sentence with: 'The roadmap describes a new way to consume existing SharePoint news.' Keep the later, narrower statement that no source describes a change to existing news, permissions or audience targeting.
-- [contradicted, blocker] controls[0].ui; Governance guidance; rendered Governance controls row 1 / admin-path: The app-availability route is Teams admin center > Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to. | Found: If you see policies on the permission policies page, continue to use app permission policies or migrate to this feature on your own. | Fix: Keep the printed path, whose labels and order match the cited page, but add to controls[0].note and the first Before rollout bullet: 'This route requires app-centric management. If the tenant still shows app permission policies, continue using those policies or migrate to app-centric management first.' The prerequisite is documented at https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 -->

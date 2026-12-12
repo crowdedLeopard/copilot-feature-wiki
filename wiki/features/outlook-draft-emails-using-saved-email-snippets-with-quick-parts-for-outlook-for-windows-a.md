@@ -53,7 +53,7 @@ controls:
     note: "No mailbox policy setting or Set-OwaMailboxPolicy parameter for Quick Parts is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-12"
 roadmapModified: "2026-04-06T23:15:32"
 changes:
   - date: "2026-12-11"
@@ -64,19 +64,23 @@ changes:
     note: "Corrected: classic Outlook carry-over now cites a Microsoft Q&A answer saying they don't automatically sync; summary and Roles narrowed to what is documented; Data exposure reworded to the release notes' terms."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Corrected: the governance notes now say mailbox policies are configured, not applied, with Set-OwaMailboxPolicy or in the Exchange admin center."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-11"
-  version: 2
+  status: "verified"
+  date: "2026-12-12"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "2a9f68d4e0f6f8627a7ffddeda03820a"
+  contradicted: 0
+  attempts: 0
+  hash: "27ae4d9d5471071fbaebfa6f35328570"
 ---
 
 ## What's changing
@@ -153,7 +157,7 @@ The feature is a tool each user chooses to use. Microsoft Learn documents no Out
 </tbody>
 </table>
 
-Outlook on the web mailbox policies, applied with Set-OwaMailboxPolicy or in the Exchange admin center, govern many features of Outlook on the web and new Outlook for Windows, but the cmdlet's syntax lists no Quick Parts parameter at the time of writing (December 2026). Users decide whether to create and use Quick Parts. See the [mailbox policies concept page](/concepts/outlook-mailbox-policies/) for what those policies do control.
+Outlook on the web mailbox policies, configured with Set-OwaMailboxPolicy or in the Exchange admin center, govern many features of Outlook on the web and new Outlook for Windows, but the cmdlet's syntax lists no Quick Parts parameter at the time of writing (December 2026). Users decide whether to create and use Quick Parts. See the [mailbox policies concept page](/concepts/outlook-mailbox-policies/) for what those policies do control.
 
 ## Open questions
 
@@ -166,12 +170,4 @@ Outlook on the web mailbox policies, applied with Set-OwaMailboxPolicy or in the
 risk: Low. Quick Parts are snippets a user saves and reuses in their own email drafts, and each user chooses whether to use them; the sources describe no new sharing or automated sending.
 cost: Low. Microsoft publishes no separate licence or charge for Quick Parts; the known cost is help-desk and communication time. Users need a plan that includes the version of Outlook they use.
 impact: Low. A new option in the compose window that users notice when they choose to use it; no source says existing messages or settings change.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: notes / command: Outlook on the web mailbox policies are applied with Set-OwaMailboxPolicy. | Found: Use Exchange Online PowerShell to apply an Outlook on the web mailbox policy to a mailbox Individual mailboxes: Use the following syntax: Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy "<Policy Name>" | Fix: Replace 'applied with Set-OwaMailboxPolicy' with 'configured with Set-OwaMailboxPolicy'. The cited reference https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps says this cmdlet configures existing policies, not mailbox assignments. No new command or control row is needed. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: notes / behaviour: Mailbox policies can be applied in the Exchange admin center. | Found: You use the Exchange admin center (EAC) or Exchange Online PowerShell to apply Outlook on the web mailbox policies to one or more mailboxes or to remove the policy assignments from mailboxes. | Fix: If retaining the statement about applying policies in the Exchange admin center, cite https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy. Alternatively, change 'applied' to 'configured' as in the cmdlet correction; the existing creation/configuration sources then suffice. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
 -->

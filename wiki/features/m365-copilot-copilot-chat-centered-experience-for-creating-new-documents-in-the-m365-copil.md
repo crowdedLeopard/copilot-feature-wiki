@@ -17,14 +17,17 @@ impact: "medium"
 defaultState: "on"
 action: "none"
 licensing:
-  model: "included"
-  notes: "Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses and is reached through the Microsoft Copilot app on mobile. Microsoft has not published whether the chat-centred Create experience differs by Copilot licence tier."
+  model: "add-on"
+  notes: "AI-powered features in the Search and Create modules require a Microsoft 365 Copilot licence. Microsoft's Copilot overview describes Microsoft 365 Copilot (Premium) as the add-on licensed experience. No separate licence specific to this interface change is published."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["microsoft-copilot-app","copilot-create","copilot-chat","m365-copilot","ios","mobile","intune-app-protection"]
 sources:
   - title: "Microsoft 365 Roadmap item 500632"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=500632"
     kind: "roadmap"
+  - title: "Microsoft Copilot"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
+    kind: "learn"
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
@@ -61,7 +64,7 @@ controls:
     note: "Covers the whole Microsoft Copilot app, not Create alone. The request body sets apps. Data protection settings are set on later pages; the policy applies once assigned to user groups."
 confidence: "low"
 created: "2026-12-03"
-updated: "2026-12-11"
+updated: "2026-12-12"
 roadmapModified: "2026-06-09T23:15:32"
 changes:
   - date: "2026-12-03"
@@ -74,19 +77,23 @@ changes:
     note: "Corrected: removed the unsupported claim that the chat prompt replaces earlier Create screens, narrowed what Copilot Chat (Basic) can use, added the Basics step to the Intune path, and removed the save-copies checklist step."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Corrected licensing: AI-powered Create features require a Microsoft 365 Copilot licence (service description), so the model is now add-on; replaced the licence-tier open question."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-11"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-12"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 44
+  claims: 47
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "fb324517b198cbf69d83bf2a4357a817"
+  contradicted: 1
+  attempts: 0
+  hash: "1c74cd8181298b6a2f3a2ac305860d60"
 ---
 
 ## What's changing
@@ -120,7 +127,7 @@ The governance questions are the ones that already apply to Copilot on a managed
 
 ## Cost and licensing
 
-- **Licence:** Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) says Copilot Chat (Basic) "is the standalone baseline experience included with eligible Microsoft 365 licenses" and lists the Microsoft Copilot app (web, desktop, mobile) as a way to reach it. Microsoft 365 Copilot (Premium) is the add-on licensed experience. Microsoft has not published whether chat-centred Create on iOS behaves differently for users with and without the Premium licence.
+- **Licence:** AI-powered features in the Search and Create modules require a Microsoft 365 Copilot licence, according to Microsoft's [Microsoft Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot). Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) describes Microsoft 365 Copilot (Premium) as the add-on licensed experience. No separate licence specific to this interface change is published.
 - **Meter:** no meter or credit rate for this feature is published at the time of writing (December 2026). The overview notes that some Copilot Chat features are subject to fair use limits.
 - **Indirect costs:** updating mobile training material and handling user questions.
 
@@ -162,19 +169,20 @@ Microsoft's Copilot settings page says "Built-in Create features aren't configur
 ## Open questions
 
 - Where is a document created through Create on iPhone and iPad saved, and in which file format? Watch the Microsoft Copilot support pages and the Microsoft 365 Copilot release notes.
-- Do users with Copilot Chat (Basic) and users with Microsoft 365 Copilot (Premium) get the same chat-centred Create experience, and can it draw on organisational content beyond the prompt?
+- Can chat-centred Create on iOS draw on organisational content beyond the prompt?
 - Will Microsoft add a tenant setting to turn off or limit Create, given that built-in Create features are not configured individually today?
 - Are documents produced by Create treated as org data or as new personal files by Intune app protection policies?
 
 <!-- rationale
 risk: Low. The change redesigns how users start a document in Create on iOS; Microsoft has documented no new data source, connector or autonomous action for it.
-cost: Low. Copilot Chat in the Microsoft Copilot app is included with eligible Microsoft 365 licences; no separate licence or meter for this feature is published. The cost is help-desk and communication time.
+cost: Low. AI-powered Create features require a Microsoft 365 Copilot licence; this change redesigns the interface for existing Create users. No separate licence or meter for this feature is published. The cost is help-desk and communication time.
 impact: Medium. Anyone who uses Create in the Microsoft Copilot app on iPhone or iPad sees a different, prompt-first way to start a document.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: The feature's licensing model is included on the basis of baseline Copilot Chat entitlement with eligible Microsoft 365 licenses. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Set licensing.model to 'add-on'. Replace the licensing notes and the Licence bullet with: 'AI-powered features in the Search and Create modules require a Microsoft 365 Copilot license. Microsoft's Copilot overview describes Microsoft 365 Copilot (Premium) as the add-on licensed experience. No separate licence specific to this interface change is published.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot alongside the overview. In the cost rationale, replace the baseline Chat entitlement premise with 'AI-powered Create features require a Microsoft 365 Copilot license; this change redesigns the interface for existing Create users.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Open questions: licence tiers / absence: Microsoft has not published whether access to chat-centred Create differs between baseline Chat users and Premium users. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Replace the tier-uncertainty sentence in the licensing notes and Cost and licensing with: 'Microsoft's service description requires a Microsoft 365 Copilot license for AI-powered Create features.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. Replace the second Open questions bullet with: 'Can chat-centred Create on iOS draw on organisational content beyond the prompt?' Do not present baseline Copilot Chat access as establishing entitlement to Create. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Microsoft Copilot service description says AI-powered Search and Create features require a Microsoft 365 Copilot licence. | Found: Microsoft Copilot App: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Add to the licensing paragraph: 'Microsoft's Create support page gives different guidance: work or school accounts without a Microsoft Copilot licence can still use Create, although quality and performance might vary with service availability.' Cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app. Keep the service-description statement attributed to that source. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] Governance guidance: Before rollout / admin-path: Microsoft Intune admin center > Apps > Protection is the place to check an app protection policy's targeting. | Found: Select Apps > Protection. This selection opens the Protection details, where you create new policies and edit existing policies. ... In the Protection pane, select the policy you want to change. ... select Properties. ... Apps ... Edit. | Fix: Complete the checklist route to an existing policy: 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit > Target policy to', as documented at https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [contradicted, minor] front matter: action; summary; Why it matters; Governance guidance / consistency: The action rating none fits an automatically arriving interface change that the briefing says requires user communication and updates to mobile how-to guides. | Found: action: "none"; summary: "user communication is the main task"; Governance guidance: "Tell iPhone and iPad users" and "Update mobile how-to guides". The standard assigns prepare to low-risk, low-cost changes that arrive anyway and need communication. | Fix: Set action to 'prepare': this interface change arrives for existing Create users and the page recommends communication. Keep the existing communication guidance; no new control row is needed.
 -->

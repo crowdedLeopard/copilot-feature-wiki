@@ -1988,3 +1988,16 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-11 lint: 1866 briefings ok, 0 errors (0 quarantined), 39 warnings, 2806 notes; 1969 checked, 0 awaiting correction, 27 held
 - 2026-12-11 index: 1854 briefings, 12 archived, 103 concepts indexed
 - 2026-12-11 digest: 2026-w50 written (611 updated briefings)
+- 2026-12-12 message-center: 839 posts read (federated credential (GitHub Actions OIDC)), 574 in scope and published, 2 new, 5 changed, 240 outside the topics, 25 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 7 guid); 747 in the ledger, 22 with an act-by date ahead (3s)
+- 2026-12-12 ingest: 2440 roadmap items fetched, 1894 in scope, 5 new, 23 changed, 99 queued for compile (copilot-studio 8, power-platform 8, governance 6, m365-copilot 10, modern-work 67; 0 review due; 1 refresh after a Message Center post), 259 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 4 archived, 37 briefed item(s) missing from the feed (1s)
+- 2026-12-12 archive: microsoft-purview-compliance-portal-ediscovery-premium-hold-reports-u-s-government-clouds (cancelled by Microsoft)
+- 2026-12-12 archive: microsoft-purview-compliance-portal-ediscovery-premium-hold-reports (cancelled by Microsoft)
+- 2026-12-12 archive: microsoft-viva-copilot-analytics-agent-dashboard (cancelled by Microsoft)
+- 2026-12-12 archive: microsoft-viva-copilot-analytics-export-metrics-from-agent-dashboard (cancelled by Microsoft)
+- 2026-12-12 source watch: 800 of 4430 Microsoft pages cited by 1953 live pages re-read in 155s, 23 read for the first time, 14 changed (61 briefings queued for a re-check), 3630 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-12 compile: 22 briefings written, 2 concept pages written, 0 rejected by schema, 0 not reached, 24 attempted (copilot, claude-opus-5.5, 2,316 AI credits)
+- 2026-12-12 verify: 49 checked (16 verified, 18 verified with gaps, 4 held, 11 not reached, 3 live page(s) held on re-check (source-changed 3; blockers: applicability 1, admin-path 1)) on copilot gpt-6.1-sol; stopped early: the run budget of 2000 AI credits was spent (VERIFY_MAX_RUN_CREDITS); 16 page(s) held in total
+- 2026-12-12 spend: 4,292 AI credits this run (2,316 writing, 1,976 checking); 4,292 of 15,000 today over 1 run; next run starts when this one finishes
+- 2026-12-12 lint: 1875 briefings ok, 0 errors (0 quarantined), 37 warnings, 2945 notes; 1980 checked, 0 awaiting correction, 16 held
+- 2026-12-12 index: 1859 briefings, 16 archived, 105 concepts indexed
+- 2026-12-12 digest: 2026-w50 written (531 updated briefings)

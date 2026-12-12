@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Developer"]
-targetDate: "November CY2026"
+targetDate: "January CY2027"
 previewDate: "October CY2026"
 risk: "medium"
 cost: "variable"
@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "user-opt-in"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Plugin pricing is not published. Coding-agent costs depend on the organisation's existing plan and billing arrangement; GitHub Copilot can be billed through a linked Azure subscription."
+  model: "included"
+  notes: "Power Pages subscriptions cover permanent production sites; no plugin-specific price is published. Coding-agent costs depend on the organisation's existing plan and billing arrangement; GitHub Copilot can be billed through a linked Azure subscription."
 audiences: ["maker","power-platform-admin","security","service-owner"]
 tags: ["power-pages","github-copilot-cli","claude-code","coding-agents","power-platform-cli","table-permissions"]
 sources:
@@ -46,6 +46,12 @@ sources:
   - title: "Security and data access"
     url: "https://learn.microsoft.com/power-apps/developer/data-platform/security-model"
     kind: "learn"
+  - title: "Power Pages licensing"
+    url: "https://learn.microsoft.com/power-pages/go-live/assign-licensing"
+    kind: "learn"
+  - title: "Create and deploy a single-page application in Power Pages"
+    url: "https://learn.microsoft.com/power-pages/configure/create-code-sites"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -66,8 +72,8 @@ controls:
     api: null
 confidence: "medium"
 created: "2026-11-14"
-updated: "2026-11-20"
-roadmapModified: "2026-10-23T21:59:27"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-14"
     note: "New briefing from roadmap item 577900 with Learn plugin guidance."
@@ -97,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
-version: 5
+  - date: "2026-12-12"
+    note: "General availability target moved to January CY2027; noted Learn's non-SPA preview, licensing now cites Power Pages subscriptions, and the code-site commands are named."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+version: 6
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
-  version: 5
+  status: "verified"
+  date: "2026-12-12"
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "6632011292ba426b6aa88b8e7b282631"
+  hash: "e6cf205ad7b46bbab26f50c465f6e5cc"
 ---
 
 ## What's changing
@@ -118,7 +128,7 @@ The Power Pages plugin for GitHub Copilot CLI and Claude Code will support tradi
 
 The roadmap lists web pages, web templates, content snippets, basic and multistep forms, lists, table permissions, web roles and site settings. Changes are uploaded back to the environment with the Power Platform CLI.
 
-Preview is listed for October CY2026 and general availability for November CY2026, with Worldwide (Standard Multi-Tenant) listed on the roadmap. Learn today describes the plugin for modern SPA sites, with a warning that generated code and configuration can be inaccurate and must be reviewed.
+Preview is listed for October CY2026 and general availability for January CY2027, with Worldwide (Standard Multi-Tenant) listed on the roadmap. The roadmap still lists In development, while Learn now documents creating and editing non-SPA sites in preview. Learn warns that generated code and configuration can be inaccurate and must be reviewed.
 
 ## Why it matters
 
@@ -142,7 +152,7 @@ It also introduces third-party AI tools into the Power Platform developer workfl
 
 ## Cost and licensing
 
-No Microsoft charge for the plugin is published. Coding-agent costs depend on the organisation's existing plan and billing arrangement. Microsoft Learn documents GitHub usage, including GitHub Copilot, being billed through the Azure subscription linked to a GitHub organisation. For Claude Code, billing depends on the service it is configured with; Learn documents a Microsoft Foundry configuration that requires a paid Azure subscription. Review time is an additional indirect cost; Claude Code configured with Microsoft Foundry uses pay-per-token billing.
+Power Pages subscriptions cover permanent production sites; no plugin-specific price is published ([Power Pages licensing](https://learn.microsoft.com/power-pages/go-live/assign-licensing)). Coding-agent costs depend on the organisation's existing plan and billing arrangement. Microsoft Learn documents GitHub usage, including GitHub Copilot, being billed through the Azure subscription linked to a GitHub organisation. For Claude Code, billing depends on the service it is configured with; Learn documents a Microsoft Foundry configuration that requires a paid Azure subscription. Review time is an additional indirect cost; Claude Code configured with Microsoft Foundry uses pay-per-token billing.
 
 ## Scope
 
@@ -173,7 +183,7 @@ Developers and makers using GitHub Copilot CLI or Claude Code with the Power Pla
 </tbody>
 </table>
 
-The plugin drives the Power Platform CLI, so the governance surface is the CLI's: environment access, the roles the developer holds, and the [Power Platform CLI for Power Pages](https://learn.microsoft.com/power-pages/configure/power-platform-cli) guidance on source control. [Code sites](https://learn.microsoft.com/power-pages/configure/create-code-sites) follow the same path. Microsoft has not documented a plugin-specific upload identifier in the admin center at the time of writing (November 2026).
+The plugin drives the Power Platform CLI, so the governance surface is the CLI's: environment access, the roles the developer holds, and the [Power Platform CLI for Power Pages](https://learn.microsoft.com/power-pages/configure/power-platform-cli) guidance on source control. [Code sites](https://learn.microsoft.com/power-pages/configure/create-code-sites) are also managed through PAC CLI, using upload-code-site and download-code-site. Microsoft has not documented a plugin-specific upload identifier in the admin center at the time of writing (November 2026).
 
 ## Open questions
 
@@ -185,12 +195,4 @@ The plugin drives the Power Platform CLI, so the governance surface is the CLI's
 risk: Medium. An AI coding agent can change site metadata, table permissions and web roles in an environment, so developer authentication and review matter.
 cost: Variable. Coding-agent charges depend on the provider and plan; Claude Code configured with Microsoft Foundry uses pay-per-token billing. No plugin-specific price is published.
 impact: Low. It affects developers and makers who adopt the plugin.
--->
-
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Learn documentation comparison / behaviour: Learn today describes the plugin for modern SPA sites. | Found: provides an AI-assisted workflow for creating, deploying, and managing modern single-page application (SPA) sites on Power Pages. ... The plugin also supports creating and editing non-SPA sites that use web templates and Liquid, in preview. | Fix: Replace 'Learn today describes the plugin for modern SPA sites, with a warning that generated code and configuration can be inaccurate and must be reviewed.' with 'The roadmap still lists In development, while Learn now documents creating and editing non-SPA sites in preview. Learn warns that generated code and configuration can be inaccurate and must be reviewed.' The existing SPA description remains true but omits the documented preview of this feature. | Source: https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code
-- [supported, minor] front matter: licensing.model / licensing: The feature's licensing model is unknown. | Found: As you work on projects and need to establish permanent sites that don't expire, you can apply Power Pages subscriptions and convert websites from trial to production. | Fix: Set licensing.model to included under the standard's product-level licensing rule. Replace 'Plugin pricing is not published.' in licensing.notes with 'Power Pages subscriptions cover permanent production sites; no plugin-specific price is published.' Retain the coding-agent billing qualification and cite https://learn.microsoft.com/power-pages/go-live/assign-licensing. | Source: https://learn.microsoft.com/power-pages/go-live/assign-licensing
-- [supported, minor] Governance controls: Code sites / behaviour: Code sites follow the same CLI-based development path. | Found: Power Pages SPA sites are managed using the PAC CLI commands upload-code-site and download-code-site. | Fix: Replace '[Code sites](https://learn.microsoft.com/power-pages/configure/create-code-sites) follow the same path.' with '[Code sites](https://learn.microsoft.com/power-pages/configure/create-code-sites) are also managed through PAC CLI, using upload-code-site and download-code-site.' This distinguishes their commands from the traditional-site commands in the table. | Source: https://learn.microsoft.com/power-pages/configure/create-code-sites
 -->

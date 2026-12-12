@@ -37,6 +37,9 @@ sources:
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
+  - title: "Understand usage-based billing and cost management for Copilot Credits"
+    url: "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits"
+    kind: "learn"
   - title: "Which users hold the Microsoft 365 Copilot licence that brings grounding in emails, files and meetings (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -70,18 +73,18 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+      path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     api:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "Rule uses Content contains > Sensitivity labels. Microsoft lists Copilot in Word among the experiences covered; calendar invites aren't supported."
+    note: "The tenant must have an E5 license to configure Content contains > Sensitivity labels for this location. Copilot in Word is among the experiences covered; calendar invites aren't supported."
   - governs: "Whether Copilot features are available in Word on Mac devices (connected experiences that analyse content)"
     scope: "user"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
+      path: "Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
       docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences"
     api:
       kind: "other"
@@ -95,7 +98,7 @@ controls:
     note: "Not documented at the time of writing (December 2026); the licence, DLP and privacy preference rows reach it."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-12"
 roadmapModified: "2025-04-05T00:30:52"
 changes:
   - date: "2026-12-03"
@@ -104,19 +107,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: the sensitivity-label DLP control needs an E5 licence in the tenant; narrowed the meter statement; completed the Purview and Cloud Policy paths; added the restart and blocking qualifications."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-11"
-  version: 1
+  status: "verified"
+  date: "2026-12-12"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "8e7a0c1032a07c57959e9400a8454a88"
+  contradicted: 0
+  attempts: 0
+  hash: "dd35901a4f9d96cf0c587dd77d774243"
 ---
 
 ## What's changing
@@ -136,8 +143,8 @@ Microsoft has not stated what happens on arrival, and no source says existing be
 ## Risk assessment
 
 **Data exposure**
-- Referenced emails and meetings can be summarised into a Word document shared more widely than the source. A Purview DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location with the **Content contains > Sensitivity labels** condition stops Copilot using labelled files and emails sent on or after January 1, 2025; Microsoft's page states that calendar invites aren't supported, and that labelled items still appear in citations.
-- When a file open in Word carries a label that such a policy blocks, Microsoft's page says the Copilot skills in the app are disabled.
+- Referenced emails and meetings can be summarised into a Word document shared more widely than the source. A Purview DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location with the **Content contains > Sensitivity labels** condition stops Copilot using labelled files and emails sent on or after January 1, 2025; Microsoft's page states that calendar invites aren't supported, and that labelled items still appear in citations. The tenant must have an E5 license to configure Content contains > Sensitivity labels for this location.
+- When a file open in Word carries a label that such a policy blocks, Microsoft's page says the Copilot skills in the app are disabled. Certain experiences that do not reference file content or use large language models are not currently blocked.
 
 **Security & identity**
 - No change documented: Microsoft's privacy page says Copilot only surfaces organisational data to which individual users have at least view permissions. Referencing **people** is in the roadmap text, but Microsoft has not described what Copilot reads about a referenced person.
@@ -152,9 +159,9 @@ Microsoft has not stated what happens on arrival, and no source says existing be
 
 **Licence.** Microsoft's Learn page *Microsoft Copilot overview* says Microsoft 365 Copilot (Basic) users don't have the add-on licence but can use Copilot in Word, and that Microsoft 365 Copilot (Premium), the add-on licence, includes grounding responses in organisational data such as emails, files and meetings. Which tier referencing on a selection needs is not yet published.
 
-**Meter.** The same page ties usage-based billing to Copilot Cowork, Copilot Code and Autopilot; it documents no meter for Copilot in Word drafting at the time of writing (December 2026).
+**Meter.** The overview ties usage-based billing to Cowork, Code and Autopilot. Microsoft's [billing overview](https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits) also lists models with usage-based billing in Copilot Chat and Office; no meter specific to this selection-referencing option is published.
 
-**Indirect costs.** Admin time for licence review, privacy-preference decisions for Mac devices and user guidance. For the licence that the Copilot DLP rule needs, Microsoft's DLP page points to the Microsoft 365 Enterprise plans and service descriptions.
+**Indirect costs.** Admin time for licence review, privacy-preference decisions for Mac devices and user guidance. Microsoft states that the tenant must have an E5 license to configure this sensitivity-label DLP control.
 
 ## Scope
 
@@ -167,7 +174,7 @@ Microsoft has not stated what happens on arrival, and no source says existing be
 
 ### Before rollout
 - Check which users hold the Microsoft 365 Copilot licence in the Microsoft 365 admin center, since the Premium tier is the one Microsoft documents as grounding in emails, files and meetings.
-- Confirm that a Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes your most sensitive labels, and note that calendar invites are outside it.
+- Confirm that a Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes your most sensitive labels, and note that calendar invites are outside it. The tenant must have an E5 license to configure Content contains > Sensitivity labels for this location.
 - Decide whether any Mac users should have Copilot in Word turned off through the OfficeExperiencesAnalyzingContentPreference preference or the matching Cloud Policy setting, knowing it also removes Copilot from Excel, OneNote, Outlook and PowerPoint.
 
 ### At rollout
@@ -186,13 +193,13 @@ Microsoft has not stated what happens on arrival, and no source says existing be
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence that brings grounding in emails, files and meetings</strong><br><small>User</small><br><small class="controls__note">Needs at least the License or User Administrator role. Which Copilot tier this option needs is not yet published.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot processes files and emails carrying chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Rule uses Content contains &gt; Sensitivity labels. Microsoft lists Copilot in Word among the experiences covered; calendar invites aren't supported.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot features are available in Word on Mac devices (connected experiences that analyse content)</strong><br><small>User</small><br><small class="controls__note">FALSE makes Copilot features unavailable in Word, Excel, OneNote, Outlook and PowerPoint, not only this option. Cloud Policy recommends the Office Apps Administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>com.microsoft.office OfficeExperiencesAnalyzingContentPreference = FALSE (Boolean preference)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot processes files and emails carrying chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">The tenant must have an E5 license to configure Content contains &gt; Sensitivity labels for this location. Copilot in Word is among the experiences covered; calendar invites aren't supported.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › rule › Content contains › Sensitivity labels › Prevent Copilot and Cowork from processing content <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features are available in Word on Mac devices (connected experiences that analyse content)</strong><br><small>User</small><br><small class="controls__note">FALSE makes Copilot features unavailable in Word, Excel, OneNote, Outlook and PowerPoint, not only this option. Cloud Policy recommends the Office Apps Administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>com.microsoft.office OfficeExperiencesAnalyzingContentPreference = FALSE (Boolean preference)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for referencing files, people, emails and meetings when drafting on a selection</strong><br><small>Tenant</small><br><small class="controls__note">Not documented at the time of writing (December 2026); the licence, DLP and privacy preference rows reach it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns referencing on a selection on or off by itself at the time of writing (December 2026); the rows above reach it only because they govern Copilot in Word as a whole. The Mac preference is CFPreferences-compatible and can be set with the defaults command, a configuration profile or an MDM server; when enforced, users can't change it. If it is not set, connected experiences that analyse content are available. Cloud Policy settings take precedence over preference settings and apply when the Office app is restarted. Licence assignment needs at least the License or User Administrator role.
+Microsoft Learn documents no setting that turns referencing on a selection on or off by itself at the time of writing (December 2026); the rows above reach it only because they govern Copilot in Word as a whole. The Mac preference is CFPreferences-compatible and can be set with the defaults command, a configuration profile or an MDM server; when enforced, users can't change it. If it is not set, connected experiences that analyse content are available. Cloud Policy settings take precedence over preference settings and apply when the Office app is restarted. Some policies related to privacy controls apply without restarting Office apps. Licence assignment needs at least the License or User Administrator role.
 
 ## Open questions
 
@@ -203,18 +210,6 @@ Microsoft Learn documents no setting that turns referencing on a selection on or
 
 <!-- rationale
 risk: Low. Microsoft says Copilot only surfaces organisational data the user can already view, and a Purview DLP rule can keep files and emails with chosen sensitivity labels out of Copilot in Word.
-cost: Low. No meter is documented for Copilot in Word; the known cost is admin time and user guidance. Which Copilot licence tier this option needs is not yet published.
+cost: Low. No meter specific to this selection-referencing option is published; the known cost is admin time and user guidance. Which Copilot licence tier this option needs is not yet published.
 impact: Medium. People who draft with Copilot in Word for Mac get a new way to add context to a rewrite; nobody else sees a change.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Risk assessment: Data exposure; Cost and licensing; Governance guidance: Before rollout / applicability: Administrators can configure the recommended sensitivity-label DLP exclusion for Copilot in Word, without the briefing stating an E5 prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: | Fix: Add to controls[1].note and the first DLP recommendation: "The tenant must have an E5 license to configure Content contains > Sensitivity labels for this location." Replace the last sentence of Indirect costs with: "Microsoft states that the tenant must have an E5 license to configure this sensitivity-label DLP control." Keep the existing DLP source link. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: Opening a file with a DLP-blocked sensitivity label in Word disables Copilot skills. | Found: the skills in these apps are disabled. Certain experiences that don't reference file content or that aren't using any large language models aren't currently blocked | Fix: After the disabled-skills sentence add: "Certain experiences that do not reference file content or use large language models are not currently blocked." Keep the At rollout test focused on drafting from the open file. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] Cost and licensing: Meter; rationale: cost / absence: No meter is documented for Copilot in Word drafting. | Found: Searched: Copilot Word drafting usage based billing meter references selection; Copilot Word models usage based billing drafting Copilot Credits. Read Copilot and billing overviews; no selection-drafting meter found, but billing lists metered Office models. | Fix: Narrow the Meter paragraph to: "The overview ties usage-based billing to Cowork, Code and Autopilot. Microsoft's billing overview also lists models with usage-based billing in Copilot Chat and Office; no meter specific to this selection-referencing option is published." Cite https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits. Change the rationale's first sentence to: "Low. No meter specific to this selection-referencing option is published; the known cost is admin time and user guidance."
-- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed Purview route reaches the Copilot DLP location, but stops before its sensitivity-label condition and processing restriction. | Found: Select the Custom template, then Custom policy. 4. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Use the complete route: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content". Retain the existing docs link. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] controls[2].ui; Governance controls / admin-path: The Cloud Policy route reaches the Mac connected-experiences setting, with the Policy configurations heading omitted. | Found: Under Customization, select Policy Management. 2. On the Policy configurations page, select Create. | Fix: Use "Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content". Keep the existing Mac privacy docs link, which supplies the setting itself; the Cloud Policy overview is already cited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] Governance controls / behaviour: Cloud Policy settings apply when the Office app is restarted. | Found: Policies from Cloud Policy are applied only when the Office app is restarted. | Fix: Add the qualification from the same paragraph: "Some policies related to privacy controls apply without restarting Office apps." | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

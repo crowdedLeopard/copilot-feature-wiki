@@ -5,7 +5,7 @@ roadmapId: 93268
 topic: "governance"
 products: ["Microsoft Purview"]
 summary: "Microsoft plans a built-in report of every eDiscovery legal hold, with sort, filter and download. Learn already documents a public preview. Affects eDiscovery administrators and managers; no admin switch is described."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -67,7 +67,7 @@ controls:
     note: "Path is from the public preview page. The cmdlet reads hold status, as Learn's sample script uses it; it does not switch the report on or off."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-12"
 roadmapModified: "2026-08-17T22:52:47"
 changes:
   - date: "2026-11-22"
@@ -76,6 +76,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-12"
+  lastSeen: "2026-12-12"
 version: 1
 verification:
   status: "verified-with-gaps"

@@ -6,7 +6,7 @@ topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Microsoft plans AI audio interpretation for Teams town halls and webinars, on by default per MC1584666 and governed by the existing Interpreter settings. Check -AIInterpreter and the default voice before the February CY2027 target."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
 targetDate: "February CY2027"
@@ -48,6 +48,9 @@ sources:
     kind: "learn"
   - title: "Meetings and events feature and capacity comparison"
     url: "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison"
+    kind: "learn"
+  - title: "Release notes for Microsoft Teams admin features"
+    url: "https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026"
     kind: "learn"
 videos: []
 related: ["interpreter-agent","meeting-policy","microsoft-teams-interpreter-agent-support-in-teams-rooms-on-android","copilot-credits"]
@@ -97,8 +100,8 @@ controls:
     note: "Blunt fallback: stops webinars for organisers with this policy, not interpretation alone. The Set-CsTeamsEventsPolicy reference labels this policy as currently still in preview."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-12-09"
-roadmapModified: "2026-11-19T00:53:06"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-26"
     note: "New briefing: AI Interpreter for Teams town halls and webinars, in development with a February CY2027 target."
@@ -112,19 +115,23 @@ changes:
     note: "Corrected the licensing model and added the Teams licence requirement; added MC1584666: on by default, existing Interpreter controls apply, rollout from late February 2027, and the default voice control."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
-version: 3
+  - date: "2026-12-12"
+    note: "Added the May 20, 2026 Teams admin release note that Traditional Chinese is supported for Interpreter; release phase now General Availability only, as on the roadmap record."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
-  version: 3
+  date: "2026-12-12"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "c34028adf4eecd7865dc173f83c9f45c"
+  hash: "123bcdfb0ada55606fa901197dccfc5e"
 ---
 
 ## What's changing
@@ -135,7 +142,7 @@ Microsoft's notice MC1584666 adds detail. Organisers can turn on Interpreter and
 
 Microsoft Learn does not describe the events version yet: the [Interpreter agent](https://learn.microsoft.com/microsoftteams/interpreter-agent-teams) admin page still lists Teams events as not supported at the time of writing (December 2026). The post and the page disagree until Learn is updated.
 
-The item is **In development**, with a target of **February CY2027**, for General Availability and Targeted Release. The record lists the Worldwide (Standard Multi-Tenant) cloud and the Android, Desktop, iOS, Mac and Web platforms. MC1584666 gives the rollout as Frontier from late February 2027, expected to complete by late March 2027, then General Availability (Worldwide) from late March 2027, expected to complete by late April 2027. The post sets no act-by date.
+The item is **In development**, with a target of **February CY2027**, for General Availability. The record lists the Worldwide (Standard Multi-Tenant) cloud and the Android, Desktop, iOS, Mac and Web platforms. MC1584666 gives the rollout as Frontier from late February 2027, expected to complete by late March 2027, then General Availability (Worldwide) from late March 2027, expected to complete by late April 2027. The post sets no act-by date.
 
 ## Why it matters
 
@@ -173,10 +180,10 @@ Because MC1584666 says Interpreter is on by default, organisers will be able to 
 
 - **Events:** town halls and webinars, per the roadmap item and MC1584666, including breakout rooms in webinars. Ordinary Teams meetings are covered by the existing Interpreter agent, not this item.
 - **Who configures it:** event organisers turn on Interpreter and choose the languages; attendees turn it on and pick a language, per MC1584666. Which roles or licences they need is not yet published.
-- **Languages:** MC1584666 lists Chinese (Mandarin), Chinese (Traditional), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish, up to 10 per event. For meetings, the Learn page lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish.
+- **Languages:** MC1584666 lists Chinese (Mandarin), Chinese (Traditional), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish, up to 10 per event. For meetings, the Learn page lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. Microsoft's [Teams admin release notes for May 20, 2026](https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026) also say Traditional Chinese is officially supported, although it is missing from the Learn page's list.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as listed on the roadmap record.
 - **Platforms:** Android, Desktop, iOS, Mac and Web.
-- **Rollout:** Targeted Release and General Availability, target February CY2027; MC1584666 gives Frontier from late February 2027 and General Availability (Worldwide) from late March 2027.
+- **Rollout:** General Availability, target February CY2027; MC1584666 gives Frontier from late February 2027 and General Availability (Worldwide) from late March 2027.
 
 ## Governance guidance
 
@@ -225,10 +232,8 @@ cost: Low. Licensing specific to events is not yet published, so the only known 
 impact: Medium. Town hall and webinar organisers and their attendees notice it, in events where an organiser sets up interpretation languages.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Languages / behaviour: For meetings, the Interpreter guide lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: After the meetings language list, add: 'Microsoft's Teams admin release notes for May 20, 2026 also say Traditional Chinese is officially supported, although it is missing from this guide's list.' Cite https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026, whose text says 'Traditional Chinese is now officially supported.' | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] controls[1].api; Governance controls table; Risk assessment; Governance guidance / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled hides Simulate my voice. | Found: To hide the Simulate my voice option, use the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled | Fix: Keep the command and add to controls[1].note and the corresponding rendered note: 'The Interpreter guide documents VoiceSimulationDisabled, but the Set-CsTeamsMeetingPolicy reference currently lists only Enabled and Disabled as possible values.' The differing reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-voicesimulationininterpreter. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] controls[1].note; Governance controls table / default: For meetings, VoiceSimulationInInterpreter defaults to Enabled, making Simulate my voice the default. | Found: By default, this parameter is set to enabled. | Fix: Keep the guide's stated default and add to controls[1].note and the corresponding rendered note: 'The Interpreter guide says Enabled is the default; the Set-CsTeamsMeetingPolicy reference instead lists Disabled as the default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-voicesimulationininterpreter, whose parameter table says 'Default value: | Disabled'. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] controls[1].note; Governance controls table / default: Enabled is the documented default for the meeting-policy VoiceSimulationInInterpreter setting. | Found: ### -VoiceSimulationInInterpreter Possible Values: - Enabled (default) - Disabled - VoiceSimulationDisabled ... | Default value: | Disabled | | Fix: Append to controls[1].note: "The Interpreter guide states Enabled is the default; the Set-CsTeamsMeetingPolicy reference is internally inconsistent, listing Enabled (default) under possible values but Disabled in its Default value table." Keep the event default attributed to MC1584666. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 -->

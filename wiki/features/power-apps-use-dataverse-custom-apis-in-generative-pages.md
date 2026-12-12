@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "January CY2027"
 previewDate: "October CY2026"
 risk: "medium"
 cost: "low"
@@ -72,8 +72,8 @@ controls:
     note: "Custom APIs run in the context of the signed-in user and are subject to Dataverse security."
 confidence: "high"
 created: "2026-11-15"
-updated: "2026-12-05"
-roadmapModified: "2026-10-21T23:02:10"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-15"
     note: "New briefing: Dataverse custom APIs in generative pages, in development."
@@ -99,19 +99,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
-version: 5
+  - date: "2026-12-12"
+    note: "General availability target corrected to January CY2027 to match the roadmap record; the minor role finding on the Application Insights row needed no change."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
-  version: 5
+  date: "2026-12-12"
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "892d487eb9d1566fd7aa2edaa72e9b47"
+  hash: "e4cf66b2496f3ddf3ab576b2d116a913"
 ---
 
 ## What's changing
@@ -120,7 +124,7 @@ Makers can add a Dataverse custom API to a generative page. In the page designer
 
 Global and table-bound actions and functions are supported. When a page is embedded on a form, the agent can use the current record as input for a table-bound API. Custom APIs using the EntityCollection binding type or Entity parameters are not supported.
 
-The roadmap targets preview for October CY2026 and general availability for December CY2026 (generative page version 307), in model-driven apps in Worldwide, GCC and GCC High.
+The roadmap targets preview for October CY2026 and general availability for January CY2027 (generative page version 307), in model-driven apps in Worldwide, GCC and GCC High.
 
 ## Why it matters
 
@@ -195,8 +199,8 @@ cost: Low. The generative-pages FAQ says the maker experience needs no additiona
 impact: Low. It affects makers and developers building model-driven apps; end users see only the resulting page.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls table / role: The export setup article requires Power Platform administrator or Dynamics 365 administrator at tenant level. | Found: This includes being assigned to the Power Platform administrator or Dynamics 365 administrator role at the tenant-level in Microsoft Entra ID | Fix: Keep the setup article's requirements. Append: 'Microsoft's troubleshooting article additionally lists Microsoft 365 Global administrator among the administrative roles: https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights.' That article says: 'Confirm the user has one of the required administrative roles' and lists Power Platform administrator, Dynamics 365 administrator and Microsoft 365 Global administrator. | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights
+- [supported, minor] controls[1].note / role: The export setup guide requires Power Platform administrator or Dynamics 365 administrator at tenant level. | Found: This includes being assigned to the Power Platform administrator or Dynamics 365 administrator role at the tenant-level in Microsoft Entra ID | Fix: Append to this note: 'Microsoft's troubleshooting page also lists Microsoft 365 Global administrator as a qualifying administrative role (https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights), while the setup guide lists Power Platform or Dynamics 365 administrator.' Add that troubleshooting URL to sources; keep the setup guide's environment-role requirement. | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights
 -->

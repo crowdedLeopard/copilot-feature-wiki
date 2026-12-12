@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "January CY2027"
 previewDate: "September CY2026"
 risk: "low"
 cost: "variable"
@@ -43,6 +43,9 @@ sources:
   - title: "Analyze model-driven apps and Microsoft Dataverse telemetry with Application Insights"
     url: "https://learn.microsoft.com/power-platform/admin/analyze-telemetry"
     kind: "learn"
+  - title: "Manage access to Log Analytics workspaces"
+    url: "https://learn.microsoft.com/azure/azure-monitor/logs/manage-access"
+    kind: "learn"
 videos: []
 related: ["power-pages-administration-and-governance-configure-site-analytics-and-server-logging","power-pages-track-power-pages-performance-and-usage-with-monitor-hub"]
 controls:
@@ -61,8 +64,8 @@ controls:
     note: "Telemetry follows the environment export; Microsoft has not documented a per-page UI or API switch as of November 2026."
 confidence: "high"
 created: "2026-11-15"
-updated: "2026-11-17"
-roadmapModified: "2026-10-21T23:02:10"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-15"
     note: "New briefing: out-of-the-box Application Insights telemetry for generative pages, in development."
@@ -78,19 +81,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 44 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 50 statements not yet confirmed"
-version: 3
+  - date: "2026-12-12"
+    note: "Corrected the Autonomy & actions statement and impact rationale, removed checklist items without matching controls, added the workspace access source, and updated the GA target to January 2027 per the roadmap."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
-  version: 3
+  date: "2026-12-12"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 47
-  unconfirmed: 2
-  contradicted: 1
+  claims: 47
+  confirmed: 46
+  unconfirmed: 1
+  contradicted: 0
   attempts: 0
-  hash: "9a1d11875eeba7433799edc35c0c8527"
+  hash: "ab45f7d6bade4a510e54ab30ed28afed"
 ---
 
 ## What's changing
@@ -99,7 +106,7 @@ When an administrator configures Application Insights data export for an environ
 
 Learn lists four signals: completed page loads (pageViews), unhandled page-rendering errors and promise rejections (exceptions), supported dataApi operations including create, update, delete, retrieve and query (dependencies), and navigation started from a generative page (pageViews).
 
-The roadmap shows a preview from September 2026 and general availability targeted for December 2026, in Worldwide, GCC and GCC High. Learn notes availability may vary by environment while it rolls out.
+The roadmap shows a preview from September 2026 and general availability targeted for January 2027, in Worldwide, GCC and GCC High. Learn notes availability may vary by environment while it rolls out.
 
 ## Why it matters
 
@@ -116,7 +123,7 @@ It also adds telemetry volume to an existing Azure resource, so cost ownership a
 - Access to the data follows Azure role-based access. Review permissions on both the Application Insights resource and the associated Log Analytics workspace.
 
 **Autonomy & actions**
-- None. The feature only observes activity.
+- The documented capability exports page-load, error, data-operation and navigation telemetry.
 
 **Change & support**
 - Preview feature; behaviour may differ between environments while rolling out.
@@ -136,7 +143,6 @@ Published generative pages in model-driven apps, in environments that meet the A
 ### Before rollout
 - Confirm the environment meets the Application Insights data export requirements.
 - Agree who owns the Application Insights resource and its budget.
-- Set retention and access for the telemetry.
 
 ### At rollout
 - Enable data export in the Power Platform admin center for chosen environments.
@@ -144,7 +150,6 @@ Published generative pages in model-driven apps, in environments that meet the A
 
 ### After rollout
 - Review ingestion volume and cost monthly.
-- Build alerts on exceptions for critical pages.
 
 ## Governance controls
 
@@ -169,18 +174,14 @@ Once the export exists, published generative pages report page loads, unhandled 
 <!-- rationale
 risk: Low. It is an observability feature that depends on an admin configuring Application Insights export; telemetry contains page and operation metadata.
 cost: Variable. Application Insights ingestion and retention are billed through the associated Log Analytics workspace, so volume depends on page traffic. Microsoft has not published a telemetry-specific Power Apps credit requirement as of November 2026.
-impact: Low. Admins and developers see the telemetry; end users notice nothing.
+impact: Low. Admins and developers see the telemetry.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There are no autonomous actions and the feature only observes activity. | Found: Searched: "generative pages" "telemetry" "autonomous" and "generative pages" "Application Insights" "no" "performance". Read generative-pages and analyze-telemetry; neither explicitly guarantees no actions or purely observational behavior. | Fix: Replace 'None. The feature only observes activity.' with 'The documented capability exports page-load, error, data-operation and navigation telemetry.'
+- [unsupported, major] What's changing: last sentence; Risk assessment: Change & support / behaviour: Learn says generative-page telemetry availability or behaviour may vary between environments while it rolls out. | Found: Searched: generative pages telemetry rollout; generative pages telemetry vary; generative pages Application Insights availability environment rollout. Read generative-pages and custom-telemetry; neither states environment-by-environment rollout variation. | Fix: Remove 'Learn notes availability may vary by environment while it rolls out.' Replace 'Preview feature; behaviour may differ between environments while rolling out.' with 'Application Insights telemetry for generative pages is a preview feature.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; controls[1].note; Governance controls / behaviour: After environment export is configured, Power Apps automatically exports telemetry for published generative pages. | Found: When you configure Application Insights data export for the environment in the Power Platform admin center, Power Apps automatically exports telemetry for published generative pages. | Fix: Keep the feature-specific statement and add: 'The troubleshooting article instead says users need to manually schedule exports; the generative-pages article describes automatic export after configuration.' Cite https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights, which says 'Users need to manually schedule exports.' | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/generative-pages
-- [supported, minor] Risk assessment: Security & identity / applicability: Access to the exported telemetry follows Azure role-based access control. | Found: Access to a workspace is managed by using Azure RBAC. | Fix: Add https://learn.microsoft.com/azure/azure-monitor/logs/manage-access to sources for the access-control statement. The page documents workspace permissions, resource permissions and the workspace access control mode. | Source: https://learn.microsoft.com/azure/azure-monitor/logs/manage-access
-- [supported, minor] controls[0].ui; Governance controls / admin-path: The environment export path is Power Platform admin center > Manage > Data export > App Insights > New data export. | Found: In the navigation pane, select Manage. In the Manage pane, select Data export. On the Data export page, select the App Insights tab. Then select New data export. | Fix: Keep the path, which correctly reaches the export wizard, and append to the row note: 'In the wizard, select the data type and filters, select the source environment, select the destination Azure subscription, resource group and Application Insights environment, then review and create the export.' | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights#create-an-export-package
-- [supported, minor] controls[0].note; Governance controls / role: Configuration requires Power Platform administrator or Dynamics 365 administrator at tenant level. | Found: This includes being assigned to the Power Platform administrator or Dynamics 365 administrator role at the tenant-level in Microsoft Entra ID | Fix: Keep the setup article's requirements and append: 'The troubleshooting article also lists Microsoft 365 Global administrator.' Cite https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights, whose required-role list includes that role. | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights
-- [unsupported, minor] rationale: impact / behaviour: End users notice nothing. | Found: Searched: "generative pages" "Application Insights" performance overhead data volume; "generative pages" "Application Insights" "no" "performance". Read generative-pages and analyze-telemetry; neither guarantees no user-visible effects. | Fix: Remove 'end users notice nothing' from the impact rationale, retaining 'Low. Admins and developers see the telemetry.'
-- [contradicted, minor] Governance guidance: Before rollout; After rollout; Governance controls / consistency: The checklist's instructions to configure retention, access and exception alerts are represented in the controls table. | Found: Checklist: 'Set retention and access for the telemetry' and 'Build alerts on exceptions for critical pages.' Table rows: 'Application Insights data export for an environment' and 'Telemetry switch for an individual generative page'. | Fix: Remove the checklist bullets 'Set retention and access for the telemetry' and 'Build alerts on exceptions for critical pages'; these configuration instructions have no corresponding controls-table rows.
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Environment Application Insights export setup is reached in Power Platform admin center through Manage > Data export > App Insights > New data export. | Found: In the navigation pane, select Manage. ... In the Manage pane, select Data export. ... On the Data export page, select the App Insights tab. Then select New data export. | Fix: Keep the documented path, but narrow governs to 'Start Application Insights data export setup for an environment'. Append to the note: 'The wizard then asks for the data type, filters, source environment and destination Azure subscription, resource group and Application Insights environment.' The current route opens setup rather than completing it. | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights#create-an-export-package
+- [supported, minor] controls[0].note; Governance controls: first row / role: The setup guide requires Power Platform administrator or Dynamics 365 administrator at tenant level. | Found: This includes being assigned to the Power Platform administrator or Dynamics 365 administrator role at the tenant-level in Microsoft Entra ID | Fix: Attribute the tenant-role statement to the setup guide. Add: 'Microsoft's troubleshooting guide also lists Microsoft 365 Global administrator: https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights.' Keep the separately documented Dataverse environment-role requirement. | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights
 -->

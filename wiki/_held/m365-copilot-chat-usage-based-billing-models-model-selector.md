@@ -140,18 +140,20 @@ changes:
     note: "Corrected after verification: the Anthropic access path ends at the current label, and the EU Data Boundary and December 9, 2026 setting changes are reported as having taken effect (Claude Opus 5.5 and Sonnet 5.5 in the boundary, Claude Fable 5.1 not yet)."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 109 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 7
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-12"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 106
-  confirmed: 106
+  claims: 109
+  confirmed: 108
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "4f8034d8e0e96ecdc92d477ee3bca8a2"
 ---
 
@@ -252,8 +254,10 @@ cost: Variable. The meter is Copilot Credits, consumed per interaction under usa
 impact: Medium. Licensed users with usage-based billing enabled and credits gain extra model choices; users already under a spending policy with Auto-apply new services on get them with no new enablement action. Others have no access until it is enabled.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure / applicability: As of December 9, eligible customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary, without stating the required model-hosting and flex-routing selections. | Found: If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing. | Fix: Replace the clause about Opus 5.5 and Sonnet 5.5 with: 'As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 within that boundary by selecting Models hosted within the EU. To keep all processing within the boundary, they must also disable flex routing; otherwise LLM inferencing may occur outside the boundary during peak demand.' Keep the existing source https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: Copilot > Cost Management > Configuration > policy reaches the spending-policy settings panel. | Found: Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. This includes: ... Spending limits ... Alerts, and Email alert settings | Fix: Extend controls[0].ui.path to 'Copilot > Cost Management > Configuration > policy > Spending limits'. Add to its note: 'For alerts, use Copilot > Cost Management > Configuration > policy > Alerts, and Email alert settings.' Apply the same change to the rendered table; the cited page documents both routes. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] controls[0].ui; Governance controls / admin-path: Microsoft 365 admin center > Copilot > Cost Management > Configuration > policy reaches the spending-policy settings. | Found: Select the Configuration tab. ... Select the spending policy you want to edit. ... The spending policy details fly-out opens, where you can modify its settings. This includes: ... Spending limits ... Alerts, and Email alert settings | Fix: Extend controls[0].ui.path to 'Copilot > Cost Management > Configuration > policy > Spending limits'. Add to its note: 'For alerts, use Copilot > Cost Management > Configuration > policy > Alerts, and Email alert settings.' Apply the same changes to the rendered table. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 -->

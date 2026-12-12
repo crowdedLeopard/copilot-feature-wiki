@@ -4,7 +4,7 @@ slug: "sharepoint-onenote-usage-inclusion-in-sharepoint-site-analytics"
 roadmapId: 537285
 topic: "modern-work"
 products: ["SharePoint"]
-summary: "SharePoint site usage now counts OneNote (.one) files in Unique viewers and Site visits, and busy notebooks can appear in popular content. Site owners will see different figures; there is nothing for administrators to configure."
+summary: "The roadmap says SharePoint site usage now counts OneNote (.one) files in Unique viewers and Site visits, and busy OneNote files can appear in popular content. Microsoft documents no configuration step for this change as of December 2026."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "none"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "none"
 licensing:
   model: "included"
@@ -50,7 +50,7 @@ controls:
     note: "Microsoft Learn documents no switch for this at the time of writing (December 2026); the analytics switch it does document, Set-SPOTenant -DisableVivaConnectionsAnalytics, covers the SharePoint app for Teams."
 confidence: "medium"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-12"
 roadmapModified: "2026-04-01T23:15:50"
 changes:
   - date: "2026-12-11"
@@ -61,39 +61,43 @@ changes:
     note: "Corrected the SharePoint licence sentence to the service description's wording, removed unsupported statements about notebook access and title visibility, and gave the Graph call its v1.0 version."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 33 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Default state changed to not stated; removed claims that popular content shows notebook titles and that nothing can be configured; noted that the support article still lists .one as excluded and that guest site owners cannot see site usage."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 40 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-11"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-12"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 30
-  unconfirmed: 3
-  contradicted: 0
-  attempts: 2
-  hash: "d8889b736c94e9119de6dd6c5ae2a363"
+  claims: 40
+  confirmed: 38
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 0
+  hash: "ddd3d1e32e861f9ac8c2d665da8cb42c"
 ---
 
 ## What's changing
 
-SharePoint site usage analytics now counts activity on OneNote files (.one) stored in a site. The roadmap item states that OneNote usage is included in the **Unique viewers** and **Site visits** metrics, and that a OneNote file used heavily in the last 7 days can appear in the site's popular content section.
+The roadmap item states that SharePoint site usage analytics now counts activity on OneNote files (.one) stored in a site. It states that OneNote usage is included in the **Unique viewers** and **Site visits** metrics, and that a OneNote file used heavily in the last 7 days can appear in the site's popular content section. The roadmap says .one usage is included, but the linked Microsoft Support article still lists .one under Excluded files as of December 2026.
 
-Site usage is the page opened from a site's settings gear. Microsoft Learn says site admins, owners, members and visitors can view site usage data, which includes a list of popular files on the site, and that the list can be sorted by visits or unique visitors. Microsoft Learn does not describe the OneNote change itself, so what follows about its behaviour is the roadmap's description. The roadmap item points to the Microsoft Support article on viewing usage data for a SharePoint site for the list of file types that are still excluded.
+Site usage is the page opened from a site's settings gear. Microsoft Learn says site admins, owners, members and visitors can view site usage data, which includes a list of popular files on the site, and that the list can be sorted by visits or unique visitors. The linked site usage support article additionally says guest users with Site Owner permissions cannot access site analytics or site usage data. Microsoft Learn does not describe the OneNote change itself, so what follows about its behaviour is the roadmap's description. The roadmap item points to the Microsoft Support article on viewing usage data for a SharePoint site for the list of file types that are still excluded.
 
-The roadmap item describes the inclusion as part of the release and mentions no admin step. Its status is Launched, with a target of February CY2026, for the Worldwide (Standard Multi-Tenant) cloud on the web, as General Availability.
+The roadmap item describes the inclusion as part of the release and mentions no admin step. Microsoft has not explicitly stated the default state for this change. Its status is Launched, with a target of February CY2026, for the Worldwide (Standard Multi-Tenant) cloud on the web, as General Availability.
 
 ## Why it matters
 
-The roadmap describes a change to usage reporting. Sites where teams keep shared notebooks (project, class or meeting notebooks) should show higher Unique viewers and Site visits from the release onwards, so any trend line or intranet target that spans the change compares two different measures. Expect questions from site owners and communications teams who see a step up in traffic without a matching change in behaviour.
+The roadmap describes a change to usage reporting. Sites where teams keep shared notebooks (project, class or meeting notebooks) can show higher Unique viewers and Site visits from the release onwards, so any trend line or intranet target that spans the change compares two different measures. Expect questions from site owners and communications teams who see a step up in traffic without a matching change in behaviour.
 
-The popular content list is the one place a new item becomes visible. The roadmap says busy OneNote files can appear in popular content; it does not explain how item permissions affect title visibility. Notebook titles are usually harmless, but a notebook named after a confidential project on a site with broad visitor access could be listed there when it is busy.
+The popular content list is the one place a new item becomes visible. The roadmap says busy OneNote files can appear in popular content; it does not say what each entry shows or how item permissions affect what a visitor sees there.
 
 ## Risk assessment
 
 **Data exposure**
-- Busy OneNote notebooks can now appear by name in popular content, which site visitors and above can view. Confirm on a test site whether a notebook a visitor cannot open is listed for that visitor before treating the list as harmless on sensitive sites.
+- The roadmap says heavily used OneNote files can appear in popular content, which site visitors and above can view. Confirm on a test site what is displayed, and whether a notebook a visitor cannot open is listed for that visitor, before treating the list as harmless on sensitive sites.
 
 **Security & identity**
 - No change: the roadmap item describes no new permission, role or sign-in.
@@ -102,7 +106,7 @@ The popular content list is the one place a new item becomes visible. The roadma
 - The roadmap describes counting OneNote usage and displaying popular files; it describes no action on notebook content.
 
 **Change & support**
-- Unique viewers and Site visits rise on sites with active notebooks, breaking comparisons with periods before the release. Expect support questions from site owners and intranet teams who report on these figures.
+- Unique viewers and Site visits can rise on sites with active notebooks, breaking comparisons with periods before the release. Expect support questions from site owners and intranet teams who report on these figures.
 
 ## Cost and licensing
 
@@ -112,7 +116,7 @@ No meter or add-on is published for this change, and nothing specific to OneNote
 
 ## Scope
 
-- **Who sees it:** anyone who can open a site's Site usage page; Microsoft Learn gives this as site admins, owners, members and visitors.
+- **Who sees it:** anyone who can open a site's Site usage page; Microsoft Learn gives this as site admins, owners, members and visitors. The linked site usage support article additionally says guest users with Site Owner permissions cannot access site analytics or site usage data.
 - **What is counted:** OneNote files (.one) stored in SharePoint, in Unique viewers, Site visits and popular content (last 7 days), as the roadmap item states.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the record lists.
 - **Platforms:** Web.
@@ -122,16 +126,16 @@ No meter or add-on is published for this change, and nothing specific to OneNote
 ## Governance guidance
 
 ### Before rollout
-- Note that the roadmap item is already Launched, so the change is in effect; use the steps below to explain it rather than prepare for it.
+- Note that the roadmap item is already Launched; use the steps below to explain the change rather than prepare for it.
 - Identify sites whose owners report Unique viewers or Site visits to leadership, such as intranet home and hub sites.
 
 ### At rollout
-- Tell those site owners that OneNote notebook activity is now counted, so traffic figures from the release (targeted February CY2026) onwards are not comparable with earlier periods.
-- Check the popular content list on a few sites that hold notebooks with sensitive titles, from a visitor's account, to see what is shown.
+- Tell those site owners that the roadmap item states OneNote notebook activity is now counted, so traffic figures from the release (targeted February CY2026) onwards may not be comparable with earlier periods.
+- Check the popular content list on a few sites that hold notebooks about sensitive projects, from a visitor's account, to see what is shown.
 
 ### After rollout
 - Re-baseline any intranet traffic targets or dashboards that use Unique viewers or Site visits.
-- Rename notebooks whose titles reveal confidential projects on sites with broad visitor access, if the check above shows them in popular content.
+- Rename notebooks whose names reveal confidential projects on sites with broad visitor access, if the check above shows those names in popular content.
 
 ## Governance controls
 
@@ -144,7 +148,7 @@ No meter or add-on is published for this change, and nothing specific to OneNote
 </tbody>
 </table>
 
-Microsoft Learn documents no tenant or site setting that excludes OneNote files from site usage analytics at the time of writing (December 2026). Who sees a site's usage data follows site membership: site admins, owners, members and visitors can view it. The Microsoft Graph itemAnalytics API (GET /v1.0/sites/{site-id}/analytics/lastSevenDays) reads a site's activity statistics; it changes no setting.
+Microsoft Learn documents no tenant or site setting that excludes OneNote files from site usage analytics at the time of writing (December 2026). Who sees a site's usage data follows site membership: site admins, owners, members and visitors can view it, and the site usage support article says guest users with Site Owner permissions cannot. The Microsoft Graph itemAnalytics API (GET /v1.0/sites/{site-id}/analytics/lastSevenDays) reads a site's activity statistics; it changes no setting.
 
 ## Open questions
 
@@ -159,13 +163,10 @@ cost: None. The SharePoint service description lists site and hub analytics amon
 impact: Low. Only people who read a site's Site usage page notice, mainly site owners and intranet teams tracking traffic, whose figures may rise.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState / default: The change is on by default without administrator action. | Found: Searched: SharePoint OneNote site usage analytics automatically enabled no action required; SharePoint OneNote analytics default. Read the roadmap, site usage support article and Monitor agent usage; none explicitly states the default. | Fix: Set defaultState to 'unknown' and add: 'Microsoft has not explicitly stated the default state for this change.' The roadmap describes inclusion with the release but does not state its activation requirements.
-- [unsupported, blocker] summary / absence: There is nothing for administrators to configure. | Found: Searched: SharePoint OneNote analytics disable; SharePoint OneNote site usage analytics automatically enabled no action required. Read site usage support, SharePoint app for Teams analytics, Set-SPOTenant and Set-SPOSite; no source states that no configuration is possible or required. | Fix: Replace 'there is nothing for administrators to configure' with 'Microsoft documents no configuration step for this change as of December 2026'.
-- [unsupported, major] Risk assessment: Data exposure; Why it matters; Governance guidance / behaviour: The OneNote entries in popular content display notebook titles. | Found: Searched: SharePoint site usage analytics OneNote file title popular content permissions. Read the roadmap, site usage support and Monitor agent usage. The roadmap says OneNote files appear, but none specifies that the displayed text is the notebook title. | Fix: Replace 'Busy OneNote notebooks can now appear by name in popular content' with 'The roadmap says heavily used OneNote files can appear in popular content'. Remove assertions that these entries expose notebook titles; retain checking what is displayed as advice, not a stated mechanism.
+- [unsupported, major] Why it matters / behaviour: The popular content list is the one place a new item becomes visible. | Found: Searched: "OneNote" "site usage" "popular content"; "OneNote" "site analytics". Read roadmap, site usage support and monitor-agent-usage. They identify popular content as a display surface but do not establish that it is the only place a new item becomes visible. | Fix: Replace the sentence with: 'The roadmap says heavily used OneNote files can appear in the popular content list.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; title; summary; Scope / record: The roadmap says activity on OneNote (.one) files in SharePoint is included in Unique viewers. | Found: With this release, usage from OneNote files (.one) in SharePoint will be included in SharePoint site analytics metrices "Unique viewers" and "Site visits". | Fix: Add after the description of the reporting change: 'The roadmap says .one usage is included, but the linked Microsoft Support article still lists .one under Excluded files as of December 2026.' The conflicting article is https://support.microsoft.com/en-us/office/view-usage-data-for-your-sharepoint-site-2fa8ddc2-c4b3-4268-8d26-a772dc55779e.
-- [supported, minor] What's changing; Scope; Governance controls; rationale: risk / role: Site admins, owners, members and visitors can view site usage data. | Found: Site admins, owners, members, and visitors can view site usage data, which includes a list of popular files on the sites. | Fix: Qualify the access statement with: 'The linked site usage support article additionally says guest users with Site Owner permissions cannot access site analytics or site usage data.' Source: https://support.microsoft.com/en-us/office/view-usage-data-for-your-sharepoint-site-2fa8ddc2-c4b3-4268-8d26-a772dc55779e. | Source: https://learn.microsoft.com/sharepoint/monitor-agent-usage
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells readers to check the popular content report, but the controls table has no row for accessing that monitoring surface. | Found: Check the popular content list on a few sites that hold notebooks about sensitive projects, from a visitor's account, to see what is shown. / The sole controls row is: Whether OneNote file usage is counted in a site's usage analytics. | Fix: The 'Check the popular content list' checklist step has no corresponding controls-table row. No additional row is requested by this correction.
 -->

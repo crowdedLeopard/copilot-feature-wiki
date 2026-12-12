@@ -5,7 +5,7 @@ roadmapId: 560538
 topic: "m365-copilot"
 products: ["Microsoft Viva","Microsoft Copilot (Microsoft 365)"]
 summary: "Microsoft is rolling out an export of de-identified, per-user agent metrics from the Viva Insights Agent Dashboard to leaders, analysts and admins with company-level access. It is on by default; admins can switch it off in VFAM."
-status: "rolling-out"
+status: "cancelled"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -82,7 +82,7 @@ controls:
     note: "IdentifiableExport is documented for the Agent 365 export (preview), off by default; Global or AI Administrators manage it. Not stated whether it applies to the notice's Copilot agent export."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-12-09"
+updated: "2026-12-12"
 roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-17"
@@ -113,6 +113,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
+  - date: "2026-12-12"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-12"
+  lastSeen: "2026-12-12"
 version: 5
 verification:
   status: "verified"

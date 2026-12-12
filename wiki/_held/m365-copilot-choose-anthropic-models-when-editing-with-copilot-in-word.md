@@ -112,18 +112,20 @@ changes:
     note: "Corrected for the completed 9 December 2026 changes: EU, EFTA and UK defaults, EU Data Boundary processing for Claude Opus 5.5 and Sonnet 5.5, the Microsoft 365 Copilot licence for Edit with Copilot, and the current admin paths."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-12"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
+  claims: 60
   confirmed: 57
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 2
-  attempts: 0
+  attempts: 1
   hash: "adbdca154563b496ec5407adee650db9"
 ---
 
@@ -219,9 +221,13 @@ cost: Low. Microsoft documents no meter for this choice; the cost shown by the s
 impact: Medium. People who edit Word documents with Copilot see Anthropic models as an option in the model menu; others notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] controls[2].ui; Governance controls: third table row / admin-path: The linked copilot-anthropic-apps page documents the printed route through Anthropic to Choose which users can access Anthropic models for regional access. | Found: Searched: opened copilot-anthropic-apps#manage-the-setting-in-the-microsoft-365-admin-center in full; it is now a retirement notice with no path or control instructions. Read connect-to-ai-subprocessor#enable-the-use-claude-models, which does document the printed route. | Fix: Keep the printed path unchanged. Replace controls[2].ui.docs and the third rendered table row's Learn href with https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models. That page documents every step through Choose which users can access Anthropic models. Keep copilot-anthropic-apps as the source for the December 9 retirement facts.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The governance checklist's Models hosted within the EU control has a corresponding controls-table row. | Found: Before rollout: 'keeping all processing inside the boundary needs Models hosted within the EU selected'; the four controls rows cover provider access, disabling the provider, regional access and the absence of Word-only access. | Fix: In the Before rollout bullet, replace the sentence beginning 'Since December 9, 2026' with 'Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 with processing within the boundary; other Claude models are not covered.' Keep the hosting requirements in Why it matters and Risk assessment; do not add a control row.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The governance checklist's flex routing control has a corresponding controls-table row. | Found: Before rollout: 'keeping all processing inside the boundary needs Models hosted within the EU selected and flex routing disabled'; no flex routing row appears in controls. | Fix: In the Before rollout bullet, replace the sentence beginning 'Since December 9, 2026' with 'Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 with processing within the boundary; other Claude models are not covered.' This also resolves the missing hosting-control row; do not add a control row.
+- [supported, minor] What's changing; Why it matters; Scope: Regions; Governance guidance; controls[2].note / default: EU, EFTA and UK tenants that previously made no selection were set to All users on December 9, 2026. | Found: The following changes took effect on December 9, 2026: ... If you hadn't previously made any selection, the option is now set to **All users**. | Fix: After the regional-default explanation, add: 'Microsoft's Copilot Studio model-availability page still lists the Anthropic subprocessor setting as not on by default in EU/EFTA and the UK, whereas the retirement notice says previously unselected tenants moved to All users on December 9, 2026; check the actual tenant setting.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability#ai-model-providers-and-data-processing alongside the existing retirement notice. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+- [supported, minor] Why it matters; Risk assessment; Governance guidance / availability: UK tenants are outside the EU Data Boundary scope. | Found: For **Microsoft 365**, customers with a sign-up location in a country or region in the EU or EFTA are in scope for the EU Data Boundary. | Fix: Add https://learn.microsoft.com/privacy/eudb/eu-data-boundary-learn to sources and cite it for the UK and Multi-Geo scope statements; its country list excludes the UK and its Microsoft 365 configuration section explicitly excludes customers that purchased Multi-Geo Capabilities. | Source: https://learn.microsoft.com/privacy/eudb/eu-data-boundary-learn
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's instruction to select Models hosted within the EU has a corresponding controls-table row. | Found: Before rollout: 'keeping all processing inside the boundary needs Models hosted within the EU selected'; the four rows cover provider access, provider disabling, regional access and the absence of Word-only access. | Fix: In Before rollout, replace the sentence beginning 'Since December 9, 2026' with 'Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 with processing within the boundary; other Claude models are not covered.' Retain the hosting requirements in Why it matters and Risk assessment; do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's instruction to disable flex routing has a corresponding controls-table row. | Found: Before rollout: 'keeping all processing inside the boundary needs Models hosted within the EU selected and flex routing disabled'; no flex routing row appears in controls. | Fix: Apply the same Before rollout sentence replacement given for the missing hosting-control row: 'Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 with processing within the boundary; other Claude models are not covered.' Retain the flex-routing requirement in Why it matters and Risk assessment; do not add a control row.
 -->

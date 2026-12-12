@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "user-opt-in"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for this feature. Microsoft's Copilot overview says Copilot Chat (Basic), included with eligible Microsoft 365 licences, is available through Copilot Chat in Outlook, but it does not list search-result summaries under any licence tier."
+  model: "included"
+  notes: "Copilot Chat (Basic) is included with eligible Microsoft 365 licences. Microsoft has not published which Copilot tier includes this search-results summary."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["outlook","copilot-chat","m365-copilot","app-management","auditing"]
 sources:
@@ -37,11 +37,11 @@ sources:
   - title: "copilotPackage: block"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
+  - title: "Audit logs for Copilot and AI applications"
+    url: "https://learn.microsoft.com/purview/audit-copilot"
+    kind: "learn"
   - title: "Whether anyone in the organisation can use the Copilot app, which provides Copilot Chat in Outlook (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
-    kind: "learn"
-  - title: "Audit search for Copilot interactions, the classic Outlook side pane included (Microsoft Purview portal)"
-    url: "https://learn.microsoft.com/purview/audit-copilot"
     kind: "learn"
   - title: "Audit search for Copilot interactions, the classic Outlook side pane included (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps"
@@ -83,26 +83,30 @@ controls:
     note: "Logged as part of Audit (Standard). OutlookSidepane denotes the classic Outlook Copilot pane."
 confidence: "low"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-12"
 roadmapModified: "2026-03-09T23:15:17"
 changes:
   - date: "2026-12-11"
     note: "New briefing: opt-in Copilot summary of search results in classic Outlook, marked Launched with a December CY2025 target."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the audit step: CopilotInteraction records cover all Copilot use in the classic Outlook side pane, not this summary alone. Licensing model set to included (Copilot Chat Basic); the summary's tier is still unpublished."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-11"
-  version: 1
+  status: "verified"
+  date: "2026-12-12"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
-  unconfirmed: 1
+  claims: 45
+  confirmed: 45
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "526678606020c21979ef249b459872cd"
+  attempts: 0
+  hash: "899a8cfc9d9ec0de551e0f446ace79ef"
 ---
 
 ## What's changing
@@ -136,7 +140,7 @@ If nobody acts, the roadmap describes the summary as available for each user to 
 
 ## Cost and licensing
 
-**Licence.** Not yet published for this feature. Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) describes Copilot Chat (Basic) as "the standalone baseline experience included with eligible Microsoft 365 licenses", available through Copilot Chat in Outlook and Teams. It also says Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organisational data via Microsoft Graph when interacting with Copilot Chat, while Microsoft 365 Copilot (Premium) can. The page does not list search-result summaries under any tier.
+**Licence.** Microsoft has not published which Copilot tier includes this search-results summary. Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) describes Copilot Chat (Basic) as "the standalone baseline experience included with eligible Microsoft 365 licenses", available through Copilot Chat in Outlook and Teams. It also says Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organisational data via Microsoft Graph when interacting with Copilot Chat, while Microsoft 365 Copilot (Premium) can. The page does not list search-result summaries under any tier.
 
 **Meter.** No meter is documented for this feature at the time of writing.
 
@@ -162,7 +166,7 @@ If nobody acts, the roadmap describes the summary as available for each user to 
 - Check, with a test user, whether limiting or blocking the Copilot app in Integrated Apps removes the option before relying on that to keep it from a group.
 
 ### After rollout
-- Search the audit log for CopilotInteraction records from the Outlook side pane to see how much the summary is used.
+- Search the audit log for CopilotInteraction records from the classic Outlook side pane to review Copilot interactions.
 - Watch Message center for a post on this roadmap item that states the licence tier and any setting for the summary.
 
 ## Governance controls
@@ -198,12 +202,4 @@ Copilot interactions are logged automatically as part of Audit (Standard) when a
 risk: Low. The roadmap describes a summary each user chooses to see, in the Copilot side pane that already provides Copilot Chat in classic Outlook; the roadmap describes no action taken on mail.
 cost: Low. Microsoft has not published which Copilot licence tier includes the search summary; the only cost the sources show is admin time and user communication.
 impact: Medium. Classic Outlook users who have Copilot in the side pane may be offered the summary when they search, though each user decides whether to use it.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: After rollout, first bullet / applicability: Searching CopilotInteraction records from the Outlook side pane shows how much this search-summary feature is used. | Found: Searched: "OutlookSidepane" "search" summary. Read audit-copilot and Search-UnifiedAuditLog: CopilotInteraction identifies Copilot interactions and OutlookSidepane identifies the pane, including drafting and summarising messages; no discriminator for search-summary usage was documented. | Fix: Replace the bullet with: 'Search the audit log for CopilotInteraction records from the classic Outlook side pane to review Copilot interactions.' Remove the promise that these records measure search-summary usage; https://learn.microsoft.com/purview/audit-copilot documents the broader operation and AppHost only.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no tier specifically lists search-result summaries. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Set licensing.model to 'included' for the published product-level entitlement and retain the feature-specific uncertainty. Use notes: 'Copilot Chat (Basic) is included with eligible Microsoft 365 licences. Microsoft has not published which Copilot tier includes this search-results summary.' Keep https://learn.microsoft.com/copilot/plan/copilot-overview as the source; do not imply that Basic entitlement establishes access to the summary. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

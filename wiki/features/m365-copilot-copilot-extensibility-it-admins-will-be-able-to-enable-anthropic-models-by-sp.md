@@ -97,15 +97,17 @@ changes:
     note: "Corrected after the independent check: both admin paths now end under Choose which users can access Anthropic models, the December 9, 2026 EU/EFTA/UK changes are stated as taken effect, and EU Data Boundary coverage of Claude Opus 5.5 and Sonnet 5.5 is added."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-12"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -204,9 +206,9 @@ cost: Low. The Learn pages read name no separate licence, price or meter for Ant
 impact: Medium. Only users left out of an assignment notice, because Copilot features that depend on Anthropic may be unavailable to them or behave differently; admins make the change.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / availability: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the boundary. | Found: As of December 9, 2026, eligible [EU Data Boundary](/en-us/privacy/eudb/eu-data-boundary-learn) customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. | Fix: After the EU Data Boundary statement, add: 'The Power Platform guidance still says Anthropic models in Copilot Studio are excluded from EU Data Boundary commitments; confirm the applicable processing commitment before using Claude in Copilot Studio.' Cite https://learn.microsoft.com/power-platform/admin/allow-llm-generative-responses, whose Review limitations and exclusions section states that exclusion. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [supported, minor] Why it matters; Scope / default: For EU/EFTA/UK tenants with no previous selection, the December 9, 2026 change set the option to All users. | Found: If you hadn't previously made any selection, the option is now set to **All users**. | Fix: After the migration paragraph, add: 'The extensibility known-issues page still says Anthropic access is off by default in the EU, unlike the dated December 9 guidance for tenants with no previous selection; verify the tenant's current setting.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues, which says 'In the EU, access is off by default.' Keep the dated migration facts. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / availability: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 with processing within that boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. | Fix: After the EU Data Boundary statement, add: 'The Power Platform guidance still says Anthropic models in Copilot Studio are currently excluded from EU Data Boundary commitments; confirm the applicable processing commitment before using Claude in Copilot Studio.' Cite https://learn.microsoft.com/power-platform/admin/allow-llm-generative-responses. Its Review limitations and exclusions section states: 'Anthropic models in Copilot Studio are currently excluded from EU Data Boundary commitments.' | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] Why it matters; Scope / default: For eligible EU/EFTA/UK tenants with no previous selection, the December 9, 2026 migration set the option to All users. | Found: The following changes took effect on December 9, 2026: If you hadn't previously made any selection, the option is now set to All users. | Fix: After the migration paragraph, add: 'The extensibility known-issues page still says Anthropic access is off by default in the EU, unlike the dated December 9 guidance for eligible tenants with no previous selection; verify the tenant's current setting.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues, which states 'In the EU, access is off by default.' Keep the dated migration facts. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
 -->

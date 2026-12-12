@@ -5,7 +5,7 @@ roadmapId: 93269
 topic: "governance"
 products: ["Microsoft Purview"]
 summary: "Microsoft plans a built-in report of all eDiscovery legal holds, with sort, filter and download, for GCC, GCC High and DoD. Nothing changes until it ships; eDiscovery administrators and managers are the people affected."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Web"]
@@ -73,7 +73,7 @@ controls:
     note: "Path from the cloud-unspecified preview page; the Government path is not stated. The cmdlet is taken from Learn's sample script and reads hold status; it is not a switch for the report."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-25"
+updated: "2026-12-12"
 roadmapModified: "2026-11-25T00:10:31"
 changes:
   - date: "2026-11-22"
@@ -90,6 +90,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-12"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-12"
+  lastSeen: "2026-12-12"
 version: 3
 verification:
   status: "verified"

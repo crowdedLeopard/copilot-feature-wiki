@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Developer"]
-targetDate: "November CY2026"
+targetDate: "January CY2027"
 previewDate: "October CY2026"
 risk: "medium"
 cost: "variable"
@@ -78,8 +78,8 @@ controls:
     note: "Learn documents no such setting at the time of writing (November 2026)."
 confidence: "low"
 created: "2026-11-17"
-updated: "2026-11-19"
-roadmapModified: "2026-11-17T20:22:13"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-17"
     note: "New briefing from roadmap item 570869; Microsoft Learn has no page on this feature yet, so it rests on the roadmap text and related Work IQ pages."
@@ -99,19 +99,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
-version: 3
+  - date: "2026-12-12"
+    note: "Noted that Learn documents business skills as preview, and updated the general availability target to January CY2027 to match the roadmap record."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
-  version: 3
+  date: "2026-12-12"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "0553eea413ac5beb2f79ba380cbb000f"
+  hash: "1d107eb225f5b6ab85a00161d2659883"
 ---
 
 ## What's changing
@@ -120,9 +124,9 @@ The roadmap item says Microsoft plans to enable agents to select and use the mos
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. Which skills are in scope, how an agent chooses between them and what an administrator sees are Not yet documented. Learn does describe skills in Work IQ in general: skills provide task-specific instructions that help Copilot and agents complete specialized work, and tools are what carry out the actions.
 
-For business skills, a related Work IQ capability, Learn describes the pattern this feature may resemble: the agent compares skill names and descriptions with the user's request, retrieves the instructions of a relevant skill and uses its connected tools. Learn is explicit that agent selection is probabilistic. Whether this roadmap item uses the same mechanism is not stated.
+For business skills, a related Work IQ capability documented as preview, Learn describes the pattern this feature may resemble: the agent compares skill names and descriptions with the user's request, retrieves the instructions of a relevant skill and uses its connected tools. Learn is explicit that agent selection is probabilistic. Whether this roadmap item uses the same mechanism is not stated.
 
-The record gives a status of In development, a preview target of October CY2026 and a general availability target of November CY2026, for Worldwide (Standard Multi-Tenant). These are Microsoft's targets, not commitments, and the release phases listed are General Availability and Preview.
+The record gives a status of In development, a preview target of October CY2026 and a general availability target of January CY2027, for Worldwide (Standard Multi-Tenant). These are Microsoft's targets, not commitments, and the release phases listed are General Availability and Preview.
 
 ## Why it matters
 
@@ -154,7 +158,7 @@ What is not yet published is a rate or meter specific to dynamic skill selection
 
 ## Scope
 
-The roadmap lists Worldwide (Standard Multi-Tenant) and the Developer platform; it lists no other cloud. The record lists release phases General Availability and Preview, with targets of October CY2026 (preview) and November CY2026.
+The roadmap lists Worldwide (Standard Multi-Tenant) and the Developer platform; it lists no other cloud. The record lists release phases General Availability and Preview, with targets of October CY2026 (preview) and January CY2027.
 
 Who receives the feature and what prerequisites apply are Not yet documented. Licensing follows the Work IQ access rules in Cost and licensing, and a separate rate or meter for dynamic skill selection is Not yet published. Learn says skills and Work IQ requests are user scoped in general, and that the Microsoft 365 admin center controls apply to skill packages. Rollout mechanics are not stated.
 
@@ -203,8 +207,8 @@ cost: Variable. Work IQ API usage consumes Copilot Credits per Microsoft Learn; 
 impact: Medium. Developers, makers and the users of their agents would notice different skills being applied; the roadmap lists the Developer platform.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: related business skills / behaviour: Business skills are a related Work IQ capability supplying process instructions to agents. | Found: Business skills with Dataverse intelligence (preview) are natural-language instructions that encode your organization's processes, policies, and domain knowledge in a format agents can interpret and execute. | Fix: Replace 'For business skills, a related Work IQ capability' with 'For business skills, a related Work IQ capability documented as preview'. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq#skills-and-tools
+- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: User availability is configured at Microsoft 365 admin center > Agents > Tools > Plugins > plugin > Users. | Found: Select Agents > Tools > Plugins. Select the plugin that you want to manage. Open Users, and then choose one of the following availability options: All users; No users; Specific users and groups. | Fix: In controls[1].ui.path and the matching rendered table cell, use 'Agents > Tools > Plugins > plugin > Users > All users / No users / Specific users and groups'. The current path reaches the correct page but stops before its availability options, as documented at https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 -->

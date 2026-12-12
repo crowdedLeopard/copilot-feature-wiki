@@ -5,7 +5,7 @@ roadmapId: 506749
 topic: "m365-copilot"
 products: ["Microsoft Viva","Microsoft Copilot (Microsoft 365)"]
 summary: "Viva Insights adds an Agent Dashboard showing leaders, delegates and analysts how agents are adopted and, under set conditions in one view, Copilot Credit use. Learn says it is on by default in preview; admins can switch it off."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -73,7 +73,7 @@ controls:
     note: "Turning it off disables the whole app, not only the Agent Dashboard. The UI path adds or removes users and groups; the AI Administrator does not get automatic access."
 confidence: "high"
 created: "2026-11-17"
-updated: "2026-12-11"
+updated: "2026-12-12"
 roadmapModified: "2026-10-05T23:03:05"
 changes:
   - date: "2026-11-17"
@@ -104,6 +104,12 @@ changes:
     note: "Corrected: Agent 365 Dashboard licensing now carries Learn's extra requirement for tenants in ten listed countries (an Agent 365 trial or licence and acceptance of the Agent 365 Terms of Use)."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 102 statements confirmed"
+  - date: "2026-12-12"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-12"
+  lastSeen: "2026-12-12"
 version: 5
 verification:
   status: "verified"

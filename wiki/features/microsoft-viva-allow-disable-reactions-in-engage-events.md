@@ -57,7 +57,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 4 unconfirmed; taken offline until corrected"
   - date: "2026-12-11"
     note: "Corrected: removed claims that admins cannot enforce a reactions rule and that the option adds no new role or identity, narrowed the risk rationale, and dropped the untabled test-event checklist step."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
 version: 3
+verification:
+  status: "verified"
+  date: "2026-12-12"
+  version: 3
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 36
+  confirmed: 36
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "b0952191e51047bb6abc5098737c7e05"
 ---
 
 ## What's changing

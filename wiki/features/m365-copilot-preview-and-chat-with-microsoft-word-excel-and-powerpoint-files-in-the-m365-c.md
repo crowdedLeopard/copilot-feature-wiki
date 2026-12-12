@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Microsoft's requirements page says Copilot Chat needs an eligible Microsoft 365 subscription or base licence and that a Microsoft Copilot licence is not required for eligible users. Whether the in-preview chat differs by licence is not yet published."
+  notes: "Microsoft's requirements page says Copilot Chat needs an eligible Microsoft 365 subscription or base licence and that a Microsoft Copilot licence is not required for eligible users. Whether the in-preview chat differs by licence is not yet published. The sensitivity-label DLP control for Copilot needs an E5 tenant licence."
 audiences: ["m365-admin","security","change-adoption"]
 tags: ["m365-copilot","copilot-chat","ios","dlp","intune-app-protection","app-management"]
 sources:
@@ -37,7 +37,7 @@ sources:
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
-  - title: "Learn about using Microsoft Purview Data Loss Prevention to protect interactions with Microsoft 365 Copilot, Copilot Chat, and Cowork"
+  - title: "Microsoft Purview DLP for Microsoft 365 Copilot and Cowork"
     url: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     kind: "learn"
   - title: "Microsoft Intune Protected Apps"
@@ -50,7 +50,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
     kind: "learn"
 videos: []
-related: ["m365-copilot-initiate-copilot-chat-by-sharing-files-to-the-m365-copilot-app-on-iphone-and","microsoft-purview-data-loss-prevention-to-prevent-m365-copilot-processing-content-with-sen","m365-copilot-copilot-chat-centered-experience-for-creating-new-documents-in-the-m365-copil","app-management"]
+related: ["m365-copilot-initiate-copilot-chat-by-sharing-files-to-the-m365-copilot-app-on-iphone-and","microsoft-purview-data-loss-prevention-to-prevent-m365-copilot-processing-content-with-sen","app-management"]
 controls:
   - governs: "Whether Copilot Chat in the Microsoft Copilot app is blocked for the whole organisation"
     scope: "tenant"
@@ -78,7 +78,7 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "The rule uses Content contains > Sensitivity labels. Covers stored files and files that are actively open; blocked items can still appear in citations."
+    note: "Your tenant must have an E5 licence to configure the Content contains > Sensitivity labels condition. Covers stored files and files that are actively open; blocked items can still appear in citations."
   - governs: "A switch for the file preview with Copilot Chat on its own"
     scope: "tenant"
     ui: null
@@ -86,7 +86,7 @@ controls:
     note: "No setting specific to this preview is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-12"
 roadmapModified: "2026-06-09T23:15:32"
 changes:
   - date: "2026-12-03"
@@ -95,19 +95,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: configuring the sensitivity-label DLP control for Copilot needs an E5 tenant licence; removed two checklist steps whose controls are not in the table."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-11"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-12"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 42
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "6700ae044bdb3c942e84854a4b805f38"
+  contradicted: 0
+  attempts: 0
+  hash: "7b72e0925eb38200d88f24e7f40d09cc"
 ---
 
 ## What's changing
@@ -127,7 +131,7 @@ If nobody acts, users who open Office files in the app get the preview with chat
 ## Risk assessment
 
 **Data exposure**
-- File content goes into Copilot Chat when a user asks about the previewed file. A Purview DLP rule on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location with the **Sensitivity labels** condition stops Copilot from using labelled files in responses; Microsoft says it covers stored files and files that are actively open, and that blocked items can still appear in citations.
+- File content goes into Copilot Chat when a user asks about the previewed file. A Purview DLP rule on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location with the **Sensitivity labels** condition stops Copilot from using labelled files in responses; your tenant must have an E5 licence to configure that condition. Microsoft says it covers stored files and files that are actively open, and that blocked items can still appear in citations.
 
 **Security & identity**
 - Microsoft says chats, files, permissions and protections stay separate by the account used to sign in to the Copilot app. Confirm which account the preview chat uses when a user is signed in with both a work and a personal account. Tenant Restrictions can limit personal-account access to the app.
@@ -141,7 +145,7 @@ If nobody acts, users who open Office files in the app get the preview with chat
 
 ## Cost and licensing
 
-**Licence.** The Microsoft Copilot requirements page says Copilot Chat needs an eligible Microsoft 365 subscription or base licence and a Microsoft Entra ID account, and that a Microsoft Copilot licence is not required for eligible users. The Copilot app overview says the work features available depend on the user's Microsoft 365 licences, and that users with a Copilot licence get the full app experience.
+**Licence.** The Microsoft Copilot requirements page says Copilot Chat needs an eligible Microsoft 365 subscription or base licence and a Microsoft Entra ID account, and that a Microsoft Copilot licence is not required for eligible users. The Copilot app overview says the work features available depend on the user's Microsoft 365 licences, and that users with a Copilot licence get the full app experience. Your tenant must have an E5 licence to configure the Content contains > Sensitivity labels DLP control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location ([Purview DLP for Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing)).
 
 **Meter.** No credit rate or meter specific to this preview is published at the time of writing (December 2026).
 
@@ -157,8 +161,7 @@ If nobody acts, users who open Office files in the app get the preview with chat
 ## Governance guidance
 
 ### Before rollout
-- Check that a Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes your most sensitive labels from Copilot processing.
-- Decide whether personal accounts may use the Copilot app on managed iPhones, and apply Tenant Restrictions if not.
+- Check that a Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes your most sensitive labels from Copilot processing; the tenant must have an E5 licence to configure the Sensitivity labels condition.
 - Confirm which users the Copilot app is available to under Integrated Apps.
 
 ### At rollout
@@ -167,7 +170,6 @@ If nobody acts, users who open Office files in the app get the preview with chat
 
 ### After rollout
 - Watch the Microsoft Copilot app documentation and Message center for a setting specific to the file preview.
-- Review DLP alerts and policy matches for the Copilot location after users start using the preview.
 
 ## Governance controls
 
@@ -178,7 +180,7 @@ If nobody acts, users who open Office files in the app get the preview with chat
 <tbody>
 <tr><td data-label="Control"><strong>Whether Copilot Chat in the Microsoft Copilot app is blocked for the whole organisation</strong><br><small>Tenant</small><br><small class="controls__note">Global Admins only. Blocks the Copilot app tenant-wide, including for Copilot licence holders; not specific to the file preview.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Block app <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users can install and use the Copilot app themselves</strong><br><small>Group</small><br><small class="controls__note">Global Admins only. Does not affect admin-deployed apps.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Users › Specific users/group in the organization can install <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot may process files carrying chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">The rule uses Content contains &gt; Sensitivity labels. Covers stored files and files that are actively open; blocked items can still appear in citations.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot may process files carrying chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Your tenant must have an E5 licence to configure the Content contains &gt; Sensitivity labels condition. Covers stored files and files that are actively open; blocked items can still appear in citations.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A switch for the file preview with Copilot Chat on its own</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to this preview is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -196,16 +198,13 @@ If nobody acts, users who open Office files in the app get the preview with chat
 - Will Microsoft add a setting to turn off the file preview chat without blocking Copilot Chat in the app? Watch Message center.
 
 <!-- rationale
-risk: Low. Copilot Chat works on a file the user has already opened, in the user's own security context, and Purview DLP for the Copilot location can exclude labelled files from processing.
+risk: Low. Copilot Chat works on a file the user has already opened, in the user's own security context, and in tenants with an E5 licence Purview DLP for the Copilot location can exclude labelled files from processing.
 cost: Low. Copilot Chat needs an eligible Microsoft 365 licence, and Microsoft says a Copilot licence is not required for eligible users; no licence or meter specific to this preview is published. The known cost is user communication.
 impact: Medium. iPhone users of the Microsoft Copilot app who open Office files see the new preview with chat; other platforms are not part of this item.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].note; Risk assessment: Data exposure; Governance guidance: Before rollout; Cost and licensing / licensing: Administrators can configure the recommended sensitivity-label DLP processing restriction, with no tenant E5 prerequisite stated. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: - Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Add to controls[2].note and the Licence paragraph: 'Your tenant must have an E5 licence to configure the Content contains > Sensitivity labels DLP control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' Qualify the Before rollout DLP configuration bullet with this prerequisite. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview path through Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. 3. Select the Custom template, then Custom policy. 4. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Append to controls[2].note: 'The UI path ends at policy location selection; add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' Keep the existing path. Apply the same note in the rendered table. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: Before rollout; After rollout / consistency: Every control the governance checklist asks administrators to apply or review is represented in the controls table. | Found: apply Tenant Restrictions if not; Review DLP alerts and policy matches for the Copilot location. The controls table lists app blocking, self-install availability, labelled-file processing and the absent preview switch, but neither checklist control. | Fix: Remove the Before rollout bullet beginning 'Decide whether personal accounts may use the Copilot app on managed iPhones' and the After rollout bullet beginning 'Review DLP alerts and policy matches'. Keep the existing explanatory Tenant Restrictions text and link elsewhere; do not add control rows.
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Copilot Chat is included with eligible Microsoft 365 licences, supporting the included licensing model. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources. In licensing.notes and Cost and licensing, replace the attribution that the requirements page specifies an eligible subscription or base licence with: 'Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences.' Keep the separately supported Entra ID and no-Copilot-add-on requirements. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

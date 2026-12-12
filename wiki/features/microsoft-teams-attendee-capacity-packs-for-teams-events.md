@@ -34,6 +34,12 @@ sources:
   - title: "Assign Teams add-on licenses to users"
     url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses"
     kind: "learn"
+  - title: "Microsoft Teams add-on licenses"
+    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing"
+    kind: "learn"
+  - title: "user: assignLicense"
+    url: "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0"
+    kind: "learn"
   - title: "Licensing updates extend access to advanced capabilities in Microsoft Teams and Microsoft Places"
     url: "https://techcommunity.microsoft.com/blog/microsoftteamsblog/licensing-updates-extend-access-to-advanced-capabilities-in-microsoft-teams-and-/4488312"
     kind: "blog"
@@ -49,19 +55,25 @@ controls:
       surface: "Teams admin center"
       path: "Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > Attendee pack"
       docs: "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage"
-    api: null
-    note: "Global Administrator required; Teams Administrator is read-only. One pack per organiser; assigning another replaces it."
+    api:
+      kind: "graph"
+      call: "POST /v1.0/users/{id}/assignLicense"
+      docs: "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0"
+    note: "Admin center: Global Administrator required; Teams Administrator is read-only. One pack per organiser; assigning another replaces it. Graph: addLicenses identifies the purchased licence by skuId."
   - governs: "Removal of an attendee pack from an organiser"
     scope: "user"
     ui:
       surface: "Teams admin center"
       path: "Add-on Licenses > Teams Events > Licenses > organizer > Remove"
       docs: "https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage"
-    api: null
-    note: "The pack returns to inventory. Upcoming events may no longer run at their scheduled capacity; Teams warns the admin and emails the organiser."
+    api:
+      kind: "graph"
+      call: "POST /v1.0/users/{id}/assignLicense"
+      docs: "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0"
+    note: "The pack returns to inventory. Upcoming events may no longer run at their scheduled capacity; Teams warns the admin and emails the organiser. Graph: removeLicenses is the collection of skuIds to remove."
 confidence: "high"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-12"
 roadmapModified: "2026-04-07T23:15:03"
 changes:
   - date: "2026-12-11"
@@ -72,19 +84,23 @@ changes:
     note: "Corrected the Teams Premium expiry statement (packs are needed above 3,000 attendees with engagement features; view-only events up to 10,000 stay included), added the Assign Add-on licenses pane to the assignment path, and removed a checklist step with no matching control."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Added the Microsoft Graph assignLicense call for assigning and removing packs, corrected the Teams Premium expiry checklist step, completed the assignment path in the checklist and dropped the usage-reports step with no matching control."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-11"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-12"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
+  claims: 55
   confirmed: 54
   unconfirmed: 0
-  contradicted: 4
-  attempts: 2
-  hash: "50ab2daa61dbdb84b714a1963c7c5a0a"
+  contradicted: 1
+  attempts: 0
+  hash: "a20d8a09b1ec248294fea652fcabceb3"
 ---
 
 ## What's changing
@@ -145,17 +161,17 @@ Expect the operational detail to matter: capacity is enforced when attendees joi
 
 ### Before rollout
 - List the organisers who ran events above 3,000 attendees in the past year and the peak concurrent attendance of each event.
-- Check when each pre-April 2026 Teams Premium term ends, since 100,000-attendee events stop for those organisers at expiry.
+- Check when each pre-April 2026 Teams Premium term ends, since events with engagement features above 3,000 attendees then require an appropriately sized Attendee Capacity Pack.
 - Decide pack sizes per organiser, remembering each organiser holds one pack and the pack replaces the 3,000 base limit.
 - Agree which Global Administrators will handle pack requests, as Teams Administrators have read-only access.
 
 ### At rollout
-- Assign packs in Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users.
+- Assign packs in Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > Attendee pack.
 - Brief organisers that the attendee limit counts people in the event at the same time.
 
 ### After rollout
 - Review the event inventory before removing or reassigning a pack, and act on the affected-events warning.
-- Check pack use on the Usage reports tab of the Teams Events page and reassign packs that sit idle.
+- Reassign packs that sit idle.
 - Watch the number of concurrent events against the 50-event organisation limit around company-wide announcements.
 
 ## Governance controls
@@ -165,17 +181,16 @@ Expect the operational detail to matter: capacity is enforced when attendees joi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which organisers hold an attendee pack, and of what size</strong><br><small>User</small><br><small class="controls__note">Global Administrator required; Teams Administrator is read-only. One pack per organiser; assigning another replaces it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Add-on Licenses › Teams Events › Licenses › Assign to new users › Assign Add-on licenses › Attendee pack <a href="https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Removal of an attendee pack from an organiser</strong><br><small>User</small><br><small class="controls__note">The pack returns to inventory. Upcoming events may no longer run at their scheduled capacity; Teams warns the admin and emails the organiser.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Add-on Licenses › Teams Events › Licenses › organizer › Remove <a href="https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which organisers hold an attendee pack, and of what size</strong><br><small>User</small><br><small class="controls__note">Admin center: Global Administrator required; Teams Administrator is read-only. One pack per organiser; assigning another replaces it. Graph: addLicenses identifies the purchased licence by skuId.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Add-on Licenses › Teams Events › Licenses › Assign to new users › Assign Add-on licenses › Attendee pack <a href="https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Removal of an attendee pack from an organiser</strong><br><small>User</small><br><small class="controls__note">The pack returns to inventory. Upcoming events may no longer run at their scheduled capacity; Teams warns the admin and emails the organiser. Graph: removeLicenses is the collection of skuIds to remove.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Add-on Licenses › Teams Events › Licenses › organizer › Remove <a href="https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Packs are managed on the Teams Events page under Add-on Licenses in the Teams admin center; Microsoft Learn documents this page as the place to view inventory, assign, change, remove and monitor packs. The page requires the Global Administrator role; Teams Administrators have read-only access. Microsoft Learn documents no PowerShell or Microsoft Graph method for assigning attendee packs at the time of writing (December 2026), and the Teams add-on SKU list used for licence assignment by PowerShell does not include them.
+Packs are managed on the Teams Events page under Add-on Licenses in the Teams admin center; Microsoft Learn documents this page as the place to view inventory, assign, change, remove and monitor packs. The page requires the Global Administrator role; Teams Administrators have read-only access. Microsoft documents general Teams add-on licence assignment through Microsoft Graph PowerShell; the pack management page documents the Teams admin center workflow.
 
 ## Open questions
 
 - What does each pack size cost, and is it sold monthly or annually? Watch the Microsoft 365 admin center purchase page.
-- Will Microsoft publish a PowerShell or Microsoft Graph method to assign packs at scale? Watch the Manage Attendee Capacity Pack page.
 - Why does the roadmap record list only Worldwide while the Learn page lists GCC, GCC High and DoD? Watch Message center for government cloud notices.
 - Can a pack be assigned to a group rather than to individual organisers? Watch the Manage Attendee Capacity Pack page.
 
@@ -185,13 +200,8 @@ cost: Medium. Attendee Capacity Packs are add-on licences bought per pack size a
 impact: Medium. Event organisers who run town halls or webinars above 3,000 attendees, and their audiences, notice; other users do not.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls: automation absence; Open questions: automation / absence: Microsoft documents no PowerShell or Microsoft Graph method for assigning attendee packs. | Found: This article describes how to assign add-on licenses to individual users and large sets of users in bulk. ... You can use the Microsoft 365 admin center or PowerShell to assign licenses to users in your organization. | Fix: The Teams add-on catalogue explicitly includes Attendee Capacity Pack and links to this general assignment guidance: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing. Replace controls[0].api with the general Graph call POST /v1.0/users/{id}/assignLicense, docs https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0, and note that addLicenses identifies the purchased licence by skuId. Replace the prose absence with 'Microsoft documents general Teams add-on licence assignment through Microsoft Graph PowerShell; the pack management page documents the Teams admin center workflow.' Remove the open question asking whether any assignment method exists; do not invent a pack SKU identifier. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses
-- [contradicted, blocker] controls[1].api / absence: Microsoft documents no automation method to remove an attendee-pack licence assignment. | Found: Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to. ... removeLicenses ... A collection of skuIds that identify the licenses to remove. | Fix: Replace controls[1].api with the general Graph call POST /v1.0/users/{id}/assignLicense and docs https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0. In the note, name removeLicenses as the request-body collection of licence skuIds to remove. The Teams add-on catalogue places Attendee Capacity Pack in the class covered by general add-on licence management; cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing as well. Do not invent a pack SKU identifier. | Source: https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0
-- [contradicted, blocker] Governance guidance: Before rollout, Teams Premium expiry bullet / licensing: 100,000-attendee events stop for organisers when their pre-April 2026 Teams Premium term expires. | Found: After April 1, 2026, when your Teams Premium term expires, events with capabilities to engage with audiences that have more than 3,000 attendees require an attendee pack sized to the desired attendee capacity. | Fix: Replace the checklist bullet with 'Check when each pre-April 2026 Teams Premium term ends, since events with engagement features above 3,000 attendees then require an appropriately sized Attendee Capacity Pack.' Expiry changes the entitlement; it does not stop 100,000-attendee events where a suitable pack is assigned. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout / admin-path: The checklist directs assignment through Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users. | Found: In the Teams admin center, go to Add-on Licenses > Teams Events. ... On the Licenses tab, select Assign to new users to get started. ... In the Assign Add-on licenses pane: | Fix: Complete this shortened checklist path as 'Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > Attendee pack', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
-- [contradicted, minor] Governance guidance: After rollout, Usage reports bullet / consistency: Every control the governance checklist tells readers to check is represented in the controls table. | Found: Check pack use on the Usage reports tab of the Teams Events page and reassign packs that sit idle. ... Controls: Which organisers hold an attendee pack, and of what size; Removal of an attendee pack from an organiser. | Fix: Remove 'Check pack use on the Usage reports tab of the Teams Events page and' from that checklist bullet, leaving 'Reassign packs that sit idle.' The Usage reports monitoring control has no table row; do not add a row as part of this correction.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to review event inventory is represented in the controls table. | Found: Checklist: "Review the event inventory before removing or reassigning a pack". The controls table has only "Which organisers hold an attendee pack, and of what size" and "Removal of an attendee pack from an organiser". | Fix: Replace the checklist bullet with "Act on the affected-events warning before confirming removal or reassignment of a pack." The event-inventory review instruction has no matching control row.
 -->

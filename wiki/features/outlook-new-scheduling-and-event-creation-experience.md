@@ -40,6 +40,9 @@ sources:
   - title: "Understand licensing in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options"
     kind: "learn"
+  - title: "Microsoft Copilot"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
+    kind: "learn"
   - title: "Whether a room's booking requests go to delegates for approval instead of being accepted automatically (Exchange admin center)"
     url: "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes"
     kind: "learn"
@@ -50,7 +53,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
-related: ["m365-copilot-scheduling-with-copilot-532735","m365-copilot-copilot-chat-in-outlook-expands-to-reason-over-inbox-calendar-and-ente-531910","licensing"]
+related: ["m365-copilot-scheduling-with-copilot-532735","licensing"]
 controls:
   - governs: "Tenant or user switch for the new scheduling and event creation experience"
     scope: "tenant"
@@ -70,7 +73,7 @@ controls:
       docs: "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes"
     api:
       kind: "powershell"
-      call: "Set-CalendarProcessing -Identity <room mailbox> -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users or groups>"
+      call: "Set-CalendarProcessing -Identity <room mailbox> -AutomateProcessing AutoAccept -ForwardRequestsToDelegates $true -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users or groups>"
       docs: "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes"
     note: "Per room mailbox. Microsoft says rooms that require approval are not considered as Copilot rebooking substitutes."
   - governs: "Which users hold a Microsoft 365 Copilot licence"
@@ -86,7 +89,7 @@ controls:
     note: "Required for Copilot room rebooking; governs access to the licensed Copilot room-rebooking capability. The licence for this item's Copilot capabilities is not yet published."
 confidence: "low"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-12"
 roadmapModified: "2026-12-02T23:58:27"
 changes:
   - date: "2026-12-03"
@@ -99,19 +102,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Corrected the delegate approval command to add -AutomateProcessing AutoAccept and -ForwardRequestsToDelegates $true, and cited the Microsoft 365 Copilot service description for the add-on licence."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-11"
-  version: 2
+  status: "verified"
+  date: "2026-12-12"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "b425ec646e4f5c122aa1383ffc7f5007"
+  contradicted: 0
+  attempts: 0
+  hash: "727976526d728e6873a70de6cecb9eb6"
 ---
 
 ## What's changing
@@ -180,12 +187,12 @@ New Outlook for Windows requires a plan that includes desktop Microsoft 365 apps
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or user switch for the new scheduling and event creation experience</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this experience at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Organisation-wide switch for Copilot room rebooking</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft states there is no separate organisation-wide admin control. Organisers can turn off Rebook declined rooms per meeting in the event form.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a room's booking requests go to delegates for approval instead of being accepted automatically</strong><br><small class="controls__note">Per room mailbox. Microsoft says rooms that require approval are not considered as Copilot rebooking substitutes.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Resources › room mailbox › Booking › Booking delegate settings › Manage delegate settings › Select delegates who can accept or decline booking requests <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing -Identity &lt;room mailbox&gt; -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates &lt;users or groups&gt;</code> <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a room's booking requests go to delegates for approval instead of being accepted automatically</strong><br><small class="controls__note">Per room mailbox. Microsoft says rooms that require approval are not considered as Copilot rebooking substitutes.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Resources › room mailbox › Booking › Booking delegate settings › Manage delegate settings › Select delegates who can accept or decline booking requests <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing -Identity &lt;room mailbox&gt; -AutomateProcessing AutoAccept -ForwardRequestsToDelegates $true -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates &lt;users or groups&gt;</code> <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence</strong><br><small>User</small><br><small class="controls__note">Required for Copilot room rebooking; governs access to the licensed Copilot room-rebooking capability. The licence for this item's Copilot capabilities is not yet published.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no admin setting for the new scheduling and event creation experience itself at the time of writing (December 2026). The room booking and licence rows are existing controls: booking policies decide which rooms accept a request from anyone, and the licence row assigns or removes the Microsoft 365 Copilot add-on; it is not a switch for this event form. Booking policy changes need the Exchange permissions listed under "Recipients" in Feature permissions in Exchange Online; licence changes need at least the License or User Administrator role.
+Microsoft Learn documents no admin setting for the new scheduling and event creation experience itself at the time of writing (December 2026). The room booking and licence rows are existing controls: booking policies decide which rooms accept a request from anyone, and the licence row assigns or removes the [Microsoft 365 Copilot add-on](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot); it is not a switch for this event form. Booking policy changes need the Exchange permissions listed under "Recipients" in Feature permissions in Exchange Online; licence changes need at least the License or User Administrator role.
 
 ## Open questions
 
@@ -198,12 +205,4 @@ Microsoft Learn documents no admin setting for the new scheduling and event crea
 risk: Low. The change redesigns a form users already have; Microsoft has not described what the new Copilot capabilities do, and the documented Copilot room rebooking in the same clients follows each room's booking policy.
 cost: Low. The known cost is user communication and helpdesk time. Which licence the Copilot capabilities need is not yet published; the related room rebooking requires a Microsoft 365 Copilot licence.
 impact: High. The roadmap names scheduling and event creation in both the Outlook and Teams calendars, suggesting broad user-facing impact; Microsoft has not stated exactly who receives the experience or what happens on arrival.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls table / command: Set-CalendarProcessing -Identity <room mailbox> -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users or groups> configures requests to go to delegates for approval instead of automatic acceptance. | Found: Delegate Approval: Users can request meetings, but a delegate needs to approve the requests. - AutomateProcessing: AutoAccept - ForwardRequestsToDelegates: True - AllBookInPolicy: False - AllRequestInPolicy: True - ResourceDelegates: {users or groups} | Fix: Replace the call in the front matter and rendered table with 'Set-CalendarProcessing -Identity <room mailbox> -AutomateProcessing AutoAccept -ForwardRequestsToDelegates $true -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users or groups>'. Microsoft's cited appendix identifies AutoAccept and forwarding as required settings for delegate approval; the current call leaves both unchanged, so previously disabled forwarding or calendar processing can prevent requests reaching delegates. Keep the existing docs URL: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / licensing: Microsoft 365 Copilot is an add-on licence. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot to sources and cite it for 'Microsoft 365 Copilot add-on'. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

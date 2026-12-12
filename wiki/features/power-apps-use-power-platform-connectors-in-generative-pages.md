@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "January CY2027"
 previewDate: "September CY2026"
 risk: "medium"
 cost: "low"
@@ -46,6 +46,9 @@ sources:
   - title: "Data policies"
     url: "https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention"
     kind: "learn"
+  - title: "Manage data policies"
+    url: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
+    kind: "learn"
   - title: "Connector endpoint filtering (preview)"
     url: "https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering"
     kind: "learn"
@@ -68,8 +71,8 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Data and privacy > Data policy > New Policy > Prebuilt connectors"
-      docs: "https://learn.microsoft.com/power-platform/admin/connector-action-control"
+      path: "Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block"
+      docs: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
     api:
       kind: "powershell"
       call: "New-DlpPolicy -NewPolicy $NewPolicy"
@@ -103,8 +106,8 @@ controls:
     api: null
 confidence: "high"
 created: "2026-11-14"
-updated: "2026-12-03"
-roadmapModified: "2026-10-23T21:59:27"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-14"
     note: "New briefing from roadmap item 576283 with Learn connector guidance."
@@ -134,19 +137,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
-version: 6
+  - date: "2026-12-12"
+    note: "Roadmap general availability target moved from December CY2026 to January CY2027; data policy admin path now ends at the connector's Block action, sourced to Manage data policies."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
-  version: 6
+  date: "2026-12-12"
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "9aa99ce5e6ba2a156fa995711cffb7dc"
+  hash: "c97cdf3453796bac4e33fb8d065659b5"
 ---
 
 ## What's changing
@@ -155,7 +162,7 @@ Makers can bring data from Power Platform connectors into generative pages. Afte
 
 Learn describes this in the designer under Add data > Connectors, and says the page designer and the generative pages AI plugin, used from tools such as GitHub Copilot CLI, can both incorporate connector data. Learn currently labels connector use as preview.
 
-The roadmap lists a preview target of September CY2026 and a general availability target of December CY2026, for Worldwide, GCC and GCC High, version Gen page v302, for admins or makers.
+The roadmap lists a preview target of September CY2026 and a general availability target of January CY2027, for Worldwide, GCC and GCC High, version Gen page v302, for admins or makers.
 
 ## Why it matters
 
@@ -185,7 +192,7 @@ Review and piloting take maker and admin time. Optional additional AI models in 
 
 ## Scope
 
-Makers of model-driven apps. Clouds: Worldwide, GCC and GCC High. The roadmap gives a preview target of September CY2026 and a general availability target of December CY2026; Learn currently documents connector support as preview.
+Makers of model-driven apps. Clouds: Worldwide, GCC and GCC High. The roadmap gives a preview target of September CY2026 and a general availability target of January CY2027; Learn currently documents connector support as preview.
 
 ## Governance guidance
 
@@ -208,7 +215,7 @@ Makers of model-driven apps. Clouds: Worldwide, GCC and GCC High. The roadmap gi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which connectors may be used in an environment</strong><br><small>Environment</small><br><small class="controls__note">Platform data policies can disable connections whose connectors are blocked; resources using inactive connections fail at runtime. The feature-specific enforcement sequence is not described.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Data policy › New Policy › Prebuilt connectors <a href="https://learn.microsoft.com/power-platform/admin/connector-action-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpPolicy -NewPolicy $NewPolicy</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which connectors may be used in an environment</strong><br><small>Environment</small><br><small class="controls__note">Platform data policies can disable connections whose connectors are blocked; resources using inactive connections fail at runtime. The feature-specific enforcement sequence is not described.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Data policy › New Policy › Prebuilt connectors › connector › Block <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpPolicy -NewPolicy $NewPolicy</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Endpoint filtering for supported prebuilt connectors (preview)</strong><br><small>Environment</small><br><small class="controls__note">Preview platform control for supported connectors and static endpoints selected at design time; rules do not apply to environment variables, custom inputs or dynamically bound runtime endpoints.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Data policy › policy › Edit policy › Prebuilt Connectors › connector › Configure connector › Connector endpoints <a href="https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-PowerAppDlpPolicyConnectorConfigurations -TenantId $TenantId -PolicyName $PolicyName -NewDlpPolicyConnectorConfigurations $ConnectorConfigurations</code> <a href="https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering#powershell-support-for-endpoint-filtering" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Connection reference the page uses</strong><br><small>Maker</small><br><small class="controls__note">Updates an existing connection reference; the request body sets connectionid, the Id of the connection in API hub. Default Solution comes from the generative pages prerequisites.</small></td><td data-label="Admin UI"><strong>Power Apps (maker)</strong><br>Solutions › solution › New › More › Connection Reference <a href="https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH [organization URI]/api/data/v9.2/connectionreferences(&lt;connectionreferenceid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/connectionreference?view=dataverse-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch specific to connectors in generative pages</strong><br><small>Environment</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -234,8 +241,10 @@ cost: Low. Connector adoption needs maker and admin time for review and piloting
 impact: Medium. Makers gain new data sources and app users see data from outside Dataverse.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Security > Data and privacy > Data policy > New Policy > Prebuilt connectors reaches connector-policy configuration. | Found: select Security ... select Data and privacy ... select Data policy ... select New Policy ... In the Prebuilt connectors section, select a Blockable connector | Fix: Extend controls[0].ui.path and its rendered copy to 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block' for a blockable connector. Set its docs to https://learn.microsoft.com/power-platform/admin/prevent-data-loss and add that source; it documents connector assignment and the Block action. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] controls[0].ui; Governance controls / admin-path: The connector-blocking UI route is Power Platform admin center > Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block. | Found: In the Security pane, under Settings, select Data and privacy. ... select the Data policy section. Select + New Policy. ... For connectors like SharePoint that aren't blockable, the Block action isn't available | Fix: Use 'Security > Settings > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block' in controls[0].ui.path and the rendered table. The omitted Settings label is a heading, not a required selection. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[0].api; Governance controls / command: New-DlpPolicy -NewPolicy $NewPolicy creates a data policy using its policy-definition object, including connector classifications. | Found: Creates a new DLP policy in the tenant by using the NewPolicy DLPPolicyDefinition object. ... New-DlpPolicy -NewPolicy $NewPolicy | Fix: Add https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk to sources: it documents creating policies that classify connectors into Business, Non-business and Blocked groups. Keep the existing call. | Source: https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest
+- [supported, minor] controls[1].ui; Governance controls / admin-path: The endpoint-filtering route is Power Platform admin center > Security > Data and privacy > Data policy > policy > Edit policy > Prebuilt Connectors > connector > Configure connector > Connector endpoints. | Found: The Endpoint configurable column on the Prebuilt Connectors page in Data Policies ... right-clicking and then selecting Configure connector > Connector endpoints. | Fix: Use 'Security > Settings > Data and privacy > Data policy > policy > Edit policy > Prebuilt Connectors > connector > Configure connector > Connector endpoints' in controls[1].ui.path and the rendered table. The already-cited Manage data policies page supplies the navigation and Edit Policy steps. | Source: https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering
 -->

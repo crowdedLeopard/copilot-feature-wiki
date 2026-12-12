@@ -31,7 +31,7 @@ sources:
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
-  - title: "License options for Microsoft Copilot"
+  - title: "What you need to use Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing"
     kind: "learn"
   - title: "Data, Privacy, and Security for Microsoft Copilot"
@@ -56,13 +56,13 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     api:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "Content contains > Sensitivity labels condition. Covers supported file items and emails sent on or after January 1, 2025; not calendar invites or files uploaded into prompts. Excluded items still appear in citations."
+    note: "Your tenant must have an E5 licence to configure this condition. Covers supported file items and emails sent on or after January 1, 2025; not calendar invites or files uploaded into prompts. Excluded items still appear in citations."
   - governs: "Whether Copilot features, citations included, are available in Word on Windows"
     scope: "user"
     ui:
@@ -81,7 +81,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-12"
 roadmapModified: "2026-07-28T22:43:45"
 changes:
   - date: "2026-12-03"
@@ -96,19 +96,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Corrected: added the E5 tenant licence the DLP sensitivity-label condition needs to the control note and rollout step, extended the Purview path to that condition, and removed the eligible-plans sentence from licensing."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-11"
-  version: 2
+  status: "verified"
+  date: "2026-12-12"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "e95997ca192ab668115106649e15161b"
+  contradicted: 0
+  attempts: 0
+  hash: "2bc6bac8b9e87003ef57982d2607b0b1"
 ---
 
 ## What's changing
@@ -142,7 +146,7 @@ The administrator's interest is in what a citation can reveal. A Purview DLP rul
 
 ## Cost and licensing
 
-**Licence.** The Microsoft Copilot overview on Microsoft Learn says users without the Microsoft 365 Copilot add-on licence "can use Copilot in Word" (Microsoft 365 Copilot (Basic)), with drafting listed among their in-app features, and that add-on holders get "the full experience of Copilot in Word". The same page says Basic users cannot use organisational data through Microsoft Graph when interacting with Copilot Chat; they can upload content with their prompt, work with open content in Teams and Outlook, or use a pay-as-you-go agent that has access to organisational data. Microsoft has not published which of these levels includes citations from referenced sources. The eligible base plans for the add-on are listed on the License options for Microsoft Copilot page.
+**Licence.** The Microsoft Copilot overview on Microsoft Learn says users without the Microsoft 365 Copilot add-on licence "can use Copilot in Word" (Microsoft 365 Copilot (Basic)), with drafting listed among their in-app features, and that add-on holders get "the full experience of Copilot in Word". The same page says Basic users cannot use organisational data through Microsoft Graph when interacting with Copilot Chat; they can upload content with their prompt, work with open content in Teams and Outlook, or use a pay-as-you-go agent that has access to organisational data. Microsoft has not published which of these levels includes citations from referenced sources.
 
 **Meter.** No meter is documented for this feature at the time of writing (December 2026).
 
@@ -162,7 +166,7 @@ The administrator's interest is in what a citation can reveal. A Purview DLP rul
 - Decide which sensitivity labels, if any, should keep items out of Copilot processing, bearing in mind that excluded items still appear in citations.
 
 ### At rollout
-- Create the DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location in the Microsoft Purview portal if you decided to exclude labelled items, and run it in simulation mode first.
+- Create the DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location in the Microsoft Purview portal if you decided to exclude labelled items, and run it in simulation mode first. Your tenant must have an E5 licence to configure the Content contains > Sensitivity labels control for that location.
 - Allow up to four hours for a DLP policy change to reach Copilot experiences before testing it in Word.
 - Test in Word on Windows how a citation to an excluded item appears in a drafted document.
 
@@ -177,7 +181,7 @@ The administrator's interest is in what a citation can reveal. A Purview DLP rul
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which sensitivity-labelled files and emails Copilot may process</strong><br><small>User</small><br><small class="controls__note">Content contains &gt; Sensitivity labels condition. Covers supported file items and emails sent on or after January 1, 2025; not calendar invites or files uploaded into prompts. Excluded items still appear in citations.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which sensitivity-labelled files and emails Copilot may process</strong><br><small>User</small><br><small class="controls__note">Your tenant must have an E5 licence to configure this condition. Covers supported file items and emails sent on or after January 1, 2025; not calendar invites or files uploaded into prompts. Excluded items still appear in citations.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › rule › Content contains › Sensitivity labels <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot features, citations included, are available in Word on Windows</strong><br><small>User</small><br><small class="controls__note">Also settable through Cloud Policy. Turning it off removes all Copilot features in Excel, OneNote, Outlook, PowerPoint and Word, not citations alone.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry setting UserContentDisabled = 2 (Disabled)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for citations in Copilot-drafted Word content</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -195,13 +199,4 @@ Microsoft Learn documents no setting that turns citations in drafted content on 
 risk: Low. Citations point to sources the user already chose to reference; Microsoft describes no new data access, and Purview DLP and the connected-experiences policy still govern what Copilot in Word can process.
 cost: Low. Microsoft publishes no separate licence or meter for citations; they come with Copilot in Word, and the cost the sources show is user guidance and support time. Which Copilot tier includes them is not yet published.
 impact: Medium. Word users on Windows who draft with Copilot from referenced sources see citations in the generated text; other users see no change.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout; controls[0].note / licensing: Administrators are told to create the DLP policy if they decide to exclude labelled items, without the required E5 tenant-license qualification. | Found: Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location: - **Content contains** > **Sensitivity labels**, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Add 'Your tenant must have an E5 license to configure the Content contains > Sensitivity labels control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' to controls[0].note and qualify the At rollout instruction with that requirement. Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. This qualifies the optional DLP control, not the citation feature's own entitlement. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview route reaches the Copilot DLP policy location through Custom > Custom policy. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: Extend the route, which stops before the label condition, to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The cited page documents adding a rule and this condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] Cost and licensing: Licence; sources: License options for Microsoft Copilot / licensing: The License options for Microsoft Copilot page lists eligible base plans for the add-on. | Found: The following plans are eligible prerequisite licenses for Microsoft Copilot. ### Commercial | License family | Eligible plans| | Fix: Remove the final sentence of the Licence paragraph about the eligible base-plan list and rename this source 'What you need to use Microsoft Copilot'. The search excerpt still lists plans, but fresh fetches of both licensing URLs show the renamed article without the list and state: 'You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription.' | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
 -->

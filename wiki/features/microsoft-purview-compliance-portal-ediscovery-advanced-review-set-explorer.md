@@ -4,12 +4,12 @@ slug: "microsoft-purview-compliance-portal-ediscovery-advanced-review-set-explor
 roadmapId: 484086
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "A KQL query tab in eDiscovery (Premium) review sets, on by default per MC1221453 and documented as a preview; general availability has moved to July 2027. Admins brief reviewers and check who holds review access."
+summary: "A KQL query tab in eDiscovery (Premium) review sets, on by default per MC1221453 and documented as a preview. General availability: July 2027 per the notice, December CY2027 per the roadmap. Admins brief reviewers and check who holds review access."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "December CY2027"
 previewDate: "February CY2026"
 risk: "low"
 cost: "low"
@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 484086"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=484086"
     kind: "roadmap"
+  - title: "MC1221453: (Updated) Microsoft Purview | eDiscovery – Advanced review set explorer"
+    url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1221453"
+    kind: "message-center"
   - title: "Search content in a review set with the Advanced review set explorer (preview)"
     url: "https://learn.microsoft.com/purview/edisc-review-set-explorer"
     kind: "learn"
@@ -40,18 +43,21 @@ sources:
   - title: "Configure general settings in eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc-settings-general"
     kind: "learn"
+  - title: "Learn about review set settings in eDiscovery cases"
+    url: "https://learn.microsoft.com/purview/edisc-settings-review-sets"
+    kind: "learn"
+  - title: "Use the Microsoft Purview eDiscovery API"
+    url: "https://learn.microsoft.com/graph/api/resources/security-ediscovery-apioverview?view=graph-rest-1.0"
+    kind: "learn"
   - title: "Search for eDiscovery activities in the audit log"
     url: "https://learn.microsoft.com/purview/edisc-ref-audit-log"
     kind: "learn"
   - title: "Audit log activities"
     url: "https://learn.microsoft.com/purview/audit-log-activities"
     kind: "learn"
-  - title: "Search the audit log"
-    url: "https://learn.microsoft.com/purview/audit-search"
+  - title: "Get started with auditing solutions"
+    url: "https://learn.microsoft.com/purview/audit-get-started"
     kind: "learn"
-  - title: "MC1221453: (Updated) Microsoft Purview | eDiscovery – Advanced review set explorer"
-    url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1221453"
-    kind: "message-center"
   - title: "Whether a case uses premium eDiscovery features, including review set KQL queries (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0"
     kind: "learn"
@@ -91,6 +97,11 @@ controls:
       docs: "https://learn.microsoft.com/purview/edisc-settings-general"
     api: null
     note: "eDiscovery Administrators only. Affects new cases only; not available for organisations with a Microsoft 365 Enterprise E3 subscription."
+  - governs: "Tenant or case switch for the Advanced review set explorer on its own"
+    scope: "tenant"
+    ui: null
+    api: null
+    note: "MC1221453 says the feature is enabled by default. Today's alternatives are the role groups and the case's premium setting above."
   - governs: "Searching eDiscovery review activity in the audit log"
     scope: "tenant"
     ui:
@@ -104,8 +115,8 @@ controls:
     note: "Records review activities in eDiscovery cases; no activity is named for explorer queries at the time of writing (December 2026)."
 confidence: "high"
 created: "2026-11-19"
-updated: "2026-12-11"
-roadmapModified: "2026-08-14T21:56:10"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-19"
     note: "First briefing: Learn documents the explorer as a preview; MC1221453 moved general availability to late December 2026."
@@ -121,19 +132,23 @@ changes:
     note: "MC1221453 now puts general availability in July 2027 (was late December 2026); added the premium eDiscovery licensing from Learn's feature table and the case and tenant eDiscovery (Premium) settings."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
-version: 3
+  - date: "2026-12-12"
+    note: "The roadmap now targets general availability for December CY2027, later than MC1221453's July 2027; added a row showing no explorer-only switch is documented."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
+version: 4
 verification:
   status: "verified"
-  date: "2026-12-11"
-  version: 3
+  date: "2026-12-12"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 97
+  confirmed: 97
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "813b375a1d5df22454c123942bf7fdf2"
+  hash: "ceaec3a9db383054d24ea8014df73f21"
 ---
 
 ## What's changing
@@ -142,13 +157,13 @@ The Advanced review set explorer adds a Kusto Query Language (KQL) query tab to 
 
 Microsoft Learn documents the feature as a preview. In the Microsoft Purview portal it opens from eDiscovery > Cases > case > Review sets > review set > **Advanced review set explorer (preview)**. Learn says queries are read-only and run against the review set's indexed items, that a query returning more than 10,000 results returns only the first 10,000, and that the explorer doesn't support all Kusto operators and properties. Older review sets may lack some properties and return a column-not-found error; Learn's fix is to create a new review set and use the **Add to review set** process.
 
-The roadmap record shows status In development, a preview date of February CY2026 and a general availability target of December CY2026, for Worldwide (Standard Multi-Tenant) on the web. MC1221453, updated on 11 December 2026, gives a later date: public preview rollout in February 2026 for Worldwide excluding government clouds, and general availability for Worldwide, GCC, GCC High and DoD starting in early July 2027 and expected to complete in late July 2027 (previously late December 2026). The roadmap record lists only the Worldwide cloud and still shows December CY2026. The notice sets no act-by date.
+The roadmap record shows status In development, a preview date of February CY2026 and a general availability target of December CY2027, for Worldwide (Standard Multi-Tenant) on the web. MC1221453, updated on 11 December 2026, gives a different date: public preview rollout in February 2026 for Worldwide excluding government clouds, and general availability for Worldwide, GCC, GCC High and DoD starting in early July 2027 and expected to complete in late July 2027 (previously late December 2026). The two sources disagree on the general availability date, and the roadmap record lists only the Worldwide cloud. The notice sets no act-by date.
 
 ## Why it matters
 
 MC1221453 says the feature is enabled by default and that users with eDiscovery review permissions can run KQL queries. If nobody acts, reviewers find a new tab in their review sets; the notice names no admin setting for the explorer itself, so the work is communication and a check of who holds review access.
 
-KQL makes it easy to build derived views of case data: Learn's own sample query lists the external recipient addresses on each item. Expect questions about KQL training and about how query results are quoted in legal work, because results reflect the review set's current state and change as data is added. The move of general availability to July 2027 gives time to prepare, but the preview tab is already documented on Learn.
+KQL makes it easy to build derived views of case data: Learn's own sample query lists the external recipient addresses on each item. Expect questions about KQL training and about how query results are quoted in legal work, because results reflect the review set's current state and change as data is added. General availability is months away on either source's date, but the preview tab is already documented on Learn.
 
 ## Risk assessment
 
@@ -180,7 +195,7 @@ MC1221453 says organisations using Microsoft Purview eDiscovery (Premium) are af
 
 - **Platform:** web, in the Microsoft Purview portal.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant). MC1221453 excludes government clouds from the public preview and names Worldwide, GCC, GCC High and DoD for general availability.
-- **Rollout:** public preview in February 2026; general availability early to late July 2027 per MC1221453, against the roadmap's December CY2026 target.
+- **Rollout:** public preview in February 2026; general availability early to late July 2027 per MC1221453, against the roadmap's December CY2027 target.
 - **Premium cases:** Learn lists the explorer's queries as a premium eDiscovery feature. Case settings show whether premium features are on for a case, and Learn says they are enabled by default for tenants with premium feature access.
 
 ## Governance guidance
@@ -196,9 +211,9 @@ MC1221453 says organisations using Microsoft Purview eDiscovery (Premium) are af
 - Brief reviewers on the 10,000-result cut-off, the unsupported operators and the fact that results change as data is added.
 
 ### After rollout
-- Search the audit log for eDiscovery review set activities to see what reviewer activity is recorded (fourth row).
+- Search the audit log for eDiscovery review set activities to see what reviewer activity is recorded (fifth row).
 - Recreate older review sets that return column-not-found errors, using **Add to review set** as Learn describes.
-- Recheck MC1221453 and the Learn page for the general availability date and the preview label.
+- Recheck MC1221453, the roadmap item and the Learn page for the general availability date and the preview label.
 
 ## Governance controls
 
@@ -210,11 +225,12 @@ MC1221453 says organisations using Microsoft Purview eDiscovery (Premium) are af
 <tr><td data-label="Control"><strong>Who can open review sets, and so the explorer, through the eDiscovery Manager role group</strong><br><small>User</small><br><small class="controls__note">The Review role lets users access review sets; the Reviewer role group also holds it. The cmdlet takes a mail-enabled security group.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Role groups › Role groups for Microsoft Purview solutions › eDiscovery Manager › Edit › Manage eDiscovery Manager › Choose users <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember &quot;eDiscoveryManager&quot; -Member &lt;name of security group&gt;</code> <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a case uses premium eDiscovery features, including review set KQL queries</strong><br><small class="controls__note">Per case. The request body sets caseType (standard or premium). Not an explorer-only switch: it covers every premium feature, review sets included.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>eDiscovery › Cases › case › Case settings › Premium features › eDiscovery (Premium) <a href="https://learn.microsoft.com/purview/edisc-settings-cases" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/settings</code> <a href="https://learn.microsoft.com/graph/api/security-ediscoverycasesettings-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Default licence level (premium or standard) for new eDiscovery cases</strong><br><small>Tenant</small><br><small class="controls__note">eDiscovery Administrators only. Affects new cases only; not available for organisations with a Microsoft 365 Enterprise E3 subscription.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>eDiscovery › Settings › eDiscovery › General › eDiscovery (Premium) <a href="https://learn.microsoft.com/purview/edisc-settings-general" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Tenant or case switch for the Advanced review set explorer on its own</strong><br><small>Tenant</small><br><small class="controls__note">MC1221453 says the feature is enabled by default. Today's alternatives are the role groups and the case's premium setting above.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Searching eDiscovery review activity in the audit log</strong><br><small>Tenant</small><br><small class="controls__note">Records review activities in eDiscovery cases; no activity is named for explorer queries at the time of writing (December 2026).</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search › Activities - friendly names › eDiscovery activities <a href="https://learn.microsoft.com/purview/edisc-ref-audit-log" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -Operations &lt;String[]&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-None of these rows is an explorer-only switch: MC1221453 names no admin setting for the explorer, and Learn's steps to open it need only an account assigned eDiscovery permissions. The role groups decide who can open review sets; the premium setting decides whether a case uses premium features at all, which Learn lists as including review sets and review set KQL queries (preview).
+None of the rows with a path is an explorer-only switch: MC1221453 names no admin setting for the explorer, and Learn's steps to open it need only an account assigned eDiscovery permissions. The case settings Microsoft Graph documents (caseType, ocr, redundancyDetection, reviewSetSettings, topicModeling) include none for the explorer at the time of writing (December 2026). The role groups decide who can open review sets; the premium setting decides whether a case uses premium features at all, which Learn lists as including review sets and review set KQL queries (preview).
 
 Learn says to use a mail-enabled security group with `Add-RoleGroupMember`; Exchange distribution groups and Microsoft 365 Groups aren't supported. Only users assigned to the eDiscovery Administrators role can change the tenant default for premium features; it affects new cases only and isn't available for organisations with a Microsoft 365 Enterprise E3 subscription.
 
@@ -225,7 +241,7 @@ Searching the audit log needs the Audit Logs or View-Only Audit Logs role in the
 - Is a KQL query run in the explorer recorded in the audit log, and under which activity? Watch the Audit log activities page on Microsoft Learn.
 - Will Microsoft add a tenant or case setting that turns the explorer off on its own, given MC1221453 says it is enabled by default? Watch Message center and the Learn page.
 - Can eDiscovery guest users, who get the Reviewer role group permission, open the explorer tab? Watch the eDiscovery guest user settings page.
-- Will the roadmap item move to the July 2027 general availability date in MC1221453 and list GCC, GCC High and DoD?
+- Which general availability date holds: July 2027 in MC1221453 or December CY2027 on the roadmap, and will the roadmap item list GCC, GCC High and DoD?
 - Will the 10,000-result limit and the supported operator list change at general availability? Watch the Learn page.
 
 <!-- rationale
