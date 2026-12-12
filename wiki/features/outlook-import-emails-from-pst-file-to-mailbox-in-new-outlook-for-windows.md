@@ -91,15 +91,17 @@ changes:
     note: "New briefing: .pst email import in new Outlook for Windows for GCC, with the OutlookDataFile policy, policy assignment and primary-account controls."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 51 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 60 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-12"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 49
+  claims: 60
+  confirmed: 58
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -198,12 +200,12 @@ cost: Low. New Outlook needs a plan that includes the desktop Microsoft 365 apps
 impact: Medium. GCC users on new Outlook who keep .pst archives, and the help desk supporting their move from classic Outlook, are the ones who notice; for everyone else it is a new option under Settings > Files.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: This new Outlook import feature moves mail directly from PST files living on either a PC or a file share into Exchange Online. | Found: Searched: 'new Outlook PST import network' and 'new Outlook PST network share'. Opened the cited release notes and Microsoft's Import email, contacts, and calendar instructions. They support local-file import, but do not establish direct file-share import for new Outlook. | Fix: Replace the first sentence of Why it matters with: 'Import moves email from .pst files into the organisation's Exchange Online mailboxes.' Remove 'on a PC or a file share'; no source read establishes the file-share case for this feature.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Users can import the contents of any PST file they can open, including other organisations' archives. | Found: Searched: 'new Outlook import PST Settings Files Import user choose file mailbox restrictions'. Read GCC release notes, OutlookDataFile reference and Microsoft Support's import instructions. These describe selected-item import, not a guarantee for every file that can be opened. | Fix: Replace only the first sentence of the Data exposure bullet with: 'Users can import email from .pst files into their corporate mailbox.' This retains the verified exposure without guaranteeing import compatibility for every openable archive.
+- [unsupported, major] Why it matters / behaviour: This new Outlook feature imports directly from PST files living on a file share into Exchange Online mailboxes. | Found: Searched: new Outlook PST import network share any file open restrictions. Read GCC release notes, control-pst-use and Microsoft's current PST import instructions. None establishes direct file-share import for new Outlook; server/Purview network import is a different mechanism. | Fix: Replace the first sentence of Why it matters with: 'Import moves email from .pst files into the organisation's Exchange Online mailboxes.'
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Users can import the contents of any PST file they can open, including archives exported from other mailboxes or organisations. | Found: Searched: "new Outlook" "import" "any" "PST" restrictions; new Outlook PST import network share any file open restrictions. Read GCC notes, OutlookDataFile and Microsoft's import instructions; they document selected-item import, not compatibility with every openable PST. | Fix: Replace the first sentence of the Data exposure bullet with: 'Users can import email from .pst files into their corporate mailbox.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout / admin-path: The release notes give Settings > Files > Import as the route to import. | Found: You can now import email from PST files in Settings > Files > Import. | Fix: Keep the March release-note quotation, but replace present-tense navigation advice with: 'The March GCC release notes call the route Settings > Files > Import; Microsoft's current import instructions call it Settings > Data files > Import.' Cite https://support.microsoft.com/en-us/office/import-email-contacts-and-calendar-from-an-outlook-pst-file-431a8e9a-f99f-4d5f-ae48-ded54b3440ac, which says 'select Settings, Data files, and then Import.' | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: PST import is initiated by the user rather than occurring autonomously. | Found: Under Choose a destination folder, select the mailbox from the Account list. In the folder list, select the folder where you want the imported items to be placed. Select Import. | Fix: Add https://support.microsoft.com/en-us/office/import-email-contacts-and-calendar-from-an-outlook-pst-file-431a8e9a-f99f-4d5f-ae48-ded54b3440ac to sources to substantiate the user-initiated import procedure. | Source: https://support.microsoft.com/en-us/office/import-email-contacts-and-calendar-from-an-outlook-pst-file-431a8e9a-f99f-4d5f-ae48-ded54b3440ac
+- [supported, minor] What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout / admin-path: The route to import is Settings > Files > Import. | Found: You can now import email from PST files in Settings > Files > Import. | Fix: Keep the March release-note quotation. Replace present-tense navigation advice with: 'The March GCC release notes call the route Settings > Files > Import; Microsoft's current import instructions call it Settings > Data files > Import.' Cite https://support.microsoft.com/en-us/office/import-email-contacts-and-calendar-from-an-outlook-pst-file-431a8e9a-f99f-4d5f-ae48-ded54b3440ac, which says 'In new Outlook, select Settings, Data files, and then Import.' | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: PST import is initiated by the user rather than running autonomously. | Found: Under Choose a destination folder, select the mailbox from the Account list. In the folder list, select the folder where you want the imported items to be placed. Select Import. | Fix: Add https://support.microsoft.com/en-us/office/import-email-contacts-and-calendar-from-an-outlook-pst-file-431a8e9a-f99f-4d5f-ae48-ded54b3440ac to sources to substantiate the user-initiated import procedure. | Source: https://support.microsoft.com/en-us/office/import-email-contacts-and-calendar-from-an-outlook-pst-file-431a8e9a-f99f-4d5f-ae48-ded54b3440ac
 -->

@@ -4,10 +4,10 @@
   "title": "Outlook mobile: users customise the order and placement of actions in the compose toolbar",
   "status": "held",
   "date": "2026-12-12",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,25 +16,25 @@
     "reason": "failed",
     "since": "2026-12-12",
     "reasons": [
-      "1 blocking finding (claim 30)"
+      "2 blocking findings (claims 4, 31)"
     ]
   },
   "counts": {
-    "claims": 30,
-    "confirmed": 29,
-    "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "claims": 39,
+    "confirmed": 37,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 2,
     "major": 0,
     "minor": 0
   },
-  "summary": "Hold: the guidance incorrectly describes the previous compose toolbar as fixed. Microsoft's release notes already documented toolbar customisation on both platforms in 2024; the roadmap facts, app licensing and absence of a documented organisation-wide layout control otherwise check out.",
+  "summary": "Hold: the summary promises no licence changes and the cost rationale promises that updating guidance is the only extra cost, but Microsoft documents the app's licensing rather than those feature-specific guarantees. The roadmap facts, Android release information and absence of a documented organisation-wide toolbar control are supported.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
+      "where": "title; summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The change updates the email compose toolbar so Outlook mobile users can customise the order and placement of actions.",
+      "claim": "Microsoft is updating the toolbar used when composing an email in Outlook mobile.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are updating the toolbar when composing an email so you can customize the order and placement of the actions to suit your needs.",
@@ -43,20 +43,64 @@
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
+      "where": "title; summary; What's changing; Why it matters; Governance guidance",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "Users can customise the order of compose toolbar actions.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "you can customize the order and placement of the actions to suit your needs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
+      "where": "title; summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Users can customise the placement of compose toolbar actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "you can customize the order and placement of the actions to suit your needs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary",
+      "type": "licensing",
+      "claim": "The updated compose toolbar requires no licence changes.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook mobile updated compose actions toolbar license pricing meter charge. Opened Outlook mobile release notes and the Exchange Online Outlook mobile FAQ; the FAQ states app-level eligibility, not a no-licence-change guarantee for this feature.",
+      "severity": "blocker",
+      "fix": "Replace 'No licence or setting changes; administrators only need to update user guidance and brief the service desk.' with 'No feature-specific licence or admin control is documented; update user guidance and brief the service desk.'"
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Why it matters",
+      "type": "absence",
+      "claim": "There is no documented administrator setting that needs changing for the updated toolbar.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile updated compose toolbar customize administrator lock reset app configuration key Exchange PowerShell Graph. Opened the Outlook mobile configuration page and searched its text for toolbar and compose; no toolbar setting was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -64,7 +108,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is December CY2025.",
@@ -75,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap record specifies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -86,18 +130,7 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Android and iOS as the platforms.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
@@ -108,21 +141,87 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Scope; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The Android release notes record compose toolbar customisation in build v5.2547.0.",
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android and iOS.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "- We updated the toolbar to allow users to customize it when composing an email.",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 12,
+      "where": "front matter: defaultState; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "default",
+      "claim": "The toolbar update reaches Outlook mobile users through app updates without administrator enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "If you see a change in the release notes but it isn't available to you yet, please be patient: it will roll out to you eventually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The toolbar is an option inside the Outlook mobile app under the app's existing licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The FAQ requires commercial users to have an Office 365 or Microsoft 365 subscription including the Office desktop applications, subject to its small-screen exceptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The FAQ's small-screen exceptions include Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic and Exchange Online-only licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Those exceptions permit Outlook mobile on devices with integrated screens of 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Android release notes record the compose toolbar customisation update in build v5.2547.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "Build v5.2547.0 ... Android ... We updated the toolbar to allow users to customize it when composing an email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing; Scope",
       "type": "date",
-      "claim": "Build v5.2547.0 is dated December 2, 2025.",
+      "claim": "The release notes date build v5.2547.0 to December 2, 2025.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
       "quote": "## December 2, 2025\n\n*Build v5.2547.0*",
@@ -130,40 +229,40 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The iOS entries from October 29, 2025 through January 8, 2026 list fixes rather than the updated toolbar.",
+      "claim": "The iOS release-note entries from October 29, 2025 through January 8, 2026 describe fixes rather than this toolbar update.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "### iOS\n\n- Various fixes to functionality and performance.",
+      "quote": "January 8, 2026 ... iOS ... Improved startup performance, especially for users connected through mobile management systems. ... December 2, 2025 ... iOS ... Various fixes to functionality and performance.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 20,
       "where": "What's changing; Scope; Governance guidance: At rollout; Open questions",
       "type": "absence",
-      "claim": "The release notes do not identify an iOS build for this roadmap update.",
+      "claim": "The release notes do not identify an iOS build for this updated toolbar release.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook mobile compose toolbar customize release notes v5.2547.0 December 2 2025; read and searched the cited release notes for toolbar and the relevant iOS entries. The 2024 iOS customisation entry does not identify this 2025 roadmap update.",
+      "quote": "Searched: Outlook updated toolbar composing customize; searched the fetched Outlook mobile release notes for toolbar, v5.2547.0 and the 2025-2026 dates. The 2025 update is Android-only; the iOS toolbar customisation entry is an earlier April 2024 change.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 21,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn has no more detailed page describing this updated toolbar.",
+      "claim": "Microsoft Learn has no more detailed feature page for the updated compose toolbar described by this roadmap item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook mobile\" \"compose\" \"toolbar\" \"customize\"; opened the cited release notes and app configuration reference. Results describe the December 2025 update briefly and earlier toolbar versions, not a detailed guide to this update.",
+      "quote": "Searched: Outlook updated toolbar composing customize; Outlook mobile updated compose toolbar customize administrator lock reset app configuration key Exchange PowerShell Graph. Read the release notes and configuration page; results added no detailed page for this update.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Microsoft makes Outlook mobile updates available weekly.",
@@ -174,10 +273,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Rollout",
+      "n": 23,
+      "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "Outlook mobile features can roll out gradually rather than reaching every user immediately.",
+      "claim": "Outlook mobile features can roll out to users over a period of time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
       "quote": "We often roll out features (and sometimes fixes) over a period of time. This allows us to ensure that things are working smoothly before releasing the feature to a wider audience.",
@@ -185,120 +284,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; What's changing; Why it matters; Scope; rationale: impact",
-      "type": "default",
-      "claim": "The updated toolbar reaches Outlook mobile users through app updates without an administrator enabling the feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "If you see a change in the release notes but it isn't available to you yet, please be patient: it will roll out to you eventually.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
-      "type": "record",
-      "claim": "Individual users choose how to arrange their compose actions, so their layouts can differ.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "you can customize the order and placement of the actions to suit your needs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].ui and controls[0].api; Risk assessment; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No organisation-wide UI setting or automation to fix, lock or reset this compose toolbar layout is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook mobile compose toolbar layout lock reset admin setting Intune app configuration Exchange PowerShell Graph; \"Outlook\" \"toolbar\" \"Set-\" \"mobile\". Read cited configuration settings and keys; results show no toolbar layout control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost; summary",
-      "type": "licensing",
-      "claim": "The toolbar is an option inside the already licensed Outlook mobile app, so the licensing model is included.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
-      "type": "licensing",
-      "claim": "The FAQ generally requires commercial users to have an Office 365 or Microsoft 365 subscription including the Office desktop applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
-      "type": "licensing",
-      "claim": "The FAQ permits E1, F1, A1, Business Basic and Exchange Online-only users to use Outlook mobile on integrated screens of 10.1 inches diagonally or less.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to this compose toolbar update.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook mobile customize compose toolbar license pricing meter subscription. Opened the Outlook mobile FAQ and release notes; the FAQ licenses the app and results identify no separate toolbar licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to this compose toolbar update.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook mobile customize compose toolbar license pricing meter subscription. Opened the Outlook mobile FAQ and release notes; neither these pages nor relevant search results name a toolbar meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate charge for this compose toolbar update.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook mobile customize compose toolbar license pricing meter subscription. Opened the Outlook mobile FAQ and release notes; neither these pages nor relevant search results publish a separate toolbar charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes a layout update rather than new compose actions or autonomous operation.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "We are updating the toolbar when composing an email so you can customize the order and placement of the actions to suit your needs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "where": "What's changing; Why it matters; Scope; controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "The roadmap description and the release note for this change describe no new data access.",
+      "claim": "Customising the toolbar is an individual user's choice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
       "quote": "We updated the toolbar to allow users to customize it when composing an email.",
@@ -306,10 +295,21 @@
       "fix": null
     },
     {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The feature description concerns the layout of compose actions and describes no new data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are updating the toolbar when composing an email so you can customize the order and placement of the actions to suit your needs.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 26,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The roadmap description and the release note for this change mention no changes to sign-in, app protection or Conditional Access.",
+      "claim": "Neither this item's description nor its release-note entry describes changes to sign-in, app protection policies or Conditional Access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
       "quote": "We updated the toolbar to allow users to customize it when composing an email.",
@@ -318,51 +318,150 @@
     },
     {
       "n": 27,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Outlook mobile supports app configuration delivered using Intune or other UEM tools.",
+      "where": "Risk assessment: Autonomy & actions; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The item describes placement of compose actions rather than new actions or autonomous app activity.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "Outlook for iOS and Android supports app settings that allow unified endpoint management (UEM) administrators (using tools such as Microsoft Intune) and Microsoft 365 or Office 365 administrators to customize the behavior of the app.",
+      "source": "roadmap record",
+      "quote": "We are updating the toolbar when composing an email so you can customize the order and placement of the actions to suit your needs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Governance controls; controls[0].note",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The documented general app configuration settings and keys include no compose toolbar layout setting.",
+      "claim": "Microsoft publishes no separate licence requirement for this toolbar feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: toolbar and compose throughout the cited Outlook app configuration reference, including General app configuration scenarios and Configuration keys. Suggested replies, Text Predictions and Default Font are listed; no toolbar layout setting is listed.",
+      "quote": "Searched: Outlook mobile updated compose actions toolbar license pricing meter charge. Opened the Outlook mobile FAQ and release notes; the FAQ gives the app's licensing requirement, and neither page names a separate toolbar licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Scope: Roles; Governance controls",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No administrator role is documented as necessary for a user to customise this toolbar.",
+      "claim": "Microsoft publishes no separate meter for this toolbar feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook mobile compose toolbar layout lock reset admin setting Intune app configuration Exchange PowerShell Graph; \"Outlook mobile\" \"compose\" \"toolbar\" \"customize\". Read release notes and configuration reference; no administrative prerequisite was found.",
+      "quote": "Searched: Outlook mobile updated compose actions toolbar license pricing meter charge. Read the returned release-note excerpts and opened the Outlook mobile FAQ and release notes; no feature-specific meter was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The previous Outlook mobile compose toolbar was fixed rather than user-customisable.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "**Compose Toolbar:** The toolbar in Compose now overflows into a drawer (+ icon). Users can rearrange toolbar items to suit their needs.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for this toolbar feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile updated compose actions toolbar license pricing meter charge. Opened the Outlook mobile FAQ and release notes; the FAQ describes app licensing and neither page publishes a separate charge for the toolbar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "rationale: cost",
+      "type": "cost",
+      "claim": "Updating guides and service desk scripts is the only extra cost of this feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook mobile updated compose actions toolbar license pricing meter charge. Opened the Outlook mobile FAQ and release notes; no passage states that this feature has no other extra cost. Absence of a published separate charge does not establish that guarantee.",
       "severity": "blocker",
-      "fix": "Replace 'Remove screenshots of the old fixed toolbar from internal help pages.' with 'Review toolbar screenshots in internal help pages and replace those that no longer match the current app.' The cited release notes already documented customisation for Android in March 2024 and iOS in April 2024."
+      "fix": "Replace 'the only extra cost is updating guides and service desk scripts' with 'plan for time to update guides and service desk scripts; no separate feature price or meter is published'. Keep the low cost rating."
+    },
+    {
+      "n": 32,
+      "where": "Scope: Roles; Governance controls",
+      "type": "absence",
+      "claim": "No administrator role is documented as necessary for users to customise the toolbar.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile updated compose toolbar customize administrator lock reset app configuration key Exchange PowerShell Graph. Read the Outlook mobile configuration page and release notes; the update is user customisation and no administrator prerequisite is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Outlook mobile supports app configuration delivered by Microsoft Intune or another unified endpoint management provider.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "This capability is offered for both enrolled devices via any UEM provider and for devices that aren't enrolled when Outlook for iOS and Android has an Intune App Protection Policy applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Suggested replies is among the documented general app configuration settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Suggested replies | On | By default, Outlook for iOS and Android suggests replies in the quick reply compose window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Text Predictions is among the documented general app configuration settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Text Predictions | On | By default, Outlook for iOS and Android can suggest words and phrases as you compose messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Default Font is among the documented general app configuration settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Default Font | Off | Default font ensures that users have the default font and size that is standard for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].ui and .api; controls[0].note; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no organisation-wide admin UI, app configuration key or automation operation to fix, lock or reset the Outlook mobile compose toolbar layout.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile updated compose toolbar customize administrator lock reset app configuration key Exchange PowerShell Graph; Outlook compose toolbar PowerShell Graph configuration reset lock. Read configuration keys and searched toolbar/compose; no relevant control or call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "This toolbar update is a mobile-user change rather than a desktop Outlook or administrator-interface change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Outlook: Updated Compose Actions in Outlook Mobile\"; \"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "Compose toolbar actions were already present before this update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "March 25, 2024 ... Android ... Compose Toolbar: The toolbar in Compose now overflows into a drawer (+ icon). Users can rearrange toolbar items to suit their needs.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-12T07:51:53.420Z",
+    "at": "2026-12-12T10:49:54.278Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -397,5 +496,12 @@
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-12",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -1,0 +1,508 @@
+{
+  "slug": "outlook-add-custom-sounds-for-mail-notifications-reactions-and-calendar-reminders",
+  "roadmapId": 491019,
+  "title": "Outlook: custom sounds for mail notifications, mail reactions and calendar reminders in new Outlook for Windows",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "1 blocking finding (claim 19)"
+    ]
+  },
+  "counts": {
+    "claims": 37,
+    "confirmed": 36,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "Held because the prose casts reminder-sound governance as undocumented, although Microsoft maps ReminderSoundEnabled to new Outlook and states that $false means no sound plays with the reminder. The roadmap details, personal customization, licensing basis and published PowerShell command are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Custom notification sounds are a feature of new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "Custom sounds for notifications: In your Notification settings, add a custom sound for your mail notifications, mail reactions, and calendar reminders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users can add a custom sound for mail notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "In your Notification settings, add a custom sound for your mail notifications, mail reactions, and calendar reminders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users can add a custom sound for mail reactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "In your Notification settings, add a custom sound for your mail notifications, mail reactions, and calendar reminders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users can add a custom sound for calendar reminders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "In your Notification settings, add a custom sound for your mail notifications, mail reactions, and calendar reminders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Why it matters; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Each user chooses the custom sound in their own Notification settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "In your Notification settings, add a custom sound for your mail notifications, mail reactions, and calendar reminders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: defaultState; What's changing; rationale: impact",
+      "type": "default",
+      "claim": "The default state is user-opt-in: users choose whether to add a custom sound.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "In your Notification settings, add a custom sound for your mail notifications, mail reactions, and calendar reminders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Custom sounds are included as an option inside the already licensed new Outlook desktop app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Using new Outlook for Windows with a Microsoft 365 organisational email address requires a plan that includes desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence requirement specific to custom notification sounds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"custom sounds\" \"license\"'. Opened Understand licensing in new Outlook for Windows and the Targeted Release notes; neither names a custom-sounds licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for custom sounds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook custom notification sounds file types size storage sync device license price' and '\"new Outlook\" \"custom sounds\" \"license\"'. Opened licensing-options and the Targeted Release notes; neither gives a custom-sounds price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter for custom sounds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook custom notification sounds file types size storage sync device license price' and '\"new Outlook\" \"custom sounds\" \"license\"'. Opened licensing-options and the Targeted Release notes; neither gives a custom-sounds meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0]; summary; Risk assessment; Scope; Governance controls",
+      "type": "absence",
+      "claim": "No administrator UI setting or automation specifically allowing or blocking users from adding custom notification sounds is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook Windows custom notification sounds admin policy disable upload Set-OwaMailboxPolicy'. Opened Policy Management, Map classic Outlook policies, Create a mailbox policy and Set-OwaMailboxPolicy; no custom-sound permission control appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[1].api; Governance controls; Governance guidance",
+      "type": "command",
+      "claim": "Set-MailboxCalendarConfiguration -Identity <MailboxIdParameter> -ReminderSoundEnabled $false is a valid Exchange PowerShell operation that disables reminder sound for the identified mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "Set-MailboxCalendarConfiguration\n    [-Identity] <MailboxIdParameter>\n[-ReminderSoundEnabled <Boolean>]\n$false: No sound is played with the reminder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].governs; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Exchange exposes a per-mailbox calendar preference determining whether sound plays when a reminder is due.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "The Get-MailboxCalendarConfiguration cmdlet returns settings for the calendar of the specified mailbox, including the following:\nReminderSoundEnabled: Whether a sound is played when a calendar reminder is due",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1].note; Scope: Admin roles; Governance controls table",
+      "type": "role",
+      "claim": "Administrators in Organization Management or Recipient Management can configure users' calendar settings with Set-MailboxCalendarConfiguration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "However, administrators who are members of the Organization Management or Recipient Management role groups can configure the calendar settings for users by using this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Users can also manage their own calendar settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "The Set-MailboxCalendarConfiguration cmdlet primarily allows users to manage their own calendar settings in Outlook on the web Options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin-centre UI path is documented for setting the individual mailbox's ReminderSoundEnabled preference.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"ReminderSoundEnabled\" \"admin center\"' and 'ReminderSoundEnabled custom reminder sound new Outlook admin center settings'. Opened Set-MailboxCalendarConfiguration, Policy Management and Create a mailbox policy; no admin UI for this preference appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Set-MailboxCalendarConfiguration and ReminderSoundEnabled are existing calendar-reminder controls for new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/installation/map-classic-outlook-policies-to-new-outlook",
+      "quote": "Configures reminders for Calendar items.\nUse the Set-MailboxCalendarConfiguration cmdlet together with one or more of the following parameters:\nRemindersEnabled\nReminderSoundEnabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment; Governance controls; Open questions; controls[1].note",
+      "type": "absence",
+      "claim": "Microsoft has not said whether the existing ReminderSoundEnabled setting silences a custom calendar reminder sound in new Outlook.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "The ReminderSoundEnabled parameter specifies whether a sound is played along with the reminder. Valid values are:\n$true: A sound is played with the reminder. This value is the default.\n$false: No sound is played with the reminder.",
+      "severity": "blocker",
+      "fix": "Replace the repeated claims that reminder-sound control may not apply with: 'Microsoft maps ReminderSoundEnabled to calendar reminders in new Outlook for Windows. The parameter controls whether a sound plays with the reminder; $false means no sound is played.' The mapping is at https://learn.microsoft.com/troubleshoot/outlook/installation/map-classic-outlook-policies-to-new-outlook and the value is documented at https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps. Remove the corresponding Open questions bullet. In controls[1].note and the rendered table note, retain the role and user-setting statements but replace the final uncertainty clause with '$false means no sound is played with the reminder.' Pilot advice may remain as advice, not as a claim that the documented control's reach is unknown."
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not document the audio file types accepted by this custom-sound feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"custom sounds\" \"file\"'. Opened the Targeted Release notes and Set reminders and notifications training. No Outlook-specific accepted audio formats appeared; Windows app notification API formats do not establish Outlook's formats.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The accepted size of a custom sound file is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook custom notification sounds file types size storage sync device license price' and '\"new Outlook\" \"custom sounds\" \"file\"'. Opened the Targeted Release notes and Set reminders and notifications training; no custom-sound file-size limit appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not document where the chosen custom sound is stored.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook custom notification sounds file types size storage sync device license price' and '\"new Outlook\" \"custom sounds\" \"file\"'. Opened the Targeted Release notes and Set reminders and notifications training; neither specifies custom-sound storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft Learn does not document whether custom sounds follow users across devices.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook custom notification sounds file types size storage sync device license price'. Opened the Targeted Release notes and Set reminders and notifications training; neither specifies custom-sound synchronization across devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope: Rollout",
+      "type": "availability",
+      "claim": "The cited custom-sounds release note is for the Targeted Release ring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "These release notes are for audiences in the Targeted Release ring.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "The Targeted Release notes list custom sounds under July 11, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "July 11, 2025\nVersion: 20250704003.06\nCustom sounds for notifications: In your Notification settings, add a custom sound for your mail notifications, mail reactions, and calendar reminders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The July 11, 2025 entry carries version 20250704003.06.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "July 11, 2025\nVersion: 20250704003.06",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Desktop is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record's modification timestamp is 2025-07-08T23:15:08.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-07-08T23:15:08\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "The feature's release note describes no new sign-in, permission, account, connection or data access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "Custom sounds for notifications: In your Notification settings, add a custom sound for your mail notifications, mail reactions, and calendar reminders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "The feature's release note describes no action on messages or calendar events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "Custom sounds for notifications: In your Notification settings, add a custom sound for your mail notifications, mail reactions, and calendar reminders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Reminders and notifications mailbox-policy feature governs receipt of new-email notifications and task and calendar reminders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Reminders and notifications: If set to Enabled, users receive new email notifications and task and calendar reminders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The broader Reminders and notifications mailbox-policy feature is not documented as a sound-selection control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook Windows custom notification sounds admin policy disable upload Set-OwaMailboxPolicy'. Opened Create a mailbox policy and searched Set-OwaMailboxPolicy for sound and RemindersAndNotificationsEnabled; the policy controls notifications, not the chosen sound.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T10:49:52.072Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=491019",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/outlook/installation/map-classic-outlook-policies-to-new-outlook",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-mailboxcalendarconfiguration?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a sound plays when a calendar reminder is due, per mailbox (existing setting)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-MailboxCalendarConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

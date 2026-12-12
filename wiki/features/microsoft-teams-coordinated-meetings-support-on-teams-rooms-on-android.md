@@ -89,15 +89,17 @@ changes:
     note: "Corrected: cost rating raised to medium, because devices on Teams Rooms Basic need a Teams Rooms Pro licence for coordinated meetings; that licence need moved from indirect costs to the licence paragraph."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-12"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0

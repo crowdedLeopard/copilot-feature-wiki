@@ -71,19 +71,23 @@ changes:
     note: "New briefing: the Reply to field in new Outlook for Windows, its licensing, the lack of an admin setting and the mail flow rule that can act on it."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 35 statements contradicted, 6 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: removed unsupported statements about collecting replies in a shared mailbox, external reply addresses, read access, sign-in, permissions and the sending mailbox; these are now things to test or consider."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 33 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 29
-  unconfirmed: 6
-  contradicted: 0
-  attempts: 1
-  hash: "56565a1fb6071e30db62cf521396c3a1"
+  claims: 33
+  confirmed: 31
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 2
+  hash: "faf3215370a3b0c602a5da1a7744086a"
 ---
 
 ## What's changing
@@ -96,17 +100,17 @@ The roadmap item is **Launched**, with a target of May CY2025, for General Avail
 
 ## Why it matters
 
-The field changes where conversations land, not who can read a message. A sales or support team can send from a personal mailbox and have replies collected in a shared mailbox, which is the main reason to tell users it exists.
+The field lets the sender choose where replies to a message go. Test whether replies can be collected in your shared mailbox before recommending this workflow to sales or support teams.
 
-The same field lets any user point replies at an external address, and recipients may reply without noticing the address differs from the sender. Microsoft documents no admin setting that limits which addresses can be entered, so a tenant that wants oversight has to inspect messages in transit with a mail flow rule. The field changes nothing until a user adds it to a message.
+Test whether the field accepts external reply addresses in your tenant. Microsoft documents no admin setting that limits which addresses can be entered, so a tenant that wants oversight has to inspect messages in transit with a mail flow rule. The field changes nothing until a user adds it to a message.
 
 ## Risk assessment
 
 **Data exposure**
-- Replies from customers or colleagues go to whatever address the sender typed, including one outside the organisation. Microsoft documents no setting that restricts the field to internal or accepted domains; a mail flow rule that matches a message header is the documented way to detect or act on such messages.
+- Assess the risk of replies leaving the organisation when testing external reply addresses. Microsoft documents no setting that restricts the field to internal or accepted domains; a mail flow rule that matches a message header is the documented way to detect or act on such messages.
 
 **Security & identity**
-- No change to sign-in or permissions: the message is still sent from the user's own mailbox. The risk is social: recipients see the sender's name but their reply goes elsewhere.
+- Consider whether recipients could overlook a reply destination that differs from the sender.
 
 **Autonomy & actions**
 - No change: the field acts only when a user adds it to a message they send.
@@ -172,10 +176,8 @@ impact: Low. Only users who open the field and add an address change anything, a
 <!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: A team can send from a personal mailbox and have this feature collect replies in a shared mailbox. | Found: Searched: "new Outlook" "Reply to" "shared mailbox"; new Outlook "Send Replies To" licensing price meter shared delegate mailbox. Read both release notes, Compose email and shared-mailbox search excerpts; none states this feature's shared reply-destination behaviour. | Fix: Replace the shared-mailbox assertion with: 'Test whether replies can be collected in your shared mailbox before recommending this workflow to sales or support teams.'
-- [unsupported, major] Why it matters; Risk assessment / behaviour: Any user can set an external address as the reply destination. | Found: Searched: "new Outlook" "Reply to" "external" "address" -site:learn.microsoft.com/answers. Read both release notes and Compose email; the field accepts addresses, but no product passage found explicitly establishes unrestricted external destinations. | Fix: Replace 'The same field lets any user point replies at an external address' with 'Test whether the field accepts external reply addresses in your tenant.' In Data exposure, replace the external-routing assertion with 'Assess the risk of replies leaving the organisation when testing external reply addresses.'
-- [unsupported, major] Why it matters / behaviour: The field does not change who can read a message. | Found: Searched: "new Outlook" "Send Replies To" permissions sign-in sender. Read release-notes-outlook-new, policy-management and Compose email; no passage establishes unchanged message-read access for this feature. | Fix: Replace 'The field changes where conversations land, not who can read a message' with 'The field lets the sender choose where replies to a message go.'
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature makes no change to sign-in. | Found: Searched: "new Outlook" "Send Replies To" permissions sign-in sender. Read release-notes-outlook-new, policy-management and Compose email; no feature-specific statement about sign-in was found. | Fix: Remove 'No change to sign-in' from Security & identity; Microsoft does not state that for this feature.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature makes no change to permissions. | Found: Searched: "new Outlook" "Send Replies To" permissions sign-in sender. Read release-notes-outlook-new, policy-management and Compose email; no feature-specific statement establishing unchanged permissions was found. | Fix: Remove 'or permissions' from Security & identity; do not infer a feature-specific permissions guarantee from the optional-header description.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: A message using the field is still sent from the user's own mailbox. | Found: Searched: "new Outlook" "Send Replies To" permissions sign-in sender; "new Outlook" "Reply to" "shared mailbox". Read release notes and Compose email; no passage specifies this field's sending-mailbox or displayed-sender behaviour. | Fix: Remove 'the message is still sent from the user's own mailbox' and replace the Security & identity bullet with: 'Consider whether recipients could overlook a reply destination that differs from the sender.'
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Users / licensing: Using new Outlook with a Microsoft 365 organisational address requires that address's user to have a desktop-app plan, without a multiple-account qualification. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Qualify the desktop-app requirement in licensing.notes and the Licence bullet with: 'For single-account use with a Microsoft 365 organisational address, a plan including desktop Microsoft 365 apps is required. With a qualifying licence on any account in the app, secondary accounts such as Business Basic or E1 can also be added.' Replace the Scope Users opening with 'Users of licensed new Outlook for Windows, including secondary accounts permitted by its multiple-account licensing rules.' Keep the frontline qualification. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
+- [unsupported, blocker] Why it matters / applicability: A tenant that wants oversight of reply addresses has to inspect messages in transit with a mail flow rule. | Found: Searched: new Outlook Reply to field oversight monitoring controls alternatives mail flow rules. Opened Manage mail flow rules, conditions-and-exceptions and Policy Management. They document mail flow rules as an option, not a mandatory or exclusive oversight mechanism. | Fix: Replace 'so a tenant that wants oversight has to inspect messages in transit with a mail flow rule' with 'a tenant that wants oversight can use a mail flow rule to inspect message headers'. The documented option is supported by https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/manage-mail-flow-rules and https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/conditions-and-exceptions.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].note; Governance guidance: Before rollout / behaviour: Mail flow rule actions include blocking messages and notifying recipients. | Found: **Block the message** > **reject the message and include an explanation** ... The recipient doesn't receive the original message or notification. ... **Notify the recipient with a message** ... notification message | Fix: Cite 'Mail flow rule actions in Exchange Online' at https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions for the blocking and notifying examples. | Source: https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions
 -->

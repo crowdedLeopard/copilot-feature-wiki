@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "none"
 licensing:
   model: "unknown"
@@ -85,34 +85,38 @@ changes:
     note: "New briefing: Edge 145 detection and revocation of malicious sideloaded extensions, with the developer-mode and blocklist policies that restrict sideloading."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: default state is now Not stated; removed claims that revocation needs no admin action or makes an extension disappear; narrowed the blocklist step to blocking and disabling in profiles the policy covers."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 48
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "b2357447e516bf80e651196ebd950b41"
+  claims: 52
+  confirmed: 52
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "3a3501a48328ef42032332d3eac2d692"
 ---
 
 ## What's changing
 
 Microsoft Edge detects malicious sideloaded extensions and revokes them. A sideloaded extension is one installed locally from files on the device rather than from the Microsoft Edge Add-ons website or through enterprise policy; Microsoft's developer documentation describes loading an unpacked extension directory when Edge is in developer mode.
 
-Microsoft describes the feature in one sentence: "Microsoft Edge will detect and revoke malicious sideloaded extensions." The release notes present it as something the browser does itself and name no policy or admin step to turn it on. Microsoft has not described how an extension is judged malicious, what the user sees when one is revoked, or whether the revocation is reported to administrators.
+Microsoft describes the feature in one sentence: "Microsoft Edge will detect and revoke malicious sideloaded extensions." The release notes name no policy or admin step to turn it on. Microsoft documents detection and revocation but has not explicitly stated the default state. Microsoft has not described how an extension is judged malicious, what the user sees when one is revoked, or whether the revocation is reported to administrators.
 
 The roadmap item targets February CY2026 and its status is Launched, for Edge version 145, general availability, in the Worldwide (Standard Multi-Tenant) cloud. The Edge Stable channel release notes list the feature under version 145.0.3800.58 (February 14, 2026). They also list it earlier, under version 143.0.3650.66 (December 4, 2025), as a controlled feature rollout.
 
 ## Why it matters
 
-Sideloading installs an extension from local files without publishing it to the Microsoft Edge Add-ons website, so it is a route by which code that has not been through the store can run in a browser profile. This change means Edge now revokes extensions it judges malicious on that route without an administrator acting. Microsoft describes the protection as acting on malicious sideloaded extensions, not on sideloading in general.
+Sideloading installs an extension from local files without publishing it to the Microsoft Edge Add-ons website, so it is a route by which code that has not been through the store can run in a browser profile. Microsoft documents detection and revocation but has not explicitly stated the default state. Microsoft describes the protection as acting on malicious sideloaded extensions, not on sideloading in general.
 
-In practice, expect the occasional helpdesk call from a developer whose locally loaded extension disappears, with little for the helpdesk to go on, since Microsoft has not documented the signals or any user notice. Organisations that want sideloading closed, rather than filtered, still need the developer-mode and blocklist policies in the controls table.
+In practice, plan for helpdesk questions if Edge revokes an in-house sideloaded extension; Microsoft has not documented the signals or any user notice. Organisations that want sideloading closed, rather than filtered, still need the developer-mode and blocklist policies in the controls table.
 
 ## Risk assessment
 
@@ -123,7 +127,7 @@ In practice, expect the occasional helpdesk call from a developer whose locally 
 - Microsoft describes the protection as acting on malicious sideloaded extensions, so sideloading itself remains available unless restricted. **Control the availability of developer mode on extensions page** (ExtensionDeveloperModeSettings) set to Disallow stops users turning on developer mode, the documented route for loading unpacked extensions.
 
 **Autonomy & actions**
-- Edge revokes the extension itself, with no administrator approval described. Microsoft Learn documents no policy to turn the protection off or to exempt an extension at the time of writing (December 2026).
+- Microsoft documents detection and revocation but has not explicitly stated the default state. Microsoft Learn documents no policy to turn the protection off or to exempt an extension at the time of writing (December 2026).
 
 **Change & support**
 - A developer's in-house extension loaded unpacked could be revoked if Edge flags it; Microsoft has not described an appeal or allow mechanism, so plan for helpdesk questions from extension developers.
@@ -151,11 +155,11 @@ The indirect cost is admin and helpdesk time: deciding whether to restrict devel
 
 ### At rollout
 - Set ExtensionDeveloperModeSettings to Disallow (1) through Group Policy or the registry for users who do not need developer mode.
-- Brief the helpdesk that Edge can revoke a sideloaded extension it judges malicious, so a vanished locally loaded extension is expected behaviour.
+- Brief the helpdesk that Edge can revoke malicious sideloaded extensions; Microsoft has not documented what users see.
 
 ### After rollout
 - Ask extension developers to report any in-house extension that Edge revokes, so the helpdesk can raise it with Microsoft support.
-- Add any extension ID you want removed everywhere to **Control which extensions cannot be installed** (ExtensionInstallBlocklist).
+- Add an extension ID to **Control which extensions cannot be installed** (ExtensionInstallBlocklist) to block installation and disable installed copies in profiles covered by the policy; it does not apply to profiles signed in with a Microsoft account.
 
 ## Governance controls
 
@@ -184,15 +188,14 @@ For visibility, [extensions monitoring](https://learn.microsoft.com/deployedge/m
 - Does the protection apply equally to work and personal profiles and on macOS?
 
 <!-- rationale
-risk: Low. The change removes malicious extensions rather than adding access; the exposure left is sideloading itself, which existing Edge extension policies can restrict.
+risk: Low. The change revokes malicious sideloaded extensions rather than adding access; the exposure left is sideloading itself, which existing Edge extension policies can restrict.
 cost: Low. The only cost the sources show is admin and helpdesk time; Microsoft has not published licensing specific to this protection.
 impact: Low. Only users who sideload extensions, typically developers testing their own, would notice a revoked extension.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; What's changing; Why it matters; Risk assessment: Autonomy & actions / default: The protection is on by default and revokes extensions without administrator action. | Found: Searched: '"malicious sideloaded" "default"' and 'Edge "malicious sideloaded" revocation notification detection reporting default'; read Stable 143/145 entries and Edge policy reference. They describe detection, revocation and rollout but do not state the default or activation requirements. | Fix: Set defaultState to "unknown". Replace assertions that protection acts without administrator action or approval with: "Microsoft documents detection and revocation but has not explicitly stated the default state." Keep the narrower statement that the release notes name no activation step.
-- [unsupported, major] Why it matters; Governance guidance: At rollout; rationale: risk / behaviour: Revocation makes a locally loaded extension disappear or removes it from the browser. | Found: Searched: 'Edge "malicious sideloaded" revocation notification detection reporting default'; opened the Stable release notes and sideloading guide. Microsoft says 'revoke', but does not state removal, disappearance or the resulting user experience. | Fix: Replace the disappearance prediction with "Plan for helpdesk questions if Edge revokes an in-house sideloaded extension." Replace the At rollout helpdesk bullet with "Brief the helpdesk that Edge can revoke malicious sideloaded extensions; Microsoft has not documented what users see." In the risk rationale, replace "removes malicious extensions" with "revokes malicious sideloaded extensions".
-- [contradicted, blocker] Governance guidance: After rollout / applicability: Adding an extension ID to ExtensionInstallBlocklist removes that extension everywhere. | Found: Extensions already installed will be disabled if blocked, without a way for the user to enable them. Per Profile: Yes Applies to a profile that is signed in with a Microsoft account: No | Fix: Replace the final After rollout bullet with "Add an extension ID to Control which extensions cannot be installed (ExtensionInstallBlocklist) to block installation and disable installed copies in profiles covered by the policy; it does not apply to profiles signed in with a Microsoft account." | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls: Both policies are per profile / applicability: DeveloperToolsAvailability is per profile. | Found: Per Profile: Yes | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability to sources as the reference for DeveloperToolsAvailability profile coverage. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability
+- [supported, minor] Governance controls: Both policies ... do not apply / applicability: DeveloperToolsAvailability does not apply to a profile signed in with a Microsoft account. | Found: Applies to a profile that is signed in with a Microsoft account: No | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability to sources; the same citation addition supports both DeveloperToolsAvailability profile statements. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/developertoolsavailability
 -->

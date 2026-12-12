@@ -1,0 +1,800 @@
+{
+  "slug": "outlook-immersive-search",
+  "roadmapId": 498319,
+  "title": "Outlook: Copilot summary of search results in the Copilot side pane",
+  "status": "verified-with-gaps",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 58,
+    "confirmed": 58,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The briefing passes: its roadmap facts and documented administration paths and commands are supported. Minor corrections should clarify where the DLP route stops, state the general controls' documented reach, and acknowledge Microsoft's conflicting guidance about whether app blocking affects Teams.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans a Copilot entry point after a user completes an Outlook search.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "After completing a search in Outlook, a user will see a Copilot entry point",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The planned summary covers emails, Teams messages and documents.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "an LLM generated summary of their search query (emails, Teams messages and documents)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The entry point opens an LLM-generated summary in the Copilot side pane.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "a Copilot entry point that will take them to an LLM generated summary of their search query (emails, Teams messages and documents) within their Copilot side pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users can interact further with Copilot to explore the results and take action items.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "They will be able to interact further with Copilot to dig deeper into these results and take action items accordingly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; summary; What's changing; Scope; Open questions; changes",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out, not Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions; changes",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025, more than a year before the December 2026 run.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-10-07T23:00:08.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-10-07T23:00:08\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific Outlook search entry point beyond the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"immersive search\"; \"Outlook\" \"search\" \"summary\" \"Copilot\" \"498319\". Opened current and previous-year Copilot release notes; searched both for 498319, immersive search and search summaries. No matching feature documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The sources do not state whether the entry point arrives automatically or requires administrative enablement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook search summary Copilot licensing meter default entry point permissions autonomous actions; Outlook Copilot search summary entry point default license pricing. Read roadmap, Manage Copilot Chat and Copilot overview; none states this feature's enablement default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost and impact",
+      "type": "licensing",
+      "claim": "Microsoft has not published which Copilot licence tier includes this specific Outlook search summary.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"search results\" \"summaries\" \"license\"; Outlook Copilot search summary entry point default license pricing. Read Copilot overview and requirements. They distinguish several Copilot experiences but do not assign this Outlook search entry point to a tier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) is included with eligible Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) cannot use organisational data through Microsoft Graph in Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organizational data via Microsoft Graph when interacting with Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) is the add-on licensed experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot (Premium) supports grounding in organisational data such as emails, files and meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Grounding responses in organizational data (emails, files, meetings, calendars, teams, or organizational relationships) through Microsoft Graph, Work IQ, Copilot Search, and semantic indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter specific to this Outlook search summary is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook search summary Copilot licensing meter default entry point permissions autonomous actions; Outlook Copilot search summary entry point default license pricing. Read Copilot overview and requirements; neither identifies a meter for this Outlook feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0]; summary; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No separate UI or API control for showing the Outlook search Copilot entry point is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook summarize search results Copilot side pane admin switch PowerShell Set-OrganizationConfig. Read Manage Copilot Chat and Integrated Apps; searched Set-OrganizationConfig for Copilot and immersive. No entry-point-specific switch or parameter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].governs; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "The integrated Copilot app provides Copilot Chat in Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "The Copilot app is an integrated app that provides Copilot Chat via web, in the Microsoft Copilot app (web, desktop, mobile) and in Outlook (web, desktop, mobile).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app reaches the blocking control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, and then select Integrated Apps. ... Select the Available Apps list. ... Select an app from the Available Apps list to open the overview pane. ... Select Block app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install selects app availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, then select Integrated Apps. ... Select the Available Apps list. ... select the app you want to edit. ... select the Users tab ... Specific users/group in the organization can install",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; controls[2].note; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "The documented Integrated Apps controls require Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Blocking the Copilot app through Integrated Apps blocks Copilot in the Microsoft Copilot app, Teams, Outlook and the web for all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
+      "severity": "minor",
+      "fix": "Add: 'Microsoft's Integrated Apps documentation says the app is blocked only in the Microsoft Copilot application and Outlook, with Teams continuing to honour Teams admin center settings; this conflicts with Manage Copilot Chat.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app."
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "The Integrated Apps Copilot block includes users with Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The CoPilot entry in Integrated Apps manages both Microsoft Copilot and Copilot Chat apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps. Any changes made to this app from the integrated apps portal apply to both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The app availability setting does not override admin deployments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. ... Any previous admin deployments made are still be honored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Microsoft recommends assigning a licensed-users group to the specific users/group option to exclude unlicensed users from store availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "To prevent the Copilot app from being available in the App store for unlicensed users, select Specific users/group in the organization can install and assign a group that includes only licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "No API equivalent of the Integrated Apps block for the Copilot app itself is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Integrated Apps block app availability Microsoft Graph PowerShell API. Read Manage Copilot Chat, Integrated Apps and copilotPackage:block search excerpt. Package blocking is documented, but no text identifies the Copilot host app itself as such a package.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No API equivalent of Copilot host-app availability assignment through Integrated Apps is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot app Integrated Apps availability Microsoft Graph copilotPackage update availableTo permissions. Read Integrated Apps and Update Copilot package search excerpt; allowedUsersAndGroups is documented for packages, not identified as control of the Copilot host app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Data exposure and Security & identity; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot prompts operate in the initiating user's security context and require the user's existing access to source items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt. This means for a user to see an item in a prompt response, they must first have the necessary permissions to access the content of the item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new identity or permission specific to this search entry point is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook search summary Copilot licensing meter default entry point permissions autonomous actions; Outlook search Copilot summary autonomous permissions AppHost OutlookSidepane. Read Copilot requirements, overview and DLP guidance; no feature-specific identity or permission stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether grounding is restricted to Outlook search hits or includes wider accessible Microsoft 365 content.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook search Copilot summary autonomous permissions AppHost OutlookSidepane; \"Outlook\" \"search\" \"summary\" \"Copilot\" \"498319\". Read roadmap, overview, and searched current and previous-year release notes; no feature-specific corpus definition found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not described autonomous mail actions performed by this search-summary feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook search summary Copilot licensing meter default entry point permissions autonomous actions; Outlook search Copilot summary autonomous permissions AppHost OutlookSidepane. Read roadmap and Copilot overview; no autonomous action mechanism for this feature stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].governs; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Specific users/group in the organization can install limits self-installation and use to the selected users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Specific users/group in the organization can install means that only the users selected by you are able to install the app on their own from the store and use it in the client. Unselected users are not able to do so.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The Purview path through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations reaches the Copilot DLP location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "severity": "minor",
+      "fix": "Keep the documented route, but state in controls[3].note: 'This path selects the policy location. Add a rule with Content contains > Sensitivity labels, select the labels, and set Prevent Copilot and Cowork from processing content.' The cited page documents these remaining rule settings."
+    },
+    {
+      "n": 38,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "The printed New-DLPComplianceRule call with AdvancedRule and RestrictAccess ExcludeContentProcessing=Block creates the Copilot label-blocking rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot-location DLP can exclude labelled files and emails from Microsoft 365 Copilot, Copilot Chat and Cowork responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Restrict Microsoft 365 Copilot, Copilot Chat, and Cowork from processing sensitive files and emails. You can create a DLP policy to prevent these Copilot experiences from using files and emails that have sensitivity labels when generating responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "The label rule uses Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Content contains > Sensitivity labels | Prevent Copilot and Cowork from processing content | Detects when a file or an email in Exchange has a chosen sensitivity label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Items excluded by the sensitivity-label rule can still appear in citations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].note; Cost and licensing; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Configuring the Copilot DLP sensitivity-label condition requires an E5 licence in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Purview Data Security AI Admin can edit Copilot-location DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Purview Data Security AI Admin - Role for editing Data Loss Prevention policies related to Copilot and viewing AI content in Data Security Posture Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Purview Compliance Administrator can create or edit Copilot-location DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Purview Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "date",
+      "claim": "Sensitivity-label rule email coverage starts with emails sent on or after January 1, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "A rule configured to protect items with sensitivity labels ... supports the following content: ... Emails sent on or after January 1, 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The external-email DLP condition is Email is received from > External users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Email is received from > External users condition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "External-email blocking is in preview and applies to Microsoft 365 Copilot and Copilot Chat, including email summarisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is in preview. It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Audit > Activities – operation names reaches Copilot audit filtering.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "Access Copilot audit logs by using the Microsoft Purview portal and selecting Audit. ... use the Activities – operation names field in the Microsoft Purview portal to filter audit logs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog supports StartDate and EndDate ExDateTime parameters and an Operations filter for CopilotInteraction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-Operations <String[]>] ... The Operations parameter filters the log entries by operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[4].note; Governance controls",
+      "type": "applicability",
+      "claim": "Copilot interactions are logged as part of Audit (Standard).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "The system automatically logs these activities as part of Audit (Standard).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "No additional Copilot audit configuration is required when the organisation has auditing enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[4].api; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The operation for user interactions with Copilot is CopilotInteraction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "For user interactions with Copilot or Cowork, this property contains CopilotInteraction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[4].note; Open questions",
+      "type": "behaviour",
+      "claim": "Outlook is a documented Copilot AppHost value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "Outlook | Copilot in Microsoft Outlook. The user in engaging Copilot while using Outlook (desktop, web, or mobile).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[4].note; Open questions",
+      "type": "behaviour",
+      "claim": "OutlookSidepane is a documented Copilot AppHost value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "OutlookSidepane | Copilot in Outlook side pane. Denotes the classic Outlook Copilot experience via the Copilot pane in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[4].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not identify an AppHost value specifically for Outlook search summaries.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook search Copilot summary autonomous permissions AppHost OutlookSidepane. Read Audit logs for Copilot and AI applications in full; it lists Outlook and OutlookSidepane but does not name search summaries or assign them an AppHost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "AccessedResources records resources Copilot accessed in responding to the user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "AccessedResources | References to all resources (files, documents, emails, etc.) which Copilot accessed in response to the user's request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Microsoft has not described rollout mechanics specific to this Outlook search feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"immersive search\"; \"Outlook\" \"search\" \"summary\" \"Copilot\" \"498319\". Read roadmap and searched current and previous-year release notes for this feature; no feature-specific rollout schedule, channel or enablement procedure found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: first bullet",
+      "type": "applicability",
+      "claim": "The general control rows are not documented as applying to this entry point specifically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork",
+      "severity": "minor",
+      "fix": "Replace the first governance-controls bullet with: 'No separate switch for the Outlook search entry point is documented. The app rows govern Copilot Chat availability; the DLP rule applies to Microsoft 365 Copilot, Copilot Chat and Cowork, and the audit row covers Copilot interactions.' This states the documented reach without implying that each general control needs a feature-specific confirmation."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T10:49:53.499Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498319",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether anyone in the organisation can use the Copilot app, which provides Copilot Chat in Outlook",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users or groups can install and use the Copilot app in Outlook",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether Copilot may use files and emails with chosen sensitivity labels in its responses",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "+ Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether Copilot may use files and emails with chosen sensitivity labels in its responses",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "New-DLPComplianceRule",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Audit search for Copilot interactions, Outlook included",
+        "docs": "https://learn.microsoft.com/purview/audit-copilot",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Activities – operation names"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Audit search for Copilot interactions, Outlook included",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

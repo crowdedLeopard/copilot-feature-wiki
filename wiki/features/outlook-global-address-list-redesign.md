@@ -13,8 +13,8 @@ targetDate: "October CY2025"
 previewDate: null
 risk: "low"
 cost: "low"
-impact: "medium"
-defaultState: "unknown"
+impact: "high"
+defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
@@ -39,6 +39,12 @@ sources:
     kind: "learn"
   - title: "Understand licensing in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options"
+    kind: "learn"
+  - title: "Manage updates in new Outlook for Windows"
+    url: "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-updates-new-outlook-windows"
+    kind: "learn"
+  - title: "User Address Book Attributes"
+    url: "https://learn.microsoft.com/windows/win32/ad/address-book-properties"
     kind: "learn"
   - title: "Whether a user mailbox appears in the Global Address List and other address lists (Exchange admin center)"
     url: "https://learn.microsoft.com/exchange/address-books/address-lists/manage-address-lists"
@@ -85,19 +91,23 @@ changes:
     note: "New briefing: launched address book redesign, with the Exchange Online controls that decide who appears in the GAL."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the default state to on, since Microsoft says new Outlook release-note features roll out automatically; removed an unsupported statement about recipient findability, raised impact to high and added two sources."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 44
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "a5e8a6e439458bcb852d3a18b25c8ca8"
+  claims: 45
+  confirmed: 45
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "9362a8fedcdb7026e2e1e4abbc9f137e"
 ---
 
 ## What's changing
@@ -106,18 +116,18 @@ The Global Address List (GAL), the organisation-wide address book users open wit
 
 Microsoft Learn does not describe the new design beyond one-line release notes, so what follows about its behaviour is the roadmap's description. The Targeted Release notes for new Outlook for Windows list "Address book experience updates" on 10 October 2025 (click **To** while adding recipients for easier searching and viewing contact details). The Standard Release notes list "Global Address List: Refresh of the user experience" under 12 December 2025, version 20251205004.10. Microsoft has not stated which contact fields the new results list shows.
 
-The roadmap record gives the status as Launched, General Availability, with a target of October CY2025, for the Worldwide (Standard Multi-Tenant) cloud. Microsoft has not stated whether the new design replaces the old one for everyone or can be deferred.
+The roadmap record gives the status as Launched, General Availability, with a target of October CY2025, for the Worldwide (Standard Multi-Tenant) cloud. For new Outlook for Windows, Microsoft says features listed in its release notes roll out to all versions automatically; no redesign-specific control to restore the previous address book is documented.
 
 ## Why it matters
 
-This is a change to a window users already have, so the main effect is on support rather than on data or spend. Users who search the address book will see a different layout and, per the roadmap item, more contact information in the results list; expect "where has the address book gone" and "why can I see this field" calls. Microsoft has not stated what happens on arrival or whether the old design remains available, and no source says the content of the address list changes.
+This is a change to a window users already have, so the main effect is on support rather than on data or spend. Users who search the address book will see a different layout and, per the roadmap item, more contact information in the results list; expect "where has the address book gone" and "why can I see this field" calls. For new Outlook for Windows, Microsoft says features listed in its release notes roll out to all versions automatically; no redesign-specific control to restore the previous address book is documented. No source says the content of the address list changes.
 
 The second point is visibility. Who appears in the GAL is governed by the hide-from-GAL setting on each recipient and by address book policies, which Microsoft documents for Outlook and Outlook on the web. A redesign that shows more detail per result is a good moment to check that sensitive recipients are hidden and that directory details such as titles and phone numbers are correct.
 
 ## Risk assessment
 
 **Data exposure**
-- The roadmap item states that more contact information is shown in the search results list. Which fields is not documented. Any recipient a user can already find in the GAL stays findable; hiding a recipient from address lists (Exchange admin center, see the controls table) removes them from every address list and GAL.
+- The roadmap item states that more contact information is shown in the search results list. Which fields is not documented. Hiding a recipient from address lists (Exchange admin center, see the controls table) removes them from every address list and GAL.
 - Address book policies give segmented groups of users their own GAL in Outlook and Outlook on the web; users without one see the GAL for the entire organisation.
 
 **Security & identity**
@@ -187,16 +197,11 @@ Hiding a recipient removes them from all address lists and GALs but does not sto
 <!-- rationale
 risk: Low. The roadmap item describes a visual redesign of an existing window; Exchange Online hide-from-GAL settings and address book policies govern who appears in the GAL in Outlook and Outlook on the web.
 cost: Low. Using Outlook with a work mailbox needs the correct Microsoft 365 or Office 365 licence; Microsoft publishes no separate licence or charge for the redesign, so the cost is help desk and communication time.
-impact: Medium. Noticed by anyone who picks recipients from the address book in new Outlook for Windows or Outlook on the web; administrators see no new setting.
+impact: High. Noticed by anyone who picks recipients from the address book in new Outlook for Windows or Outlook on the web; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters / default: Microsoft has not stated what happens on arrival, so the default state is unknown. | Found: Version numbers will no longer be included in release notes. Features in these notes roll out to all versions automatically. | Fix: Set defaultState to on. Replace the assertions that arrival is unstated with: 'For new Outlook for Windows, Microsoft says features listed in its release notes roll out to all versions automatically; no redesign-specific control to restore the previous address book is documented.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new. Keep the separate uncertainty about a fallback design, without saying automatic delivery is unstated. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Any recipient a user could previously find in the GAL stays findable after the redesign. | Found: Searched: new Outlook Global Address List redesign recipient search unchanged visibility. Read roadmap, Standard and Targeted Release notes, Exchange Online Address lists and ABP documentation; none guarantees unchanged findability across this redesign. | Fix: Remove 'Any recipient a user can already find in the GAL stays findable;' and retain the independently documented sentence about hiding recipients.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Roles; summary; rationale: impact / role: The redesign does not require an administrator to perform an enabling operation. | Found: Updates to new Outlook aren't managed in Software Center nor do they require IT admins to enforce. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-updates-new-outlook-windows to sources for the automatic, service-delivered feature model behind the no-admin-enabling-action statement. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-updates-new-outlook-windows
-- [supported, minor] Why it matters; Governance guidance: Before rollout / behaviour: Job titles are directory address-book attributes worth reviewing for accuracy. | Found: title | The user's job title. This attribute is commonly used to indicate the formal job title | Fix: Add https://learn.microsoft.com/windows/win32/ad/address-book-properties to sources for the general job-title and telephone address-book attributes. Do not present this as identifying the redesigned results-list fields. | Source: https://learn.microsoft.com/windows/win32/ad/address-book-properties
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: Medium impact fits a rationale describing a visible change for anyone who picks recipients in new Outlook or Outlook on the web. | Found: impact: "medium"; impact: Medium. Noticed by anyone who picks recipients from the address book in new Outlook for Windows or Outlook on the web; administrators see no new setting. | Fix: Set impact to high and change the rationale's opening to 'High.' The assessment scale assigns high to most-user or default-behaviour changes; the stated audience is not a specific role or business unit.
+- [supported, minor] Scope: Prerequisites / availability: An Exchange Online mailbox is the organizational mailbox prerequisite for this new Outlook experience. | Found: The new Outlook for Windows supports the following account types: - **Microsoft 365 work and school accounts (Exchange Online)** | Fix: Add https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types to sources for the Exchange Online mailbox prerequisite. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types
 -->

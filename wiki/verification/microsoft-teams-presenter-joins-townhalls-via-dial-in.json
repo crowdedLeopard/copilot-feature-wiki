@@ -1,0 +1,749 @@
+{
+  "slug": "microsoft-teams-presenter-joins-townhalls-via-dial-in",
+  "roadmapId": 476489,
+  "title": "Microsoft Teams: presenters join town halls by phone dial-in",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 50: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "3 blocking findings (claims 27, 41, 49)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 47,
+    "unconfirmed": 1,
+    "contradicted": 4,
+    "blocker": 3,
+    "major": 0,
+    "minor": 9
+  },
+  "summary": "Hold: the briefing understates documented Audio Conferencing costs and overstates which existing meetings are unaffected by a new policy. It also presents an unverified town-hall licensing prerequisite as established and says attendees see no change despite describing changed attendee invitations.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; summary; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap places the town hall PSTN code in the share event dialog.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "with a Public Switched Telephone Network (PSTN) code provided in the town hall share event dialog",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Organisers can share the town hall PSTN codes with presenters.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "organizers can share these codes with presenters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "Presenters using the phone code initially join as attendees.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With these codes, presenters will join as an attendee",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "Dial-in presenters are promoted to presenter to reach the green room or live session.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "promoted to a presenter to join either the green room or the live session.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The green room is a backstage preparation area for organisers and presenters.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/green-room-for-teams-meetings-5b744652-789f-42da-ad56-78a68e8460d5",
+      "quote": "Prepare in the green room with other organizers and presenters before a Teams meeting or event to test content sharing, video and audio settings, and more.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/office/green-room-for-teams-meetings-5b744652-789f-42da-ad56-78a68e8460d5 to sources; it also directly documents town hall dial-in codes and promotion by an organizer."
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated page describing this presenter dial-in feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall presenter dial-in PSTN Audio Conferencing license requirements; town hall dial-in promote. Opened Plan for Teams events and Teams events policy reference; feature instructions found on Microsoft Support, not a dedicated Learn page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Why it matters",
+      "type": "date",
+      "claim": "The May 22, 2025 Teams admin release note says town hall organiser, presenter and attendee invitations include dial-in meeting IDs and passcodes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin#may-22,-2025",
+      "quote": "For town halls, email invitations for organizer, presenter, and attendee will have dial-in details, such as meeting ID and passcode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The release note says the invitation change allows presenters using PSTN to join sessions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin#may-22,-2025",
+      "quote": "This also allows presenters using PSTN or Microsoft Teams rooms to join sessions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The scheduling article says organisers and co-organisers receive email invitations with phone dial-in codes.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/schedule-a-town-hall-in-microsoft-teams-d493b5cc-9f61-4dac-8027-d837dafb7a4c",
+      "quote": "Organizers and co-organizers will receive email invites that have dial-in codes for joining by phone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Dial-in codes are also available on the Events app event details page.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/schedule-a-town-hall-in-microsoft-teams-d493b5cc-9f61-4dac-8027-d837dafb7a4c",
+      "quote": "Dial-in codes are also available in the Events app on the event details page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "availability",
+      "claim": "Plan for Teams events marks attendee dial-in unavailable for both in-org and public events optimised for large audiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-town-halls",
+      "quote": "| Attendees can dial in to join | ![Image of a x for no](/en-us/office/media/icons/cancel-teams.png) | ![Image of a x for no](/en-us/office/media/icons/cancel-teams.png) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: targetDate, previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2025, with no preview date supplied.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2025\", \"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Presenter dial-in is a user-chosen capability rather than a separately admin-enabled feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "organizers can share these codes with presenters. With these codes, presenters will join as an attendee and promoted to a presenter to join either the green room or the live session.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The described Audio Conferencing licensing and billing model is mixed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "Audio Conferencing licenses are available as part of a Microsoft 365 or Office 365 E5 plan. Audio conferencing licenses are also available as an add-on service for a Microsoft 365 Business Standard, E1, or E3 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Audio Conferencing planning page requires an add-on licence for each person scheduling or hosting an Audio Conferencing meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "Audio Conferencing requires an extra Teams add-on license for each person in your organization who is going to schedule/host an Audio Conferencing meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Attendees dialling into Audio Conferencing meetings need no extra licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "Meeting attendees who dial in don't need any extra licenses assigned to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Audio Conferencing licences are available as part of Microsoft 365 or Office 365 E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "Audio Conferencing licenses are available as part of a Microsoft 365 or Office 365 E5 plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Audio Conferencing is available as an add-on for Microsoft 365 Business Standard, E1 or E3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "Audio conferencing licenses are also available as an add-on service for a Microsoft 365 Business Standard, E1, or E3 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence rule specific to presenter dial-in for town halls is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall presenter dial-in PSTN Audio Conferencing license requirements; site:learn.microsoft.com \"town hall\" \"presenter\" \"dial-in\" \"license\". Read Plan for Teams events, scheduling, Audio Conferencing planning and add-on licensing excerpts; no specific rule found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: Meter; Why it matters; rationale: cost",
+      "type": "cost",
+      "claim": "The Audio Conferencing planning page says toll-free conference bridge numbers require Communications Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "To provide toll-free conference bridge phone numbers, and to support conferencing dial-out to international phone numbers, you must set up Communications Credits for your organization.",
+      "severity": "minor",
+      "fix": "Keep the planning-page attribution but add: 'Microsoft's Communication Credits page says MCA billing accounts use post-usage billing and cannot purchase Communication Credits.' Cite https://learn.microsoft.com/microsoftteams/what-are-communications-credits."
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Audio Conferencing planning page says international conference dial-out requires Communications Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "To provide toll-free conference bridge phone numbers, and to support conferencing dial-out to international phone numbers, you must set up Communications Credits for your organization.",
+      "severity": "minor",
+      "fix": "Remove 'and dial-out to international numbers' from this briefing's meter sentence. The more specific https://learn.microsoft.com/microsoftteams/what-are-communications-credits says outbound calls to some destinations may already be included in the subscription."
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Callers pay when using toll numbers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "With toll numbers, invitees pay when calling the number.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Scope: Prerequisites; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "An Audio Conferencing licence for the organiser is a confirmed prerequisite for this town hall presenter dial-in feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams town hall presenter dial-in PSTN Audio Conferencing license requirements; \"town hall\" \"dial-in\" \"Audio Conferencing\". Read scheduling, green room, Plan for Teams events and Audio Conferencing planning; none states this town-hall-specific prerequisite.",
+      "severity": "blocker",
+      "fix": "Remove 'and Audio Conferencing for the organiser' from Scope and replace the asserted dependency elsewhere with: 'Microsoft documents organiser licensing for Audio Conferencing meetings; a prerequisite specific to town hall presenter dial-in is not yet published.' Keep the general meeting licensing paragraph explicitly scoped to meetings."
+    },
+    {
+      "n": 28,
+      "where": "Scope: Prerequisites; controls[0].note",
+      "type": "applicability",
+      "claim": "The organiser's events policy must permit town hall creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The town hall creation control is Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies. ... Select an existing policy or create a new one. ... turn the Events optimized for a large audience toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents users with that policy creating town halls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "severity": "minor",
+      "fix": "Add to controls[0].note: 'The Set-CsTeamsEventsPolicy reference still labels this policy preview, although the management article documents its use without that qualification.' The reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy."
+    },
+    {
+      "n": 31,
+      "where": "controls[1]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No separate UI or API switch for presenter dial-in to town halls is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall presenter dial-in enable disable admin policy PowerShell PSTN; townhall presenter PSTN dialin switch AllowDialIn. Read set-up-events, Set-CsTeamsEventsPolicy syntax and searched its full text for dial/PSTN/phone; no dedicated switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The toll-free invite setting is Teams admin center > Meetings > Audio Conferencing > policy > Edit > Include toll-free numbers in meetings created by users of this policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-toll-free-numbers-policy",
+      "quote": "go to Meetings > Audio Conferencing. ... Select the policy you want to update, and then select Edit. ... Include toll-free numbers in meetings created by users of this policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsAudioConferencingPolicy -Identity <policy name> -AllowTollFreeDialin $False disables toll-free dial-in for the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaudioconferencingpolicy",
+      "quote": "Set-CsTeamsAudioConferencingPolicy -Identity \"EMEA Users\" -AllowTollFreeDialin $False ... In this example, AllowTollFreeDialin is set to false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The Global Audio Conferencing policy cannot be changed in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-toll-free-numbers-policy",
+      "quote": "You can't change the Global policy in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note; Cost and licensing: Spend control; Open questions",
+      "type": "absence",
+      "claim": "The Audio Conferencing policy page describes meeting invites without explicitly describing town hall invite numbers or the share event dialog.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall presenter dial-in enable disable admin policy PowerShell PSTN. Read Audio Conferencing policy settings for toll and toll-free numbers and Set-CsTeamsAudioConferencingPolicy; both describe meeting invites, not town hall invites or the share event dialog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Product licences can be assigned at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $user -AddLicenses $addLicenses -RemoveLicenses @() assigns the selected licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses",
+      "quote": "Set-MgUserLicense -UserId $user -AddLicenses $addLicenses -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].note; Governance controls table",
+      "type": "licensing",
+      "claim": "MCOMEETADV is the Audio Conferencing SKU part name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses",
+      "quote": "For example, the identifier for Audio Conferencing is MCOMEETADV.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "A User management admin is needed to assign licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses",
+      "quote": "You must be a User management admin to manage licenses.",
+      "severity": "minor",
+      "fix": "Replace the role wording with: 'The Teams add-on article says User management admin; the Microsoft 365 licence-assignment article permits License or User Administrator.' Both https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses and https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users are already cited."
+    },
+    {
+      "n": 40,
+      "where": "Governance controls; controls[0].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Turning the town hall events setting off after scheduling prevents the organiser running or starting the event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A newly applied Audio Conferencing policy affects only new meetings.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-toll-free-numbers-policy",
+      "quote": "When callers dial this toll-free number to join the meeting, the call fails because toll-free is now turned off for this user due to the policy.",
+      "severity": "blocker",
+      "fix": "Replace the policy-effect sentence with: 'Numbers defined in a newly applied Audio Conferencing policy appear in new meeting invitations; existing and recurring invitations retain their numbers, but calls to an old toll-free number fail if the new policy disables toll-free dial-in.'"
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Existing and recurring meeting invitations retain their previously displayed numbers after a new Audio Conferencing policy is applied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-toll-free-numbers-policy",
+      "quote": "Any existing and recurring meetings scheduled before the policy continue to show the existing settings, for example one toll and one toll-free number (if toll-free was enabled for that user).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A phone caller can hear the session they join.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-common-questions",
+      "quote": "Whether you're calling in using a phone or the Teams apps, you can hear everyone else on the call, and they can hear you.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/audio-conferencing-common-questions to sources for the general phone-audio behaviour."
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The phone join route does not require the caller to sign into Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-common-questions",
+      "quote": "Anyone who has the dial-in number and conference ID can join a Teams meeting, unless the meeting organizer locked the meeting.",
+      "severity": "minor",
+      "fix": "Replace the identity sentence with the narrower sourced statement: 'For Audio Conferencing meetings, Microsoft says anyone with the dial-in number and conference ID can join unless the organiser has locked the meeting.' Cite https://learn.microsoft.com/microsoftteams/audio-conferencing-common-questions and retain the town hall restricted-access question separately."
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The described feature is an organiser-shared, presenter-used join route rather than an autonomous action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "organizers can share these codes with presenters. With these codes, presenters will join as an attendee and promoted to a presenter",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure; Why it matters; Open questions",
+      "type": "behaviour",
+      "claim": "Town hall Event access includes Your organization and People and groups options.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/schedule-a-town-hall-in-microsoft-teams-d493b5cc-9f61-4dac-8027-d837dafb7a4c",
+      "quote": "In Event access, choose whether your event will be available to Your organization, Public, or People and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly explained how the town hall phone code interacts with organisation-only or named-people event access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall phone dial-in organization people groups restricted anonymous identity; town hall dial-in code \"Your organization\" \"People and groups\". Read scheduling, Plan for Teams events, green room and external presenter verification; no phone-specific access rule found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Open questions: join verification",
+      "type": "behaviour",
+      "claim": "There is an admin setting requiring anonymous and unverified external event presenters to verify their identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-town-halls",
+      "quote": "Can require anonymous and unverified external presenters to verify their identity before joining events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "A cost rating of low is consistent with the briefing's documented add-on licensing and toll-free consumption charges.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/what-are-communications-credits",
+      "quote": "Toll-free calls are billed per minute and require a positive Communication Credits balance.",
+      "severity": "blocker",
+      "fix": "Change cost to 'variable'. Replace the cost rationale with: 'Variable. Where Communications Credits apply, toll-free Audio Conferencing calls are billed per minute; Audio Conferencing can also require an add-on licence. A town-hall-specific licence prerequisite is not yet published.' Cite https://learn.microsoft.com/microsoftteams/what-are-communications-credits."
+    },
+    {
+      "n": 50,
+      "where": "rationale: impact",
+      "type": "consistency",
+      "claim": "Attendees see no change.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "impact: Low. ... attendees see no change. / What's changing: email invitations for organiser, presenter and attendee carry dial-in details such as meeting ID and passcode",
+      "severity": "minor",
+      "fix": "Remove '; attendees see no change' from the impact rationale. Keep the low impact judgement focused on town hall organisers and presenters."
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist's instruction to monitor Communications Credits consumption has a corresponding governance control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Watch Communications Credits consumption if toll-free numbers are enabled for organisers. / Controls rows cover town hall creation, a dial-in switch gap, toll-free policy and licence assignment; none covers consumption monitoring.",
+      "severity": "minor",
+      "fix": "Remove 'Watch Communications Credits consumption if toll-free numbers are enabled for organisers' from the governance checklist because it has no corresponding controls-table row."
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description does not identify who promotes or recognises the caller.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With these codes, presenters will join as an attendee and promoted to a presenter to join either the green room or the live session.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T10:49:50.383Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=476489",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/office/schedule-a-town-hall-in-microsoft-teams-d493b5cc-9f61-4dac-8027-d837dafb7a4c",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/plan-town-halls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/audio-conferencing-toll-free-numbers-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaudioconferencingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Events optimized for a large audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether toll-free numbers appear in invites created by users of an Audio Conferencing policy",
+        "docs": "https://learn.microsoft.com/microsoftteams/audio-conferencing-toll-free-numbers-policy",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Audio Conferencing",
+          "Edit",
+          "Include toll-free numbers in meetings created by users of this policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether toll-free numbers appear in invites created by users of an Audio Conferencing policy",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaudioconferencingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsAudioConferencingPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which organisers hold an Audio Conferencing licence",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which organisers hold an Audio Conferencing licence",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

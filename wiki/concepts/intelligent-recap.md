@@ -5,7 +5,7 @@ slug: "intelligent-recap"
 summary: "Intelligent recap is the AI summary Teams produces after meetings, events and calls: notes, tasks, chapters and markers. Administrators use licences, transcription and meeting policies to decide who gets it and how long its content is kept."
 created: "2026-11-24"
 updated: "2026-12-12"
-version: 5
+version: 6
 tags: ["intelligent-recap","teams","teams-premium","m365-copilot","teams-phone","licensing","retention","privacy"]
 covers: []
 sources:
@@ -143,18 +143,22 @@ changes:
     note: "Corrected after the independent check: the cmdlet reference documents AllowIntelligentRecap and recap Word file expiry as effective for newly created meetings and recaps, not as having no effect; -1 expiry is qualified as rolling out, and the differing day ranges are noted."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 119 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-12"
+    note: "Corrected after the independent check: Why it matters no longer says licences and transcription alone make full recap available; recap for transcribed meetings also depends on the intelligent recap policy and meeting settings, and recording enables speakers, topics and chapters."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 121 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 119
-  confirmed: 118
+  claims: 121
+  confirmed: 121
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "48130726c65a869ab88f8ea79ea65cd9"
+  contradicted: 0
+  attempts: 0
+  hash: "238ba300eaad618ecb88d6e6ea3cd94b"
 ---
 
 ## What it is
@@ -180,7 +184,7 @@ For events, only organisers, co-organisers and presenters have recap. Organisers
 
 ## Why it matters
 
-Recap decides whether a meeting leaves behind an AI-written record, who holds it and how long it lasts. Microsoft documents it as automatically available once the licences and transcription policy are in place, so an organisation that has assigned Copilot or Teams Premium licences and enabled transcription has made full recap available for transcribed meetings.
+Recap decides whether a meeting leaves behind an AI-written record, who holds it and how long it lasts. An organisation that has assigned Copilot or Teams Premium licences and enabled transcription has made recap available for transcribed meetings only where the intelligent recap policy and meeting settings allow it; recording enables the speakers, topics and chapters.
 
 The controls pull in different directions. Turning transcription off removes full recap; no-transcript recap remains possible for Copilot-licensed organisers only when their policy allows Copilot and recap without a saved transcript, Allow Copilot is set to Only during the meeting, intelligent recap is turned on, and recording and transcription are not started. The meeting policy parameter `-AllowIntelligentRecap` switches intelligent recap off for newly created meetings with or without a saved transcript under that policy; existing recaps from meetings with saved transcripts are not affected. The cmdlet reference confirms that Teams honors `AllowIntelligentRecap` for newly created meetings that save a transcript; it does not apply retroactively to earlier meetings. Decide which outcome you want before changing any one policy. See [Meeting transcripts](/concepts/meeting-transcripts/) and [Teams meeting policy](/concepts/meeting-policy/) for the policy mechanics.
 
@@ -242,11 +246,3 @@ Organisers can also change the Copilot option per meeting, depending on the poli
 - Does `-AllowIntelligentRecap` also switch off recap for calls? Microsoft's page says it disables recap for meetings; calls are not mentioned.
 - Why does the Teams Premium admin page say admins cannot turn intelligent meeting recap on or off when the cmdlet exists? Microsoft has not reconciled the two.
 - Is there a recap-specific storage charge? Microsoft's recap pages publish none.
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: first paragraph / availability: Assigning Copilot or Teams Premium licences and enabling transcription makes full recap available for transcribed meetings. | Found: You can enable or disable intelligent recap for meetings with or without a saved transcript without changing the Copilot setting in the policy. | Fix: Replace the second sentence of the first paragraph with: 'An organisation that has assigned Copilot or Teams Premium licences and enabled transcription has made recap available for transcribed meetings only where the intelligent recap policy and meeting settings allow it; recording enables the speakers, topics and chapters.' This retains the qualifications documented at https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings and https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled sets the default Copilot option to Off. | Found: To set the organizer's default Copilot option to Off and allow them to change it, use the following script: ... Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled | Fix: Append to the row note: 'The Copilot management page documents Disabled and EnabledWithTranscriptDefaultOn; the cmdlet reference lists only Enabled and EnabledWithTranscript under Possible values.' Both pages are already cited. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
--->

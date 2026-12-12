@@ -92,15 +92,17 @@ changes:
     note: "Corrected the roles for Settings -> Signals, added the PowerShell app-version check and the full admin centre path, and narrowed statements about what the banner does and when it appears."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0

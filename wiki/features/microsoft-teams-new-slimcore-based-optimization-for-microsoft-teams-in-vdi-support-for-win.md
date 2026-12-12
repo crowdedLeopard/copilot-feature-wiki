@@ -97,19 +97,23 @@ changes:
     note: "Corrected the Autonomy & actions bullet (Teams starts MsTeamsVdi.exe, which can recreate its profile and download configuration) and reworded the risk rationale and network-boundary sentence; noted guests cannot use uploaded backgrounds; added sources."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Reworded the AppLocker and App Control for Business note to Learn's guidance (no blocking policy, or an exception for the SlimCore packages); removed the network endpoint checklist step, which stays in Risk assessment."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 87
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "14a18331e998ebb1aa070031cecd9650"
+  contradicted: 0
+  attempts: 0
+  hash: "0bc238e381d63f335f62b82e0743b001"
 ---
 
 ## What's changing
@@ -168,7 +172,6 @@ Because the policy allows the new optimisation by default and the plugin ships w
 ### Before rollout
 - Create a Teams VDI policy with VDI2Optimization set to Disabled and grant it to users or groups who must stay on the WebRTC-based optimisation during a pilot.
 - Add the SlimCore Host and Framework packages to the Allowed package family names for non-admin user install policy on Windows devices that block non-admin app installs.
-- Ask network teams to allow Microsoft 365 endpoint IDs 11, 12, 47, 127 and 184 from user devices, and IDs 11 and 12 from the Horizon virtual machines for screen sharing.
 
 ### At rollout
 - Upgrade pilot devices to Horizon Client for Windows 8.17 (2512) or higher and check the VDI status indicator in Teams shows SlimCore optimisation.
@@ -195,7 +198,7 @@ Because the policy allows the new optimisation by default and the plugin ships w
 
 The Teams VDI policy is the only configuration point Learn documents for whether a user gets the new optimisation; Horizon's own Teams settings do not control it. Microsoft Learn documents the policy through the MicrosoftTeams PowerShell module and gives no Teams admin center path for it at the time of writing (December 2026). Group assignment with Grant-CsTeamsVdiPolicy needs a -Rank.
 
-The allow-list policy for the SlimCore packages needs the Windows updates Learn names (KB5052094, KB5052093, KB5055612 or later); AppLocker and App Control for Business need their own exception for the Host and Framework packages. Conditional Access location rules are set in Microsoft Entra, not in Teams; see [/concepts/conditional-access/](/concepts/conditional-access/).
+The allow-list policy for the SlimCore packages needs the Windows updates Learn names (KB5052094, KB5052093, KB5055612 or later). For AppLocker and App Control for Business, Learn says to make sure no configuration or policy blocks the SlimCore MSIX packages (Host and Framework), or to add an exception for them. Conditional Access location rules are set in Microsoft Entra, not in Teams; see [/concepts/conditional-access/](/concepts/conditional-access/).
 
 ## Open questions
 
@@ -208,12 +211,4 @@ The allow-list policy for the SlimCore packages needs the Windows updates Learn 
 risk: Medium. SlimCore handles call media and signalling on the user endpoint, while Omnissa outgoing screen sharing runs on the virtual machine, so network, app-install and Conditional Access rules need review.
 cost: Low. The optimisation is part of the Teams desktop client, which the Teams service description makes available on all supported plans; the cost is admin time for clients, network rules and testing.
 impact: Medium. Users who run Teams in Omnissa Horizon desktops from Windows devices notice it: a different media engine, new features and new failure modes. Other Teams users are unaffected.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls / applicability: AppLocker and App Control for Business need their own exception for the Host and Framework packages. | Found: For App Control for Business and AppLocker, make sure there's no blocking configuration or policy, or add an exception for SlimCore MSIX packages (Host and Framework) | Fix: Replace 'AppLocker and App Control for Business need their own exception for the Host and Framework packages' with 'Ensure AppLocker and App Control for Business do not block the SlimCore Host and Framework packages; add an exception if a blocking policy requires one.' Microsoft gives the alternatives at https://learn.microsoft.com/microsoftteams/vdi-2. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The network access controls the checklist asks administrators to change are represented in the controls table. | Found: Ask network teams to allow Microsoft 365 endpoint IDs 11, 12, 47, 127 and 184 from user devices, and IDs 11 and 12 from the Horizon virtual machines for screen sharing. The table contains VDI policy and package-installation controls, but no network-access row. | Fix: The Before rollout step asking network teams to allow endpoint IDs has no corresponding controls-table row. Remove that checklist bullet; keep the verified endpoint requirements in Risk assessment: Change & support. Do not add a control row.
 -->

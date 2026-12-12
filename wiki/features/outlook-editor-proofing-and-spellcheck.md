@@ -4,7 +4,7 @@ slug: "outlook-editor-proofing-and-spellcheck"
 roadmapId: 495466
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Outlook on the web in GCC High and DoD checks spelling and grammar as users write email and suggests corrections. Launched October CY2025; Microsoft Learn documents no tenant switch for it, so the main task is communication."
+summary: "Outlook on the web in GCC High and DoD checks spelling and grammar as users write email and suggests corrections. Launched; roadmap target October CY2025; Microsoft Learn documents no tenant switch for it, so the main task is communication."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["GCC High","DoD"]
@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "The Exchange Online service description marks Outlook on the web as available in each plan in its feature table, from Business Basic and Office 365 E1 to Exchange Online Kiosk. Microsoft publishes no licence or charge specific to Editor in Outlook on the web."
+  notes: "The Exchange Online service description marks Outlook on the web as available in each plan in its feature table, from Business Basic and Office 365 E1 to Exchange Online Kiosk. Microsoft states that Editor is included in Outlook on the web when signed in with a Microsoft 365 account; no meter or charge specific to Editor is published."
 audiences: ["m365-admin","security","compliance","change-adoption"]
 tags: ["outlook","microsoft-editor","connected-experiences","privacy","exchange","gcc-high","dod"]
 sources:
@@ -49,6 +49,12 @@ sources:
   - title: "Whether Outlook on the web checks spelling of each message when the user clicks Send (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxspellingconfiguration?view=exchange-ps"
     kind: "learn"
+  - title: "Microsoft Editor checks grammar and more in documents, mail, and the web"
+    url: "https://support.microsoft.com/office/91ecbe1b-d021-4e9e-a82e-abc4cd7163d7"
+    kind: "docs"
+  - title: "How to spell check before sending emails in Outlook"
+    url: "https://support.microsoft.com/topic/620b24fc-9cc5-4a2f-a26b-9ff4e02cc193"
+    kind: "docs"
 videos: []
 related: ["connected-experiences","outlook-mailbox-policies"]
 controls:
@@ -74,19 +80,23 @@ changes:
     note: "New briefing on Editor spelling and grammar checking in Outlook on the web for GCC High and DoD."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 36 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: the summary gives October CY2025 as the roadmap target, the licensing text cites Microsoft's statement that Editor is included in Outlook on the web with a Microsoft 365 account, and one checklist step is reworded."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 33
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "e2e97d0e587629c68c28b650b067cd29"
+  claims: 47
+  confirmed: 47
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "87dd61e28a54b14e1ff7f4883f8000a7"
 ---
 
 ## What's changing
@@ -123,7 +133,7 @@ If nobody acts, users get the suggestions, because the roadmap describes the che
 
 Outlook on the web is part of the Exchange Online and Microsoft 365 plans: the [Exchange Online service description](https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description) marks Outlook on the web as available in each plan column of its feature table (Microsoft 365 Business Basic, Business Standard, Business Premium, Office 365 E1, Microsoft 365 E3/E5 and Office 365 E3/E5, F3, Exchange Online Plan 1 and Plan 2, and Exchange Online Kiosk), subject to the page's footnotes. The [Exchange Online for US government environments](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/exchange-online-for-us-government-environments) page lists Outlook on the web as available in GCC, GCC High and DoD.
 
-A licence, meter or charge specific to Editor in Outlook on the web is not yet published. Indirect cost is user communication and helpdesk time.
+[Microsoft states](https://support.microsoft.com/office/91ecbe1b-d021-4e9e-a82e-abc4cd7163d7) that Editor is included in Outlook on the web when signed in with a Microsoft 365 account. A meter or charge specific to Editor in Outlook on the web is not yet published. Indirect cost is user communication and helpdesk time.
 
 ## Scope
 
@@ -137,7 +147,7 @@ A licence, meter or charge specific to Editor in Outlook on the web is not yet p
 
 ### Before rollout
 - Confirm with your security team whether a content-analysing connected experience in Outlook on the web is acceptable, using Microsoft's [connected experiences](/concepts/connected-experiences/) page as the reference.
-- Check whether your Cloud Policy configuration disables connected experiences that analyse content for desktop and mobile Office, and record that this does not cover Office apps in web browsers.
+- Record that the content-analysis privacy policy for desktop and mobile Office is not listed as available for Office apps in web browsers.
 
 ### At rollout
 - Tell users that underlined words in Outlook on the web drafts are Editor suggestions, and that clicking one shows corrections they can accept or ignore.
@@ -170,18 +180,13 @@ Microsoft Learn documents no tenant-wide switch for Editor in Outlook on the web
 
 <!-- rationale
 risk: Low. Editor only suggests corrections that the user chooses to apply, but Microsoft lists it as a connected experience that analyses content, and Learn documents no admin switch for it in Outlook on the web.
-cost: Low. Outlook on the web comes with the Exchange Online and Microsoft 365 plans that include it; no separate Editor licence or meter is published. The cost is communication and helpdesk time.
+cost: Low. Outlook on the web comes with the Exchange Online and Microsoft 365 plans that include it, and Microsoft states that Editor is included in Outlook on the web when signed in with a Microsoft 365 account; no Editor meter is published. The cost is communication and helpdesk time.
 impact: High. Every GCC High and DoD user who writes email in Outlook on the web sees underlined suggestions while composing.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary / date: The feature launched in October CY2025. | Found: Searched: supplied roadmap record status and date fields. It gives status Launched and targetDate October CY2025, but no actual launch date. | Fix: Replace 'Launched October CY2025' with 'Launched; roadmap target October CY2025'. The record establishes the status and target, not the actual launch month.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft has not published licensing specific to Editor in Outlook on the web. | Found: Editor is included in Outlook on the web and Outlook.com when you're signed in with your Microsoft 365 account. | Fix: Replace each claim that Editor licensing is unpublished with: 'Microsoft states that Editor is included in Outlook on the web when signed in with a Microsoft 365 account.' Cite https://support.microsoft.com/office/91ecbe1b-d021-4e9e-a82e-abc4cd7163d7. Keep the separate meter or charge documentation gap distinct. | Source: https://support.microsoft.com/office/91ecbe1b-d021-4e9e-a82e-abc4cd7163d7
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Risk assessment: Change & support; Governance controls / command: The Set-OwaMailboxPolicy reference says SpellCheckerEnabled functions only in Exchange Server 2010, not Exchange Online. | Found: ### -SpellCheckerEnabled This parameter is functional only in Exchange Server 2010. | Fix: Keep the reference limitation, but append: 'Microsoft's new Outlook policy-mapping page nevertheless recommends SpellCheckerEnabled for spell checker settings, conflicting with the parameter reference.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
-- [supported, minor] Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: risk / behaviour: The described corrections are suggestions that the user can choose to apply or ignore; the roadmap does not describe autonomous text changes. | Found: Choose a suggestion to incorporate it into your document. If you don't like the suggestion, choose Ignore Once. | Fix: Add https://support.microsoft.com/topic/620b24fc-9cc5-4a2f-a26b-9ff4e02cc193 to sources as 'How to spell check before sending emails in Outlook'; its Web section supports accepting or ignoring Editor suggestions. | Source: https://support.microsoft.com/topic/620b24fc-9cc5-4a2f-a26b-9ff4e02cc193
-- [supported, minor] front matter: licensing.model; rationale: cost / licensing: Editor in Outlook on the web uses an included licensing model. | Found: Editor is included in Outlook on the web and Outlook.com when you're signed in with your Microsoft 365 account. | Fix: Keep licensing.model as included and add https://support.microsoft.com/office/91ecbe1b-d021-4e9e-a82e-abc4cd7163d7 to sources as 'Microsoft Editor checks grammar and more in documents, mail, and the web'. | Source: https://support.microsoft.com/office/91ecbe1b-d021-4e9e-a82e-abc4cd7163d7
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks readers to check the Cloud Policy setting for content-analysing connected experiences, but the controls table has no corresponding row. | Found: Check whether your Cloud Policy configuration disables connected experiences that analyse content for desktop and mobile Office. / The controls table lists only the Editor tenant-switch gap and CheckBeforeSend. | Fix: Replace that checklist bullet with: 'Record that the content-analysis privacy policy for desktop and mobile Office is not listed as available for Office apps in web browsers.' This removes the unmatched instruction to inspect a control without adding a row.
+- [supported, minor] rationale: impact / behaviour: Every GCC High and DoD user who writes email in Outlook on the web sees underlined suggestions while composing. | Found: Editor provides real-time suggestions in the message body ... Turn specific Editor suggestion types on or off in Outlook on the web or Outlook.com ... Select the buttons on or off per your preferences. | Fix: Replace the impact rationale with: "High. The roadmap describes automatic spelling and grammar checking while people compose email in Outlook on the web in GCC High and DoD." This describes the audience without implying suggestions remain visible regardless of user preferences. | Source: https://support.microsoft.com/topic/620b24fc-9cc5-4a2f-a26b-9ff4e02cc193
+- [supported, minor] What's changing / behaviour: Connected experiences use cloud-based services. | Found: Connected experiences that use cloud-based functionality to provide enhanced Office features to you and your users. | Fix: Add "Overview of privacy controls for Microsoft 365 Apps for enterprise" at https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls to sources for the description of connected experiences as cloud services. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls
 -->

@@ -105,15 +105,17 @@ changes:
     note: "Corrected the statements that Microsoft Learn does not describe the feature and that new Outlook for Windows availability is not stated: the December 4, 2026 new Outlook for Windows release notes confirm the bulk actions; removed that open question."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-12"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,9 +207,9 @@ cost: Low. Outlook on the web and inbox rules are Exchange Online plan features,
 impact: Low. Only users who open their inbox rules and choose to select several of them notice the change.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Exchange admin center route is Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules. | Found: go to Roles > Outlook web app policies ... Features: Select Manage features ... Information management | Fix: Include the omitted Features heading: 'Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules'. The cited page supplies the edit route, and the already-cited create-outlook-web-app-mailbox-policy page documents Inbox Rules under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The service description lists Inbox rules among features included in its Exchange Online plans. | Found: These features are available for all Business ... Enterprise ... and Exchange Online plans (1, 2 and Kiosk) ... Recipients ... Inbox rules | Fix: Keep the service-description attribution, but append: 'Microsoft documentation conflicts on kiosk plans: its troubleshooting article says, "Inbox rules aren't available in Microsoft 365 kiosk plans."' Cite https://learn.microsoft.com/troubleshoot/exchange/administration/you-dont-have-permissions-to-update-the-options-you-specified-error alongside the service description. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Exchange admin center path is Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules. | Found: go to Roles > Outlook web app policies ... Features: Select Manage features ... Information management | Fix: Use 'Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules' in both copies of the path. Features is an omitted heading; the already-cited create-outlook-web-app-mailbox-policy page supplies Inbox Rules under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Exchange Online service description lists Inbox rules among features available across its plans, including Kiosk. | Found: These features are available for all Business (basic, standard, and premium), Enterprise (E1, E3, E5 and F3) and Exchange Online plans (1, 2 and Kiosk) ... Recipients ... Inbox rules | Fix: Keep the service-description attribution and append: 'Microsoft documentation conflicts on kiosk plans: its troubleshooting article says, "Inbox rules aren't available in Microsoft 365 kiosk plans."' Cite https://learn.microsoft.com/troubleshoot/exchange/administration/you-dont-have-permissions-to-update-the-options-you-specified-error. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description
 -->

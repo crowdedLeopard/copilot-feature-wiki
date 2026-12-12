@@ -95,18 +95,20 @@ changes:
     note: "Corrected after verification: the summary now says no setting for this feature is documented yet, rather than that no setting exists."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "held"
+  date: "2026-12-12"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 53
-  confirmed: 53
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d5d82b856a78bf4c36614df56f0ae9ef"
 ---
 
@@ -202,4 +204,10 @@ The settings the roadmap says admins will get are not yet documented. The Teams 
 risk: Low. The roadmap describes content appearing on the room's own two displays, started and stopped from the room controls; it names no new data access, identity change or default that alters existing rooms.
 cost: Low. Microsoft lists dual screen support as a Teams Rooms Pro feature, so the rooms in scope already need that licence; no feature-specific charge is published, and the known cost is admin time to check profiles and brief presenters.
 impact: Low. The change concerns HDMI presentations in Teams Rooms on Android rooms with two displays; the roadmap describes making presentations easier to see from anywhere in the room.
+-->
+
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: After rollout; Open questions: first bullet / applicability: The future feature setting can be added to the dual-display configuration profiles, with Teams admin center still a possible management surface. | Found: Management of settings related to features in this release and future releases is only available within the Teams Rooms Pro management portal | Fix: In After rollout, replace 'and add it to your dual display profiles once it is documented' with 'and configure it in the Teams Rooms Pro management portal once it is documented'. Replace the first Open questions bullet with: 'What is the name of the Teams Rooms on Android setting for showing HDMI content on both displays? Watch the Teams Rooms release notes and the Pro Management portal settings page. The Android June 2026 release notes say management of settings for that release and future releases is available only in the Teams Rooms Pro management portal.' Keep the specific setting path undocumented; the source does not name it. Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note
 -->

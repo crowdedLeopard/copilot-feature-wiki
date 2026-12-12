@@ -1,0 +1,713 @@
+{
+  "slug": "microsoft-teams-raise-hands-in-town-hall",
+  "roadmapId": 499889,
+  "title": "Microsoft Teams: attendees raise their hand in town halls and are brought on screen with mic and camera",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "2 blocking findings (claims 40, 51)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 50,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the capacity-pack requirement omits the explicit exception for qualifying legacy Teams Premium subscriptions until their current term expires. The low cost rating also conflicts with the briefing's stated add-on costs. The roadmap details and all four documented control surfaces are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Town hall attendees can raise their hands.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "With this new update, town halls organized by users with Teams Premium can allow attendees to raise their hand.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope; Risk assessment; rationale: risk",
+      "type": "role",
+      "claim": "Organisers and presenters can bring attendees on screen to share their camera and microphone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "Organizers and presenters can then bring attendees on screen to allow them to share their camera and microphone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes town hall attendees as previously unable to raise their hands.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Currently in a Teams Town hall, attendees cannot raise their hands and share their microphone and camera as they can in a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes town hall attendees as previously unable to share their microphone and camera as in meetings.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Currently in a Teams Town hall, attendees cannot raise their hands and share their microphone and camera as they can in a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "record",
+      "claim": "The roadmap associates this update with town halls organised by users with Teams Premium.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this new update, town halls organized by users with Teams Premium will allow attendees to raise their hand like they would in a standard Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Teams admin release notes list Raise hands in town halls (Premium) under 13 November 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "## November 13, 2025\n\n- **Raise hands in town halls (Premium):**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Cost and licensing",
+      "type": "licensing",
+      "claim": "The November 2025 release note names Teams Premium for the town hall organiser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "With this new update, town halls organized by users with Teams Premium can allow attendees to raise their hand.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether raise hand is on or off by default in the town hall scheduling form.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"town hall\" \"raise hand\" \"default\" \"policy\". Opened teams-admin, plan-events, meetings-events-feature-comparison, events-licensing and manage-reactions-meetings; no town hall raise-hand scheduling default was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Plan for Teams events still says large-audience event attendees cannot share audio or video.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Only presenters and organizers can use their audio and video. Attendees can't share their audio or video, but interact through Q&A.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Change & support",
+      "type": "role",
+      "claim": "The audio and video policy page says only presenters, organisers and co-organisers can use cameras and microphones in large-audience events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+      "quote": "In events optimized for large audiences, only presenters, organizers, and co-organizers can use their cameras and microphones.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope; Change & support",
+      "type": "availability",
+      "claim": "The feature comparison lists raise hand for large-audience events with up to 20,000 attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
+      "quote": "[Raise hand](https://support.microsoft.com/office/raise-your-hand-in-microsoft-teams-meetings-bb2dd8e1-e6bd-43a6-85cf-30822667b372)^2^ | Up to 20,000 attendees",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope; Change & support",
+      "type": "availability",
+      "claim": "For events with 20,001 to 100,000 attendees, raise hand is off in the scheduling form and organisers cannot turn it on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
+      "quote": "For events with 20,001 to 100,000 attendees, this feature is turned off in the scheduling form and can't be turned on by organizers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-10-21T23:15:01.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-10-21T23:15:01\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0]; summary; Why it matters; Governance controls; Governance guidance",
+      "type": "absence",
+      "claim": "No admin UI or API control specifically for town hall raise hand or bringing attendees on screen is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall raise hand bring attendees on screen admin policy; \"town hall\" \"raise hand\" \"Set-CsTeamsMeetingPolicy\". Opened plan-events, set-up-events, manage-reactions-meetings and both Set-CsTeamsEventsPolicy/Set-CsTeamsMeetingPolicy references; no specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The feature is user-opt-in: organisers choose to allow participation and presenters or organisers choose to bring an attendee on screen.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall raise hand bring attendees on screen admin policy default. Read teams-admin, plan-events, set-up-events and both policy cmdlet references. No specific admin switch found; teams-admin says organisers \"can allow\" hand raising and \"can then bring attendees on screen\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Town hall attendees have participated through Q&A while watching rather than sharing audio or video.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Attendees can't share their audio or video, but interact through Q&A.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Organisers can moderate Q&A.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams",
+      "quote": "Organizers can turn on moderation in Q&A settings so that questions and discussions are reviewed before they're published.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/manage-qna-for-teams to sources and cite it for 'Q&A, which organisers can moderate'."
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Bringing an attendee on screen lets that attendee share camera and microphone with the town hall audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "Organizers and presenters can then bring attendees on screen to allow them to share their camera and microphone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Plan for Teams events says recordings start automatically for large-audience events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Recordings start automatically for events, but organizers can turn this off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Organisers can turn automatic recording off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Recordings start automatically for events, but organizers can turn this off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Why it matters; Risk assessment: Security & identity",
+      "type": "default",
+      "claim": "Who can attend events optimized for a large audience defaults to Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "By default, both settings are set to **Everyone**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "availability",
+      "claim": "Everyone allows anyone with the join link to attend.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "**Everyone**: Anyone with the join link may enter or register for the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft's feature documentation does not specify whether anonymous or external attendees can be brought on screen.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"town hall\" \"bring\" \"on screen\" \"anonymous\". Opened teams-admin, plan-events and meetings-events-feature-comparison; these do not specify eligible identities for bringing an attendee on screen. Q&A results did not establish that eligibility.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity; Governance guidance; controls[2]",
+      "type": "applicability",
+      "claim": "The organisation-and-guests attendance option restricts the audience of events created by organisers assigned the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To only allow users in your organization and guests to attend events optimized for large audiences created by organizers with this policy, run the following command:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Raising a hand does not itself put the attendee on screen; an organiser or presenter takes that action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The ability to raise a hand can signal to organizers and presenters, who can then bring attendees on screen to allow them to share their camera and microphone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "date",
+      "claim": "The events licensing changes that moved previously Premium event features to Teams Enterprise took effect on 1 April 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "This article provides an overview of Microsoft Teams events licensing. It describes Teams events capabilities by license and summarizes the April 1, 2026 licensing changes that moved event features previously included in Teams Premium to Teams Enterprise.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Premium licences purchased after April 2026 do not directly provide access to those event capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Teams Premium licenses purchased after April 2026 don't directly provide access to these capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Raise hand appears among the event features of both foundational and advanced licence categories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Advanced event features category includes Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "| Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Advanced category includes the Office 365 and Microsoft 365 A3 and A5 faculty plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Office 365 A3 for Faculty, A5 for FacultyMicrosoft 365 A3 for Faculty, A5 for Faculty",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Advanced event features category includes Teams Premium Legacy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "| Other | Microsoft Teams ExploratoryMicrosoft Teams TrialMicrosoft Teams Essentials | Teams Premium Legacy |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Premium licences purchased before 1 April 2026 retain their previously included features until they expire.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Customers who purchased Teams Premium licenses before April 1, 2026 will continue to have access to all the previously included Teams Premium features and product experiences included with these licenses until they expire.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The events licensing overview does not explicitly identify a licence for bringing a town hall attendee on screen.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"town hall\" \"bring attendees\" \"license\". Read events-licensing and teams-admin. The licensing overview lists attendee mic/camera and raise hand, but not bringing town hall attendees on screen; the historical release note names Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing: Add-on; rationale: cost",
+      "type": "licensing",
+      "claim": "Engagement above 3,000 attendees requires Attendee Capacity Pack add-on licences assigned to organisers, without a legacy-term exception.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Organizers with an active Teams Premium license purchased before April 1, 2026, can continue to host events for up to 100,000 attendees until their current Teams Premium term ends.",
+      "severity": "blocker",
+      "fix": "Qualify the capacity-pack requirement in licensing.notes, the Add-on paragraph and the cost rationale: 'Engagement above 3,000 attendees requires Attendee Capacity Pack add-on licences assigned to organisers, except that organisers with an active Teams Premium licence purchased before 1 April 2026 retain their existing capacity until their current term ends.' Cite https://learn.microsoft.com/microsoftteams/events-licensing."
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects organiser licence entitlements and capacity-pack add-ons for larger engaged events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "To host events with more than 3,000 attendees with engagement capabilities (chat, reactions, raise hand, polls, Q&A), organizations must purchase [Attendee Capacity Pack](teams-add-on-licensing/attendee-capacity-pack) add-on licenses and assign them to organizers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No feature-specific meter is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"town hall\" \"raise hand\" \"meter\". Read events-licensing, meetings-events-feature-comparison and teams-admin; they describe licence and capacity entitlements, not a feature-specific usage meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The creation control is in Teams admin center at Meetings > Events policies > policy > Events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Events policies**. ... Select an existing policy or create a new one. ... turn the **Events optimized for a large audience** toggle **On** or **Off**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents the assigned organisers creating large-audience events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command:\n\n```powershell\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The attendance control is in Teams admin center at Meetings > Events policies > policy > Who can attend events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "For events [optimized for large audiences](plan-events), such as town halls, in the **Who can attend events optimized for a large audience**dropdown list, select one of the following:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests restricts attendance to the organisation and guests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Prerequisite; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The user-scoped events policy controls whether an organiser can create town halls, rather than selectively disabling raise hand.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "**Events optimized for a large audience** (On,Off) | `-AllowTownhalls` (Enabled,Disabled) | Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Plan for Teams events table lists No control for admin management of attendee reactions in large-audience events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "[Attendee reactions](https://support.microsoft.com/office/schedule-a-town-hall-in-microsoft-teams-d493b5cc-9f61-4dac-8027-d837dafb7a4c#bkmk_townhall_reactions) | No control. | Controls whether attendees can engage during the event with live reactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Neither Set-CsTeamsEventsPolicy nor Set-CsTeamsMeetingPolicy documents a raise-hand parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"town hall\" \"raise hand\" \"Set-CsTeamsMeetingPolicy\"; searched both fetched Set-CsTeamsEventsPolicy and Set-CsTeamsMeetingPolicy references for raise and hand. No raise-hand parameter appears in either reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning the large-audience creation setting off after scheduling prevents the affected user running or starting the event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "If you change the value to **Off** after a user schedules an event, they can't run or start the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: cost; rationale: cost; Cost and licensing",
+      "type": "consistency",
+      "claim": "The low cost rating describes indirect costs only despite the briefing also counting Attendee Capacity Pack add-ons as a cost.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "cost: \"low\"; \"Low. ... the cost known is producer briefing time, plus Attendee Capacity Packs only for engagement above 3,000 attendees.\" The assessment scale defines low as indirect cost only and medium as add-on licences for a subset of users.",
+      "severity": "blocker",
+      "fix": "Set cost to 'medium' and replace the cost rationale with: 'Medium. Costs include producer briefing time and Attendee Capacity Pack add-on licences for organisers needing engagement above 3,000 attendees, unless an active qualifying legacy Teams Premium term still covers that capacity.'"
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Set-CsTeamsEventsPolicy reference describes the events policy as still in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "This cmdlet allows you to configure options for customizing Teams events experiences. Note that this policy is currently still in preview.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T10:49:50.806Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=499889",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/plan-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Events optimized for a large audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who can attend events optimised for a large audience",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Who can attend events optimized for a large audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who can attend events optimised for a large audience",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

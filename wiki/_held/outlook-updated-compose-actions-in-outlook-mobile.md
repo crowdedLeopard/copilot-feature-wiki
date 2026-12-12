@@ -51,19 +51,23 @@ changes:
     note: "New briefing: launched compose toolbar customisation in Outlook mobile, with the Android release build, licensing and the absence of an admin setting."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 30 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the after-rollout checklist: it no longer calls the earlier compose toolbar fixed, since the release notes show toolbar rearranging since 2024; it now advises replacing screenshots that no longer match."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 39 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 30
-  confirmed: 29
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ee60272e463786111b73dcea73d05a81"
+  claims: 39
+  confirmed: 37
+  unconfirmed: 2
+  contradicted: 0
+  attempts: 2
+  hash: "5c8e5f1ede07f1c962e31dd543f0d9e3"
 ---
 
 ## What's changing
@@ -122,7 +126,7 @@ The FAQ licenses the app as a whole; Microsoft publishes no separate licence, me
 
 ### After rollout
 - Watch service desk tickets about missing compose actions in Outlook mobile for the first weeks after the app update reaches users.
-- Remove screenshots of the old fixed toolbar from internal help pages.
+- Review toolbar screenshots in internal help pages and replace those that no longer match the current app.
 
 ## Governance controls
 
@@ -153,5 +157,6 @@ impact: Medium. Everyone who writes email in Outlook for iOS or Android sees the
 <!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: After rollout / behaviour: The previous Outlook mobile compose toolbar was fixed rather than user-customisable. | Found: **Compose Toolbar:** The toolbar in Compose now overflows into a drawer (+ icon). Users can rearrange toolbar items to suit their needs. | Fix: Replace 'Remove screenshots of the old fixed toolbar from internal help pages.' with 'Review toolbar screenshots in internal help pages and replace those that no longer match the current app.' The cited release notes already documented customisation for Android in March 2024 and iOS in April 2024. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile
+- [unsupported, blocker] summary / licensing: The updated compose toolbar requires no licence changes. | Found: Searched: Outlook mobile updated compose actions toolbar license pricing meter charge. Opened Outlook mobile release notes and the Exchange Online Outlook mobile FAQ; the FAQ states app-level eligibility, not a no-licence-change guarantee for this feature. | Fix: Replace 'No licence or setting changes; administrators only need to update user guidance and brief the service desk.' with 'No feature-specific licence or admin control is documented; update user guidance and brief the service desk.'
+- [unsupported, blocker] rationale: cost / cost: Updating guides and service desk scripts is the only extra cost of this feature. | Found: Searched: Outlook mobile updated compose actions toolbar license pricing meter charge. Opened the Outlook mobile FAQ and release notes; no passage states that this feature has no other extra cost. Absence of a published separate charge does not establish that guarantee. | Fix: Replace 'the only extra cost is updating guides and service desk scripts' with 'plan for time to update guides and service desk scripts; no separate feature price or meter is published'. Keep the low cost rating.
 -->

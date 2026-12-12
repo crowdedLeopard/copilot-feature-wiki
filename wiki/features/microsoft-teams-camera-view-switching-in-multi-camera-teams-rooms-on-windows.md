@@ -12,7 +12,7 @@ platforms: ["Desktop","Teams and Surface Devices"]
 targetDate: "June CY2026"
 previewDate: null
 risk: "low"
-cost: "low"
+cost: "medium"
 impact: "low"
 defaultState: "user-opt-in"
 action: "review"
@@ -98,7 +98,7 @@ controls:
     note: "No setting documented on the receiving room at the time of writing (December 2026)."
 confidence: "high"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-12"
 roadmapModified: "2026-07-21T22:37:32"
 changes:
   - date: "2026-12-10"
@@ -111,19 +111,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Corrected the cost rating to Medium, since rooms still on Basic need Pro licences and extra cameras are direct costs; removed the Settings Job History checklist step, which had no controls row."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 71
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "3c1edf6fd2b512dc6a4062090299f9ee"
+  contradicted: 0
+  attempts: 0
+  hash: "5ab0911d7fc1e2cda04306fc5c786dbb"
 ---
 
 ## What's changing
@@ -160,7 +164,7 @@ If nobody acts, rooms on Teams Rooms Pro that meet a multi-camera room get the *
 
 The feature is part of Microsoft Teams Rooms Pro. The Teams Rooms release notes mark **Multi-camera view switching** with the icon that means a feature is available only with a Teams Rooms Pro license, and the multiple camera view page lists a resource account with an assigned Teams Rooms Pro license as a prerequisite for the sending room. The Teams Rooms licensing page lists **Multi-camera support** under Pro and not Basic, and says a feature not available for a licence can't be used on devices assigned that licence. The same page lists GCC-High and DoD in Teams Rooms Pro segment availability.
 
-Indirect costs are Pro licences for any room still on Basic, extra certified cameras, and compute that meets Microsoft's recommendation (Intel Core i5 or above; 9th Generation for two or three cameras, 12th Generation for four).
+Potential direct costs are Pro licences for any room still on Basic, extra certified cameras, and compute that meets Microsoft's recommendation (Intel Core i5 or above; 9th Generation for two or three cameras, 12th Generation for four).
 
 ## Scope
 
@@ -177,12 +181,13 @@ Indirect costs are Pro licences for any room still on Basic, extra certified cam
 - Check which Teams Rooms resource accounts hold Teams Rooms Pro (Microsoft 365 admin center > Billing > Licenses), since both rooms need it.
 - Choose which large rooms should send multiple camera feeds, and confirm they have certified single-stream USB cameras and the recommended CPU.
 - Agree with room owners that turning on Multiple camera view disables IntelliFrame and local PTZ in that room.
+
 ### At rollout
 - Turn on **Multiple Camera views** per room in the Teams Rooms Pro Management portal or in the device's admin settings; Microsoft documents it as unavailable for bulk changes.
 - Map the cameras in the order users should cycle through them, using **Video Camera 2** and **Add Camera**, and check **Preview**.
 - Add **Switch camera view** to the quick guide for rooms that meet multi-camera rooms.
+
 ### After rollout
-- Check **Settings Job History** on each room's **Activity** tab in the portal for failed setting changes.
 - Watch multi-camera rooms on older hardware for video freeze or missing streams, and reduce the camera count if they appear.
 
 ## Governance controls
@@ -209,14 +214,6 @@ The controls sit on the sending room. Microsoft documents no setting that stops 
 
 <!-- rationale
 risk: Low. Room users can only cycle between camera feeds that the other room already sends, and the Multiple Camera views setting that makes a room send them is disabled by default.
-cost: Low. The feature is marked as Teams Rooms Pro only, and multiple camera view needs Pro on the sending room; the new cost is Pro licences for rooms that lack one, extra cameras and setup time.
+cost: Medium. Switching is included in Teams Rooms Pro, but rooms still on Basic need Pro licences; extra cameras and suitable compute can add direct costs, alongside setup time.
 impact: Low. Only people in Teams Rooms on Windows that meet with another Windows room sending multiple camera feeds see the new Switch camera view option.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; Cost and licensing; rationale: cost / consistency: The low cost rating represents indirect costs only while the briefing identifies new Pro licenses and extra cameras as costs. | Found: cost: "low"; "Indirect costs are Pro licences for any room still on Basic, extra certified cameras"; "the new cost is Pro licences for rooms that lack one, extra cameras and setup time." | Fix: Set cost to "medium". Replace "Indirect costs are" with "Potential direct costs are". Replace the cost rationale with "Medium. Switching is included in Teams Rooms Pro, but rooms still on Basic need Pro licences; extra cameras and suitable compute can add direct costs, alongside setup time."
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every monitoring control that the checklist tells readers to check appears in the controls table. | Found: After rollout: "Check Settings Job History on each room's Activity tab in the portal for failed setting changes." The table covers sending-room configuration, camera order, Pro licensing and receiving-room switching, but not settings-job history. | Fix: The After rollout checklist step "Check Settings Job History on each room's Activity tab in the portal for failed setting changes" has no corresponding controls-table row.
 -->

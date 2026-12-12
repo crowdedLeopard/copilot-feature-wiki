@@ -1,0 +1,422 @@
+{
+  "slug": "microsoft-teams-configurable-keyboard-shortcuts",
+  "roadmapId": 490048,
+  "title": "Microsoft Teams on Mac: users set their own keyboard shortcuts",
+  "status": "verified",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 32,
+    "confirmed": 32,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing passes: its rollout facts match the roadmap, and Microsoft's documentation supports the shortcut instructions and Teams client licensing basis. Targeted searches found no documented tenant control or feature-specific licence or meter; the briefing correctly distinguishes the Windows editing instructions from the more limited Mac documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap still lists this item as Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Mac as the platform for configurable Teams keyboard shortcuts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Teams: Configurable Keyboard Shortcuts\"; \"products\": [\"Microsoft Teams\"]; \"platforms\": [\"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap also lists Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The roadmap record was last modified on 18 June 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-06-18T17:30:36\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Teams users can set their own keyboard shortcut for an action they frequently use.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Set your own keyboard shortcuts to match your work preferences. Customize the keyboard shortcut for an action you frequently use",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap tells users to click the ellipsis and select Keyboard shortcuts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "by clicking on the ellipsis and selecting Keyboard shortcuts from the menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; Scope; controls[0].note",
+      "type": "behaviour",
+      "claim": "Customisation is a user action in the Teams desktop Keyboard shortcuts window that changes any current shortcut to another combination.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "In the Teams desktop app, press **Ctrl+Period(.)** to open the Keyboard shortcuts window. ... From here, you can change any current shortcut to a different key combination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: Windows editing instructions",
+      "type": "admin-path",
+      "claim": "The Windows tab instructs users to open Keyboard shortcuts with Ctrl+Period, choose Edit shortcut for the desired shortcut and save the edit.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "press **Ctrl+Period(.)** to open the Keyboard shortcuts window. ... Navigate to the desired shortcut, then press **Tab** to move to the **Edit shortcut** button and press **Enter**. After editing, press **Tab** to the **Save** button and press **Enter**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: Windows key combinations",
+      "type": "behaviour",
+      "claim": "The Windows customisation instructions combine a modifier such as Ctrl, Alt or Shift with a letter or character.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "Press keys like **Ctrl**, **Alt**, or **Shift** with a letter or character.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The article says Windows reserves combinations including Ctrl+C and Ctrl+V.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "Some shortcuts (for example, **Ctrl+C** and **Ctrl+V**) are reserved by Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: Mac instructions; Governance guidance",
+      "type": "admin-path",
+      "claim": "Command+Period opens the keyboard shortcuts list on Mac.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "| Show keyboard shortcuts. | Command+Period (.) | Command+Period (.) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: Mac instructions",
+      "type": "admin-path",
+      "claim": "Teams on Mac also exposes Keyboard shortcuts under Settings and more.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "Select the **Settings and more** button in the upper-right corner of Microsoft Teams on Mac, and then select **Keyboard shortcuts**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "absence",
+      "claim": "The cited article gives editing steps on its Windows tab but not on its macOS tab.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: fetched Keyboard shortcuts for Microsoft Teams for 'custom', 'Edit shortcut' and section headings; editing occurs under Windows before '# [MacOS]'. The macOS headings contain no editing section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "The article does not state which combinations macOS reserves.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: fetched Keyboard shortcuts for Microsoft Teams for 'reserved'; the only match is the Windows Ctrl+C/Ctrl+V note before the MacOS tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Customisation is user-opt-in: users choose a replacement combination, while users who do not customise retain the defaults.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "You can now customize keyboard shortcuts in Microsoft Teams, If the default keyboard shortcuts don’t align with your workflow. ... From here, you can change any current shortcut to a different key combination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0] (both sides null); summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No tenant admin UI, policy or automation is documented to disable, lock, reset or distribute standard custom Teams keyboard shortcuts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams keyboard shortcuts customize disable reset standardize admin policy Set-CsTeamsClientConfiguration Mac'; read Manage Teams with policies and Set-CsTeamsClientConfiguration. Neither documents shortcut controls; results provide no such control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The included licensing model uses the existing Teams desktop-client subscription entitlement rather than a published shortcut-specific licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description says all supported subscription plans are eligible for Teams desktop-client access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence condition specific to custom Teams keyboard shortcuts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams keyboard shortcut customization license subscription pricing usage charge meter'; read Teams service description and Keyboard shortcuts for Microsoft Teams. Neither names a shortcut-specific licence; search results supply none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no feature-specific meter or usage charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams keyboard shortcut customization license subscription pricing usage charge meter'; read Teams service description and searched fetched shortcut article for 'charge' and 'meter'. No shortcut meter or usage charge is documented in these results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft describes reassigning shortcuts without describing new access to content.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: roadmap description and fetched Keyboard shortcuts for Microsoft Teams customisation passage for new data access; the passage describes changing existing shortcuts, not gaining content access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft's feature description introduces no new sign-in, permission or identity behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: roadmap description and fetched Keyboard shortcuts for Microsoft Teams for 'permission', 'sign-in' and 'identity'; no such behaviour is described in the shortcut customisation instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The change reassigns keys for existing Teams actions rather than introducing a new autonomous action.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "keyboard shortcuts can be easier than a touchscreen and are an essential alternative to a mouse. ... From here, you can change any current shortcut to a different key combination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Command+E is the published Teams desktop shortcut for Search on Mac.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "| Go to **Search**. | Command+E | Option+Command+E |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Admin roles",
+      "type": "absence",
+      "claim": "No administrator role is documented for configuring this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams configurable keyboard shortcuts customization admin policy PowerShell licensing meter'; read Manage Teams with policies, Set-CsTeamsClientConfiguration and shortcut instructions. No admin shortcut setting or corresponding role is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Teams policies are managed in the Teams admin center or with the Teams PowerShell module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-with-policies",
+      "quote": "Policies are managed through the Teams Admin Center or the Teams PowerShell module, and changes may take up to 24 hours to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls: closing paragraph",
+      "type": "command",
+      "claim": "Set-CsTeamsClientConfiguration configures organisation-wide Teams client settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+      "quote": "Changes the Teams client configuration settings for the specified tenant. ... An organization can have only one effective Teams Client Configuration - these settings will apply across the entire organization for the particular features they control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls: closing paragraph; Open questions",
+      "type": "absence",
+      "claim": "Set-CsTeamsClientConfiguration has no documented keyboard-shortcut parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams keyboard shortcuts customize disable reset standardize admin policy Set-CsTeamsClientConfiguration Mac'; read the full Set-CsTeamsClientConfiguration syntax and parameter reference. No parameter concerns keyboard shortcuts.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T10:49:49.894Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-teams-with-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=490048",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

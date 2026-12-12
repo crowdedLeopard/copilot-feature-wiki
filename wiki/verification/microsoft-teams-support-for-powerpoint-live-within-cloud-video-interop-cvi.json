@@ -1,0 +1,730 @@
+{
+  "slug": "microsoft-teams-support-for-powerpoint-live-within-cloud-video-interop-cvi",
+  "roadmapId": 413712,
+  "title": "Microsoft Teams: PowerPoint Live shown as still images on Cloud Video Interop room devices",
+  "status": "verified-with-gaps",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 57,
+    "confirmed": 55,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The briefing passes: its roadmap facts, licensing requirement and configuration paths and commands are supported. The assertion that the feature takes no autonomous action lacks explicit documentation. Minor corrections should retain Microsoft's troubleshooting prerequisite and reconcile the reporting checklist with the controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Scope; governance; rationales",
+      "type": "record",
+      "claim": "CVI partners can show PowerPoint Live presentations as still images on participating room devices in Teams meetings.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This new functionality will provide CVI Partners with the ability to display still images when PowerPoint live content is being presented within a Microsoft Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The PowerPoint presentation is displayed as video content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The PowerPoint presentation will then be displayed as video content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; governance; rationale: risk",
+      "type": "record",
+      "claim": "The CVI presentation does not include animations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "this will not include animations or embedded videos.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; governance; rationale: risk",
+      "type": "record",
+      "claim": "The CVI presentation does not include embedded videos.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "this will not include animations or embedded videos.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "CVI enables third-party SIP and H.323 video room devices, called VTCs, to join Teams meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Cloud Video Interop (CVI) is a Microsoft Qualified third-party solution that enables third-party SIP and H.323 video room devices (VTCs) to join Microsoft Teams meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "CVI is a partner-provided third-party service rather than a Teams client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Our partners offer CVI, a third-party service that provides interoperability between existing video conferencing and personal video device solutions on premises, and Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing: certified solutions",
+      "type": "availability",
+      "claim": "Microsoft lists Pexip Infinity for Microsoft Teams as a certified CVI solution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Only the CVI partners listed in the following table are certified by Microsoft for video interoperability within Teams meetings. ... Pexip Infinity for Microsoft Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: certified solutions",
+      "type": "availability",
+      "claim": "Microsoft lists Cisco Webex Video Integration for Microsoft Teams as a certified CVI solution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Only the CVI partners listed in the following table are certified by Microsoft for video interoperability within Teams meetings. ... Cisco Webex Video Integration for Microsoft Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: certified solutions; Open questions",
+      "type": "availability",
+      "claim": "Microsoft lists Poly CloudConnect powered by Pexip as a certified CVI solution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Only the CVI partners listed in the following table are certified by Microsoft for video interoperability within Teams meetings. ... Poly CloudConnect powered by Pexip",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: CVI release notes",
+      "type": "date",
+      "claim": "The CVI release notes list CVI Support for PowerPoint live for CY25Q3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| CY25Q3 | CVI Support for PowerPoint live | VTCs are now able to see still content snapshots when Teams participants are presenting PowerPoint live in Teams meetings | Delivered to CVI Partners | Available | Available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: CVI release notes",
+      "type": "availability",
+      "claim": "The release notes give Microsoft's status for PowerPoint Live support as Delivered to CVI Partners.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| CY25Q3 | CVI Support for PowerPoint live | VTCs are now able to see still content snapshots when Teams participants are presenting PowerPoint live in Teams meetings | Delivered to CVI Partners | Available | Available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: CVI release notes; Scope: Tenants",
+      "type": "availability",
+      "claim": "The release notes show PowerPoint Live support as Available for Cisco.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| CY25Q3 | CVI Support for PowerPoint live | VTCs are now able to see still content snapshots when Teams participants are presenting PowerPoint live in Teams meetings | Delivered to CVI Partners | Available | Available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: CVI release notes; Scope: Tenants",
+      "type": "availability",
+      "claim": "The release notes show PowerPoint Live support as Available for Pexip.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| CY25Q3 | CVI Support for PowerPoint live | VTCs are now able to see still content snapshots when Teams participants are presenting PowerPoint live in Teams meetings | Delivered to CVI Partners | Available | Available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The sources do not state whether a tenant or its partner must act before devices receive PowerPoint Live snapshots.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Cloud Video Interop PowerPoint Live still snapshots enable disable default tenant partner setting'. Read roadmap record, cloud-video-interop and meeting-policies-content-sharing; feature-specific enablement and default not stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is August CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap's platform list is Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2025-08-18T23:00:53.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-08-18T23:00:53\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Office 365 compliance and data protection commitments do not cover third-party systems outside Office 365 infrastructure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "The Office 365 compliance and data protection commitments don't cover third-party systems outside of the Office 365 infrastructure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Microsoft advises reviewing third parties' privacy and compliance statements when assessing use of their services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "You should review the privacy and compliance statements from the third parties when assessing the appropriate use of these services for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "A deployed CVI partner service joins the tenant's meetings under consent supplied during CVI provisioning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "You must provide permission consent for the video teleconferencing devices (VTCs) to join your organization's meetings via the partner service. Your partner provides the consent link.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The CVI consent table lists Calls.JoinGroupCall.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Calls.JoinGroupCall.All | Join Group Calls and Meetings as an app | Allows the app to join group calls and scheduled meetings in your organization, without a signed-in user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The CVI consent table lists Calls.JoinGroupCallasGuest.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Calls.JoinGroupCallasGuest.All | Join Group Calls and Meetings as a guest | Allows the app to anonymously join group calls and scheduled meetings in your organization, without a signed-in user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The CVI consent table lists Calls.AccessMedia.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Calls.AccessMedia.All | Access media streams in a call as an app | Allows the app to get direct access to media streams in a call, without a signed-in user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The CVI consent table lists OnlineMeetings.Read.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "OnlineMeetings.Read.All | Read Online Meeting details | Allows the app to read Online Meeting details in your organization, without a signed-in user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description names no new permission for this feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This new functionality will provide CVI Partners with the ability to display still images when PowerPoint live content is being presented within a Microsoft Teams meeting. The PowerPoint presentation will then be displayed as video content, this will not include animations or embedded videos.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "There is no change in autonomous actions because the feature takes no action on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Cloud Video Interop PowerPoint Live snapshots automatic autonomous actions permissions'. Read cloud-video-interop and roadmap description; these describe displaying snapshots, not an explicit absence of autonomous actions or a before-and-after comparison.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'The roadmap describes this feature as displaying PowerPoint Live still images to CVI devices in a Teams meeting.'"
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises contacting the CVI partner if a Teams client works on the same network segment as the failing device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "If Teams functions correctly on this segment, and you followed all the networking and configuration guidelines your partner provided, you should contact the partner for further troubleshooting.",
+      "severity": "minor",
+      "fix": "In both troubleshooting statements, add 'and you have followed all the networking and configuration guidelines your partner provided' after the condition that the Teams client works on the same network segment, as stated at https://learn.microsoft.com/microsoftteams/cloud-video-interop."
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "CVI requires a licence for each user scheduling meetings that a CVI-enabled device should join, supporting the per-user model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "You need a license for each user who schedules meetings in which you want a CVI-enabled device to join.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Exact CVI licensing requirements come from the CVI partner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "You can get the exact licensing requirements from your CVI partner. Licensing must be clear before you start your deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specific to PowerPoint Live still-image support in CVI as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams CVI PowerPoint Live licensing price meter additional license'; 'cloud video interop PowerPoint Live feature separate price license billing meter'. Read cloud-video-interop and licensing search excerpts; no separate feature entitlement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price specific to PowerPoint Live still-image support in CVI as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams CVI PowerPoint Live licensing price meter additional license'; 'cloud video interop PowerPoint Live feature separate price license billing meter'. Read cloud-video-interop and licensing search excerpts; no separate feature price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter specific to PowerPoint Live still-image support in CVI as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams CVI PowerPoint Live licensing price meter additional license'; 'cloud video interop PowerPoint Live feature separate price license billing meter'. Read cloud-video-interop and licensing search excerpts; no separate CVI snapshot meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Meetings",
+      "type": "behaviour",
+      "claim": "After CVI is enabled for a user, their scheduled Teams meetings include details compatible devices need to join.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "After you enable CVI for a user, any Teams meeting they schedule through the Teams Meeting Add-in for Outlook, Teams Client, or OWA include necessary details for compatible devices to join.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Meetings; Governance guidance: After rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The PowerPoint Live meeting policy controls whether the presenter can share PowerPoint presentations, rather than a setting specific to CVI rooms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "This is a per-user policy. This setting controls whether the user can share PowerPoint presentations in a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no Teams admin center path for assigning the CVI service policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'TeamsVideoInteropServicePolicy assign policy Teams admin center user interface'; 'assign cloud video interop policy user Teams admin center UI'. Read cloud-video-interop and Grant-CsTeamsVideoInteropServicePolicy; results document PowerShell assignment, not an admin UI path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Grant-CsTeamsVideoInteropServicePolicy -PolicyName ServiceProviderDisabled -Identity <UserId> disables CVI for the specified user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvideointeropservicepolicy",
+      "quote": "For specific users who need to disable CVI, specify each user with the Identity parameter and use the value ServiceProviderDisabled for the PolicyName parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].governs; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "The existing CVI policy determines whether a user can create a CVI meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvideointeropservicepolicy",
+      "quote": "User needs to be assigned one policy from admin to create a CVI meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].governs; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "The CVI policy designates which supported partner the user uses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvideointeropservicepolicy",
+      "quote": "Microsoft provides pre-constructed policies for each of our supported partners that allow you to designate which of the partners to use for cloud video interop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The -Global option assigns the CVI provider policy tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvideointeropservicepolicy",
+      "quote": "Grant-CsTeamsVideoInteropServicePolicy -PolicyName <Identity of the Policy | $null> -Global\nSpecify the provider for the whole tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Governance controls table and notes",
+      "type": "behaviour",
+      "claim": "CVI policy assignments are cached for six hours, with changes updated after expiry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvideointeropservicepolicy",
+      "quote": "The policy is cached for 6 hours. Changes to the policy are updated after the cache expires. Check for your changes after 6 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The PowerPoint Live control is at Teams admin center > Meetings > Meeting policies > policy > Content sharing > PowerPoint Live.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "go to Meetings > Meeting policies. ... Select the policy that you want to edit. ... Go to the Content sharing section. ... These settings are described in the Screen sharing mode, PowerPoint Live, Whiteboard, Live share, and Shared notes sections in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowPowerPointSharing $false prohibits PowerPoint sharing for that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "-AllowPowerPointSharing: Determines whether Powerpoint sharing is allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.\n-Identity: Specify the name of the policy being created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].scope and note; Governance controls table and notes",
+      "type": "applicability",
+      "claim": "PowerPoint Live is a per-user policy governing sharing in meetings generally, not only meetings with CVI rooms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "This is a per-user policy. This setting controls whether the user can share PowerPoint presentations in a meeting. ... Amanda can't share PowerPoint presentations in meetings even if she's the meeting organizer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Governance controls table and notes",
+      "type": "applicability",
+      "claim": "External participants, including anonymous, guest and external access users, inherit the meeting organiser's PowerPoint Live policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "External participants, including anonymous, guest, and external access users, inherit the policy of the meeting organizer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].ui and api; controls[2].note; Governance controls table and notes",
+      "type": "absence",
+      "claim": "Microsoft documents no separate admin UI or API switch controlling receipt of PowerPoint Live still images by CVI devices.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'MicrosoftTeams PowerShell CVI PowerPoint Live still images snapshots enable disable parameter'. Read cloud-video-interop, meeting-policies-content-sharing, Grant-CsTeamsVideoInteropServicePolicy and Set-CsTeamsMeetingPolicy; no separate snapshot switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: closing notes",
+      "type": "behaviour",
+      "claim": "Each CVI partner supplies an administrative interface for device management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "After CVI is deployed, you can manage the devices using our partners' solutions. Each partner provides you with an administrative interface that includes both license and device management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls: closing notes",
+      "type": "licensing",
+      "claim": "Each CVI partner's administrative interface includes licence management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Each partner provides you with an administrative interface that includes both license and device management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "CVI reporting is available directly in the partner's administrative interface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Reporting is also available directly from the partner administrative interface. For more information on reporting capabilities, contact the partner of your choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-CsOnlineUser | Format-List UserPrincipalName,TeamsVideoInteropServicePolicy lists users with their CVI policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvideointeropservicepolicy",
+      "quote": "Command to get full list of user along with their CVI policy: Get-CsOnlineUser | Format-List UserPrincipalName,TeamsVideoInteropServicePolicy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-CsTeamsVideoInteropServicePolicy Global checks the CVI policy assigned to the whole tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvideointeropservicepolicy",
+      "quote": "Command to get the policy assigned to the whole tenant: Get-CsTeamsVideoInteropServicePolicy Global",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Open questions: Poly CloudConnect",
+      "type": "behaviour",
+      "claim": "The CVI release-notes table has no separate Poly CloudConnect column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| Release Date | Feature Name | Feature Description | Microsoft Status | Cisco | Pexip |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Open questions: Teams town halls",
+      "type": "availability",
+      "claim": "CVI supports VTC presenters joining and presenting in Teams town halls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| CY25Q2 | CVI Support for Teams town halls | Presenters can join and present in Teams town halls using their own Video Teleconferencing (VTC) devices | Delivered to CVI Partners | Available | Available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to check partner reporting, but the controls table has no corresponding monitoring row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check reporting in the partner's administrative interface ... Controls table: CVI policy assignment; PowerPoint Live sharing policy; receipt of PowerPoint Live still images.",
+      "severity": "minor",
+      "fix": "Remove the After rollout checklist bullet beginning 'Check reporting in the partner's administrative interface': it names a monitoring control with no row in the controls table."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T10:49:51.843Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=413712",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvideointeropservicepolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a user's meetings are CVI meetings, and which CVI partner they use",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvideointeropservicepolicy",
+        "reachable": true,
+        "token": "Grant-CsTeamsVideoInteropServicePolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a user can share PowerPoint presentations (PowerPoint Live) in meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "PowerPoint Live"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a user can share PowerPoint presentations (PowerPoint Live) in meetings",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

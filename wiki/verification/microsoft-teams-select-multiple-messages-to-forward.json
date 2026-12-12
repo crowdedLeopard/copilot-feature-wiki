@@ -1,0 +1,564 @@
+{
+  "slug": "microsoft-teams-select-multiple-messages-to-forward",
+  "roadmapId": 536997,
+  "title": "Microsoft Teams: select up to five messages and forward them together",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 39: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 40: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "1 blocking finding (claim 30)"
+    ]
+  },
+  "counts": {
+    "claims": 41,
+    "confirmed": 36,
+    "unconfirmed": 4,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 2,
+    "minor": 4
+  },
+  "summary": "Hold: the channel-chat protection statement omits the required association between the meeting sensitivity label and a container label, and the supported-client requirements. The roadmap facts and the meeting-policy path and command check out, but the claims about forwarding destinations, universal recipient visibility and unchanged data access go beyond the evidence.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This is a Microsoft Teams feature for selecting multiple messages to forward.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams: Select multiple messages to forward",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope; rationale: risk",
+      "type": "record",
+      "claim": "Users can select up to five messages per forward.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now select up to five messages from a chat or channel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The selected messages come from one chat or channel.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "select up to five messages from a chat or channel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The selected messages are forwarded together in one message.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "forward them together in one message",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Forwarding the selected messages preserves their context and order.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "preserving both context and order.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "Risk assessment: Change & support; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap record does not list iOS or Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The record does not specify bundle destinations, recipient presentation or whether files, images and reactions accompany the forward.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now select up to five messages from a chat or channel and forward them together in one message—preserving both context and order.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Multi-message forwarding is user-opt-in, with no documented administrative enablement switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams select multiple messages forward five admin switch forwarding policy licensing prerequisites; Teams forwarding messaging policy admin disable. Read the roadmap, messaging-policies-in-teams and Set-CsTeamsMessagingPolicy; no feature enablement switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included as an option within the licensed Microsoft Teams product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Teams service description says Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence or add-on specific to multi-message forwarding is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams multi-message forwarding licence meter prerequisites; Teams select multiple messages forward five admin switch forwarding policy licensing prerequisites. Read the Teams service description and Teams Premium licensing; neither names feature-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to multi-message forwarding is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams multi-message forwarding licence meter prerequisites. Read the Teams service description and the Teams interoperability pricing search excerpt; no meter specific to multi-message forwarding found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe selecting several messages and forwarding them together as this roadmap feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams forward multiple messages; Teams forward messages chat channel multi select five original order destination. Read messaging policies and Graph chatMessage: forwardToChat; the latter currently supports only one message ID, not the five-message UI bundle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "No prerequisites specific to this feature are published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams select multiple messages forward five admin switch forwarding policy licensing prerequisites; Teams multi-message forwarding licence meter prerequisites. Read the roadmap and Teams service description; no feature-specific prerequisites found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The restriction setting is at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "In the Teams admin center, expand Meetings, and then select Meeting policies. Choose the policy that you want to update, or create a new one. In the Content sharing section, set Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts to Off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -CopyRestriction $false sets the policy controlling organisers' access to the copy restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "-Identity: Specify the name of the policy being created. -CopyRestriction: This parameter enables a setting that controls a meeting option which allows users to disable right-click or Ctrl+C to copy, Copy link, Forward message, and Share to Outlook for meeting chat messages. Type: Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].scope; controls[0].note",
+      "type": "applicability",
+      "claim": "The meeting-policy setting is per organiser rather than a tenant-wide forwarding switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "As an admin, you can choose whether organizers in your organization can restrict participants from copying or forwarding meeting chat messages, live captions, transcripts, and AI-generated insights in the meeting recaps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "The per-organiser policy setting is On by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "By default, this per-organizer setting is set On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The admin policy allows or prevents organisers from using the restriction but does not enforce its use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "You can use the Teams admin policy to allow or prevent meeting organizers from using the Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts feature, but can't enforce the use of the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "A meeting template or sensitivity label can require the restriction; otherwise organisers control it in meeting options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "You can require organizers to prevent copying or forwarding of chat messages, live captions, and transcripts with a meeting template or sensitivity label. If you don't enforce this option with a template or sensitivity label, meeting organizers can control this feature in their meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Cost and licensing: Related controls; Governance controls",
+      "type": "licensing",
+      "claim": "Enforcement through sensitivity labels and custom meeting templates requires Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "Meeting options in sensitivity labels and custom meeting templates require Teams Premium.",
+      "severity": "minor",
+      "fix": "Keep the Teams Premium requirement, and add: 'For assigning Microsoft Purview Information Protection sensitivity labels for meetings, the Teams Premium licensing page also requires a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams."
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The CopyRestriction parameter reference describes the meeting option as covering Forward message for meeting chat messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "This parameter enables a setting that controls a meeting option which allows users to disable right-click or Ctrl+C to copy, Copy link, Forward message, and Share to Outlook for meeting chat messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "The sensitivity label setting Prevent copying and forwarding of meeting chat, live caption, and transcripts lists forwarding messages among the actions it prevents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "The label setting Prevent copying and forwarding of meeting chat, live caption, and transcripts also extends to AI-generated meeting recap content. ... The methods supported to prevent these actions: ... Forward messages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "A sensitivity label with this restriction is enforced for all channel chats, even outside channel meetings, without further qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "the sensitivity label must be associated with a container label for the channel. ... If meeting participants or organizers don't use a Teams client that meets these requirements, the configured label meeting options can't be enforced for these users.",
+      "severity": "blocker",
+      "fix": "Replace the unconditional channel-enforcement statements with: 'For channel meetings and chats, the meeting sensitivity label must be associated with a container label for the channel; then all channel meetings and chats inherit it, including chats outside meetings. Label meeting options cannot be enforced for users whose Teams clients do not meet the documented requirements.' Cite https://learn.microsoft.com/purview/sensitivity-labels-meetings."
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "For non-channel meetings, sensitivity-label enforcement of this restriction is limited to meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "For non-channel meetings, it's enforced only for meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Meetings with a sensitivity label preventing copying chat content to the clipboard override the Teams admin policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "Meetings with a sensitivity label that prevents copying chat content to the clipboard override the Teams admin policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1]; summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No dedicated UI or API setting controlling forwarding of chat and channel messages, including multiple messages, is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams forwarding messaging policy admin disable; Teams Set-CsTeamsMessagingPolicy forward AllowForwarding disable forward messages. Read messaging-policies-in-teams and searched the full Set-CsTeamsMessagingPolicy reference for forward; no dedicated forwarding setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The five-message bundle can be forwarded into another chat or channel.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Forward a message Microsoft Teams destination chat channel everyone forwarded multiple five messages. Read Graph chatMessage: forwardToChat, which documents forwarding one message to a chat; neither that page nor the roadmap establishes destinations for the five-message bundle.",
+      "severity": "major",
+      "fix": "Replace 'into another chat or channel' with 'to recipients' in these passages. Retain the Open questions item asking which destinations support a multi-message forward."
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Everyone in the destination chat or channel will see the forwarded messages.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Forward a message Microsoft Teams destination chat channel everyone forwarded multiple five messages. Read the roadmap and Graph forwardToChat; neither establishes universal recipient visibility for the five-message bundle.",
+      "severity": "major",
+      "fix": "Replace the bullet with: 'Tell users they can select up to five messages and forward them together.' Remove the clause asserting that everyone in the destination will see them."
+    },
+    {
+      "n": 36,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "Forwarding a message is an existing Teams action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/chatmessage-forwardtochat?view=graph-rest-beta",
+      "quote": "Forward a chat message, a channel message, or a channel message reply to a chat.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/graph/api/chatmessage-forwardtochat?view=graph-rest-beta for the existing single-message forwarding action; this beta API documents only one message ID and is not evidence for the multi-select UI."
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, permission or identity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now select up to five messages from a chat or channel and forward them together in one message—preserving both context and order.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes forwarding as a user action and says nothing about autonomous forwarding.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now select up to five messages from a chat or channel and forward them together in one message",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "Multi-message forwarding adds no new data access.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams select multiple messages forward five admin switch forwarding policy licensing prerequisites; Teams forward messages chat channel multi select five original order destination. Read the roadmap and Graph forwardToChat; neither states the new feature's data-access boundaries.",
+      "severity": "minor",
+      "fix": "Remove 'it adds no new data access' from the risk rationale. The roadmap documents the bundle size and order, not its data-access boundaries."
+    },
+    {
+      "n": 40,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Nothing changes for people who do not use multi-message forwarding.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams forward messages chat channel multi select five original order destination. Read the roadmap and Graph forwardToChat; neither establishes that non-users, including recipients of a forwarded bundle, experience no change.",
+      "severity": "minor",
+      "fix": "Remove 'nothing changes for people who do not use it' from the impact rationale; retain the statement that users who forward messages see a new multi-select option."
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Neither cited restriction is described as covering ordinary 1:1 or group chats outside meetings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams sensitivity label prevent copying forwarding one-to-one group chats outside meetings admin disable forwarding multi select. Read manage-chat-sensitive-meetings and sensitivity-labels-meetings; no ordinary non-meeting chat coverage found.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T10:49:51.116Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=536997",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether meeting organisers can restrict participants from copying or forwarding meeting chat messages",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether meeting organisers can restrict participants from copying or forwarding meeting chat messages",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

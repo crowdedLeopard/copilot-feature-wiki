@@ -4,7 +4,7 @@ slug: "microsoft-teams-shared-tab-in-channel"
 roadmapId: 470597
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "The channel Files tab is now called Shared and lists files and links posted in channel conversations as well as the channel's SharePoint library. It launched in November CY2025, and Microsoft documents no admin switch specific to it."
+summary: "The channel Files tab is now Shared and lists files and links from channel conversations as well as the SharePoint library. The roadmap marks it Launched and lists November CY2025 as its target date, and Microsoft documents no admin switch specific to it."
 status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
@@ -77,19 +77,23 @@ changes:
     note: "New briefing: the channel Files tab is renamed Shared, with In Post and In library views. No admin switch specific to the tab is documented."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the summary: it now says the roadmap marks the tab Launched with November CY2025 as its target date, rather than that it launched in November CY2025."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 47
-  confirmed: 46
-  unconfirmed: 1
+  confirmed: 47
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "1796c1d36cec95aa32f26cd1db03b479"
+  attempts: 0
+  hash: "9ae798fa2cc8addc9e9e5f14f8f4c2ac"
 ---
 
 ## What's changing
@@ -175,10 +179,4 @@ Microsoft Learn documents no setting that turns off the Shared tab, its In Post 
 risk: Low. The Shared tab gathers files and links that were already shared in the channel's posts and shows them beside the channel's existing SharePoint library. The roadmap and support pages describe no new storage, sharing permission or identity.
 cost: Low. The Shared tab is part of channels in Microsoft Teams, which the Teams service description lists in every Teams plan. The cost is help-desk time and user communication. Microsoft publishes no licensing that applies to the tab alone.
 impact: High. Every Teams desktop and Mac user who opens a channel sees the renamed tab, and the channel's library now sits behind an In library view.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary / date: The feature launched in November CY2025. | Found: Searched: Microsoft Teams Shared tab channels 470597 launched November 2025. Read the roadmap record and the cited Share files, Use a tab and Collaborate on files support pages. The record gives a targetDate, not an actual launch date; no passage read establishes this launch month. | Fix: Replace 'It launched in November CY2025' with 'The roadmap marks it Launched and lists November CY2025 as its target date'.
 -->

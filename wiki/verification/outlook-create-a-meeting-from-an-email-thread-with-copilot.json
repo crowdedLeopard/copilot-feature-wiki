@@ -1,0 +1,641 @@
+{
+  "slug": "outlook-create-a-meeting-from-an-email-thread-with-copilot",
+  "roadmapId": 494154,
+  "title": "Outlook for iOS and Android: Schedule with Copilot turns an email thread into a meeting invitation",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "1 blocking finding (claim 45)"
+    ]
+  },
+  "counts": {
+    "claims": 45,
+    "confirmed": 44,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing's on-by-default classification is not established by the feature documentation. Microsoft documents a user-invoked drafting option; the general statement about gradual Copilot deployment does not establish this option's default state. The roadmap facts, documented behaviour and control paths and commands are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is July CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "title; front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "This Outlook roadmap item covers Android and iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-07-29T23:15:56.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-07-29T23:15:56\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Schedule with Copilot analyses an email thread to create a draft meeting invitation.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "When you use the Schedule with Copilot option, Copilot analyzes the email and creates a meeting invitation for you",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Copilot fills in the meeting title.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "filling in a meeting title and agenda",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Copilot drafts the meeting agenda.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "filling in a meeting title and agenda",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationales",
+      "type": "behaviour",
+      "claim": "The invitation includes the original email thread as an attachment, creating the described sharing risk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/improve/previous-year-release-notes",
+      "quote": "Copilot builds a complete invite for your review -title, agenda, attendee list, and a summary of the email conversation-plus attaches the original email thread so everyone is up to speed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "The people on the email thread are included as meeting attendees.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "The people on the email thread are included as meeting attendees",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The user can review and change the invitation before sending it.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "Review the meeting invitation, make any changes you want to make, and when you're ready, select Send.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "The documented mobile workflow drafts an invitation and leaves sending to the user selecting Send.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "Review the meeting invitation, make any changes you want to make, and when you're ready, select Send.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "In Outlook mobile, open an email conversation and select More options in the toolbar, then Schedule with Copilot.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "Open an email conversation.\nIn the toolbar, select More options, and then select Schedule with Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The mobile user selects Keep it to accept the suggested content.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "Select Keep it to accept the content Copilot has suggested (you can edit it in the next step, if needed).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Copilot omits the agenda when the email discussion contains little information about future actions.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "If the email discussion doesn't include much info about future actions, Copilot doesn't include an agenda in the meeting invitation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Copilot omits generated content from discussions classified as confidential.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "It also doesn't include content from discussions that are classified as confidential",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Copilot omits generated content from discussions containing potentially harmful or offensive content.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "It also doesn't include content from discussions that are classified as confidential or which contain potentially harmful or offensive content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "In those omission cases, the draft retains the email's original title without generated content.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "In these cases, the draft has the original title of the email, but it doesn't include any generated content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Microsoft's support article also documents the option for new Outlook for Windows and Outlook on the web.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "Applies To\n\nOutlook on the webNew Outlook for Windows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The June 10, 2025 release notes list Schedule a meeting from an email with Copilot for Android, Windows, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/improve/previous-year-release-notes#june-10,-2025",
+      "quote": "## June 10, 2025\n2. **Schedule a meeting from an email with Copilot** [Android, Windows, iOS, Mac, Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The September 16, 2025 release notes list Schedule meetings effortlessly from email threads for iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/improve/previous-year-release-notes#september-16,-2025",
+      "quote": "## September 16, 2025\nUpdates released between September 3, 2025, and September 16, 2025.\n### Outlook\n1. **Schedule meetings effortlessly from email threads** [iOS]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The release notes describe gradual Copilot feature deployment to a subset of tenant users before organisation-wide expansion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/improve/previous-year-release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[0].note; rationale: cost",
+      "type": "licensing",
+      "claim": "The support article's new Outlook tab says this feature requires a Microsoft Copilot (Work) licence.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+      "quote": "This feature is only available if you have a Microsoft Copilot (Work) license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; controls[0].note; Open questions",
+      "type": "absence",
+      "claim": "The support article's mobile tab does not repeat the new Outlook tab's licence note.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read both tabs of Create a meeting agenda with Copilot in Outlook in full; searched '\"Schedule with Copilot\" \"license\" \"mobile\"'. The mobile tab has the four user steps and omission explanation, but no licence note.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The requirements page states that users need a Microsoft Copilot licence for licensed Microsoft Copilot capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "An Exchange Online mailbox is required for Copilot experiences that use email, calendar, meeting or other mailbox data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "An Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot overview describes Microsoft 365 Copilot (Premium) as the full add-on licensed experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "**Microsoft 365 Copilot (Premium)** is the full add-on licensed experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The briefing classifies entitlement through the documented Copilot work licence as add-on licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "**Microsoft 365 Copilot (Premium)** is the full add-on licensed experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter and caps; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price or meter for Schedule with Copilot is published in the Microsoft documentation checked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Schedule with Copilot\" \"price\"'; '\"Schedule with Copilot\" price meter license mobile default'. Read the support article, Copilot requirements, overview and Copilot meter search excerpts; none names a separate price or meter for this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Licences can be assigned at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the **Billing** > [Licenses] page.\n2. Select a product.\n3. On the product details page, select **Assign licenses**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "The printed Set-MgUserLicense call assigns the selected product SKU to a user rather than configuring this individual Outlook option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Assigning licences requires at least the License or User Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1]; summary; Why it matters; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "No per-feature mobile admin UI switch, Intune configuration key or PowerShell control is documented for Schedule with Copilot.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Schedule with Copilot\" \"disable\" Outlook mobile PowerShell policy'; '\"Schedule with Copilot\" \"Set-\"'. Opened and searched the cited Outlook mobile app configuration reference for Copilot: no matches. No feature-specific UI or automation control surfaced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].ui; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Copilot audit logs are accessed in Microsoft Purview portal > Audit, with Activities - operation names used to filter searches.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "Access Copilot audit logs by using the Microsoft Purview portal and selecting **Audit**.\n\nTo search for specific Copilot or AI application scenarios, use the **Activities – operation names** field",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog supports the printed StartDate, EndDate and Operations parameters for searching audit events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+      "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime>\n    [-Operations <String[]>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].api; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Copilot user interactions use the audit operation name CopilotInteraction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "For user interactions with Copilot or Cowork, this property contains *CopilotInteraction*.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "The documented Outlook AppHost describes Copilot use in Outlook desktop, web or mobile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "Outlook | **Copilot in Microsoft Outlook.** The user in engaging Copilot while using Outlook (desktop, web, or mobile).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note; Governance guidance: After rollout; Open questions",
+      "type": "absence",
+      "claim": "The cited audit page does not identify Schedule with Copilot by name or document a distinct identifier for this option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: fetched Audit logs for Copilot and AI applications and searched its full text for 'Schedule with Copilot', 'Schedule a meeting' and 'Schedule meetings effortlessly': no matches. Read its AppHost table and audit-search instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Copilot audit activities are logged automatically as part of Audit (Standard), without additional Copilot audit configuration once auditing is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "The system automatically logs these activities as part of [Audit (Standard)](audit-solutions-overview#audit-standard). If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The support article does not define what classified as confidential means for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read both support article tabs in full; searched 'Outlook Schedule with Copilot confidential sensitivity label meaning'. The article states the exclusion without defining classification; general Purview label excerpts do not define this feature's phrase.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The support article describes user actions and names no new permission or consent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read Create a meeting agenda with Copilot in Outlook, including both platform tabs, notes and Learn more links. Its feature instructions name no new permission or consent requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Schedule with Copilot in Outlook mobile is on by default and reaches users without an administrator enabling it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Schedule with Copilot\" \"default\"'. Read roadmap, support article, Copilot release notes and Outlook mobile configuration reference. They describe user-invoked steps and general Copilot deployment, not this feature being on by default.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"user-opt-in\": the support article documents each user choosing More options > Schedule with Copilot, accepting with Keep it and selecting Send, and the targeted admin-switch search found none. In Why it matters replace the entire sentence beginning 'If nobody acts' with 'Users invoke the option from More options in an open email conversation; expect help desk questions when an agenda comes back empty.' Keep the separate general statement about gradual Copilot deployment; it does not establish a feature-specific default."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T10:49:52.648Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=494154",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/office/create-a-meeting-and-agenda-with-copilot-in-outlook-31a44dfa-62bb-4751-82c4-14327a26759f",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/improve/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft Copilot licence",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users hold a Microsoft Copilot licence",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Audit search for Copilot interactions in Outlook",
+        "docs": "https://learn.microsoft.com/purview/audit-copilot",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Activities – operation names"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Audit search for Copilot interactions in Outlook",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

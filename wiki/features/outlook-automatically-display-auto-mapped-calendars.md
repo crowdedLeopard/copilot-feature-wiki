@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,8 +197,8 @@ cost: Low. Reviewing Full Access grants and communicating the calendar-display c
 impact: Medium. Delegates, assistants and shared mailbox users moving to new Outlook notice extra calendars in their calendar list; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Roles / role: The Mailbox settings and Outlook on the web mailbox policies entries in Feature permissions in Exchange Online specify the relevant permissions. | Found: Mailbox settings | Organization Management ... Recipient Management ... Outlook on thew web mailbox policies | Organization Management ... Recipient Management | Fix: Add 'Feature permissions in Exchange Online' at https://learn.microsoft.com/exchange/permissions-exo/feature-permissions to sources and link that title in the Roles sentence. | Source: https://learn.microsoft.com/exchange/permissions-exo/feature-permissions
+- [supported, minor] Governance controls: Roles / role: The Mailbox settings and Outlook on the web mailbox policies entries in Feature permissions in Exchange Online specify the relevant permissions. | Found: | Mailbox settings | Organization Management <br> Recipient Management | | Outlook on thew web mailbox policies | Organization Management <br> Recipient Management | | Fix: Add 'Feature permissions in Exchange Online' at https://learn.microsoft.com/exchange/permissions-exo/feature-permissions to sources and link that title in the Roles sentence. | Source: https://learn.microsoft.com/exchange/permissions-exo/feature-permissions
 -->
