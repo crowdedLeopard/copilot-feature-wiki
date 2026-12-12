@@ -5,7 +5,7 @@ roadmapId: 575283
 topic: "governance"
 products: ["Microsoft Purview"]
 summary: "Microsoft plans to label existing SharePoint files with their library's default sensitivity label in GCC, GCC High and DoD, targeted for December CY2026. Learn documents this as an admin-created auto-labeling policy; review before creating one."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Web"]
@@ -42,6 +42,9 @@ sources:
     kind: "learn"
   - title: "Learn about Microsoft Purview billing models"
     url: "https://learn.microsoft.com/purview/purview-billing-models"
+    kind: "learn"
+  - title: "Restrict access to content by using sensitivity labels to apply encryption"
+    url: "https://learn.microsoft.com/purview/encryption-sensitivity-labels"
     kind: "learn"
   - title: "Whether the policy runs in simulation or labels files (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy"
@@ -109,8 +112,8 @@ controls:
     note: "Read-only. Filter on the Applied sensitivity label file event; ActionScourceDetails 6 marks a label applied by a library default."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-26"
-roadmapModified: "2026-11-26T00:16:54"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-20"
     note: "First briefing for roadmap item 575283, the GCC, GCC High and DoD item; the Worldwide item is 559105."
@@ -144,19 +147,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
-version: 7
+  - date: "2026-12-12"
+    note: "Corrected after verification: removed the After rollout step to edit the site selection, which had no control row; added the encryption page as a source; status text now says Rolling out, as the roadmap record does."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+version: 8
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
-  version: 7
+  status: "verified"
+  date: "2026-12-12"
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 81
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "fb8d1d2df43b0e2d65b98eca55c019c7"
+  hash: "5c18fa26bb09692d35878c90b8c704c9"
 ---
 
 ## What's changing
@@ -165,13 +172,13 @@ Microsoft plans to apply a SharePoint document library's default sensitivity lab
 
 Microsoft Learn documents how this works: an administrator creates an auto-labeling policy and selects the option to apply default sensitivity labels from SharePoint document libraries to existing files. The policy does not inspect file content; the label comes from each library's default setting. Learn says you can currently create one policy of this type per tenant, covering up to 10 specific SharePoint sites, and that it evaluates only libraries that have a default label. The library default setting on its own still lists "Doesn't apply to existing files at rest in SharePoint" as a limitation; it labels new files and files that users edit.
 
-This roadmap item (575283) covers GCC, GCC High and DoD on the web. It is In development, with a General Availability target of December CY2026; the previous version of this page gave January CY2027. Microsoft lists the same feature under roadmap item 559105 for Worldwide (Standard Multi-Tenant), which is marked Launched. The Learn page does not say which clouds the policy option is available in.
+This roadmap item (575283) covers GCC, GCC High and DoD on the web. It is Rolling out, with a General Availability target of December CY2026; the previous version of this page gave January CY2027. Microsoft lists the same feature under roadmap item 559105 for Worldwide (Standard Multi-Tenant), which is marked Launched. The Learn page does not say which clouds the policy option is available in.
 
 ## Why it matters
 
 This closes a known gap: libraries that were given a default label after content was added hold unlabelled files that only get the label when someone edits them. Once the policy runs, eligible older files take the library's label, and with it any encryption, so people may lose access they had or see files behave differently in Office.
 
-Nothing is relabelled until an administrator creates the policy and turns it on after simulation, so the work is a decision about which libraries to include and whether their defaults suit older content. With the government-cloud target now December CY2026, that review is worth doing before the option appears.
+Nothing is relabelled until an administrator creates the policy and turns it on after simulation, so the work is a decision about which libraries to include and whether their defaults suit older content. With the government-cloud item now rolling out against a December CY2026 target, that review is worth doing before the option appears.
 
 ## Risk assessment
 
@@ -220,7 +227,6 @@ A licence entry specific to this policy type is not yet published, and Learn doc
 ### After rollout
 - Open **View details** for the policy to check labelled items and failures; use `Get-AutoSensitivityLabelPolicy` with `-IncludeProgressFeedback` to check labelling progress counts.
 - Search the audit log for **Applied sensitivity label file** events on the selected sites.
-- Edit the policy to replace the site selection with the next batch once results are reviewed.
 
 ## Governance controls
 
@@ -254,11 +260,4 @@ The Security & Compliance PowerShell reference for New-AutoSensitivityLabelPolic
 risk: Low. Learn documents labelling of existing files through an auto-labeling policy that an administrator creates, simulates and turns on, so files are not relabelled until someone does that.
 cost: Medium. Service-side auto-labeling and library default labelling are listed for premium plans such as Microsoft 365 E5/A5/G5 and Office 365 E5/A5/G5; E3 or Business Premium manual-labelling entitlement does not include automatic labelling.
 impact: Medium. People who work in the selected libraries may find older files carrying the library's label and any encryption it applies; the policy covers up to 10 sites at a time.
--->
-
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: impact / behaviour: Applying a label configured for encryption can restrict who can open or use older files. | Found: When a document, email, or meeting invite is encrypted, access to the content is restricted ... Can be decrypted only by users authorized by the label's encryption settings. | Fix: Add https://learn.microsoft.com/purview/encryption-sensitivity-labels to sources to support the statements about label encryption changing file access. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
-- [contradicted, minor] Governance guidance: After rollout, final bullet / consistency: The checklist instructs administrators to edit site selection, but no controls-table row covers that setting. | Found: Edit the policy to replace the site selection with the next batch once results are reviewed. | The table covers creation, enablement, the tenant switch, progress and audit, not editing site selection. | Fix: Remove the final After rollout bullet: 'Edit the policy to replace the site selection with the next batch once results are reviewed.' Retain the descriptive batching statement in Risk assessment.
 -->

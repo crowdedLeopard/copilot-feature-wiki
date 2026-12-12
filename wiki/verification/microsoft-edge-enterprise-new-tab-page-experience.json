@@ -3,7 +3,7 @@
   "roadmapId": 536577,
   "title": "Microsoft Edge: modern Enterprise new tab page for Edge for Business",
   "status": "verified-with-gaps",
-  "date": "2026-12-09",
+  "date": "2026-12-12",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 59,
-    "confirmed": 59,
+    "claims": 61,
+    "confirmed": 61,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, existing controls and licensing statements are supported. The December 8 Beta release notes still describe the same controlled rollout without adding configuration details. One minor correction should acknowledge Microsoft's differing labels for the Microsoft 365 content option.",
+  "summary": "The briefing passes: its roadmap facts, existing controls and qualified gaps agree with Microsoft's documentation. The updated Beta notes still describe a controlled rollout without documenting a dedicated switch or default. One minor correction should acknowledge that Microsoft's two articles use different labels for the Microsoft 365 content setting.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Scope: Users",
       "type": "record",
-      "claim": "Microsoft plans a modern Enterprise new tab page experience for Microsoft Edge for Business.",
+      "claim": "The roadmap describes a modern new tab page experience for Microsoft Edge for Business.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Edge: Enterprise New Tab Page experience; A modern experience for the New Tab Page (NTP) on Microsoft Edge for Business.",
+      "quote": "A modern experience for the New Tab Page (NTP) on Microsoft Edge for Business.",
       "severity": null,
       "fix": null
     },
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant) and does not list other clouds.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and does not list other clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The record lists Web as the platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The record was modified on 2026-10-09T22:04:35.",
+      "claim": "The record was modified on October 9, 2026 at 22:04:35.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-09T22:04:35\"",
@@ -114,9 +114,9 @@
     },
     {
       "n": 9,
-      "where": "What's changing: final paragraph",
+      "where": "What's changing: roadmap paragraph",
       "type": "record",
-      "claim": "The November 2026 target has passed while the supplied record still says In development.",
+      "claim": "The November CY2026 target has passed while the supplied record still says In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\"; \"targetDate\": \"November CY2026\"",
@@ -127,10 +127,10 @@
       "n": 10,
       "where": "summary; What's changing; Scope: Rollout; Governance guidance",
       "type": "behaviour",
-      "claim": "The release notes describe the Enterprise new tab page change as a controlled feature rollout.",
+      "claim": "Microsoft describes the Enterprise New Tab Page experience as a controlled feature rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Enterprise New Tab Page experience. A modern experience for the New Tab Page (NTP) on Microsoft Edge for Business. **Note:** This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout.",
+      "quote": "Enterprise New Tab Page experience. A modern experience for the New Tab Page (NTP) on Microsoft Edge for Business. Note: This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout.",
       "severity": null,
       "fix": null
     },
@@ -138,10 +138,10 @@
       "n": 11,
       "where": "What's changing: release-note paragraph",
       "type": "date",
-      "claim": "Beta 146 release notes dated February 19, 2026 list this experience and its controlled rollout.",
+      "claim": "Beta 146 lists the experience on February 19, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 146.0.3856.13: February 19, 2026 ... **Enterprise New Tab Page experience**. A modern experience for the New Tab Page (NTP) on Microsoft Edge for Business. **Note**: This is a controlled feature rollout.",
+      "quote": "Version 146.0.3856.13: February 19, 2026 ... Enterprise New Tab Page experience. A modern experience for the New Tab Page (NTP) on Microsoft Edge for Business.",
       "severity": null,
       "fix": null
     },
@@ -149,10 +149,10 @@
       "n": 12,
       "where": "What's changing: release-note paragraph; Scope: Rollout",
       "type": "date",
-      "claim": "Stable 146.0.3856.59 release notes dated March 13, 2026 list this experience and its controlled rollout.",
+      "claim": "Stable 146.0.3856.59 lists the experience on March 13, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 146.0.3856.59: March 13, 2026 (Stable) ... **Enterprise New Tab Page experience**. Microsoft Edge for Business introduces a modern experience for the New Tab Page (NTP). ... **Note:** This is a controlled feature rollout.",
+      "quote": "Version 146.0.3856.59: March 13, 2026 (Stable) ... Enterprise New Tab Page experience. Microsoft Edge for Business introduces a modern experience for the New Tab Page (NTP).",
       "severity": null,
       "fix": null
     },
@@ -160,150 +160,194 @@
       "n": 13,
       "where": "What's changing: release-note paragraph; Scope: Rollout; Governance guidance: At rollout",
       "type": "date",
-      "claim": "Beta 159.0.4402.7 release notes dated November 19, 2026 again list this experience and its controlled rollout.",
+      "claim": "Beta 159.0.4402.7 lists the experience on November 19, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 159.0.4402.7: November 19, 2026 ... **Enterprise New Tab Page experience.** A modern experience for the New Tab Page (NTP) on Microsoft Edge for Business. **Note:** This is a controlled feature rollout.",
+      "quote": "Version 159.0.4402.7: November 19, 2026 ... Enterprise New Tab Page experience. A modern experience for the New Tab Page (NTP) on Microsoft Edge for Business.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing: release-note paragraph",
+      "where": "What's changing: distinction from Copilot new tab page",
       "type": "behaviour",
-      "claim": "Stable 146 lists the Copilot New Tab Page separately from the Enterprise New Tab Page experience.",
+      "claim": "The Stable 146 notes list Enterprise New Tab Page experience and Copilot New Tab Page as separate changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "**Enterprise New Tab Page experience**. Microsoft Edge for Business introduces a modern experience for the New Tab Page (NTP). ... **Copilot New Tab Page**. Search, chat, and explore the web from one search box",
+      "quote": "Enterprise New Tab Page experience. Microsoft Edge for Business introduces a modern experience for the New Tab Page (NTP). ... Copilot New Tab Page. Search, chat, and explore the web from one search box with Copilot-suggested actions",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "summary; What's changing: first paragraph",
+      "where": "summary; What's changing: opening paragraph",
       "type": "absence",
-      "claim": "Microsoft Learn has not described the modern design beyond the roadmap and release-note description.",
+      "claim": "Microsoft has not published a description of the modern design beyond the modern-experience announcement.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge \"modern\" \"Enterprise\" \"new tab\" design content identity prerequisites price. Opened Enterprise new tab page, identity support, Copilot configuration and Beta release notes, including December 8 Beta 160; none describes this modern design.",
+      "quote": "Searched: \"Enterprise New Tab Page experience\"; opened Enterprise NTP, Edge Beta notes including December 11 and December 8, Stable notes and archived Stable notes. The modern-experience entries supply no design details.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "where": "What's changing: current Work tab; Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated whether the modern experience arrives automatically for everyone or needs an admin step.",
+      "claim": "Microsoft has not stated what content the modern design shows or which current Work tab components it retains.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge \"Enterprise New Tab Page experience\" policy enabled default licensing modern. Read roadmap, Beta 146/159/160 and Stable 146 notes, Enterprise new tab page and policy reference; controlled rollout text does not specify the default or admin activation.",
+      "quote": "Searched: \"Enterprise New Tab Page experience\" and \"Enterprise\" \"modern\" \"new tab\" policy default license meter admin roles; opened Enterprise NTP and current/archived Edge release notes. The detailed cards describe the existing feed, not the modern design.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing: current experience paragraph",
-      "type": "behaviour",
-      "claim": "The existing Enterprise new tab page offers a Work tab.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The modern experience's default state, automatic reach and need for an administrator enabling step are not stated.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
-      "quote": "Any enterprise user of Microsoft Edge can use this by opening a new tab and then selecting the **Work** tab.",
+      "source": null,
+      "quote": "Searched: \"Enterprise new tab\" \"default\" \"modern\"; opened Enterprise NTP, Edge policy reference and Beta/Stable release notes. The supplied roadmap and modern-experience rollout entries do not specify a default or an enabling step.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing: current experience paragraph; Open questions",
-      "type": "behaviour",
-      "claim": "The existing experience provides recently used Microsoft 365 documents.",
+      "where": "controls[0].ui; controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No dedicated UI switch or automation setting for the modern Enterprise new tab page is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
-      "quote": "quick access to recently used M365 documents, recent SharePoint sites, upcoming Outlook events, M365 apps, and To-Do tasks.",
+      "source": null,
+      "quote": "Searched: \"Enterprise New Tab Page\" \"policy\" \"modern\"; opened Edge Policies, Enterprise NTP, Manage Industry news and Beta release notes. Listed new-tab policies include general controls and Copilot controls, but no dedicated modern Enterprise experience switch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing: current experience paragraph; Open questions",
-      "type": "behaviour",
-      "claim": "The existing experience provides recent SharePoint sites.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included in the existing O365 entitlement for Enterprise New tab page.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
-      "quote": "quick access to recently used M365 documents, recent SharePoint sites, upcoming Outlook events, M365 apps, and To-Do tasks.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-security-identity",
+      "quote": "| Feature | Microsoft Entra ID | Microsoft Entra ID Free | On-premises AD DS | MSA | ... | Enterprise New tab page | Requires O365 | Requires O365 | No | N/A |",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing: current experience paragraph; Open questions",
-      "type": "behaviour",
-      "claim": "The existing experience provides upcoming Outlook events.",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Enterprise New tab page requires O365 for Microsoft Entra ID profiles.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
-      "quote": "quick access to recently used M365 documents, recent SharePoint sites, upcoming Outlook events, M365 apps, and To-Do tasks.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-security-identity",
+      "quote": "| Feature | Microsoft Entra ID | Microsoft Entra ID Free | On-premises AD DS | MSA | ... | Enterprise New tab page | Requires O365 | Requires O365 | No | N/A |",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing: current experience paragraph",
-      "type": "behaviour",
-      "claim": "The existing experience provides Microsoft 365 apps.",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Enterprise New tab page requires O365 for Microsoft Entra ID Free profiles.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
-      "quote": "quick access to recently used M365 documents, recent SharePoint sites, upcoming Outlook events, M365 apps, and To-Do tasks.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-security-identity",
+      "quote": "| Feature | Microsoft Entra ID | Microsoft Entra ID Free | On-premises AD DS | MSA | ... | Enterprise New tab page | Requires O365 | Requires O365 | No | N/A |",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing: current experience paragraph; Open questions",
-      "type": "behaviour",
-      "claim": "The existing experience provides To Do tasks.",
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "The existing Enterprise New tab page support table marks on-premises AD DS as No.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
-      "quote": "We have To Do integration in the browser so you can get all the greatness of Microsoft To Do in an easily accessible format.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-security-identity",
+      "quote": "| Feature | Microsoft Entra ID | Microsoft Entra ID Free | On-premises AD DS | MSA | ... | Enterprise New tab page | Requires O365 | Requires O365 | No | N/A |",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing: current experience paragraph; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not said which current Work tab content the modern design retains.",
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "The existing Enterprise New tab page support table marks MSA as N/A.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge \"modern\" \"Enterprise\" \"new tab\" design content identity prerequisites price. Read Enterprise new tab page, Stable 146 and Beta 146/159/160 entries; current content is documented, but no retained-content list for this redesign was found.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-security-identity",
+      "quote": "| Feature | Microsoft Entra ID | Microsoft Entra ID Free | On-premises AD DS | MSA | ... | Enterprise New tab page | Requires O365 | Requires O365 | No | N/A |",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The existing Work tab respects document permissions.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Licensing requirements specific to the modern design are not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
-      "quote": "The **Work** tab always respects the permissions that are set on documents and won't show your documents to people who don't have access to them.",
+      "source": null,
+      "quote": "Searched: \"Enterprise new tab\" licensing pricing; opened Edge identity support, Enterprise NTP and Edge Beta/Stable release notes. O365 is specified for the existing Enterprise New tab page; no modern-design-specific licence is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[0].ui; controls[0].api; Governance controls; Open questions",
+      "where": "Scope: Prerequisites and admin roles",
       "type": "absence",
-      "claim": "No dedicated UI or automation switch for the modern Enterprise new tab page experience is documented.",
+      "claim": "Prerequisites specific to the modern design are not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge \"Enterprise New Tab Page experience\" policy enabled default licensing modern. Read Edge policy reference's NewTab/NTP entries, Enterprise new tab page, Manage Industry news and Beta 160 notes; no dedicated switch found.",
+      "quote": "Searched: Microsoft Edge Enterprise New Tab Page modern experience rollout policy licensing default; opened Enterprise NTP, Edge identity support and Beta/Stable release notes. No prerequisites specific to the modern design are stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
+      "where": "Scope: Users",
+      "type": "absence",
+      "claim": "Profile or entitlement changes specific to the modern design have not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Enterprise New Tab Page experience\" and \"Enterprise new tab\" licensing pricing; opened Edge identity support, Enterprise NTP and Edge release notes. No modern-design profile or entitlement changes are specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Work feed eligibility",
+      "type": "licensing",
+      "claim": "The Beta 135 notes describe the current Work Feed as available to Work Feed-eligible Commercial users with a Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
+      "quote": "The Work Feed experience, available on the New Tab Page (NTP) for Work Feed-eligible Commercial users with a Microsoft 365 subscription, will have changing and updated functionalities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Work feed eligibility",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the Beta 135 Work Feed eligibility wording applies unchanged to the modern design.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Enterprise New Tab Page experience\" and \"Enterprise new tab\" licensing pricing; opened archived Beta 135, current Beta notes and Enterprise NTP. The modern-experience announcement does not restate Work Feed eligibility.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter for this feature is documented at the time of writing in December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Enterprise New Tab Page\" meter billing price modern and \"Enterprise new tab\" licensing pricing; opened Edge identity support, Enterprise NTP and Edge release notes. No meter for the modern Enterprise new tab page was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "controls[1].ui; Governance controls: rendered table",
       "type": "admin-path",
-      "claim": "Group Policy exposes Administrative Templates > Microsoft Edge > Startup, home page and new tab page > Allow Microsoft content on the new tab page.",
+      "claim": "Group Policy exposes Allow Microsoft content on the new tab page under Administrative Templates > Microsoft Edge > Startup, home page and new tab page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagecontentenabled",
       "quote": "GP name: Allow Microsoft content on the new tab page; GP path (Mandatory): Administrative Templates/Microsoft Edge/Startup, home page and new tab page",
@@ -311,8 +355,8 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[1].api; Governance controls: rendered table and closing paragraph",
+      "n": 31,
+      "where": "controls[1].api; Governance controls: rendered table",
       "type": "command",
       "claim": "NewTabPageContentEnabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
@@ -322,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance",
+      "n": 32,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance guidance; Governance controls",
       "type": "behaviour",
-      "claim": "Disabling NewTabPageContentEnabled hides Microsoft content on the new tab page.",
+      "claim": "Disabling NewTabPageContentEnabled prevents Microsoft content from appearing on the new tab page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagecontentenabled",
       "quote": "If you disable this policy, Microsoft Edge doesn't display Microsoft content on the new tab page.",
@@ -333,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 33,
       "where": "controls[1].note; controls[3].note; Governance guidance; Governance controls",
       "type": "behaviour",
       "claim": "NewTabPageContentEnabled takes precedence over Microsoft 365 admin portal configuration for Entra ID profiles.",
@@ -344,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
       "type": "applicability",
-      "claim": "The NewTabPageContentEnabled description explicitly includes Microsoft Entra ID profiles.",
+      "claim": "The policy description explicitly includes Microsoft Entra ID profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagecontentenabled",
       "quote": "This policy applies for Microsoft Edge to all profile types, namely unsigned local user profiles, profiles signed in using a Microsoft Account, profiles signed in using Active Directory, and profiles signed in using Microsoft Entra ID.",
@@ -355,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
       "where": "controls[1].scope",
       "type": "applicability",
-      "claim": "The Microsoft-content policy is applied per user profile.",
+      "claim": "NewTabPageContentEnabled supports per-profile configuration, represented as user scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagecontentenabled",
       "quote": "Per Profile: Yes",
@@ -366,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "controls[2].ui; Governance controls: rendered table",
       "type": "admin-path",
-      "claim": "Group Policy exposes Administrative Templates > Microsoft Edge > Startup, home page and new tab page > Configure the new tab page URL.",
+      "claim": "Group Policy exposes Configure the new tab page URL under Administrative Templates > Microsoft Edge > Startup, home page and new tab page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagelocation",
       "quote": "GP name: Configure the new tab page URL; GP path (Mandatory): Administrative Templates/Microsoft Edge/Startup, home page and new tab page",
@@ -377,8 +421,8 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[2].api; Governance controls: rendered table and closing paragraph",
+      "n": 37,
+      "where": "controls[2].api; Governance controls: rendered table",
       "type": "command",
       "claim": "NewTabPageLocation is a REG_SZ registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
@@ -388,21 +432,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[2].governs; Why it matters; Risk assessment; Governance guidance; rationale: impact",
-      "type": "behaviour",
-      "claim": "NewTabPageLocation determines the URL opened when new tabs are created.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagelocation",
-      "quote": "Configures the default URL for the new tab page. ... This policy determines the page that opens when new tabs are created (including when new windows are opened).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 38,
       "where": "controls[2].note; Risk assessment: Change & support; Governance controls",
       "type": "applicability",
-      "claim": "On Windows, NewTabPageLocation is available only on domain-joined, Entra-joined or device-management-enrolled instances.",
+      "claim": "On Windows, NewTabPageLocation is available only on domain-joined, Microsoft Entra-joined or device-management-enrolled instances.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagelocation",
       "quote": "This policy is available only on Windows instances that are joined to a Microsoft Active Directory domain, joined to Microsoft Azure Active Directory, or joined to instances that enrolled for device management.",
@@ -410,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
       "where": "controls[2].note",
       "type": "default",
-      "claim": "When NewTabPageLocation is not configured, Edge uses the default new tab page.",
+      "claim": "The default new tab page is used when NewTabPageLocation is not configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagelocation",
       "quote": "If you don't configure this policy, the default new tab page is used.",
@@ -421,10 +454,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
+      "where": "controls[2].governs; Why it matters; Governance guidance; Governance controls; rationale: impact",
+      "type": "behaviour",
+      "claim": "NewTabPageLocation specifies the URL opened when a new tab is created, permitting replacement of the standard page with an internal URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagelocation",
+      "quote": "Configures the default URL for the new tab page. ... This policy determines the page that opens when new tabs are created (including when new windows are opened).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "controls[2].scope",
       "type": "applicability",
-      "claim": "The new-tab URL policy is applied per user profile.",
+      "claim": "NewTabPageLocation supports per-profile configuration, represented as user scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagelocation",
       "quote": "Per Profile: Yes",
@@ -432,21 +476,32 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 42,
       "where": "controls[3].ui; Governance controls: rendered table",
       "type": "admin-path",
       "claim": "The Microsoft 365 admin center path is Settings > Org settings > Services > News > Microsoft Edge new tab page > Allow Microsoft 365 content on the new tab page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-industry-news",
-      "quote": "go to **Settings** > **Org settings** > **Services** > News. ... In the **News** panel, click **Microsoft Edge new tab page**. ... Select **Allow Microsoft 365 content on the new tab page**.",
+      "quote": "go to Settings > Org settings > Services > News. ... In the News panel, click Microsoft Edge new tab page. ... Select Allow Microsoft 365 content on the new tab page.",
       "severity": "minor",
       "fix": "Keep the path. Add to controls[3].note: 'The Enterprise new tab page article calls this option \"Show Microsoft 365 content on the Microsoft Edge new tab page\" (https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp); this row uses the label in Manage Industry news.'"
     },
     {
-      "n": 39,
-      "where": "controls[3].scope; controls[3].governs",
+      "n": 43,
+      "where": "controls[3].api; Governance controls: rendered table",
+      "type": "absence",
+      "claim": "No automation operation for the Microsoft 365 admin center News content-allowance setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Allow Microsoft 365 content\" \"new tab\" Graph PowerShell API; \"Microsoft Graph\" \"News\" \"new tab page\" settings; \"Edge\" \"News\" \"organizationSettings\". Opened Manage Industry news and Enterprise NTP; results document UI or separate Edge policies, not this setting's API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[3].scope; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "The Microsoft 365 admin center News setting controls the experience for the organisation.",
+      "claim": "The Microsoft 365 admin center News settings control the organization's Edge new tab page experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-industry-news",
       "quote": "As an admin, you control the News feed settings for your organization, including the selected industry and the Bing homepage, the Microsoft Edge new tab page (Starting with the release of Edge 87), and the email experiences.",
@@ -454,156 +509,101 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[3].note",
-      "type": "availability",
-      "claim": "The documented Microsoft Edge new tab page News setting covers Edge release 87 or higher.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-industry-news",
-      "quote": "When your users sign in to Microsoft Edge (release 87 or higher) with a valid work or school account, they can see news tailored to your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[3].note",
-      "type": "applicability",
-      "claim": "The documented News experience applies to users signed in with a valid work or school account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-industry-news",
-      "quote": "When your users sign in to Microsoft Edge (release 87 or higher) with a valid work or school account, they can see news tailored to your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[3].api; Governance controls: rendered table",
-      "type": "absence",
-      "claim": "No automation operation is documented for the Microsoft 365 admin center option allowing Microsoft 365 content on the new tab page.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Allow Microsoft 365 content on the new tab page\" PowerShell Graph API News settings. Read Manage Industry news and Enterprise new tab page; Graph results concern other settings or Intune policies, not an operation for this tenant News option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Why it matters; Risk assessment: Change & support; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published a policy-support table specifically for the modern Enterprise new tab page design.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge \"modern\" \"Enterprise\" \"new tab page\" \"policy\" \"default\" \"sign-in\". Read Enterprise new tab page, Edge policy reference and Copilot configuration; the supported/unsupported table explicitly concerns Copilot, not this redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Why it matters; Open questions",
-      "type": "behaviour",
-      "claim": "Microsoft publishes supported and unsupported policy tables for the Copilot new tab page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "Some new tab page policies will be supported automatically when the Copilot new tab page is turned on, but others are obsolete or not yet supported. ... Supported new tab page policies ... Unsupported new tab page policies",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 45,
-      "where": "Risk assessment: Change & support; Governance controls",
+      "where": "controls[3].note",
       "type": "applicability",
-      "claim": "The Copilot configuration article states that existing new tab page behaviour and policies remain unchanged for users without Copilot new tab page enabled.",
+      "claim": "The News article describes the Edge new tab experience for users signed in to Edge 87 or higher with a valid work or school account.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "For users without Copilot new tab page enabled, the existing new tab page behavior and related policies remain unchanged.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-industry-news",
+      "quote": "When your users sign in to Microsoft Edge (release 87 or higher) with a valid work or school account, they can see news tailored to your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included under the existing O365 requirement for the Enterprise new tab page.",
+      "where": "controls[3].governs",
+      "type": "behaviour",
+      "claim": "Allow Microsoft 365 content on the new tab page permits users to show Microsoft 365 information on their new tab.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-security-identity",
-      "quote": "| Feature | Microsoft Entra ID | Microsoft Entra ID Free | On-premises AD DS | MSA | ... | Enterprise New tab page | Requires O365 | Requires O365 | No | N/A |",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-industry-news",
+      "quote": "Select Allow Microsoft 365 content on the new tab page. When enabled, users can customize their new tab to show information from Microsoft 365, including recommended and recent files, along with frequently used SharePoint sites and other information.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The Enterprise new tab page requires O365 for Microsoft Entra ID profiles.",
+      "where": "What's changing: current Enterprise new tab page",
+      "type": "behaviour",
+      "claim": "The existing Enterprise new tab page offers a Work tab.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-security-identity",
-      "quote": "| Feature | Microsoft Entra ID | Microsoft Entra ID Free | On-premises AD DS | MSA | ... | Enterprise New tab page | Requires O365 | Requires O365 | No | N/A |",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
+      "quote": "Any enterprise user of Microsoft Edge can use this by opening a new tab and then selecting the Work tab.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The Enterprise new tab page requires O365 for Microsoft Entra ID Free profiles.",
+      "where": "What's changing: current Work tab",
+      "type": "behaviour",
+      "claim": "The current experience provides quick access to recently used Microsoft 365 documents.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-security-identity",
-      "quote": "| Feature | Microsoft Entra ID | Microsoft Entra ID Free | On-premises AD DS | MSA | ... | Enterprise New tab page | Requires O365 | Requires O365 | No | N/A |",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
+      "quote": "quick access to recently used M365 documents, recent SharePoint sites, upcoming Outlook events, M365 apps, and To-Do tasks.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Scope: Users",
-      "type": "availability",
-      "claim": "The existing Enterprise new tab page support table marks on-premises AD DS as No.",
+      "where": "What's changing: current Work tab",
+      "type": "behaviour",
+      "claim": "The current experience provides quick access to recent SharePoint sites.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-security-identity",
-      "quote": "| Feature | Microsoft Entra ID | Microsoft Entra ID Free | On-premises AD DS | MSA | ... | Enterprise New tab page | Requires O365 | Requires O365 | No | N/A |",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
+      "quote": "quick access to recently used M365 documents, recent SharePoint sites, upcoming Outlook events, M365 apps, and To-Do tasks.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Scope: Users",
-      "type": "availability",
-      "claim": "The existing Enterprise new tab page support table marks MSA as N/A.",
+      "where": "What's changing: current Work tab",
+      "type": "behaviour",
+      "claim": "The current experience includes upcoming Outlook events.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-security-identity",
-      "quote": "| Feature | Microsoft Entra ID | Microsoft Entra ID Free | On-premises AD DS | MSA | ... | Enterprise New tab page | Requires O365 | Requires O365 | No | N/A |",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
+      "quote": "quick access to recently used M365 documents, recent SharePoint sites, upcoming Outlook events, M365 apps, and To-Do tasks.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "Licence or entitlement changes specific to the modern design are not yet published.",
+      "where": "What's changing: current Work tab",
+      "type": "behaviour",
+      "claim": "The current experience includes Microsoft 365 apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Enterprise New Tab Page experience\" \"license\" \"price\" \"meter\" \"roles\". Read identity support, Enterprise new tab page, Beta 135 and Beta 146/159/160 release entries; found the existing O365 requirement but no modern-design-specific licence condition.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
+      "quote": "quick access to recently used M365 documents, recent SharePoint sites, upcoming Outlook events, M365 apps, and To-Do tasks.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Beta 135 notes describe the current Work feed as available to Work Feed-eligible Commercial users with a Microsoft 365 subscription.",
+      "where": "What's changing: current Work tab",
+      "type": "behaviour",
+      "claim": "The current experience includes To Do tasks.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
-      "quote": "The Work Feed experience, available on the New Tab Page (NTP) for Work Feed-eligible Commercial users with a Microsoft 365 subscription, will have changing and updated functionalities.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
+      "quote": "quick access to recently used M365 documents, recent SharePoint sites, upcoming Outlook events, M365 apps, and To-Do tasks.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is documented specifically for this feature as of December 2026.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The existing Work tab respects document permissions.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Enterprise New Tab Page experience\" \"license\" \"price\" \"meter\" \"roles\". Read Enterprise new tab page, identity support and release-note entries; results contain no feature meter or billing rule.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
+      "quote": "The Work tab always respects the permissions that are set on documents and won't show your documents to people who don't have access to them.",
       "severity": null,
       "fix": null
     },
@@ -611,78 +611,100 @@
       "n": 54,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "No new sign-in, connection or identity behaviour is documented for this modern experience.",
+      "claim": "Microsoft describes no new sign-in, connection or identity behavior specific to this modern experience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge \"modern\" \"Enterprise\" \"new tab\" design content identity prerequisites price; \"modern\" \"Enterprise\" \"new tab page\" \"policy\" \"default\" \"sign-in\". Read identity support, Enterprise new tab page and Beta/Stable feature entries; no such change found.",
+      "quote": "Searched: \"Enterprise New Tab Page experience\" security identity connections data access; opened Edge identity support, Enterprise NTP and modern-experience Beta/Stable entries. Results describe existing Edge identity, not a new identity mechanism for this design.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes a page experience rather than describing autonomous actions.",
+      "where": "rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented new data access for the modern Enterprise new tab page design.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"description\": \"A modern experience for the New Tab Page (NTP) on Microsoft Edge for Business.\"",
+      "source": null,
+      "quote": "Searched: \"Enterprise New Tab Page experience\" security identity connections data access; read Enterprise NTP, Edge privacy search excerpts and modern-experience release-note entries. No new data access specific to the modern design is described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Scope: Prerequisites and admin roles",
-      "type": "absence",
-      "claim": "Prerequisites specific to the modern design have not been published.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a new tab page experience rather than actions performed on a user's behalf.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge \"modern\" \"Enterprise\" \"new tab\" design content identity prerequisites price. Read Enterprise new tab page, identity support and Beta 146/159/160 entries; no prerequisites specific to this modern design found.",
+      "source": "roadmap record",
+      "quote": "A modern experience for the New Tab Page (NTP) on Microsoft Edge for Business.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Scope: Prerequisites and admin roles",
-      "type": "absence",
-      "claim": "Admin roles for the modern experience are not stated.",
+      "where": "Why it matters; Open questions: policy-support table",
+      "type": "behaviour",
+      "claim": "Microsoft publishes supported and unsupported new tab page policy tables for the Copilot new tab page.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Enterprise New Tab Page experience\" \"license\" \"price\" \"meter\" \"roles\". Read Enterprise new tab page, Manage Industry news and release-note entries; no role is assigned to configuring this redesign, which has no documented dedicated control.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
+      "quote": "Supported new tab page policies ... Unsupported new tab page policies ... Some new tab page policies will be supported automatically when the Copilot new tab page is turned on, but others are obsolete or not yet supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft documents no new data access for this redesign.",
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "The Copilot configuration article states that existing new tab page behavior and policies remain unchanged for users without Copilot new tab page enabled.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge \"modern\" \"Enterprise\" \"new tab\" design content identity prerequisites price. Read Enterprise new tab page, identity support and Stable/Beta modern-experience entries; found no new data-access description for the redesign.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
+      "quote": "For users without Copilot new tab page enabled, the existing new tab page behavior and related policies remain unchanged.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Open questions: dedicated policy",
+      "where": "Why it matters; Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published a policy-support table specific to the modern Enterprise new tab page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Enterprise New Tab Page\" \"policy\" \"modern\"; opened Edge Policies, Enterprise NTP, Copilot new tab page configuration and Edge Beta/Stable notes. The policy-support tables found are explicitly for Copilot new tab page users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Prerequisites and admin roles",
+      "type": "absence",
+      "claim": "Administrator roles specific to the modern design's rollout are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Enterprise new tab\" \"roles\"; opened Enterprise NTP and Edge identity support, and read the Edge Administrator permissions excerpt. No role for enabling or configuring this modern-design rollout is stated; general Edge administration is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Open questions: dedicated policy comparison",
       "type": "applicability",
-      "claim": "CopilotNewTabPageEnabled controls availability of the separate Copilot new tab page.",
+      "claim": "CopilotNewTabPageEnabled controls availability of the Copilot new tab page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-      "quote": "The availability of the Copilot New Tab Page can be configured through the `CopilotNewTabPageEnabled` policy.",
+      "quote": "The availability of the Copilot New Tab Page can be configured through the CopilotNewTabPageEnabled policy.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-09T02:12:52.095Z",
+    "at": "2026-12-12T04:02:17.899Z",
     "summary": {
       "links": 10,
-      "unreachable": 9,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -693,48 +715,48 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-security-identity",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-industry-news",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagecontentenabled",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagelocation",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -743,63 +765,53 @@
         "side": "ui",
         "governs": "Whether Microsoft content is displayed on the Edge new tab page",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagecontentenabled",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Startup, home page and new tab page",
           "Allow Microsoft content on the new tab page"
         ],
-        "missing": [
-          "Administrative Templates",
-          "Microsoft Edge",
-          "Startup, home page and new tab page",
-          "Allow Microsoft content on the new tab page"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether Microsoft content is displayed on the Edge new tab page",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagecontentenabled",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry value",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which page opens when users create a new tab",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagelocation",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Startup, home page and new tab page",
           "Configure the new tab page URL"
         ],
-        "missing": [
-          "Administrative Templates",
-          "Microsoft Edge",
-          "Startup, home page and new tab page",
-          "Configure the new tab page URL"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which page opens when users create a new tab",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newtabpagelocation",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry value",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Whether Microsoft 365 content is allowed on the Edge new tab page for the organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-industry-news",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Org settings",
@@ -808,14 +820,7 @@
           "Microsoft Edge new tab page",
           "Allow Microsoft 365 content on the new tab page"
         ],
-        "missing": [
-          "Settings",
-          "Org settings",
-          "Services",
-          "News",
-          "Microsoft Edge new tab page",
-          "Allow Microsoft 365 content on the new tab page"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -835,6 +840,12 @@
     },
     {
       "date": "2026-12-08",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-09",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

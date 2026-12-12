@@ -4,12 +4,12 @@ slug: "microsoft-teams-enhanced-copilot-chat-summary"
 roadmapId: 501201
 topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans for Copilot in Teams to summarise new chat messages automatically, so users can catch up without reading each one. Target February CY2027. No admin switch is documented; plan user communication."
+summary: "Microsoft plans for Copilot in Teams to summarise new chat messages automatically, so users can catch up without reading each one. Target May CY2027. No admin switch is documented; plan user communication."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
-targetDate: "February CY2027"
+targetDate: "May CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "add-on"
-  notes: "Microsoft's Teams AI overview lists Microsoft Copilot among the required licences for Copilot features in Teams, including Copilot in chats and channels; Microsoft 365 Copilot (Premium) is the add-on licence. No licence or price specific to this enhancement is published."
+  notes: "Microsoft's Teams AI overview lists Microsoft Copilot among the required licences for Copilot features in Teams, including Copilot in chats and channels; Microsoft 365 Copilot (Premium) is the add-on licence. Microsoft Copilot is also available with Microsoft 365 E7. No licence or price specific to this enhancement is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","m365-copilot","copilot"]
 sources:
@@ -30,6 +30,12 @@ sources:
     kind: "learn"
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
+    kind: "learn"
+  - title: "What you need to use Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+    kind: "learn"
+  - title: "Microsoft Copilot usage report"
+    url: "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"
     kind: "learn"
   - title: "Set-CsTeamsMessagingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy"
@@ -50,7 +56,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-enhanced-copilot-and-ai-controls-for-meetings"]
+related: ["microsoft-teams-copilot-summary-for-transferred-calls"]
 controls:
   - governs: "Tenant or per-user switch for automatic Copilot chat summaries in Teams"
     scope: "user"
@@ -70,8 +76,8 @@ controls:
     note: "Acts on the whole Microsoft Copilot licence, not on the chat summary alone. Needs at least License Administrator or User Administrator."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-27"
-roadmapModified: "2026-08-18T23:05:00"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-27"
     note: "New briefing: Copilot in Teams plans automatic summaries of new chat messages, target February CY2027; no admin setting documented."
@@ -83,19 +89,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
-version: 1
+  - date: "2026-12-12"
+    note: "Target moved to May CY2027 and release phase is General Availability only, per the roadmap record; licensing now adds that Microsoft Copilot is available with Microsoft 365 E7 or as an add-on."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
-  version: 1
+  status: "verified"
+  date: "2026-12-12"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "abfbcc74354bee62f35f897a77ce24c2"
+  hash: "28e7c82ad15b84d817908b8c0180f0f7"
 ---
 
 ## What's changing
@@ -104,7 +114,7 @@ Microsoft plans for Copilot in Teams to generate a summary of the new messages i
 
 Microsoft Learn does not describe this enhancement yet, so what follows about its behaviour is the roadmap's description. Learn's overview of AI in Teams describes the existing capability it extends: Copilot in Teams chats and channels "helps them catch up on conversations quickly and help contribute intelligently".
 
-The roadmap item is **In development**, with a target of **February CY2027** for Targeted Release and General Availability, on desktop, Mac, web, iOS and Android. The record lists the Worldwide (Standard Multi-Tenant) cloud only. No Message center post for this item has been supplied.
+The roadmap item is **In development**, with a target of **May CY2027** for General Availability, on desktop, Mac, web, iOS and Android. The record lists the Worldwide (Standard Multi-Tenant) cloud only. No Message center post for this item has been supplied.
 
 ## Why it matters
 
@@ -128,7 +138,7 @@ If nobody acts, the roadmap describes Copilot generating the summaries automatic
 
 ## Cost and licensing
 
-Microsoft's [Overview of AI in Microsoft Teams for IT admins](https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview) lists the required licences for Microsoft Copilot features in Teams as a Microsoft Business or Microsoft 365 plan, Teams Enterprise, and Microsoft Copilot; Copilot in Teams chats and channels is one of those features. The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) describes Microsoft 365 Copilot (Premium) as "the full add-on licensed experience".
+Microsoft's [Overview of AI in Microsoft Teams for IT admins](https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview) lists the required licences for Microsoft Copilot features in Teams as a Microsoft Business or Microsoft 365 plan, Teams Enterprise, and Microsoft Copilot; Copilot in Teams chats and channels is one of those features. The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) describes Microsoft 365 Copilot (Premium) as "the full add-on licensed experience". Microsoft's [licence-options page](https://learn.microsoft.com/copilot/plan/copilot-license-options) also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on, and that Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they plan to use Copilot.
 
 No meter is documented for this feature at the time of writing. A licence, price or meter specific to the enhanced chat summary is not yet published. The indirect cost is the time to brief users and support staff.
 
@@ -138,7 +148,7 @@ No meter is documented for this feature at the time of writing. A licence, price
 - **Roles**: assigning or removing the Microsoft Copilot licence needs at least the License Administrator or User Administrator role.
 - **Clouds**: Worldwide (Standard Multi-Tenant), as the roadmap record lists it. GCC, GCC High and DoD are not listed on the record.
 - **Platforms**: Android, desktop, iOS, Mac and web.
-- **Rollout**: Targeted Release and General Availability, target February CY2027.
+- **Rollout**: General Availability, target May CY2027.
 
 ## Governance guidance
 
@@ -149,7 +159,7 @@ No meter is documented for this feature at the time of writing. A licence, price
 
 ### At rollout
 - Watch Message center for a post on this roadmap item that states the default and any new setting.
-- Send the user guidance to licensed users in the week the feature reaches Targeted Release users.
+- Send the user guidance to licensed users in the week the feature reaches them.
 
 ### After rollout
 - Review support tickets that mention chat summaries to find misunderstandings worth a follow-up note.
@@ -182,11 +192,4 @@ A licence change acts on the whole Microsoft Copilot licence, not on this summar
 risk: Low. The roadmap describes a summary of new messages in a chat the user is reading, and Microsoft states Copilot prompts and responses stay inside the organisation's Microsoft 365 service boundary.
 cost: Low. Copilot in Teams chats sits under the Microsoft Copilot licence, and no separate price for this enhancement is published, so the known cost is communication and support time.
 impact: Medium. Users who hold a Microsoft Copilot licence and work in busy Teams chats will see summaries appear without asking for them.
--->
-
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / comparison with existing behaviour / behaviour: The existing chat-summary experience is something the user asks Copilot for. | Found: Summarize chats and channel conversations | Type a prompt or select a prompt from **More prompts** in Copilot compose box in a chat or channel and submit. | Fix: Add https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage to sources to support the comparison with the existing prompt-driven chat-summary experience. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage?view=o365-worldwide#interpret-the-microsoft-copilot-usage-report
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: Microsoft 365 Copilot (Premium) is the add-on licensed experience. | Found: Microsoft 365 Copilot (Premium) is the full add-on licensed experience | Fix: Keep the cited add-on description, but append to licensing.notes and Cost and licensing: "Microsoft's licence-options page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on, and can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the apps and services where they use it." Add https://learn.microsoft.com/copilot/plan/copilot-license-options to sources. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

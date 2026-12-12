@@ -74,7 +74,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost Management > Configuration > policy"
+      path: "Copilot > Cost Management > Configuration > policy > Spending limits"
       docs: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     api:
       kind: "graph"
@@ -99,7 +99,7 @@ controls:
     note: "Needs the AI Administrator or Global Administrator role. Applies to Anthropic models, not to GPT-6 Astra."
 confidence: "medium"
 created: "2026-11-13"
-updated: "2026-12-11"
+updated: "2026-12-12"
 roadmapModified: "2026-11-04T23:59:50"
 changes:
   - date: "2026-11-13"
@@ -142,19 +142,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 109 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 7
+  - date: "2026-12-12"
+    note: "Corrected after verification: the EU Data Boundary note now says Claude Opus 5.5 and Sonnet 5.5 stay in the boundary only with Models hosted within the EU selected and flex routing disabled; the spending-policy path ends at Spending limits."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 123 statements confirmed"
+version: 8
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 7
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 109
-  confirmed: 108
+  claims: 123
+  confirmed: 123
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "4f8034d8e0e96ecdc92d477ee3bca8a2"
+  contradicted: 0
+  attempts: 0
+  hash: "6b7df97955df00df7b2e6da8a9f078a8"
 ---
 
 ## What's changing
@@ -176,7 +180,7 @@ Service owners should treat this as a budget feature first: decide who gets UBB 
 ## Risk assessment
 
 **Data exposure**
-- Terms differ by model. Other Claude models, including Claude Fable 5.1, are not yet covered by the EU Data Boundary processing commitment; as of December 9, 2026, eligible customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within that boundary. Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable. Microsoft's EU/EFTA/UK guidance recommends checking the Anthropic subprocessor setting: as of December 9, 2026, apps-only or unset selections became All users; other selections, including No users, were unchanged ([Enable Claude models only for Copilot experiences in Microsoft 365 apps](https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps)). Where Anthropic acts as a Microsoft subprocessor, Microsoft's Product Terms and Data Protection Addendum apply; models labelled 'Anthropic models with Data Retention' are off by default, need a separate tenant opt-in and fall under Anthropic's own terms. Some Fable-class models may have different terms, so do not assume Claude Fable 5.1 and other Fable-class models share them. Assess the processing terms of each selectable model before enablement, and confirm GPT-6 Astra's terms with your account team, as the Anthropic subprocessor page covers Claude models.
+- Terms differ by model. Other Claude models, including Claude Fable 5.1, are not yet covered by the EU Data Boundary processing commitment. As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 within that boundary by selecting Models hosted within the EU. To keep all processing within the boundary, they must also disable flex routing; otherwise LLM inferencing may occur outside the boundary during peak demand ([Claude models from Anthropic in Microsoft Online Services](https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor)). Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable. Microsoft's EU/EFTA/UK guidance recommends checking the Anthropic subprocessor setting: as of December 9, 2026, apps-only or unset selections became All users; other selections, including No users, were unchanged ([Enable Claude models only for Copilot experiences in Microsoft 365 apps](https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps)). Where Anthropic acts as a Microsoft subprocessor, Microsoft's Product Terms and Data Protection Addendum apply; models labelled 'Anthropic models with Data Retention' are off by default, need a separate tenant opt-in and fall under Anthropic's own terms. Some Fable-class models may have different terms, so do not assume Claude Fable 5.1 and other Fable-class models share them. Assess the processing terms of each selectable model before enablement, and confirm GPT-6 Astra's terms with your account team, as the Anthropic subprocessor page covers Claude models.
 
 **Security & identity**
 - Spending policies are identity-based: they scope by users or groups, and a user who moves between Microsoft Entra ID groups takes on the new group's policy while keeping their consumption history. Groups used in spending policies become cost-bearing and need membership governance.
@@ -227,7 +231,7 @@ Service owners should treat this as a budget feature first: decide who gets UBB 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Usage-based billing, spending policies, limits and alerts</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit for policy and per-user monthly limits; this call does not configure alerts. Beta APIs can change and are unsupported in production.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › policy <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Usage-based billing, spending policies, limits and alerts</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit for policy and per-user monthly limits; this call does not configure alerts. Beta APIs can change and are unsupported in production.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can request access to usage-based billing experiences</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Global administrator role. Changes can take up to 24 hours to apply. It does not complete usage-based billing setup by itself.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › All Settings › Access to usage-based billing experiences › Choose who can request a spending policy <a href="https://learn.microsoft.com/copilot/implement/request-access-usage-based-billing-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users may use Anthropic (Claude) models</strong><br><small>User</small><br><small class="controls__note">Needs the AI Administrator or Global Administrator role. Applies to Anthropic models, not to GPT-6 Astra.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose which users can access Anthropic models <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -235,7 +239,7 @@ Service owners should treat this as a budget feature first: decide who gets UBB 
 
 Spending policies set access and limits; they don't allocate credits, which come from the billing method. Microsoft documents a separate discovery setting, **AI experiences enabled by usage-based billing**, as deprecated: it controlled visibility, while Cost Management controls access and spending. The access-request setting in the second row controls who can request a spending policy and does not complete UBB setup by itself, so choosing **No users** is not a way to hide or block the models.
 
-The request body of the Graph call in the first row sets periodLimit and perUserLimit for policy and per-user monthly limits; this call does not configure alerts. Beta APIs can change and are unsupported in production. The Anthropic opt-in applies to Claude models and is also covered in [Copilot and Anthropic apps](https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps#manage-the-setting-in-the-microsoft-365-admin-center).
+The request body of the Graph call in the first row sets periodLimit and perUserLimit for policy and per-user monthly limits; this call does not configure alerts. Beta APIs can change and are unsupported in production. For alerts, use Copilot > Cost Management > Configuration > policy > Alerts, and Email alert settings. The Anthropic opt-in applies to Claude models and is also covered in [Copilot and Anthropic apps](https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps#manage-the-setting-in-the-microsoft-365-admin-center).
 
 Administrators work through credit requests under Microsoft 365 admin center > Copilot > Cost Management > Overview > Top Actions > View requests, which opens the Credit requests page, described in [Monitor Copilot Credit spending](https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending#viewing-and-managing-credit-requests). MC1519122 says in-product requests are planned for after the initial rollout.
 
@@ -252,12 +256,4 @@ Azure Cost Management shows pay-as-you-go charges and P3 purchase or amortized c
 risk: Medium. This adds a user-driven spend path, and the terms differ by model: Claude Fable 5.1 is not yet covered by the EU Data Boundary processing commitment and some Claude models are covered by Anthropic's own terms. Exposure depends on who has usage-based billing enabled.
 cost: Variable. The meter is Copilot Credits, consumed per interaction under usage-based billing on top of the Microsoft 365 Copilot user subscription licence. Per-model credit rates are not yet published.
 impact: Medium. Licensed users with usage-based billing enabled and credits gain extra model choices; users already under a spending policy with Auto-apply new services on get them with no new enablement action. Others have no access until it is enabled.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / applicability: As of December 9, eligible customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary, without stating the required model-hosting and flex-routing selections. | Found: If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing. | Fix: Replace the clause about Opus 5.5 and Sonnet 5.5 with: 'As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 within that boundary by selecting Models hosted within the EU. To keep all processing within the boundary, they must also disable flex routing; otherwise LLM inferencing may occur outside the boundary during peak demand.' Keep the existing source https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: Microsoft 365 admin center > Copilot > Cost Management > Configuration > policy reaches the spending-policy settings. | Found: Select the Configuration tab. ... Select the spending policy you want to edit. ... The spending policy details fly-out opens, where you can modify its settings. This includes: ... Spending limits ... Alerts, and Email alert settings | Fix: Extend controls[0].ui.path to 'Copilot > Cost Management > Configuration > policy > Spending limits'. Add to its note: 'For alerts, use Copilot > Cost Management > Configuration > policy > Alerts, and Email alert settings.' Apply the same changes to the rendered table. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 -->

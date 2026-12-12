@@ -1,0 +1,432 @@
+{
+  "slug": "microsoft-teams-refresh-your-deck-without-resharing",
+  "roadmapId": 582951,
+  "title": "Microsoft Teams: refresh a PowerPoint Live deck in a meeting without resharing it",
+  "status": "verified-with-gaps",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [
+    "claim 31: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": null,
+  "counts": {
+    "claims": 31,
+    "confirmed": 30,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "The roadmap details, existing PowerPoint Live controls and product-level licensing are supported. The impact rationale overstates what is known about attendee behaviour before Refresh is clicked, and the checklist's navigation path stops short of the setting.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products, roadmapId",
+      "type": "record",
+      "claim": "This briefing concerns Microsoft Teams roadmap item 582951, Refresh your deck without resharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 582951, \"title\": \"Microsoft Teams: Refresh your deck without resharing\"; \"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft plans a presenter-clicked Refresh option that incorporates a teammate's deck edits in PowerPoint Live without resharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If a teammate fixes a number or updates a slide while you’re presenting in PowerPoint Live, click Refresh. Your deck updates in place, so you can keep going without resharing it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; summary; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027, not a committed availability date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"; \"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac as the platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-11T23:02:19.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-11T23:02:19\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary",
+      "type": "record",
+      "claim": "The supplied announcement describes presenter action but announces no administrator action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If a teammate fixes a number or updates a slide while you’re presenting in PowerPoint Live, click Refresh. Your deck updates in place, so you can keep going without resharing it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].governs; controls[0].scope; Why it matters; Scope; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The existing PowerPoint Live meeting setting is a per-user policy governing whether a user can share a PowerPoint presentation in a meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "This is a per-user policy. This setting controls whether the user can share PowerPoint presentations in a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].note; Scope",
+      "type": "behaviour",
+      "claim": "For this policy, external participants, including anonymous, guest and external access users, inherit the meeting organiser's policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "External participants, including anonymous, guest, and external access users, inherit the policy of the meeting organizer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A user whose PowerPoint Live policy is off cannot share PowerPoint presentations even when organising the meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "Amanda | Location1MeetingPolicy | Off ... Amanda can't share PowerPoint presentations in meetings even if she's the meeting organizer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The PowerPoint Live control is reached in Teams admin center through Meetings > Meeting policies > policy > Content sharing > PowerPoint Live.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "Meetings > Meeting policies. ... Select the policy that you want to edit. ... Go to the Content sharing section. ... These settings are described in the Screen sharing mode, PowerPoint Live, Whiteboard, Live share, and Shared notes sections in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowPowerPointSharing $false to prohibit PowerPoint sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set-CsTeamsMeetingPolicy; Module: MicrosoftTeams PowerShell module; [[-Identity] <XdsIdentity>]; [-AllowPowerPointSharing <Boolean>]. Determines whether Powerpoint sharing is allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated the Refresh option's arrival default or whether every PowerPoint Live presenter will receive it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"Refresh\" \"default\"'; opened content-sharing policy, Set-CsTeamsMeetingPolicy and PowerPoint Live support article; read roadmap. None states the new Refresh option's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on PowerPoint sharing being available in Teams Business and Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education | ... | Screen sharing PowerPoint Audio/Video Desktop | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licensing requirement specific to the Refresh option was found in Microsoft's published documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"Refresh\" \"license\"'; opened Teams service description, content-sharing policy and PowerPoint Live support article; no Refresh-specific licence or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap item does not mention a meter or add-on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Keep your presentation on track even when your content evolves on the fly. If a teammate fixes a number or updates a slide while you’re presenting in PowerPoint Live, click Refresh. Your deck updates in place, so you can keep going without resharing it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate admin UI setting or automation parameter for refreshing a shared PowerPoint Live deck is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"refresh\" \"meeting-policies-content-sharing\"'; '\"PowerPoint Live\" \"refresh\" \"Set-CsTeamsMeetingPolicy\"'. Opened policy page; searched full cmdlet reference for refresh, PowerPoint and slide. No Refresh-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "No Microsoft Learn article describing the roadmap's new Refresh option was found, leaving its specific behaviour dependent on the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"refresh your deck without resharing\"'; opened content-sharing policy, cmdlet reference and linked PowerPoint Live support article; no Learn article describing the roadmap's new Refresh option found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described whether attendees see co-author edits before Refresh or how Refresh interacts with private slide navigation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams PowerPoint Live Refresh updated slides coauthor prerequisites local file licensing add-on'; opened content-sharing policy and PowerPoint Live support article. No Refresh-specific before-click or private-navigation behaviour found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified the new Refresh option's applicability to local-file selection versus cloud-stored decks.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams PowerPoint Live Refresh updated slides coauthor prerequisites local file licensing add-on'; opened content-sharing policy and PowerPoint Live support article. Support covers ordinary local-file upload, not Refresh's storage prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Additional prerequisites specific to the new Refresh option have not been stated beyond its PowerPoint Live context.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams PowerPoint Live Refresh updated slides coauthor prerequisites local file licensing add-on'; opened content-sharing policy and PowerPoint Live support article. No additional Refresh-specific prerequisites found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description mentions no new sign-in, permission or sharing link.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Keep your presentation on track even when your content evolves on the fly. If a teammate fixes a number or updates a slide while you’re presenting in PowerPoint Live, click Refresh. Your deck updates in place, so you can keep going without resharing it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source found states that the new option changes existing PowerPoint Live behaviour for presenters who do not use it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"Refresh\" \"default\"'; read roadmap, content-sharing policy and PowerPoint Live support article; no change for nonusers of Refresh was specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The planned Refresh operation brings a teammate's edits into the deck being presented in the meeting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If a teammate fixes a number or updates a slide while you’re presenting in PowerPoint Live, click Refresh. Your deck updates in place, so you can keep going without resharing it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a presenter clicking Refresh rather than describing an automatic refresh operation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If a teammate fixes a number or updates a slide while you’re presenting in PowerPoint Live, click Refresh.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "record",
+      "claim": "Web and mobile clients are not listed in this roadmap item's platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Teams admin center > Meetings > Meeting policies is the starting location for checking which policies enable PowerPoint Live.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit. ... Go to the Content sharing section.",
+      "severity": "minor",
+      "fix": "In the Before rollout checklist, replace 'Teams admin center > Meetings > Meeting policies' with 'Teams admin center > Meetings > Meeting policies > policy > Content sharing > PowerPoint Live'. The existing controls[0].ui path is already complete."
+    },
+    {
+      "n": 31,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Presenters and attendees notice the change only when the presenter clicks Refresh.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"Refresh\" \"default\"'; read roadmap and PowerPoint Live support article. Neither states that nothing is noticeable before the click or excludes earlier attendee updates.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale with 'Low. The change concerns presenters who share through PowerPoint Live and the attendees watching them; the roadmap describes the presenter clicking Refresh to update the shared deck.'"
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T04:02:10.924Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582951",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a user can share PowerPoint presentations in meetings through PowerPoint Live",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "PowerPoint Live"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a user can share PowerPoint presentations in meetings through PowerPoint Live",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

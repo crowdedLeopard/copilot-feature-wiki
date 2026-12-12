@@ -1,0 +1,775 @@
+{
+  "slug": "microsoft-teams-build-workflows-from-scratch-with-natural-language-in-teams-workflows",
+  "roadmapId": 583104,
+  "title": "Microsoft Teams: build workflows from scratch by describing them in natural language in the Workflows app",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "2 blocking findings (claims 49, 52)"
+    ]
+  },
+  "counts": {
+    "claims": 54,
+    "confirmed": 52,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the data-policy permissions omit the System Administrator requirement for environments with a Dataverse database. The stated 24-hour availability-change limit also omits Microsoft's warning that changes can take up to six days to appear in the client.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: title, products",
+      "type": "record",
+      "claim": "This roadmap item concerns Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft plans natural-language building from scratch in the Teams Workflows app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use natural language when building a workflow from scratch in the Teams Workflows app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "AI helps create workflow steps for the user to review and refine.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Describe what you want to automate, and AI helps create the workflow steps for you to review and refine.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; summary; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap target is February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-12-11T23:02:19.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-11T23:02:19\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this Teams natural-language workflow-building feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows natural language build from scratch AI admin disable switch default availability rollout; \"Teams\" \"Workflows app\" \"natural language\". Opened Create flows in Microsoft Teams and Overview of AI in Microsoft Teams; no description of this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The existing Workflows app creates flows from templates or from scratch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "Workflows app: You can use the Workflows app to create flows from a template or from scratch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Selecting Create a flow opens the full Power Automate designer within Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "If you want full control over the flow that you create, select Create a flow from the top right side of the screen, instead of using a template. ... This opens the full Power Automate designer experience within Microsoft Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope; controls[3].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "Flows created through the Workflows app are created in the organisation's default environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "When you create flows from within the Workflows app in Microsoft Teams, they're always created in your organization's default environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not explained how the new natural-language step relates to the existing embedded designer.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Workflows app\" \"AI\" \"designer\"; Teams Workflows app natural language drafting existing workflows designer retirement Describe it design it. Opened Create flows in Microsoft Teams and Important changes coming in Power Platform; neither relates the new step to the designer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the AI-drafted steps can be changed in the embedded designer.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Workflows app\" \"AI\" \"designer\"; Teams Workflows app natural language drafting existing workflows designer retirement Describe it design it. Opened Create flows in Microsoft Teams; it documents the existing designer, not editing this feature's drafts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "date",
+      "claim": "Describe it to design it, which creates cloud flows from descriptions, retired for all customers on November 30, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/important-changes-coming",
+      "quote": "On November 30, 2026, Describe it to design it in Power Automate retires for all customers. This option lets makers create a cloud flow by describing what they want to automate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Copilot in the cloud flow designer retired on November 30, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/important-changes-coming",
+      "quote": "On November 30, 2026, Microsoft retires Copilot in the designer for all customers in cloud flows and agent flows. This feature is the Copilot pane in the flow designer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not said whether the Teams capability is related to either retired Power Automate capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows app natural language drafting existing workflows designer retirement Describe it design it. Opened Important changes coming in Power Platform and Create flows in Microsoft Teams; neither links the retirements to this Teams capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Workflows use the connections their builder signs into.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "You must log in to all connectors so that your flow can run successfully. A green check indicates that you're authenticated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[3].note; Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Data policies govern connector combinations for Power Automate flows in their scoped environments, including the default environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "any Power Apps or Power Automate maker, who is part of the data policy's environment, can create an app or a flow that shares data between SharePoint or Salesforce. ... such as production or default environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Connectors in the Business data group cannot share data with connectors in other groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Connectors for sensitive data. Connectors in this group can't share data with connectors in other groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; Why it matters; Scope; Open questions",
+      "type": "default",
+      "claim": "The feature's arrival default is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows natural language build from scratch AI admin disable switch default availability rollout; Teams Workflows app natural language AI default admin switch disable tenant. Opened Create flows in Microsoft Teams and Overview of AI in Microsoft Teams; roadmap gives no default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this new capability changes existing workflows.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows app natural language drafting existing workflows designer retirement Describe it design it. Read the roadmap record and opened Create flows in Microsoft Teams and Important changes coming in Power Platform; none says this feature changes existing workflows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented where this feature's descriptions are processed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Workflows app\" \"AI\" \"stored\"; Teams Workflows app AI descriptions processing storage audit Purview. Opened Overview of AI in Microsoft Teams and Create flows in Microsoft Teams; neither describes processing for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether this feature stores the user's descriptions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Workflows app\" \"AI\" \"stored\"; Teams Workflows app AI descriptions processing storage audit Purview. Opened Overview of AI in Microsoft Teams and Create flows in Microsoft Teams; neither gives storage behaviour for these descriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Teams exchanges a token with Power Automate when users access flows from Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "When users access Power Automate flows from within Microsoft Teams, Teams performs a token exchange with the Power Automate service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Conditional Access requirements must be consistent between Teams and Power Automate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "If your organization uses Conditional Access policies (MFA, Terms of Use, or device compliance), the requirements must be consistent between Teams and Power Automate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Different Conditional Access requirements for the individual applications cause authentication errors when viewing or running flows from Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "If you target individual applications in your CA policy and the requirements differ, users see an authentication error when they try to view or run flows from Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The resulting Teams workflow runs as a Power Automate flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "You can manage all flows you create from any of these entry points directly within Power Automate or from within the Workflows app in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the drafting can propose premium connectors.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Workflows app\" \"AI\" \"premium\"; Teams Workflows natural language drafting licensing credits meter spending description processing stored audit premium connectors designer. Opened Create flows in Microsoft Teams and Power Automate licensing FAQ; no drafting connector list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the drafting can propose actions outside the builder's licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Workflows app\" \"AI\" \"premium\"; Teams Workflows natural language drafting licensing credits meter spending description processing stored audit premium connectors designer. Opened Create flows in Microsoft Teams and Power Automate licensing FAQ; no drafting entitlement behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on Microsoft's product-level statement that using Power Automate with Teams has no additional licensing requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/overview",
+      "quote": "There are no additional licensing requirements when you use Power Automate with Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 seeded rights include automated, scheduled and button cloud flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs",
+      "quote": "| Capability | Office 365 | Dynamics 365 | Power Apps | Windows |\n| Automated, scheduled, and button cloud flows | Yes | Yes | Yes | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 seeded rights cover standard connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs",
+      "quote": "| Capability | Office 365 | Dynamics 365 | Power Apps | Windows |\n| Standard connectors | Yes | Yes | Yes | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing FAQ limits Office 365 premium-connector rights to Dataverse for Teams environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs",
+      "quote": "| Capability | Office 365 | Dynamics 365 | Power Apps | Windows |\n| Premium connectors | Only in Dataverse for Teams environments | In app context | In app context | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Those Office 365 premium-connector rights do not extend to Workflows app flows in the default environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs",
+      "quote": "| Premium connectors | Only in Dataverse for Teams environments | In app context | In app context | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A licence requirement specific to this natural-language building feature is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Workflows app\" \"AI\" \"licensing\"; Teams Workflows natural language drafting licensing credits meter spending description processing stored audit premium connectors designer. Opened Use flows in Microsoft Teams and Power Automate licensing FAQ; only general product rights found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No AI meter or credit consumption specific to this natural-language drafting is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows app natural language AI drafting spending limit budget credits. Opened Power Automate licensing FAQ and Use flows in Microsoft Teams; search returned Copilot-harness workflow billing, not billing for drafting in the Teams Workflows app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "There is no documented spending setting to configure specifically for the drafting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows app natural language AI drafting spending limit budget credits. Read spending-policy and Copilot-harness workflow billing search excerpts; neither identifies this Teams app drafting feature. Opened Power Automate licensing FAQ; no drafting spending control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "The Workflows app's documented prerequisite is an account with access to Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "To use the Workflows app, you need an account with access to Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Prerequisite; Governance guidance; Why it matters",
+      "type": "applicability",
+      "claim": "The Workflows app must be enabled in the Teams admin center for its flow-building functionality to work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "The Workflows app must be enabled in the Microsoft Teams admin center in order for this functionality to work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0]; summary; Governance controls; Why it matters",
+      "type": "absence",
+      "claim": "No separate admin UI or PowerShell switch for natural-language drafting in the Workflows app is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows app natural language AI default admin switch disable tenant; \"Teams\" \"Workflows app\" \"natural\" \"PowerShell\". Opened Create flows in Microsoft Teams, Overview of AI in Microsoft Teams and Update-M365TeamsApp; no drafting-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls the app's organisation-wide status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. ... Select the app on the Manage apps page and select Allow or Block option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> updates the app's tenant state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "This cmdlet updates app state and app available values for the Microsoft Teams app. ... -Id <String> ... [-IsBlocked <Boolean>] ... -IsBlocked: The state of the app in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrator is the documented role for using the Teams admin center to govern apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Manage apps > app > Users and groups > Availability > Edit availability > Available to route sets access to Everyone, Specific users or groups, or No one.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Select the Users and groups tab. ... Under Select to manage who this app is installed for or available to in your organization, select Availability. ... Select Edit availability. ... Select the required option from Available to menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone makes the app available to Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\nUpdates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Governance controls table; Governance controls",
+      "type": "behaviour",
+      "claim": "App availability changes take up to 24 hours to take effect.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client.",
+      "severity": "blocker",
+      "fix": "Replace the timing statement in controls[2].note, its rendered table note and Governance controls with: 'Availability changes take up to 24 hours to take effect; in rare cases, they might take up to six days to appear in the client.' Source: https://learn.microsoft.com/microsoftteams/app-centric-management."
+    },
+    {
+      "n": 50,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Power Platform admin center > Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Move to Business classifies connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Select one or more pre-built connectors. For this walkthrough, select the Salesforce and SharePoint connectors, and then select Move to Business from the top menu bar.",
+      "severity": "minor",
+      "fix": "Include the target connector selection in controls[3].ui.path and the matching table path: 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > connectors > Move to Business'. The omitted selection is what the setting applies to, not an incorrect navigation step. Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss."
+    },
+    {
+      "n": 51,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Microsoft.PowerApps.Administration.PowerShell Add-ConnectorToBusinessDataGroup -PolicyName <policy name> -ConnectorName <connector name> puts a connector in the policy's Business group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectortobusinessdatagroup",
+      "quote": "Sets a connector to the business data group of a data loss policy.\nAdd-ConnectorToBusinessDataGroup\n    [-PolicyName] <String>\n    [-ConnectorName] <String>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Environment Admin or Power Platform admin permissions suffice for creating or editing data policies.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "To follow the steps for environment-level policies, you need to have Power Apps Environment Admin permissions. For environments with a Dataverse database, you need to be assigned the System Administrator role instead.",
+      "severity": "blocker",
+      "fix": "Replace the final sentence of Governance controls with: 'Tenant-level data policies require the Power Platform Administrator role. Environment-level data policies require Power Apps Environment Admin permissions, or the System Administrator role for environments with a Dataverse database.' Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss."
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A Power Automate workflow can read from one service and write to another.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "For example, an organization that uses Power Apps might not want the business data stored in SharePoint to be automatically published to its Twitter feed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Detailed rollout mechanics for this feature are not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows natural language build from scratch AI admin disable switch default availability rollout. Read the roadmap record and opened Create flows in Microsoft Teams and Overview of AI in Microsoft Teams; found a target month but no detailed rollout mechanics.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T04:02:08.976Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583104",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/teams/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/important-changes-coming",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectortobusinessdatagroup",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether the Workflows app is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Allow or Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether the Workflows app is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)",
+        "docs": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Users and groups",
+          "Select to manage who this app is installed for or available to in your organization",
+          "Availability",
+          "Edit availability",
+          "Available to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which connectors workflows in the default environment may use and combine (data policy groups)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "reachable": true,
+        "segments": [
+          "Security",
+          "Settings",
+          "Data and privacy",
+          "Data policy",
+          "+ New Policy",
+          "Pre-built connectors",
+          "Move to Business"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which connectors workflows in the default environment may use and combine (data policy groups)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectortobusinessdatagroup",
+        "reachable": true,
+        "token": "Add-ConnectorToBusinessDataGroup",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

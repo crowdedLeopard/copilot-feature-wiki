@@ -4,8 +4,8 @@ slug: "microsoft-teams-chat-for-organizers-and-presenters-in-structured-meetings
 roadmapId: 392328
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Organisers, co-organisers and presenters get a chat separate from attendees, before, during and after Teams events; town hall backroom chat becomes on by default. Brief event teams; no act-by date is set."
-status: "rolling-out"
+summary: "Organisers, co-organisers and presenters get a chat separate from attendees, before, during and after Teams events; town hall backroom chat becomes on by default. Now launched. Brief event teams; no act-by date is set."
+status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
 platforms: ["Desktop","Mac"]
@@ -18,9 +18,9 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Microsoft's notice MC1188222 says the town hall backroom chat default applies regardless of licence type, and the Teams events licensing overview says all eligible Teams licences include the foundational event capabilities. For Teams Rooms on Android, the release notes mark private chat for organisers and presenters in webinars and structured meetings as requiring Teams Rooms Pro."
+  notes: "Microsoft's notice MC1188222 says the town hall backroom chat default applies regardless of licence type, and the Teams events licensing overview says all eligible Teams licences include the foundational event capabilities. For Teams Rooms on Android, the release notes mark this private chat as requiring Teams Rooms Pro."
 audiences: ["m365-admin","service-owner","compliance","change-adoption"]
-tags: ["teams","teams-events","meeting-policy","ediscovery","retention","gcc"]
+tags: ["teams","teams-events","meeting-policy","events-policy","ediscovery","teams-rooms","gcc"]
 sources:
   - title: "Microsoft 365 Roadmap 392328"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=392328"
@@ -43,9 +43,6 @@ sources:
   - title: "Release notes for Microsoft Teams Rooms"
     url: "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note"
     kind: "learn"
-  - title: "Learn about retention for Microsoft Teams"
-    url: "https://learn.microsoft.com/purview/retention-policies-teams"
-    kind: "learn"
   - title: "Finding content in Microsoft Teams in eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc-search-teams"
     kind: "learn"
@@ -55,12 +52,6 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps"
     kind: "docs"
-  - title: "Microsoft 365 Roadmap 573706"
-    url: "https://www.microsoft.com/microsoft-365/roadmap?id=573706"
-    kind: "roadmap"
-  - title: "Teams administration for Teams interoperability"
-    url: "https://learn.microsoft.com/azure/communication-services/concepts/interop/guest/teams-administration"
-    kind: "learn"
 videos: []
 related: ["microsoft-teams-chat-for-organizers-and-presenters-in-structured-meetings-and-webinars-in","microsoft-teams-chat-for-organizers-and-presenters-in-structured-meetings-and-webin-557165","microsoft-teams-chat-for-organizers-and-presenters-in-structured-meetings-and-webinars-on","microsoft-teams-external-presenter-support-for-event-group-chat","meeting-policy"]
 controls:
@@ -93,8 +84,8 @@ controls:
     note: "Manage chat for Teams events gives Optimized as the default; the Set-CsTeamsEventsPolicy reference lists None as the parameter default and marks the events policy as preview. Governs attendee chat only."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-28"
-roadmapModified: "2026-10-22T22:58:40"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-27"
     note: "New briefing: private organiser and presenter chat for Teams webinars and structured meetings, and town hall backroom chat on by default, rolling out to Worldwide and GCC."
@@ -112,41 +103,45 @@ changes:
     note: "Corrected the statement that Learn does not describe the webinar chat, citing the Teams Rooms on Android release notes, and replaced the licence-absence statement with the release notes' Teams Rooms Pro requirement for Teams Rooms on Android."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
-version: 4
+  - date: "2026-12-12"
+    note: "Roadmap status moved to Launched; re-checked the controls, licensing and storage statements against Microsoft Learn in December 2026, and Learn still documents no backroom chat setting."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 5
 verification:
   status: "verified"
-  date: "2026-11-28"
-  version: 4
+  date: "2026-12-12"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "2685c3883065ecdffddad05d39ee1c48"
+  hash: "dbab6a6455ac65f324d3ca4d2ed2f402"
 ---
 
 ## What's changing
 
 Organisers, co-organisers and presenters in Teams structured meetings and webinars get a private chat of their own, separate from the attendees' chat and available before, during and after the event. Microsoft's notice [MC1188222](https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1188222) adds a second change under the same roadmap item: backroom chat in town halls is unified so that it behaves the same in every structured meeting, where today it varies with whether streaming chat is on and whether the organiser has a Teams Premium licence.
 
-Microsoft Learn already describes this chat for events optimised for large audiences (town halls), where it is called the event group chat: organisers, co-organisers and presenters chat with each other in it, it is available before, during and after the event, and it is "a separate experience from the chat with attendees" ([Manage chat for Teams events](https://learn.microsoft.com/microsoftteams/manage-event-chat)). The Manage chat for Teams events article does not yet describe the separate chat for webinars and structured meetings; the November 2026 Teams Rooms on Android [release notes](https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note) describe it as the Event Group chat.
+Microsoft Learn already describes this chat for events optimised for large audiences (town halls), where it is called the event group chat: organisers, co-organisers and presenters chat with each other in it, it is available before, during and after the event, and it is "a separate experience from the chat with attendees" ([Manage chat for Teams events](https://learn.microsoft.com/microsoftteams/manage-event-chat)). That article does not yet describe a separate chat for webinars: it says chat in events with up to 1,000 attendees uses the same experience as chat in Teams meetings. The November 2026 Teams Rooms on Android [release notes](https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note) describe the webinar and structured meeting chat as the Event Group chat.
 
 The notice says the backroom chat default will be ON for all town halls, regardless of streaming chat availability or licence type. Existing town halls adopt the new policy once their meeting options are updated, and town halls without a Teams Premium licence where backroom chat was off switch to on after rollout and a meeting options update. If an administrator turns the backroom chat policy off, any already scheduled town hall that had backroom chat on loses it once its meeting options are updated.
 
-The roadmap status is Rolling out, targeted for October CY2026, for General Availability and Targeted Release. MC1188222 (updated 1 September 2026) gives Targeted Release from mid-October 2026 to late October 2026, and General Availability (Worldwide and GCC) from late October 2026, expected to complete by late November 2026. The notice sets no act-by date.
+The roadmap status is now Launched, with a target of October CY2026, for General Availability and Targeted Release. MC1188222 (updated 1 September 2026) gave Targeted Release from mid-October 2026 to late October 2026, and General Availability (Worldwide and GCC) from late October 2026, expected to complete by late November 2026. The notice sets no act-by date.
 
 ## Why it matters
 
-This moves the back-channel event teams already improvise (a side Teams chat, a call, email) into the event itself, and keeps attendees out of it. Because the town hall default becomes on for every licence type, organisers of town halls without Teams Premium will find a chat they did not have before, and helpdesk should expect questions about which chat attendees can see. Records teams have a narrower question. The [Manage chat for Teams events](https://learn.microsoft.com/microsoftteams/manage-event-chat) article excludes event group chat from its attendee-chat storage rule. Microsoft's general Teams group-chat documentation places compliance copies in participants' Exchange Online mailboxes ([Finding content in Microsoft Teams in eDiscovery](https://learn.microsoft.com/purview/edisc-search-teams)).
+This moves the back-channel event teams already improvise (a side Teams chat, a call, email) into the event itself, and keeps attendees out of it. Because the town hall default becomes on for every licence type, organisers of town halls without Teams Premium will find a chat they did not have before, and helpdesk should expect questions about which chat attendees can see. Records teams have a narrower question. The [Manage chat for Teams events](https://learn.microsoft.com/microsoftteams/manage-event-chat) article excludes event group chat from its attendee-chat storage rule. Microsoft's general Teams group-chat documentation places messages in the Exchange Online mailboxes of all chat participants ([Finding content in Microsoft Teams in eDiscovery](https://learn.microsoft.com/purview/edisc-search-teams)).
 
 If nobody acts, the notice says town hall backroom chat will be on by default once meeting options are updated, and the chat for webinars and structured meetings arrives with the rollout. The one decision is whether any group of town hall organisers should not have backroom chat; the notice says that is a Teams admin center policy, but Learn does not yet document where it sits.
 
 ## Risk assessment
 
 **Data exposure**
-- Event planning content (running orders, speaker notes, last-minute changes) now lives in the event group chat. The Manage chat for Teams events article excludes event group chat from its attendee-chat storage rule. Microsoft's general Teams group-chat documentation places compliance copies in participants' Exchange Online mailboxes ([Finding content in Microsoft Teams in eDiscovery](https://learn.microsoft.com/purview/edisc-search-teams)), so test with an eDiscovery search before relying on it.
+- Event planning content (running orders, speaker notes, last-minute changes) now lives in the event group chat. The Manage chat for Teams events article excludes event group chat from its attendee-chat storage rule. Microsoft's general Teams group-chat documentation stores group chat messages in the Exchange Online mailbox of all chat participants ([Finding content in Microsoft Teams in eDiscovery](https://learn.microsoft.com/purview/edisc-search-teams)), so test with an eDiscovery search before relying on it.
 - Presenters who post in the wrong chat could show backstage messages to attendees; the two chats are separate, which limits but does not remove this.
 
 **Security & identity**
@@ -161,7 +156,7 @@ If nobody acts, the notice says town hall backroom chat will be on by default on
 
 ## Cost and licensing
 
-Microsoft's notice MC1188222 says the unified town hall backroom chat default applies "regardless of streaming chat availability or license type". The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) states that all eligible Teams licences include the foundational capabilities needed to create and run events; that page does not list the event group chat by name. For Teams Rooms on Android, the [release notes](https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note) mark private chat for organisers and presenters in webinars and structured meetings as requiring Teams Rooms Pro.
+Microsoft's notice MC1188222 says the unified town hall backroom chat default applies "regardless of streaming chat availability or license type". The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) states that all eligible Teams licences include the foundational capabilities needed to create and run events; that page does not list the event group chat by name. For Teams Rooms on Android, the [release notes](https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note) mark private chat for organisers and presenters in webinars and structured meetings as available only with a Teams Rooms Pro licence.
 
 Indirect costs are admin and communications time: briefing organisers, presenters and helpdesk, and an eDiscovery test of where the chat is kept.
 
@@ -170,7 +165,7 @@ Indirect costs are admin and communications time: briefing organisers, presenter
 - **Who:** organisers, co-organisers and presenters of Teams structured meetings, webinars and town halls. Attendees keep their own, separate chat.
 - **Clouds:** Worldwide (Standard Multi-Tenant) and GCC, as the roadmap record lists them.
 - **Platforms:** the roadmap record lists Desktop and Mac; MC1188222 says the change applies to Teams for Windows desktop, Mac desktop, web, iOS/Android, MTR-W and MTR-A devices.
-- **Release phase:** General Availability and Targeted Release; status Rolling out, target October CY2026.
+- **Release phase:** General Availability and Targeted Release; status Launched, target October CY2026.
 - **Configuration:** the notice says backroom chat can be turned off in the Teams admin center; see Governance controls for what Learn documents.
 
 ## Governance guidance
@@ -200,7 +195,7 @@ Indirect costs are admin and communications time: briefing organisers, presenter
 </tbody>
 </table>
 
-Microsoft's notice and Microsoft Learn disagree on the town hall control. MC1188222 says "If you want to disable backroom chat, adjust the policy in the Teams admin center", without naming the policy or path. Learn's [Plan for Teams events](https://learn.microsoft.com/microsoftteams/plan-events) reference table lists the admin control for the event group chat in events optimised for large audiences as "No control." Microsoft Learn documents no admin path or PowerShell parameter for backroom chat at the time of writing (November 2026); the Set-CsTeamsEventsPolicy reference lists -TownhallChatExperience, which governs attendee chat, and no parameter for the event group chat.
+Microsoft's notice and Microsoft Learn disagree on the town hall control. MC1188222 says "If you want to disable backroom chat, adjust the policy in the Teams admin center", without naming the policy or path. Learn's [Plan for Teams events](https://learn.microsoft.com/microsoftteams/plan-events) reference table lists the admin control for the event group chat in events optimised for large audiences as "No control." Microsoft Learn documents no admin path or PowerShell parameter for backroom chat at the time of writing (December 2026); the Set-CsTeamsEventsPolicy reference lists -TownhallChatExperience, which governs attendee chat, and no parameter for the event group chat.
 
 For events with up to 1,000 attendees, the same reference table says administrators can manage whether organisers, presenters, co-organisers and attendees can read and write chat messages through the Meeting chat policy. That policy is per user and per organiser and does not apply to channel meetings; Learn does not say whether the new separate chat for webinars follows it. The town hall attendee chat setting governs attendee chat only, which Learn describes as separate from the event group chat.
 

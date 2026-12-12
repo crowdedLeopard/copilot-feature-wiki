@@ -3,8 +3,8 @@
   "roadmapId": 570664,
   "title": "Outlook: right-click to customise the classic ribbon in new Outlook for Windows and Outlook on the web",
   "status": "verified",
-  "date": "2026-12-06",
-  "version": 3,
+  "date": "2026-12-12",
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 41,
-    "confirmed": 41,
+    "claims": 43,
+    "confirmed": 43,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its rollout dates, user customisation steps and licensing statements match Microsoft's sources. Targeted searches confirmed the narrowly stated gaps around administrative ribbon controls, feature-specific charges and policy behaviour in the customisation menu.",
+  "summary": "The briefing matches the launched roadmap record and Microsoft's tenant notice. The documented ribbon behaviour and Outlook licensing are supported, and independent searches found no documented administrator control or feature-specific charge.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope: Users",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Classic ribbon customisation is available in new Outlook for Windows and Outlook on the web.",
+      "claim": "Classic ribbon customisation is available in new Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can now customize the classic ribbon in New Outlook for Windows and Outlook on the Web by right-clicking the ribbon",
@@ -37,9 +37,31 @@
     },
     {
       "n": 2,
-      "where": "What's changing; Why it matters; Governance guidance",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Users right-click the ribbon on the Home or View tab and select the Customize button.",
+      "claim": "Classic ribbon customisation is available in Outlook on the web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now customize the classic ribbon in New Outlook for Windows and Outlook on the Web by right-clicking the ribbon",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope; rationale: risk; rationale: impact",
+      "type": "record",
+      "claim": "The described customisation concerns the classic ribbon's Home and View tabs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now customize the classic ribbon in New Outlook for Windows and Outlook on the Web by right-clicking the ribbon and choosing which commands and groups appear on the Home and View tabs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Users open customisation by right-clicking the Home or View ribbon and selecting Customize.",
       "status": "supported",
       "source": "Message Center post MC1485120",
       "quote": "Users can now customize the classic ribbon by right-clicking the ribbon on the Home or View tab and selecting the Customize button.",
@@ -47,8 +69,8 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; What's changing; Risk assessment; rationale: risk and impact",
+      "n": 5,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "Users choose which commands appear on the Home and View tabs.",
       "status": "supported",
@@ -58,8 +80,8 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "summary; What's changing; Risk assessment; rationale: risk and impact",
+      "n": 6,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
       "claim": "Users choose which groups appear on the Home and View tabs.",
       "status": "supported",
@@ -69,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "n": 7,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Users arrange the displayed commands and groups in their preferred order.",
+      "claim": "Users can arrange the displayed commands and groups in their preferred order.",
       "status": "supported",
       "source": "Message Center post MC1485120",
       "quote": "Users can then choose which commands and groups appear on the Home and View tabs and arrange them in their preferred order.",
@@ -80,30 +102,63 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "summary; What's changing; Why it matters",
+      "n": 8,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The new Outlook release notes announce ribbon customisation in the 4 December 2026 entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "December 4, 2026\n- Outlook now shows a status bar when classic Outlook styling is enabled.\n- You can now customize the ribbon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope: Tabs",
       "type": "record",
-      "claim": "Microsoft says no administrator action is required.",
+      "claim": "Neither the roadmap description nor MC1485120 describes customising tabs other than Home and View.",
       "status": "supported",
       "source": "Message Center post MC1485120",
-      "quote": "[Action required and recommendations]\n\nNo action is required.",
+      "quote": "Users can then choose which commands and groups appear on the Home and View tabs and arrange them in their preferred order.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: status; What's changing",
+      "n": 10,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "Neither the roadmap description nor MC1485120 describes simplified ribbon customisation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "quote": "You can now customize the classic ribbon in New Outlook for Windows and Outlook on the Web by right-clicking the ribbon and choosing which commands and groups appear on the Home and View tabs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Neither the roadmap description nor MC1485120 explains how to restore the standard ribbon layout.",
+      "status": "supported",
+      "source": "Message Center post MC1485120",
+      "quote": "Users can customize the classic ribbon by right-clicking on the ribbon, selecting which commands and groups to display on the Home and View tabs, and arranging them as desired.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
       "status": "supported",
@@ -113,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 14,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is October CY2026.",
+      "claim": "The roadmap target date is October CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"October CY2026\"",
@@ -124,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: clouds; What's changing; Scope: Cloud",
+      "n": 15,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -135,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: platforms; What's changing; Scope: Users",
+      "n": 16,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Web is the only platform listed in the roadmap platform field.",
+      "claim": "Web is the only platform in the roadmap platform list.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -146,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 17,
       "where": "Scope: Cloud",
       "type": "record",
-      "claim": "No government clouds are listed on the roadmap record.",
+      "claim": "No government cloud is listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -157,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 18,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -168,18 +223,18 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 19,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-06T22:56:31.",
+      "claim": "The roadmap modification timestamp is 2026-12-11T23:02:19.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-06T22:56:31\"",
+      "quote": "\"modified\": \"2026-12-11T23:02:19\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 20,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1485120 was published on 1 October 2026.",
@@ -190,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 21,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1485120 was updated on 5 October 2026.",
@@ -201,164 +256,98 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The notice says worldwide rollout began in late September 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1485120",
-      "quote": "General Availability (Worldwide): Rollout began in late September 2026 and is expected to complete by mid-November 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The notice gives an expected rollout completion of mid-November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1485120",
-      "quote": "General Availability (Worldwide): Rollout began in late September 2026 and is expected to complete by mid-November 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1485120 sets no act-by date.",
-      "status": "supported",
-      "source": "Message Center post MC1485120",
-      "quote": "Act by: none\n[Action required and recommendations]\n\nNo action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The 4 December 2026 release notes announce ribbon customisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "## December 4, 2026\n- You can now customize the ribbon.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Scope: Tabs",
-      "type": "absence",
-      "claim": "Neither the roadmap description nor MC1485120 describes customisation of tabs other than Home and View.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Read the full supplied roadmap description and MC1485120 for tab coverage; both name Home and View and neither describes other tabs.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Neither the roadmap description nor MC1485120 describes the simplified ribbon.",
+      "where": "What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "MC1485120 says worldwide General Availability rollout began in late September 2026.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Read the full supplied roadmap description and MC1485120 for simplified-ribbon behaviour; both describe the classic ribbon only.",
+      "source": "Message Center post MC1485120",
+      "quote": "General Availability (Worldwide): Rollout began in late September 2026 and is expected to complete by mid-November 2026.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Neither the roadmap description nor MC1485120 says how a user returns to the standard layout.",
+      "where": "What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "MC1485120 expected rollout completion by mid-November 2026.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Read the full supplied roadmap description and MC1485120 for reset or restore instructions; neither supplies them.",
+      "source": "Message Center post MC1485120",
+      "quote": "General Availability (Worldwide): Rollout began in late September 2026 and is expected to complete by mid-November 2026.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "front matter: defaultState; Why it matters; Scope: Configuration; controls[0].note; rationale: impact",
-      "type": "default",
-      "claim": "Ribbon customisation is user-opt-in: users choose their own displayed commands and groups in the client.",
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Microsoft says no administrator action is required.",
       "status": "supported",
       "source": "Message Center post MC1485120",
-      "quote": "Users can now customize the classic ribbon by right-clicking the ribbon on the Home or View tab and selecting the Customize button. Users can then choose which commands and groups appear on the Home and View tabs and arrange them in their preferred order.",
+      "quote": "[Action required and recommendations]\n\nNo action is required.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[0].ui and api; Why it matters; Risk assessment: Change & support; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no tenant admin UI or automation to disable this ribbon customisation or deploy a standard layout.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1485120 sets no act-by date.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook web classic ribbon customization disable administrator policy standard layout Set-OwaMailboxPolicy Cloud Policy ribbon; opened policy-management, policy mapping, EAC policy properties and Set-OwaMailboxPolicy; searched reference text for ribbon, customiz and layout; no control.",
+      "source": "Message Center post MC1485120",
+      "quote": "Act by: none",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Scope: Configuration",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no administrator role for configuring this ribbon customisation.",
+      "where": "front matter: defaultState; Why it matters; Scope; controls[0].note; Governance controls",
+      "type": "default",
+      "claim": "Customisation is user-opt-in: each user chooses their ribbon commands and groups in the client.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook ribbon customize policy disabled commands admin role; opened policy-management, policy mapping and EAC policy properties; read release notes and MC1485120. No ribbon-customisation administrator role was documented.",
+      "source": "Message Center post MC1485120",
+      "quote": "Users can then choose which commands and groups appear on the Home and View tabs and arrange them in their preferred order.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Governance controls",
+      "where": "controls[0] (ui and api null); Why it matters; Risk assessment; Scope; Governance controls",
       "type": "absence",
-      "claim": "The cited Outlook web app mailbox policy documentation lists no ribbon customisation option.",
+      "claim": "As of December 2026, no administrator UI or automation is documented to disable this customisation or deploy or lock a standard layout.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook web classic ribbon customization disable administrator policy standard layout Set-OwaMailboxPolicy Cloud Policy ribbon; opened EAC policy properties, policy-management and policy mapping; none documents a ribbon option.",
+      "quote": "Searched: new Outlook Outlook web classic ribbon customization disable admin policy Cloud Policy Set-OwaMailboxPolicy layout; \"Set-OwaMailboxPolicy\" \"ribbon\". Opened Policy Management, policy map and Set-OwaMailboxPolicy; no matching control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Governance controls",
+      "where": "Scope: Configuration",
       "type": "absence",
-      "claim": "The Set-OwaMailboxPolicy reference has no parameter for ribbon customisation or deploying its layout.",
+      "claim": "Microsoft Learn documents no administrator role for configuring this ribbon customisation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"new Outlook\" \"ribbon customization\" \"Set-OwaMailboxPolicy\"; fetched Set-OwaMailboxPolicy and searched its full reference for ribbon, customiz and layout, with no matches.",
+      "quote": "Searched: \"new Outlook\" \"ribbon customization\" administrator disable layout role. Read Policy Management in new Outlook for Windows and searched the policy map and Set-OwaMailboxPolicy reference; no administrator role for this feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Outlook web app mailbox policies govern features in Outlook on the web and new Outlook for Windows.",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap and MC1485120 describe displayed ribbon commands and groups, without describing new data access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-      "quote": "you can configure a variety of options to control the features available to users in Outlook on the web (formerly known as Outlook Web App) and the new Outlook for Windows.",
+      "source": "roadmap record",
+      "quote": "You can now customize the classic ribbon in New Outlook for Windows and Outlook on the Web by right-clicking the ribbon and choosing which commands and groups appear on the Home and View tabs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "Outlook web app policies are reached through Exchange admin center > Roles > Outlook web app policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-      "quote": "In the EAC, go to Roles > Outlook web app policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The new Outlook release notes say Share to Teams is hidden from the ribbon and menu when an administrator disables that feature.",
+      "claim": "The release notes say Share to Teams is hidden from the ribbon and menu when an administrator disables the feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
       "quote": "The Share to Teams button is now hidden from the ribbon and menu when your admin has disabled this feature.",
@@ -366,32 +355,32 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 31,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "Whether the customisation menu respects administrator policies for every command is not documented.",
+      "claim": "Whether the customisation menu respects administrative feature restrictions for every command is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"new Outlook\" \"Customize\" \"ribbon\" \"policy\" \"commands\"; opened release notes, policy-management and policy mapping; the Share to Teams note describes hiding its button but does not establish customisation-menu behaviour for every command.",
+      "quote": "Searched: new Outlook classic ribbon customize disabled commands Share to Teams admin policy reset layout. Read new Outlook release notes and Policy Management; search returned Share to Teams administration, but no universal customisation-menu guarantee.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under the Outlook clients' existing product licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The included licensing model describes a new option inside Outlook clients licensed through their existing product plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps. The Business Basic plan provides access to productivity tools through the web and mobile versions of Outlook and Microsoft 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Using classic or new Outlook for Windows with an organisational address requires a plan that includes the desktop Microsoft 365 apps.",
+      "claim": "Using Outlook for Windows, classic or new, with a Microsoft 365 organisational address requires a plan that includes desktop Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -399,8 +388,8 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Business Basic provides the web and mobile versions of Outlook.",
       "status": "supported",
@@ -410,43 +399,54 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "No licence specific to ribbon customisation is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"new Outlook\" \"ribbon\" \"customization\" license pricing charge meter; opened licensing-options and release notes, and read MC1485120. Product licences are documented; no feature-specific ribbon licence was found.",
+      "quote": "Searched: new Outlook ribbon customization licensing price charge meter; \"new Outlook\" \"ribbon\" \"license\" \"customize\". Opened Understand licensing in new Outlook for Windows and release notes; no feature-specific licence stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 36,
       "where": "Cost and licensing: Licence",
       "type": "absence",
       "claim": "No charge specific to ribbon customisation is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"new Outlook\" \"ribbon\" \"customization\" license pricing charge meter; opened licensing-options and release notes, and read MC1485120. No feature-specific charge was documented.",
+      "quote": "Searched: new Outlook ribbon customization licensing price charge meter; \"new Outlook\" \"ribbon\" \"customization\" \"pricing\". Read Understand licensing in new Outlook for Windows and release notes; no ribbon-specific charge stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for ribbon customisation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook ribbon customization licensing price charge meter. Read Understand licensing in new Outlook for Windows and new Outlook release notes; no ribbon-customisation meter stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "No meter is documented for this ribbon customisation feature.",
+      "where": "Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft's licensing page requires users with Frontline licences to use web and mobile Outlook.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"new Outlook\" \"ribbon\" \"customization\" license pricing charge meter; opened licensing-options and release notes, and read MC1485120. No ribbon-customisation meter was documented.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\nNo.\nUsers with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
       "where": "Scope: Rollout",
-      "type": "behaviour",
-      "claim": "Microsoft's new Outlook update guidance says new features reach Targeted Release for 30 days before Standard Release.",
+      "type": "date",
+      "claim": "Microsoft's update guidance says new Outlook features are in Targeted Release for 30 days before Standard Release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-updates-new-outlook-windows",
       "quote": "In new Outlook, new features become available first in Targeted Release for 30 days and then are rolled out to Standard Release (General Availability).",
@@ -455,29 +455,51 @@
     },
     {
       "n": 40,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap and MC1485120 describe ribbon display customisation without describing new data access.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The new Outlook policy management page documents Exchange PowerShell and Cloud Policy management.",
       "status": "supported",
-      "source": "Message Center post MC1485120",
-      "quote": "Users can customize the classic ribbon by right-clicking on the ribbon, selecting which commands and groups to display on the Home and View tabs, and arranging them as desired.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Admins provide Windows users in your organization with standard policies for new Outlook. These policies maintain security, productivity, and data integrity by using Exchange PowerShell cmdlets and Cloud Policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The supplied description and notice describe no security or identity change.",
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Set-OwaMailboxPolicy reference has no ribbon customisation parameter.",
       "status": "supported",
-      "source": "Message Center post MC1485120",
-      "quote": "[Compliance considerations]\n\nNo compliance considerations identified. Review as appropriate for your organization.",
+      "source": null,
+      "quote": "Searched: \"Set-OwaMailboxPolicy\" \"ribbon\"; opened https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy and searched its full fetched text for ribbon, customiz, toolbar and layout; no matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The policy management page names no ribbon customisation setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook Outlook web classic ribbon customization disable admin policy Cloud Policy Set-OwaMailboxPolicy layout. Read https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management in full; no ribbon setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls: mailbox-policy context",
+      "type": "behaviour",
+      "claim": "Mailbox policies govern available Outlook features, with most applying to both Outlook on the web and new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T02:10:52.881Z",
+    "at": "2026-12-12T04:02:11.710Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -499,17 +521,12 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-        "ok": true,
-        "status": 200
-      },
-      {
-        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-        "ok": true,
-        "status": 200
-      },
-      {
-        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
         "ok": true,
         "status": 200
       },
@@ -519,12 +536,17 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-updates-new-outlook-windows",
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
         "ok": true,
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-updates-new-outlook-windows",
         "ok": true,
         "status": 200
       }
@@ -549,6 +571,12 @@
       "date": "2026-12-05",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

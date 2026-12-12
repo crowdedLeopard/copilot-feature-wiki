@@ -160,19 +160,23 @@ changes:
     note: "Dates now follow MC1532253's 11 December update (preview from late January, GA from mid-February 2027) and the roadmap's February CY2027 target; intelligent recap now has separate rows for the admin center presets and AllowIntelligentRecap."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 86 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 12
+  - date: "2026-12-12"
+    note: "Corrected after verification: removed the unsupported statement that there is no spend to cap; the page now says only that Microsoft documents no meter for these policy settings at the time of writing."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+version: 13
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 12
+  version: 13
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 85
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 1
-  hash: "648b7f6f919531795329a580f9fbee25"
+  claims: 91
+  confirmed: 90
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "b5bcecb1bdb23859ec04fce6585adee7"
 ---
 
 ## What's changing
@@ -216,7 +220,7 @@ The change also makes AI governance in meetings more precise. This page's view: 
 
 Teams is licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU, according to the Microsoft Teams service description. No separate requirement for these replacement policy settings is published, and neither the roadmap item nor MC1532253 mentions a charge. The Learn page Manage Teams meeting transcription lists an add-on Microsoft Copilot licence for intended users as its prerequisite; that page describes the current Copilot policy. Learn's recording and transcription overview says users with a Teams Premium or Microsoft Copilot licence automatically have access to intelligent recap for meetings.
 
-The known cost is indirect: admin time to update scripts, runbooks and documentation, and to confirm that the mapped values match intent. Microsoft documents no meter for these policy settings at the time of writing (December 2026), so there is no spend to cap.
+The known cost is indirect: admin time to update scripts, runbooks and documentation, and to confirm that the mapped values match intent. Microsoft documents no meter for these policy settings at the time of writing (December 2026).
 
 ## Scope
 
@@ -280,10 +284,9 @@ cost: Low. The only cost the sources show is admin time to update scripts and ru
 impact: Medium. Teams administrators see two settings where there was one, and organisers get new AI options in meeting options; Microsoft says the one-time mapping preserves each policy's current effective behaviour.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: final sentence / cost: Because no meter is documented, there is no spend to cap. | Found: Searched: 'MeetingAI license TranscriptionWithMeetingAI pricing' and 'MeetingAI TranscriptionWithMeetingAI Teams admin center navigation licensing meter'; opened Teams service description and policy reference. No passage states that the settings incur no spend. | Fix: Remove ', so there is no spend to cap'. Retain only: 'Microsoft documents no meter for these policy settings at the time of writing (December 2026).'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api; Governance controls; Governance guidance: After rollout / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false turns off intelligent recap for both meeting types. | Found: To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set -AllowIntelligentRecap to $false. | Fix: Add this qualification in Governance controls and cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features: 'The Teams Premium overview still says administrators cannot turn intelligent meeting recap on or off and should contact support, which disagrees with the dedicated intelligent recap management page.' | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+- [supported, minor] controls[3].api; Governance controls; Governance guidance: After rollout / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false turns off recap for both meeting types. | Found: To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set `-AllowIntelligentRecap` to `$false`. | Fix: After the explanation of AllowIntelligentRecap, add: "The Teams Premium overview disagrees: its Intelligent meeting recap row still says 'No, contact support for assistance' for administrator on/off control." Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features and add it to sources. Keep the documented PowerShell control. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks administrators to check mapped replacement-policy values, but MeetingAI and TranscriptionWithMeetingAI have no rows in the controls table. | Found: Compare each policy's mapped values with the Copilot and Transcription values you recorded. The Copilot row is today's control | Fix: Remove the After rollout bullet "Compare each policy's mapped values with the Copilot and Transcription values you recorded." The checklist must not direct a check of replacement-policy controls that have no table rows; do not add rows.
 -->

@@ -4,8 +4,8 @@ slug: "work-iq-rest-endpoint-tools"
 roadmapId: 570868
 topic: "copilot-studio"
 products: ["Work IQ","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans to let agents use supported REST endpoints as tools through governed Work IQ integrations. Learn does not describe it yet, so default, cost and controls are unconfirmed; review the Tools registry and spending controls."
-status: "in-development"
+summary: "The roadmap lists as launched a way for agents to use supported REST endpoints as tools through governed Work IQ integrations. Learn does not describe it yet, so default, cost and controls are unconfirmed; review the Tools registry and spending controls."
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Developer"]
@@ -17,7 +17,7 @@ impact: "low"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
+  model: "consumption"
   notes: "Work IQ API usage is billed in Copilot Credits and is independent of Microsoft 365 Copilot licensing. Microsoft has not published a licence, meter or rate specific to REST endpoint tools."
 audiences: ["m365-admin","service-owner","security","finops"]
 tags: ["work-iq","tools","mcp","agents","agent-governance","copilot-credits","usage-based-billing","m365-admin-center"]
@@ -56,7 +56,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-plugins"
     kind: "learn"
 videos: []
-related: ["work-iq","mcp","work-iq-agent-policy-governance","work-iq-custom-agents-3p-calls","copilot-credits"]
+related: ["work-iq","mcp","work-iq-custom-agents-3p-calls","copilot-credits"]
 controls:
   - governs: "Whether a registered MCP server, and every tool it exposes, is available to agents"
     scope: "tenant"
@@ -65,7 +65,7 @@ controls:
       path: "Agents > Tools > Registry > MCP server > Block"
       docs: "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers"
     api: null
-    note: "General control: Microsoft has not confirmed that REST endpoint tools appear in the registry as an MCP server."
+    note: "Not confirmed for REST endpoint tools. Blocking applies through governed Agent 365 and Microsoft 365 admin center pathways; it does not automatically disable the underlying API or service endpoint outside those pathways."
   - governs: "Which individual tools on a supported MCP server are enabled"
     scope: "tenant"
     ui:
@@ -73,12 +73,12 @@ controls:
       path: "Agents > Tools > Registry > MCP server > Tools > Enabled or Disabled toggle > Save"
       docs: "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers"
     api: null
-    note: "Rolling out; supports specific types of MCP server registered on Agent 365. General control, not confirmed for this feature."
+    note: "Rolling out; not confirmed for this feature. The Agent 365 Tooling Gateway enforces these toggles for supported tools and experiences that use the gateway; do not assume enforcement across other products."
   - governs: "Work IQ MCP request policy (read-only by default, tenant-level on or off)"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Agents > Tools > Work IQ MCP > Policy"
+      path: "Agents > Tools > Registry > Work IQ MCP > Policy"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp"
     api: null
     note: "The Policy tab appears when it is available. General control: Microsoft has not confirmed it applies to REST endpoint tools."
@@ -100,8 +100,8 @@ controls:
     note: "Microsoft Learn documents no such control at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-19"
-roadmapModified: "2026-10-13T23:01:05"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-18"
     note: "First briefing for this item: the roadmap description only, with the documented Work IQ, Tools registry and Copilot Credits controls shown as unconfirmed for it."
@@ -125,19 +125,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
-version: 3
+  - date: "2026-12-12"
+    note: "Roadmap status moved to Launched; set the licensing model to consumption, added the Registry step to the Work IQ MCP policy path and checklist, and added the registry's enforcement limits to the control notes."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
-  version: 3
+  status: "held"
+  date: "2026-12-12"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 79
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "adf0ee5e01b84a3f1a09b7c5561c846c"
+  contradicted: 1
+  attempts: 1
+  hash: "0cc072638d5528de9c590b9ab7017f4e"
 ---
 
 ## What's changing
@@ -146,13 +150,13 @@ The roadmap item says Microsoft is enabling agents to use supported REST endpoin
 
 Microsoft has not said which REST endpoints count as "supported", how an endpoint is registered, whose credentials a call carries or where the tool appears to makers and admins. Learn describes Work IQ's current tools surface as Work IQ MCP, a single MCP endpoint. The roadmap item does not say whether REST endpoint tools join that server or arrive another way.
 
-The roadmap record gives the status as In development, with Preview and General Availability as release phases, the Developer platform and Worldwide (Standard Multi-Tenant) as the cloud. It targets October CY2026 for preview and November CY2026 for the release; these are Microsoft's targets, not commitments. The record has no more-info link and was last modified on 13 October 2026.
+The roadmap record gives the status as Launched, with Preview and General Availability as release phases, the Developer platform and Worldwide (Standard Multi-Tenant) as the cloud. It gives October CY2026 as the preview date and November CY2026 as the target date. The record has no more-info link and was last modified on 11 December 2026.
 
 ## Why it matters
 
 A tool that calls a REST endpoint is a route from an agent to whatever that endpoint does, so plan on its reach being set by the endpoint as well as by Work IQ's Microsoft 365 permissions. The documented Work IQ guardrails (a Rego-based policy engine, a default block on mutation operations) are described for Work IQ MCP requests, and Microsoft has not said they apply to REST endpoint tools.
 
-Microsoft has not stated what happens on arrival, so base any plan on "no source says existing agents change", not on "nothing changes". The practical advice is to confirm where the existing registry, policy and spending controls sit before the capability appears, and to review it once Microsoft publishes a feature page.
+Microsoft has not stated what happens on arrival, so base any plan on "no source says existing agents change", not on "nothing changes". The practical advice is to confirm where the existing registry, policy and spending controls sit before developers build on the capability, and to review it once Microsoft publishes a feature page.
 
 ## Risk assessment
 
@@ -168,7 +172,7 @@ Microsoft has not stated what happens on arrival, so base any plan on "no source
 - The Tools registry lets an admin turn individual tools off for supported MCP servers. Treat that as the model to look for, not as a confirmed control for this feature.
 
 **Change & support**
-- The roadmap targets preview for October CY2026 and release for November CY2026, while still listing the status as In development. Expect preview behaviour, names and limits to change before release.
+- The roadmap record lists the status as Launched, with October CY2026 as the preview date, November CY2026 as the target date, and both Preview and General Availability as release phases. Expect behaviour, names and limits to change while the feature has no Learn page.
 - Learn says every Work IQ tool invocation is logged and evaluated. Confirm that REST endpoint tool calls appear in the same logging before relying on it for audit.
 
 ## Cost and licensing
@@ -190,7 +194,7 @@ For background, Work IQ requests are user-scoped and application-only authentica
 ## Governance guidance
 
 ### Before rollout
-- Open the Tools registry (Agents > Tools) and note which MCP servers and tools are available today, so a new REST endpoint tool can be compared with them.
+- Open the Tools registry (Agents > Tools > Registry) and note which MCP servers and tools are available today, so a new REST endpoint tool can be compared with them.
 - Review spending policies under Copilot > Cost management, including whether Auto-apply new services is on for the policies you rely on, to know what a newly supported Work IQ capability could inherit.
 - Ask developers which REST endpoints they intend to expose as tools and which of them can create, update or delete data.
 
@@ -210,9 +214,9 @@ For background, Work IQ requests are user-scoped and application-only authentica
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a registered MCP server, and every tool it exposes, is available to agents</strong><br><small>Tenant</small><br><small class="controls__note">General control: Microsoft has not confirmed that REST endpoint tools appear in the registry as an MCP server.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › MCP server › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which individual tools on a supported MCP server are enabled</strong><br><small>Tenant</small><br><small class="controls__note">Rolling out; supports specific types of MCP server registered on Agent 365. General control, not confirmed for this feature.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › MCP server › Tools › Enabled or Disabled toggle › Save <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Work IQ MCP request policy (read-only by default, tenant-level on or off)</strong><br><small>Tenant</small><br><small class="controls__note">The Policy tab appears when it is available. General control: Microsoft has not confirmed it applies to REST endpoint tools.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a registered MCP server, and every tool it exposes, is available to agents</strong><br><small>Tenant</small><br><small class="controls__note">Not confirmed for REST endpoint tools. Blocking applies through governed Agent 365 and Microsoft 365 admin center pathways; it does not automatically disable the underlying API or service endpoint outside those pathways.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › MCP server › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which individual tools on a supported MCP server are enabled</strong><br><small>Tenant</small><br><small class="controls__note">Rolling out; not confirmed for this feature. The Agent 365 Tooling Gateway enforces these toggles for supported tools and experiences that use the gateway; do not assume enforcement across other products.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › MCP server › Tools › Enabled or Disabled toggle › Save <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Work IQ MCP request policy (read-only by default, tenant-level on or off)</strong><br><small>Tenant</small><br><small class="controls__note">The Policy tab appears when it is available. General control: Microsoft has not confirmed it applies to REST endpoint tools.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Spending limits and consumption for Work IQ API usage in Copilot Credits</strong><br><small>Tenant</small><br><small class="controls__note">Beta API. General control: whether REST endpoint tool calls are metered is not published. The request body sets periodLimit for the policy spending limit or perUserLimit for the per-user limit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A switch specific to REST endpoint tools in Work IQ</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such control at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -238,12 +242,11 @@ cost: Low. The only established cost of this roadmap change is administrative re
 impact: Low. The roadmap lists the Developer platform, so developers and the admins who govern agent tools notice first; Microsoft has not said whether end users see any change.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating and administrative-time-only rationale are consistent with the page's consumption licensing model and published Work IQ usage charges. | Found: cost: "low"; licensing: model: "consumption"; "Work IQ cost as variable based on usage"; "Low. The only established cost of this roadmap change is administrative review time; licensing and metering for REST endpoint tools are not yet published." | Fix: Set cost to 'variable' and replace the cost rationale with: 'Variable. Work IQ API usage consumes Copilot Credits; Microsoft has not identified a separate meter or billing-operation mapping for REST endpoint tools.' Keep the consumption licensing model. In Cost and licensing, add: 'Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per API call; how this roadmap capability maps to that operation is not documented.' Cite https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability and retain https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/ for the product-level meter. The missing feature-specific mapping does not make the documented consumption model an administrative-time-only cost.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because feature-specific licensing is unpublished. | Found: Work IQ API is licensed under your agreement governing use of Microsoft Online Services, including the Microsoft Product Terms. You pay for use of the Work IQ API through a usage-based model that uses Copilot Credits. | Fix: Set licensing.model to 'consumption' for the published product-level model. Retain the existing Copilot Credits notes and the narrower caveat about licensing, metering and rates specific to REST endpoint tools; do not infer a feature-specific rate. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview
-- [supported, minor] controls[0].governs; Governance controls table / applicability: Blocking a registered MCP server disables all the tools it exposes to agents. | Found: Blocking an MCP server (including WorkIQ MCP) blocks usage through governed Agent 365 and Microsoft 365 admin center (MAC) pathways. It doesn't automatically disable the underlying API or service endpoint outside that governed path | Fix: Add to controls[0].note and the rendered note: 'Blocking applies through governed Agent 365 and Microsoft 365 admin center pathways; it does not automatically disable the underlying API or service endpoint outside those pathways.' Retain the REST endpoint tools caveat. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
-- [supported, minor] controls[1].governs; Risk assessment: Autonomy & actions; Governance guidance / applicability: Administrators can enable or disable individual tools on supported MCP servers through the registry. | Found: Each toggle applies to the selected tool within the supported MCP server, not to the whole server or plugin package. The Agent 365 Tooling Gateway enforces the policy at runtime for supported tools and experiences that use the gateway. | Fix: Add to controls[1].note and the rendered note: 'The Agent 365 Tooling Gateway enforces these toggles for supported tools and experiences that use the gateway; do not assume enforcement across other products or connected components.' Retain the rollout and feature-specific caveats. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: At rollout / admin-path: Agents > Tools > Work IQ MCP > Policy reaches the Work IQ MCP policy settings. | Found: In the left navigation, select Agents > Tools. ... In the tools registry, select Work IQ MCP. ... On the Work IQ MCP details pane, select the Policy tab when it's available. | Fix: Replace controls[2].ui.path and the rendered path with 'Agents > Tools > Registry > Work IQ MCP > Policy'. The already-cited server administration page documents selecting Registry, and the policy page supplies the remaining steps. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
-- [supported, minor] Governance guidance: Before rollout / admin-path: Agents > Tools is the route given for taking stock of the Tools registry. | Found: Select Agents > Tools, and then select the Registry tab. | Fix: Replace the first Before rollout bullet with: 'Open the Tools registry (Agents > Tools > Registry) and note which MCP servers and tools are available today, so a new REST endpoint tool can be compared with them.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [supported, minor] controls[2].ui; Governance controls: third row; Governance guidance: At rollout / admin-path: Work IQ MCP policy is reached at Microsoft 365 admin center > Agents > Tools > Registry > Work IQ MCP > Policy. | Found: In the tools registry, select Work IQ MCP. ... select the Policy tab when it's available. ... Review the current policy state, then turn policy on or off for the tenant as needed. | Fix: Keep the documented route and add to controls[2].note: 'On the Policy tab, review the current policy state and turn policy on or off for the tenant.' The route reaches the right tab but stops before the control; the page does not publish a more specific toggle label. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
+- [supported, minor] controls[3].ui; Governance controls: fourth row; Governance guidance / admin-path: Work IQ API spending limits and consumption are managed at Microsoft 365 admin center > Copilot > Cost management. | Found: In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption and manage spending associated with the supported services such as ... Work IQ API. | Fix: For spending-limit configuration, extend controls[3].ui.path to 'Copilot > Cost Management > Configuration > spending policy > Spending limits' and use https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits as its docs URL and a source. Keep consumption monitoring described at Copilot > Cost management in the note. The existing route correctly reaches the dashboard but stops early for setting a policy limit. | Source: https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits
 -->

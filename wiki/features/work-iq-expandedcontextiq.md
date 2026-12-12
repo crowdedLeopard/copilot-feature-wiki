@@ -4,8 +4,8 @@ slug: "work-iq-expandedcontextiq"
 roadmapId: 570854
 topic: "copilot-studio"
 products: ["Work IQ","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans to let Copilot Chat users pick extra agents, skills and content sources while writing a prompt. Microsoft has not said how it is switched on or governed, so plan communication and check agent controls."
-status: "in-development"
+summary: "Context IQ in Copilot Chat on the web now lets users find and pick agents, skills and more content sources while writing a prompt. The item is Launched; check which agents and skills are available before users find them."
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -18,56 +18,53 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "mixed"
-  notes: "Copilot Chat requires an eligible Microsoft 365 subscription. Declarative agents grounded in instructions and public websites are included with Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) and (Premium); agents accessing shared tenant data are metered for the Basic licences. Which new Context IQ choices each licence shows, and any separate charge for the menu, are not yet published."
+  notes: "Agents come with Microsoft 365 Copilot (Premium); Basic licences include public-data agents, and shared-tenant-data agents are pay-as-you-go. Copilot Chat skills are for Microsoft Copilot (Premium) users. No charge for the menu itself is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
-tags: ["work-iq","m365-copilot","copilot-chat","agents","skills","knowledge-grounding","copilot-connectors"]
+tags: ["work-iq","context-iq","copilot-chat","m365-copilot","agents","skills","plugins","agent-registry","pay-as-you-go"]
 sources:
   - title: "Microsoft 365 Roadmap 570854"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=570854"
     kind: "roadmap"
   - title: "Microsoft 365 Copilot release notes"
-    url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
+    url: "https://learn.microsoft.com/copilot/improve/release-notes"
     kind: "learn"
-  - title: "Refer to specific files and more in Microsoft Copilot"
-    url: "https://support.microsoft.com/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0"
-    kind: "docs"
-  - title: "Work IQ overview"
-    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq"
-    kind: "learn"
-  - title: "Microsoft Copilot requirements"
-    url: "https://learn.microsoft.com/microsoft-365/copilot/microsoft-copilot-requirements"
-    kind: "learn"
-  - title: "Manage agents in the Microsoft 365 admin center"
-    url: "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-agents-integrated-apps"
-    kind: "learn"
-  - title: "Governance and lifecycle actions for agents available in Microsoft 365 admin center"
-    url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions"
-    kind: "learn"
-  - title: "Manage agent registry in Microsoft 365 admin center"
-    url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview"
-    kind: "learn"
-  - title: "Business Applications in Work IQ default settings"
-    url: "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings"
+  - title: "Build skills for Microsoft 365 Copilot Chat"
+    url: "https://learn.microsoft.com/plugins/build-copilot-chat-skills"
     kind: "learn"
   - title: "Purchase and manage agents in Copilot Chat"
     url: "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat"
     kind: "learn"
-  - title: "List packages"
-    url: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackages-list"
+  - title: "Governance and lifecycle actions for agents available in Microsoft 365 admin center"
+    url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions"
+    kind: "learn"
+  - title: "Manage plugins, skills, and MCP servers"
+    url: "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers"
+    kind: "learn"
+  - title: "Administer Microsoft 365 Copilot plugins"
+    url: "https://learn.microsoft.com/plugins/administrator-guide"
     kind: "learn"
   - title: "copilotPackage: block"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
+  - title: "copilotPackage resource type"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/resources/copilotpackage"
+    kind: "learn"
+  - title: "copilotPolicySetting resource type"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting"
+    kind: "learn"
+  - title: "Agent settings in Microsoft 365 admin center"
+    url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings"
+    kind: "learn"
 videos: []
-related: ["work-iq"]
+related: ["m365-copilot-work-context-suggestions-in-copilot-chat-contextiq-menu","skills","agent-registry","plugins","work-iq"]
 controls:
   - governs: "Tenant-wide switch for the new agent, skill and source choices in the Context IQ menu"
     scope: "tenant"
     ui: null
     api: null
-    note: "Microsoft Learn documents no such setting at the time of writing (November 2026). The Work IQ button in Copilot Chat is a per-user control."
-  - governs: "Which agents are in the tenant inventory and whether they are blocked"
-    scope: "tenant"
+    note: "Microsoft Learn documents no such setting at the time of writing (December 2026)."
+  - governs: "Whether an agent can be used by anyone in the organisation (block or unblock)"
+    scope: "agent"
     ui:
       surface: "Microsoft 365 admin center"
       path: "Agents > All agents > agent > Block"
@@ -76,11 +73,22 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    note: "The block operation is preview, requires a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All permission, and is not supported for production use."
+    note: "Beta API; needs a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All. SharePoint and Foundry agents are blocked in Copilot Chat only."
+  - governs: "Whether a plugin or standalone skill package can be used by users and agents (block)"
+    scope: "app"
+    ui:
+      surface: "Microsoft 365 admin center"
+      path: "Agents > Tools > Plugins > plugin or skill > Block"
+      docs: "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers"
+    api:
+      kind: "graph"
+      call: "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block"
+      docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
+    note: "A skill bundled in a plugin cannot be blocked on its own; block the package. Package element types include AgentSkills."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-12-11"
-roadmapModified: "2026-09-29T23:05:21"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-18"
     note: "First briefing for roadmap item 570854; Microsoft Learn does not yet describe the expansion, so it rests on the roadmap text and the existing Context IQ menu."
@@ -114,87 +122,92 @@ changes:
     note: "Corrected after verification: blocking an agent created in SharePoint or Microsoft Foundry only affects its availability in Copilot Chat; the inventory path now includes the Registry tab."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
-version: 6
+  - date: "2026-12-12"
+    note: "Status moved to Launched; added the Premium-only licence for Copilot Chat skills and a row for blocking plugin and skill packages."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 7
 verification:
   status: "verified"
-  date: "2026-12-11"
-  version: 6
+  date: "2026-12-12"
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "eae7850f3dbdcca75b65581e1d869aeb"
+  hash: "018b8d5c72d0095a1efea79089253a1c"
 ---
 
 ## What's changing
 
-Microsoft plans to expand Context IQ so that users can discover and select additional agents, skills and content sources while composing prompts. That is the roadmap item's description, and Microsoft Learn does not yet describe this expansion, so the detail of which agents, skills and sources appear is not known.
+The roadmap item, now marked Launched, expands Context IQ, the menu in Copilot Chat that users open to ground a prompt in chosen content, so that users can discover and select additional agents, skills and content sources while composing prompts. Microsoft Learn does not describe this expansion yet, so which agents, skills and sources appear, and how the menu presents them, rests on the roadmap text.
 
-Context IQ already exists in Copilot Chat. Microsoft's Copilot release notes for 10 March 2026 say users can use the Context IQ menu to search for and select a Microsoft Teams channel so that responses are grounded in that channel. The support article those notes link for Context IQ describes a references menu opened by typing **/** in the compose box, from which users pick files, people, meetings, emails, Teams chats and channels, SharePoint sites and lists, and content from Copilot connectors. It lists no agents or skills among them, which suggests those are the planned additions, but Microsoft has not said so.
+The menu already grounds prompts in chosen content. The Microsoft 365 Copilot release notes say Context IQ lets users search for and select Microsoft Teams channels, so responses are grounded in a specific channel, and that users can search for and select SharePoint Lists through the Context IQ menu.
 
-The roadmap record shows status In development, with a preview target of October CY2026 and a general availability target of November CY2026. Both are Microsoft's targets, not commitments, and the record still shows In development after the preview month. The record lists Worldwide (Standard Multi-Tenant) as the cloud and Web as the platform, with the products Work IQ and Microsoft Copilot (Microsoft 365). It has no more-info link.
+Skills are a separate, documented capability. Microsoft's skills page says skills in Copilot Chat are generally available, that users can select an installed skill explicitly or let Copilot select it automatically when it is relevant, and that users control automatic invocation for each skill.
+
+The roadmap record shows the item as Launched, with a preview target of October CY2026 and a general availability target of November CY2026, release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud and the Web platform. It has no more-info link, and no Message Center post was supplied for it.
 
 ## Why it matters
 
-Today a user who types a prompt chooses its grounding from a menu of files, people and similar items. Once agents, skills and extra sources sit in the same menu, a prompt can pull in more capability, and more data, with one selection. That moves part of the decision about what Copilot may use from the administrator's tenant settings to the user's click, so administrators need to know which existing controls the menu respects.
+Putting agents and skills in the same menu as files and channels moves part of the choice of what Copilot uses from tenant settings to the user's selection in the prompt box. The controls that decide what a user can pick are therefore the existing agent and plugin controls in the Microsoft 365 admin center, and a tenant that has not reviewed its agent registry or its skills will expose whatever is available today.
 
-Microsoft has not stated how this arrives, so this briefing does not assume that nothing changes if nobody acts. No source says existing behaviour stays the same. Plan against the roadmap target of November CY2026, without treating it as a confirmed rollout date, and prepare controls and user communication.
+Microsoft has not stated whether the new choices appear for everyone on arrival or need an admin step. With the item marked Launched, plan as though users may already see them: review blocked and available agents and skills now, and brief the service desk.
 
 ## Risk assessment
 
 **Data exposure**
 
-- The support article says the references menu suggests content by scanning the user's files, emails, conversations and other Microsoft 365 apps and services, and that Copilot refers to the content the user includes in its response. Extra content sources in the same menu widen what a single prompt can draw on. Which sources are added is not stated.
-- The Work IQ overview says Work IQ actions are user scoped, so a request only accesses what that user is allowed to see or do. The page does not say this covers the Context IQ menu.
+- An agent or source picked in the menu widens what one prompt draws on. Which content sources are added is not described by Microsoft. The release notes say the SharePoint Lists integration supports Microsoft 365 security and compliance policies for data access; Microsoft has not said the same of the new sources.
+- Skill files a user uploads to Copilot Chat are stored in tenant-scoped SharePoint Embedded containers, where sensitivity labels are retained and label policies honoured, according to the skills page.
 
 **Security & identity**
 
-- The Work IQ overview says every tool invocation is logged and evaluated. Microsoft has not said whether selecting an agent or skill in Context IQ goes through the same path, or which identity an agent runs under when picked this way.
+- Blocking an agent or a plugin does not necessarily revoke connected-service permissions or credentials, as the agent actions page warns.
 
 **Autonomy & actions**
 
-- Microsoft has not said whether a selected agent or skill can only read content or can also take actions. Confirm this before rollout, because it decides whether the menu is a grounding change only or also an action change.
+- Copilot can select a skill automatically when it is relevant, unless the user turns automatic invocation off for that skill. Skill scripts have no network access at runtime except during browser use, according to the skills page.
 
 **Change & support**
 
-- Users will see new choices in the prompt box. Expect questions about why an agent shows or does not show, since the Manage agents page says members of an organisation can only access the agents the administrator has allowed.
-- Microsoft has not said whether the licence or the Work IQ setting changes what appears. The support article says unlicensed Copilot Chat users can reference only files, and that only files are available when the Work IQ button is off.
+- Users will see new choices in the prompt box. Expect questions about missing items: skills in Copilot Chat are not available to Copilot Chat (Basic) users, and are not supported in tenants that use Microsoft Purview Information Barriers.
 
 ## Cost and licensing
 
-Copilot Chat requires an eligible Microsoft 365 subscription, as [Microsoft Copilot requirements](https://learn.microsoft.com/microsoft-365/copilot/microsoft-copilot-requirements) sets out. Declarative agents grounded in instructions and public websites are included with Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) and (Premium); agents accessing shared tenant data are metered for the Basic licences. Microsoft has not specified which new Context IQ choices each licence will show or published a separate charge for the menu interaction. Microsoft Learn names no price for this change, and the roadmap record gives no licence or meter either.
+**Agents.** The page [Purchase and manage agents in Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat) says the use of agents comes with the Microsoft 365 Copilot (Premium) licence. Declarative agents grounded in instructions and public websites are included with Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) and (Premium). For Basic licences, agents that access shared tenant data are billed on metered consumption through a Copilot Studio subscription, and pay-as-you-go agents are turned off by default for Basic users.
 
-The nearest published rules are on neighbouring pages. The Work IQ overview says Work IQ API usage consumes Copilot Credits shared with other eligible services, and that for Microsoft 365 Copilot licensed users Work IQ is available in all Microsoft 365 Copilot experiences and agents, subject to usage-based billing for custom and third-party agents. That page describes the Work IQ API; it does not say that selecting an agent or source in Context IQ is metered. A separate charge for the new menu interaction is not published. Existing agent usage remains subject to published licensing and billing rules: agents accessing shared tenant data are metered for Copilot Chat (Basic) and Microsoft 365 (Basic) licences, while declarative agents grounded in instructions and public websites are included, as [Purchase and manage agents in Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat) sets out. See [Copilot Credits](/concepts/copilot-credits/) for how the meter works.
+**Skills.** The page [Build skills for Microsoft 365 Copilot Chat](https://learn.microsoft.com/plugins/build-copilot-chat-skills) says skills in Copilot Chat are currently available only to users with Microsoft Copilot (Premium).
 
-The indirect cost is admin time to check agent availability and to brief users.
+**The menu.** Microsoft publishes no separate licence, price or meter for selecting items in Context IQ at the time of writing (December 2026). The indirect cost is admin time to review agents and skills and to brief users. See [Copilot Credits](/concepts/copilot-credits/) for how metered agent use is billed.
 
 ## Scope
 
-The roadmap record lists Worldwide (Standard Multi-Tenant) as the cloud and Web as the platform. It does not list the US Government clouds, but that is a record fact, not a statement that the feature is unavailable there.
+The roadmap record lists Worldwide (Standard Multi-Tenant) as the cloud and Web as the platform, with the products Work IQ and Microsoft Copilot (Microsoft 365). It does not list the US Government clouds; that is a record fact, not a statement that the feature is unavailable there.
 
-The record gives release phases of General Availability and Preview, with a preview target of October CY2026 and a general availability target of November CY2026. It does not say which users, licences or roles are in scope. For the existing menu, the support article gives different options by licence: users with a Microsoft Copilot licence and the Work IQ button on can reference people, files, meetings and emails, while users without a licence, and users with Work IQ off, can reference files only. Whether the new agents, skills and sources follow the same split is not stated.
+Which users see which choices is not stated for the menu. Documented limits that bear on what users can pick include the licence rules above, the Information Barriers restriction on skills, and the agent and plugin controls in the Microsoft 365 admin center.
 
 ## Governance guidance
 
 ### Before rollout
 
-- Take stock of the agents users can reach today by reading the Agents > All agents > Registry list in the Microsoft 365 admin center, so you know what could appear in a menu.
-- Block any agent you do not want users to select, using the Block action in the agent's details pane (see the controls table).
-- Brief the Copilot champions and service desk that the prompt menu is planned to offer more choices, and that the details are not yet published.
-- Ask your Microsoft account team to confirm how blocked agents appear in the menu and whether it follows the Work IQ setting.
+- Review the agents users can reach under Agents > All agents in the Microsoft 365 admin center, and block any that should not be selectable in Copilot Chat.
+- Review plugins and skill packages under Agents > Tools > Plugins, and block those you do not want users or agents to use.
+- Check whether any skill you want to stop is bundled in a plugin, because a bundled skill is governed by its plugin's controls.
+- Brief the service desk that Basic users will not see skills, and that blocked agents and plugins cannot be used.
 
 ### At rollout
 
-- Test the Context IQ menu in Copilot Chat on the web with a licensed user, an unlicensed user and a blocked agent, and record what each sees.
-- Watch Message center and the Microsoft 365 Copilot release notes for a post that gives the rollout window and any switch.
+- Test the Context IQ menu in Copilot Chat on the web with a Premium user, a Basic user and a blocked agent, and record what each sees.
+- Watch Message center and the Microsoft 365 Copilot release notes for a note on this item that gives a default or a setting.
 
 ### After rollout
 
-- Review the agent list again for agents that were published or shared since your last check.
-- Collect user reports of unexpected agents or sources in the menu and compare them with the blocked and allowed agent list.
+- Recheck Agents > All agents and Agents > Tools for agents and skills added since your last review.
+- Compare user reports of unexpected agents, skills or sources in the menu with your blocked list.
 
 ## Governance controls
 
@@ -203,27 +216,30 @@ The record gives release phases of General Availability and Preview, with a prev
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Tenant-wide switch for the new agent, skill and source choices in the Context IQ menu</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026). The Work IQ button in Copilot Chat is a per-user control.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which agents are in the tenant inventory and whether they are blocked</strong><br><small>Tenant</small><br><small class="controls__note">The block operation is preview, requires a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All permission, and is not supported for production use.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Tenant-wide switch for the new agent, skill and source choices in the Context IQ menu</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether an agent can be used by anyone in the organisation (block or unblock)</strong><br><small>Agent</small><br><small class="controls__note">Beta API; needs a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All. SharePoint and Foundry agents are blocked in Copilot Chat only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a plugin or standalone skill package can be used by users and agents (block)</strong><br><small>App</small><br><small class="controls__note">A skill bundled in a plugin cannot be blocked on its own; block the package. Package element types include AgentSkills.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Plugins › plugin or skill › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no tenant switch for the Context IQ menu or for its agent, skill or source choices at the time of writing (November 2026), so the first row has no path or call. The only user-level control the support article describes is the **Work IQ** button at the top right of the chat page: with it on, users can reference people, files, meetings and emails, and with it off only files.
+Microsoft Learn documents no tenant setting for the Context IQ menu or its new choices at the time of writing (December 2026). The Copilot policy settings API lists five supported settings, none of them for Context IQ. The levers today are on what can be selected, not on the menu.
 
-The agent row is a general control. The Manage agents page says members of an organisation can only access the agents the administrator has allowed, and the block action covers any agent in the list. Blocking restricts access to the selected agent across the organisation; for agents created using SharePoint or Microsoft Foundry, it only affects availability in Microsoft Copilot Chat. The block call in the row is a preview operation documented on its own page. The registry overview labels its inventory API preview, while the List packages reference documents `GET /v1.0/copilot/admin/catalog/packages` as well as a beta version; its production-use warning is attached to beta. The API works with the AI Admin Role. The Package Management API requires a Microsoft Agent 365 licence and CopilotPackages.Read.All permission (or CopilotPackages.ReadWrite.All).
+Blocking an agent restricts access to it across the organisation. For agents created with Microsoft Copilot Agent Builder or Copilot Studio it affects Microsoft Copilot and other host products; for agents created with SharePoint or Microsoft Foundry it only affects availability in Microsoft Copilot Chat.
 
-Business Applications in Work IQ has its own tenant setting in the Microsoft 365 admin center, named **Business Applications data in Work IQ available to Copilot**, which governs whether Power Apps and Dynamics 365 data can be used in Microsoft 365 Copilot Chat. Microsoft has not said whether it governs Context IQ choices. See [Work IQ](/concepts/work-iq/) and the page [Business Applications in Work IQ default settings](https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings).
+Blocking a plugin package also blocks its included agents. An individual skill inside a package cannot be blocked today; apply the package's controls. Associated MCP servers and connectors can remain available to other plugins, and MCP servers are governed separately under Agents > Tools > Registry.
+
+The Graph block operation is a beta API, requires a Microsoft Agent 365 licence and the delegated CopilotPackages.ReadWrite.All permission. Packages can contain agents or skills: the package resource lists AgentSkills among its element types.
 
 ## Open questions
 
-- Which agents, skills and content sources will appear in the Context IQ menu, and do they depend on the user's Microsoft 365 Copilot licence or the Work IQ button?
-- Is the expansion on by default, and is there an admin setting to turn off the new choices? Watch Message center and the Microsoft 365 Copilot release notes.
-- How will blocked agents appear in the expanded Context IQ menu, and do the Work IQ policy controls decide which agents and skills the menu shows?
-- Does the new Context IQ menu interaction itself incur any additional charge?
-- Why does the roadmap record still show In development when its preview target of October CY2026 has passed, and when will the November CY2026 general availability target be confirmed?
+- Which agents, skills and content sources does the Context IQ menu now show, and does it follow the Work IQ button in Copilot Chat? Watch the Microsoft 365 Copilot release notes.
+- Did the new choices appear for all users on arrival, and will Microsoft add a tenant setting for the menu? Watch Message center.
+- Do personal skills that users upload in Copilot Chat appear in the Agents > Tools registry, where they could be blocked?
+- Can an agent selected from the menu take actions, or only ground the response?
+- Do the new content sources honour the same security and compliance policies Microsoft states for SharePoint Lists in Context IQ?
 
 <!-- rationale
-risk: Medium. The roadmap says users will select more agents, skills and content sources in the prompt, but Microsoft has not described which of them appear, the default, or a switch for the menu.
-cost: Low. No separate charge for the new menu interaction is published; the known indirect costs are admin and communication time. Existing agent usage remains subject to published licensing and billing rules.
-impact: Medium. It changes the prompt box in Copilot Chat on the web for users who compose prompts, but the roadmap does not say which licensed or unlicensed users get the new choices.
+risk: Medium. Users can pull agents, skills and extra sources into a prompt with one selection; agent and skill blocking in the Microsoft 365 admin center applies, but Microsoft documents no switch for the menu itself.
+cost: Low. Microsoft publishes no separate charge for the menu; the known cost is admin and communication time. Agents chosen from it keep their published billing, with shared-data agents metered for Basic licences.
+impact: Medium. It changes the prompt box in Copilot Chat on the web for people who compose prompts, and which agents and skills they see depends on their licence and on admin settings.
 -->

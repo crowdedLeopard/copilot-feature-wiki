@@ -192,14 +192,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-12"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 122
-  confirmed: 122
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -297,8 +299,8 @@ Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per API call;
 - Under which Microsoft Purview audit event names do Work IQ tool invocations appear?
 - Will Work IQ MCP policy gain per-user, per-app or per-agent scope? Microsoft says more granular controls might be added later.
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is; Risks and limits; controls[5].note; controls[6].note / availability: Business Applications in Work IQ is described as preview. | Found: Some workloads, such as **Business apps (preview)**, are available in preview and require you to turn on preview workloads in the agent's settings. | Fix: Keep the cited preview wording but add: "Microsoft's Use Business Applications in Work IQ page says access through Work IQ MCP and Microsoft Copilot Studio is generally available, while Cowork access is public preview; the pages disagree on preview status." Add https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq to sources. | Source: https://learn.microsoft.com/microsoft-copilot-studio/use-work-iq
+- [supported, minor] controls[5].note; controls[6].note; What it is; Why it matters; Risks and limits / availability: Business Applications in Work IQ is described throughout as preview. | Found: ## Dataverse intelligence (preview) | Fix: Replace the blanket Business Applications preview labels with: "Access to Business Applications through Work IQ MCP and Microsoft Copilot Studio is generally available; access through Cowork is public preview. The older Power Platform Features reference still labels Dataverse intelligence (Work IQ) as preview." Add https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq to sources. That page explicitly states the GA/preview distinction; the cited older Features reference disagrees. | Source: https://learn.microsoft.com/power-platform/admin/settings-features
 -->

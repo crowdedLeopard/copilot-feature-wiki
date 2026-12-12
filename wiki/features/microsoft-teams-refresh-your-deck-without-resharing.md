@@ -1,0 +1,165 @@
+---
+title: "Microsoft Teams: refresh a PowerPoint Live deck in a meeting without resharing it"
+slug: "microsoft-teams-refresh-your-deck-without-resharing"
+roadmapId: 582951
+topic: "modern-work"
+products: ["Microsoft Teams"]
+summary: "Presenters using PowerPoint Live in Teams meetings get a Refresh option that pulls in edits made to the deck while presenting. Targeted for January CY2027 on desktop and Mac; no admin action is announced."
+status: "in-development"
+releasePhase: ["General Availability"]
+clouds: ["Worldwide (Standard Multi-Tenant)"]
+platforms: ["Desktop","Mac"]
+targetDate: "January CY2027"
+previewDate: null
+risk: "low"
+cost: "low"
+impact: "low"
+defaultState: "unknown"
+action: "review"
+licensing:
+  model: "included"
+  notes: "The Microsoft Teams service description lists \"Screen sharing PowerPoint Audio/Video Desktop\" as available in Teams Business and Enterprise plans. Nothing specific to the Refresh option is published."
+audiences: ["m365-admin","service-owner","change-adoption"]
+tags: ["teams","powerpoint","meeting-policy","screen-sharing","user-experience"]
+sources:
+  - title: "Microsoft 365 Roadmap 582951"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=582951"
+    kind: "roadmap"
+  - title: "Manage meeting policies for content sharing"
+    url: "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing"
+    kind: "learn"
+  - title: "Set-CsTeamsMeetingPolicy (MicrosoftTeams)"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
+    kind: "learn"
+  - title: "Microsoft Teams service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
+    kind: "learn"
+videos: []
+related: ["screen-sharing","meeting-policy"]
+controls:
+  - governs: "Whether a user can share PowerPoint presentations in meetings through PowerPoint Live"
+    scope: "user"
+    ui:
+      surface: "Teams admin center"
+      path: "Meetings > Meeting policies > policy > Content sharing > PowerPoint Live"
+      docs: "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing"
+    api:
+      kind: "powershell"
+      call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowPowerPointSharing $false"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
+    note: "Per-user policy; external participants inherit the organiser's policy. Governs PowerPoint Live presenting as a whole, not the Refresh option alone."
+  - governs: "Separate switch for refreshing a shared PowerPoint Live deck"
+    scope: "user"
+    ui: null
+    api: null
+    note: "Microsoft Learn documents no setting specific to Refresh at the time of writing (December 2026)."
+confidence: "low"
+created: "2026-12-12"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
+changes:
+  - date: "2026-12-12"
+    note: "New briefing for roadmap item 582951: Refresh option for PowerPoint Live decks in Teams meetings, targeted for January CY2027."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 31 statements not yet confirmed"
+version: 1
+verification:
+  status: "verified-with-gaps"
+  date: "2026-12-12"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 31
+  confirmed: 30
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "1e5a01c46ccf0604f0d9c80653cd7b5b"
+---
+
+## What's changing
+
+Presenters sharing a deck through PowerPoint Live in a Teams meeting will be able to click **Refresh** to bring in changes made to the deck while they present, without stopping and sharing it again. The roadmap item gives the example of a teammate fixing a number or updating a slide mid-presentation: the deck "updates in place".
+
+Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. Microsoft has not stated whether the option appears for every PowerPoint Live presenter on arrival, whether attendees see anything before the presenter refreshes, or whether it works for decks that are not stored in the cloud.
+
+The roadmap item is **In development**, with a General Availability target of **January CY2027**, for the Desktop and Mac platforms in the Worldwide (Standard Multi-Tenant) cloud.
+
+## Why it matters
+
+The roadmap item presents Refresh as a way to keep presenting an updated deck without resharing it. For most tenants this is a convenience for presenters and a small reduction in meeting friction, not a governance event.
+
+The one thing worth a moment's thought is that whatever co-authors put into the file can reach the meeting's screen on a single click, including in meetings with guests or external attendees. Microsoft has not stated what happens on arrival, but no source says existing PowerPoint Live behaviour changes for anyone who does not use the option, and the existing **PowerPoint Live** meeting policy setting still decides who may share through PowerPoint Live at all.
+
+## Risk assessment
+
+**Data exposure**
+- Refresh shows attendees the deck as it stands after co-authors' edits. A presenter who refreshes without checking could put an unreviewed slide in front of external participants; the control is the presenter's judgement and, more bluntly, the **PowerPoint Live** setting in the meeting policy.
+
+**Security & identity**
+- No change described: the roadmap item mentions no new sign-in, permission or sharing link. Confirm, once Microsoft documents it, whether refresh depends on the presenter's or the co-author's access to the file.
+
+**Autonomy & actions**
+- No change: the roadmap describes the presenter clicking Refresh, not an automatic update.
+
+**Change & support**
+- Expect questions from presenters on web or mobile clients, which the roadmap item does not list (it lists Desktop and Mac), and from attendees who notice slides changing mid-meeting.
+
+## Cost and licensing
+
+The Microsoft Teams service description lists "Screen sharing PowerPoint Audio/Video Desktop" as available in Teams Business and Enterprise plans, so the Refresh option sits inside a capability those Teams licences already include. Microsoft publishes nothing specific to the Refresh option, and no meter or add-on is mentioned in the roadmap item. The indirect cost is a short note to regular presenters about the new button.
+
+## Scope
+
+- **Who:** presenters who share decks through PowerPoint Live in Teams meetings, and the attendees of those meetings. The PowerPoint Live setting is a per-user policy; external participants, including anonymous, guest and external access users, inherit the meeting organiser's policy.
+- **Platforms:** Desktop and Mac, as the roadmap item lists them.
+- **Clouds:** Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap item.
+- **Rollout:** In development, targeted for January CY2027 (General Availability).
+- **Prerequisites:** not stated beyond presenting in PowerPoint Live.
+
+## Governance guidance
+
+### Before rollout
+- Check which meeting policies have **PowerPoint Live** turned on (Teams admin center > Meetings > Meeting policies), since that decides who can present a deck that can be refreshed.
+- Tell regular presenters and event teams that co-authors' edits can be pulled into a live presentation, and to check the deck before clicking Refresh in meetings with external attendees.
+
+### At rollout
+- Watch Message center for a post on this roadmap item that states the default and any new meeting policy setting.
+- Try Refresh on a Desktop and a Mac client with a co-author editing the deck, and note what attendees see before and after.
+
+### After rollout
+- Update presenter guidance and support scripts to cover the Refresh option and the clients that lack it.
+
+## Governance controls
+
+<p class="controls__lead">Where each control lives. The left column says what the setting decides and how far it reaches; the middle gives the admin centre and the exact path; the right gives the script, API or command that does the same. <em>Not yet documented</em> means Microsoft has not published a control for that surface, so there is nothing to configure yet.</p>
+
+<table class="controls">
+<thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
+<tbody>
+<tr><td data-label="Control"><strong>Whether a user can share PowerPoint presentations in meetings through PowerPoint Live</strong><br><small>User</small><br><small class="controls__note">Per-user policy; external participants inherit the organiser's policy. Governs PowerPoint Live presenting as a whole, not the Refresh option alone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Content sharing › PowerPoint Live <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowPowerPointSharing $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Separate switch for refreshing a shared PowerPoint Live deck</strong><br><small>User</small><br><small class="controls__note">Microsoft Learn documents no setting specific to Refresh at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+</tbody>
+</table>
+
+The **PowerPoint Live** setting governs whether a user can share PowerPoint presentations in a meeting at all; it is not a switch for the Refresh option, and with it turned off a user can't share PowerPoint presentations in meetings, even as organiser. Microsoft Learn documents no separate setting for refreshing a shared deck at the time of writing (December 2026).
+
+## Open questions
+
+- Will the Refresh option be on for every PowerPoint Live presenter when it arrives, or tied to a meeting policy setting? Watch Message center and the content sharing policy page.
+- Does Refresh work for decks shared from a local file, or only for decks stored in OneDrive or SharePoint?
+- Do attendees who move through slides privately see the refreshed deck, and do they see edits before the presenter clicks Refresh?
+- Will Teams on the web and mobile clients get the option, given the roadmap lists Desktop and Mac only?
+
+<!-- rationale
+risk: Low. The change shows attendees a newer version of a deck the presenter is already sharing; who may share through PowerPoint Live stays under the existing meeting policy setting.
+cost: Low. The Teams service description lists PowerPoint sharing in Teams Business and Enterprise plans; the only cost the sources show is telling presenters about the new option.
+impact: Low. Only presenters who share through PowerPoint Live, and the attendees watching them, notice it, and only when the presenter clicks Refresh.
+-->
+
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout / admin-path: Teams admin center > Meetings > Meeting policies is the starting location for checking which policies enable PowerPoint Live. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit. ... Go to the Content sharing section. | Fix: In the Before rollout checklist, replace 'Teams admin center > Meetings > Meeting policies' with 'Teams admin center > Meetings > Meeting policies > policy > Content sharing > PowerPoint Live'. The existing controls[0].ui path is already complete. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
+- [unsupported, minor] rationale: impact / behaviour: Presenters and attendees notice the change only when the presenter clicks Refresh. | Found: Searched: '"PowerPoint Live" "Refresh" "default"'; read roadmap and PowerPoint Live support article. Neither states that nothing is noticeable before the click or excludes earlier attendee updates. | Fix: Replace the impact rationale with 'Low. The change concerns presenters who share through PowerPoint Live and the attendees watching them; the roadmap describes the presenter clicking Refresh to update the shared deck.'
+-->

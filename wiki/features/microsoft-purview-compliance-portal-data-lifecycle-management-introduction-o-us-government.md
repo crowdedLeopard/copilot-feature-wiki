@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Web"]
-targetDate: "November CY2026"
+targetDate: "February CY2027"
 previewDate: null
 risk: "medium"
 cost: "medium"
@@ -24,6 +24,9 @@ tags: ["purview","data-lifecycle-management","priority-cleanup","retention","exc
 sources:
   - title: "Microsoft 365 Roadmap 473493"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=473493"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap 392838"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=392838"
     kind: "roadmap"
   - title: "Expedite the permanent deletion of sensitive information from mailboxes"
     url: "https://learn.microsoft.com/purview/priority-cleanup-exchange"
@@ -103,8 +106,8 @@ controls:
     note: "Search by Cleanup ID or the PriorityCleanupTagApplied and PriorityCleanupDelete operations. Needs the Audit Logs or View-Only Audit Logs role."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
-roadmapModified: "2026-06-18T23:00:06"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-24"
     note: "New briefing for the GCC, GCC High and DoD roadmap item; covers the Exchange Priority cleanup roles, approvers, licences and audit controls."
@@ -116,24 +119,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
-version: 2
+  - date: "2026-12-12"
+    note: "Roadmap target moved from November CY2026 to February CY2027; added Learn's conflicting statements on which approval stages apply and on separation of duties, and cited Worldwide roadmap item 392838."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 106 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
-  version: 2
+  status: "verified"
+  date: "2026-12-12"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "2981d7f097be024ee63aff32a8902db9"
+  hash: "df2271578d94b89a179d92fb1e2a12e1"
 ---
 
 ## What's changing
 
-Microsoft plans a Priority cleanup feature for Exchange in Data Lifecycle Management that lets an administrator create a recurring exception to delete mailbox items that sit under a broader retention policy or legal hold. The roadmap item says creating one needs a separate security role, multiple approvers and gives a complete audit trail. The roadmap lists the clouds as GCC, GCC High and DoD, on the web, with status In development and a target of November CY2026.
+Microsoft plans a Priority cleanup feature for Exchange in Data Lifecycle Management that lets an administrator create a recurring exception to delete mailbox items that sit under a broader retention policy or legal hold. The roadmap item says creating one needs a separate security role, multiple approvers and gives a complete audit trail. The roadmap lists the clouds as GCC, GCC High and DoD, on the web, with status In development and a target of February CY2027.
 
 Microsoft Learn already documents Priority cleanup for Exchange mailboxes, under a note that it is "rolling out in preview and subject to change". The roadmap item lists General Availability as its release phase and In development as its status, and the Learn page does not name which clouds it describes, so what follows about behaviour is the Learn page's description, not a confirmed description for GCC, GCC High or DoD.
 
@@ -158,7 +165,7 @@ Microsoft has not stated what the default is in these clouds. The Learn page say
 **Security & identity**
 
 - Learn requires the Priority Cleanup Admin role to create policies, turn the feature on or off and give first-stage approval. The first-stage approver needs Priority Cleanup Admin, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management, assigned before policy creation. The Priority Cleanup Admin role is added automatically to the Organization Management role group, so anyone in that group can reach it without further assignment.
-- Learn requires three approvals for every item: a priority cleanup admin, a retention manager and an eDiscovery admin. It says the first-stage admin should be a different person from the policy creator but that this is not enforced, so separation of duties is a procedure to set.
+- Learn requires three approvals for every item: a priority cleanup admin, a retention manager and an eDiscovery admin. The same Learn page's approval-process section instead makes retention-admin approval conditional on retention settings and eDiscovery-admin approval conditional on an eDiscovery hold; confirm the actual workflow before use. It says the first-stage admin should be a different person from the policy creator but that this is not enforced, so separation of duties is a procedure to set. The same page's prerequisites instead say each item always requires three other persons in addition to the policy creator, and its approval-process section says another priority cleanup admin is always required; confirm separation-of-duties enforcement before use.
 - Learn says approvers must be individual users and mail-enabled security groups are not supported.
 
 **Autonomy & actions**
@@ -181,7 +188,7 @@ Sources: [Expedite the permanent deletion of sensitive information from mailboxe
 
 ## Scope
 
-The roadmap item covers the Exchange workload in GCC, GCC High and DoD, on the web, in the Microsoft Purview portal. Roadmap status is In development with a target of November CY2026.
+The roadmap item covers the Exchange workload in GCC, GCC High and DoD, on the web, in the Microsoft Purview portal. Roadmap status is In development with a target of February CY2027.
 
 Learn says Priority cleanup for Exchange needs the Priority Cleanup Admin role, auditing turned on at least one day before the first policy, and a mailbox with at least 10 MB of data. Group mailboxes are supported through adaptive scopes only.
 
@@ -224,11 +231,11 @@ Learn says the tenant-level control covers SharePoint and OneDrive as well as Ex
 
 The tenant-level control is the only documented switch that stops new policies. It leaves existing policies running and deletable, but not modifiable, per Learn. It is shared with SharePoint and OneDrive.
 
-Roles are the main safeguard. The first-stage approver needs Priority Cleanup Admin, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management, assigned before policy creation. Retention approvers need Retention Management, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management, assigned before policy creation. The policy wizard names eDiscovery Administrator, while Learn's detailed approver requirements list Search And Purge, Hold, Review, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management; assign the listed requirements before policy creation. Learn does not enforce a different person for the creator and the first-stage approver. The portal route for audit search is the one Learn points to for monitoring. Microsoft Learn documents no API or PowerShell setting for the tenant switch at the time of writing (November 2026).
+Roles are the main safeguard. The first-stage approver needs Priority Cleanup Admin, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management, assigned before policy creation. Retention approvers need Retention Management, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management, assigned before policy creation. The policy wizard names eDiscovery Administrator, while Learn's detailed approver requirements list Search And Purge, Hold, Review, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management; assign the listed requirements before policy creation. Learn does not enforce a different person for the creator and the first-stage approver. The same page's prerequisites instead say each item always requires three other persons in addition to the policy creator, and its approval-process section says another priority cleanup admin is always required; confirm separation-of-duties enforcement before use. The portal route for audit search is the one Learn points to for monitoring. Microsoft Learn documents no API or PowerShell setting for the tenant switch at the time of writing (November 2026).
 
 ## Open questions
 
-- Is Priority cleanup for Exchange available in GCC, GCC High and DoD on the date the roadmap targets (November CY2026), and does the Learn page's preview note apply there? Watch Message center and the Learn page.
+- Is Priority cleanup for Exchange available in GCC, GCC High and DoD on the date the roadmap targets (February CY2027), and does the Learn page's preview note apply there? Watch Message center and the Learn page.
 - Is the tenant-level control on or off on arrival in these clouds? The Learn page says enabled by default, without naming clouds.
 - Why does the roadmap describe a recurring exception while Learn lists Exchange use as rare? Confirm whether policies in these clouds can recur.
 - How does the feature in these clouds differ from the Worldwide roadmap item 392838, which targets January CY2027?
@@ -237,12 +244,4 @@ Roles are the main safeguard. The first-stage approver needs Priority Cleanup Ad
 risk: Medium. Approved deletions are permanent and can override holds and Preservation Lock, but they need a dedicated role, three approver stages and auditing; the default for these clouds is not stated.
 cost: Medium. Microsoft's service description lists Microsoft 365 E5/A5/G5 and several Purview licences as providing the user rights; no separate meter or price is documented. Approvers' time is a further cost.
 impact: Low. Priority cleanup admins and approvers handle it; end users see a Retention message bar in Outlook on items that a policy identifies.
--->
-
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Worldwide item; Open questions / record: Roadmap item 392838 describes the same Exchange Priority cleanup feature for Worldwide (Standard Multi-Tenant). | Found: 392838: "clouds": ["Worldwide (Standard Multi-Tenant)"]; "The first release of Priority cleanup enables admins to create a recurring exception ... on Exchange workload." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=392838 to sources as kind roadmap, titled 'Microsoft 365 Roadmap 392838'; the independently read record supports the Worldwide scope, target and preview date.
-- [supported, minor] Risk assessment: Security & identity; Cost and licensing; rationale: risk / role: Learn requires three approvals for every item: priority cleanup admin, retention manager and eDiscovery admin. | Found: Three approvals are always required, irrespective of which type of hold is applied to the item: One priority cleanup admin approval. One retention manager approval. One eDiscovery admin approval. | Fix: After the three-approvals statement add: 'The same Learn page's approval-process section instead makes retention-admin approval conditional on retention settings and eDiscovery-admin approval conditional on an eDiscovery hold; confirm the actual workflow before use.' Source: https://learn.microsoft.com/purview/priority-cleanup-exchange. | Source: https://learn.microsoft.com/purview/priority-cleanup-exchange
-- [supported, minor] Risk assessment: Security & identity; Governance controls / role: Learn says the first-stage approver should differ from the policy creator but does not enforce that separation. | Found: This should be a different person to the user who created the priority cleanup policy, but isn't enforced. | Fix: After the non-enforcement statement add: 'The same page's prerequisites instead say each item always requires three other persons in addition to the policy creator, and its approval-process section says another priority cleanup admin is always required; confirm separation-of-duties enforcement before use.' Source: https://learn.microsoft.com/purview/priority-cleanup-exchange. | Source: https://learn.microsoft.com/purview/priority-cleanup-exchange
 -->

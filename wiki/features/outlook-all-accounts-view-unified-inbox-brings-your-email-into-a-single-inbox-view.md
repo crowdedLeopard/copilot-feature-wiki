@@ -4,8 +4,8 @@ slug: "outlook-all-accounts-view-unified-inbox-brings-your-email-into-a-single-i
 roadmapId: 564609
 topic: "modern-work"
 products: ["Outlook"]
-summary: "New Outlook for Windows is rolling out an All Accounts view, on by default, that lists mail from a user's connected accounts together. Admins can set the default and block user changes through Cloud Policy; no action is required."
-status: "rolling-out"
+summary: "New Outlook for Windows now has an All Accounts view, on by default, that lists mail from a user's connected accounts together. Admins can set the default and block user changes through Cloud Policy; action is needed only to manage the experience."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -41,7 +41,7 @@ sources:
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook"
     kind: "learn"
 videos: []
-related: ["cloud-policy","outlook-new-cloud-policy-controls","outlook-offline-settings-days-of-email-to-save-admin-policy"]
+related: ["cloud-policy","outlook-offline-settings-days-of-email-to-save-admin-policy"]
 controls:
   - governs: "Whether All Accounts view is shown or hidden by default"
     scope: "group"
@@ -61,8 +61,8 @@ controls:
     note: "Disabled means users cannot change the configured behaviour. Covers new Outlook for Windows, not Outlook on the web or classic Outlook."
 confidence: "high"
 created: "2026-11-22"
-updated: "2026-11-22"
-roadmapModified: "2026-10-29T23:01:00"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-22"
     note: "First briefing: All Accounts view is rolling out on by default in new Outlook for Windows, with a Cloud Policy setting for the default and user override."
@@ -74,19 +74,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
-version: 2
+  - date: "2026-12-12"
+    note: "Summary now says admin action is needed only to manage the experience; the auditing note keeps its 'when auditing is enabled' condition; dropped policy priority from the After rollout check; status updated to Launched per the roadmap record."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 2
+  status: "verified"
+  date: "2026-12-12"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 72
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "0a501df3e54401512b2502f57a9bcf7a"
+  hash: "2587156b5c41e713234bcb7630811ed3"
 ---
 
 ## What's changing
@@ -97,7 +101,7 @@ The roadmap item says users can read, delete, move, archive and mark messages ac
 
 Microsoft's notice MC1519843 says All Accounts view is enabled by default for eligible users and that users can change the setting unless an admin policy enforces it. The Learn page "Manage All Accounts view in new Outlook for Windows" says that if the policy is not configured, users can choose their preferred inbox view; it does not state a default. The view needs at least two eligible connected accounts with offline access enabled.
 
-The roadmap record gives status Rolling out, target August CY2026, release phase General Availability and platform Web. Learn says the policy article covers new Outlook for Windows, not Outlook on the web or classic Outlook. MC1519843 says rollout began in late September 2026 and is expected to finish by late November 2026 (previously late October). The notice sets no act-by date.
+The roadmap record gives status Launched, target August CY2026, release phase General Availability and platform Web. Learn says the policy article covers new Outlook for Windows, not Outlook on the web or classic Outlook. MC1519843 says rollout began in late September 2026 and is expected to finish by late November 2026 (previously late October). The notice sets no act-by date.
 
 ## Why it matters
 
@@ -147,7 +151,7 @@ Cloud Policy, the service that manages the setting, supports most Microsoft 365 
 - Set both **Configure the unified inbox view** and **Allow user to override this setting** to Disabled if you want the view hidden and users unable to turn it on.
 
 ### After rollout
-- Compare a targeted user's view with the behaviour table on the Learn page, and check group membership and policy priority if it differs.
+- Compare a targeted user's view with the behaviour table on the Learn page, and check group membership if it differs.
 
 ## Governance controls
 
@@ -163,7 +167,7 @@ Cloud Policy, the service that manages the setting, supports most Microsoft 365 
 
 Both settings sit in one Cloud Policy setting, and they apply only when its **Configuration setting** is Enabled; Learn warns against confusing that with **Configure the unified inbox view**, which can be Disabled while the policy stays Enabled. Learn lists four combinations of view and override, from "Show All Accounts by default. Users can change it." to "Hide All Accounts and prevent users from changing it."
 
-The policy does not stop users adding secondary accounts and does not change the offline sync window, per Learn. Microsoft Learn documents no API or PowerShell cmdlet for Cloud Policy policy configurations at the time of writing (November 2026). The Cloud Policy overview says the service is also reachable in the Microsoft Intune admin center under Apps > Policy > Policies for Office apps, and that Purview auditing records creation, deletion and modification of policy configurations.
+The policy does not stop users adding secondary accounts and does not change the offline sync window, per Learn. Microsoft Learn documents no API or PowerShell cmdlet for Cloud Policy policy configurations at the time of writing (November 2026). The Cloud Policy overview says the service is also reachable in the Microsoft Intune admin center under Apps > Policy > Policies for Office apps, and that when auditing is enabled, Purview auditing records creation, deletion and modification of policy configurations.
 
 For the whole app rather than this view, the existing Exchange Online control is `Set-CASMailbox -Identity <MailboxIdentity> -OneWinNativeOutlookEnabled $false`, which restricts mailbox access using Outlook for Windows; it is not specific to All Accounts view.
 
@@ -178,12 +182,4 @@ For the whole app rather than this view, the existing Exchange Online control is
 risk: Medium. The view is on by default for eligible users and brings mail from other connected accounts into one list, but a Cloud Policy setting lets admins turn it off and stop users turning it back on.
 cost: Low. The only cost the sources show is admin time to set the policy and brief users; Microsoft Learn publishes no licence or charge specific to All Accounts view.
 impact: Medium. Users of new Outlook for Windows with two or more eligible connected accounts see a changed inbox by default; users with one account are not described as affected.
--->
-
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary / record: No administrator action is required. | Found: No admin action is required unless you want to manage this experience for your users. | Fix: Replace 'no action is required' in the summary with 'action is needed only to manage the experience'. This retains Microsoft's qualification without implying a mandatory rollout task.
-- [supported, minor] Governance controls / behaviour: Purview auditing records creation, deletion and modification of Cloud Policy configurations. | Found: When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked. | Fix: Replace the auditing clause with 'when auditing is enabled, Purview auditing records creation, deletion and modification of policy configurations', retaining the condition in https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy#microsoft-purview-support. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [contradicted, minor] Governance guidance: After rollout; controls table / consistency: Every control the governance checklist tells readers to check appears in the controls table. | Found: check group membership and policy priority if it differs. The table lists only 'Whether All Accounts view is shown or hidden by default' and 'Whether users can change the configured All Accounts view'. | Fix: Remove 'and policy priority' from the After rollout checklist bullet. Retain the documented priority explanation in Risk assessment; do not add a control row.
 -->

@@ -4,12 +4,12 @@ slug: "m365-copilot-federated-copilot-connectors-in-m365-copilot"
 roadmapId: 569212
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
-summary: "Federated Copilot connectors let licensed users query third-party systems through MCP using their own identity, without indexing. Admins should set connector availability and User access before the November CY2026 target."
+summary: "Federated Copilot connectors let licensed users query third-party systems through MCP using their own identity, without indexing. Admins should set connector availability and User access before the December CY2026 target."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Desktop","Mac","Web"]
-targetDate: "November CY2026"
+targetDate: "December CY2026"
 previewDate: null
 risk: "medium"
 cost: "low"
@@ -93,7 +93,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Your connections > Staged rollout"
+      path: "Copilot > Connectors > Your connections > connector > Staged rollout"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors"
     api: null
     note: "Enable, Disable and Delete are on the same Your connections list. Delete applies to custom connectors only."
@@ -115,8 +115,8 @@ controls:
     note: "Learn says write, update and delete tools are part of the connector and aren't enabled separately; users set approval per tool."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-18"
-roadmapModified: "2026-11-11T00:52:46"
+updated: "2026-12-12"
+roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-18"
     note: "New briefing: federated Copilot connectors at general availability, with the Learn-documented availability controls, licence requirement and write-action approval model."
@@ -138,19 +138,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 116 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
-version: 3
+  - date: "2026-12-12"
+    note: "Target moved to December CY2026 per the roadmap record; sign-in wording now applies where a source requires authentication, and the staged rollout and Copilot Chat Sources paths name each step."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
-  version: 3
+  date: "2026-12-12"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 122
-  confirmed: 122
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "6801a42dc2969fbcfaa5a283a2ff77c4"
+  hash: "1e83b8ca6e6566f269ec6d4ee8c92a49"
 ---
 
 ## What's changing
@@ -159,7 +163,7 @@ Federated Copilot connectors let Microsoft 365 Copilot query third-party systems
 
 Microsoft Learn already documents federated connectors, so this item reads as a general availability milestone for a documented capability. The Learn overview lists more experiences than the roadmap text: Microsoft 365 Copilot Chat, Agents, Cowork, and Copilot in Word, Excel, PowerPoint and Outlook, as well as Researcher. It states that Researcher stays read-only, while where a connector provides the tools, Copilot can create, update or delete data in the connected system with the user's approval.
 
-The roadmap record gives the status as In development, the release phase as General Availability and the target as November CY2026, which is a Microsoft target and not a commitment. It lists Desktop, Mac and Web, and the GCC, GCC High and DoD clouds. Learn does not say which of the documented connectors or experiences arrive with this milestone.
+The roadmap record gives the status as In development, the release phase as General Availability and the target as December CY2026, which is a Microsoft target and not a commitment. It lists Desktop, Mac and Web, and the GCC, GCC High and DoD clouds. Learn does not say which of the documented connectors or experiences arrive with this milestone.
 
 ## Why it matters
 
@@ -176,7 +180,7 @@ Microsoft has not stated what happens on arrival, so plan on the documented cont
 
 **Security & identity**
 
-- Users sign in to each source with their own credentials. The Learn overview says OAuth 2.0 and encrypted communication secure access, and that the source system enforces permissions.
+- Where a source requires authentication, users sign in with their own credentials. The Learn overview says OAuth 2.0 and encrypted communication secure access, and that the source system enforces permissions.
 - Custom connectors support Microsoft Entra SSO, OAuth 2.0 or No Auth. Check which method a custom connector uses before allowing it.
 
 **Autonomy & actions**
@@ -201,13 +205,13 @@ Indirect costs are admin time to configure the controls below, and for custom co
 
 ## Scope
 
-**Users.** Learn says a user sees a federated connector only when its publisher type is allowed (or the connector was turned on individually), the connector is enabled, the user is in **User access** and in any staged rollout, and the user has a Microsoft 365 Copilot licence. Users also connect to each source themselves in Copilot Chat under **Settings** > **Sources**.
+**Users.** Learn says a user sees a federated connector only when its publisher type is allowed (or the connector was turned on individually), the connector is enabled, the user is in **User access** and in any staged rollout, and the user has a Microsoft 365 Copilot licence. Where authentication is required, users also connect to each source themselves in Copilot Chat under **Microsoft 365 Copilot Chat** > **...** > **Settings** > **Sources** > data source > **Connect**.
 
 **Roles.** Learn pages differ: the availability page names Global Administrator or Search Administrator, the custom connector page names Global Administrator or AI Administrator, and the prerequisites page names AI administrator.
 
 **Clouds and platforms.** The roadmap lists GCC, GCC High and DoD, and Desktop, Mac and Web. Learn's connectors overview says Copilot connectors are available in those government clouds, while the Microsoft 365 Copilot service description says external connections and partner connectors are not enabled by default for government clouds. The custom connector FAQ notes a connector may not be available in your cloud (for example GCC).
 
-**Rollout.** The roadmap target is November CY2026. Learn does not describe a rollout mechanism for this milestone.
+**Rollout.** The roadmap target is December CY2026. Learn does not describe a rollout mechanism for this milestone.
 
 ## Governance guidance
 
@@ -222,7 +226,7 @@ Indirect costs are admin time to configure the controls below, and for custom co
 
 - Stage each enabled connector to a pilot group using **Staged rollout** before releasing it with **Deploy to all users** (controls table, third row).
 - Brief users that actions run under their own permissions in the third-party service, that write actions ask for approval, and what **Always allow** does.
-- Check the connector as a non-admin test user under **Settings** > **Sources** in Copilot Chat, allowing up to 10 minutes for changes to apply.
+- Check the connector as a non-admin test user under **Microsoft 365 Copilot Chat** > **...** > **Settings** > **Sources**, allowing up to 10 minutes for changes to apply.
 
 ### After rollout
 
@@ -238,7 +242,7 @@ Indirect costs are admin time to configure the controls below, and for custom co
 <tbody>
 <tr><td data-label="Control"><strong>Which connector publisher types are available to users</strong><br><small>Tenant</small><br><small class="controls__note">Roles per Learn: Global Administrator or Search Administrator. Clearing a type sets its connectors' staged rollout to No users and applies to future connectors. API: general TCM preview control, global service only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › Agent and plugin access <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Maximum population that can use any connector</strong><br><small>Tenant</small><br><small class="controls__note">UI options: All users (default), Specific users or groups, No users. Staging can narrow but not widen this. API: general TCM preview control, everyone or noOne only, global service only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Enabling, disabling and staging an individual connector</strong><br><small>Tenant</small><br><small class="controls__note">Enable, Disable and Delete are on the same Your connections list. Delete applies to custom connectors only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your connections › Staged rollout <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Enabling, disabling and staging an individual connector</strong><br><small>Tenant</small><br><small class="controls__note">Enable, Disable and Delete are on the same Your connections list. Delete applies to custom connectors only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your connections › connector › Staged rollout <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Blocking a connector or its tools</strong><br><small>Agent</small><br><small class="controls__note">API is a general control: beta, needs an Agent 365 licence, not in US Government clouds, and Microsoft has not confirmed it applies to federated connectors.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for all write, update and delete tools</strong><br><small>Tenant</small><br><small class="controls__note">Learn says write, update and delete tools are part of the connector and aren't enabled separately; users set approval per tool.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -253,7 +257,7 @@ Microsoft Learn documents no tenant-wide switch for all write, update and delete
 ## Open questions
 
 - What is the default state when federated connectors reach general availability: which connectors are available to licensed users without admin action? Watch the Learn federated connectors pages and Message center.
-- Which of the documented experiences (Chat, Agents, Cowork, Word, Excel, PowerPoint, Outlook, Researcher) and which connectors are in the November CY2026 general availability scope, given the roadmap names only Researcher and Microsoft 365 Chat?
+- Which of the documented experiences (Chat, Agents, Cowork, Word, Excel, PowerPoint, Outlook, Researcher) and which connectors are in the December CY2026 general availability scope, given the roadmap names only Researcher and Microsoft 365 Chat?
 - Which federated connectors are available in GCC, GCC High and DoD, given the service description says external connections and partner connectors are not enabled by default there?
 - Do sensitivity labels or data policies apply on returned source data from federated connectors, and which Purview audit events record connector reads and writes?
 - Does the Package Management API in Microsoft Graph block and unblock federated connectors, and is any API documented for connector enablement or staged rollout?
@@ -261,19 +265,15 @@ Microsoft Learn documents no tenant-wide switch for all write, update and delete
 <!-- rationale
 risk: Medium. Connectors act under each user's identity, and where a connector provides the tools it can create, update or delete data in the third-party system, so availability and approval settings need deciding.
 cost: Low. Learn says federated connectors need a Microsoft 365 Copilot add-on licence (or Microsoft 365 E7) per user and that connector grounding is included with those licences, so the main cost is admin time.
-impact: Medium. Only users with a Microsoft 365 Copilot licence who are allowed to use a connector and sign in to the source notice it, and Microsoft has not stated what happens on arrival.
+impact: Medium. Only users with a Microsoft 365 Copilot licence who are allowed to use a connector and, where required, sign in to the source notice it, and Microsoft has not stated what happens on arrival.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Open questions / availability: The dedicated overview lists Copilot in Word as supported. | Found: Copilot in Word, Excel, PowerPoint, and Outlook | Fix: After the experience list, add: "Microsoft's connector-submission guidance still describes Word and PowerPoint as coming soon; this list follows the dedicated federated connectors overview." Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/submit-federated-connector, which says "with Word and PowerPoint coming soon". | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
-- [supported, minor] What's changing; Risk assessment: Autonomy & actions; rationale: risk / behaviour: Where the connector supplies the tools, Copilot can create data in the source. | Found: Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf. | Fix: After the create/update/delete statement, add: "The broader connectors overview still calls federated connectors read-only, alongside a note that write actions would be available starting early October 2026; this briefing follows the dedicated federated connectors overview." Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/overview#types-of-copilot-connectors. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
-- [supported, minor] Risk assessment: Security & identity; Scope: Users; rationale: impact / behaviour: Users sign in to source systems with their own credentials. | Found: Users authenticate by using their own credentials when prompted to connect to the data sources. | Fix: Replace the Security & identity sentence with "Where a source requires authentication, users sign in with their own credentials." In Scope qualify connecting to each source with "where authentication is required". In the impact rationale use "and, where required, sign in to the source". The cited custom setup page supports No Auth. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
-- [supported, minor] Risk assessment: Security & identity / behaviour: Custom federated connectors support Microsoft Entra SSO. | Found: Microsoft Entra SSO | Users authenticate with their Microsoft 365 credentials. | Fix: After the custom authentication sentence, add: "The broader connectors overview still marks custom federated connectors as unsupported; this briefing follows the dedicated custom setup page." Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/overview#types-of-copilot-connectors, whose Custom connectors row says No for federated connectors. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors
-- [supported, minor] controls[0].api; Governance controls / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply publisher-type access settings. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Add to controls[0].note: "Set mode to applyOnce and use microsoft.agent.allowedagenttypes with properties.valueObject.areMicrosoftAppsAllowed, areTenantScopedAppsAllowed and areISVAppsAllowed." The already-cited https://learn.microsoft.com/graph/utcm-agent-resources documents these deciding properties. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [supported, minor] controls[1].api; Governance controls / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the general User access setting. | Found: An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Add to controls[1].note: "Set mode to applyOnce and use microsoft.agent.useraccess with properties.valueObject.userAssignmentCategory set to everyone or noOne." The already-cited https://learn.microsoft.com/graph/utcm-agent-resources documents this deciding property. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [supported, minor] controls[2].ui; Governance controls; Governance guidance: At rollout / admin-path: Individual staging is under Microsoft 365 admin center > Copilot > Connectors > Your connections > Staged rollout. | Found: Staged rollout | Copilot > Connectors > Your connections > Staged rollout | Which users or groups get an individual connector, within the User access population. | Fix: Make target selection explicit in the structured and rendered path: "Copilot > Connectors > Your connections > connector > Staged rollout". The already-cited custom setup page says "Select your connector" before "Select Staged rollout". | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
-- [supported, minor] Scope: Users; Governance guidance: At rollout / admin-path: Users connect or check availability in Copilot Chat > Settings > Sources. | Found: Microsoft 365 Copilot Chat > ... > Settings > Sources > select a data source > Connect. | Fix: For Scope's connection instruction give "Microsoft 365 Copilot Chat > ... > Settings > Sources > data source > Connect". For the test-user availability check give "Microsoft 365 Copilot Chat > ... > Settings > Sources". The ellipsis is an allowed omission, and the shorter path stops on the correct page. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
-- [supported, minor] controls[0].note; controls[1].note; Governance controls / availability: TCM remediation/applyOnce guidance says TCM is global-service only, not available in national clouds. | Found: TCM is available only in the global service, not in national clouds. | Fix: After the global-service qualification add: "Microsoft's configurationMonitors POST reference lists US Government L4 and L5 as available, while its remediation/applyOnce guidance still says global service only; confirm applyOnce availability before using it in a government tenant." Both reference pages are already cited. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
+- [supported, minor] What's changing; Open questions / availability: The federated overview lists Chat, Agents, Cowork, Word, Excel, PowerPoint, Outlook and Researcher as supported experiences. | Found: Microsoft 365 Copilot Chat; Agents; Cowork; Copilot in Word, Excel, PowerPoint, and Outlook; Researcher agent | Fix: After the experience list add: 'Microsoft's connector submission guide, however, still describes PowerPoint as coming soon.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/submit-federated-connector. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
+- [supported, minor] What's changing; Risk assessment; rationale: risk / behaviour: Where its connector provides tools, Copilot can create, update or delete data in the connected system. | Found: Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf. | Fix: Add: 'The general Copilot connectors overview still describes federated connectors as read-only and says write actions start in early October 2026; the feature-specific overview documents write actions.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/overview alongside the existing feature overview. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
+- [supported, minor] Risk assessment: Security & identity / behaviour: Custom federated connectors support Microsoft Entra SSO, OAuth 2.0 and No Auth. | Found: Custom federated connectors support three authentication methods. Choose the method that matches your data source. Microsoft Entra SSO; OAuth 2.0; No Auth | Fix: Add: 'The general connectors overview table marks custom federated connectors as unsupported, although the feature-specific setup page documents creating them.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/overview. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors
+- [supported, minor] controls[0].api; rendered controls table; Governance controls / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the publisher-type control through TCM. | Found: applies a desired-state baseline once in applyOnce mode. POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call. Append to controls[0].note: 'Set mode to applyOnce and baseline.resources to resourceType microsoft.agent.allowedagenttypes, resourceVersion 1; properties.valueObject sets areMicrosoftAppsAllowed, areTenantScopedAppsAllowed, areISVAppsAllowed and areMicrosoftCertifiedThirdPartyAppsAllowed.' The body properties are documented at https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[1].api; rendered controls table; Governance controls / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply User access through TCM. | Found: An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Keep the call. Append to controls[1].note: 'Set mode to applyOnce and baseline.resources to resourceType microsoft.agent.useraccess, resourceVersion 1; properties.valueObject.userAssignmentCategory is everyone or noOne.' The body properties are documented at https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

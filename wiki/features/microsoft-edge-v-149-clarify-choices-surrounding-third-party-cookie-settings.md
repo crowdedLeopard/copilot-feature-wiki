@@ -37,6 +37,15 @@ sources:
   - title: "CookiesAllowedForUrls"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls"
     kind: "learn"
+  - title: "Configure Microsoft Edge for Windows with policy settings"
+    url: "https://learn.microsoft.com/deployedge/configure-microsoft-edge"
+    kind: "learn"
+  - title: "Teams doesn't load - Microsoft Teams"
+    url: "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop"
+    kind: "learn"
+  - title: "Microsoft Edge configurations and experimentation"
+    url: "https://learn.microsoft.com/deployedge/edge-configuration-and-experiments"
+    kind: "learn"
 videos: []
 related: ["microsoft-edge-v-156-improvements-to-site-permissions-user-interfaces","microsoft-edge-v-149-modern-unified-and-updated-look-and-feel"]
 controls:
@@ -64,7 +73,7 @@ controls:
     note: "Mandatory only (no recommended path). The BlockThirdPartyCookies page names it as the way to allow third-party cookies per site in InPrivate."
 confidence: "medium"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-12"
 roadmapModified: "2026-06-09T20:46:16"
 changes:
   - date: "2026-12-11"
@@ -73,19 +82,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 50 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 51 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: the data exposure and autonomy bullets now say only what the release notes describe, and the controls notes now say what the two cookie policies govern; added Learn sources for policy enforcement, Teams cookie issues and controlled rollout."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 48
-  unconfirmed: 3
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "23b246df431b10b6d81fd8a414c95069"
+  attempts: 0
+  hash: "9067431a925e09197a626bb14bcadb11"
 ---
 
 ## What's changing
@@ -105,13 +118,13 @@ If nobody acts, the new wording arrives through the normal Edge rollout. Where t
 ## Risk assessment
 
 **Data exposure**
-- No change: Microsoft describes a wording update only, with no new data collected or shared.
+- Microsoft describes a wording update; the release notes do not describe new data collection or sharing.
 
 **Security & identity**
 - Users who block third-party cookies after reading the clearer text may find that embedded content or sign-in flows on some sites stop working; the **Allow cookies on specific sites** policy lists sites that may keep setting cookies.
 
 **Autonomy & actions**
-- No change: the page explains existing choices and takes no action on the user's behalf.
+- The release notes describe clearer wording for existing cookie choices; they do not describe new autonomous actions.
 
 **Change & support**
 - Screenshots and helpdesk scripts that quote the old Cookies page text go out of date; the change arrives as a controlled feature rollout, so users on the same version may see different text for a while.
@@ -156,7 +169,7 @@ The indirect cost is admin and helpdesk time: updating internal guidance and scr
 </tbody>
 </table>
 
-Neither policy changes the new wording; they decide what the Cookies page lets users change. Set as mandatory, **Block third party cookies** fixes the setting; set as recommended (under Microsoft Edge - Default Settings (users can override)), it sets a default users can override. The policy does not apply in InPrivate mode, where third-party cookies are blocked by default and can only be allowed at the site level using the CookiesAllowedForUrls policy.
+These policies govern third-party cookie blocking and which sites may set cookies. Set as mandatory, **Block third party cookies** fixes the setting; set as recommended (under Microsoft Edge - Default Settings (users can override)), it sets a default users can override. The policy does not apply in InPrivate mode, where third-party cookies are blocked by default and can only be allowed at the site level using the CookiesAllowedForUrls policy.
 
 ## Open questions
 
@@ -170,17 +183,8 @@ cost: Low. The only cost the sources show is helpdesk and admin time to update g
 impact: Low. Only users who open the Cookies page in Edge Settings see the new wording; no source says cookie behaviour itself changes.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The wording update collects or shares no new data. | Found: Searched: "Clarify choices surrounding third-party cookie settings" "data collection" "actions"; "Edge" "third-party cookie" "wording" "data" "actions". Opened Stable archive, Beta notes and both cookie-policy references; none states that collection or sharing is unchanged. | Fix: Replace the Data exposure bullet with: 'Microsoft describes a wording update; the release notes do not describe new data collection or sharing.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The updated page takes no action on the user's behalf. | Found: Searched: "Clarify choices surrounding third-party cookie settings" "data collection" "actions"; "Edge" "third-party cookie" "wording" "data" "actions". Opened Stable archive and Beta notes; neither explicitly states that no actions are taken on the user's behalf. | Fix: Replace the Autonomy & actions bullet with: 'The release notes describe clearer wording for existing cookie choices; they do not describe new autonomous actions.'
-- [unsupported, major] Governance controls / behaviour: Neither BlockThirdPartyCookies nor CookiesAllowedForUrls changes the new wording. | Found: Searched: "Edge" "cookie settings" "wording" "policy". Opened BlockThirdPartyCookies, CookiesAllowedForUrls, Stable archive and Beta notes; the references define cookie controls but do not state their effect on the new wording. | Fix: Replace 'Neither policy changes the new wording; they decide what the Cookies page lets users change.' with 'These policies govern third-party cookie blocking and which sites may set cookies.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].governs; Why it matters; Governance guidance; Governance controls; rationale: risk / behaviour: A mandatory policy fixes the managed setting and prevents users from changing it. | Found: Mandatory policies override user preferences and prevent the user from changing the policy settings. | Fix: Add https://learn.microsoft.com/deployedge/configure-microsoft-edge to sources for the statement about mandatory policy enforcement. | Source: https://learn.microsoft.com/deployedge/configure-microsoft-edge
-- [supported, minor] Governance controls / behaviour: A recommended BlockThirdPartyCookies policy supplies a default users can override. | Found: Recommended policies provide a default setting that the user can override. ... A recommended policy only takes effect when the user hasn't modified the setting. | Fix: Add https://learn.microsoft.com/deployedge/configure-microsoft-edge to sources and append: 'A recommended policy only takes effect when the user has not modified the setting.' | Source: https://learn.microsoft.com/deployedge/configure-microsoft-edge
-- [supported, minor] controls[1].note; Governance controls table / behaviour: CookiesAllowedForUrls supports mandatory policy only, with no recommended path. | Found: Can be mandatory: Yes; Can be recommended: No; GP path (Recommended): N/A | Fix: Keep the policy-reference statement and append: 'The Teams troubleshooting page mentions a recommended CookiesAllowedForUrls policy, but the policy reference lists no recommended support.' Cite https://learn.microsoft.com/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls
-- [supported, minor] Governance guidance: Before rollout, After rollout; Risk assessment: Security & identity / applicability: Allow cookies on specific sites can provide third-party cookie exceptions for business sites. | Found: To allow third-party cookies to be set, specify a pair of URL patterns delimited by a comma. The first value in the pair specifies the third-party site that should be allowed to use cookies. The second value in the pair specifies the top-level site that the first value should be applied on. | Fix: Append to controls[1].note and its rendered note: 'For third-party cookie exceptions, specify a comma-delimited pair: the third-party site first, then the top-level site.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls
-- [supported, minor] Why it matters; Risk assessment: Security & identity / behaviour: Blocking cookies needed by embedded applications can prevent those applications from loading or signing in. | Found: Microsoft Teams might not load in Microsoft Edge, Google Chrome, Mozilla Firefox, or Safari, including when you open it from Outlook on the web. This issue can occur when browser settings don't allow the sites or cookies that Teams needs. | Fix: Add https://learn.microsoft.com/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop to sources for the cookie-related embedded-application failure example. | Source: https://learn.microsoft.com/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop
-- [supported, minor] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: A controlled feature rollout can give different users on the same browser version different feature states. | Found: Controlled Feature Rollout (CFR) is a procedure for slowly increasing the size of the user group that receives a feature. By distributing a new feature to a randomly selected subset of the user population, it's possible to compare user feedback to an equally sized control group without the feature | Fix: Add https://learn.microsoft.com/deployedge/edge-configuration-and-experiments to sources for the explanation of differing feature states during controlled rollout. | Source: https://learn.microsoft.com/deployedge/edge-configuration-and-experiments
+- [supported, minor] controls[1].note; Governance controls table / behaviour: CookiesAllowedForUrls does not support recommended configuration. | Found: Can be recommended: No GP path (Recommended): N/A | Fix: Append to controls[1].note: "The Teams troubleshooting article at https://learn.microsoft.com/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop describes a mandatory or recommended policy, but the CookiesAllowedForUrls reference explicitly lists 'Can be recommended: No'." | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls
 -->
