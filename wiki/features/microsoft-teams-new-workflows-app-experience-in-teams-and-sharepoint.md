@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Flows built in the Workflows app are Power Automate cloud flows. Microsoft 365 seeded licences entitle users to create and run cloud flows with standard connectors; premium, on-premises and custom connectors need a standalone Power Apps or Power Automate licence. Nothing specific to the new experience is published."
+  notes: "Flows built in the Workflows app are Power Automate cloud flows. Microsoft 365 seeded licences entitle users to create and run cloud flows with standard connectors, and do not include premium connectors, custom connectors or on-premises gateways. Nothing specific to the new experience is published."
 audiences: ["m365-admin","power-platform-admin","service-owner","change-adoption"]
 tags: ["teams-workflows","power-automate","teams","sharepoint","sharepoint-lists","app-management","data-policies","connectors"]
 sources:
@@ -40,14 +40,14 @@ sources:
   - title: "Deep dive on specific licenses"
     url: "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license"
     kind: "learn"
-  - title: "Power Platform licensing FAQs"
-    url: "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq"
-    kind: "learn"
   - title: "Secure the default environment"
     url: "https://learn.microsoft.com/power-platform/guidance/adoption/secure-default-environment"
     kind: "learn"
   - title: "Manage data policies"
     url: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
+    kind: "learn"
+  - title: "Power Platform data policy SDK"
+    url: "https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk"
     kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
@@ -59,7 +59,7 @@ sources:
     url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
     kind: "learn"
   - title: "Which connectors Power Automate flows in the default environment may use and combine (data policy) (PowerShell)"
-    url: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-dlppolicy"
     kind: "learn"
 videos: []
 related: ["microsoft-teams-add-multiple-steps-when-building-a-workflow-from-scratch","microsoft-teams-ai-workflows-in-workflows-app","m365-ai-workflows-in-teams-workflows-app-and-sharepoint-document-libraries","data-policies","app-management"]
@@ -90,13 +90,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Settings > Data and privacy > Data policy > New Policy"
+      path: "Security > Settings > Data and privacy > Data policy > New Policy > Pre-built connectors > Assign connectors"
       docs: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
     api:
       kind: "powershell"
-      call: "New-DlpPolicy -DisplayName <String> -EnvironmentType <String> -Environments <Object>"
-      docs: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy"
-    note: "Connectors are assigned to Business, Non-Business or Blocked in the policy wizard. Tenant-level policies need the Power Platform Administrator role."
+      call: "Set-DlpPolicy -PolicyName <String> -UpdatedPolicy <Object>"
+      docs: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-dlppolicy"
+    note: "Connectors are assigned to Business, Non-Business or Blocked in the policy wizard. Tenant-level policies need the Power Platform Administrator role. UpdatedPolicy is the DLPPolicyDefinition object the policy is updated to."
 confidence: "medium"
 created: "2026-12-12"
 updated: "2026-12-12"
@@ -106,19 +106,23 @@ changes:
     note: "New briefing: the redesigned Workflows app in Teams, with its app availability controls, default-environment data policy and Microsoft 365 connector licensing."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected connector licensing to the seeded-licence table, narrowed the data policy role to tenant-level, switched the PowerShell row to Set-DlpPolicy, extended the data policy path to Assign connectors, and removed the co-owner step and connection claim."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 58
-  confirmed: 53
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "d4d08bdbfe3fd0501f666519295c85d7"
+  contradicted: 0
+  attempts: 0
+  hash: "c4c1c04f0f1a18fd31033753c6975602"
 ---
 
 ## What's changing
@@ -131,7 +135,7 @@ The roadmap record lists the item as Launched, with a preview date of September 
 
 ## Why it matters
 
-The point of the redesign is more automation by people who are not makers today. Every one of those flows is a Power Automate flow in the default environment, owned by the person who built it and running on their connections. If the default environment has no data policy, a flow built in three steps can move Teams or SharePoint content to any connector the user's licence allows. Microsoft's own guidance calls a data policy especially critical for the default environment because all employees have access to it.
+The point of the redesign is more automation by people who are not makers today. Every one of those flows is a Power Automate flow in the default environment, owned by the person who built it. If the default environment has no data policy, a flow built in three steps can move Teams or SharePoint content to any connector the user's licence allows. Microsoft's own guidance calls a data policy especially critical for the default environment because all employees have access to it.
 
 Microsoft has not stated what happens on arrival. No source says the app's availability or existing flows change, so the work is to confirm that the Workflows app is available to the people you intend, that the default environment carries a data policy you are content with, and that the help desk knows the new screens, before the experience also reaches SharePoint.
 
@@ -152,7 +156,7 @@ Microsoft has not stated what happens on arrival. No source says the app's avail
 
 ## Cost and licensing
 
-**Licence.** Power Automate seeded licences come with Microsoft 365 and entitle the user to create and run cloud flows with standard connectors ([Deep dive on specific licenses](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license)). A standalone Power Apps or Power Automate plan licence is required for all premium, on-premises and custom connectors ([Power Platform licensing FAQs](https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq)). The Create flows page lists an account with access to Microsoft Teams as the prerequisite for the Workflows app.
+**Licence.** Power Automate seeded licences come with Microsoft 365 and entitle the user to create and run cloud flows with standard connectors ([Deep dive on specific licenses](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license)). Microsoft 365 seeded licences do not include premium connectors, custom connectors or on-premises gateways ([Deep dive on specific licenses](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license)). The Create flows page lists an account with access to Microsoft Teams as the prerequisite for the Workflows app.
 
 **Meter.** No meter specific to the redesigned experience is published.
 
@@ -167,7 +171,7 @@ Microsoft has not stated what happens on arrival. No source says the app's avail
 - **Platforms:** Desktop and Mac, per the record.
 - **Rollout:** General Availability and Targeted Release, per the record.
 - **Where flows live:** the organisation's default Power Platform environment.
-- **Roles:** creating, editing or deleting data policies needs Environment Admin or Power Platform admin permissions; tenant-level policies need the Power Platform Administrator role.
+- **Roles:** for the tenant-level data policy recommended here, sign in with the Power Platform Administrator role.
 
 ## Governance guidance
 
@@ -178,11 +182,10 @@ Microsoft has not stated what happens on arrival. No source says the app's avail
 
 ### At rollout
 - Brief the help desk that flows built in the Workflows app are Power Automate flows in the default environment and can also be opened in Power Automate.
-- Tell users which connectors their Microsoft 365 licence covers and that premium connectors need a Power Automate or Power Apps licence.
+- Tell users that their Microsoft 365 licence covers standard connectors and does not include premium connectors, custom connectors or on-premises gateways.
 
 ### After rollout
 - Watch Message center for the SharePoint lists and libraries release and repeat the availability and data policy review before it lands.
-- Add co-owners to business-critical workflows so they do not become orphaned when their owner leaves.
 
 ## Governance controls
 
@@ -193,7 +196,7 @@ Microsoft has not stated what happens on arrival. No source says the app's avail
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Workflows app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">The Create flows page states the Workflows app must be enabled in the Teams admin center for it to work.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)</strong><br><small>User</small><br><small class="controls__note">App centric management. Governs the app in Teams, not the SharePoint experience.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which connectors Power Automate flows in the default environment may use and combine (data policy)</strong><br><small>Tenant</small><br><small class="controls__note">Connectors are assigned to Business, Non-Business or Blocked in the policy wizard. Tenant-level policies need the Power Platform Administrator role.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › New Policy <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpPolicy -DisplayName &lt;String&gt; -EnvironmentType &lt;String&gt; -Environments &lt;Object&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which connectors Power Automate flows in the default environment may use and combine (data policy)</strong><br><small>Tenant</small><br><small class="controls__note">Connectors are assigned to Business, Non-Business or Blocked in the policy wizard. Tenant-level policies need the Power Platform Administrator role. UpdatedPolicy is the DLPPolicyDefinition object the policy is updated to.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › New Policy › Pre-built connectors › Assign connectors <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-DlpPolicy -PolicyName &lt;String&gt; -UpdatedPolicy &lt;Object&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-dlppolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -211,18 +214,12 @@ Microsoft has not stated what happens on arrival. No source says the app's avail
 
 <!-- rationale
 risk: Medium. Making flow creation easier puts more user-owned flows in the default environment, which every employee can reach; the Teams app controls and Power Platform data policies cover it once they are set.
-cost: Low. Microsoft 365 licences carry the right to create and run cloud flows with standard connectors; premium connectors need a standalone Power Apps or Power Automate licence. The visible cost is admin time and user guidance.
+cost: Low. Microsoft 365 licences carry the right to create and run cloud flows with standard connectors; Microsoft 365 seeded licences do not include premium connectors, custom connectors or on-premises gateways. The visible cost is admin time and user guidance.
 impact: Medium. Teams users who build or manage workflows see the redesigned app; SharePoint list and library users meet it when it reaches SharePoint.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / behaviour: Every flow built through the experience runs on its creator's connections. | Found: As an owner, you can specify whether run-only users need to provide their own connections or you can use a connection already defined in the flow. | Fix: Remove 'and running on their connections' from Why it matters. The cited setup guidance supports makers authenticating connectors, not a guarantee that every execution uses the creator's connections. | Source: https://learn.microsoft.com/power-automate/create-team-flows
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost / licensing: A standalone Power Apps or Power Automate licence is required for all premium, on-premises and custom connectors, without a Power Apps context qualification. | Found: However, flows need to run within the context of the app, which refers to using the same data sources for triggers or actions as the app. Consuming standalone Power Automate flows unrelated to the app(s) requires purchase of a Power Automate license. | Fix: Replace the blanket premium-licence assertion wherever repeated with 'Microsoft 365 seeded licences do not include premium connectors, custom connectors or on-premises gateways.' This is stated in the comparison table at https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license. Do not present a standalone Power Apps licence as sufficient for unrelated cloud flows. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq
-- [contradicted, blocker] Scope: Roles / role: Environment Admin or Power Platform admin permissions suffice for creating, editing or deleting data policies, without a Dataverse qualification. | Found: To follow the steps for environment-level policies, you need to have Power Apps Environment Admin permissions. For environments with a Dataverse database, you need to be assigned the System Administrator role instead. | Fix: Remove the generic Environment Admin assertion and retain the narrower, relevant sentence: 'For the tenant-level data policy recommended here, sign in with the Power Platform Administrator role.' The cited page states this tenant-level requirement explicitly. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
-- [contradicted, blocker] controls[2].api; Governance controls table / command: New-DlpPolicy -DisplayName <String> -EnvironmentType <String> -Environments <Object> sets which connectors flows may use and combine. | Found: The New-DlpPolicy cmdlet creates a new DLP policy for the logged in admin's tenant. | Fix: Replace the call with 'Set-DlpPolicy -PolicyName <String> -UpdatedPolicy <Object>' and docs with https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-dlppolicy. Add to the note: 'UpdatedPolicy supplies the policy definition with the revised connector classifications.' Cite https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk, which documents updating policies to move connectors across Business, Non-business and Blocked groups. The printed New-DlpPolicy call supplies no connector-classification setting. | Source: https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy > New Policy is the route given for connector classification. | Found: In the Data protection and privacy screen, select the Data policy section. Select + New Policy. In the Pre-built connectors page, review the various attributes and settings you can make on the Assign connectors screen. | Fix: Extend the path to 'Security > Settings > Data and privacy > Data policy > New Policy > Pre-built connectors > Assign connectors'. The current path opens the correct wizard but stops before its connector classification page. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
-- [contradicted, minor] Governance guidance: After rollout / consistency: The governance checklist tells administrators to add co-owners, but the controls table has no ownership-management row. | Found: Add co-owners to business-critical workflows so they do not become orphaned when their owner leaves. Controls table: app blocking, app user availability, and connector data policy. | Fix: The After rollout checklist step 'Add co-owners to business-critical workflows so they do not become orphaned when their owner leaves' has no corresponding row in the existing controls table.
+- [supported, minor] Why it matters; rationale: risk / behaviour: A newly created flow is owned by the person who built it. | Found: When a flow is created, the creator is automatically set as the flow owner. | Fix: Add https://learn.microsoft.com/power-automate/change-cloud-flow-owner to sources for the statement that a flow's creator becomes its owner. | Source: https://learn.microsoft.com/power-automate/change-cloud-flow-owner
 -->

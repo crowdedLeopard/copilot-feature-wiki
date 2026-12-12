@@ -104,16 +104,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-07"
+  status: "verified-with-gaps"
+  date: "2026-12-12"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
-  unconfirmed: 0
+  claims: 55
+  confirmed: 54
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "85625965eed38c385020dd2f6211d93a"
@@ -197,4 +199,10 @@ Work IQ API usage has Copilot Credits spending controls (see [spending policies]
 risk: Medium. Recipes chain tools and actions, so agents can take multi-step actions; the available controls are not yet published.
 cost: Low. Planning and review take administrator time; recipe licensing and metering are not yet published.
 impact: Low. Affects developers and admins building or approving agents that use Work IQ.
+-->
+
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Change & support / behaviour: Changing a shared recipe affects many agents. | Found: Searched: "Work IQ" recipes sharing versioning update agents. Opened Work IQ API overview and the Foundry Work IQ guide. The roadmap says reusable, but no source states how recipe changes propagate to consuming agents. | Fix: Replace 'Shared recipes mean one change affects many agents.' with 'Confirm how recipe updates affect agents that reuse them.'
 -->

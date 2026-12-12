@@ -79,15 +79,17 @@ changes:
     note: "New briefing: map-based room booking in Places finder, with the Places finder scoping cmdlet, floorplan upload and licensing."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-12"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -189,8 +191,8 @@ cost: Low. Places finder is a core Microsoft Places feature with the Microsoft 3
 impact: Medium. People who book rooms through Places finder in the new Outlook and Teams calendars see a different screen; Room finder remains the default for users not enabled for Places finder.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; controls / consistency: The checklist instructs readers to check and correct room hierarchy with Set-PlaceV3, but the controls table has no room-hierarchy control. | Found: Check that every bookable room is associated with a floor and building with Set-PlaceV3. / Table rows cover Places finder access, map-versus-side-panel choice and floorplan uploads, not room hierarchy. | Fix: Remove the Before rollout bullet beginning 'Check that every bookable room is associated'. Change the After rollout bullet to 'Track helpdesk tickets about missing or misplaced rooms.' This removes checklist control instructions that have no table row without adding a new control.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; controls / consistency: The checklist instructs administrators to check and correct room hierarchy with Set-PlaceV3, but the controls table has no room-hierarchy row. | Found: Check that every bookable room is associated with a floor and building with Set-PlaceV3. / The table covers Places finder access, map-versus-side-panel choice and floorplan uploads, not room hierarchy. | Fix: Remove the Before rollout bullet beginning 'Check that every bookable room is associated'. Replace the After rollout bullet beginning 'Track helpdesk tickets' with 'Track helpdesk tickets about missing or misplaced rooms.' Do not add a control row.
 -->

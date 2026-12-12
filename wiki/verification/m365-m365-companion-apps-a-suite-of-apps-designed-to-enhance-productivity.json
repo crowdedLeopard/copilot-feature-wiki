@@ -1,0 +1,926 @@
+{
+  "slug": "m365-m365-companion-apps-a-suite-of-apps-designed-to-enhance-productivity",
+  "roadmapId": 486856,
+  "title": "Microsoft 365 companion apps (People, Files, Calendar) on the Windows 11 taskbar: retiring on 16 December 2026",
+  "status": "verified-with-gaps",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 72,
+    "confirmed": 71,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "The briefing passes: the retirement deadline, licensing requirements and removal controls are supported by Microsoft's documentation. Remove the unsupported assurance that the apps act only when opened by a user, complete three shortened control paths and acknowledge the overview's conflicting update guidance.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists the suite as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is August CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-03-04T00:15:19.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-04T00:15:19\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: roadmap paragraph",
+      "type": "record",
+      "claim": "The roadmap describes the launched suite without mentioning its retirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"; \"description\": \"Microsoft 365 companions is a suite of apps, including People, File Search, and Calendar, designed to enhance productivity through quick access to key tools directly from the Windows 11 taskbar.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; What's changing",
+      "type": "behaviour",
+      "claim": "The companion suite comprises People, Files and Calendar apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Microsoft will retire the following Microsoft 365 companion apps on December 16, 2026:\n- Calendar companion\n- People companion\n- Files companion",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: opening paragraph",
+      "type": "behaviour",
+      "claim": "The apps provide quick access to people, files and calendar from the Windows 11 taskbar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "Microsoft 365 companions are a suite of apps designed to enhance productivity by providing quick access to people, files, and calendar- powered by the Microsoft Graph, directly from the Windows 11 taskbar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: opening paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft Graph powers the companion apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "providing quick access to people, files, and calendar- powered by the Microsoft Graph, directly from the Windows 11 taskbar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; summary; What's changing; changes; Open questions",
+      "type": "date",
+      "claim": "Microsoft gives December 16, 2026 as the retirement date, four days after this briefing's December 12 date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Microsoft will retire the following Microsoft 365 companion apps on December 16, 2026:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: opening paragraph",
+      "type": "date",
+      "claim": "Learn says the apps will be fully retired and nonfunctional before December 16, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "The apps will be fully retired and nonfunctional before December 16, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: installation paragraph; Scope; rationale: impact",
+      "type": "date",
+      "claim": "Automatic installation through Microsoft 365 Apps updates on Windows 11 began in late October 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "Starting late October 2025, Windows 11 devices that have Microsoft 365 Apps will automatically install the companion apps as part of the update process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: installation paragraph",
+      "type": "behaviour",
+      "claim": "Automatic installation happened silently in the background.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "Installation happens silently in the background and does not interrupt users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The apps arrived on by default without administrator action on eligible devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Companion apps are installed automatically unless you opt out of automatic installation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: installation paragraph",
+      "type": "behaviour",
+      "claim": "Administrators could prevent automatic installation by clearing the companion-app installation setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "To prevent automatic installation of companion apps, in Microsoft 365 Apps admin center, go to Device Configuration and select Modern App settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: installation paragraph",
+      "type": "behaviour",
+      "claim": "Intune and other software-distribution tools could deploy the apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Microsoft 365 companion apps might be installed in three ways:\n- Automatically on eligible Windows 11 devices through Microsoft 365 Apps updates, unless admins opt out of automatic installation.\n- Through Microsoft Intune or another software-distribution tool.\n- Directly by users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: installation paragraph",
+      "type": "behaviour",
+      "claim": "Users could install the companion apps directly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Microsoft 365 companion apps might be installed in three ways: [...] Directly by users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft has stopped automatic companion-app installation through Microsoft 365 Apps updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "When the retirement date is announced, Microsoft stops the automatic installation of companion apps through Microsoft 365 Apps updates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Tenant administrators must remove the companion apps from devices where they are installed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Tenant admins must remove the companion apps from all devices where they're installed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: installation paragraph",
+      "type": "behaviour",
+      "claim": "Uninstalling one companion app uninstalls all of them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Uninstalling one app will uninstall all of them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft no longer provides updates or fixes, including security fixes, for the companion apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Microsoft no longer provides updates and fixes, including security fixes, for the companion apps.",
+      "severity": "minor",
+      "fix": "After the no-further-updates statement in Why it matters, add: 'The overview still describes frequent updates and bug fixes, while the retirement guidance says updates and fixes have ended.' The conflicting overview text is under Updates and support at https://learn.microsoft.com/microsoft-365-apps/companions/overview."
+    },
+    {
+      "n": 24,
+      "where": "Why it matters: data paragraph",
+      "type": "behaviour",
+      "claim": "Removing the companion apps does not delete or affect Microsoft 365 data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Removing them doesn't delete or affect any existing capabilities or Microsoft 365 data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters: data paragraph; rationale: risk",
+      "type": "behaviour",
+      "claim": "Files, calendar events and contacts live in Microsoft 365 services rather than in the companion apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Your files, calendar events, and contacts live in your Microsoft 365 services, not in the companion apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A remaining Required Intune assignment reinstalls the companion apps after removal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "A Required assignment causes Intune to reinstall the apps. To fix this problem, remove the Required assignment as described in [Stop new installations through Intune], and then uninstall the apps again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Files in shared locations are accessible to team members with appropriate permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "Files stored in shared locations, such as Microsoft 365 team sites, are accessible to team members with the appropriate permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "People companion exposes external contacts previously interacted with through Microsoft 365 services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "allows users to connect with external contacts when they've previously interacted via Microsoft 365 services (for example, Teams or email).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The apps act only when a user opens them.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 companion apps background startup apps only when user opens automatic sync. Read companions/overview and companions/companion-app-retirement; neither states this restriction. Overview recommends start-up apps to deliver results when opened.",
+      "severity": "major",
+      "fix": "Remove 'the apps act only when a user opens them' from Risk assessment: Autonomy & actions; the cited documentation does not establish that restriction."
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Scope; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users must remove the apps themselves on unmanaged devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "However, if your organization doesn't manage your device, you must remove them yourself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout; rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft recommends Outlook and Teams as replacements for calendar and people information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "For calendar and people information, use Outlook and Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout; rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft names Windows Search Box, File Explorer, SharePoint and OneDrive as alternatives for files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "For files, use Windows Search Box, File Explorer, SharePoint, OneDrive, Word, Excel, PowerPoint, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The companion apps were included at no extra cost with eligible Microsoft 365 or Office 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Microsoft provided the companion apps at no extra cost with eligible Microsoft 365 or Office 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Users needed a commercial licence including both Exchange Online and SharePoint (OneDrive) Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "The Microsoft 365 companion apps rely on Exchange Online and SharePoint (OneDrive) Online services. Users in your organization must be assigned a commercial license that includes both of these products to use the companion apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: qualifying service plans",
+      "type": "licensing",
+      "claim": "Learn lists Exchange Online Plan 1, Plan 2 and Kiosk among the qualifying service plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "Exchange Online (Plan 1) | Exchange Online (Plan 1) | EXCHANGE_S_STANDARD\nExchange Online (Plan 2) | Exchange Online (Plan 2) | EXCHANGE_S_ENTERPRISE\nExchange Online Kiosk | Exchange Online Kiosk | EXCHANGE_S_DESKLESS",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: qualifying service plans",
+      "type": "licensing",
+      "claim": "Learn lists SharePoint Plan 1, Plan 2, Kiosk and the Education SharePoint plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "SharePoint (Plan 1)\nSharePoint (Plan 2)\nSharePoint Kiosk\nSharePoint (Plan 1) for Education\nSharePoint (Plan 2) for Education",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: script paragraph",
+      "type": "behaviour",
+      "claim": "Intune uses the Microsoft Intune Management Extension to run the uninstall PowerShell script.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Intune uses the Microsoft Intune Management Extension to run PowerShell scripts on managed Windows devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: script paragraph",
+      "type": "behaviour",
+      "claim": "Intune automatically installs its management extension when a PowerShell script is assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Administrators don't need to install this component separately. Intune installs it automatically on eligible devices when you assign a PowerShell script.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Graph calls for Intune require an active Intune licence for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-apps-mobileappassignment-delete?view=graph-rest-1.0",
+      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Devices",
+      "type": "availability",
+      "claim": "The companion apps cannot be installed on 32-bit devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "You can't install companion apps on 32-bit devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Users",
+      "type": "licensing",
+      "claim": "Without Teams in the plan, People companion calling and instant messaging are disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "If Teams is not included in your plan, the companion apps will still be accessible; however, calling and instant messaging features in the People app will be disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Users",
+      "type": "licensing",
+      "claim": "Without Teams in the plan, Files companion does not show files shared through chats and meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "Additionally, the Files app will not display files shared through chats and meetings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Users",
+      "type": "licensing",
+      "claim": "Without Teams in the plan, Calendar companion cannot access Teams meetings and chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "access to Teams meetings and chats will be unavailable in the Calendar app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "Office Apps Administrator is the recommended Microsoft 365 Apps admin center role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview",
+      "quote": "Office Apps Administrator (Recommended) | This role can manage Office apps cloud services, including policy and settings management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Security Administrator and Global Administrator are also supported roles for the Microsoft 365 Apps admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview",
+      "quote": "Security Administrator | This role can read security information and reports and manage configuration in Microsoft Entra ID and Office 365.\nGlobal Administrator | This role can manage all aspects of Microsoft Entra ID and Microsoft services that use Microsoft Entra identities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "Global Reader does not support the Modern App Settings page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview",
+      "quote": "Global Reader is another built-in role supported by the Microsoft 365 Apps admin center, but it does not support some features like cloud update or the Modern App Settings page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Unmanaged devices; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Users can remove the apps through Windows Settings > Apps > Installed apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "To uninstall, go to Windows Settings > Apps > Installed apps, search for Microsoft 365 companions, and select the … menu next to it. Select Uninstall, and then confirm.",
+      "severity": "minor",
+      "fix": "Complete the path as 'Windows Settings > Apps > Installed apps > Microsoft 365 companions > Uninstall'; the cited retirement page says to find Microsoft 365 companions and use its menu."
+    },
+    {
+      "n": 48,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The automatic-installation setting is under Device Configuration > Modern App settings > Microsoft 365 companion apps > Enable automatic installation of Microsoft 365 companion apps in the Microsoft 365 Apps admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "In the Microsoft 365 Apps admin center, go to Device Configuration and select the Modern App settings tab.\nSelect Microsoft 365 companion apps.\nUncheck Enable automatic installation of Microsoft 365 companion apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; Governance controls: final sentence",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no Graph or PowerShell operation for the companion-app automatic-installation setting on the Modern App settings page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Apps admin center Modern App settings automatic installation Graph API PowerShell; \"Modern App settings\" \"companion\" \"PowerShell\". Read companion overview, retirement, admin-center overview and Graph appsInstallationOptionsForWindows; no matching operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Stopping automatic installation does not clear the tenant's automatic-installation setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Microsoft's change won't clear the Enable automatic installation of Microsoft 365 companion apps setting in the Microsoft 365 Apps admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends clearing the automatic-installation setting to avoid confusion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "We recommend that you clear this setting to avoid confusion when you later uninstall the companion apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Intune companion-app assignments are under Apps > Windows > Microsoft 365 companion apps Win32 app > Manage > Properties > Assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Select the Microsoft 365 companion apps Win32 app entry, and then select Manage > Properties. [...] Scroll down to Assignments, and select Edit to change the assignments.",
+      "severity": "minor",
+      "fix": "Complete controls[1].ui.path and the rendered table path as 'Apps > Windows > Microsoft 365 companion apps Win32 app > Manage > Properties > Assignments > Edit'. The existing note already identifies the Required and Available for enrolled devices assignments to delete."
+    },
+    {
+      "n": 53,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "DELETE /v1.0/deviceAppManagement/mobileApps/{mobileAppId}/assignments/{mobileAppAssignmentId} deletes an Intune mobile-app assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-apps-mobileappassignment-delete?view=graph-rest-1.0",
+      "quote": "Deletes a mobileAppAssignment.\nDELETE https://graph.microsoft.com/v1.0/deviceAppManagement/mobileApps/{mobileAppId}/assignments/{mobileAppAssignmentId}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].note; Governance controls table",
+      "type": "role",
+      "claim": "The Graph assignment-deletion operation requires DeviceManagementApps.ReadWrite.All or DeviceManagementConfiguration.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-apps-mobileappassignment-delete?view=graph-rest-1.0",
+      "quote": "One of the following permissions is required to call this API.\nDelegated (work or school account) | DeviceManagementConfiguration.ReadWrite.All, DeviceManagementApps.ReadWrite.All\nApplication | DeviceManagementConfiguration.ReadWrite.All, DeviceManagementApps.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Deleting Available for enrolled devices assignments stops Company Portal self-installation of the companion apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Stop Company Portal self-installations by deleting the Available for enrolled devices assignment for the companion apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The Intune uninstall-script deployment starts at Devices > Scripts and remediations > Platform scripts > Add > Windows 10 and later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "In the Intune admin center, go to Devices > Scripts and remediations > Platform scripts > Add > Windows 10 and later.\nOn Basics, enter a name for this script [...] In Script settings, enter the following properties",
+      "severity": "minor",
+      "fix": "Extend controls[2].ui.path and the rendered table path to 'Devices > Scripts and remediations > Platform scripts > Add > Windows 10 and later > Basics > Script settings > Script location', reaching the script selection control. Retain the existing system-context and 64-bit note."
+    },
+    {
+      "n": 57,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Microsoft's uninstall script uses Remove-AppxPackage -Package $package.PackageFullName -AllUsers to remove existing-user app registrations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "# Remove registrations for existing users.\nforeach ($package in $installedPackages) {\n[...] Remove-AppxPackage `\n            -Package $package.PackageFullName `\n            -AllUsers `\n            -ErrorAction Stop",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].note; Governance guidance: At rollout",
+      "type": "default",
+      "claim": "The Intune uninstall script must run in system context with Run this script using the logged on credentials set to No.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Run this script using the logged on credentials: You must run the script in the system context, so select No.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].note; Governance guidance: At rollout",
+      "type": "default",
+      "claim": "Microsoft instructs administrators to use the 64-bit PowerShell host for the Intune uninstall script.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Run script in 64-bit PowerShell host: Select Yes to use the native 64-bit Windows environment on 64-bit devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The uninstall script can be deployed with a device-management tool other than Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Deploy the script by using Intune or another device management tool that supports running PowerShell scripts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: At rollout",
+      "type": "role",
+      "claim": "Running the uninstall script manually requires administrator permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "an administrator can run the script manually on individual devices. You must run the script with administrator permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The uninstall platform script's Device status can be reviewed under Intune Devices > Scripts and remediations > Platform scripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Monitor the run status of the script by going to Devices > Scripts and remediations > Platform scripts. Select the platform script you created, such as \"Uninstall Microsoft 365 Companion apps,\" and then review Device status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "The overview uses the longer automatic-installation label ending 'and Microsoft 365 Apps', unlike the retirement page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+      "quote": "Choose Microsoft 365 companion apps, then uncheck Enable automatic installation of Microsoft 365 companion apps and Microsoft 365 Apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "Stopping new installations through the installation setting and Intune assignments is separate from uninstalling existing apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Stop all deployment methods that can install the companion apps. This action prevents new installations while you're preparing to remove existing installations from your organization.\n[...] Uninstall the companion apps from all managed devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: paragraph after table",
+      "type": "command",
+      "claim": "The uninstall script uses Remove-AppxProvisionedPackage to prevent registration for new users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "# Remove provisioning to prevent registration for new users.\n[...] Remove-AppxProvisionedPackage `\n            -Online `\n            -PackageName $package.PackageName `\n            -AllUsers `",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "The uninstall script deletes the package-specific XPD inventory registry key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "$xpdInventoryKey =\n    \"HKLM:\\SOFTWARE\\Microsoft\\XPD\\Inventory\\$packageFamily\"\n[...] if (Test-Path $xpdInventoryKey) {\n[...] Remove-Item `\n            -Path $xpdInventoryKey `\n            -Recurse `\n            -Force `",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "Intune retries a failed platform script three times.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "If the platform script fails, Intune automatically retries it three times.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "After those retries fail, Intune does not rerun the platform script unless the script or its settings change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "If all three retries fail, Intune doesn't attempt to run the platform script again unless the script or its settings are changed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft's solution to issues requiring a fix during retirement is uninstalling the apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "If you encounter an issue that requires a fix during the retirement period, uninstalling the companion apps is the solution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft provides an announcement template for the retirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Microsoft recommends that you send an internal announcement before or at the time of uninstallation to avoid confusing users. Use the following template to announce the change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Open questions: local data",
+      "type": "behaviour",
+      "claim": "The retirement page points to the Data Storage Notice in Get started with Microsoft 365 companions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "For more information about data stored in companion apps, see the Data Storage Notice section in Get started with Microsoft 365 companions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft instructs administrators to stop Intune and other software-management deployments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+      "quote": "Admins must stop installations through Intune or their organization's software-management tool and remove existing installations from managed devices.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T06:04:21.031Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=486856",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/companions/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-apps-mobileappassignment-delete?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Automatic installation of the companion apps through Microsoft 365 Apps updates",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+        "reachable": true,
+        "segments": [
+          "Device Configuration",
+          "Modern App settings",
+          "Microsoft 365 companion apps",
+          "Enable automatic installation of Microsoft 365 companion apps"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Intune assignments that install or offer the companion apps",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Windows",
+          "Microsoft 365 companion apps Win32 app",
+          "Manage",
+          "Properties",
+          "Assignments"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Intune assignments that install or offer the companion apps",
+        "docs": "https://learn.microsoft.com/graph/api/intune-apps-mobileappassignment-delete?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceAppManagement/mobileApps",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Removal of installed companion apps from managed Windows devices",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Scripts and remediations",
+          "Platform scripts",
+          "Add",
+          "Windows 10 and later"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Removal of installed companion apps from managed Windows devices",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement",
+        "reachable": true,
+        "token": "Remove-AppxPackage",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

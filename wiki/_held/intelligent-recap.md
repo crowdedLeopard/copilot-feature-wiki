@@ -137,17 +137,19 @@ changes:
     note: "Corrected after the independent check: the no-transcript recap prerequisites now name the required Copilot mode (Copilot without a saved transcript, Allow Copilot set to Only during the meeting) rather than any Copilot-enabled policy."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 97 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-12"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 97
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "baf2449290bc67406e56ea6b1bc34b33"
 ---
 
@@ -236,3 +238,13 @@ Organisers can also change the Copilot option per meeting, depending on the poli
 - Does `-AllowIntelligentRecap` also switch off recap for calls? Microsoft's page says it disables recap for meetings; calls are not mentioned.
 - Why does the Teams Premium admin page say admins cannot turn intelligent meeting recap on or off when the cmdlet exists? Microsoft has not reconciled the two.
 - Is there a recap-specific storage charge? Microsoft's recap pages publish none.
+
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Why it matters; Governance controls / applicability: The Set-CsTeamsMeetingPolicy reference says AllowIntelligentRecap has no effect yet. | Found: For newly created meetings that save a transcript, Teams honors the configured value of this policy. This behavior doesn't apply retroactively to meetings created earlier. | Fix: Remove every statement that the cmdlet reference says AllowIntelligentRecap has no effect, including its part of the quoted no-effect conflict in Governance controls. Replace with: 'The cmdlet reference confirms that Teams honors AllowIntelligentRecap for newly created meetings that save a transcript; it does not apply retroactively to earlier meetings.' Retain the separately documented disagreement with the Teams Premium overview. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
+- [contradicted, blocker] controls[4].note / behaviour: Setting recap Word-file expiration to -1 gives no expiration without qualification. | Found: Support for `-1` (no expiration) is rolling out. Until it's available in your tenant, setting `-1` falls back to the 120-day default. | Fix: Replace 'or -1 for no expiration' with 'or -1 for no expiration where supported; support is rolling out, and until available in the tenant, -1 falls back to the 120-day default'. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
+- [contradicted, blocker] controls[4].note; Governance controls / applicability: The cmdlet reference says IntelligentRecapDocxFileExpirationDays has no effect yet, leaving a conflict with the management page. | Found: Controls how many days Intelligent Recap `.docx` summary files for meetings without a saved transcript are stored in the organizer's OneDrive before they expire. Changes apply to newly generated recaps only and don't apply retroactively to existing files. | Fix: Remove the statements that the cmdlet reference says IntelligentRecapDocxFileExpirationDays has no effect, including its part of the no-effect quotation and the claim that this conflict is unreconciled. Replace with: 'The cmdlet reference documents this setting as effective for newly generated recaps only; changes do not apply retroactively to existing files.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[4].note / behaviour: The documented positive expiration range for recap Word files is 1 to 9999 days. | Found: You can specify a value from **1** to **9999** days, or **-1** for no expiration. | Fix: Replace '1 to 9999 days' with 'The management page gives 1 to 9999 days; the cmdlet reference gives 1 to 99999 days' and cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy for the differing PowerShell range. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+-->

@@ -1,0 +1,500 @@
+{
+  "slug": "microsoft-teams-live-meetings-indicator-for-channels",
+  "roadmapId": 513272,
+  "title": "Microsoft Teams: live meetings indicator in channels",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 34: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "1 blocking finding (claim 24)"
+    ]
+  },
+  "counts": {
+    "claims": 35,
+    "confirmed": 31,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 2,
+    "minor": 1
+  },
+  "summary": "Hold: the instant-meeting control is described too broadly as governing whether channel meetings exist at all, although Microsoft documents separate controls for starting instant meetings and scheduling meetings. The assurances about unchanged channel access, no autonomous actions and no new data access also go beyond the published description.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This roadmap item concerns a live meetings indicator for Microsoft Teams channels.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams: Live meetings indicator for channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The planned indicator helps channel users find meetings occurring live within the channel and join them.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introducing a new indicator in channels to help users find meetings occurring live within the channel and join them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026, which has passed as of the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "summary; front matter: platforms; What's changing; Why it matters; Scope; Open questions",
+      "type": "record",
+      "claim": "Desktop and Mac are the listed platforms; mobile and web are not listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The roadmap record was last modified on 3 March 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-03T00:00:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the indicator appears without administrator action, so its default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"live meetings indicator\" \"automatically\"; Teams channel live meeting indicator admin switch default policy PowerShell Set-CsTeamsMeetingPolicy. Read the roadmap, meeting scheduling guidance and cmdlet reference; none states the indicator's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary",
+      "type": "absence",
+      "claim": "No administrator action specific to enabling the indicator is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams channel live meeting indicator admin switch default policy PowerShell Set-CsTeamsMeetingPolicy; \"live meetings indicator\" \"channels\". Opened meeting scheduling guidance and Set-CsTeamsMeetingPolicy; neither documents indicator-specific administrator action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the live meetings indicator itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"live meetings indicator\" \"channels\"; Microsoft Teams live meetings indicator channels 513272 default hide indicator licensing. Results covered unrelated APIs and features; opened meeting scheduling guidance and the Teams service description, neither of which describes it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description does not specify the indicator's appearance, position within the channel or ability to be hidden.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introducing a new indicator in channels to help users find meetings occurring live within the channel and join them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description lists standard channels as available in Teams Business and Teams Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Channels - Standard | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description lists meetings as available in Teams Business and Teams Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "The indicator is treated as an included option within the licensed Teams meetings and channels product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.\n| Channels - Standard | Yes | Yes | Yes | Yes | Yes | Yes |\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no licensing requirement specific to this indicator.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"live meetings indicator\" license pricing; Microsoft Teams service description Meetings Channels Standard Business Enterprise plans. Read the service description and licensing search results; none names a licence specific to the indicator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap item mentions no meter or add-on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introducing a new indicator in channels to help users find meetings occurring live within the channel and join them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "The instant channel meeting control is at Teams admin center > Meetings > Meeting policies > policy > Meeting scheduling > Meet now in channel meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "In the Teams admin center, expand Meetings > Meeting policies and choose the policy you want to update.\nUnder Meeting scheduling, toggle the following:\nTo restrict who can start instant meetings in a channel, toggle Meet now in channel meetings to Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; Governance controls: first table row",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetNow $False prevents assigned users from starting instant channel meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "To prevent users with this assigned policy from starting and scheduling channel meetings, use the following script:\nSet-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetNow $False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].ui; Governance controls: second table row",
+      "type": "admin-path",
+      "claim": "The channel scheduling control is at Teams admin center > Meetings > Meeting policies > policy > Meeting scheduling > Channel meeting scheduling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "In the Teams admin center, expand Meetings > Meeting policies and choose the policy you want to update.\nUnder Meeting scheduling, toggle the following:\nTo restrict who can schedule meetings in a channel, toggle Channel meeting scheduling to Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].api; Governance controls: second table row",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowChannelMeetingScheduling $False prevents assigned users from scheduling channel meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "To prevent users with this assigned policy from starting and scheduling channel meetings, use the following script:\nSet-CsTeamsMeetingPolicy -Identity <policy name> -AllowChannelMeetingScheduling $False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls: scope and notes; Why it matters; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "These are per-user meeting policies controlling whether assigned users can start instant channel meetings or schedule channel meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "These settings are per-user policies and they apply before a meeting starts.\nChannel meeting scheduling: Controls whether a user can schedule a meeting in a channel.\nMeet now in channel meetings: Controls whether a user can start an instant meeting in a channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Governance controls: first table row note",
+      "type": "applicability",
+      "claim": "The Meet now in channel meetings setting governs channel meetings existing at all.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "Channel meeting scheduling: Controls whether a user can schedule a meeting in a channel.\nMeet now in channel meetings: Controls whether a user can start an instant meeting in a channel.",
+      "severity": "blocker",
+      "fix": "Replace the note in controls[0] and its rendered table row with: \"Per-user policy setting; controls whether assigned users can start instant meetings in a channel.\" The cited page documents scheduling separately; this setting is not a switch for whether channel meetings exist at all."
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Governance controls: second table row note",
+      "type": "behaviour",
+      "claim": "When channel meeting scheduling is off, users cannot create new channel meetings, but the event organiser can edit existing ones.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "If this setting is turned off, users can't create new channel meetings, but the event organizer can edit existing channel meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls; controls[0].note",
+      "type": "absence",
+      "claim": "Microsoft does not document these channel meeting creation settings as controls for the indicator itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams channel live meeting indicator admin switch default policy PowerShell Set-CsTeamsMeetingPolicy. Read Manage who can start instant meetings and schedule meetings and searched the cmdlet reference for indicator; neither documents indicator visibility control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off a meeting policy setting prevents assigned users from starting or scheduling meetings of that type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "After any of the meeting policy settings are turned off, any user assigned to the policy can't start or schedule meetings of that type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft states that join links and conference IDs of existing meetings of the disabled type previously started or scheduled by assigned users stop working.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "The meeting join links and conference IDs of all existing meetings of that type that the user previously started or scheduled don't work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Meeting content, including recordings and transcripts, is retained when these settings are turned off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "The conversations, files, whiteboards, recordings, transcripts, and other content related to the meeting are retained and users can still access them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "The existing meeting scheduling policy settings are all turned on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "The meeting scheduling policy settings are all turned on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Security & identity",
+      "type": "record",
+      "claim": "The roadmap description describes finding and joining live channel meetings, not new data access or a change to meeting admission rules.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introducing a new indicator in channels to help users find meetings occurring live within the channel and join them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Who can reach a channel is unchanged by the indicator.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams \"live meetings\" \"indicator\" \"permissions\"; \"live meetings indicator\" \"channels\". Read the roadmap, meeting scheduling guidance and returned permission excerpts; none states that this indicator leaves channel access unchanged.",
+      "severity": "major",
+      "fix": "Remove \"Who can reach a channel is unchanged.\" Keep the narrower statement that the roadmap describes no new data access."
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Nothing associated with the indicator acts on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"live meetings indicator\" \"channels\"; Teams \"live meetings indicator\" \"automatically\". Read the roadmap and meeting scheduling guidance; neither states the categorical absence of autonomous actions.",
+      "severity": "major",
+      "fix": "Replace the bullet with: \"The roadmap describes a person finding and joining a live channel meeting; it does not describe autonomous actions.\""
+    },
+    {
+      "n": 34,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The indicator adds no new data access.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams \"live meetings\" \"indicator\" \"permissions\"; \"live meetings indicator\" \"channels\". Read the roadmap and permission search results; none states that the indicator adds no new data access.",
+      "severity": "minor",
+      "fix": "Replace the risk rationale with: \"Low. The roadmap describes an indicator for finding and joining live meetings within a channel; it describes no new data access.\""
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Scope: Prerequisites",
+      "type": "record",
+      "claim": "The indicator concerns meetings occurring in a channel, rather than meetings unrelated to that channel.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introducing a new indicator in channels to help users find meetings occurring live within the channel and join them.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T06:04:23.920Z",
+    "summary": {
+      "links": 3,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=513272",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can start instant meetings in a channel",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting scheduling",
+          "Meet now in channel meetings"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can start instant meetings in a channel",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can schedule meetings in a channel",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting scheduling",
+          "Channel meeting scheduling"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can schedule meetings in a channel",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

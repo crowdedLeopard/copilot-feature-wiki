@@ -1,0 +1,830 @@
+{
+  "slug": "m365-cloud-update-rollback-by-group",
+  "roadmapId": 515151,
+  "title": "Microsoft 365 Apps cloud update: roll back Monthly Enterprise devices by Microsoft Entra group",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "1 blocking finding (claim 33)"
+    ]
+  },
+  "counts": {
+    "claims": 58,
+    "confirmed": 56,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "The briefing needs to qualify its assurance that every rollback and resume is recorded: Microsoft says those records are generated when Microsoft 365 auditing is enabled. The roadmap details, rollback procedures and licensing requirements are supported, but the assertion about reading no new organisational data is not documented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: title, products; What's changing",
+      "type": "record",
+      "claim": "This is a Microsoft 365 cloud update feature for selectively reverting updates for device or user groups.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use rollback by group to selectively revert updates for specific device or user groups managed by cloud update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Web platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap general availability target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: roadmap and Learn comparison",
+      "type": "record",
+      "claim": "The roadmap says updates can resume from the portal or with the next Monthly Enterprise Channel release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Updates can then be resumed from the portal or with the next release of Monthly Enterprise Channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Cloud update in the Microsoft 365 Apps admin center can return selected Microsoft Entra groups' devices to a previous Microsoft 365 Apps version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Rollback returns selected devices to a previous version while you investigate or resolve an issue. ... Enter one or more Microsoft Entra group names.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope; controls[0].note; Governance guidance",
+      "type": "applicability",
+      "claim": "Rollback is available only for devices managed by the Monthly Enterprise profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Pause and rollback are available only for devices managed by the Monthly Enterprise profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "The rollback control is admin-opt-in: rollback is an action an administrator starts, rather than a change automatically applied to devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Sign in to the Microsoft 365 Apps admin center with an account that has permission to manage cloud update. ... Review your selections and then start the rollback action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Rollback is included under the licensing requirements for the cloud update product it belongs to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "Licensing requirements\nYour user must be assigned to one of the following subscription plans:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Cloud update requires Microsoft 365 A3 or A5, Business Standard or Business Premium, Office 365 E3 or E5, or Microsoft 365 E3 or E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "Education | - Microsoft 365 A3 - Microsoft 365 A5\nBusiness | - Microsoft 365 Business Standard - Microsoft 365 Business Premium\nEnterprise | - Office 365 E3 - Office 365 E5 - Microsoft 365 E3 - Microsoft 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate rollback add-on, meter or charge in the cloud update requirements or the documentation found for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Apps cloud update rollback pricing add-on license meter charge'; opened Requirements for cloud update, Pause and rollback, Overview of cloud update and New changes coming to cloud update. No separate rollback price, meter or add-on was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui; Governance controls table; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "The rollback path is Microsoft 365 Apps admin center > Cloud Update > Monthly Enterprise > Overview > Actions > Roll back devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "In the navigation pane, expand Cloud Update, and then select Monthly Enterprise. ... On the Overview tab for the Monthly Enterprise profile, select Actions > Roll back devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No Microsoft Learn PowerShell cmdlet or Microsoft Graph operation to start a cloud update rollback is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Apps cloud update rollback resume pause updates Microsoft Graph API PowerShell automation' and '\"cloud update\" \"rollback\" \"Graph\" \"beta\"'; opened Pause and rollback, Overview of cloud update and New changes coming to cloud update. No start operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; Governance controls table; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "Individual resume is at Cloud Update > Monthly Enterprise > Overview > Actions > Manage rolled back devices > device > Resume in the Microsoft 365 Apps admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "In the navigation pane, expand Cloud Update, and then select Monthly Enterprise. ... On the Overview tab ... select Actions > Manage rolled back devices. ... To resume an individual device, locate the device, and then select Resume.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No Microsoft Learn PowerShell cmdlet or Microsoft Graph operation to resume a cloud update rollback is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Apps cloud update rollback resume pause updates Microsoft Graph API PowerShell automation' and '\"cloud update\" \"resume\" \"PowerShell\"'; opened Pause and rollback and Overview of cloud update. No cloud update resume operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The same resume pane has a Resume updates for all rolled back devices toggle for resuming every device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "To resume all devices, turn on Resume updates for all rolled back devices, and then select Resume for All devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The pause path is Microsoft 365 Apps admin center > Cloud Update > Monthly Enterprise > Overview > Pause updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "In the navigation pane, expand Cloud Update, and then select Monthly Enterprise. ... On the Overview tab for the Monthly Enterprise profile, select Pause updates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation for pausing the Monthly Enterprise cloud update profile is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"cloud update\" \"pause\" \"API\"' and 'Microsoft 365 Apps cloud update rollback resume pause updates Microsoft Graph API PowerShell automation'; opened Pause and rollback and Overview of cloud update. No profile pause automation reference was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].note; Why it matters; Governance controls; Governance guidance",
+      "type": "behaviour",
+      "claim": "Pausing stops the remaining update deployments for the whole profile until an administrator resumes it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "When you pause a profile, the remaining update deployments stop until an admin resumes the profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Pausing does not stop installations already in progress on a device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "If an update is already in progress on a device, the installation continues.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Rollback can be started while the profile is paused.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "You can start rollback while the profile is paused.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Entra role assignment is at Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Browse to Identity > Roles & admins. ... Select a role name to open the role. ... Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns the Entra role that controls cloud update access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n{\n\"@odata.type\": \"#microsoft.graph.unifiedRoleAssignment\",\n\"principalId\": \"<Object ID of user or group>\",\n\"roleDefinitionId\": \"<ID of role definition>\",\n\"directoryScopeId\": \"/\"\n}",
+      "severity": "minor",
+      "fix": "Keep the call unchanged. Append to controls[3].note and the rendered row note: 'The request body sets roleDefinitionId for the role, principalId for the recipient and directoryScopeId for the scope; use / for tenant scope.' The cited role-assignment page documents these properties."
+    },
+    {
+      "n": 27,
+      "where": "controls[3].note; Risk assessment; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Office Apps Administrator is a supported and recommended role for managing cloud update, including rollback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Office Apps Administrator (Recommended)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3].note; Risk assessment; Scope",
+      "type": "role",
+      "claim": "Security Administrator and Global Administrator are also supported roles for managing cloud update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Security Administrator ... Global Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment; Governance controls",
+      "type": "role",
+      "claim": "Global Reader does not support cloud update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "Global Reader is another built-in role supported by the Microsoft 365 Apps admin center, but it does not support some features like cloud update or the Modern App Settings page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[4].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Microsoft Purview portal audit search is at Audit > Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section. ... On the Search page, configure the following search criteria as applicable:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -StartDate <date> -EndDate <date> -Operations <operation names> searches the unified audit log by date and operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/search-unifiedauditlog",
+      "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime>\n    ... [-Operations <String[]>] ... The Operations parameter filters the log entries by operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[4].note; Governance controls table; Governance guidance",
+      "type": "behaviour",
+      "claim": "The audit operation for triggering rollback or resuming a rolled-back device is updateddeviceconfiguration, with friendly name Device configuration updated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#microsoft-365-apps-admin-services-cloud-update-activities",
+      "quote": "Device configuration updated | updateddeviceconfiguration | An action for a device managed by Cloud Update was triggered. This action includes triggering a rollback, resuming a rolled back device, or changing the update channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "Each rollback or resume is recorded in the audit log, without qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview",
+      "quote": "When auditing is enabled for Microsoft 365, cloud update audit records are generated for profile configuration changes, tenant-wide setting changes, and device actions that admins trigger.",
+      "severity": "blocker",
+      "fix": "Replace 'Each rollback or resume is recorded in the audit log as Device configuration updated (updateddeviceconfiguration).' with 'When auditing is enabled for Microsoft 365, rollback and resume actions are recorded in the audit log as Device configuration updated (updateddeviceconfiguration).' The condition is stated at https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview."
+    },
+    {
+      "n": 34,
+      "where": "What's changing: rollback procedure",
+      "type": "behaviour",
+      "claim": "An administrator selects a target version and build in the rollback flyout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "In the flyout, select the target version and build that you want the devices to use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Rollback targets can be device names, Microsoft Entra group names or all eligible devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Select Roll back all devices to roll back all eligible devices. ... Enter one or more device names. ... Enter one or more Microsoft Entra group names.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "For groups containing user objects, cloud update matches those users to their corresponding devices in Inventory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Rollback supports Microsoft Entra groups that contain user objects. Cloud update matches those users to their corresponding devices in Inventory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A targeted user with multiple eligible devices in Inventory has each eligible device rolled back.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "If a targeted user has multiple eligible devices in Inventory, rollback applies to each eligible device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Rollback does not change the device's assigned update channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Rollback doesn't change the assigned update channel for a device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Rollback can take up to 24 hours, depending on connectivity, content download and user postponement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Rollback can take up to 24 hours to complete, depending on device connectivity, content download, and user postponement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Risk assessment; front matter: changes",
+      "type": "date",
+      "claim": "Starting in September 2026, rolled-back devices no longer automatically resume at the next Monthly Enterprise Channel release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Starting in September 2026, rolled-back devices no longer resume automatically when a new Monthly Enterprise Channel version is released.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Why it matters; Governance guidance; Open questions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Rolled-back devices remain on the selected rollback target until an administrator resumes them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Rolled-back devices remain on the selected target version until an admin resumes them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing: extended rollback",
+      "type": "behaviour",
+      "claim": "Extended rollback allows either of the two previous Monthly Enterprise Channel versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Cloud Update lets you roll back eligible devices to either of the two previous Monthly Enterprise Channel versions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Depending on the installed version, available rollback targets can include an earlier version with the latest available security update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Depending on the version installed on each device, the available targets can include the previous Monthly Enterprise Channel version or an earlier version with the latest available security update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Another rollback action can install a newer security build for the selected version without resuming the devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Apply another rollback action and select that build to install the security update while keeping the device rolled back.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Platform",
+      "type": "availability",
+      "claim": "The cloud update requirements cover Microsoft 365 Apps on Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "You can manage Microsoft 365 Apps on Windows with the following version requirements:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Targets",
+      "type": "applicability",
+      "claim": "Device objects used in Microsoft Entra groups for cloud update must be Microsoft Entra joined or hybrid joined.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "Device objects must be Microsoft Entra joined or hybrid joined.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing; Scope: Targets",
+      "type": "licensing",
+      "claim": "User objects used for targeting must be present in Microsoft Entra ID and have a supported licence assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "User objects must be present in Microsoft Entra ID and have a supported license assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Targets; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A single group should contain no more than 20,000 objects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "Multiple groups can be used, but a single group should contain no more than 20,000 objects.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Targets; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Nested groups are supported up to three levels deep.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "Nested groups support up to three levels deep.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The requirements page lists Microsoft 365 operated by 21Vianet, GCC, GCC High and DoD as unsupported plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "The following plans are not supported:\n- Microsoft 365 operated by 21Vianet\n- Microsoft 365 GCC\n- Microsoft 365 GCC High and DoD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Rollback status can be monitored on the Monthly Enterprise profile's Devices tab or under Actions > Manage rolled back devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "You can monitor rollback status on the Devices tab or by selecting Actions > Manage rolled back devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Rollback reads no new organisational data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"cloud update\" \"rollback\" \"data\" \"privacy\"'; opened Pause and rollback, Requirements for cloud update, Overview of cloud update and New changes coming to cloud update. They describe version changes and targeting, but do not state that no new organisational data is read.",
+      "severity": "major",
+      "fix": "Replace 'No change: rollback changes the installed version of Microsoft 365 Apps and reads no new organisational data.' with 'Rollback changes the installed version of Microsoft 365 Apps.' The narrower statement is supported by https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback."
+    },
+    {
+      "n": 53,
+      "where": "Open questions: members joining after rollback",
+      "type": "absence",
+      "claim": "The Pause and rollback page does not say whether members added to a targeted group after the action starts are also rolled back.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"cloud update\" \"rollback\" \"group\" \"added\"' and 'Microsoft 365 Apps cloud update rollback group membership added after rollback data collection organisational data'; read Pause and rollback in full. It does not specify how later group additions affect an existing rollback.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Roll back all devices also prevents other devices from continuing with the update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Select Roll back all devices to roll back all eligible devices. This option also prevents other devices from continuing with the update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: Global Reader",
+      "type": "role",
+      "claim": "Global Reader is supported for opening the Microsoft 365 Apps admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "Global Reader is another built-in role supported by the Microsoft 365 Apps admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[4]; Governance controls table; Governance guidance: audit search",
+      "type": "applicability",
+      "claim": "Microsoft Purview portal search and PowerShell audit search can retrieve cloud update device-action audit records and identify the acting administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview",
+      "quote": "Audit records help you identify which admin action was performed, who performed it, when it occurred, and which cloud update object was affected. ... You can search these records in the Microsoft Purview portal or by using PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-03-03T00:00:03.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-03T00:00:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].governs; Governance controls table; What's changing",
+      "type": "behaviour",
+      "claim": "Resuming rolled-back devices returns them to their normal update process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Resuming removes the rollback state and allows devices to receive updates based on their assigned profile and update schedule.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T06:04:20.691Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-enhancements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=515151",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchange/search-unifiedauditlog",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which devices or Microsoft Entra groups are rolled back to a previous version",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+        "reachable": true,
+        "segments": [
+          "Cloud Update",
+          "Monthly Enterprise",
+          "Overview",
+          "Actions",
+          "Roll back devices"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether rolled-back devices return to the normal update process",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+        "reachable": true,
+        "segments": [
+          "Cloud Update",
+          "Monthly Enterprise",
+          "Overview",
+          "Actions",
+          "Manage rolled back devices",
+          "device",
+          "Resume"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether the Monthly Enterprise profile continues deploying updates",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+        "reachable": true,
+        "segments": [
+          "Cloud Update",
+          "Monthly Enterprise",
+          "Overview",
+          "Pause updates"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Who can manage cloud update, including rollback (Office Apps Administrator role)",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "segments": [
+          "Identity",
+          "Roles & admins",
+          "role",
+          "Add assignments"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Who can manage cloud update, including rollback (Office Apps Administrator role)",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "token": "/v1.0/roleManagement/directory",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Audit records of rollback and resume actions",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Audit records of rollback and resume actions",
+        "docs": "https://learn.microsoft.com/powershell/module/exchange/search-unifiedauditlog",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

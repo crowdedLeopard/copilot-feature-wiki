@@ -87,10 +87,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -192,11 +194,11 @@ cost: Low. Microsoft lists call transfer with the Microsoft Teams Enterprise lic
 impact: Medium. Everyone who transfers calls on a Teams desk phone notices, with receptionists and front-desk staff affected most.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity; rationale: risk / behaviour: The update leaves who may transfer calls and to which destinations unchanged. | Found: Searched: Teams phone redesigned call transfer flow licence price meter new data permissions. Read devices-release-notes and Teams Calling features; they describe the redesign and current entitlements, not a before-and-after comparison for this update. | Fix: Remove 'No change: who may transfer calls, and to PSTN numbers, is still decided by licensing' and 'not by this update' from Security & identity; retain the verified PSTN licensing sentence. Remove 'and who can transfer, and to where, is unchanged' from the risk rationale.
+- [unsupported, major] Risk assessment: Security & identity; rationale: risk / behaviour: The update leaves who may transfer calls and to which destinations unchanged. | Found: Searched: Teams phone redesigned call transfer flow licensing price meter new data permissions; "Teams phone" "call transfer" "redesigned". Read devices-release-notes and Teams Calling features; neither gives a before-and-after entitlement comparison for this redesign. | Fix: Replace the Security & identity bullet with 'Transfers to PSTN numbers require a Teams Phone licence, a PSTN connection and a phone number, per the Teams Calling features page.' Remove ', and who can transfer, and to where, is unchanged' from the risk rationale.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Teams admin center > Teams devices > Phones > device > Update > Manual updates reaches the manual-update pane. | Found: Navigate to Teams Devices and then select Phones. ... Select one or more devices and then select Update. ... If multiple update types are available for the device, select each update type to apply. | Fix: Extend controls[2].ui.path and the rendered path to 'Teams devices > Phones > device > Update > Manual updates > update type > Update'. The existing path stops on the correct pane; the reference then selects the available update type and Update. | Source: https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Teams admin center > Teams devices > Phones > device > Update > Manual updates reaches the manual-update pane. | Found: Navigate to **Teams Devices** and then select **Phones**. ... Select one or more devices and then select **Update**. ... If multiple update types are available for the device, select each update type to apply. | Fix: Extend controls[2].ui.path and the rendered path to 'Teams devices > Phones > device > Update > Manual updates > update type > Update'. The existing route stops on the right pane; the reference then selects the available update type and Update. | Source: https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones
 - [supported, minor] controls[2].api; Governance controls table / command: POST /beta/teamwork/devices/{teamworkDeviceId}/updateSoftware updates software on the selected Teams device. | Found: POST https://graph.microsoft.com/beta/teamwork/devices/0f3ce432-e432-0f3c-32e4-3c0f32e43c0f/updateSoftware ... "softwareType": "teamsClient", "softwareVersion": "1.0.96.22" | Fix: Keep the call unchanged and append to controls[2].note and the rendered note: 'The request body sets softwareType to teamsClient and softwareVersion to the available Teams app version to install.' | Source: https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta
 -->

@@ -1,0 +1,831 @@
+{
+  "slug": "microsoft-teams-new-vdi-solution-for-teams-optimization-in-amazon-workspaces",
+  "roadmapId": 498355,
+  "title": "Microsoft Teams: SlimCore-based media optimisation for Teams in Amazon WorkSpaces",
+  "status": "verified-with-gaps",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 64,
+    "confirmed": 63,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The briefing passes: the roadmap facts, default behaviour, licensing explanation and listed controls are supported. The governance checklist mentions network, application-control and monitoring checks that are not represented in the controls table; this is a minor completeness issue.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The solution offloads audio to the user's device for processing by SlimCore.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "audio/video/screensharing are offloaded to the user's device and processed by the SlimCore media engine.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "type": "record",
+      "claim": "The solution offloads video to the user's device for processing by SlimCore.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "audio/video/screensharing are offloaded to the user's device and processed by the SlimCore media engine.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "type": "record",
+      "claim": "The solution offloads screen-sharing media to the user's device; the body separately identifies Amazon's VM-side outgoing-sharing exception.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "audio/video/screensharing are offloaded to the user's device and processed by the SlimCore media engine.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Scope: Users; rationale: impact",
+      "type": "record",
+      "claim": "The feature concerns Teams running in Amazon WorkSpaces Personal and Pools.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams when running in Amazon WorkSpaces (Personal and Pools).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Scope: Users; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap feature applies to users connecting through the WorkSpaces Client for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users of the WorkSpaces Client for Windows can enjoy a high-definition experience in virtual desktops",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Scope: Users",
+      "type": "record",
+      "claim": "AppStream is not supported.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This entry applies to WorkSpaces only (AppStream is not supported).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is August CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; Scope: Clouds",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is listed on the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: clouds; Scope: Clouds",
+      "type": "record",
+      "claim": "GCC is listed on the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: platforms; Scope: Platforms",
+      "type": "record",
+      "claim": "Desktop is the roadmap platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "The documented minimum Teams version for Amazon is 25198.1109.3837.4725.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "-25198.1109.3837.4725 (for Amazon)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "The documented Amazon WorkSpaces Client minimum is 5.31.0.5733.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "For Amazon WorkSpaces, make sure the WorkSpace client for Windows is 5.31.0.5733 or higher.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "The documented WSP Server Agent minimum is 2.1.0.1840.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Amazon WorkSpaces | Client 5.31.0.5733. WSP (Server Agent) 2.1.0.1840",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Open questions: plugin bundling version",
+      "type": "behaviour",
+      "claim": "The plugin-installation section says MsTeamsPluginAmazon.dll is bundled with WorkSpaces Client for Windows 5.28.0.5487 or higher.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "For Amazon WorkSpaces, MsTeamsPluginAmazon.dll is bundled with the WorkSpaces Client for Windows 5.28.0.5487 or higher.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Open questions: plugin bundling version",
+      "type": "behaviour",
+      "claim": "The same page's components table instead gives 5.31.0.5733 as the WorkSpaces Client bundling version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Bundled with Amazon WorkSpaces client 5.31.0.5733 for Windows or higher.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The plugin downloads the SlimCore media engine as an MSIX package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The plugin (MsTeamsPluginAvd.dll, MsTeamsPluginCitrix.dll, or MsTeamsPluginAmazon.dll) is responsible for eventually downloading the media engine, and SlimCore, which is an MSIX package.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The SlimCore MSIX package is hosted on Microsoft's public Content Delivery Network.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "MSIX package hosted on Microsoft's public Content Delivery Network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "SlimCore installation on the endpoint is silent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "It installs silently without admin privileges or reboots",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "SlimCore installation does not require admin privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "It installs silently without admin privileges or reboots",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "SlimCore installation does not require a reboot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "It installs silently without admin privileges or reboots",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Optimisation is on by default once the requirements are met, with Teams attempting to load in SlimCore-optimised mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Once you meet all the minimum requirements, launching Teams for the first time will attempt to load in SlimCore optimized mode, by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; controls[0].note; Governance controls",
+      "type": "default",
+      "claim": "The controlling policy is enabled by default at the Global org-wide level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Enable Teams policy if necessary for a specific user group (it's enabled by default at a Global org-wide level).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "The new optimisation supports Windows endpoints for Amazon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The new optimization supports Windows endpoints for AVD/W365, Citrix, Omnissa and Amazon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope: Platforms; Open questions: Mac",
+      "type": "availability",
+      "claim": "The page lists Mac support only for Azure Virtual Desktop/Windows 365 and Citrix, not Amazon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Mac is only supported on AVD/W365 and Citrix.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "Share System Audio, also called Include Computer Audio, is unsupported for Amazon WorkSpaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "For Amazon WorkSpaces, Share System Audio (Include Computer Audio), and screen sharing from chat aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "Screen sharing from chat is unsupported for Amazon WorkSpaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "For Amazon WorkSpaces, Share System Audio (Include Computer Audio), and screen sharing from chat aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Open questions: town hall preview",
+      "type": "availability",
+      "claim": "Town hall attendee optimisation is in public preview for Windows endpoints.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Townhall optimization is now in public preview for Windows endpoints.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The town hall optimisation preview requires Amazon WorkSpaces Client 5.33.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Minimum requirements: Teams 26225.1803.5037.3180. Windows app 2.0.1186.0, Citrix Plugin 2026.15.1.1, Omnissa Horizon Client 2606, Amazon WorkSpaces Client 5.33.0.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Optimised media requires the endpoint's network to reach Teams media services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Make sure the user's device has network connectivity (UDP and TCP) to endpoint ID 11, 12, 47 and 127",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Endpoints that cannot meet optimisation requirements or install the required package can remain unoptimised.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Any newer Teams version requests a matching new version of SlimCore and if the plugin can't find it, the user is in fallback mode (server-side rendering).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Blocked resolution of Teams relay names can prevent optimised calls from establishing or carrying media.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "An optimized user that cannot resolve public relay names might not generate a relay ICE candidate, and the call will not establish (or establish without media).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Capturing incoming offloaded screen shares or video inside the virtual desktop produces a black square because the content is rendered on the endpoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Users trying to take a screenshot of Microsoft Teams content (for example incoming screen sharing, or video feeds) aren't able to capture any content, because it's rendered (offloaded) in the user's device instead. Hence, a black square is captured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "MsTeamsVdi.exe is the endpoint process responsible for SlimCore network communications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "MsTeamsVdi.exe loads from the Host package, and it remains as the process in charge of all network communications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "BlockNonAdminUserInstall can block installation of the SlimCore MSIX package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The following registry keys could block new media engine MSIX package installation:\n- BlockNonAdminUserInstall",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "AppLocker can block SlimCore MSIX installation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "AppLocker or App Control for Business can also prevent MSIX package installation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "App Control for Business can block SlimCore MSIX installation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "AppLocker or App Control for Business can also prevent MSIX package installation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Microsoft documents exceptions for the SlimCore Host and Framework packages where application-control policies would block them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "For App Control for Business and AppLocker, make sure there's no blocking configuration or policy, or add an exception for SlimCore MSIX packages (Host and Framework)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Cost and licensing: Indirect costs; Governance guidance",
+      "type": "behaviour",
+      "claim": "Outgoing screen sharing for Amazon is carried directly from the user's virtual machine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "For Omnissa, Amazon or for MAC (Citrix or AVD/W365), the sharing is done directly between the user's virtual machine -the presenter- and the other peer -viewer- or conference server",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Microsoft requires endpoint IDs 11 and 12 from Microsoft 365 URLs and IP address ranges on the VM network for VM-side sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "administrators must allow ID 11 and 12 on the VM's network as described in Microsoft 365 URLs and IP address ranges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -VDI2Optimization Disabled disables SlimCore optimisation eligibility for users receiving that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+      "quote": "Set-CsTeamsVdiPolicy -Identity RestrictedUserPolicy -VDI2Optimization \"Disabled\"\n\nDisabled - disallow a user to be VDI 2.0 optimized.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "New-CsTeamsVdiPolicy creates a custom policy using the VDI2Optimization parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "New-CsTeamsVdiPolicy -Identity RestrictedUserPolicy -VDI2Optimization \"Disabled\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].ui; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "A Teams admin UI control for VDI2Optimization is not documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams VDI policy\" \"admin center\" VDI2Optimization'. Opened vdi-2, Set-CsTeamsVdiPolicy and Teams settings and policies reference; the documented switch is PowerShell, with no VDI admin UI path found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].api; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Grant-CsTeamsVdiPolicy -Group <group> -PolicyName <policy name> -Rank <rank> assigns a Teams VDI policy to a group with an assignment rank.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy",
+      "quote": "Grant-CsTeamsVdiPolicy\n    [[-PolicyName] <String>]\n    [-Group] <String>\n    -Rank <Int32>\n    [<CommonParameters>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "Replacing Group and Rank with Identity assigns the named policy to one user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy",
+      "quote": "Grant-CsTeamsVdiPolicy\n    [[-PolicyName] <String>]\n    -Identity <String>\n    [<CommonParameters>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "An admin UI for assigning Teams VDI policies to users or groups is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"TeamsVdiPolicy\" \"assign\" \"admin center\" group'. Read Grant-CsTeamsVdiPolicy and assignment search excerpts, and searched Teams settings and policies reference; no VDI-policy UI assignment was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].api; controls[2].note; Risk assessment: Change & support",
+      "type": "command",
+      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -DisableCallsAndMeetings $true prevents non-optimised users making calls, joining meetings and screen sharing from chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+      "quote": "Set this to TRUE to disallow a non-optimized user to make calls, join meetings, and screen share from chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "DisableAudioVideoInCallsAndMeetings governs person-to-person audio and video calls for non-optimised VDI users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+      "quote": "Determines whether a user on a non-optimized Vdi environment can hold person-to-person audio and video calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "An admin UI for the VDI policy's DisableCallsAndMeetings setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"DisableCallsAndMeetings\" \"admin center\" VDI'. Read Set-CsTeamsVdiPolicy, vdi-2 and RDS search excerpts; searched Teams settings and policies reference. The UI results concern different calling/meeting policies, not this VDI setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The endpoint allow-list policy is in Local Group Policy Editor under Computer Configuration > Administrative Templates > Windows Components > App Package Deployment > Allowed package family names for non-admin user install.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Group Policy Editor -> Computer Configuration -> Administrative Templates -> Windows Components -> App Package Deployment ->",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].api; controls[3].note",
+      "type": "command",
+      "claim": "Intune-managed Windows endpoints can configure the allow-list through ./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/AllowedNonAdminPackageFamilyNameRules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Intune-managed endpoints can set this using the following OMA-URI:\n./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/AllowedNonAdminPackageFamilyNameRules",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].note",
+      "type": "availability",
+      "claim": "The endpoint allow-list policy requires KB5052094, KB5052093, KB5055612 or a subsequent update appropriate to the Windows version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Apply KB5052094 (Windows 11 23H2 and 22H2), KB5052093 (Windows 11 24H2), KB5055612 (Windows 10 22H2), or any subsequent KB.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The desktop-client capability is included under supported Teams subscriptions, all of which are eligible for Teams desktop-client access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The new VDI solution page names no separate licence for the optimisation itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"SlimCore\" \"license\"' and '\"Amazon WorkSpaces\" \"Teams\" \"license\"'. Read vdi-2, Teams service description and VDI requirements; the feature page names Teams Premium for custom backgrounds, not a separate optimisation licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing: Add-on features",
+      "type": "licensing",
+      "claim": "Organisational custom backgrounds on the new optimisation require Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Organizational custom backgrounds | Yes (Teams Premium license required) | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No Microsoft meter specific to this optimisation is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams SlimCore Amazon WorkSpaces optimization license pricing metered billing' and '\"Teams\" \"VDI\" \"meter\"'. Read relevant vdi-2 search excerpts, the full vdi-2 page and Teams service description; found no optimisation meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "VDI2Optimization is the policy configuration point for SlimCore eligibility, rather than a VDI partner's policy engine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "This policy now has an additional argument as the only configuration point to control whether or not a user can get the new optimization mode based on SlimCore. In other words, the VDI Partner's policy engines don't control the new optimization mode:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "Users without an explicitly assigned VDI policy fall back to the organisation's default policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Users with no explicitly assigned policy fall back to the default policy in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Teams client's VDI Status Indicator can be used to verify optimisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "You can check in the Teams client that you're optimized with the new architecture by looking at the VDI Status Indicator (top left in the UI).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "VM-side outgoing sharing appears as an additional Screen sharing stream session in Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Administrators can detect these outgoing screensharing sessions in Teams Admin Center (where they appear as an additional \"Screen sharing stream\" session for the user)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "CQD identifies VM-side sharing as Microsoft Teams VDI (VM Screenshare) in User Agent Category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "CQD (where they appear as \"Microsoft Teams VDI (VM Screenshare)\" on the User Agent Category)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist names controls and monitoring checks that have no corresponding controls-table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: \"Allow ID 11 and 12\"; \"Check whether endpoints set ... AppLocker or App Control for Business rules\"; \"Check the VDI Status Indicator\"; \"Watch for ... sessions\". Table: VDI eligibility, policy assignment, non-optimised calls, and non-admin package installation.",
+      "severity": "minor",
+      "fix": "The VM-network allow rules, AppLocker/App Control for Business exceptions, VDI Status Indicator and Teams admin center/CQD monitoring checks have no corresponding controls-table rows. Do not add rows in this correction; leave the verified checklist advice unchanged."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T06:04:24.707Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498355",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/vdi-2",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can be optimised with the SlimCore-based new VDI solution",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsVdiPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users or groups receive a custom Teams VDI policy",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy",
+        "reachable": true,
+        "token": "Grant-CsTeamsVdiPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether non-optimised VDI users can make calls, join meetings and share screens from chat",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsVdiPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether standard users' endpoints may install SlimCore packages where non-admin installs are blocked",
+        "docs": "https://learn.microsoft.com/microsoftteams/vdi-2",
+        "reachable": true,
+        "segments": [
+          "Computer Configuration",
+          "Administrative Templates",
+          "Windows Components",
+          "App Package Deployment",
+          "Allowed package family names for non-admin user install"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether standard users' endpoints may install SlimCore packages where non-admin installs are blocked",
+        "docs": "https://learn.microsoft.com/microsoftteams/vdi-2",
+        "reachable": true,
+        "token": "./Device/Vendor/MSFT/Policy/Config/ApplicationManagement/AllowedNonAdminPackageFamilyNameRules",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

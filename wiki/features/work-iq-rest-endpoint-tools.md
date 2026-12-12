@@ -12,7 +12,7 @@ platforms: ["Developer"]
 targetDate: "November CY2026"
 previewDate: "October CY2026"
 risk: "medium"
-cost: "low"
+cost: "variable"
 impact: "low"
 defaultState: "unknown"
 action: "review"
@@ -43,6 +43,9 @@ sources:
   - title: "Understand usage-based billing and cost management for Copilot Credits"
     url: "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits"
     kind: "learn"
+  - title: "Managing AI experiences enabled by usage-based billing"
+    url: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
+    kind: "learn"
   - title: "Microsoft 365 Copilot Cost Management API overview"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview"
     kind: "learn"
@@ -55,6 +58,9 @@ sources:
   - title: "MCP and API plugins for declarative agents"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-plugins"
     kind: "learn"
+  - title: "Microsoft Work IQ general availability: elease details and features (June 16, 2026)"
+    url: "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability"
+    kind: "docs"
 videos: []
 related: ["work-iq","mcp","work-iq-custom-agents-3p-calls","copilot-credits"]
 controls:
@@ -81,18 +87,18 @@ controls:
       path: "Agents > Tools > Registry > Work IQ MCP > Policy"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp"
     api: null
-    note: "The Policy tab appears when it is available. General control: Microsoft has not confirmed it applies to REST endpoint tools."
+    note: "The Policy tab appears when it is available. On the Policy tab, review the current policy state and turn policy on or off for the tenant. General control: Microsoft has not confirmed it applies to REST endpoint tools."
   - governs: "Spending limits and consumption for Work IQ API usage in Copilot Credits"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost management"
-      docs: "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits"
+      path: "Copilot > Cost Management > Configuration > spending policy > Spending limits"
+      docs: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     api:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "Beta API. General control: whether REST endpoint tool calls are metered is not published. The request body sets periodLimit for the policy spending limit or perUserLimit for the per-user limit."
+    note: "Beta API. Consumption is monitored at Copilot > Cost management. Metering of REST endpoint tool calls is not published. The request body sets periodLimit or perUserLimit."
   - governs: "A switch specific to REST endpoint tools in Work IQ"
     scope: "tenant"
     ui: null
@@ -129,19 +135,23 @@ changes:
     note: "Roadmap status moved to Launched; set the licensing model to consumption, added the Registry step to the Work IQ MCP policy path and checklist, and added the registry's enforcement limits to the control notes."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-12"
+    note: "Corrected the cost rating to variable with the published Work IQ Tool API rate, extended the spending-limit path to the policy’s Spending limits, and noted the Policy tab’s on/off control."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0cc072638d5528de9c590b9ab7017f4e"
+  contradicted: 0
+  attempts: 0
+  hash: "77ded639b3406da4028dee6f7963a0ae"
 ---
 
 ## What's changing
@@ -179,7 +189,7 @@ Microsoft has not stated what happens on arrival, so base any plan on "no source
 
 **Licence.** Work IQ API access is independent of Microsoft 365 Copilot licensing and is available through usage-based billing. For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents, and it is subject to usage-based billing for custom and third-party agents (Work IQ overview). Microsoft has not published a licence specific to REST endpoint tools.
 
-**Meter.** Work IQ API usage consumes Copilot Credits shared with other eligible services, and Learn describes Work IQ cost as variable based on usage. The usage-based billing page lists Work IQ API for custom apps and agents among the services managed in the Microsoft 365 admin center. See [Copilot Credits](/concepts/copilot-credits/) for the meter.
+**Meter.** Work IQ API usage consumes Copilot Credits shared with other eligible services, and Learn describes Work IQ cost as variable based on usage. The usage-based billing page lists Work IQ API for custom apps and agents among the services managed in the Microsoft 365 admin center. Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per API call ([Work IQ general availability](https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability)); how this roadmap capability maps to that operation is not documented. See [Copilot Credits](/concepts/copilot-credits/) for the meter.
 
 **Caps.** Spending policies in the Cost management dashboard can set spending limits for supported users, environments and agents (see the spending row of the controls table). The Auto-apply new services setting is enabled by default for spending policies.
 
@@ -216,8 +226,8 @@ For background, Work IQ requests are user-scoped and application-only authentica
 <tbody>
 <tr><td data-label="Control"><strong>Whether a registered MCP server, and every tool it exposes, is available to agents</strong><br><small>Tenant</small><br><small class="controls__note">Not confirmed for REST endpoint tools. Blocking applies through governed Agent 365 and Microsoft 365 admin center pathways; it does not automatically disable the underlying API or service endpoint outside those pathways.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › MCP server › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which individual tools on a supported MCP server are enabled</strong><br><small>Tenant</small><br><small class="controls__note">Rolling out; not confirmed for this feature. The Agent 365 Tooling Gateway enforces these toggles for supported tools and experiences that use the gateway; do not assume enforcement across other products.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › MCP server › Tools › Enabled or Disabled toggle › Save <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Work IQ MCP request policy (read-only by default, tenant-level on or off)</strong><br><small>Tenant</small><br><small class="controls__note">The Policy tab appears when it is available. General control: Microsoft has not confirmed it applies to REST endpoint tools.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Spending limits and consumption for Work IQ API usage in Copilot Credits</strong><br><small>Tenant</small><br><small class="controls__note">Beta API. General control: whether REST endpoint tool calls are metered is not published. The request body sets periodLimit for the policy spending limit or perUserLimit for the per-user limit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Work IQ MCP request policy (read-only by default, tenant-level on or off)</strong><br><small>Tenant</small><br><small class="controls__note">The Policy tab appears when it is available. On the Policy tab, review the current policy state and turn policy on or off for the tenant. General control: Microsoft has not confirmed it applies to REST endpoint tools.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Registry › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Spending limits and consumption for Work IQ API usage in Copilot Credits</strong><br><small>Tenant</small><br><small class="controls__note">Beta API. Consumption is monitored at Copilot &gt; Cost management. Metering of REST endpoint tool calls is not published. The request body sets periodLimit or perUserLimit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A switch specific to REST endpoint tools in Work IQ</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such control at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -238,15 +248,6 @@ The Cost Management API is under /beta, where Learn says use in production appli
 
 <!-- rationale
 risk: Medium. Agents would gain a new kind of tool, and Microsoft Learn does not yet say which Work IQ policies or Tools registry controls apply to it; the documented controls cover Work IQ MCP and registered MCP servers.
-cost: Low. The only established cost of this roadmap change is administrative review time; licensing and metering for REST endpoint tools are not yet published.
+cost: Variable. Work IQ API usage consumes Copilot Credits; Microsoft has not identified a separate meter or billing-operation mapping for REST endpoint tools.
 impact: Low. The roadmap lists the Developer platform, so developers and the admins who govern agent tools notice first; Microsoft has not said whether end users see any change.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating and administrative-time-only rationale are consistent with the page's consumption licensing model and published Work IQ usage charges. | Found: cost: "low"; licensing: model: "consumption"; "Work IQ cost as variable based on usage"; "Low. The only established cost of this roadmap change is administrative review time; licensing and metering for REST endpoint tools are not yet published." | Fix: Set cost to 'variable' and replace the cost rationale with: 'Variable. Work IQ API usage consumes Copilot Credits; Microsoft has not identified a separate meter or billing-operation mapping for REST endpoint tools.' Keep the consumption licensing model. In Cost and licensing, add: 'Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per API call; how this roadmap capability maps to that operation is not documented.' Cite https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability and retain https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/ for the product-level meter. The missing feature-specific mapping does not make the documented consumption model an administrative-time-only cost.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: third row; Governance guidance: At rollout / admin-path: Work IQ MCP policy is reached at Microsoft 365 admin center > Agents > Tools > Registry > Work IQ MCP > Policy. | Found: In the tools registry, select Work IQ MCP. ... select the Policy tab when it's available. ... Review the current policy state, then turn policy on or off for the tenant as needed. | Fix: Keep the documented route and add to controls[2].note: 'On the Policy tab, review the current policy state and turn policy on or off for the tenant.' The route reaches the right tab but stops before the control; the page does not publish a more specific toggle label. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
-- [supported, minor] controls[3].ui; Governance controls: fourth row; Governance guidance / admin-path: Work IQ API spending limits and consumption are managed at Microsoft 365 admin center > Copilot > Cost management. | Found: In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption and manage spending associated with the supported services such as ... Work IQ API. | Fix: For spending-limit configuration, extend controls[3].ui.path to 'Copilot > Cost Management > Configuration > spending policy > Spending limits' and use https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits as its docs URL and a source. Keep consumption monitoring described at Copilot > Cost management in the note. The existing route correctly reaches the dashboard but stops early for setting a policy limit. | Source: https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits
 -->

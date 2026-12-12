@@ -95,15 +95,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-12"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -198,9 +200,9 @@ cost: Low. The feature comes with the Teams Rooms Pro or Teams Shared Space lice
 impact: Medium. People who book or use rooms fitted with panels, and the facilities team that manages them, notice new future bookings appearing on room calendars.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance guidance: Before rollout / applicability: A panels configuration profile applies to the devices assigned to that profile. | Found: **Room assignments** - devices from the TAC profile that are enrolled in PMP are pre-selected; devices not enrolled in PMP are excluded. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings to sources. Its configuration-profile import section states that devices from the TAC profile enrolled in PMP are pre-selected under Room assignments, documenting device assignments for Teams Panels profiles. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The panels guide says an ad hoc reservation cannot be released or unreserved through the panel. | Found: However, once reserved, you can't release or unreserve that meeting space through panels. | Fix: Append: "Microsoft's guidance is inconsistent here: the same guide's manual-release section says users can release a room when check out is enabled, and the Teams panels overview also describes early release (https://learn.microsoft.com/microsoftteams/devices/overview-teams-panels)." Add that overview URL to sources. | Source: https://learn.microsoft.com/microsoftteams/devices/use-teams-panels
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The panels usage guide says an ad hoc reservation cannot be released or unreserved through the panel. | Found: However, once reserved, you can't release or unreserve that meeting space through panels. | Fix: Append to this bullet: "The same guide also says end users can release a room when check out is enabled, so its guidance on panel release is inconsistent." Its manual-room-release section states: "When check out is enabled, end users can use a Teams panel to manually release a room." | Source: https://learn.microsoft.com/microsoftteams/devices/use-teams-panels
+- [supported, minor] controls[0].note; controls[1].governs; Governance guidance: Before rollout / applicability: A Teams panels configuration profile applies to the devices assigned to that profile. | Found: **Room assignments** - devices from the TAC profile that are enrolled in PMP are pre-selected; devices not enrolled in PMP are excluded. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings to sources. Its configuration-profile import section explicitly includes Teams Panels and documents devices assigned to the imported TAC profile. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
 -->

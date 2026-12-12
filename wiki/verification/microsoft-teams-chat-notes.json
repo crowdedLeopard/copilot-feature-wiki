@@ -1,0 +1,890 @@
+{
+  "slug": "microsoft-teams-chat-notes",
+  "roadmapId": 498159,
+  "title": "Microsoft Teams: Chat Notes, a shared notes page in every 1:1 and group chat",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "1 blocking finding (claim 50)"
+    ]
+  },
+  "counts": {
+    "claims": 68,
+    "confirmed": 65,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 1,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the retention PowerShell command creates a policy and selects its locations, but does not set how long content is retained or deleted. Microsoft's reference requires a retention rule for that; the tenant-wide switch, default state, licensing background and roadmap details are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap record lists only Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap record lists Desktop as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases include General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases include Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; front matter: roadmapId, products",
+      "type": "record",
+      "claim": "Roadmap item 498159 is Microsoft Teams: Chat Notes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 498159, \"title\": \"Microsoft Teams: Chat Notes\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; title; Scope",
+      "type": "record",
+      "claim": "Chat Notes provides real-time collaboration in Teams 1:1 and group chats.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A new collaborative space is now available directly from your Teams chat, enabling real-time collaboration, organization of key information, and streamlined communications. Chat notes is available in 1:1 and group chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says members can add images to Chat Notes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Add images, format text, share Loop components, and mention chat members when you require their attention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says members can format text in Chat Notes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Add images, format text, share Loop components, and mention chat members when you require their attention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says members can share Loop components in Chat Notes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Add images, format text, share Loop components, and mention chat members when you require their attention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes mentioning chat members to get their attention.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Add images, format text, share Loop components, and mention chat members when you require their attention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Teams admin release notes list the feature as Collaborative notes for chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "Collaborative notes for chats: A new collaborative space is now available directly from your Teams chat, enabling real-time collaboration, organization of key information, and streamlined communications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Chat Notes are built on Microsoft Loop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Chat Notes are built on Microsoft Loop, which allows them to have a similar look, feel, and feature set as Loop Pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Every chat has exactly one Chat Note.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Every chat has exactly one Chat Note.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users cannot create additional Chat Notes for a chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "More Chat Notes can't be created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users cannot delete the Chat Note itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Users can only delete the content of Chat Notes. The note itself can't be deleted by users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users can delete a Chat Note's content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Users can only delete the content of Chat Notes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A Chat Note is locked to its chat and accessed through that chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Chat Notes are locked to the chat that they're created in. Chat Notes are NOT shareable outside of the chat. The only way to access a Chat Note is through the chat that they're created in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Chat Notes cannot be shared outside their chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Chat Notes are NOT shareable outside of the chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Every current chat member can view the chat's note.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Every member of a chat can view that chat's Chat Note.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; What's changing; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "People added to a chat later can view its existing Chat Note.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Every member of a chat can view that chat's Chat Note. When new users are added to the chat, they can also view that chat's Chat Note.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "summary; What's changing; Scope; rationale: risk",
+      "type": "behaviour",
+      "claim": "Chat Notes are stored in tenant-owned SharePoint Embedded containers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Chat Notes are built on SharePoint Embedded and stored using tenant-owned Microsoft 365 File Storage Containers, or Containers for short.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Chat Notes are not stored in an individual user's OneDrive space.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Chat Notes are stored within a tenant-owned SharePoint Embedded container rather than a particular user's space.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "SharePoint Embedded is an API-only storage service used behind Microsoft 365 experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "SharePoint Embedded is an API-only file and document management system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Chat Notes container names begin with IC3_TeamsContainerType_.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Your tenant's first Chat Note creates a new Container identified with the Container name prefix IC3_TeamsContainerType_.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A Chat Note survives deactivation of its creator's account while the chat still has members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "the Chat Note will still exist even if the original creator's account is deactivated. The Chat Note remains in the chat as long as there are still members in the chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Chat Note is deleted when the last chat member leaves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Once the last member leaves the chat, the Chat Note is deleted and can't be recovered by the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users cannot recover a Chat Note deleted after the last member leaves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Once the last member leaves the chat, the Chat Note is deleted and can't be recovered by the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Why it matters; rationales",
+      "type": "default",
+      "claim": "Chat Notes is on by default for each tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Chat Notes are turned on by default for each tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "summary; controls[0].scope; controls[1].note; Why it matters; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Enabling or disabling Chat Notes applies tenant-wide rather than to a pilot subset of users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Chat Notes can only be enabled or disabled for all team members. Chat Notes can't be turned on for only a subset of users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Chat Notes switch is at Teams admin center > Messaging > Messaging Settings > Notes > Messaging Notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Chat Notes can be disabled in the Teams admin center by clicking on Messaging in the left navigation and navigating to Messaging Settings. In Messaging Settings, find the \"Notes\" section and toggle Messaging Notes to Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingConfiguration -MessagingNotes Disabled disables Chat Notes for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "-MessagingNotes\nThis setting enables/disables MessagingNotes integration across the whole tenant. Possible Values: Disabled, Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The MessagingNotes parameter accepts Enabled and Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "This setting enables/disables MessagingNotes integration across the whole tenant. Possible Values: Disabled, Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].ui; controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no Chat Notes availability switch scoped to individual users or groups on either surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Chat Notes\" \"per-user\" \"MessagingNotes\" policy. Opened Chat Notes admin guidance, Loop admin policies and Set-CsTeamsMessagingConfiguration; guidance explicitly disallows enabling a subset and the parameter is tenant-wide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft documents no per-note or per-chat setting to prevent newly added members viewing the Chat Note.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Chat Notes\" \"per-chat\" access control guests external; \"Chat Notes\" \"per-user\" \"MessagingNotes\" policy. Opened Chat Notes admin guidance, Loop admin policies and the Teams messaging configuration reference; found only chat membership and the tenant-wide switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Teams administrators cannot access a Chat Note unless they belong to its chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Teams Admins can't access Chat Notes unless they're also members of the chat it lives in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Administrators cannot directly manage Chat Notes containers using SharePoint Embedded APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Admins can't directly use Share Point Embedded APIs to manage Chat Notes containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Administrators can search SharePoint Embedded content, including Chat Notes, using the All Sharepoint Sites eDiscovery workload.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Admins can perform eDiscovery searches on all SharePoint Embedded content using the \"All Sharepoint Sites\" workload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Administrators can target specific Chat Notes containers by URL in eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Admins can also specify specific Chat Notes containers using Chat Notes Container URLs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "eDiscovery administrators can place Chat Notes content on hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "eDiscovery admins can perform eDiscovery Hold and Export on Chat Notes content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "eDiscovery administrators can export Chat Notes content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "eDiscovery admins can perform eDiscovery Hold and Export on Chat Notes content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "The Chat Notes admin page does not specify guest or external-organisation participant access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Chat Notes\" \"per-chat\" access control guests external. Read the Chat Notes admin page in full; it says chat members can view notes but does not distinguish guests or external participants. External-collaboration search results did not specify Chat Notes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft describes member-edited Chat Notes canvases without documenting automated actions for the feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Chat Notes\" \"automated actions\". Read Chat Notes admin guidance: content can only be modified by chat members editing the note directly; the page documents no automated actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Chat Notes retention is governed through SharePoint classic and communication sites rather than the Teams chats message location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Retention policies on Chat Notes are managed in the Purview Data lifecycle management tool. Chat Notes are included in \"SharePoint classic and communication sites\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "An existing retention policy covering SharePoint classic and communication sites needs no additional Chat Notes-specific configuration for the same coverage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Chat Notes are included in \"SharePoint classic and communication sites\", so no other configuration is needed to target Chat Notes with the same retention policy as other SharePoint content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Retention policies can include or exclude Chat Notes containers by their URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "To target Chat Notes with a different policy, you can use the \"include\" or \"exclude\" settings to scope your search to your Chat Note Container's URL.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Purview route opens a static retention policy wizard and selects SharePoint classic and communication sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "If you chose Static: On the Choose locations page, toggle on or off any of the locations except the locations for Teams and Viva Engage.",
+      "severity": "minor",
+      "fix": "The route correctly reaches the location selection but stops before the row's duration/action settings. Extend controls[2].ui.path and the rendered route to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Static > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both'. The cited page documents that next wizard page."
+    },
+    {
+      "n": 50,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "New-RetentionCompliancePolicy -Name <policy name> -SharePointLocation All sets how long Chat Notes content is retained or deleted.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancepolicy",
+      "quote": "Policies are not valid until a rule is added (for retention policies) or a label is added (for retention label policies).",
+      "severity": "blocker",
+      "fix": "Replace controls[2].api.call and the rendered call with 'New-RetentionComplianceRule -Policy <policy name> -RetentionDuration <days> -RetentionComplianceAction <action>' and its docs URL with https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancerule. Replace the rule sentence in the note with 'Add the rule to an existing policy covering the Chat Notes containers. RetentionDuration is in days; RetentionComplianceAction accepts Delete, Keep or KeepAndDelete.' The rule reference documents these parameters; the current command only creates the policy and its location scope."
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "A retention policy also needs a rule created with New-RetentionComplianceRule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancepolicy",
+      "quote": "Creating a new policy also requires use of the New-RetentionComplianceRule cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Storage; Governance guidance",
+      "type": "admin-path",
+      "claim": "Chat Notes container URLs can be found under Active containers in the SharePoint admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "In SharePoint Admin Center, navigate to \"Active containers\" in the left navigation. Chat Notes containers begin with the IC3_TeamsContainerType_ prefix.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "The tenant's first Chat Note creates a container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Your tenant's first Chat Note creates a new Container identified with the Container name prefix IC3_TeamsContainerType_.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "An additional Chat Note uses an existing container when it has available space.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Each additional Chat Note uses an existing Container if that Container has available space, or creates a new Container if it doesn't.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "An additional Chat Note creates a new container when an existing container lacks space.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+      "quote": "Each additional Chat Note uses an existing Container if that Container has available space, or creates a new Container if it doesn't.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on the OneDrive or SharePoint licence required for Loop components, whose Teams integration includes chat notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+      "quote": "Loop components license | OneDrive or SharePoint license\nUsers need a OneDrive or SharePoint license.\nLoop components in Teams (chat, channels, chat notes, meeting notes)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Chat Notes admin page names no separate Chat Notes licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com Teams Chat Notes per user per chat MessagingNotes guests external license billing meter IsLoopEnabled. Read Chat Notes admin guidance and Loop requirements; the former names no licence, while the latter gives the general Loop requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented specifically for Chat Notes at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Chat Notes\" \"meter\" licensing billing price; SharePoint Embedded Microsoft 365 Loop Chat Notes containers billing quota exempt. Opened Chat Notes guidance, Loop requirements, Loop storage and Embedded billing meters; no Chat Notes meter was specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Indirect costs; rationale: cost",
+      "type": "cost",
+      "claim": "Loop content storage in OneDrive, SharePoint or SharePoint Embedded counts against the organisation's SharePoint quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+      "quote": "Loop components create .loop files (earlier releases created .fluid files), stored in OneDrive, SharePoint, or SharePoint Embedded. Storage counts against your organization's SharePoint quota.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: final paragraph",
+      "type": "command",
+      "claim": "The Loop admin policies page documents Set-SPOTenant -IsLoopEnabled for Loop components in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
+      "quote": "To disable Loop components in Teams, run Set-SPOTenant -IsLoopEnabled $false. The change will take a short time to apply across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: final paragraph; Open questions",
+      "type": "absence",
+      "claim": "The Loop admin policies page does not explicitly mention Chat Notes when describing IsLoopEnabled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Chat Notes\" \"IsLoopEnabled\". Opened Loop admin policies and Chat Notes admin guidance; searched the full policies text for 'chat note' with no matches. Chat Notes guidance instead names Messaging Notes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Loop requirements matrix lists Teams Loop integrations, including chat notes, as available in the commercial cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+      "quote": "Loop components in Teams (chat, channels, chat notes, meeting notes) | ✅ Available | ✅ Available | ✅ Available | ❌ Not available | ❌ Not available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "What's changing; Scope: Clouds",
+      "type": "availability",
+      "claim": "The Loop requirements matrix lists Teams Loop integrations, including chat notes, as available in GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+      "quote": "US government cloud environments (GCC, GCC High, DoD)\nLoop components in Teams (chat, channels, chat notes, meeting notes) | ✅ Available | ✅ Available | ✅ Available | ❌ Not available | ❌ Not available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Loop requirements matrix lists Teams Loop integrations, including chat notes, as available in Bleu.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+      "quote": "Sovereign cloud: Bleu\nLoop components in Teams (chat, channels, chat notes, meeting notes) | ✅ Available | ✅ Available | ✅ Available | ❌ Not available | ❌ Not available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Loop requirements matrix lists Teams Loop integrations, including chat notes, as unavailable in Delos.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+      "quote": "Sovereign cloud: Delos\nLoop components in Teams (chat, channels, chat notes, meeting notes) | ✅ Available | ✅ Available | ✅ Available | ❌ Not available | ❌ Not available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Loop requirements matrix lists Teams Loop integrations, including chat notes, as unavailable in air-gapped cloud environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+      "quote": "Air-gapped cloud environments\nLoop components in Teams (chat, channels, chat notes, meeting notes) | ✅ Available | ✅ Available | ✅ Available | ❌ Not available | ❌ Not available",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist instructs administrators to add Chat Notes containers to eDiscovery holds, but the controls table has no eDiscovery row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Add Chat Notes container URLs to eDiscovery holds where a chat is part of a matter. / The table covers tenant availability, user/group availability and retention only.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullet 'Add Chat Notes container URLs to eDiscovery holds where a chat is part of a matter.' It directs the reader to configure a control absent from the table; the supported eDiscovery explanation elsewhere can remain."
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: At rollout, After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist instructs administrators to inventory and monitor Active containers, but the controls table has no container-inventory row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Record the IC3_TeamsContainerType_ container URLs from Active containers / Review the number of IC3_TeamsContainerType_ containers in Active containers / The table has no container-inventory row.",
+      "severity": "minor",
+      "fix": "Remove the two checklist bullets beginning 'Record the IC3_TeamsContainerType_ container URLs' and 'Review the number of IC3_TeamsContainerType_ containers'. They instruct inventory and monitoring of a surface absent from the controls table; the supported container-location explanation in Scope can remain."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T06:04:23.699Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498159",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/create-retention-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancepolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Chat Notes is available in Teams chats for the tenant",
+        "docs": "https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins",
+        "reachable": true,
+        "segments": [
+          "Messaging",
+          "Messaging Settings",
+          "Notes",
+          "Messaging Notes"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Chat Notes is available in Teams chats for the tenant",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+        "reachable": true,
+        "token": "Set-CsTeamsMessagingConfiguration",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "How long Chat Notes content is retained or deleted",
+        "docs": "https://learn.microsoft.com/purview/create-retention-policies",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Data Lifecycle Management",
+          "Policies",
+          "Retention policies",
+          "New retention policy",
+          "Static",
+          "Choose locations",
+          "SharePoint classic and communication sites"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "How long Chat Notes content is retained or deleted",
+        "docs": "https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancepolicy",
+        "reachable": true,
+        "token": "New-RetentionCompliancePolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

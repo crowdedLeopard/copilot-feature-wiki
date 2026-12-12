@@ -107,15 +107,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-12"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 80
+  claims: 90
+  confirmed: 89
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -218,9 +220,8 @@ cost: Low. The known cost for this roadmap change is admin review time; licensin
 impact: Medium. Makers, developers and agent owners who build on Work IQ are most likely to notice; Microsoft has not said whether ordinary Microsoft 365 Copilot users see any change.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: status; What's changing / record: The roadmap status is In development. | Found: "status": "In development", "statusKey": "in-development" | Fix: Keep the roadmap status. Add to What's changing: 'Separately, Microsoft's November 25, 2026 announcement describes Microsoft IQ Platform as Frontier public preview; it does not explicitly identify this roadmap item.' Cite https://learn.microsoft.com/partner-center/announcements/2026-november#ignite-recap-ai-business-solutions, which states: 'The Microsoft IQ Platform (Frontier public preview) gives apps and agents reusable business context across work, data, and enterprise knowledge.' Do not equate that announcement with the roadmap release.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instructs administrators to configure alerts, but no controls row documents configuring alerts. | Found: Set a spending limit and alerts for the services that draw on Copilot Credits before agents are widely used. / The spending-policy API row sets periodLimit; neither row documents alert configuration. | Fix: Replace the At rollout bullet with: 'Set a spending limit for the services that draw on Copilot Credits before agents are widely used.' Do not add a control row.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks administrators to configure alerts, but no control row documents configuring alerts. | Found: Set a spending limit and alerts for the services that draw on Copilot Credits before agents are widely used. / The spending-policy API row sets periodLimit; neither control row documents configuring alerts. | Fix: Replace the At rollout bullet with: 'Set a spending limit for the services that draw on Copilot Credits before agents are widely used.' Do not add a control row.
 -->

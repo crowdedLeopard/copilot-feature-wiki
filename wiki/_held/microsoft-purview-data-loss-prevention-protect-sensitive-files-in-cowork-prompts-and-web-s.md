@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for checking files in Cowork prompts. The Purview service description includes DLP to safeguard prompts across Microsoft 365 plans, and DLP to restrict Copilot from processing files and emails in E5-level plans; Learn requires E5 for the web-search action."
+  model: "per-user"
+  notes: "Purview's general billing model for Microsoft 365 assets is per-user; the exact plan entitlement for SIT checks on files in Cowork prompts is not yet published. The service description includes DLP to safeguard prompts across Microsoft 365 plans, and DLP to restrict Copilot from processing files and emails in E5-level plans."
 audiences: ["compliance","security","service-owner","change-adoption"]
 tags: ["dlp","cowork","sensitive-information-types","web-search","file-upload","activity-explorer","auditing"]
 sources:
@@ -40,6 +40,12 @@ sources:
   - title: "Which users' Copilot and Cowork prompts, and so files, a DLP policy covers (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
     kind: "learn"
+  - title: "Learn about Microsoft Purview billing models"
+    url: "https://learn.microsoft.com/purview/purview-billing-models"
+    kind: "learn"
+  - title: "Learn about sensitive information types"
+    url: "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about"
+    kind: "learn"
 videos: []
 related: ["microsoft-purview-data-loss-prevention-for-microsoft-cowork","purview-dlp-block-sensitive-data-in-copilot-web-search","microsoft-purview-data-loss-prevention-restrict-cowork-grounding-on-content-with-pre-class","sensitive-information-types","web-search"]
 controls:
@@ -53,7 +59,7 @@ controls:
       kind: "powershell"
       call: "New-DLPCompliancePolicy -Name \"<policy name>\" -Locations $loc -EnforcementPlanes @(\"CopilotExperiences\")"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
-    note: "The rule's Content contains > Sensitive information types condition chooses the SITs. The reference example sets $loc to the Microsoft 365 Copilot location and does not name Cowork."
+    note: "The rule's Content contains > Sensitive information types condition chooses the SITs. The reference example sets $loc to the Microsoft 365 Copilot location and does not name Cowork. In the UI, pick users and groups to include or exclude."
   - governs: "Separate switch for DLP checks on files in Cowork prompts"
     scope: "tenant"
     ui: null
@@ -79,19 +85,23 @@ changes:
     note: "New briefing: planned DLP checks on files uploaded, referenced or attached in Cowork prompts, with today's prompt-text-only coverage and licensing."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: no longer says the planned web-search protection for files relies on today's E5 Performing Web Searches action; licensing model set to per-user; checklist steps without a control row removed."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 59
-  unconfirmed: 1
+  claims: 71
+  confirmed: 70
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "7346b0133103dd9d5be3cf49b6ddf45a"
+  attempts: 2
+  hash: "bd4a79c2e67e0867fa2000744d4e30de"
 ---
 
 ## What's changing
@@ -106,7 +116,7 @@ The roadmap status is In development, with preview targeted for January CY2027 a
 
 ## Why it matters
 
-Today a user can drop a spreadsheet of customer card numbers into a Cowork prompt and no DLP policy reads it, even where the same numbers typed into the prompt would be blocked. This change closes that gap with the SITs already chosen for Copilot policies, so the quality of those policies decides what gets blocked: a broad SIT that is tolerable on short prompts may block many everyday files.
+Today a user can drop a spreadsheet of customer card numbers into a Cowork prompt and no DLP policy reads it, even where the same numbers typed into the prompt would be blocked by the prompt-text protection, which Learn marks as preview and rolling out; check availability in the tenant. This change closes that gap with the SITs already chosen for Copilot policies, so the quality of those policies decides what gets blocked: a broad SIT that is tolerable on short prompts may block many everyday files.
 
 Microsoft has not stated whether existing Copilot DLP policies start evaluating files automatically when this arrives, or whether an administrator must opt in. The roadmap's wording that existing setup is reused suggests existing rules will matter, so expect user-facing blocks and help desk questions if broad rules are in place, and expect no file protection at all in tenants with no Copilot DLP policy.
 
@@ -128,9 +138,9 @@ Microsoft has not stated whether existing Copilot DLP policies start evaluating 
 
 ## Cost and licensing
 
-Which licence covers checking files in Cowork prompts is not yet published. The Microsoft Purview service description lists **Purview Data Loss Prevention (DLP) to safeguard prompts** as included across Microsoft 365 Business, E3, Office 365 and E5 plans, noting that DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat; **DLP to restrict Copilot from processing files and emails** is included only in the E5-level plans it names. Which of these rows file checking falls under is not stated.
+Which licence covers checking files in Cowork prompts is not yet published. Purview's general billing model for Microsoft 365 assets is per-user: the Microsoft Purview billing models page says the per-user licensing model enables Purview controls and protections for Microsoft 365 assets. The Microsoft Purview service description lists **Purview Data Loss Prevention (DLP) to safeguard prompts** as included across Microsoft 365 Business, E3, Office 365 and E5 plans, noting that DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat; **DLP to restrict Copilot from processing files and emails** is included only in the E5-level plans it names. Which of these rows file checking falls under is not stated.
 
-The Copilot DLP Learn page says the tenant must have an E5 licence to configure the **Sensitive information types** condition with the **Performing Web Searches** action, which the web-search part of this change relies on today.
+The Copilot DLP Learn page says the tenant must have an E5 licence to configure the **Sensitive information types** condition with the **Performing Web Searches** action.
 
 No meter is documented for this feature at the time of writing (December 2026). The indirect cost is compliance admin time to tune SITs and to handle user queries about blocked files.
 
@@ -147,7 +157,7 @@ No meter is documented for this feature at the time of writing (December 2026). 
 
 ### Before rollout
 - List every DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location and the SITs in its rules, since the roadmap says this setup is reused for files.
-- Narrow or raise the confidence of broad SITs that would block ordinary files, and test changes with policy simulation mode, which Learn lists as available for Cowork.
+- Narrow or raise the confidence of broad SITs that would block ordinary files.
 - Decide whether users who need Cowork on sensitive files should be excluded or scoped through a separate policy, using the location's include and exclude settings.
 - Brief the help desk that Cowork may refuse an uploaded or attached file once this arrives, and that the custom policy-tip link does not yet work in Cowork.
 
@@ -156,7 +166,7 @@ No meter is documented for this feature at the time of writing (December 2026). 
 - Check the Purview Data Loss Prevention page and Message center for whether existing policies apply to files automatically.
 
 ### After rollout
-- Review matches in Activity explorer (AI activities tab) and the audit log for files blocked in Cowork prompts.
+- Review matches in the audit log for files blocked in Cowork prompts.
 - Adjust SITs that cause frequent false positives, allowing up to four hours for changes to reach Cowork.
 
 ## Governance controls
@@ -166,7 +176,7 @@ No meter is documented for this feature at the time of writing (December 2026). 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users' Copilot and Cowork prompts, and so files, a DLP policy covers</strong><br><small>Tenant</small><br><small class="controls__note">The rule's Content contains &gt; Sensitive information types condition chooses the SITs. The reference example sets $loc to the Microsoft 365 Copilot location and does not name Cowork.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPCompliancePolicy -Name &quot;&lt;policy name&gt;&quot; -Locations $loc -EnforcementPlanes @(&quot;CopilotExperiences&quot;)</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users' Copilot and Cowork prompts, and so files, a DLP policy covers</strong><br><small>Tenant</small><br><small class="controls__note">The rule's Content contains &gt; Sensitive information types condition chooses the SITs. The reference example sets $loc to the Microsoft 365 Copilot location and does not name Cowork. In the UI, pick users and groups to include or exclude.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPCompliancePolicy -Name &quot;&lt;policy name&gt;&quot; -Locations $loc -EnforcementPlanes @(&quot;CopilotExperiences&quot;)</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for DLP checks on files in Cowork prompts</strong><br><small>Tenant</small><br><small class="controls__note">The roadmap says existing Copilot DLP policy setup is reused.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Searching audit records of Cowork activity, including file uploads</strong><br><small>Tenant</small><br><small class="controls__note">Requires the Audit Logs or View-Only Audit Logs role. Run the cmdlet in Exchange Online PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog</code> <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -191,11 +201,5 @@ impact: Medium. Cowork users in tenants with Copilot DLP policies notice when a 
 <!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: which the web-search part of this change relies on today / applicability: The planned web-search protection for sensitive files relies on today's E5-gated Performing Web Searches action. | Found: Searched: Cowork DLP files sensitive information types Performing Web Searches action; opened Copilot DLP licensing and conditions/actions and read the roadmap. None maps the planned file checks to that specific action. | Fix: Delete ', which the web-search part of this change relies on today'. End the sentence after 'Performing Web Searches action'. The existing action's documented E5 requirement can remain as background, without asserting that this is the action or licence required by the planned file protection.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: definition of SITs / behaviour: Sensitive information types are patterns used to recognise sensitive data such as card or passport numbers. | Found: Sensitive information types (SITs) are pattern-based classifiers. They detect sensitive information like social security, credit card, or bank account numbers | Fix: Add https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about to sources for the pattern-based classifier definition; the cited Copilot DLP page already supplies passport-number examples. | Source: https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about
-- [supported, minor] Why it matters: same numbers typed into the prompt would be blocked / behaviour: SIT rules can already block Cowork from responding to sensitive typed prompt text. | Found: This feature is in preview and is rolling out to all tenants with access to Microsoft 365 Copilot and Copilot Chat. Check whether rollout has reached your tenant. Cowork supports this feature | Fix: Qualify the comparison in Why it matters as 'even where the same numbers typed into the prompt would be blocked by the prompt-text protection, which Learn marks as preview and rolling out; check availability in the tenant.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost / licensing: The licensing model is unknown because the plan entitlement for SIT checks on files in Cowork prompts has not yet been published. | Found: Searched: "Cowork" "files" "DLP" "license"; opened Copilot DLP licensing, Purview service description, Purview billing models and Cowork Get started. None assigns a plan specifically to the planned file-SIT checks. | Fix: Set licensing.model to "per-user" and add to licensing.notes: "Purview's general billing model for Microsoft 365 assets is per-user; the exact plan entitlement for SIT checks on files in Cowork prompts is not yet published." Cite https://learn.microsoft.com/purview/purview-billing-models, which states that the per-user model enables Purview protections for Microsoft 365 assets. Retain the narrower feature-specific licensing question.
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The Purview path Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the policy location used to scope its users. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. ... Select the **Custom** template, then **Custom policy**. ... select the ... location and choose the users and groups to include or exclude | Fix: The path reaches the correct location but stops before choosing the users. Retain the path and append to controls[0].note: "At this location, choose the users and groups to include or exclude." The full route is Microsoft Purview portal > Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > users and groups to include or exclude. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The governance checklist's simulation-mode and Activity explorer controls are represented in the controls table. | Found: Checklist: 'test changes with policy simulation mode' and 'Review matches in Activity explorer (AI activities tab)'. Table: policy user scope, a separate file-checking switch, and Audit search; no simulation-mode or Activity explorer row. | Fix: The simulation-mode and Activity explorer checklist steps have no corresponding control row. Without adding rows, remove ', and test changes with policy simulation mode, which Learn lists as available for Cowork' from Before rollout, and replace the After rollout monitoring bullet with 'Review matches in the audit log for files blocked in Cowork prompts.'
+- [contradicted, blocker] Why it matters: second paragraph / applicability: Tenants with no Copilot DLP policy have no file protection at all. | Found: AI apps that Microsoft Purview support use existing controls to ensure that data stored in your tenant is never returned to the user or used by a large language model (LLM) if the user doesn't have access to that data. | Fix: Replace 'and expect no file protection at all in tenants with no Copilot DLP policy' with 'and do not assume the planned Copilot DLP file checks protect users outside the scope of a Copilot DLP policy'. This narrows the warning to this feature without denying the existing access and encryption protections documented at https://learn.microsoft.com/purview/ai-copilot-cowork. | Source: https://learn.microsoft.com/purview/ai-copilot-cowork
 -->

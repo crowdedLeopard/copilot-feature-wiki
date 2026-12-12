@@ -1,0 +1,572 @@
+{
+  "slug": "microsoft-teams-automatic-installation-and-update-of-network-device-interface-ndi-in-teams",
+  "roadmapId": 532724,
+  "title": "Microsoft Teams on Mac: automatic installation and updates of NDI for broadcast production",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "2 blocking findings (claims 36, 37)"
+    ]
+  },
+  "counts": {
+    "claims": 42,
+    "confirmed": 40,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 2,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "The roadmap facts, broadcast-production admin path and PowerShell command are supported. The briefing nevertheless treats the Mac installer as admin-opt-in and says it acts only when an enabled user uses production capabilities, while acknowledging that Microsoft has not described its installation scope or trigger. The broadcast policy controls NDI use; the evidence does not establish that it controls automatic installation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Teams on Mac supports automatic installation of NDI.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This update now enables users to install and update the Network Device Interface (NDI) automatically in Microsoft Teams on MAC devices without any manual process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "Teams on Mac supports automatic updates of NDI.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This update now enables users to install and update the Network Device Interface (NDI) automatically in Microsoft Teams on MAC devices without any manual process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Mac producers no longer need to install NDI manually.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This update now enables users to install and update the Network Device Interface (NDI) automatically in Microsoft Teams on MAC devices without any manual process.",
+      "severity": "minor",
+      "fix": "Keep the roadmap claim, but add: 'The Microsoft Support article still describes selecting Download Link to install NDI binaries and repeating setup after every Teams update; it does not distinguish the launched Mac change.' Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3."
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The change allows organisations to broadcast Teams audio and video streams to a user's local network.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This allows organizations to broadcast audio and video streams from Teams instances to a user's local network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Mac as the platform for this item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-03T00:00:03.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-03T00:00:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "NDI stands for Network Device Interface.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Network Device Interface (NDI)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "NDI is a widely adopted industry standard for live broadcast production.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "This technology is a widely adopted industry standard for producing live content for streams, with significant awareness and adoption in the professional broadcast world.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "NDI enables connectivity over a local intranet, including on a local machine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "Instead, NDI® technology enables connectivity over a local intranet, including on a local machine.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Teams NDI output makes meeting audio and video available to production tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "NDI-Out allows for the audio and video of a meeting to be utilized by video production tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The broadcast-production toggle is at Teams admin center > Meetings > Meeting policies > policy > Audio & video > Broadcast production with NDI and SDI hardware.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "go to Meetings > Meeting policies. Select an existing policy or create a new one. Go to the Audio & video section. Turn the Broadcast production with NDI and SDI hardware toggle On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; Governance controls table; Governance controls",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell can enable NDI through Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowNDIStreaming $true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Module: MicrosoftTeams PowerShell module. [-AllowNDIStreaming <Boolean>] This parameter enables the use of NDI technology to capture and deliver broadcast-quality audio and video over your network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].governs; What's changing; Why it matters; Scope: Users; Governance controls",
+      "type": "applicability",
+      "claim": "An enabled broadcast-production meeting policy allows a user to use NDI and SDI; the policy continues to govern broadcast use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "To turn on NDI® and SDI broadcast features for a user, you can use the Teams admin center or PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; summary; What's changing; rationale: risk",
+      "type": "default",
+      "claim": "Broadcast production with NDI and SDI hardware is Off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "| Broadcast production with NDI and SDI hardware | Off | Use NDI or SDI technology to capture and deliver broadcast-quality audio and video over your network. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft advises against enabling the broadcast-production policy as a global setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "As an admin, you can allow your users to use NDI® and SDI for broadcast production in their meetings. For the most secure solution, don't turn on this policy as a global setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope: Users; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "Users with an enabled policy must turn on Production capabilities at Settings > App Permissions in their client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "Users with an enabled Broadcast production with NDI and SDI hardware policy must turn on Production capabilities from Settings > App Permissions in their specific client.",
+      "severity": "minor",
+      "fix": "Keep the Learn path, but add: 'Microsoft Support calls the NDI toggle Production tools, whereas Learn calls it Production capabilities.' Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3."
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope: Platforms",
+      "type": "date",
+      "claim": "The Teams admin release notes recorded automatic NDI installation and updates for Windows on February 27, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "February 27, 2025. Automatic installation and update of NDI in Teams (Windows only): This update allows users to automatically install and update NDI in Microsoft Teams without any manual steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "That February 2025 release-note entry said automatic NDI installation was then available only on Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "Automatic installation and update of NDI in Teams (Windows only): This update allows users to automatically install and update NDI in Microsoft Teams without any manual steps. It's currently available only on Windows devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the Mac automatic-installation version.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Mac NDI automatic installation update disable installer policy download component; opened use-ndi-in-meetings, teams-admin, teams-client-update and teams-client-mac-install-prerequisites. No Mac NDI installation instructions found; teams-admin has the Windows-only entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1]; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "No separate UI or API switch for automatic NDI installation and updates on Mac is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams NDI automatic installation Mac disable NDI installer setting; opened use-ndi-in-meetings, Set-CsTeamsMeetingPolicy, teams-admin, teams-client-update and Mac prerequisites. Found the broadcast-use toggle and AllowNDIStreaming, not a Mac installer switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described the download source for the automatically installed NDI component on Mac.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Teams NDI installation macOS download source Production capabilities policy; opened use-ndi-in-meetings, teams-admin, teams-client-update, Mac prerequisites and Microsoft Support's NDI article. No source endpoint for the automatic Mac NDI download found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the automatic Mac NDI installation occurs for users without an enabled broadcast-production policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams NDI Mac automatic installation users without AllowNDIStreaming policy Production capabilities download source; opened use-ndi-in-meetings, teams-admin, teams-client-update and Mac prerequisites. Found requirements for NDI use, not automatic Mac installation scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The included licensing model rests on Teams being licensed through qualifying Microsoft 365 offerings or a standalone Teams SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Teams service description lists Meetings in every Business, Enterprise, GCC, GCC High, DoD and Education plan column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education | ... | Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The NDI broadcast-production admin page names no licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams NDI Mac broadcast production licence pricing meter charge; Teams NDI broadcast production license premium pricing. Read use-ndi-in-meetings and Teams service description; reviewed Premium licensing search excerpts. No NDI-specific entitlement, charge or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Configures it",
+      "type": "role",
+      "claim": "A Teams Administrator can configure meeting policies in the Teams admin center and associated PowerShell controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Teams Administrator ... Everything in the Microsoft Teams admin center and associated PowerShell controls, including: Manage meetings, including meeting policies, configurations, and conference bridges.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/using-admin-roles to sources to support the Teams administrator role."
+    },
+    {
+      "n": 35,
+      "where": "Scope: Locales",
+      "type": "availability",
+      "claim": "Microsoft states that NDI and SDI technology is supported in all locales.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "NDI® and SDI technology is supported in all locales.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The automatic NDI installation and update change on Mac is admin-opt-in.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams NDI Mac automatic installation users without AllowNDIStreaming policy Production capabilities download source; read roadmap, use-ndi-in-meetings, teams-admin and teams-client-update. The enabled policy gates broadcast use; no text gates automatic Mac installation on admin opt-in.",
+      "severity": "blocker",
+      "fix": "Set defaultState to 'unknown' for the installer change and add: 'Microsoft has not stated what triggers automatic NDI installation on Mac or whether it installs for users without the broadcast-production policy. The existing policy is Off by default and governs broadcast use, not a documented installer setting.'"
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "The feature acts only when a user with the policy uses production capabilities.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams NDI Mac automatic installation users without AllowNDIStreaming policy Production capabilities download source. Read roadmap, use-ndi-in-meetings and teams-client-update. No Mac installation trigger is stated; the briefing itself says installation scope is not described.",
+      "severity": "blocker",
+      "fix": "Replace the Autonomy & actions sentence with: 'Microsoft has not stated what triggers automatic NDI installation on Mac; broadcast use requires an enabled policy and Production capabilities.' Do not present the broadcast-use requirements as the installer's execution trigger."
+    },
+    {
+      "n": 38,
+      "where": "licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to NDI or its automatic installation on Mac is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams NDI Mac broadcast production licence pricing meter charge; Teams NDI broadcast production license premium pricing. Read the NDI admin page and Teams service description; reviewed Premium licensing excerpts. Found Teams licensing, not an NDI-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no charge specific to NDI or its automatic installation on Mac.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams NDI Mac broadcast production licence pricing meter charge; Teams NDI broadcast production license premium pricing. Read use-ndi-in-meetings and Teams service description; reviewed search results. No NDI-specific charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams NDI Mac broadcast production licence pricing meter charge. Read use-ndi-in-meetings and Teams service description; reviewed results, including unrelated interoperability and PlayFab meters. No meter for Teams NDI or its automatic Mac installation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "The NDI admin page names -ContentSharingInExternalMeetings in its PowerShell explanation but uses -AllowNDIStreaming in its script.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "You can use the -ContentSharingInExternalMeetings parameter in the CsTeamsMeetingPolicy cmdlet to enable broadcast production for your users. ... Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowNDIStreaming $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Meeting policies are assigned to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-overview",
+      "quote": "You can assign a policy directly to users, either individually or at scale through a batch assignment (if supported for the policy type), or to a group that the users are members of (if supported for the policy type).",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/meeting-policies-overview to sources to support meeting-policy assignments."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T06:04:22.423Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-client-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=532724",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can use NDI and SDI broadcast production in meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Audio & video",
+          "Broadcast production with NDI and SDI hardware"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can use NDI and SDI broadcast production in meetings",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

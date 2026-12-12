@@ -87,15 +87,17 @@ changes:
     note: "Corrected the target date to January CY2027 to match the roadmap record, and cited the separate Work IQ: Human in the loop roadmap item as a source."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-12"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0

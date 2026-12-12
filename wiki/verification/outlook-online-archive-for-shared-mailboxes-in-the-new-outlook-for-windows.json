@@ -1,0 +1,735 @@
+{
+  "slug": "outlook-online-archive-for-shared-mailboxes-in-the-new-outlook-for-windows",
+  "roadmapId": 473439,
+  "title": "Outlook: online archive for shared mailboxes in the folder pane of new Outlook for Windows",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "2 blocking findings (claims 16, 29)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 48,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "Hold: the classic Outlook automapping statement omits Microsoft's explicit exception for permissions granted through security groups. The cost rationale also promises no new charge without a stating source; the narrower statement that no view-specific charge is published is supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "New Outlook for Windows displays shared mailbox online archives in the folder pane alongside other accounts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Online archive mailboxes will appear in the folder pane alongside other accounts, making it easier to access archived content for shared mailboxes. #newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is September CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The platform is Desktop, specifically new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Outlook: Online archive for shared mailboxes in the new Outlook for Windows\"; \"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Learn now calls new Outlook for Windows Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "using Outlook for Windows (formerly known as the new Outlook for Windows)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing",
+      "type": "absence",
+      "claim": "Neither the roadmap nor the feature's release note describes an administrator activation step.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"shared mailbox\" \"archive\" \"automatically\" \"enabled\"'; read roadmap 473439 and release-notes-outlook-new-targeted, including September 5, 2025. Neither feature entry specifies an admin activation step.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "An online archive is an archive mailbox that stores older items from the primary mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "When you enable the archive mailbox, items in the user's mailbox that are older than the archiving policy assigned to the mailbox will be moved to the new archive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The default archive policy moves items to the archive two years after delivery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "The default archive policy assigned to users' mailboxes moves items to the archive mailbox two years after the date the item is delivered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Targeted Release notes list access to shared mailbox online archives on September 5, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "September 5, 2025\nVersion: 20250829003.06\nOnline archive for shared mailboxes: Access online archive for shared mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "That release-note entry has version 20250829003.06.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "September 5, 2025\nVersion: 20250829003.06",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters; Risk assessment; Scope; controls[0].governs; rationale: risk",
+      "type": "applicability",
+      "claim": "Full Access is required for a delegate to access an archive mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/profiles-and-accounts/archive-mailbox-not-visible",
+      "quote": "Full Access permission is required for a delegate to access an archive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters: classic Outlook automapping",
+      "type": "behaviour",
+      "claim": "In classic Outlook, delegates with Full Access have the primary and archive mailboxes automatically mapped.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/profiles-and-accounts/archive-mailbox-not-visible",
+      "quote": "Don't assign Full Access permission on the mailbox through a security group because Outlook won't automap the primary and archive mailboxes to the Outlook profile of each group member.",
+      "severity": "blocker",
+      "fix": "Replace the classic Outlook clause with: 'where delegates granted Full Access individually have the primary and archive mailboxes auto-mapped; Full Access granted through a security group does not automap those mailboxes.'"
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft's troubleshooting article tells administrators to check ArchiveName when an archive is missing in new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/profiles-and-accounts/archive-mailbox-not-visible",
+      "quote": "Archive mailbox doesn't appear in new Outlook for Windows or Outlook on the web\nRun the following PowerShell cmdlet in Exchange Online PowerShell to get the ArchiveName property value:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The documented ArchiveName value is In-Place Archive -<display name of user mailbox>.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/profiles-and-accounts/archive-mailbox-not-visible",
+      "quote": "The ArchiveName property value should be In-Place Archive -<display name of user mailbox>.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Users access shared mailboxes through their own identity and associated permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "Access to the Shared Mailbox requires the user's credentials and associated permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature acts on nothing by itself.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"online archive\" \"shared mailboxes\" \"autonomous\" actions'; read roadmap 473439 and the shared-archive release note. They describe folder-pane access but do not state a guarantee about autonomous actions.",
+      "severity": "major",
+      "fix": "Replace 'No change: the feature displays content and acts on nothing by itself.' with 'The documented change is folder-pane access to the shared mailbox archive.'"
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The archive view is included within the licensed Exchange Online shared mailbox experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "To access a shared mailbox, a user must have an Exchange Online license, but the shared mailbox doesn't require a separate license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing: User licence",
+      "type": "licensing",
+      "claim": "A user needs an Exchange Online licence to access a shared mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "To access a shared mailbox, a user must have an Exchange Online license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing: User licence, read with Shared mailbox licence for archiving",
+      "type": "licensing",
+      "claim": "Shared mailboxes usually do not require a separate licence, subject to the feature exceptions described next.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "Shared mailboxes usually don't require a license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; controls[1].note; rationale: cost",
+      "type": "licensing",
+      "claim": "The Create a shared mailbox page requires Exchange Online Plan 2 for a shared mailbox using in-place archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "An Exchange Online Plan 2 license is required in the following scenarios:\nThe shared mailbox uses in-place archiving.",
+      "severity": "minor",
+      "fix": "Qualify the Plan 2 requirement consistently in the licensing notes, prose, control note and rationale: 'The Create a shared mailbox page specifies Exchange Online Plan 2 for in-place archiving; the Exchange Online limits page also documents Exchange Online Plan 1 with the Exchange Online Archiving add-on for shared mailbox archive storage and auto-expanding archiving.' The limits URL is https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits."
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Shared mailbox licence for archiving",
+      "type": "licensing",
+      "claim": "The Create a shared mailbox page requires Exchange Online Plan 2 above 50 GB of shared mailbox storage in use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "An Exchange Online Plan 2 license is required in the following scenarios:\nThe shared mailbox has more than 50 GB of storage in use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Shared mailbox licence for archiving",
+      "type": "licensing",
+      "claim": "The Create a shared mailbox page requires Exchange Online Plan 2 for litigation hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+      "quote": "An Exchange Online Plan 2 license is required in the following scenarios:\nThe shared mailbox is placed in litigation hold.",
+      "severity": "minor",
+      "fix": "Remove ', or is on litigation hold' from the Plan 2-only list. The cited Exchange Online limits page also permits Exchange Online Plan 1 with the Exchange Online Archiving add-on for litigation hold."
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Exchange Online Plan 1 with the Exchange Online Archiving add-on permits auto-expanding archiving for shared mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "If Exchange Online Plan 1 license with an Exchange Online Archiving add-on license is assigned, this condition lets you enable auto-expanding archiving for additional archive storage capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence, meter or charge specific to this folder-pane view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"shared mailboxes\" \"online archive\" \"license\" \"charge\"', '\"online archive\" \"shared mailboxes\" \"no additional\"'; read Outlook Targeted Release notes, Create a shared mailbox and Exchange Online limits. No view-specific entitlement or meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "rationale: cost",
+      "type": "cost",
+      "claim": "Nothing new is charged for the view itself.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"online archive\" \"shared mailboxes\" \"no additional\"', '\"new Outlook\" \"shared mailboxes\" \"online archive\" \"license\" \"charge\"'; read release notes and shared mailbox licensing pages. None states that this view has no additional charge.",
+      "severity": "blocker",
+      "fix": "Replace 'Nothing new is charged for the view itself' with 'Microsoft has not published a charge specific to this view'."
+    },
+    {
+      "n": 30,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Full Access is assigned in EAC at Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access) > Edit > Add members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Click Mailbox Delegation and configure one or more of the following permissions:\nRead and manage (Full Access)\nTo assign permissions to delegates, click Edit under the appropriate permission, and then click Add members.",
+      "severity": "minor",
+      "fix": "Add the qualification: 'The Create a shared mailbox article gives a different route: Recipients > Mailboxes > shared mailbox > Edit > Mailbox permissions > Manage mailbox delegation > Add.' That article is already cited at https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox."
+    },
+    {
+      "n": 31,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All grants Full Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All [-AutoMapping $false]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "Remove-MailboxPermission uses the same basic syntax to withdraw Full Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Remove-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The Add-MailboxPermission -AutoMapping $false option prevents automatic opening in Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "This example assigns Esther Valle the Full Access permission to the organization's default discovery search mailbox, and prevents the mailbox from automatically opening in Esther Valle's Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "EAC enables an archive at Recipients > Mailboxes > mailbox > Others > Mailbox archive > Manage mailbox archive > Mailbox archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "In the flyout pane, select Others, and under Mailbox archive, select Manage mailbox archive:\nOn the Manage mailbox archive pane, turn on Mailbox archive, and then Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Enable-Mailbox -Identity <username> -Archive enables the archive mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "Run the following command to enable the archive mailbox for a single user.\nEnable-Mailbox -Identity <username> -Archive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Roles; controls[1].note",
+      "type": "role",
+      "claim": "Enabling or disabling archive mailboxes requires the Mail Recipients role in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "You must be assigned the Mail Recipients role in Exchange Online to enable or disable archive mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Mail Recipients is assigned by default to Recipient Management and Organization Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "By default, this role is assigned to the Recipient Management and Organization Management role groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The contents of a disabled archive are permanently deleted after 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "After 30 days, the contents of the original archive mailbox are permanently deleted and can't be recovered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false disables new Outlook access through the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "To enable or disable access to mailboxes in Outlook for Windows in Outlook on the web mailbox policies, use the following syntax:\nSet-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].ui",
+      "type": "absence",
+      "claim": "No admin UI for OneWinNativeOutlookEnabled is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"OneWinNativeOutlookEnabled\" \"admin center\" \"setting\"'; read Enable or disable access to Outlook for Windows and Configure shared mailboxes in new Outlook. The documented control is PowerShell; no UI route for this parameter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support; Scope; controls[2]; Governance controls",
+      "type": "applicability",
+      "claim": "Access to shared mailboxes and public folders in new Outlook is governed by Outlook on the web mailbox policies, not CAS mailbox settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "Access to shared mailboxes and public folders in Outlook for Windows is controlled by Outlook on the web mailbox policy settings, not CAS mailbox settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A shared mailbox's policy setting OneWinNativeOutlookEnabled $false prevents access in new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "The value False for the OneWinNativeOutlookEnabled property means access is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note",
+      "type": "default",
+      "claim": "OneWinNativeOutlookEnabled defaults to blank ($null), equivalent to $true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "The default value for the OneWinNativeOutlookEnabled parameter on both cmdlets is blank ($null), which is equivalent to the value $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].note",
+      "type": "applicability",
+      "claim": "OneWinNativeOutlookEnabled controls access to the mailbox in new Outlook, not just archive visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "The cmdlets determine whether users can open their work or school mailboxes in Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Changing an Outlook on the web mailbox policy affects all mailboxes to which it is applied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "The value you specify in the Outlook on the web mailbox policy affects all current and future mailboxes that have the policy applied to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft's shared mailbox configuration guide shows creating a custom policy and applying it to the shared mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/administration/configure-shared-mailboxes-new-outlook",
+      "quote": "If only a subset of users within your organization use new Outlook and shared mailboxes, you need to create a custom OWAMailboxPolicy.\nApply the new OWAMailboxPolicy on the shared mailbox:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No documented setting is specifically described as hiding only a shared mailbox archive in new Outlook while retaining mailbox access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"ShowOnlineArchiveEnabled\" \"new Outlook\" hide archive'; read Set-OwaMailboxPolicy search excerpt and Map Classic Outlook Policies to New Outlook. The mapping says 'Configures mailbox archive settings', but does not state shared-archive-only hiding behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls; Open questions",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy lists a Boolean ShowOnlineArchiveEnabled parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "### -ShowOnlineArchiveEnabled\n#### Parameter properties\n| Type: | Boolean |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Set-OwaMailboxPolicy reference gives no behavioral description for ShowOnlineArchiveEnabled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"ShowOnlineArchiveEnabled\" \"new Outlook\" hide archive'; read the Set-OwaMailboxPolicy search excerpt for -ShowOnlineArchiveEnabled. Its parameter heading proceeds directly to properties and parameter sets without a behavioral description.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist's ArchiveName configuration check has a corresponding control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "After rollout: 'Fix archives that do not appear by checking and correcting the ArchiveName value'; the controls table covers only Full Access, archive enablement and OneWinNativeOutlookEnabled.",
+      "severity": "minor",
+      "fix": "Remove the 'After rollout' bullet directing readers to check and correct ArchiveName; its setting has no row in the controls table. Replace the 'At rollout' missing-archive bullet with 'Route reports of a missing archive to the helpdesk using Microsoft's troubleshooting article.'"
+    },
+    {
+      "n": 51,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The folder-pane change reaches its intended users automatically rather than requiring a feature-specific administrator opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "Features in these notes roll out to all versions automatically.\nOnline archive for shared mailboxes: Access online archive for shared mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-02-27T23:15:13.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-27T23:15:13\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T06:04:25.848Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=473439",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/outlook/profiles-and-accounts/archive-mailbox-not-visible",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/administration/configure-shared-mailboxes-new-outlook",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who can open the shared mailbox, and so its archive (Full Access)",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Mailbox Delegation",
+          "Read and manage",
+          "Edit",
+          "Add members"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Who can open the shared mailbox, and so its archive (Full Access)",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+        "reachable": true,
+        "token": "Add-MailboxPermission",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a shared mailbox has an archive mailbox",
+        "docs": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Others",
+          "Mailbox archive",
+          "Manage mailbox archive",
+          "Mailbox archive"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a shared mailbox has an archive mailbox",
+        "docs": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+        "reachable": true,
+        "token": "Enable-Mailbox",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether mailboxes under an Outlook on the web mailbox policy, shared mailboxes included, open in new Outlook",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

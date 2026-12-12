@@ -1,0 +1,691 @@
+{
+  "slug": "outlook-run-rule-over-a-specific-folder",
+  "roadmapId": 523215,
+  "title": "Outlook: run an existing inbox rule over a chosen folder in new Outlook for Windows and Outlook on the web",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "1 blocking finding (claim 37)"
+    ]
+  },
+  "counts": {
+    "claims": 47,
+    "confirmed": 45,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: the forwarding caveat understates Microsoft's documented coverage of Inbox-rule forwarding. The licensing summary also omits the supported use of Business Basic secondary accounts when another account licenses the desktop app.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; summary; Why it matters; Autonomy & actions; governance; rationales",
+      "type": "record",
+      "claim": "Users manually apply an existing inbox rule to a chosen folder rather than only to incoming mail in the Inbox.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Run Rule on Specific Folder enables users to manually apply an existing rule to a chosen folder instead of running it only on incoming mail in Inbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "The roadmap identifies this as an Outlook feature and tags it for new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Outlook: Run rule over a specific folder\"; \"products\": [\"Outlook\"]; #newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; title; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "The feature covers Desktop and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-02-27T23:15:13.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-27T23:15:13\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Microsoft lists the feature under January 9, 2026 in the new Outlook release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## January 9, 2026\nRun your Outlook rules in any folder for faster, smarter cleanup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; governance",
+      "type": "behaviour",
+      "claim": "Users can apply rules to Sent Items, Archive and custom folders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Apply rules to Sent Items, Archive, or custom folders and watch real-time progress as Outlook organizes everything.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: release-note quotation",
+      "type": "behaviour",
+      "claim": "Outlook shows real-time progress while applying rules to a folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Apply rules to Sent Items, Archive, or custom folders and watch real-time progress as Outlook organizes everything.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Features in the new Outlook release notes roll out automatically to all versions without an administrator enabling this option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Features in these notes roll out to all versions automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters; Autonomy & actions; rationale: impact",
+      "type": "default",
+      "claim": "The folder-run capability is user-opt-in: a user starts the run.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Run Rule on Specific Folder enables users to manually apply an existing rule to a chosen folder",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[2]; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No separate UI or automation switch for running an existing rule over a chosen folder is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook run rule folder PowerShell admin switch Set-OwaMailboxPolicy; opened the mailbox-policy configure/create pages and searched Set-OwaMailboxPolicy for RulesEnabled, Folder and run-rule parameters. No separate folder-run switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Beyond the release-note entry, Microsoft Learn does not describe this specific new Outlook feature in detail.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook run rule specific folder documentation; opened release notes. Results described classic Outlook VBA, Graph incoming-message rules and community answers, not additional product documentation for the new Outlook folder-run feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented which rule actions the new folder-run feature executes on stored mail.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook run rule specific folder documentation; Outlook run rule specific folder admin disable RulesEnabled actions undo forwarding license price. Opened release notes and messageRuleActions; neither specifies this feature's action compatibility.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Whether a folder-rule run can be undone is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"run\" \"folder\" \"rule\" \"undo\"; \"new Outlook\" \"run\" \"rules\" \"undo\". Opened release notes; their folder-rule entry describes real-time progress but no undo facility.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The published feature description describes no new sign-in or permission requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"run\" \"rule\" \"permissions\"; read the roadmap description and new Outlook release notes. They describe applying an existing rule, without a new sign-in or permission requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Inbox rules can move messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0",
+      "quote": "moveToFolder | String | The ID of the folder that a message will be moved to.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0 to sources for the general rule-action descriptions; it does not establish which actions the folder-run feature executes."
+    },
+    {
+      "n": 21,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Inbox rules can categorise messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0",
+      "quote": "assignCategories | String collection | A list of categories to be assigned to a message.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0 for the general categorisation action."
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Inbox rules can delete messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0",
+      "quote": "delete | Boolean | Indicates whether a message should be moved to the Deleted Items folder.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0 for the general deletion action."
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The new Outlook release notes document permanently deleting messages as an inbox-rule action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "You can now create inbox rules with more actions, including clearing categories, permanently deleting messages, and managing flags.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].ui; governance: Before rollout",
+      "type": "admin-path",
+      "claim": "The Inbox Rules control is reached through Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "In the EAC, go to Roles > Outlook web app policies. ... Features: Select Manage features. ... Information management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].api; Why it matters; Autonomy & actions; Governance controls",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false disables users' ability to view, create or modify server-side rules in Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The RulesEnabled parameter specifies whether a user can view, create, or modify server-side rules in Outlook on the web. ... $false: Users can't view, create, or modify server-side rules in Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "The effect of RulesEnabled on manually running an already existing rule over a folder is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"RulesEnabled\" \"run\"; new Outlook run rule folder PowerShell admin switch Set-OwaMailboxPolicy. Read RulesEnabled and the mailbox-policy feature list: they describe viewing, creating and editing rules, not executing an existing rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui; governance: After rollout",
+      "type": "admin-path",
+      "claim": "A mailbox's policy is assigned through Exchange admin center > Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "go to Recipients > Mailboxes. ... select Manage email apps settings under Email apps & mobile devices section. ... In the Outlook web app mailbox policy box, start typing the name of the policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].api; controls[1].note; governance: After rollout",
+      "type": "command",
+      "claim": "Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\" assigns a mailbox policy to an individual mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "Individual mailboxes: Use the following syntax:\nSet-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].governs; controls[1].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Assigned mailbox policies govern the Outlook on the web and new Outlook for Windows experience, including whether users can create and edit Inbox Rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The default Outlook on the web mailbox policy in Exchange Online is named OwaMailboxPolicy-Default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "In Exchange Online, the default Outlook on the web mailbox policy is named OwaMailboxPolicy-Default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Changing or assigning mailbox policies requires the permissions referenced under Outlook on the web mailbox policies in Feature permissions in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "You need to be assigned permissions before you can perform this procedure or procedures. For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The Defender portal path through Email & collaboration, Policies & rules, Threat policies, Policies, Anti-spam and an outbound policy's Edit action reaches Forwarding rules and Automatic forwarding rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "go to Email & collaboration > Policies & rules > Threat policies > Anti-spam in the Policies section. ... Select Edit in each section ... Forwarding rules section ... Automatic forwarding rules dropdown list",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Set-HostedOutboundSpamFilterPolicy -Identity <policy> -AutoForwardingMode Off disables automatic external email forwarding for the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps",
+      "quote": "Off: Automatic external email forwarding is disabled by the policy and results in a non-delivery report (also known as an NDR or bounce message) to the sender.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].governs; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "An outbound spam policy with automatic forwarding disabled disables Inbox rules that redirect messages to external addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "Disabling automatic forwarding disables any Inbox rules or mailbox forwarding (also known as SMTP forwarding) that redirects messages to external addresses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].note; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Outbound spam policies do not affect forwarding between internal users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "Outbound spam policies don't affect the forwarding of messages between internal users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises explicitly choosing On or Off rather than Automatic - System-controlled because its behaviour can differ by organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "Because the behavior can differ by organization, configure On - Forwarding is enabled or Off - Forwarding is disabled instead of Automatic - System-controlled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the external-forwarding control covers forwarding produced by running an existing Inbox rule over a folder.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "Disabling automatic forwarding disables any Inbox rules or mailbox forwarding (also known as SMTP forwarding) that redirects messages to external addresses.",
+      "severity": "blocker",
+      "fix": "Replace the applicability caveat in controls[3].note and Governance controls with: 'Microsoft states that disabling automatic forwarding disables any Inbox rules that redirect messages to external addresses. Which actions the folder-run feature executes is not yet documented.' Remove the Open questions bullet asking whether the outbound policy stops such forwarding. Keep the separate question about which actions execute; the documented general coverage does not establish that the folder-run feature executes a forwarding action."
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is an included Outlook option governed by Outlook's product licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Licences",
+      "type": "licensing",
+      "claim": "Using Outlook for Windows with an organisational Microsoft 365 address requires a plan that licenses the desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Scope: Licences; Cost and licensing",
+      "type": "licensing",
+      "claim": "Business Basic provides access through Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "The Business Basic plan provides access to productivity tools through the web and mobile versions of Outlook and Microsoft 365.",
+      "severity": "minor",
+      "fix": "Replace 'web-only plans such as Business Basic use Outlook on the web' in licensing.notes and Scope with: 'Business Basic includes web and mobile Outlook; Business Basic or E1 accounts can also be added as secondary accounts in new Outlook when another signed-in account has a qualifying desktop-app licence.' Add that same qualification after the Business Basic sentence in Cost and licensing. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options."
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Frontline licence holders must use web and mobile Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No. ... Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to running a rule over a folder is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook rules feature licensing pricing meter; \"Outlook\" \"run rule\" \"license\". Opened Understand licensing in new Outlook for Windows and the release notes; neither names a feature-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to running a rule over a folder is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook rules feature licensing pricing meter. Opened Understand licensing in new Outlook for Windows and the release notes; neither publishes a price for running a rule over a folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to running a rule over a folder is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook rules feature licensing pricing meter. Opened Understand licensing in new Outlook for Windows and the release notes; neither names a folder-rule consumption meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The new Outlook release notes say Outlook for Windows (new) is currently unavailable in Azure Government.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Outlook for Windows (new) is currently not available in Azure Government. Please check the roadmap for any future announcements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Recover deleted items mailbox-policy setting lets users view and recover items deleted from Deleted Items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Recover deleted items: If set to Enabled, users can view items that have been deleted from the Deleted Items folder and choose whether to recover them to the Deleted Items folder or to delete them permanently",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist directs readers to review Recover deleted items, but the controls table contains no row for it.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Brief the helpdesk on the Recover deleted items setting in each mailbox policy and what users can restore themselves. The four control rows cover Inbox Rules, policy assignment, the separate folder-run switch and external forwarding.",
+      "severity": "minor",
+      "fix": "Remove the At rollout checklist bullet beginning 'Brief the helpdesk on the Recover deleted items setting': it directs readers to review a control that has no row in the controls table. The factual description in Risk assessment can remain."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T06:04:27.064Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=523215",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "reachable": true,
+        "segments": [
+          "Roles",
+          "Outlook web app policies",
+          "Features",
+          "Manage features",
+          "Information management",
+          "Inbox Rules"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which mailbox policy, and so which feature settings, a mailbox gets",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Email apps & mobile devices",
+          "Manage email apps settings",
+          "Outlook web app mailbox policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which mailbox policy, and so which feature settings, a mailbox gets",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "reachable": true,
+        "token": "Set-CasMailbox",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Automatic forwarding to external recipients by Inbox rules",
+        "docs": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+        "reachable": true,
+        "segments": [
+          "Email & collaboration",
+          "Policies & rules",
+          "Threat policies",
+          "Policies",
+          "Anti-spam",
+          "Edit",
+          "Forwarding rules",
+          "Automatic forwarding rules"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Automatic forwarding to external recipients by Inbox rules",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-HostedOutboundSpamFilterPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

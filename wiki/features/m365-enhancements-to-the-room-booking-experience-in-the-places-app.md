@@ -83,15 +83,17 @@ changes:
     note: "Corrected: space-licence requirements for room autorelease, occupancy reports and desk booking now carry the Teams Premium renewal exception; Quick book sentence and the hierarchy-check checklist step removed."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 74
+  confirmed: 73
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -193,9 +195,9 @@ cost: None. Microsoft's Places licensing FAQ says users can book rooms without a
 impact: Medium. Staff who book meeting rooms through the Places app notice a different flow; booking from the Outlook or Teams calendar is not the subject of this item.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].scope; Governance controls: Row 1 / applicability: EnablePlacesWebApp is tenant-wide because the cmdlet reference supports OID-based scoping only for PlacesFinderEnabled. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: Append to the Row 1 bullet: "The 'How to turn off Microsoft Places' guide also describes turning off EnablePlacesWebApp for specific users, which conflicts with the cmdlet reference's scoping restriction." Add https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places to sources; its specific-users section says to turn off EnablePlacesWebApp and EnableBuildings for specific users. | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist directs administrators to configure room hierarchy membership, but no controls-table row covers that operation. | Found: Track tickets about rooms missing from the Places app and add those rooms to the Places hierarchy. ... The controls available are access to the Places app as a whole and per-room booking rules. | Fix: Replace the After rollout bullet with: "Track tickets about rooms missing from the Places app." This removes the configuration instruction that has no corresponding controls-table row without adding a control.
+- [supported, minor] controls[0].scope; Governance controls: Row 1 / applicability: EnablePlacesWebApp is tenant-wide because the cmdlet reference supports OID-based scoping only for PlacesFinderEnabled. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: Append to the Row 1 bullet: "The 'How to turn off Microsoft Places' guide also says to turn off EnablePlacesWebApp and EnableBuildings for specific users, which conflicts with the cmdlet reference's scoping restriction." Add https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places to sources. Its specific-users section states: "Follow the instructions in Set-PlacesSettings to turn off EnablePlacesWebApp and EnableBuildings for specific users." | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist directs administrators to add rooms to the Places hierarchy without a controls-table row for that operation. | Found: Track tickets about rooms missing from the Places app and add those rooms to the Places hierarchy. ... The controls available are access to the Places app as a whole and per-room booking rules. | Fix: Replace the After rollout bullet with: "Track tickets about rooms missing from the Places app." This removes the configuration instruction with no corresponding controls-table row.
 -->

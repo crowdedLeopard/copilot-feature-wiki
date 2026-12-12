@@ -2,39 +2,33 @@
   "slug": "microsoft-teams-new-workflows-app-experience-in-teams-and-sharepoint",
   "roadmapId": 491632,
   "title": "Microsoft Teams: redesigned Workflows app for building automations in Teams, with SharePoint lists and libraries to follow",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-12",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-12",
-    "reasons": [
-      "4 blocking findings (claims 21, 39, 45, 52)"
-    ]
-  },
+  "hold": null,
   "counts": {
     "claims": 58,
-    "confirmed": 53,
+    "confirmed": 58,
     "unconfirmed": 0,
-    "contradicted": 5,
-    "blocker": 4,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 1
   },
-  "summary": "Hold: the data-policy command creates a policy but does not set the connector classifications the row promises. The licensing guidance omits Power Apps context restrictions, and the page overstates which connections flows run on and which roles can manage data policies.",
+  "summary": "The briefing passes: the roadmap facts, licensing statements and six control surfaces are supported. Add the Microsoft Learn ownership reference to support the statement that a flow's creator becomes its owner.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; rationale: impact",
+      "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "The redesigned Workflows app is intended to let everyday Teams and SharePoint users create automations in three steps or less.",
+      "claim": "The redesign aims to let everyday Teams and SharePoint users create automations in three steps or less.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The new Workflows app is to provide an experience that is both simpler and faster to enable everyday Teams and SharePoint users to create automations in three steps or less.",
@@ -56,7 +50,7 @@
       "n": 3,
       "where": "title; summary; What's changing; Risk assessment; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap says the experience is coming to SharePoint lists and libraries soon.",
+      "claim": "The roadmap says the experience is coming to SharePoint lists and libraries.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Fully launched in Teams and coming to SharePoint lists and libraries soon.",
@@ -76,6 +70,17 @@
     },
     {
       "n": 5,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview date is September CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is February CY2026.",
@@ -86,21 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is September CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"September CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phases listed are General Availability and Targeted Release.",
+      "claim": "The record lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -109,20 +103,9 @@
     },
     {
       "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The platforms listed are Desktop and Mac.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap cloud is Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -130,18 +113,62 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Scope; Open questions",
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap record gives no separate SharePoint release date.",
+      "claim": "The record lists Desktop and Mac.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Fully launched in Teams and coming to SharePoint lists and libraries soon.",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft Teams and SharePoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"SharePoint\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-03-06T00:00:43.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-06T00:00:43\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The supplied record gives no separate SharePoint release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"; \"Fully launched in Teams and coming to SharePoint lists and libraries soon.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe this redesigned three-step experience, so its description rests on the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Workflows\" \"three steps\"' and '\"Workflows app\" \"new\" \"experience\"'; opened Learn /power-automate/teams/install-teams-app, /teams/teams-app-create and /power-automate/sharepoint-overview. These describe the surrounding product, not this redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Power Automate app in Teams is now called Workflows.",
@@ -152,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: licensing.notes; What's changing; Why it matters; Governance guidance",
+      "n": 15,
+      "where": "summary; front matter: licensing; What's changing; Why it matters; Governance guidance",
       "type": "behaviour",
-      "claim": "Flows created through the Workflows app are Power Automate cloud flows.",
+      "claim": "The Workflows app creates Power Automate cloud flows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "Create a cloud flow from a template in the Workflows app",
@@ -163,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "Flows created in the Workflows app can also be accessed in Power Automate.",
+      "claim": "Flows created in the Teams Workflows app can also be accessed in Power Automate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "You can also access these flows from Power Automate.",
@@ -174,18 +201,18 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 17,
       "where": "summary; What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Flows created in the Workflows app in Teams are located in the organization's default environment.",
+      "claim": "Flows created through the Workflows app in Teams are located in the organisation's default environment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
-      "quote": "When you create flows from within the Workflows app in Microsoft Teams, they're always created in your organization's default environment.",
+      "source": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
+      "quote": "The Workflows app in Microsoft Teams shows flows only from your organization's default environment. Any flow that you create from the Workflows app is located in the default environment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "What's changing; controls[0].note; Governance guidance",
       "type": "applicability",
       "claim": "The Workflows app must be enabled in the Teams admin center for the functionality to work.",
@@ -196,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Makers must authenticate to the connectors a flow uses during setup.",
+      "claim": "Makers authenticate to the connectors a flow uses during setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "You must log in to all connectors so that your flow can run successfully. A green check indicates that you're authenticated.",
@@ -207,65 +234,43 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the redesigned three-step experience itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Workflows\" \"new experience\" Teams replaces existing flows rollout default'; opened learn.microsoft.com/power-automate/teams/install-teams-app and /teams/teams-app-create; these describe the existing app, not the three-step redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
+      "n": 20,
       "where": "front matter: defaultState; What's changing; Why it matters",
       "type": "absence",
-      "claim": "The default state of the redesigned experience and what users see on arrival are not stated.",
+      "claim": "Microsoft has not stated what the redesigned experience does on arrival, so its default state is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Workflows app new experience enabled default replacement existing flows SharePoint'; opened learn.microsoft.com/power-automate/teams/install-teams-app and /teams/teams-app-create; neither states the redesigned experience's arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the redesign replaces the experience for every user.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Workflows\" \"new experience\" Teams replaces existing flows rollout default'; opened learn.microsoft.com/power-automate/teams/install-teams-app and /teams/teams-app-create; no redesign replacement or existing-flow migration statement was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Workflows are owned by individual users rather than by a Teams team or channel.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using",
-      "quote": "Workflows are linked only to specific users (referred to as owners of the workflow) and not to a Teams team or channel.",
+      "quote": "Searched: 'Workflows app Teams redesigned default automatic rollout three steps 491632'; read the roadmap record and Learn /power-automate/teams/install-teams-app and /teams-app-create. They do not specify the redesign's arrival or default state.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Every flow built through the experience runs on its creator's connections.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/power-automate/create-team-flows",
-      "quote": "As an owner, you can specify whether run-only users need to provide their own connections or you can use a connection already defined in the flow.",
-      "severity": "blocker",
-      "fix": "Remove 'and running on their connections' from Why it matters. The cited setup guidance supports makers authenticating connectors, not a guarantee that every execution uses the creator's connections."
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The sources do not state whether the redesign replaces the current experience for every user or changes app availability or existing flows.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Workflows app\" \"new\" \"experience\"' and 'Workflows app Teams redesigned default automatic rollout three steps 491632'; opened Learn /power-automate/teams/install-teams-app and /teams-app-create and read the record. No redesign-specific replacement or migration statement was found.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 22,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "where": "Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Without a data policy, flows can combine connectors rather than being restricted by data-policy connector groupings.",
+      "claim": "A newly created flow is owned by the person who built it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/change-cloud-flow-owner",
+      "quote": "When a flow is created, the creator is automatically set as the flow owner.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/power-automate/change-cloud-flow-owner to sources for the statement that a flow's creator becomes its owner."
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Without a data policy, flows are not restricted by data-policy connector grouping rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "Because no data policy is applied to test environments, apps and flows can use any set of connectors together in these environments.",
@@ -273,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
       "where": "Why it matters; rationale: risk",
       "type": "availability",
-      "claim": "Every employee in the organization has access to the default Power Platform environment.",
+      "claim": "Every employee has access to the default Power Platform environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/guidance/adoption/secure-default-environment",
       "quote": "Every employee in your organization has access to the default Power Platform environment.",
@@ -284,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 25,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Microsoft calls a data policy especially critical for the default environment because all employees have access.",
@@ -295,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Risk assessment; controls[2].governs; Governance controls; rationale: risk",
+      "n": 26,
+      "where": "Risk assessment; Governance guidance; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Data policies govern connector use and combinations for Power Automate flows in the environments covered by the policy.",
+      "claim": "A data policy covering the default environment governs connector use and combinations in the Power Automate flows there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "Facebook and Twitter connectors are altogether blocked from being used in any app or flow in non-test environments such as production or default environments.",
@@ -306,41 +311,19 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[2].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "The data-policy wizard classifies connectors into Business, Non-Business and Blocked groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-      "quote": "After you complete all the connector assignments across the Business/Non-Business/Blocked groups and set the default group for new connectors, select Next.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 27,
-      "where": "Risk assessment: Data exposure",
+      "where": "Risk assessment",
       "type": "absence",
-      "claim": "Microsoft has not described which data the redesigned SharePoint building experience reads.",
+      "claim": "Microsoft has not described the data and connector choices offered by the redesigned SharePoint building experience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Workflows app redesigned three steps 491632 SharePoint connectors data'; opened learn.microsoft.com/power-automate/sharepoint-overview; it describes general SharePoint flows, not the redesigned experience's data access.",
+      "quote": "Searched: 'Workflows app SharePoint lists libraries new experience connectors data availability rollout' and '\"Workflows app\" \"SharePoint\"'; opened Learn /power-automate/sharepoint-overview and /teams/teams-app-create. They do not specify the redesigned SharePoint surface's data or connector choices.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The connector selection offered by the redesigned SharePoint experience has not been described.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Workflows app redesigned three steps 491632 SharePoint connectors data'; opened learn.microsoft.com/power-automate/sharepoint-overview and /teams/teams-app-create; no connector list specific to the redesigned SharePoint experience was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Security & identity",
+      "where": "Risk assessment",
       "type": "behaviour",
       "claim": "Teams performs a token exchange with Power Automate when users access flows from Teams.",
       "status": "supported",
@@ -350,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Differing Conditional Access requirements for Teams and Power Automate cause authentication errors when users view or run flows from Teams.",
+      "n": 29,
+      "where": "Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Different Conditional Access requirements for individually targeted apps cause authentication errors when viewing or running flows from Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "If you target individual applications in your CA policy and the requirements differ, users see an authentication error when they try to view or run flows from Teams.",
@@ -361,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Security & identity",
+      "n": 30,
+      "where": "Risk assessment",
       "type": "behaviour",
-      "claim": "A Conditional Access Terms of Use requirement can break existing flow connections.",
+      "claim": "A Terms of Use requirement can break existing flow connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "Additionally, if your policy includes Terms of Use, existing flow connections can break because the silent token refresh can't present the acceptance page.",
@@ -372,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Microsoft advises targeting Office 365 or All cloud apps for consistent Conditional Access enforcement.",
+      "n": 31,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Microsoft recommends targeting Office 365 or All cloud apps for consistent Conditional Access enforcement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "Target the Office 365 app or All cloud apps in your Conditional Access policy for consistent enforcement.",
@@ -383,21 +366,21 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "If individual applications must be targeted, Microsoft's guidance is to include Microsoft Flow Service alongside Teams with matching requirements.",
+      "n": 32,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "For individually targeted apps, Microsoft advises including Microsoft Flow Service alongside Teams with consistent requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
-      "quote": "If you must target individual apps, ensure Microsoft Flow Service (Application ID: 7df0a125-d3be-4c96-aa54-591f83ff541c) is included alongside Teams with matching requirements.",
+      "quote": "If you must target individual apps, ensure Microsoft Flow Service (Application ID: `7df0a125-d3be-4c96-aa54-591f83ff541c`) is included alongside Teams with matching requirements.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "n": 33,
+      "where": "Risk assessment; Governance controls",
       "type": "behaviour",
-      "claim": "SharePoint performs a token exchange with Power Automate for flows viewed or run from lists and libraries.",
+      "claim": "SharePoint performs a token exchange for flows viewed or run from lists and libraries and requires consistent Conditional Access policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/sharepoint-overview",
       "quote": "SharePoint performs a token exchange with the Power Automate service on behalf of the user. This token exchange requires consistent Conditional Access policies between SharePoint and Power Automate.",
@@ -405,10 +388,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "n": 34,
+      "where": "Risk assessment",
       "type": "behaviour",
-      "claim": "A workflow can become orphaned when its owner leaves and no co-owner remains.",
+      "claim": "Workflows are linked to their owners rather than to a Teams team or channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using",
+      "quote": "Workflows are linked only to specific users (referred to as owners of the workflow) and not to a Teams team or channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "A workflow can become orphaned when it loses its owner and has no co-owner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using",
       "quote": "Workflows can become orphan flows in the absence of an owner if no co-owners assigned.",
@@ -417,9 +411,9 @@
     },
     {
       "n": 36,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "role",
-      "claim": "Administrators can add co-owners to maintain continuity of a workflow.",
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Admins can add co-owners to maintain continuity of a workflow's business process.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using",
       "quote": "To maintain continuity in the business process automated by the flow, admins can add one or more co-owners and grant them full control over the workflow.",
@@ -428,7 +422,7 @@
     },
     {
       "n": 37,
-      "where": "Risk assessment: Change & support",
+      "where": "Risk assessment",
       "type": "behaviour",
       "claim": "The documented existing Workflows app has a Create tab.",
       "status": "supported",
@@ -441,10 +435,10 @@
       "n": 38,
       "where": "front matter: licensing.model and notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "Standard-connector cloud flow creation and execution are included in Microsoft 365 seeded Power Automate rights.",
+      "claim": "The included licensing model rests on Microsoft 365 seeded rights to create and run cloud flows with standard connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
-      "quote": "Microsoft 365 (formerly Office 365) / Dynamics 365 Enterprise / Dynamics 365 Professional / Dynamics 365 Team Member\nThose licenses entitle the user to create and run cloud flows with standard connectors.",
+      "quote": "Microsoft 365 (formerly Office 365) / Dynamics 365 Enterprise / Dynamics 365 Professional / Dynamics 365 Team Member; Those licenses entitle the user to create and run cloud flows with standard connectors.",
       "severity": null,
       "fix": null
     },
@@ -452,15 +446,37 @@
       "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "A standalone Power Apps or Power Automate licence is required for all premium, on-premises and custom connectors, without a Power Apps context qualification.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "However, flows need to run within the context of the app, which refers to using the same data sources for triggers or actions as the app. Consuming standalone Power Automate flows unrelated to the app(s) requires purchase of a Power Automate license.",
-      "severity": "blocker",
-      "fix": "Replace the blanket premium-licence assertion wherever repeated with 'Microsoft 365 seeded licences do not include premium connectors, custom connectors or on-premises gateways.' This is stated in the comparison table at https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license. Do not present a standalone Power Apps licence as sufficient for unrelated cloud flows."
+      "claim": "Microsoft 365 seeded licences do not include premium connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
+      "quote": "| - | Power Apps Premium | Microsoft 365 | Dynamics 365 professional^1^ |; | **Premium connectors** | Included with limitations ^4^ | Not included |",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 seeded licences do not include custom connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
+      "quote": "| - | Power Apps Premium | Microsoft 365 | Dynamics 365 professional^1^ |; | **Custom connectors** | Included with limitations ^4^ | Not included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 seeded licences do not include on-premises gateways.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
+      "quote": "| - | Power Apps Premium | Microsoft 365 | Dynamics 365 professional^1^ |; | **On-premises gateways** | Included with limitations ^4^ | Not included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The Create flows page lists an account with access to Teams as the Workflows app prerequisite.",
@@ -471,43 +487,43 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "No meter specific to the redesigned Workflows experience is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Workflows app redesigned experience licensing price meter'; opened learn.microsoft.com/power-platform/admin/pay-as-you-go-meters and /power-automate-licensing/deep-dive-on-specific-license; no redesign-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "No licensing rule specific to the redesigned experience in Teams or SharePoint is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Workflows app redesigned experience licensing price meter'; opened learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license and /powerapps-flow-licensing-faq; no redesign-specific licence rule found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 43,
-      "where": "Cost and licensing: Not yet published",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No limit specific to the redesigned experience is published.",
+      "claim": "No meter specific to this redesigned experience is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"new Workflows\" \"Teams\" \"SharePoint\" experience three steps default licensing limits'; opened learn.microsoft.com/power-automate/teams/teams-app-create and /sharepoint-overview and reviewed licensing search results; no redesign-specific limit found.",
+      "quote": "Searched: 'Workflows app Teams new experience license pricing meter' and '\"Workflows app\" \"licensing\"'; opened Learn /power-platform/admin/power-automate-licensing/deep-dive-on-specific-license and /power-automate/teams/teams-app-create. No redesign-specific meter was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Scope: Clouds",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licensing rule specific to the redesigned experience is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Workflows app Teams new experience license pricing meter' and '\"Workflows app\" \"licensing\"'; opened Learn /power-platform/admin/power-automate-licensing/deep-dive-on-specific-license and /power-automate/teams/teams-app-create. Found general flow licensing, not a separate redesign entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No limit specific to the new Teams or SharePoint Workflows experience is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Workflows\" \"SharePoint\" \"new experience\" licensing pricing limits default'; opened Learn /power-automate/teams/teams-app-create, /power-automate/sharepoint-overview and /power-platform/admin/power-automate-licensing/deep-dive-on-specific-license. Found no redesign-specific limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope",
       "type": "availability",
-      "claim": "The Workflows app documentation says the app is unavailable in Microsoft 365 Government tenants.",
+      "claim": "The Workflows app page says the app is unavailable in Microsoft 365 Government tenants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
       "quote": "The Workflows app isn't available in Microsoft 365 Government tenants.",
@@ -515,21 +531,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Scope: Roles",
+      "n": 47,
+      "where": "Scope; Governance guidance; controls[2].note",
       "type": "role",
-      "claim": "Environment Admin or Power Platform admin permissions suffice for creating, editing or deleting data policies, without a Dataverse qualification.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-      "quote": "To follow the steps for environment-level policies, you need to have Power Apps Environment Admin permissions. For environments with a Dataverse database, you need to be assigned the System Administrator role instead.",
-      "severity": "blocker",
-      "fix": "Remove the generic Environment Admin assertion and retain the narrower, relevant sentence: 'For the tenant-level data policy recommended here, sign in with the Power Platform Administrator role.' The cited page states this tenant-level requirement explicitly."
-    },
-    {
-      "n": 46,
-      "where": "Scope: Roles; controls[2].note; Governance guidance",
-      "type": "role",
-      "claim": "The tenant-level data-policy procedure requires the Power Platform Administrator role.",
+      "claim": "The tenant-level data policy procedure requires the Power Platform Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "To follow the steps described in this article for tenant-level policies, sign in as a user with the Power Platform Administrator role.",
@@ -537,76 +542,98 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 48,
+      "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls organization-wide app blocking.",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls the app's organisation-wide allowed or blocked state.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps.\nSelect the app on the Manage apps page and select Allow or Block option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes the app's tenant state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\n-IsBlocked\nThe state of the app in the tenant.",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[1].ui; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "The stated Users and groups > Availability > Edit availability > Available to route sets app availability to Everyone, Specific users or groups, or No one.",
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> updates the Teams app's tenant state.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Select the Users and groups tab.\nUnder Select to manage who this app is installed for or available to in your organization, select Availability.\nSelect Edit availability.\nSelect the required option from Available to menu.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id <String> [-IsBlocked <Boolean>]; -IsBlocked: The state of the app in the tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets app availability to Everyone.",
+      "where": "controls[1].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "The printed Teams admin center route through Manage apps, app, Users and groups, Availability and Edit availability reaches Available to.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\nUpdates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Power Platform admin center > Security > Settings > Data and privacy > Data policy > New Policy is the route given for connector classification.",
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets app availability to Everyone.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-      "quote": "In the Data protection and privacy screen, select the Data policy section. Select + New Policy.\nIn the Pre-built connectors page, review the various attributes and settings you can make on the Assign connectors screen.",
-      "severity": "minor",
-      "fix": "Extend the path to 'Security > Settings > Data and privacy > Data policy > New Policy > Pre-built connectors > Assign connectors'. The current path opens the correct wizard but stops before its connector classification page."
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone; Updates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 52,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "New-DlpPolicy -DisplayName <String> -EnvironmentType <String> -Environments <Object> sets which connectors flows may use and combine.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy",
-      "quote": "The New-DlpPolicy cmdlet creates a new DLP policy for the logged in admin's tenant.",
-      "severity": "blocker",
-      "fix": "Replace the call with 'Set-DlpPolicy -PolicyName <String> -UpdatedPolicy <Object>' and docs with https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-dlppolicy. Add to the note: 'UpdatedPolicy supplies the policy definition with the revised connector classifications.' Cite https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk, which documents updating policies to move connectors across Business, Non-business and Blocked groups. The printed New-DlpPolicy call supplies no connector-classification setting."
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Power Platform admin center > Security > Settings > Data and privacy > Data policy > New Policy > Pre-built connectors > Assign connectors reaches connector classification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Select Security in the navigation pane. In the Security pane, under Settings, select Data and privacy. ... select the Data policy section. Select + New Policy. ... In the Pre-built connectors page ... Assign connectors screen.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 53,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-DlpPolicy -PolicyName <String> -UpdatedPolicy <Object> updates a data policy using its policy definition object.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-dlppolicy",
+      "quote": "Updates a policy by using the `UpdatedPolicy DLPPolicyDefinition` object. Set-DlpPolicy -PolicyName <String> -UpdatedPolicy <Object> [-ApiVersion <String>] [<CommonParameters>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Data policies classify connectors into Business, Non-Business and Blocked groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk",
+      "quote": "Create a tenant-level policy that classifies connectors into Business, Non-business, and Blocked groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "UpdatedPolicy is the DLPPolicyDefinition object used to update the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-dlppolicy",
+      "quote": "Updates a policy by using the `UpdatedPolicy DLPPolicyDefinition` object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "The Teams app management rows govern app access in Teams, not the SharePoint lists and libraries experience.",
+      "claim": "The Teams admin center app controls are documented for availability in Teams, not as controls for the SharePoint experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "To make any app or Copilot agent available to your organization in Teams admin center, follow these steps:",
@@ -614,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 57,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Until unified app management migration, Microsoft asks administrators to synchronize blocked-app and organization-wide settings between the two admin centers.",
+      "type": "behaviour",
+      "claim": "Until unified app management migration, Microsoft asks admins to synchronise relevant app settings between Teams admin center and Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Until your tenant is migrated to unified app management, ensure that the settings in both admin centers, such as blocked apps or org-wide app settings, remain synchronized.",
@@ -625,52 +652,19 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Governance guidance: After rollout",
-      "type": "consistency",
-      "claim": "The governance checklist tells administrators to add co-owners, but the controls table has no ownership-management row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Add co-owners to business-critical workflows so they do not become orphaned when their owner leaves.\nControls table: app blocking, app user availability, and connector data policy.",
-      "severity": "minor",
-      "fix": "The After rollout checklist step 'Add co-owners to business-critical workflows so they do not become orphaned when their owner leaves' has no corresponding row in the existing controls table."
-    },
-    {
-      "n": 56,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "The SharePoint and Power Automate token exchange requires consistent Conditional Access policies between the services.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/sharepoint-overview",
-      "quote": "This token exchange requires consistent Conditional Access policies between SharePoint and Power Automate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source says the redesign changes the app's availability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Workflows app new experience enabled default replacement existing flows SharePoint'; opened learn.microsoft.com/power-automate/teams/install-teams-app and /teams/teams-app-create; no redesign-specific app-availability change was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 58,
-      "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "No source says existing flows change as a result of the redesign.",
+      "where": "controls[1].governs; Governance guidance",
+      "type": "behaviour",
+      "claim": "App centric management offers Everyone, Specific users or groups and No one as app availability choices.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Workflows\" \"new experience\" Teams replaces existing flows rollout default'; opened learn.microsoft.com/power-automate/teams/teams-app-create and /teams/install-teams-app; no statement about redesign changes to existing flows was found.",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "| `Everyone` | Available to all org users, new users, and guests. |; | `Specific users or groups` | Only the users and groups that you select can use the app. |; | `No one` | Not available to any user |",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-12T04:02:10.611Z",
+    "at": "2026-12-12T06:04:25.059Z",
     "summary": {
       "links": 13,
       "unreachable": 0,
@@ -712,17 +706,17 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-        "ok": true,
-        "status": 200
-      },
-      {
         "url": "https://learn.microsoft.com/power-platform/guidance/adoption/secure-default-environment",
         "ok": true,
         "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk",
         "ok": true,
         "status": 200
       },
@@ -742,7 +736,7 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy",
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-dlppolicy",
         "ok": true,
         "status": 200
       }
@@ -807,7 +801,9 @@
           "Settings",
           "Data and privacy",
           "Data policy",
-          "New Policy"
+          "New Policy",
+          "Pre-built connectors",
+          "Assign connectors"
         ],
         "missing": []
       },
@@ -815,13 +811,20 @@
         "index": 2,
         "side": "api",
         "governs": "Which connectors Power Automate flows in the default environment may use and combine (data policy)",
-        "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-dlppolicy",
         "reachable": true,
-        "token": "New-DlpPolicy",
+        "token": "Set-DlpPolicy",
         "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-12",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

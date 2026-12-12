@@ -114,18 +114,20 @@ changes:
     note: "Corrected the Why it matters opening, the space licence requirements for rooms and desks, and desk pool modes; noted the OID scoping conflict; removed the photo step from the checklist."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 97 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 97
+  confirmed: 96
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "eedb65c132f67b6df813a5d799ed3df1"
 ---
 
@@ -221,4 +223,10 @@ Microsoft Learn documents no setting that turns off these profile cards, or thei
 risk: Low. A card shows directory data that admins already set for each place, such as capacity, devices, tags and desk mode. The cards surface configured place metadata through Copilot Chat and other Microsoft 365 entry points. The one sensitive field is the person an assigned desk belongs to.
 cost: Low. The Places licence page names the Microsoft 365, Office 365 and Teams plans that give access to Microsoft Places. The only cost the sources show for the cards is admin time to complete place metadata. Licensing specific to the cards is not yet published.
 impact: Medium. Employees who look up or book rooms and desks see the new cards, and facilities and Exchange admins have to keep the place data behind them accurate.
+-->
+
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Space licences / licensing: Individual-desk booking requires MTSS or MTSS-SS without an exception for existing Teams Premium subscriptions. | Found: Individual desk booking shifts from a per-user to a per-space licensing model. To ensure a smooth transition, customers with active Teams Premium subscriptions continue to enjoy premium features until renewal. | Fix: After 'For individual desks, booking, auto-release and occupancy reports require MTSS or MTSS-SS.', add: 'For individual desk booking, Microsoft documents a transition exception: customers with active Teams Premium subscriptions continue to enjoy premium features until renewal.' Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
 -->
