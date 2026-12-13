@@ -99,7 +99,7 @@ controls:
     note: "Decides Copilot grounding and federated connector use; Microsoft Search results from synced connectors need only a Microsoft 365 plan."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-26"
+updated: "2026-12-13"
 roadmapModified: "2026-07-13T23:07:14"
 changes:
   - date: "2026-11-26"
@@ -116,19 +116,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 65 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-13"
+    note: "Removed the firewall bullet giving two DoD IP ranges, which no Microsoft page connects to Copilot connectors."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
-  unconfirmed: 2
+  claims: 62
+  confirmed: 62
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "afaf52ac5240e5c37b574b678828db7f"
+  attempts: 0
+  hash: "8980b43667f024e4fd74781a0544f0be"
 ---
 
 ## What's changing
@@ -156,7 +160,6 @@ If nobody acts, the service description's government-cloud note means external c
 **Security & identity**
 - Synced connectors use data source credentials such as API keys or service account tokens, and prebuilt connectors need admin access to the external service. Those credentials become a standing route into the source system; scope the service account to the content you intend to index.
 - Users are mapped by matching their email to UserPrincipalName or Mail in Microsoft Entra ID by default; a wrong mapping formula can give the wrong people access to items.
-- If the data source sits behind an IP firewall, Microsoft publishes dedicated ranges for the DoD regions (usdodcentral 57.17.40.192/26, usdodeast 52.181.74.64/26) to allow.
 
 **Autonomy & actions**
 - No change for synced connectors: they read and index content on a schedule set by the administrator. Microsoft's terms of use say enabling connectors can also authorise sending Customer Data to third-party services and modifying data in them, subject to your configuration; check what each connector you deploy does before enabling it.
@@ -226,11 +229,4 @@ Connector deployment and gallery access configuration require the AI administrat
 risk: Low. Microsoft's service description says external connections and partner connectors aren't enabled by default for government clouds, so nothing is indexed until an administrator deploys a connection.
 cost: Low. Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences, and grounding in Copilot is included with the Microsoft 365 Copilot add-on; the cost is admin time to plan and run connections.
 impact: Low. Administrators notice first; users see external content in Copilot and Microsoft Search only after an AI administrator deploys a connection to them.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Security & identity, firewall bullet / applicability: Microsoft publishes 57.17.40.192/26 as the usdodcentral Copilot connectors range to allow through source firewalls. | Found: Searched: Copilot connectors "usdodcentral" "57.17.40.192/26" "52.181.74.64/26"; "deployment-overview" "usdodcentral". Read deployment-overview IP firewall rules and returned SQL connector firewall table; neither documents this DoD range. | Fix: Remove the firewall bullet containing the two DoD ranges. The cited deployment page does not document these ranges, and the targeted searches found no Microsoft source connecting them to Copilot connectors.
-- [unsupported, blocker] Risk assessment: Security & identity, firewall bullet / applicability: Microsoft publishes 52.181.74.64/26 as the usdodeast Copilot connectors range to allow through source firewalls. | Found: Searched: Copilot connectors "usdodcentral" "57.17.40.192/26" "52.181.74.64/26"; "deployment-overview" "usdodcentral". Read deployment-overview IP firewall rules and returned SQL connector firewall table; neither documents this DoD range. | Fix: Remove the firewall bullet containing the two DoD ranges; do not substitute the generic government ranges as DoD-specific ranges.
 -->

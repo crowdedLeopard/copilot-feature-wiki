@@ -107,18 +107,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 72 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-13"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 72
+  confirmed: 69
+  unconfirmed: 1
+  contradicted: 2
+  attempts: 1
   hash: "f151353a955e144ce5925454a940072f"
 ---
 
@@ -222,4 +224,15 @@ Microsoft Learn documents no API for starting the migration at the time of writi
 risk: Medium. Migration starts only when an administrator chooses it, but it is one-way, takes the environment offline for about 15 minutes per AOS instance, and Learn does not recommend production use during public preview.
 cost: Medium. The migrated environment consumes Power Platform capacity, and a storage deficit must be cleared by freeing or purchasing capacity before migration. Admin time and downtime are indirect costs; a separate migration price is not yet published.
 impact: Medium. Environment administrators and developers change from Lifecycle Services to Power Platform admin center and Azure Pipelines, and users of a migrated environment notice the downtime window.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] What's changing; controls[0].note; sources: migration page title / availability: The Learn migration page marks this feature as prerelease and in public preview. | Found: Searched: migrate-lifecycle-services-environments-power-platform-admin-center preview production. Opened the full migration page: no prerelease banner or public-preview designation for migration remains; a separate unified admin user management feature is marked preview. | Fix: Replace the preview-status sentence with 'Learn documents migration for both sandbox and production environments, while the roadmap record still says In development.' Remove the migration-specific 'Public preview' note and '(preview)' source-title suffix. Do not infer a general-availability date from Learn.
+- [contradicted, blocker] What's changing; Risk assessment: Change & support; Scope; Open questions; rationale: risk / availability: Learn does not recommend production migration during public preview and describes production as only possibly showing the migration action. | Found: Self-service production | Supported. Migrate production last. | Fix: Replace the production warning wherever repeated with 'Self-service production migration is supported; migrate production last, after sandbox and ALM validation.' Remove the question asking whether Microsoft will lift its no-production recommendation. Retain the sandbox-first advice, downtime and one-way warnings. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/migrate-lifecycle-services-environments-power-platform-admin-center
+- [contradicted, blocker] Scope: prerequisites; Governance guidance: Before rollout / applicability: The integration prerequisite is stated simply as linkage to a Power Platform environment, without a schema qualification. | Found: Make sure that the linked Power Platform environment was created with Dynamics 365 apps enabled (Full schema). If it's a Dataverse-only (Standard-schema) environment, move your integration to a Full-schema environment before you migrate. | Fix: Qualify the linked-environment prerequisite in Scope and its Before rollout check: 'The linked Power Platform environment must have Dynamics 365 apps enabled (Full schema); move a Dataverse-only (Standard-schema) integration to a Full-schema environment before migration.' Cite https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/migrate-lifecycle-services-environments-power-platform-admin-center. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/migrate-lifecycle-services-environments-power-platform-admin-center
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance guidance: At rollout / admin-path: Lifecycle Services > project > Environments > environment > Full details > Power Platform migration (Preview) > Migrate to Power Platform Admin Center reaches migration. | Found: In the Environments section, find the environment that you want to migrate, and then select Full details. ... expand Power Platform migration. ... Select Migrate to Power Platform Admin Center. | Fix: Remove the obsolete preview suffix: set controls[0].ui.path to 'project > Environments > environment > Full details > Power Platform migration > Migrate to Power Platform Admin Center', and use 'Power Platform migration' in the At rollout bullet. The route and control are otherwise unchanged. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/migrate-lifecycle-services-environments-power-platform-admin-center
+- [supported, minor] controls[2].ui / admin-path: Lifecycle Services > project > Environments > environment > Full details > Power Platform migration (Preview) > Power Platform environment is linked reaches the linkage prerequisite check. | Found: select Full details. ... expand Power Platform migration. ... Verify that all the following prerequisite checks have a green check mark: ... Power Platform environment is linked. | Fix: Remove the obsolete preview suffix: set controls[2].ui.path to 'project > Environments > environment > Full details > Power Platform migration > Power Platform environment is linked'. The route and check are otherwise unchanged. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/migrate-lifecycle-services-environments-power-platform-admin-center
 -->

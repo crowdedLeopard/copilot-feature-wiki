@@ -3,44 +3,39 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Data residency: where is your data stored, and where do AI features process it?",
-  "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "status": "held",
+  "date": "2026-12-13",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 107,
-    "confirmed": 107,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 3
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-13",
+    "reasons": [
+      "5 blocking findings (claims 9, 27, 28, 59, 79)"
+    ]
   },
-  "summary": "The storage commitments, processing exceptions, licensing rules and control paths are supported by Microsoft documentation. The ADR migration path is valid despite the automatic warning; minor corrections should acknowledge conflicting role guidance and add the supporting comparison source.",
+  "counts": {
+    "claims": 103,
+    "confirmed": 98,
+    "unconfirmed": 0,
+    "contradicted": 5,
+    "blocker": 5,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "Hold: the Claude residency and default-setting guidance no longer reflects Microsoft's December 9 changes. Eligible customers can now keep selected Claude models' processing within the EU Data Boundary, the apps-only option has retired, and the user-access path needs the current labels and provider-selection step.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "Data residency is the geographic location where an organisation's data is stored or processed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-overview",
-      "quote": "Data Residency refers to the geographic location where an organization's data is stored or processed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Move data across regions is at Power Platform admin center > Manage > Environments > environment > Generative AI features > Edit > Move data across regions.",
+      "claim": "Move data across regions is reached in the Power Platform admin center through Manage > Environments > environment > Generative AI features > Edit > Move data across regions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
       "quote": "In the navigation pane, select Manage. ... select Environments. ... Select the name of your environment. ... In the Generative AI features card, select Edit. ... select the Move data across regions checkbox.",
@@ -48,18 +43,150 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "controls[0].api",
       "type": "command",
-      "claim": "Set-PowerPlatformGenerativeAiSettings -EnvironmentName <EnvironmentId> -CrossGeoDataMovement $false disables cross-geo movement for the named environment.",
+      "claim": "Set-PowerPlatformGenerativeAiSettings -EnvironmentName <EnvironmentId> -CrossGeoDataMovement $false disables cross-geo data movement for the specified environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-powerplatformgenerativeaisettings",
-      "quote": "-CrossGeoDataMovement\nEnables or disables cross-geo data movement.\nType: Boolean\n-EnvironmentName\nSpecifies the ID of the environment you want to modify.",
+      "quote": "-CrossGeoDataMovement\nEnables or disables cross-geo data movement.\n... Type: Boolean ... -EnvironmentName\nSpecifies the ID of the environment you want to modify.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Microsoft 365 flex routing is configured at Copilot > Settings > View all > Flex routing during peak load periods > Allow flex routing during periods of peak load.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
+      "quote": "Go to Copilot -> Settings -> View all -> Flex routing during peak load periods.\n3. Select Allow flex routing during periods of peak load.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
+      "where": "controls[1].api; Open questions",
+      "type": "absence",
+      "claim": "An API or PowerShell operation configuring Microsoft 365 flex routing is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot flex routing PowerShell Graph API configure setting Anthropic subprocessor users groups. Read copilot/manage/copilot-flex-routing and search results; no configuring API or cmdlet found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Power Platform flex routing is reached through Manage > Environments > environment > Generative AI features > Edit > Allow flex routing during periods of peak load.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
+      "quote": "In the Generative AI features card, select Edit. ... If your environment is in the European Union Data Boundary, the Allow flex routing during periods of peak load checkbox is displayed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "An automation operation configuring environment-level flex routing is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform flex routing PowerShell Set-PowerPlatformGenerativeAiSettings. Read the cmdlet reference and geographical-availability-copilot; no flex-routing parameter or configuring endpoint found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The Anthropic subprocessor configuration is reached through Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "under Available subprocessors for your organization, select Anthropic.\n4. Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save.",
+      "severity": "minor",
+      "fix": "The path reaches the right configuration page but stops before its availability control. Extend it to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'; note that All users, Specific users and groups, or No users sets access."
+    },
+    {
+      "n": 8,
+      "where": "controls[3].api; Open questions",
+      "type": "absence",
+      "claim": "An API or PowerShell equivalent for the Anthropic subprocessor availability setting is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com Copilot Anthropic subprocessor settings Microsoft Graph PowerShell API. Read connect-to-ai-subprocessor and search results; no operation setting tenant provider availability found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Claude user access is reached directly from AI providers operating as Microsoft subprocessors at Choose who can access Anthropic models for Copilot and generative AI experiences.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "under Available subprocessors for your organization, select Anthropic.\n4. Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save.",
+      "severity": "blocker",
+      "fix": "Replace the path in front matter and the rendered table with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. The current fetched page supersedes older indexed excerpts using the old label."
+    },
+    {
+      "n": 10,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "An API or PowerShell operation assigning users and groups to the Anthropic provider is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot flex routing PowerShell Graph API configure setting Anthropic subprocessor users groups; Copilot Anthropic subprocessor settings Microsoft Graph PowerShell API. Read connect-to-ai-subprocessor; no assignment operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[5].ui",
+      "type": "absence",
+      "claim": "An admin UI for changing a user's Preferred Data Location is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Preferred Data Location set Microsoft 365 admin center user Account edit. Read m365-multi-geo-user-testing and returned guidance: the UI verifies PDL; cloud-only changes use Graph PowerShell and synced changes use AD.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "Update-MgUser -UserId <UserId> -PreferredDataLocation <international location code> sets a cloud-only user's PDL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-multi-geo-user-testing",
+      "quote": "Setting Preferred Data Location (PDL) for cloud only users ... Update-MgUser -UserId $user.Id -PreferredDataLocation <international location code>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[6].ui",
+      "type": "admin-path",
+      "claim": "ADR migration is initiated in the Microsoft 365 admin center through Settings > Org settings > Organization profile > Data location and the migration option for ADR services outside the Local Region Geography.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-initiate-migration",
+      "quote": "Navigate to Settings > Org settings > Organization profile > Data location. ... Select the option to initiate migration for ADR services that don't currently reside in your Local Region Geography.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[6].api",
+      "type": "absence",
+      "claim": "An API or PowerShell operation initiating ADR migration is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Advanced Data Residency migration initiate PowerShell Graph API. Read m365-dr-adr-initiate-migration and search results; returned mailbox and OneDrive move commands do not initiate tenant ADR migration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "controls[0].note; Governance controls: Roles",
       "type": "role",
       "claim": "Move data across regions requires a Power Platform administrator or Dynamics 365 administrator.",
@@ -67,13 +194,13 @@
       "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
       "quote": "To grant consent, you must be a Power Platform administrator or Dynamics 365 administrator.",
       "severity": "minor",
-      "fix": "Add to the Roles bullet: 'The Power Platform page names Power Platform administrator or Dynamics 365 administrator; the Copilot Studio data-movement page instead says only global and Power Platform administrators can enable or disable these features outside the United States (https://learn.microsoft.com/microsoft-copilot-studio/manage-data-movement-outside-us).'"
+      "fix": "Add to the Roles bullet: 'The Power Platform page names Power Platform administrator or Dynamics 365 administrator; the Copilot Studio data-movement page instead says only global and Power Platform administrators can enable or disable generative AI features for environments outside the United States (https://learn.microsoft.com/microsoft-copilot-studio/manage-data-movement-outside-us).'"
     },
     {
-      "n": 5,
+      "n": 16,
       "where": "controls[0].note; Risks and limits: setting visibility",
       "type": "availability",
-      "claim": "The Move data across regions checkbox is not displayed for U.S. environments.",
+      "claim": "Move data across regions is not shown for U.S. environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
       "quote": "The Move data across regions checkbox isn't displayed for environments in U.S. or government cloud regions.",
@@ -81,10 +208,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 17,
       "where": "controls[0].note; Risks and limits: setting visibility",
       "type": "availability",
-      "claim": "The Move data across regions checkbox is not displayed for government cloud environments.",
+      "claim": "Move data across regions is not shown for government cloud environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
       "quote": "The Move data across regions checkbox isn't displayed for environments in U.S. or government cloud regions.",
@@ -92,10 +219,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 18,
       "where": "controls[0].note; Risks and limits: setting visibility",
       "type": "availability",
-      "claim": "The Move data across regions checkbox is not displayed in regions with full in-region capacity.",
+      "claim": "Move data across regions is not shown where full in-region capacity is available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
       "quote": "If your environment is in a region that has full in-region capacity, the Move data across regions checkbox doesn't appear.",
@@ -103,32 +230,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Microsoft 365 flex routing is at Copilot > Settings > View all > Flex routing during peak load periods > Allow flex routing during periods of peak load.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
-      "quote": "Go to Copilot -> Settings -> View all -> Flex routing during peak load periods.\nSelect Allow flex routing during periods of peak load.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "controls[1].api; Open questions: automation",
-      "type": "absence",
-      "claim": "Microsoft has not documented an API or PowerShell equivalent for the Microsoft 365 flex routing setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot flex routing configure Microsoft Graph beta PowerShell API setting. Opened copilot/manage/copilot-flex-routing; results document portal configuration, not an automation operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 19,
       "where": "controls[1].note; Governance controls: Roles",
       "type": "role",
-      "claim": "Microsoft 365 flex routing configuration requires the AI Administrator role.",
+      "claim": "Microsoft 365 flex routing configuration requires AI Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
       "quote": "Sign in to the Microsoft 365 admin center as an administrator assigned the AI Administrator role.",
@@ -136,10 +241,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "controls[1].note; What it is: Flex routing",
+      "n": 20,
+      "where": "controls[1].note",
       "type": "availability",
-      "claim": "Microsoft 365 flex routing is available to customers in scope for the EU Data Boundary.",
+      "claim": "The Microsoft 365 flex routing setting is available to tenants in scope for the EU Data Boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
       "quote": "The flex routing setting is available in the Microsoft 365 admin center for customers who are in scope for the EU Data Boundary for Microsoft 365.",
@@ -147,10 +252,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 21,
       "where": "controls[1].note; Risks and limits: Multi-Geo",
       "type": "availability",
-      "claim": "Tenants that have purchased or used Multi-Geo do not receive the Microsoft 365 flex routing setting.",
+      "claim": "Tenants that have purchased or used Multi-Geo do not get the Microsoft 365 flex routing setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
       "quote": "The flex routing setting will not be available in the Microsoft 365 admin center for customers who have purchased or used Multi-Geo Capabilities.",
@@ -158,7 +263,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 22,
       "where": "controls[1].note; Why it matters; What to check",
       "type": "default",
       "claim": "Flex routing is on by default for eligible tenants created after March 25, 2026.",
@@ -169,32 +274,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Environment flex routing is at Power Platform admin center > Manage > Environments > environment > Generative AI features > Edit > Allow flex routing during periods of peak load.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
-      "quote": "select Manage. ... select Environments. ... Select the name of your environment. ... In the Generative AI features card, select Edit. ... Select the Allow flex routing during periods of peak load checkbox, if desired.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "Microsoft has not documented automation that configures the Power Platform flex routing setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Platform flex routing settings API pac admin Set-PowerPlatformGenerativeAiSettings; \"flex routing\" \"api\" \"Power Platform\". Opened geographical-availability-copilot and Set-PowerPlatformGenerativeAiSettings; no flex-routing parameter or setting operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
+      "n": 23,
       "where": "controls[2].note",
       "type": "availability",
-      "claim": "The environment flex routing checkbox is displayed for environments in the EU Data Boundary.",
+      "claim": "The Power Platform flex routing checkbox is shown for environments in the EU Data Boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
       "quote": "If your environment is in the European Union Data Boundary, the Allow flex routing during periods of peak load checkbox is displayed.",
@@ -202,10 +285,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 24,
       "where": "controls[2].note; Governance controls: Flex routing is set twice",
       "type": "behaviour",
-      "claim": "Power Platform flex routing is unavailable when flex routing is disallowed in Microsoft 365.",
+      "claim": "Disallowing flex routing in Microsoft 365 makes the Power Platform flex routing setting off and unchangeable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
       "quote": "If flex routing is not allowed in the Microsoft 365 admin center, flex routing will be off by default in the Power Platform admin center and you will not be able to change the setting.",
@@ -213,10 +296,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 25,
       "where": "controls[2].note",
       "type": "behaviour",
-      "claim": "Power Platform flex routing is unavailable when Move data across regions is not enabled.",
+      "claim": "Turning off Move data across regions makes the visible Power Platform flex routing checkbox unavailable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
       "quote": "If the Allow flex routing during periods of peak load checkbox is visible but unavailable, either the feature is turned off in the Microsoft 365 admin center or the Move data across regions setting isn't enabled in the Power Platform admin center.",
@@ -224,32 +307,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "The Anthropic subprocessor setting is at Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. ... under Available subprocessors for your organization, select Anthropic, and Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[3].api; Open questions: automation",
-      "type": "absence",
-      "claim": "Microsoft has not documented automation to enable or disable Anthropic as a Microsoft subprocessor.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Anthropic AI providers Microsoft subprocessors user group access Microsoft Graph beta PowerShell API configure; \"Anthropic\" \"subprocessor\" \"Graph\" \"settings\". Opened connect-to-ai-subprocessor and copilot-ai-provider-user-sec-group-access; no setting API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
+      "n": 26,
       "where": "controls[3].note; Governance controls: Roles",
       "type": "role",
-      "claim": "The Anthropic subprocessor settings require AI Administrator or Global Administrator.",
+      "claim": "Anthropic subprocessor settings require AI Administrator or Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
@@ -257,98 +318,54 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[3].note; Why it matters",
-      "type": "default",
-      "claim": "The subprocessor overview says Claude models are disabled by default for EU Data Boundary and UK customers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Customers within the EU Data Boundary and customers in the UK have Claude models disabled by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[3].note; Why it matters",
-      "type": "default",
-      "claim": "The subprocessor overview gives No users as the default for EU, EFTA and UK customers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "the default is set to No users. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[3].note; Why it matters",
-      "type": "default",
-      "claim": "The apps-only Claude setting is enabled by default for EU, EFTA and UK tenants created after March 25, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
-      "quote": "This setting is enabled by default for tenants in the EU, EFTA, and UK that were created after March 25, 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[3].note; Why it matters",
-      "type": "default",
-      "claim": "Claude models are enabled by default for most commercial-cloud customers outside the EU, EFTA and UK.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Microsoft enables Claude models on by default for most customers in commercial cloud (excluding EU/EFTA and UK).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[4].ui",
-      "type": "admin-path",
-      "claim": "Anthropic user and group access is at Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Choose who can access Anthropic models for Copilot and generative AI experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. ... Under Choose who can access Anthropic models for Copilot and generative AI experiences, select your users or groups and Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 27,
-      "where": "controls[4].api; Open questions: automation",
-      "type": "absence",
-      "claim": "Microsoft has not documented automation that sets Anthropic provider user and group access.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Anthropic AI providers Microsoft subprocessors user group access Microsoft Graph beta PowerShell API configure. Opened connect-to-ai-subprocessor and copilot-ai-provider-user-sec-group-access; neither documents an assignment API.",
-      "severity": null,
-      "fix": null
+      "where": "controls[3].note; Why it matters",
+      "type": "default",
+      "claim": "Claude models are off (No users) by default for EU, EFTA and UK customers.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "If you hadn't previously made any selection, the option is now set to All users.\n- If you had selected any other option, including No users, your selection hasn't changed.",
+      "severity": "blocker",
+      "fix": "Replace the blanket EU/EFTA/UK off-default statement in the note, table and Why it matters with: 'On December 9, 2026, eligible tenants with no previous selection or the apps-only selection were changed to All users; an explicit No users selection was unchanged. Check the tenant's actual Anthropic selection.' The current fetched retirement notice supersedes older indexed default guidance."
     },
     {
       "n": 28,
-      "where": "controls[4].governs; What to check: Anthropic",
-      "type": "applicability",
-      "claim": "Administrators can restrict Anthropic access to specific users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "You can restrict user access to AI provider subprocessors by assigning permissions to specific users or Microsoft Entra ID security groups in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
+      "where": "controls[3].note; Why it matters",
+      "type": "default",
+      "claim": "An apps-only Claude option remains enabled by default for EU, EFTA and UK tenants created after March 25, 2026.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "The All users for Microsoft 365 apps only option is no longer available.\n- If the All users for Microsoft 365 apps only option was previously selected, the selection is now set to the All users option.",
+      "severity": "blocker",
+      "fix": "Remove the current apps-only default claim from the note, rendered table and Why it matters. Replace it with: 'The All users for Microsoft 365 apps only option was retired on December 9, 2026; tenants that selected it now have All users selected.'"
     },
     {
       "n": 29,
-      "where": "controls[4].note",
-      "type": "behaviour",
-      "claim": "AI provider assignments are applied at provider level.",
+      "where": "controls[3].note; Why it matters",
+      "type": "default",
+      "claim": "Claude models are enabled by default for most other commercial-cloud customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "These assignments are applied at the provider level and enforced across Microsoft Copilot and Copilot Studio experiences.",
+      "quote": "Microsoft enables Claude models on by default for most customers in commercial cloud.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
       "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "User and group restrictions for AI subprocessors are assigned at provider level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "You can restrict user access to AI provider subprocessors by assigning permissions to specific users or Microsoft Entra ID security groups ... These assignments are applied at the provider level",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[4].note",
       "type": "applicability",
-      "claim": "Provider access assignments are enforced across Microsoft Copilot and Copilot Studio.",
+      "claim": "Provider-level assignments are enforced across Microsoft Copilot and Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "These assignments are applied at the provider level and enforced across Microsoft Copilot and Copilot Studio experiences.",
@@ -356,24 +373,13 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[5].ui",
-      "type": "absence",
-      "claim": "Microsoft does not document an admin UI operation that sets a user's Preferred Data Location.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PreferredDataLocation cloud user set admin center UI edit; \"preferred data location\" \"edit\" \"admin center\". Opened m365-multi-geo-user-testing; UI verifies PDL, while setting it is documented with Graph PowerShell or on-premises AD.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 32,
-      "where": "controls[5].api",
-      "type": "command",
-      "claim": "Update-MgUser -UserId <UserId> -PreferredDataLocation <international location code> sets a cloud-only user's PDL.",
+      "where": "controls[5].note",
+      "type": "applicability",
+      "claim": "The documented Update-MgUser PDL procedure is for cloud-only users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-multi-geo-user-testing",
-      "quote": "Setting Preferred Data Location (PDL) for cloud only users\nUse the following script format:\n$userUPN=\"<user's UPN>\"\n$user = Get-MgUser -UserId $userUPN\nUpdate-MgUser -UserId $user.Id -PreferredDataLocation <international location code>",
+      "quote": "Setting Preferred Data Location (PDL) for cloud only users ... Update-MgUser -UserId $user.Id -PreferredDataLocation <international location code>",
       "severity": null,
       "fix": null
     },
@@ -381,10 +387,10 @@
       "n": 33,
       "where": "controls[5].note; Governance controls: Synchronised users",
       "type": "behaviour",
-      "claim": "Synchronised users' PDL must be populated in on-premises Active Directory and synchronised through Microsoft Entra Connect.",
+      "claim": "Synchronized users' PDL must come from on-premises Active Directory through Microsoft Entra Connect rather than the cloud-only procedure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-multi-geo-user-testing",
-      "quote": "Synchronize user's Preferred Data Location (PDL) using Microsoft Entra Connect\nIf your company's users are synchronized from an on-premises Active Directory system to Microsoft Entra ID, their PreferredDataLocation must be populated in AD and synchronized to Microsoft Entra ID.",
+      "quote": "If your company's users are synchronized from an on-premises Active Directory system to Microsoft Entra ID, their PreferredDataLocation must be populated in AD and synchronized to Microsoft Entra ID.",
       "severity": null,
       "fix": null
     },
@@ -392,51 +398,29 @@
       "n": 34,
       "where": "controls[5].note",
       "type": "licensing",
-      "claim": "Assigning a user's data to a Multi-Geo satellite geography requires Multi-Geo licensing.",
+      "claim": "Using Multi-Geo PDL residency requires Multi-Geo.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/microsoft-365-multi-geo",
-      "quote": "Customers need a license for each user that they want to host in a Satellite Geography location.",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings",
+      "quote": "Tenants have a valid Multi-Geo subscription that covers all users assigned to a Satellite Geography",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[6].ui",
-      "type": "admin-path",
-      "claim": "ADR migration is initiated at Microsoft 365 admin center > Settings > Org settings > Organization profile > Data location > option to initiate migration for ADR services not currently in the Local Region Geography.",
+      "where": "controls[6].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "A tenant Global Administrator performs the ADR migration opt-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-initiate-migration",
-      "quote": "Navigate to Settings > Org settings > Organization profile > Data location. ... Select the option to initiate migration for ADR services that don't currently reside in your Local Region Geography.",
+      "quote": "After receiving ADR licenses, a Tenant Global Administrator must opt-in to initiate the data migration process.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[6].api",
-      "type": "absence",
-      "claim": "Microsoft has not documented automation to initiate the tenant's ADR migration opt-in.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Advanced Data Residency initiate migration opt in PowerShell Graph API; \"ADR\" \"migration\" \"opt-in\" \"API\". Opened m365-dr-adr-initiate-migration; results document portal opt-in, not an equivalent API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[6].note; Risks and limits; Governance controls: Roles",
-      "type": "role",
-      "claim": "A tenant Global Administrator performs the ADR migration opt-in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-initiate-migration",
-      "quote": "Sign in to the Microsoft 365 admin center as a Tenant Global Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[6].note; Cost and licensing: ADR",
+      "where": "controls[6].note; Cost and licensing",
       "type": "licensing",
-      "claim": "ADR and Multi-Geo together must cover 100% of required seats.",
+      "claim": "ADR and seats already covered by Multi-Geo must together cover 100% of the required seats.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-license-management",
       "quote": "The two programs combined cover the normal ADR requirement of 100% user coverage.",
@@ -444,24 +428,46 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[6].note; What to check: Data Location Card",
+      "n": 37,
+      "where": "controls[6].note",
       "type": "behaviour",
-      "claim": "The Data Location Card shows current data locations.",
+      "claim": "The Data Location Card shows current data locations and the migration initiation option.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-data-location-card",
-      "quote": "Current Geography | The location where Customer Data is currently stored",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-initiate-migration",
+      "quote": "Review the Data Location Card to see current data locations.\n4. Select the option to initiate migration for ADR services that don't currently reside in your Local Region Geography.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Data residency is the geographic location where an organization's data is stored or processed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-overview",
+      "quote": "Data Residency refers to the geographic location where an organization's data is stored or processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What it is: Where data is stored",
+      "type": "behaviour",
+      "claim": "Microsoft 365 determines data-at-rest location using the tenant's Default Geography.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-overview",
+      "quote": "Microsoft determines where to store your Data at Rest based on two primary factors:\n1. The Default Geography of your Microsoft 365 Tenant",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[6].note",
+      "where": "What it is: Where data is stored",
       "type": "behaviour",
-      "claim": "The Data Location Card offers the ADR migration option.",
+      "claim": "The sign-up country or region establishes the tenant's Default Geography.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-initiate-migration",
-      "quote": "Review the Data Location Card to see current data locations.\nSelect the option to initiate migration for ADR services that don't currently reside in your Local Region Geography.",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-overview",
+      "quote": "a country or region is provided during sign-up. This country or region establishes the Default Geography for Microsoft 365 services.",
       "severity": null,
       "fix": null
     },
@@ -469,18 +475,7 @@
       "n": 41,
       "where": "What it is: Where data is stored",
       "type": "behaviour",
-      "claim": "The sign-up country or region establishes the tenant's Default Geography.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-overview",
-      "quote": "When your organization creates a Microsoft 365 Tenant, a country or region is provided during sign-up. This country or region establishes the Default Geography for Microsoft 365 services.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What it is: Where data is stored",
-      "type": "behaviour",
-      "claim": "Microsoft determines storage geography using Default Geography and each service's geographic availability.",
+      "claim": "Service availability by geography also determines where Microsoft 365 stores data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-overview",
       "quote": "The provisioning logic uses the Default Geography combined with service availability to determine where data is stored.",
@@ -488,54 +483,54 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 42,
       "where": "What it is: commitment table",
       "type": "behaviour",
-      "claim": "Product Terms, Multi-Geo and ADR are three methods for durable commitments on Microsoft 365 data location.",
+      "claim": "Product Terms, Multi-Geo and ADR are three methods of obtaining durable storage-location commitments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-overview",
-      "quote": "There are three methods for ensuring that the Tenant data location for a particular Microsoft 365 service doesn't change.\n1. Product Terms ...\n2. Multi-Geo ...\n3. Advanced Data Residency",
+      "quote": "There are three methods for ensuring that the Tenant data location for a particular Microsoft 365 service doesn't change.\n1. Product Terms ... 2. Multi-Geo ... 3. Advanced Data Residency",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What it is: commitment table, Product Terms",
+      "type": "availability",
+      "claim": "Product Terms residency covers Microsoft 365 Copilot and Copilot Chat for tenants meeting the published sign-up country requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings",
+      "quote": "Data Residency Commitments Available for Microsoft 365 Copilot and Microsoft 365 Copilot Chat\n... Product Terms\nRequired Conditions:\n1. Tenant has a sign-up country/region included in Australia, Brazil, Canada, the European Union",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "What it is: commitment table, Product Terms",
-      "type": "applicability",
-      "claim": "Product Terms data-residency commitments cover Copilot and Copilot Chat for tenants with a listed sign-up country or region.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings",
-      "quote": "Data Residency Commitments Available for Microsoft 365 Copilot and Microsoft 365 Copilot Chat\nProduct Terms\nRequired Conditions:\n1. Tenant has a sign-up country/region included in Australia, Brazil, Canada, the European Union",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "What it is: commitment table, Product Terms; Cost and licensing",
+      "where": "What it is: commitment table, Product Terms; sources",
       "type": "cost",
-      "claim": "Eligible tenants' Product Terms commitments are included with the subscription rather than purchased as an add-on.",
+      "claim": "Eligible tenants' Product Terms residency commitments are included with the subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-compare-offerings",
       "quote": "These commitments are included for Tenants that meet specific eligibility criteria. No additional purchase is required.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-compare-offerings to sources for the explicit included-versus-paid comparison. Also add https://learn.microsoft.com/microsoft-copilot-studio/manage-data-movement-outside-us for the conflicting role guidance identified in the Roles correction."
+      "fix": "Add the Microsoft pages relied on but absent from sources: https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-compare-offerings for included-versus-paid commitments; https://learn.microsoft.com/power-platform/admin/environment-groups-rules for the current Generative AI settings rule label; and https://learn.microsoft.com/microsoft-copilot-studio/manage-data-movement-outside-us for the conflicting role guidance."
     },
     {
-      "n": 46,
+      "n": 45,
       "where": "What it is: commitment table, ADR",
       "type": "behaviour",
-      "claim": "ADR commits eligible customer data at rest to the tenant's specific country or region.",
+      "claim": "ADR commits eligible data at rest to the tenant's Local Region Geography.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-overview",
-      "quote": "Customer Data stored at rest within your specific country or region for eligible Tenants.",
+      "quote": "Local Region Geography commitment: Customer Data stored at rest within your specific country or region for eligible Tenants.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 46,
       "where": "What it is: commitment table, ADR",
       "type": "applicability",
-      "claim": "ADR extends coverage beyond Microsoft 365 core services.",
+      "claim": "ADR covers additional Microsoft 365 services beyond the core set.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-overview",
       "quote": "ADR extends Data Residency commitments to additional Microsoft 365 services beyond Microsoft 365 Core Services.",
@@ -543,10 +538,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 47,
       "where": "What it is: commitment table, ADR",
       "type": "behaviour",
-      "claim": "ADR includes prioritised migration services.",
+      "claim": "ADR provides prioritized migration services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-overview",
       "quote": "provides eligible customers with expanded coverage of Microsoft 365 services, committed Data Residency for Local Region Geographies, and prioritized Tenant migration services.",
@@ -554,7 +549,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 48,
       "where": "What it is: commitment table, ADR; Cost and licensing",
       "type": "licensing",
       "claim": "ADR is an add-on.",
@@ -565,65 +560,43 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 49,
       "where": "What it is: commitment table, Multi-Geo",
       "type": "applicability",
-      "claim": "Multi-Geo supports user-level data locations for Exchange Online, SharePoint, OneDrive, Teams, Copilot and Copilot Chat.",
+      "claim": "Multi-Geo supports user-level data location for Exchange Online, SharePoint, OneDrive, Teams, Microsoft 365 Copilot and Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/microsoft-365-multi-geo",
-      "quote": "Multi-Geo enables customers to manage and store in-scope data at a user level ... including Exchange Online, SharePoint/OneDrive, Microsoft Teams, and Microsoft 365 Copilot and Microsoft 365 Copilot Chat.",
+      "quote": "Multi-Geo enables customers to manage and store in-scope data at a user level for Microsoft 365 Core Services including Exchange Online, SharePoint/OneDrive, Microsoft Teams, and Microsoft 365 Copilot and Microsoft 365 Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 50,
       "where": "What it is: commitment table, Multi-Geo; Cost and licensing",
       "type": "licensing",
       "claim": "Multi-Geo is an add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/microsoft-365-multi-geo",
-      "quote": "Microsoft 365 Multi-Geo is available as an add-on to the following Microsoft 365 subscription plans:",
+      "quote": "Microsoft 365 Multi-Geo is available as an add-on to the following Microsoft 365 subscription plans",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What it is: content of interactions",
+      "type": "behaviour",
+      "claim": "Copilot's stored content of interactions includes the prompt, response and grounding citations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings",
+      "quote": "The stored data includes the user's prompt and Copilot's response, including citations to any information used to ground Copilot's response.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "What it is: content of interactions",
+      "where": "What it is: content of interactions; controls[5].governs",
       "type": "behaviour",
-      "claim": "Copilot stores the user's prompt as interaction content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings",
-      "quote": "The stored data includes the user's prompt and Copilot's response, including citations to any information used to ground Copilot's response.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "What it is: content of interactions",
-      "type": "behaviour",
-      "claim": "Copilot stores its response as interaction content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings",
-      "quote": "We refer to the user's prompt and Copilot's response to that prompt as the \"content of interactions\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "What it is: content of interactions",
-      "type": "behaviour",
-      "claim": "Stored Copilot interaction content includes citations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings",
-      "quote": "The stored data includes the user's prompt and Copilot's response, including citations to any information used to ground Copilot's response.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "What it is: content of interactions; controls[5].governs; What to check",
-      "type": "behaviour",
-      "claim": "Multi-Geo stores Copilot interaction content in the geography determined by the interacting user's PDL.",
+      "claim": "Under Multi-Geo, Copilot interactions are stored in the geography determined by the interacting user's PDL.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings",
       "quote": "The Geography where the content of interactions with Microsoft 365 Copilot and Microsoft 365 Copilot Chat are stored is determined by the PDL of the user interacting with Microsoft 365 Copilot or Microsoft 365 Copilot Chat, respectively.",
@@ -631,10 +604,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 53,
       "where": "What it is: content of interactions",
       "type": "behaviour",
-      "claim": "An unset or invalid PDL falls back to the tenant's Primary Provisioned Geography.",
+      "claim": "An unset or invalid PDL sends Copilot interaction storage to the tenant's Primary Provisioned Geography.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings",
       "quote": "If the PDL isn't set or is invalid, data is stored in the Tenant's Primary Provisioned Geography location.",
@@ -642,21 +615,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "What it is: Where AI processing runs; Why it matters; summary",
-      "type": "behaviour",
-      "claim": "Processing location can be governed separately from the commitment on storage location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
-      "quote": "For Core Online Services, allowing data movement across regions with this toggle doesn't impact the commitments made in the Product Terms regarding storage of Customer Data at rest.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "What it is: EU Data Boundary",
+      "n": 54,
+      "where": "What it is: Where AI processing runs, EU Data Boundary",
       "type": "applicability",
-      "claim": "Microsoft Copilot is an EU Data Boundary service for EU customers, subject to the Multi-Geo and model exclusions described elsewhere on the page.",
+      "claim": "For EU customers, Microsoft Copilot is an EU Data Boundary service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "For EU customers, Microsoft Copilot is an EU Data Boundary service.",
@@ -664,10 +626,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "What it is: EU Data Boundary",
+      "n": 55,
+      "where": "What it is: Where AI processing runs, EU Data Boundary",
       "type": "behaviour",
-      "claim": "Customers outside the EU may have Copilot queries processed in the US, EU or other regions.",
+      "claim": "Customers outside the EU may have queries processed in the US, EU or other regions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "Customers outside the EU may have their queries processed in the US, EU, or other regions.",
@@ -675,10 +637,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "What it is: Flex routing; controls[1].governs",
+      "n": 56,
+      "where": "What it is: Where AI processing runs, Flex routing",
       "type": "behaviour",
-      "claim": "Flex routing lets EU and EFTA customers allow LLM inferencing outside the EU Data Boundary at peak demand.",
+      "claim": "Flex routing lets eligible EU and EFTA customers allow LLM inferencing outside the EU Data Boundary at peak demand.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
       "quote": "Flex routing lets customers in the European Union (EU) and the European Free Trade Association (EFTA) allow large language model (LLM) inferencing to occur outside the EU Data Boundary during periods of peak demand",
@@ -686,10 +648,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "What it is: Flex routing",
+      "n": 57,
+      "where": "What it is: Where AI processing runs, Flex routing",
       "type": "behaviour",
-      "claim": "Flex routing may send inferencing to the United States, Canada or Australia.",
+      "claim": "Flex-routed inference may occur in the United States, Canada or Australia.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
       "quote": "If flex routing is enabled, LLM inferencing may occur in the United States, Canada, or Australia during times of peak demand.",
@@ -697,65 +659,65 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "What it is: Move data across regions; controls[0].governs",
+      "n": 58,
+      "where": "What it is: Where AI processing runs, Move data across regions; controls[0].governs",
       "type": "behaviour",
-      "claim": "Move data across regions allows prompts to move to the location hosting the generative AI feature.",
+      "claim": "Move data across regions allows an environment's prompts and outputs to move to the region hosting the generative AI feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
-      "quote": "your inputs (prompts) and outputs (results) might move outside of your region to the location where the generative AI feature is hosted",
+      "quote": "When you allow data movement across regions, your inputs (prompts) and outputs (results) might move outside of your region to the location where the generative AI feature is hosted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What it is: AI subprocessors; controls[3].governs; Risks and limits; Open questions",
+      "type": "applicability",
+      "claim": "Claude models as a class are currently excluded from the EU Data Boundary and enabling Anthropic necessarily sends Claude processing outside it.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary.",
+      "severity": "blocker",
+      "fix": "Replace the blanket exclusion with: 'Eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the boundary. To keep all processing there, select Models hosted within the EU and disable flex routing; other Claude models are not yet covered.' Change controls[3].governs and its rendered label to 'Whether Anthropic is available as a Microsoft subprocessor'. Remove 'When Claude models enter the EU Data Boundary' from the last Open questions bullet; retain the question about future UK-default or in-country-exclusion changes."
+    },
+    {
+      "n": 60,
+      "where": "What it is: AI subprocessors; Open questions",
+      "type": "applicability",
+      "claim": "Claude models remain excluded from applicable in-country processing commitments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Why it matters: storage commitments and processing",
+      "type": "behaviour",
+      "claim": "Allowing Power Platform cross-region movement does not affect Product Terms commitments on customer data storage at rest.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
+      "quote": "For Core Online Services, allowing data movement across regions with this toggle doesn't impact the commitments made in the Product Terms regarding storage of Customer Data at rest.",
+      "severity": "minor",
+      "fix": "Qualify the sentence with the source's scope: 'For Core Online Services, allowing data movement across regions in Power Platform does not affect the Product Terms commitments on storing customer data at rest.'"
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing: opening",
+      "type": "cost",
+      "claim": "Microsoft describes residency offerings as ranging from included default commitments to paid add-ons.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-overview",
+      "quote": "ranging from default commitments included with your subscription to add-on services that provide expanded geographic control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "What it is: Move data across regions; controls[0].governs",
-      "type": "behaviour",
-      "claim": "Move data across regions allows generative AI outputs to move outside the environment's region.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
-      "quote": "your inputs (prompts) and outputs (results) might move outside of your region to the location where the generative AI feature is hosted",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "What it is: AI subprocessors; controls[3].governs; Risks and limits",
-      "type": "applicability",
-      "claim": "Claude models from Anthropic are currently excluded from the EU Data Boundary.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Claude models deployed in Microsoft offerings such as Microsoft Copilot, Researcher, Copilot Studio, Power Platform, and Copilot in Microsoft 365 apps are currently excluded from the EU Data Boundary",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "What it is: AI subprocessors; Open questions",
-      "type": "applicability",
-      "claim": "Claude models are currently excluded from applicable in-country processing commitments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "are currently excluded from the EU Data Boundary, and when applicable, in-country processing commitments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Cost and licensing: introductory sentence",
-      "type": "cost",
-      "claim": "Microsoft describes data-residency options as ranging from included default commitments to paid add-ons.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-compare-offerings",
-      "quote": "Two are included for eligible Tenants at no additional cost, while two are paid add-on services for organizations with expanded or complex requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
       "where": "Cost and licensing: ADR",
       "type": "availability",
-      "claim": "ADR requires a Default Geography in a listed Local Region Geography.",
+      "claim": "ADR requires a Default Geography in a listed eligible Local Region Geography.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-overview",
       "quote": "The Tenant's Default Geography must be in one of the following Local Region Geographies:",
@@ -763,7 +725,7 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 64,
       "where": "Cost and licensing: ADR",
       "type": "licensing",
       "claim": "ADR requires a qualifying subscription.",
@@ -774,32 +736,21 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 65,
       "where": "Cost and licensing: ADR",
       "type": "licensing",
-      "claim": "ADR coverage is calculated using purchased seats, not assigned users.",
+      "claim": "ADR coverage is based on eligible purchased paid seats, not assigned users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-license-management",
-      "quote": "Coverage is calculated using purchased (available) seats, not the seats currently assigned to users.",
+      "quote": "Commercial (ADR) | 100% of all eligible paid Microsoft 365 seats ... Coverage is calculated using purchased (available) seats, not the seats currently assigned to users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 66,
       "where": "Cost and licensing: ADR",
       "type": "licensing",
-      "claim": "ADR coverage is calculated against eligible paid Microsoft 365 seats.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-license-management",
-      "quote": "Commercial (ADR) | 100% of all eligible paid Microsoft 365 seats",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Cost and licensing: ADR; controls[6].note",
-      "type": "licensing",
-      "claim": "Seats covered by Multi-Geo do not also require ADR licences.",
+      "claim": "Seats covered by Multi-Geo do not additionally require ADR licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-license-management",
       "quote": "Customers who purchase Multi-Geo licenses for their Tenant don't need to also purchase ADR for the same licenses.",
@@ -807,10 +758,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 67,
       "where": "Cost and licensing: ADR",
       "type": "availability",
-      "claim": "The EU is not available as a single ADR geography.",
+      "claim": "The European Union is not available as a single ADR geography.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-overview",
       "quote": "The European Union isn't available as a single ADR Geography.",
@@ -818,7 +769,7 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 68,
       "where": "Cost and licensing: Multi-Geo",
       "type": "licensing",
       "claim": "The Multi-Geo overview lists Enterprise Agreement, Web Direct and CSP licensing channels.",
@@ -829,10 +780,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 69,
       "where": "Cost and licensing: Multi-Geo",
       "type": "licensing",
-      "claim": "The Copilot residency page requires an active Enterprise or CSP Partner Agreement.",
+      "claim": "The Copilot residency page separately requires an active Enterprise or CSP Partner Agreement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings",
       "quote": "Customer must have an active Enterprise or CSP Partner Agreement.",
@@ -840,10 +791,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 70,
       "where": "Cost and licensing: Multi-Geo",
       "type": "licensing",
-      "claim": "The Copilot residency page requires purchased Multi-Geo units greater than 5% of eligible tenant licences.",
+      "claim": "The Copilot residency page requires purchased Multi-Geo units greater than 5% of eligible tenant licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings",
       "quote": "Total purchased Multi-Geo units must be greater than 5% of the total eligible licenses in the Tenant.",
@@ -851,41 +802,41 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 71,
       "where": "Cost and licensing: Multi-Geo",
       "type": "licensing",
-      "claim": "The Multi-Geo overview instead says EA customers must buy at least 5%.",
+      "claim": "The Multi-Geo overview instead gives an equal-to-or-greater-than-5% minimum for EA and CSP customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/microsoft-365-multi-geo",
-      "quote": "Enterprise Agreement customers must purchase a quantity of Multi-Geo licenses equal to or greater than 5% of their total eligible Microsoft 365 users.",
+      "quote": "Enterprise Agreement customers must purchase a quantity of Multi-Geo licenses equal to or greater than 5% ... Similarly, CSP partners must purchase and assign a quantity ... equal to or greater than 5%",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Cost and licensing: Multi-Geo",
-      "type": "licensing",
-      "claim": "The Multi-Geo overview says CSP partners must purchase and assign at least 5%.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/microsoft-365-multi-geo",
-      "quote": "CSP partners must purchase and assign a quantity of Multi-Geo licenses equal to or greater than 5% of their customers' total eligible Microsoft 365 users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
+      "n": 72,
       "where": "Cost and licensing: unpublished prices",
       "type": "absence",
-      "claim": "The Microsoft Learn data-residency pages do not publish an ADR or Multi-Geo price.",
+      "claim": "The Microsoft Learn data residency pages publish no ADR price.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Advanced Data Residency Multi-Geo add-on price cost Microsoft Learn; \"Multi-Geo\" \"price\" \"Advanced Data Residency\". Opened ADR overview/license management, Multi-Geo overview, Copilot residency and compare-offerings; paid add-ons, no price.",
+      "quote": "Searched: site:learn.microsoft.com Advanced Data Residency Multi-Geo add-on pricing price. Read ADR overview, license management, migration initiation, residency overview and comparison; no ADR amount was published in those pages or relevant results.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Risks and limits: earlier movement",
+      "n": 73,
+      "where": "Cost and licensing: unpublished prices",
+      "type": "absence",
+      "claim": "The Microsoft Learn data residency pages publish no Multi-Geo price.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com Advanced Data Residency Multi-Geo add-on pricing price. Read Multi-Geo overview, Copilot residency, residency overview and comparison; no Multi-Geo amount was published in those pages or relevant results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risks and limits: clearing Move data across regions",
       "type": "behaviour",
       "claim": "Clearing Move data across regions cannot reverse movement that already occurred.",
       "status": "supported",
@@ -895,10 +846,10 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 75,
       "where": "Risks and limits: not an off switch",
       "type": "applicability",
-      "claim": "Move data across regions does not govern or disable all Copilot and generative AI features.",
+      "claim": "Move data across regions does not govern or turn off all Copilot and generative AI features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
       "quote": "The Move data across regions checkbox isn't designed to turn off Copilots and generative AI features. Not all Copilot and generative AI features are governed by this setting.",
@@ -906,10 +857,10 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 76,
       "where": "Risks and limits: not an off switch",
       "type": "behaviour",
-      "claim": "Disabling cross-region movement in an environment that needs it can produce a Generative AI not available error for Copilot Studio agents.",
+      "claim": "Disabling cross-region movement in an environment that requires it can cause a Generative AI not available error for Copilot Studio agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/generative-answers/generative-ai-not-available",
       "quote": "If data movement across regions is disabled in an environment that needs it for generative AI features, then these features aren't available for agents. If the environment requires cross-geo calls, users receive an error message",
@@ -917,10 +868,10 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Risks and limits: model exceptions",
+      "n": 77,
+      "where": "Risks and limits: models ignore restriction",
       "type": "behaviour",
-      "claim": "Some Copilot Studio models may process data outside the environment's geography even when cross-geo movement is restricted.",
+      "claim": "Some Copilot Studio models may process outside the environment's region even with cross-geo movement restricted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
       "quote": "Some models might process data outside your environment's geographic region, even when cross-geo data movement is restricted.",
@@ -928,54 +879,54 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Risks and limits: Multi-Geo",
+      "n": 78,
+      "where": "Risks and limits: Multi-Geo changes EU Data Boundary scope",
       "type": "applicability",
-      "claim": "Customers who have purchased or used Multi-Geo are outside the EU Data Boundary scope for Microsoft 365.",
+      "claim": "Customers that purchased or used Multi-Geo are outside the EU Data Boundary scope for Microsoft 365.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/microsoft-365-multi-geo",
-      "quote": "Customers who have purchased or used Multi-Geo Capabilities are not in scope for the EU Data Boundary, even if their tenant is listed as being in a country or region in the EU or EFTA.",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
+      "quote": "Customers who have purchased or used Multi-Geo Capabilities are not in scope for the EU Data Boundary for Microsoft 365 even if their tenant is listed as being in a country or region in the EU or EFTA.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Risks and limits: Claude processing",
+      "n": 79,
+      "where": "Risks and limits: Claude processing leaves the boundary",
       "type": "behaviour",
-      "claim": "For the documented EU Data Boundary transfer case, Anthropic processes Claude customer data in the United States.",
+      "claim": "Whenever Claude models are allowed, Anthropic processes customer data in the United States.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/privacy/eudb/eu-data-boundary-transfers-for-all-services",
+      "quote": "Customer Data for some Claude models from Anthropic as a subprocessor is processed and stored in the EU Data Boundary. ... For all other Claude models from Anthropic, Customer Data is processed by Anthropic in the United States.",
+      "severity": "blocker",
+      "fix": "Replace the unconditional US-processing statement with: 'Some Claude models as a subprocessor process and store customer data within the EU Data Boundary; for other Claude models, Anthropic processes customer data in the United States.' Rename the bullet to 'Claude processing location depends on model and settings.' Keep the EU-hosted-model and flex-routing qualification specified in the correction to the blanket exclusion."
+    },
+    {
+      "n": 80,
+      "where": "Risks and limits: Claude processing leaves the boundary",
+      "type": "behaviour",
+      "claim": "Customer data for the documented cross-boundary Claude subprocessor processing continues to be stored in the EU Data Boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/privacy/eudb/eu-data-boundary-transfers-for-all-services",
-      "quote": "When customers allow the use of Claude models from Anthropic with Microsoft Generative AI Services, Customer Data is processed by Anthropic in the United States.",
+      "quote": "For all other Claude models from Anthropic, Customer Data is processed by Anthropic in the United States. Customer Data continues to be stored in the EU Data Boundary.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
-      "where": "Risks and limits: Claude processing",
-      "type": "behaviour",
-      "claim": "In that EU Data Boundary transfer case, customer data continues to be stored in the EU Data Boundary.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/privacy/eudb/eu-data-boundary-transfers-for-all-services",
-      "quote": "Customer Data continues to be stored in the EU Data Boundary.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Risks and limits: Claude processing; Open questions",
+      "n": 81,
+      "where": "Risks and limits: Claude models coming in December",
       "type": "date",
       "claim": "Microsoft says Claude models are coming into the EU Data Boundary starting in December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
-      "quote": "Claude models from Anthropic are coming into the EU Data Boundary starting in December 2026.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary.",
+      "severity": "minor",
+      "fix": "Replace the forward-looking sentence with 'Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary.' The December timing is supported, but this is already available on the December 13 run date."
     },
     {
-      "n": 87,
+      "n": 82,
       "where": "Risks and limits: Anthropic models with Data Retention",
       "type": "behaviour",
-      "claim": "Anthropic, not Microsoft, stores data for Anthropic models with Data Retention.",
+      "claim": "For Anthropic models with Data Retention, Anthropic stores the data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "This means data is stored by Anthropic",
@@ -983,10 +934,10 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 83,
       "where": "Risks and limits: Anthropic models with Data Retention",
       "type": "applicability",
-      "claim": "Anthropic models with Data Retention are outside the Microsoft Customer Agreement's Product Terms and DPA commitments.",
+      "claim": "Anthropic models with Data Retention are not subject to the Microsoft Product Terms and DPA commitments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "not subject to your Microsoft Customer Agreement including commitments in the Product Terms and DPA.",
@@ -994,10 +945,10 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 84,
       "where": "Risks and limits: Anthropic models with Data Retention",
       "type": "behaviour",
-      "claim": "Anthropic stores most inputs and outputs for these Data Retention models for up to 30 days.",
+      "claim": "Anthropic stores most inputs and outputs for these retention models for up to 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Anthropic (not Microsoft) stores most inputs and outputs for up to 30 days before deleting them.",
@@ -1005,7 +956,7 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 85,
       "where": "Risks and limits: Anthropic models with Data Retention",
       "type": "behaviour",
       "claim": "For potential Usage Policy violations, Anthropic may retain content for up to two years.",
@@ -1016,21 +967,21 @@
       "fix": null
     },
     {
-      "n": 91,
+      "n": 86,
       "where": "Risks and limits: Anthropic models with Data Retention",
       "type": "behaviour",
-      "claim": "For potential Usage Policy violations, Anthropic may retain trust and safety classification scores for up to seven years.",
+      "claim": "Anthropic may retain trust and safety classification scores for up to seven years in those cases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "If Anthropic's trust and safety classifiers identify potential violations of Anthropic's Usage Policy, Anthropic may retain content (inputs and outputs) for up to two years and trust and safety classification scores for up to seven years.",
+      "quote": "Anthropic may retain content (inputs and outputs) for up to two years and trust and safety classification scores for up to seven years.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 92,
+      "n": 87,
       "where": "Risks and limits: Anthropic models with Data Retention",
       "type": "default",
-      "claim": "Anthropic models with Data Retention remain inaccessible until the tenant administrator explicitly opts in.",
+      "claim": "Anthropic models with Data Retention remain off until a tenant administrator explicitly opts in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "No users will have access to these models until the tenant admin explicitly opts in to enable use of Anthropic models with Data Retention.",
@@ -1038,10 +989,10 @@
       "fix": null
     },
     {
-      "n": 93,
-      "where": "Risks and limits: ADR migration",
+      "n": 88,
+      "where": "Risks and limits: ADR migration waits",
       "type": "behaviour",
-      "claim": "ADR migration starts only after the Global Administrator completes the opt-in.",
+      "claim": "ADR data migration does not start before the Global Administrator opts in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-initiate-migration",
       "quote": "The data migration process doesn't begin until the Tenant Global Administrator completes the opt-in step.",
@@ -1049,10 +1000,10 @@
       "fix": null
     },
     {
-      "n": 94,
-      "where": "Risks and limits: ADR migration",
-      "type": "date",
-      "claim": "Microsoft uses reasonable efforts to finish ADR migration within 12 months after initiation.",
+      "n": 89,
+      "where": "Risks and limits: ADR migration waits",
+      "type": "behaviour",
+      "claim": "Microsoft uses reasonable efforts to complete ADR migration within 12 months after initiation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-adr-initiate-migration",
       "quote": "Microsoft uses reasonable efforts to complete ADR Customer Data migration within 12 months from the time the Tenant Global Administrator initiates migration.",
@@ -1060,10 +1011,10 @@
       "fix": null
     },
     {
-      "n": 95,
+      "n": 90,
       "where": "Risks and limits: new PDL",
       "type": "behaviour",
-      "claim": "Changing PDL does not automatically move an existing OneDrive.",
+      "claim": "Changing a user's PDL does not automatically move an existing OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-multi-geo-user-testing",
       "quote": "If the user already has a OneDrive site created in the Tenant, setting their PDL won't automatically move their existing OneDrive.",
@@ -1071,7 +1022,7 @@
       "fix": null
     },
     {
-      "n": 96,
+      "n": 91,
       "where": "Risks and limits: new PDL",
       "type": "behaviour",
       "claim": "Exchange Online automatically relocates the mailbox after a PDL change.",
@@ -1082,10 +1033,10 @@
       "fix": "Replace 'Exchange Online relocates the mailbox automatically' with 'Exchange Online relocates the mailbox automatically if the PDL changes and MailboxRegion no longer matches the Mailbox Database Geo Location code'."
     },
     {
-      "n": 97,
-      "where": "Governance controls: Flex routing is set twice; controls[1].governs",
+      "n": 92,
+      "where": "controls[1].governs; Governance controls: Flex routing is set twice",
       "type": "applicability",
-      "claim": "The Microsoft 365 flex routing setting applies to Microsoft Copilot and Copilot Chat.",
+      "claim": "Microsoft 365 admin center flex routing applies to Microsoft Copilot and Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
       "quote": "The Microsoft 365 admin center setting applies to Microsoft Copilot and Copilot Chat.",
@@ -1093,10 +1044,10 @@
       "fix": null
     },
     {
-      "n": 98,
-      "where": "Governance controls: Flex routing is set twice; controls[2].governs",
+      "n": 93,
+      "where": "controls[2].governs; Governance controls: Flex routing is set twice",
       "type": "applicability",
-      "claim": "The Power Platform flex routing setting applies to Copilot experiences in Dynamics 365, Power Platform and Copilot Studio.",
+      "claim": "Power Platform admin center flex routing applies to Dynamics 365, Power Platform and Copilot Studio experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
       "quote": "The Power Platform admin center setting applies to Copilot experiences in Dynamics 365, Power Platform, and Copilot Studio.",
@@ -1104,10 +1055,10 @@
       "fix": null
     },
     {
-      "n": 99,
+      "n": 94,
       "where": "Governance controls: Flex routing is set twice",
       "type": "behaviour",
-      "claim": "Power Platform honours the Microsoft 365 flex routing setting unless its own setting is more restrictive.",
+      "claim": "The Power Platform flex routing setting honors Microsoft 365's setting unless Power Platform is more restrictive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-flex-routing",
       "quote": "The flex routing setting in the Power Platform admin center will honor the flex routing setting in the Microsoft 365 admin center unless the current setting in the Power Platform admin center is more restrictive.",
@@ -1115,10 +1066,10 @@
       "fix": null
     },
     {
-      "n": 100,
+      "n": 95,
       "where": "Governance controls: At scale",
       "type": "applicability",
-      "claim": "The Generative AI settings environment group rule controls Move data across regions at scale.",
+      "claim": "The Generative AI settings environment group rule controls Move data across regions across environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot",
       "quote": "Is it possible to modify the \"Move data across regions\" checkbox at scale across all my environments?\nYes, you can use the Generative AI settings environment rule to control this at scale.",
@@ -1126,10 +1077,10 @@
       "fix": null
     },
     {
-      "n": 101,
+      "n": 96,
       "where": "Governance controls: At scale",
       "type": "admin-path",
-      "claim": "The group rule is reached at Power Platform admin center > Manage > Environment groups > group > Rules > Generative AI settings.",
+      "claim": "The environment group rule is reached at Manage > Environment groups > group > Rules > Generative AI settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
       "quote": "Select Manage in the navigation pane. ... select Environment groups. ... select the group you created. ... Select the Rules tab for that group. ... Select a rule to open its configuration panel.",
@@ -1137,10 +1088,10 @@
       "fix": null
     },
     {
-      "n": 102,
+      "n": 97,
       "where": "Governance controls: At scale",
-      "type": "behaviour",
-      "claim": "Environment groups can contain only managed environments.",
+      "type": "applicability",
+      "claim": "Environment groups contain only managed environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
       "quote": "Environment groups can only contain managed environments.",
@@ -1148,31 +1099,31 @@
       "fix": null
     },
     {
-      "n": 103,
+      "n": 98,
       "where": "Governance controls: At scale",
       "type": "behaviour",
-      "claim": "A published environment group rule overrides corresponding environment-level generative AI settings.",
+      "claim": "A published environment group Generative AI settings rule overrides individual environment settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "If you've published any of the following rules within your environment group, the corresponding settings at the environment level are overridden when added to the group: sharing limits, maker welcome content, solution checker, usage insights, backup retention, and generative AI settings.",
+      "quote": "If you've published any of the following rules within your environment group, the corresponding settings at the environment level are overridden when added to the group: ... generative AI settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 104,
+      "n": 99,
       "where": "What to check: Data Location Card",
       "type": "behaviour",
-      "claim": "The Data Location Card shows committed geography for displayed services.",
+      "claim": "The Data Location Card displays the current and committed geography for displayed services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-data-location-card",
-      "quote": "Committed Geography | The location where Microsoft commits to store Customer Data based on your Data Residency commitments",
+      "quote": "Current Geography | The location where Customer Data is currently stored ... Committed Geography | The location where Microsoft commits to store Customer Data based on your Data Residency commitments",
       "severity": null,
       "fix": null
     },
     {
-      "n": 105,
+      "n": 100,
       "where": "What to check: Data Location Card",
-      "type": "availability",
+      "type": "behaviour",
       "claim": "Copilot Chat is not currently displayed in the Data Location Card.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-data-location-card",
@@ -1181,9 +1132,9 @@
       "fix": null
     },
     {
-      "n": 106,
+      "n": 101,
       "where": "What to check: Data Location Card",
-      "type": "availability",
+      "type": "behaviour",
       "claim": "The Data Location Card does not show Multi-Geo satellite locations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-data-location-card",
@@ -1192,24 +1143,35 @@
       "fix": null
     },
     {
-      "n": 107,
-      "where": "Open questions: data in processing",
-      "type": "behaviour",
-      "claim": "Detailed Microsoft 365 data-in-processing documentation is still forthcoming.",
+      "n": 102,
+      "where": "Open questions: per-geography inference",
+      "type": "absence",
+      "claim": "Detailed Microsoft 365 data-in-processing documentation giving the inference location for each tenant geography remains unpublished.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-overview",
-      "quote": "Detailed documentation for data in processing is coming soon.",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com Copilot in-country processing admin setting data residency. Read m365-dr-overview ('Detailed documentation for data in processing is coming soon'), Copilot privacy and residency; no complete tenant-geography inference map found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
+      "where": "Open questions: in-country processing tenant setting",
+      "type": "absence",
+      "claim": "Whether Copilot in-country processing has a tenant setting is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com Copilot in-country processing admin setting data residency. Read Copilot privacy, flex routing, subprocessor and residency guidance; found storage and EU-boundary controls, not a Copilot in-country inference tenant setting.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T06:53:56.417Z",
+    "at": "2026-12-13T13:49:49.389Z",
     "summary": {
       "links": 17,
       "unreachable": 0,
       "uiPaths": 6,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -1385,7 +1347,9 @@
           "AI providers operating as Microsoft subprocessors",
           "Choose who can access Anthropic models for Copilot and generative AI experiences"
         ],
-        "missing": []
+        "missing": [
+          "Choose who can access Anthropic models for Copilot and generative AI experiences"
+        ]
       },
       {
         "index": 5,
@@ -1421,6 +1385,12 @@
       "date": "2026-11-26",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

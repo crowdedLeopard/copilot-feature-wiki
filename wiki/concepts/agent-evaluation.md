@@ -4,8 +4,8 @@ title: "Agent evaluation in Copilot Studio: how agents are tested, what the test
 slug: "agent-evaluation"
 summary: "Agent evaluation runs a set of test questions against a Copilot Studio agent and scores each answer. Administrators decide how many Copilot Credits evaluation runs can draw and whether makers may run them under an authenticated account."
 created: "2026-11-27"
-updated: "2026-11-27"
-version: 2
+updated: "2026-12-13"
+version: 3
 tags: ["agent-evaluation","copilot-studio","graders","quality-assurance","copilot-credits","data-policies","power-platform-admin-center"]
 covers: ["graders"]
 sources:
@@ -29,6 +29,9 @@ sources:
     kind: "learn"
   - title: "Run evaluations and view results"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results"
+    kind: "learn"
+  - title: "Copilot Studio overview"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"
     kind: "learn"
   - title: "Overview of usage-based billing"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview"
@@ -123,18 +126,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-13"
+    note: "Corrected the GCC limitation to name the Text match test method, narrowed the note on the scope of the credit controls, removed a checklist item with no matching control, and added the Copilot Studio overview as a source."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 76
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "ec73b63da201b622b910d27c7fa9c191"
+  contradicted: 0
+  attempts: 0
+  hash: "a9e6e189c364319d77d0486cc33877fd"
 ---
 
 ## What it is
@@ -175,7 +182,7 @@ A credit rate specific to evaluation is not yet published; rates and purchase op
 - **The data policy route may not hold.** Copilot Studio's data policy page says blocking the **Microsoft Copilot Studio** connector stops makers running evaluations with an authenticated account. Power Platform's connector classification page lists **Microsoft Copilot Studio** among connectors that can't be blocked by data policies, and says advanced connector policies can restrict those connectors. Test the policy in a non-production environment before relying on it.
 - **Content safety scores are not a safety guarantee.** Microsoft says content safety evaluations don't guarantee that an agent is safe or appropriate for every scenario.
 - **Evaluate shows estimates.** The credit figures in **Evaluate** are approximations; budget from **Monitor** and the Power Platform admin center.
-- **GCC differences.** In Government Community Cloud, makers can't add a user profile to test sets and can't use the similarity test method.
+- **GCC differences.** In Government Community Cloud, makers can't add a user profile to test sets and can't use the Text match test method.
 
 ## Governance controls
 
@@ -194,7 +201,7 @@ A credit rate specific to evaluation is not yet published; rates and purchase op
 
 Credit allocation and the tenant-capacity setting need the **Power Platform Administrator** or **Global Administrator** role, or an equivalent role that can manage licensing and capacity. Clearing **Draw from the available capacity in my tenant** does not stop consumption through a pay-as-you-go billing plan linked to the environment (**Bill to my pay-as-you-go billing plan** under **Capacity overages**). Where a published environment group rule governs the tenant-capacity setting, it can't be overridden for one environment. Azure budgets and alerts on a pay-as-you-go plan notify but don't stop usage.
 
-These credit controls govern all Copilot Studio usage in the environment or agent, not evaluation alone. Evaluation results and per-run credit estimates appear in Copilot Studio; billed consumption appears on the agent's **Monitor** page and under **Licensing** > **Copilot Studio** in the Power Platform admin center.
+These capacity and consumption controls apply across Copilot Studio, not to evaluation alone. Evaluation results and per-run credit estimates appear in Copilot Studio; billed consumption appears on the agent's **Monitor** page and under **Licensing** > **Copilot Studio** in the Power Platform admin center.
 
 ## What to check
 
@@ -202,7 +209,6 @@ These credit controls govern all Copilot Studio usage in the environment or agen
 - Review whether agents that run evaluations on a schedule have a monthly limit with **Stop usage** set.
 - Test whether your data policy blocks authenticated evaluation runs in a test environment before relying on it.
 - Confirm that release processes export evaluation results before the 89-day window closes.
-- Identify agents set to **Authenticate manually**, which evaluation does not support.
 
 ## Open questions
 
@@ -210,13 +216,3 @@ These credit controls govern all Copilot Studio usage in the environment or agen
 - Does a per-agent monthly limit with **Stop usage** stop evaluation runs, or only the agent's conversations?
 - Which of the two Microsoft pages is right about blocking the **Microsoft Copilot Studio** connector with a data policy?
 - Will Microsoft add an environment or tenant setting that turns agent evaluation off?
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risks and limits: GCC differences / availability: GCC makers cannot use the similarity test method. | Found: You can't use Text match for evaluations. All other test methods are available. | Fix: Replace the GCC bullet with: 'In Government Community Cloud, makers can't add a user profile to test sets and can't use the Text match test method.' The cited standard-harness page names Text match, not the new experience's Text similarity. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-intro
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: definition / behaviour: Evaluations can validate agents before and after publication. | Found: Evaluations: validate quality with test sets and a shared grader library before and after you publish. | Fix: Add https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio to sources for the existing before-and-after-publication statement. | Source: https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
-- [supported, minor] Governance controls: scope of credit controls / applicability: These credit controls govern all Copilot Studio usage in the environment or agent, not evaluation alone. | Found: The capacity and consumption controls in the Power Platform admin center apply across Copilot Studio. They aren't exclusive to the Microsoft Copilot harness. | Fix: Replace the sentence with: 'These capacity and consumption controls apply across Copilot Studio, not to evaluation alone.' This preserves the documented product-wide scope without implying that each control stops every type of usage; the capacity page states that per-agent limits do not stop agent flows. | Source: https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness
-- [contradicted, minor] What to check: Identify agents set to Authenticate manually / consistency: The checklist asks readers to take stock of an authentication setting that has no corresponding control row. | Found: Identify agents set to Authenticate manually, which evaluation does not support. | The controls table lists connector blocking, environment credits, agent limits, evaluation runs and an evaluation-off switch, but no authentication setting. | Fix: Remove the final What to check bullet, 'Identify agents set to Authenticate manually, which evaluation does not support.' Keep the supported authentication limitation in Risks and limits; do not add a control row.
--->

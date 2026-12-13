@@ -169,18 +169,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 8
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-13"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 73
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "9d5c509e31bb05f39b83350ac65b8542"
 ---
 
@@ -282,9 +284,11 @@ cost: Variable. Existing agent usage is measured in Copilot Credits; qualifying 
 impact: Medium. Makers of agents on the Microsoft 365 channel, their users and the compliance team that owns the label taxonomy would notice; users without agents on that channel would not.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing, final paragraph; Governance guidance: Before rollout / licensing: The recommended label-based Copilot DLP policy's prerequisites are described only as its own Microsoft 365 licensing, without the tenant E5 qualification. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: After the sentence about Purview's own licensing, add: 'The Copilot DLP location page states that the tenant must have an E5 licence to configure Content contains > Sensitivity labels; if labels cannot be selected in a rule, verify that prerequisite.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. This is a prerequisite of the existing DLP control, not a published licence for the planned upload feature. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview DLP path reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork location in the custom policy wizard. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[2].ui.path and the matching table path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The cited page documents this condition; the existing path stops early on the correct wizard page. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: The printed sensitivity-label editing path reaches Access control through the label scope and Control access choices. | Found: make sure the Files & other data assets option is selected for the label's scope ... on the Choose protection settings for the types of items you selected page ... select Control access. ... On the Access control page | Fix: Extend controls[3].ui.path and its table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now'. Keep the EXTRACT note. The already-cited create-sensitivity-labels page confirms the portal entry and Edit label steps. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview DLP path reaches the Copilot location in the custom policy wizard. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[2].ui.path and the matching table path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The existing path stops early on the correct policy page. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: The label-encryption path reaches Access control through the label scope and Control access choices. | Found: make sure the Files & other data assets option is selected for the label's scope ... on the Choose protection settings for the types of items you selected page ... select Control access. ... On the Access control page | Fix: Extend controls[3].ui.path and the matching table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now'. The cited create-sensitivity-labels page confirms the portal entry and Edit label steps. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

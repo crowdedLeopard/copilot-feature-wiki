@@ -125,15 +125,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 117 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 117
+  confirmed: 117
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -241,8 +243,8 @@ cost: Low. The only cost the sources show is admin time; Learn lists the Microso
 impact: Low. The controls are used by admins and by developers who register servers; users notice only when a server, plugin or tool they rely on is blocked or not approved.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Governance guidance: Before rollout / behaviour: The MCP management page describes the external publisher category as certified external publishers. | Found: Under the installation settings, choose which publisher categories users can access: Microsoft, your organization, or certified external publishers. | Fix: Add to controls[3].note: 'The Agent settings page describes the external option as allowing non-Microsoft agents and plugins built by external developers, without the certification qualifier (https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings).' The briefing already gives the different label but should explicitly flag the difference in documented reach. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [supported, minor] controls[3].note; Governance guidance: Before rollout / behaviour: The MCP management page describes the external publisher category as certified external publishers. | Found: Under the installation settings, choose which publisher categories users can access: Microsoft, your organization, or certified external publishers. | Fix: Add to controls[3].note: 'The Agent settings page describes the external option as allowing non-Microsoft agents and plugins built by external developers, without the certification qualifier (https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings).' The existing note gives the alternate label but should explicitly flag the different documented reach. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 -->

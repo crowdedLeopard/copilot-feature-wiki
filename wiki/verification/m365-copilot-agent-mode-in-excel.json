@@ -2,47 +2,52 @@
   "slug": "m365-copilot-agent-mode-in-excel",
   "roadmapId": 527835,
   "title": "Excel on the web: Copilot Agent Mode (Edit with Copilot) builds and edits workbooks through chat",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-13",
-    "reasons": [
-      "4 blocking findings (claims 32, 44, 47, 53)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 56,
+    "claims": 63,
+    "confirmed": 63,
     "unconfirmed": 0,
-    "contradicted": 4,
-    "blocker": 4,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 1
   },
-  "summary": "Hold: the Anthropic control label and the statements about EU processing and regional defaults no longer match Microsoft's current guidance. The DLP recommendation also omits the required E5 licence; the roadmap facts and the Copilot add-on licensing are supported.",
+  "summary": "The briefing passes: the licensing, launch details, Anthropic controls and sensitivity-label protection are supported by Microsoft's documentation. One minor correction would make the DLP instructions clearer: the displayed route stops at the policy location rather than the label condition and blocking action.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "What's changing; title",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap calls the capability Agent Mode in Excel.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "Microsoft Copilot (Microsoft 365): Agent Mode in Excel",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -53,29 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
-      "where": "front matter: platforms; title; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Excel on Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Excel\", \"Microsoft Copilot (Microsoft 365)\"], \"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is December CY2025.",
@@ -86,7 +69,29 @@
       "fix": null
     },
     {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 6,
+      "where": "front matter: platforms; What's changing; Scope; title",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -97,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modified timestamp is February 13, 2026 at 23:15:55.",
+      "claim": "The roadmap modification timestamp is 2026-02-13T23:15:55.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-02-13T23:15:55\"",
@@ -108,32 +113,21 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Excel and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Excel\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "title; summary; What's changing; Why it matters; Autonomy & actions; rationale: risk",
+      "where": "summary; What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "Copilot builds and changes workbooks through chat in response to the user's task.",
+      "claim": "Users can describe tasks through Copilot chat to build and change Excel workbooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "A new option is available in Copilot in Excel that enables you to edit your workbook through chat. You can use Copilot as an assistant to create and make changes by describing what you want to do through chat.",
+      "quote": "You can use Copilot as an assistant to create and make changes by describing what you want to do through chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing",
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Edit with Copilot uses Excel tables.",
+      "claim": "The capability uses Excel tables, charts, PivotTables and formulas.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Edit with Copilot in Excel to build and change workbooks, using Excel tools like tables, charts, PivotTables, and formulas to complete complex data tasks faster.",
@@ -142,42 +136,9 @@
     },
     {
       "n": 11,
-      "where": "What's changing",
+      "where": "title; What's changing",
       "type": "behaviour",
-      "claim": "Edit with Copilot uses Excel charts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Edit with Copilot in Excel to build and change workbooks, using Excel tools like tables, charts, PivotTables, and formulas to complete complex data tasks faster.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Edit with Copilot uses Excel PivotTables.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Edit with Copilot in Excel to build and change workbooks, using Excel tools like tables, charts, PivotTables, and formulas to complete complex data tasks faster.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Edit with Copilot uses Excel formulas.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Edit with Copilot in Excel to build and change workbooks, using Excel tools like tables, charts, PivotTables, and formulas to complete complex data tasks faster.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft now calls the capability Edit with Copilot, formerly Agent Mode.",
+      "claim": "Microsoft calls the former Agent Mode capability Edit with Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Edit with Copilot in Excel to enhance your productivity (formerly Agent Mode)",
@@ -185,30 +146,19 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 12,
       "where": "What's changing",
       "type": "date",
-      "claim": "The March 10, 2026 release notes list Edit with Copilot in Excel.",
+      "claim": "The cited Edit with Copilot release-note entry is under March 10, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "March 10, 2026 ... Excel ... Edit with Copilot in Excel to enhance your productivity (formerly Agent Mode)",
+      "quote": "## March 10, 2026\n\nUpdates released between February 24, 2026, March 10, 2026",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Edit with Copilot release entry names roadmap IDs 542182 and 527835.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Roadmap IDs: 542182, 527835",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Scope: Platforms",
+      "n": 13,
+      "where": "What's changing; Scope",
       "type": "availability",
       "claim": "The release notes list Windows, Web and Mac for Edit with Copilot in Excel.",
       "status": "supported",
@@ -218,10 +168,32 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users open Copilot chat in Excel and see a Let's edit together welcome message.",
+      "claim": "The release-note entry links roadmap IDs 542182 and 527835.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "**Roadmap IDs:**[542182](https://www.microsoft.com/microsoft-365/roadmap?filters=&amp;searchterms=542182), [527835](https://www.microsoft.com/microsoft-365/roadmap?filters=&amp;searchterms=527835)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Edit with Copilot is an option inside Copilot in Excel for editing through chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "A new option is available in Copilot in Excel that enables you to edit your workbook through chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users opening Copilot chat in Excel see a Let's edit together welcome message.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Open Copilot chat in Excel and see \"Let's edit together\" welcome message.",
@@ -229,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "If the welcome message is absent, users select Edit with Copilot from the tools menu.",
+      "type": "admin-path",
+      "claim": "If the welcome message is absent, users select Edit with Copilot from the tools menu in Excel's Copilot chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "If you don't see the message, then go to the tools menu and select \"Edit with Copilot\".",
@@ -240,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The workbook-editing capabilities previously called Agent Mode are part of regular Copilot in Excel.",
+      "claim": "The Business Central documentation says former Agent Mode workbook editing is now part of regular Copilot in Excel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/business-central/across-work-with-excel",
       "quote": "The workbook-editing capabilities previously called Agent Mode are now part of the regular Copilot in Excel experience.",
@@ -251,8 +223,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Governance guidance: At rollout",
+      "n": 19,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Copilot can edit the workbook directly in edit mode.",
       "status": "supported",
@@ -262,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Copilot can propose a plan first in plan mode.",
@@ -273,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Copilot can answer questions in chat mode.",
@@ -284,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "n": 22,
+      "where": "What's changing; summary; Risk assessment; controls[1].note; rationale: risk",
       "type": "behaviour",
-      "claim": "Users can select Claude in capabilities such as Edit with Copilot in Microsoft 365 apps.",
+      "claim": "Users can select Claude in Edit with Copilot in Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "In capabilities such as Edit with Copilot in Microsoft 365 apps or Researcher, users can select Claude.",
@@ -295,164 +267,43 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "front matter: defaultState; summary; Why it matters",
       "type": "default",
-      "claim": "Edit with Copilot reaches its licensed users as an available option without an administrator enabling this feature.",
+      "claim": "The feature is already available inside Copilot in Excel to its licensed audience without a separate rollout-enabling admin step.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "A new option is available in Copilot in Excel that enables you to edit your workbook through chat. ... Open Copilot chat in Excel and see \"Let's edit together\" welcome message.",
+      "quote": "A new option is available in Copilot in Excel that enables you to edit your workbook through chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot performs multi-step workbook updates at the user's request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Saves you time by letting Copilot perform multi-step workbook updates while you stay focused on insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot operates within the initiating user's permissions to workbook content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt. This means for a user to see an item in a prompt response, they must first have the necessary permissions to access the content of the item.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "summary; Why it matters; Risk assessment: Change & support; Scope: Users; rationale: impact",
-      "type": "availability",
-      "claim": "The Microsoft 365 Copilot licence entitles users to Edit with Copilot in Excel.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... Yes ... Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.notes; controls[0].note; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The service description marks Edit with Copilot as a Premium feature requiring a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot is an add-on plan, supporting the add-on licensing model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Copilot add-on has specific licensing prerequisites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].ui; rendered controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "User licence assignments are managed at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "Go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].api; rendered controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the selected licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[1].ui; rendered controls table",
-      "type": "admin-path",
-      "claim": "The Anthropic route ends at Choose who can access Anthropic models for Copilot and generative AI experiences.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save.",
-      "severity": "blocker",
-      "fix": "Replace the path with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. Change docs to https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models."
-    },
-    {
-      "n": 33,
-      "where": "controls[1].api; rendered controls table",
-      "type": "absence",
-      "claim": "No automation for assigning Anthropic provider access is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Anthropic AI providers subprocessor user access Microsoft Graph PowerShell configure settings API; site:learn.microsoft.com/graph Anthropic settings. Opened connect-to-ai-subprocessor, copilot-ai-provider-user-sec-group-access and copilotPolicySetting; no provider-assignment API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].note; Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "role",
-      "claim": "Managing the Anthropic setting requires AI Administrator or Global Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].note; Governance controls; rationale: risk",
+      "where": "controls[2].note; Governance controls; Risk assessment",
       "type": "applicability",
-      "claim": "Anthropic access assignments operate at provider level across Microsoft Copilot and Copilot Studio experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "These assignments are applied at the provider level and enforced across Microsoft Copilot and Copilot Studio experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance guidance: Before rollout; controls[1].governs",
-      "type": "applicability",
-      "claim": "Administrators can restrict Anthropic access to selected users or security groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "You can restrict user access to AI provider subprocessors by assigning permissions to specific users or Microsoft Entra ID security groups in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[2].ui; rendered controls table",
-      "type": "admin-path",
-      "claim": "The printed Purview route reaches the Copilot location when creating a custom DLP policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
-      "severity": "minor",
-      "fix": "Extend the route to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. Keep the note naming 'Prevent Copilot and Cowork from processing content'."
-    },
-    {
-      "n": 38,
-      "where": "controls[2].api; rendered controls table",
-      "type": "command",
-      "claim": "The printed New-DLPComplianceRule call uses AdvancedRule and RestrictAccess ExcludeContentProcessing=Block to create the Copilot restriction rule.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
-      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[2].note; Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Label-based processing restrictions cover Microsoft 365 Copilot, Copilot Chat, Cowork and Copilot in Word, Excel and PowerPoint.",
+      "claim": "Label-based DLP at the Copilot location covers Copilot in Excel as well as Microsoft 365 Copilot, Copilot Chat, Cowork, Word and PowerPoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "This feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint.",
@@ -460,32 +311,43 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].note; rendered controls table",
-      "type": "applicability",
-      "claim": "The label-based DLP rule uses Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content.",
+      "n": 27,
+      "where": "summary; Risk assessment; controls[2].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "A DLP rule can exclude content of files with chosen sensitivity labels from Copilot processing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Content contains > Sensitivity labels | Prevent Copilot and Cowork from processing content | Detects when a file or an email in Exchange has a chosen sensitivity label.",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Copilot skills are disabled when a file bearing a blocked sensitivity label is open in Excel.",
+      "claim": "Copilot skills are disabled when a file open in Excel has a sensitivity label covered by a prevent-processing DLP policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "When a file is open in Word, Excel, or PowerPoint and has a sensitivity label for which DLP policy is configured to prevent processing by Microsoft 365 Copilot and Copilot Chat, the skills in these apps are disabled.",
-      "severity": "minor",
-      "fix": "Add: 'Certain experiences that do not reference file content or do not use large language models are not currently blocked in the user experience.'"
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[2].note; Risk assessment: Data exposure",
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Copilot content-processing DLP policy is evaluated at file open in Excel.",
+      "claim": "Some experiences that do not reference file content or use large language models are not currently blocked in the user experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Certain experiences that don't reference file content or that aren't using any large language models aren't currently blocked on the user experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure; controls[2].note",
+      "type": "behaviour",
+      "claim": "The prevent-processing DLP policy is evaluated at file open in Excel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "In Word, Excel, and PowerPoint the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy to prevent Copilot from processing content is evaluated at file open.",
@@ -493,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "A sensitivity label applied mid-session is enforced the next time the file is opened.",
+      "claim": "A sensitivity label applied mid-session is enforced from the next time the file is opened.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "If a sensitivity label is applied mid-session, the policy will be enforced starting the next time the file is opened.",
@@ -504,21 +366,54 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 32,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "availability",
-      "claim": "Claude models in Copilot in Microsoft 365 apps are currently excluded from the EU Data Boundary.",
-      "status": "contradicted",
+      "claim": "As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within that boundary.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment.",
-      "severity": "blocker",
-      "fix": "Replace the blanket exclusion in Data exposure and the risk rationale with: 'As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary. Other Claude models are not yet covered. To keep processing within the boundary, select Models hosted within the EU and disable flex routing.' Cite https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor."
+      "quote": "As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Data exposure",
+      "n": 33,
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "availability",
-      "claim": "Claude models are excluded from in-country processing commitments where applicable.",
+      "claim": "Other Claude models are not yet covered by the EU Data Boundary processing commitment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Other Claude models aren't yet covered by the EU Data Boundary processing commitment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Models hosted within the EU restricts available Claude models to those included in the EU Data Boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "If you select Models hosted within the EU, only Claude models that are included in the EU Data Boundary will be available to your users. Currently, that's only Claude Opus 5.5 and Sonnet 5.5 models.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Keeping all processing within the EU Data Boundary requires disabling flex routing as well as selecting Models hosted within the EU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Claude models in Microsoft offerings are excluded from applicable in-country processing commitments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable.",
@@ -526,10 +421,109 @@
       "fix": null
     },
     {
+      "n": 37,
+      "where": "controls[1].note; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "Changing the Anthropic setting requires AI Administrator or Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No sign-in change is documented for this Excel capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Agent Mode Excel sign-in permissions admin control PowerShell' and 'Excel Agent Mode permissions'; read the Excel release-note entry, Business Central Excel guidance and Copilot DLP guidance. No feature-specific sign-in change was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot is an add-on plan with licensing prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "licensing.notes; summary; Cost and licensing; Scope; controls[0].note; rationale: cost and impact",
+      "type": "licensing",
+      "claim": "The service description classifies Edit with Copilot as a Premium feature requiring a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The service description publishes no separate Edit with Copilot charge or meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edit with Copilot meter'; read the entire cited Microsoft Copilot service description and the pay-as-you-go meters search excerpt. The service description names the add-on licence but no separate Edit with Copilot meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "The service description says Microsoft Purview controls require a Microsoft Purview licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "^11^Microsoft Purview controls: Requires license for Microsoft Purview, available as part of Microsoft 365 G3/G5 or as a standalone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing; controls[2].note; Governance guidance: At rollout",
+      "type": "licensing",
+      "claim": "The tenant needs an E5 licence to configure Content contains > Sensitivity labels for the Copilot DLP location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The service description lists Edit with Copilot as not currently available in GCC, GCCH and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "| Edit with Copilot in Word, Excel, PowerPoint, and OneNote | Yes | Not currently available | Not currently available | Not currently available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Clouds",
+      "type": "behaviour",
+      "claim": "Copilot structured Excel data analysis is affected in government clouds until Edit with Copilot in Excel is released there.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Copilot's ability to analyze structured Excel data is impacted until Edit with Copilot in Excel is released in GCC, GCC-High and DoD.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 46,
       "where": "Scope: Claude models",
       "type": "default",
-      "claim": "Claude models are on by default for most commercial customers.",
+      "claim": "Claude models are on by default for most commercial-cloud customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Microsoft enables Claude models on by default for most customers in commercial cloud.",
@@ -538,20 +532,53 @@
     },
     {
       "n": 47,
-      "where": "Scope: Claude models",
-      "type": "default",
-      "claim": "Claude models are disabled by default for customers within the EU Data Boundary and in the UK.",
-      "status": "contradicted",
+      "where": "Why it matters; Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "date",
+      "claim": "The change retiring the apps-only Anthropic option took effect on December 9, 2026.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
-      "quote": "The following changes took effect on December 9, 2026: ... If you hadn't previously made any selection, the option is now set to All users. ... If you had selected any other option, including No users, your selection hasn't changed.",
-      "severity": "blocker",
-      "fix": "Replace the blanket regional default with: 'On December 9, 2026, eligible tenants with no previous selection or with All users for Microsoft 365 apps only were changed to All users. Other selections, including No users, were unchanged. Check the tenant's current Anthropic setting.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps."
+      "quote": "On December 9, 2026, we retired the All users for Microsoft 365 apps only option that was available for eligible tenants when Anthropic is enabled as a subprocessor.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 48,
       "where": "Scope: Claude models",
+      "type": "default",
+      "claim": "Eligible tenants with no previous Anthropic selection changed to All users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "If you hadn't previously made any selection, the option is now set to All users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Claude models",
+      "type": "default",
+      "claim": "A previous All users for Microsoft 365 apps only selection changed to All users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "If the All users for Microsoft 365 apps only option was previously selected, the selection is now set to the All users option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Claude models",
+      "type": "default",
+      "claim": "Other Anthropic selections, including No users, were unchanged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "If you had selected any other option, including No users, your selection hasn't changed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Claude models",
       "type": "availability",
-      "claim": "Claude models are unavailable to federal GCC customers and all GCC High and DoD customers.",
+      "claim": "Claude models are unavailable for federal GCC customers and all GCC High and DoD customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Claude models aren't available for federal customers in GCC or for any customers in GCC High and Department of Defense (DoD) environments.",
@@ -559,145 +586,145 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
-      "type": "date",
-      "claim": "Microsoft made changes to the Anthropic setting effective December 9, 2026, relevant to EU, EFTA and UK tenants.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
-      "quote": "On December 9, 2026, we retired the All users for Microsoft 365 apps only option that was available for eligible tenants when Anthropic is enabled as a subprocessor.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps to sources and change 'take effect' to 'took effect' in Why it matters; December 9, 2026 is past on this run date."
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No change to sign-in or permissions is documented for this item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edit with Copilot Excel admin disable setting default automatic sign-in permissions audit; site:learn.microsoft.com/copilot Edit with Copilot permissions. Read the release entry, Business Central guidance and DLP security-context note; no item-specific sign-in or permission change found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The Copilot service description publishes no separate charge or meter for Edit with Copilot.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edit with Copilot Excel separate charge meter pricing. Read the full Copilot service description, release entry and returned Copilot overview licensing excerpts; the service description lists the add-on requirement but no separate Edit with Copilot charge or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 52,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "licensing",
-      "claim": "The service description's Microsoft Purview controls footnote requires a Microsoft Purview licence.",
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Anthropic user and group assignments apply at provider level across Microsoft Copilot and Copilot Studio experiences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Microsoft Purview controls: Requires license for Microsoft Purview, available as part of Microsoft 365 G3/G5 or as a standalone.",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "These assignments are applied at the provider level and enforced across Microsoft Copilot and Copilot Studio experiences.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Governance guidance: At rollout; controls[2].note; Cost and licensing",
-      "type": "licensing",
-      "claim": "Administrators are told to configure sensitivity-label DLP for Copilot without a specific E5 licensing prerequisite.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed.",
-      "severity": "blocker",
-      "fix": "Qualify the existing DLP recommendation and row note with 'The tenant must have an E5 licence to configure Content contains > Sensitivity labels for this location.' Add the same qualification to the existing indirect-costs paragraph, citing https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about."
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses reaches user licence assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 54,
-      "where": "controls[3]; rendered controls table; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant control specific to turning Edit with Copilot in Excel on or off on its own is documented.",
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Edit with Copilot Excel admin disable setting default; site:learn.microsoft.com/copilot Edit with Copilot disable. Read release notes, copilotPolicySetting, Business Central and provider guidance; found broader Copilot controls, not a separate Edit with Copilot tenant switch.",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "The Graph copilotPolicySetting reference lists Block Copilot Access to Open Content.",
+      "where": "controls[1].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models reaches Claude access configuration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-      "quote": "microsoft.copilot.blockaccesstoopenfiles | Block Copilot Access to Open Content",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models",
+      "quote": "select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. ... under Available subprocessors for your organization, select Anthropic. ... Under Choose which users can access Anthropic models",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Scope: Clouds; Open questions",
-      "type": "availability",
-      "claim": "The service description shows Edit with Copilot unavailable in GCC, GCCH and DoD.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation for configuring Anthropic provider user access is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Feature | Commercial/Worldwide | GCC | GCCH | DoD ... Edit with Copilot in Word, Excel, PowerPoint, and OneNote | Yes | Not currently available | Not currently available | Not currently available",
+      "source": null,
+      "quote": "Searched: 'Anthropic subprocessor access users Microsoft Graph API PowerShell setting', 'Anthropic subprocessor graph settings', 'Anthropic subprocessor beta API'; opened Claude administration, apps-option retirement and Graph copilotPolicySetting. No matching operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Scope: Clouds",
-      "type": "availability",
-      "claim": "Structured Excel analysis is affected in government clouds until Edit with Copilot is released there.",
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the DLP policy location.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Copilot's ability to analyze structured Excel data is impacted until Edit with Copilot in Excel is released in GCC, GCC-High and DoD.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "severity": "minor",
+      "fix": "The route correctly reaches the policy location but stops before its label-blocking rule. Retain the route and append to the row note: 'After selecting the location, configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' These condition and action labels are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about."
     },
     {
       "n": 58,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "behaviour",
-      "claim": "Edit with Copilot performs multi-step workbook updates.",
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed New-DLPComplianceRule command creates the Copilot rule with the ExcludeContentProcessing restriction set to Block.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Saves you time by letting Copilot perform multi-step workbook updates while you stay focused on insights.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Edit with Copilot works on the workbook the user opens.",
+      "where": "controls[3]; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant UI setting or automation dedicated to turning Edit with Copilot in Excel on or off separately is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Open an Excel workbook with data you want to analyze. ... Open Edit with Copilot. ... Ask Copilot to complete a task like summarizing trends, cleaning data, or creating a visualization with Python.",
+      "source": null,
+      "quote": "Searched: 'Edit with Copilot Excel admin disable policy enable', 'Edit with Copilot Excel policy', 'Edit with Copilot Excel Graph disable'; opened release notes, Business Central Excel guidance and Graph copilotPolicySetting. No dedicated Excel editing switch or operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "rationale: risk",
-      "type": "applicability",
-      "claim": "Copilot operates on content the user already has permission to access.",
+      "where": "Open questions: Cloud Policy setting",
+      "type": "behaviour",
+      "claim": "The Graph copilotPolicySetting reference lists Block Copilot Access to Open Content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt. This means for a user to see an item in a prompt response, they must first have the necessary permissions to access the content of the item.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "| microsoft.copilot.blockaccesstoopenfiles | Block Copilot Access to Open Content |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No permissions change is documented for this Excel capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Agent Mode Excel sign-in permissions admin control PowerShell' and 'Excel Agent Mode permissions'; opened Excel release notes, Business Central Excel guidance and Copilot DLP guidance. No changed permission model for this capability was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "availability",
+      "claim": "EU, EFTA and UK tenants were the audience for the Anthropic apps setting whose retirement the briefing asks administrators to review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "To provide additional flexibility in model choice for customers in the European Union (EU), European Free Trade Association (EFTA), and United Kingdom (UK), Microsoft Copilot includes an admin setting that enables the use of Anthropic models",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot edits the workbook the user is working in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/across-work-with-excel",
+      "quote": "Copilot in Excel works in the workbook. If you use Edit in Excel, review the changes before choosing Publish in the Excel add-in.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T09:15:40.543Z",
+    "at": "2026-12-13T13:49:22.975Z",
     "summary": {
-      "links": 11,
+      "links": 12,
       "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -720,6 +747,11 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
         "ok": true,
         "status": 200
       },
@@ -749,7 +781,7 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models",
+        "url": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models",
         "ok": true,
         "status": 200
       },
@@ -787,7 +819,7 @@
         "index": 1,
         "side": "ui",
         "governs": "Which users may use Anthropic (Claude) models, including in Edit with Copilot",
-        "docs": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models",
+        "docs": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models",
         "reachable": true,
         "segments": [
           "Copilot",
@@ -796,11 +828,9 @@
           "AI providers operating as Microsoft subprocessors",
           "Available subprocessors for your organization",
           "Anthropic",
-          "Choose who can access Anthropic models for Copilot and generative AI experiences"
+          "Choose which users can access Anthropic models"
         ],
-        "missing": [
-          "Choose who can access Anthropic models for Copilot and generative AI experiences"
-        ]
+        "missing": []
       },
       {
         "index": 2,
@@ -847,6 +877,12 @@
     {
       "date": "2026-12-03",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

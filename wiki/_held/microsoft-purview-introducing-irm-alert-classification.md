@@ -75,18 +75,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 63 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 64
+  claims: 63
+  confirmed: 60
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "3bea2b07b3f6fa882020edaf386a0801"
 ---
 
@@ -183,10 +185,11 @@ cost: Low. Insider Risk Management is listed as included in Microsoft 365 E5-lev
 impact: Medium. Analysts and investigators who triage alerts will see new classification choices in place of dismissal reasons; other users do not notice.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] rationale: risk; Why it matters / behaviour: The update changes how decisions are recorded, not what is detected. | Found: Searched: Insider Risk Management alert classification detection data sources automated existing alerts; opened activities, configure and Defender IRM investigation; read roadmap and MC1568697. They describe analyst outcomes but do not guarantee unchanged detection. | Fix: In rationale: risk, replace 'and it changes how decisions are recorded, not what is detected' with 'and no change to detection is described'. In Why it matters, replace 'The effect is on how analysts record their decisions and how that record is used.' with 'The described effect is on how analysts record their decisions and how that record is used.'
+- [contradicted, blocker] What's changing: Learn documentation gap; Open questions: third classification label / absence: Microsoft Learn does not yet describe alert classification. | Found: You can also classify an alert as **True Positive**, **False Positive**, or **Benign Positive** to record the outcome of your review. | Fix: Replace the third paragraph's opening sentence with 'Microsoft Learn now documents alert classification as True Positive, False Positive or Benign Positive; the roadmap still lists the item as In development. The additional workflow details below come from the Microsoft notice MC1568697.' Replace the second Open questions bullet with 'What are the predefined classification reasons?' Keep the existing attributed comparison between the roadmap's Benign (operational) and the notice's Benign Positive. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
+- [unsupported, major] rationale: risk; Why it matters: described effect / behaviour: The update changes how decisions are recorded, not what is detected. | Found: Searched: "insider risk" "alert classification" "detection" "data". Opened activities and configure; read roadmap and MC1568697. They describe classification outcomes but do not guarantee that detection remains unchanged. | Fix: In rationale: risk, replace 'and it changes how decisions are recorded, not what is detected' with 'and no change to detection is described'. In Why it matters, replace 'The effect is on how analysts record their decisions and how that record is used.' with 'The described effect is on how analysts record their decisions and how that record is used.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's instructions to inventory and update Alerts dashboard filters have a corresponding control row. | Found: List the saved filters, reports and written procedures ... including the Alert dismissal reason filter ... Compare alert filters and reporting ... The controls table contains only role-group membership. | Fix: Replace the Before rollout filter-inventory bullet with 'List reports and written procedures that use dismissal reasons.' Replace the After rollout filter-update bullet with 'Compare reporting with the new classifications, and update any that relied on dismissal reasons.' Do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist's directions to inventory and update saved alert filters are covered by the controls table. | Found: List the saved filters, reports and written procedures ... including the Alert dismissal reason filter ... Compare alert filters and reporting ... The controls table contains only role-group membership. | Fix: Replace the Before rollout filter-inventory bullet with 'List reports and written procedures that use dismissal reasons.' Replace the After rollout filter-update bullet with 'Compare reporting with the new classifications, and update any that relied on dismissal reasons.' Do not add a control row.
 -->

@@ -80,18 +80,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 46
+  confirmed: 44
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "019ed7a9435ec8a2d4dd1d94f77b2f6b"
 ---
 
@@ -185,4 +187,11 @@ Microsoft Learn documents no separate setting for executive summary slides at th
 risk: Low. The roadmap describes a draft slide generated for the user's presentation, and Microsoft Learn describes no new data access, connection or autonomous action for this feature.
 cost: Low. Microsoft's Copilot overview lists Copilot in PowerPoint under the Microsoft 365 Copilot (Basic) and (Premium) licences; a licence tier or meter specific to this feature is not yet published, so the known cost is admin time.
 impact: Low. People who build decks with Copilot in PowerPoint on Mac notice it; the roadmap item names no change for other users and no administrator step.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.model / licensing: The entitlement model for executive-summary slides with Agent Mode is mixed, based on Basic and Premium app experiences. | Found: [Edit with Copilot in Word, Excel, PowerPoint, and OneNote]^2^ ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Set licensing.model to included and notes to: 'Editing with Copilot in PowerPoint, formerly Agent Mode, requires a Microsoft 365 Copilot licence under the service description's Premium feature classification.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office, which says this experience was previously marketed as Agent Mode. Do not infer this editing entitlement from Basic's general PowerPoint access. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [contradicted, blocker] summary; licensing.notes; controls[0].note; Cost and licensing; Scope; Open questions; rationale: cost / licensing: Which Basic or Premium experience covers executive-summary slides with Agent Mode is not yet published. | Found: [Edit with Copilot in Word, Excel, PowerPoint, and OneNote]^2^ ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the repeated unresolved-tier statements with: 'Microsoft's service description lists editing with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence; Microsoft Support says this experience was formerly marketed as Agent Mode.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office. Remove the Basic-versus-Premium licensing question; keep the separate question about a feature-specific fair use limit. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

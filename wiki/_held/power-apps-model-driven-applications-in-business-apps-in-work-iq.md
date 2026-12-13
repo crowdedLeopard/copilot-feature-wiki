@@ -170,18 +170,20 @@ changes:
     note: "Correction: the App Access row's note now says to return to the environment and select the applications to block after saving, two Dataverse Web API pages back the REST call syntax, and the status now reads Launched, as on the roadmap."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 132 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 7
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-13"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 102
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 132
+  confirmed: 128
+  unconfirmed: 2
+  contradicted: 2
+  attempts: 1
   hash: "5da909896f90fc2f9dde91649de68f42"
 ---
 
@@ -302,8 +304,13 @@ cost: Variable. Learn says charges follow the experience used: Copilot Credits f
 impact: Medium. Users of model-driven apps in environments where Work IQ is on notice it first. Learn says it is on by default only in new public production environments, and has deferred switching on existing ones.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] What's changing: release phase; Scope: Copilot Studio / applicability: The Business Apps workload requires Enable preview workloads to be turned on in the agent's settings. | Found: Searched: "Work IQ" "Business Apps" "preview" Copilot Studio workload generally available; opened add-work-iq. It documents preview workloads generically, but does not identify Business Apps as requiring that switch. | Fix: Replace the Scope bullet with 'Copilot Studio: select Business Apps under Sources on the Work IQ tool; the Work IQ key features section says Business Apps is not selected by default.' Remove the claim that Business Apps requires the preview-workloads switch. Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq.
+- [contradicted, blocker] controls[5].ui; Governance controls table / admin-path: The route for allowing the Business Apps workload is Copilot Studio > agent > ellipsis (...) > Settings > Work IQ > Preview workloads > Enable preview workloads. | Found: On the Build tab, under Tools, select Work IQ. ... Under Sources, select the workloads to use ... Business Apps isn't selected by default. | Fix: Set controls[5].ui.path to 'agent > Build > Tools > Work IQ > Sources > Business Apps', retaining its current docs URL. Set governs to 'Whether a Copilot Studio agent can use the Business Apps workload' and note to 'Per-agent workload selection. Business Apps is not selected by default according to Work IQ key features; clear it under Sources to remove the workload.' Update the rendered row identically. Do not describe the generic preview switch as the Business Apps control. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: App Access is configured through Power Platform admin center > Security > Identity & access > App Access Control > environment > Enable > Save. | Found: Select **Security** > **Identity & access**. 3. Select **App Access Control**. 4. Select the environment in which you want to enable app access. 5. Select **Enable**, and then select **Save**. | Fix: The printed route is correct but stops at enabling App Access. To give a complete blocking route, use the already-cited general article: set controls[3].ui.path to 'Security > Identity and access > App access control > environment > Set up app access control > Access control > Enabled > application > Block' and controls[3].ui.docs to https://learn.microsoft.com/power-platform/admin/control-app-access-environment. Retain the prose explaining that the feature-specific article gives a different setup sequence. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
+- [unsupported, minor] What's changing; controls[5].governs and note; Open questions / behaviour: The current Copilot Studio page labels the workload Business apps (preview). | Found: Searched: "Work IQ" "Business Apps" "preview" Copilot Studio workload generally available; opened add-work-iq and use-business-apps-work-iq. The current workload label is Business Apps; no Business apps (preview) label was found. | Fix: Replace 'Business apps (preview)' with 'Business Apps' throughout. Remove the release-phase sentence and open question asserting that the current Copilot Studio page still labels this workload preview.
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: App Access is configured at Power Platform admin center > Security > Identity & access > App Access Control > environment > Enable > Save. | Found: Select Security > Identity & access. ... Select App Access Control. ... Select the environment ... Select Enable, and then select Save. ... Return to the environment and select the applications you want to block | Fix: The route reaches App Access but stops before blocking an application. Replace controls[3].ui.path with 'Security > Identity and access > App access control > environment > Set up app access control > Access control > Enabled > application > Block' and controls[3].ui.docs with https://learn.microsoft.com/power-platform/admin/control-app-access-environment. Keep the explanation that the feature-specific page gives a different setup sequence. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's launched status, default-on rollout and medium risk with variable metered cost. | Found: status: "launched"; risk: "medium"; cost: "variable"; defaultState: "on"; action: "prepare". The assessment scale assigns act-now to launched changes reaching users without admin action that need a control or decision. | Fix: Set action to 'act-now': the feature is launched, qualifying new production environments receive it by default, and the briefing identifies audience, participation and consumption decisions to take now.
 -->

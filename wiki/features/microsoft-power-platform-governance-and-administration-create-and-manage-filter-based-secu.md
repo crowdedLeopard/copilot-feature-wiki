@@ -133,15 +133,17 @@ changes:
     note: "Corrected: Dynamics 365 restricted-table licence wording, the full admin path to security roles, filter-edit timing and the autonomy bullet; added the FetchXML source and the role-assignment request body note."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -242,10 +244,11 @@ cost: Low. Filter-based security uses Dataverse tables under the Power Apps or P
 impact: Low. The new screen is used by administrators and makers who configure Dataverse security; end users notice only when a filter granted in their role changes the records they see.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Power Apps (maker) > environment > Solutions > solution > + New > More > Other > Record Filter reaches the form defining selected records. | Found: Go to Power Apps. Select your environment. Go to Solutions and create a new solution or open an existing solution. Select + New. Select More and Other. Select Record Filter. ... Copy the FetchXML and paste it in the FetchXML box. | Fix: Extend controls[0].ui.path to 'environment > Solutions > solution > + New > More > Other > Record Filter > FetchXML'. The cited page identifies FetchXML as the deciding field on the form. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-a-record-filter
-- [supported, minor] controls[1].ui / admin-path: Power Apps (maker) > environment > Solutions > solution > + New > More > Other > EntityRecordFilter reaches the table-association form. | Found: Return to your Solution. Select + New. Select More and Other. Select EntityRecordFilter. Enter a Name ... Select the Record Filter ... Enter the Related Entity, the logical name of the table, such as account. | Fix: Extend controls[1].ui.path to 'environment > Solutions > solution > + New > More > Other > EntityRecordFilter > Record Filter > Related Entity', following the cited form's filter selection and table field. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-an-entity-record-filter
-- [supported, minor] controls[3].ui; Governance controls / admin-path: Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles > security role manages users' role assignments. | Found: On the Users page select a user, and then select Manage security roles. Select or deselect security roles. ... The specified steps help you manage only direct role assignments for the user. | Fix: Append to controls[3].note: 'This UI manages direct role assignments only; roles inherited through group teams are managed separately.' This qualification is stated at https://learn.microsoft.com/power-platform/admin/assign-security-roles. | Source: https://learn.microsoft.com/power-platform/admin/assign-security-roles
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: The general licensing rule for building apps and flows with Dataverse tables is a Power Apps or Power Automate licence. | Found: A standalone Power Apps, Power Automate, or Copilot Studio plan is still needed to run apps/flows/bots with Dataverse. | Fix: The cited License requirements for tables URL now redirects to the Dynamics 365 licensing guide rather than the old article. Add https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq to sources. Replace the old article attribution and custom/Common Data Model table sentence in the licensing notes and body with: 'Microsoft's Power Platform licensing FAQs say a standalone Power Apps, Power Automate or Copilot Studio plan is needed to run apps, flows or bots with Dataverse.' Keep model included and retain the separate restricted-table qualification and feature-specific licensing gap. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq
+- [supported, minor] controls[0].ui; Governance controls / admin-path: Power Apps (maker) > environment > Solutions > solution > + New > More > Other > Record Filter reaches the record-filter form. | Found: Select your environment. ... Go to Solutions ... Select + New. ... Select More and Other. ... Select Record Filter. ... Copy the FetchXML and paste it in the FetchXML box. | Fix: Set controls[0].ui.path and the corresponding rendered path to 'environment > Solutions > solution > + New > More > Other > Record Filter > FetchXML'. The current path stops on the right form rather than at its deciding field. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-a-record-filter
+- [supported, minor] controls[1].ui; Governance controls / admin-path: Power Apps (maker) > environment > Solutions > solution > + New > More > Other > EntityRecordFilter reaches the table-association form. | Found: Return to your Solution. ... Select + New. ... Select More and Other. ... Select EntityRecordFilter. ... Select the Record Filter ... Enter the Related Entity, the logical name of the table, such as account. | Fix: Set controls[1].ui.path and its rendered counterpart to 'environment > Solutions > solution > + New > More > Other > EntityRecordFilter > Record Filter > Related Entity'. The current path stops on the right form before the filter selection and table field. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-an-entity-record-filter
+- [supported, minor] controls[3].ui; Governance controls / admin-path: Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles > security role manages a user's role assignments. | Found: On the Users page select a user, and then select Manage security roles. ... Select or deselect security roles. ... The specified steps help you manage only direct role assignments for the user. | Fix: Append to controls[3].note and the corresponding rendered note: 'This UI manages direct role assignments only; roles inherited through group teams are managed separately.' The cited page gives the complete printed route and this qualification. | Source: https://learn.microsoft.com/power-platform/admin/assign-security-roles
 -->

@@ -110,15 +110,17 @@ changes:
     note: "Corrected after verification: cost rating raised to medium because detection requires a provider service under its own licensing; cost rationale reworded to match."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-13"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,8 +225,8 @@ cost: Medium. Detection requires a provider service under its own licensing and 
 impact: Low. Administrators choose and deploy the provider; meeting participants notice only in meetings organised by users whose policy points to a provider.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; What's changing; Governance guidance: At rollout / command: Set-CsTeamsMeetingPolicy -Identity <policy-name> -SyntheticMediaDetection Enabled -SyntheticMediaDetectionAppId <supported-provider-app-id> permits detection with the provider's Teams App ID. | Found: Set-CsTeamsMeetingPolicy -Identity "SyntheticDetectionPolicy" -SyntheticMediaDetection Enabled -SyntheticMediaDetectionAppId "<supported-provider-app-id>" ... Replace `<supported-provider-app-id>` with the Teams App ID of a supported certified detection provider | Fix: Keep the call and Teams App ID wording. Append to controls[0].note: 'The feature overview's PowerShell example labels this value as a provider bot application ID, while the cmdlet reference explicitly requires the supported provider Teams App ID, not an arbitrary Entra application ID or bot ID.' The differing example is at https://learn.microsoft.com/microsoftteams/third-party-synthetic-audio-video-detection-meetings. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
+- [supported, minor] controls[0].api; What's changing; Governance guidance: At rollout; Governance controls / command: Set-CsTeamsMeetingPolicy -Identity <policy-name> -SyntheticMediaDetection Enabled -SyntheticMediaDetectionAppId <supported-provider-app-id> permits detection using the supported provider's Teams App ID. | Found: Set-CsTeamsMeetingPolicy -Identity "SyntheticDetectionPolicy" -SyntheticMediaDetection Enabled -SyntheticMediaDetectionAppId "<supported-provider-app-id>" | Fix: Keep the call. Append to controls[0].note: 'The feature overview labels the PowerShell example value as a provider bot application ID, while the cmdlet reference requires the supported provider Teams App ID, not an arbitrary Microsoft Entra application ID or bot ID.' The differing example is at https://learn.microsoft.com/microsoftteams/third-party-synthetic-audio-video-detection-meetings. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 -->

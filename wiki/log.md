@@ -2109,3 +2109,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-13 lint: 1931 briefings ok, 0 errors (0 quarantined), 32 warnings, 2989 notes; 2039 checked, 0 awaiting correction, 18 held
 - 2026-12-13 index: 1915 briefings, 16 archived, 108 concepts indexed
 - 2026-12-13 digest: 2026-w50 written (562 updated briefings)
+- 2026-12-13 message-center: 834 posts read (federated credential (GitHub Actions OIDC)), 569 in scope and published, 0 new, 0 changed, 240 outside the topics, 25 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 7 guid); 747 in the ledger, 22 with an act-by date ahead (3s)
+- 2026-12-13 ingest: 2426 roadmap items fetched, 1880 in scope, 0 new, 0 changed, 13 queued for compile (copilot-studio 4, power-platform 2, governance 3, m365-copilot 4, modern-work 0; 0 review due; 0 refresh after a Message Center post), 259 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 50 briefed item(s) missing from the feed (1s)
+- 2026-12-13 source watch: 2 of 4507 Microsoft pages cited by 2023 live pages re-read in 1s (4505 read earlier today), 2 read for the first time, 0 changed
+- 2026-12-13 compile: 5 briefings written, 2 concept pages written, 0 rejected by schema, 0 not reached, 7 attempted (copilot, claude-opus-5.5, 722 AI credits)
+- 2026-12-13 verify: 31 checked (8 verified, 15 verified with gaps, 8 held, 0 not reached, 7 live page(s) held on re-check (source-changed 7; blockers: availability 3, applicability 3, licensing 3, admin-path 2, default 2, absence 1, behaviour 1)) on copilot gpt-6.1-sol; 20 page(s) held in total
+- 2026-12-13 spend: 2,426 AI credits this run (722 writing, 1,704 checking); 19,096 of 15,000 today over 7 runs; next run not started: today's budget of 15,000 AI credits is spent (COMPILE_DAILY_CREDITS)
+- 2026-12-13 lint: 1929 briefings ok, 0 errors (0 quarantined), 38 warnings, 2999 notes; 2037 checked, 0 awaiting correction, 20 held
+- 2026-12-13 index: 1913 briefings, 16 archived, 108 concepts indexed
+- 2026-12-13 digest: 2026-w50 written (566 updated briefings)

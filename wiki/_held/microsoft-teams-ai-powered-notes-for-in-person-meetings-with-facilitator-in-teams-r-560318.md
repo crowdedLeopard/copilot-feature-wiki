@@ -116,18 +116,20 @@ changes:
     note: "Corrected the Android roadmap item 560700's status to Rolling out, and removed an unsupported 'no organiser' statement and a licence checklist step with no control row."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 83
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "181d50a81749e0ecb889ffb5bcaf2808"
 ---
 
@@ -233,9 +235,10 @@ cost: Low. Learn says the feature is currently included with Teams Rooms Pro and
 impact: Medium. People who meet in rooms with Teams Rooms Pro devices see a Take notes button and an on-screen Facilitator; users elsewhere notice nothing.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: Who and where / availability: Learn says Facilitator on Teams Rooms on Android is projected for a future release. | Found: Facilitator is available on Teams Rooms on Windows and Teams Rooms on Android. | Fix: Replace the sentence beginning 'Learn says the feature is available' with: 'Learn says the feature is available on Teams Rooms on Windows and Teams Rooms on Android; Microsoft tracks Android as roadmap item 560700.' The feature page now states this directly, and the Teams Rooms release notes also list in-person Facilitator notes under the November 2026 Android release. | Source: https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Licence / licensing: Learn says only the meeting organiser needs a Copilot licence when a Teams Rooms device joins a scheduled meeting. | Found: This is a consumption-only experience for in-room participants. Only the meeting organizer requires a Copilot license. | Fix: Append: 'The room experience is consumption-only. The separate Facilitator setup page requires licensed users to initiate or prompt Facilitator.' The room page gives the consumption-only qualification; https://learn.microsoft.com/microsoftteams/facilitator-teams says only licensed users can initiate and unlicensed users cannot prompt. | Source: https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms
-- [supported, minor] Scope: Who and where / availability: The feature's Learn page says Windows is available and Android is projected for a future release. | Found: Facilitator is available on Teams Rooms on Windows and is projected to release on Teams Rooms on Android in a future release. | Fix: Append: 'The Teams Rooms release notes now list AI-powered notes for in-person meetings with Facilitator under Android, differing from the feature page's future-release wording.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note#teams-rooms-on-android-feature-introduction-and-issue-resolution, which lists that feature. | Source: https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms
+- [supported, minor] Cost and licensing: Licence / licensing: Learn says only the meeting organiser needs a Copilot licence when a Teams Rooms device joins a scheduled meeting. | Found: This is a consumption-only experience for in-room participants. Only the meeting organizer requires a Copilot license. | Fix: Append: 'The room experience is consumption-only. The separate Facilitator setup page says only licensed users can initiate Facilitator and unlicensed users cannot prompt it.' Both https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms and https://learn.microsoft.com/microsoftteams/facilitator-teams are already cited. | Source: https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms
 -->
