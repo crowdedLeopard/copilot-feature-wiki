@@ -98,18 +98,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 74 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
-  unconfirmed: 0
+  claims: 74
+  confirmed: 72
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "8a79cd59e02b64cbe107e4d22accbcfe"
 ---
 
@@ -201,8 +203,11 @@ cost: Low. Budget admin and analyst time; the service description also names fut
 impact: Low. Insider risk analysts, compliance administrators and the owners of monitored agents notice it; ordinary users and agent users see no change that the sources describe.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Risk assessment: Security & identity, agent registry sentence / role: Learn documents opening Insider Risk Management alerts from agent-registry risk details with the IRM Analyst or IRM Investigator role. | Found: Searched: agent registry IRM Investigator; Insider Risk Management IRM Analyst registry. Read agent-registry-overview, agent-details and IRM permissions. The registry pages describe Dynamic Agent Risk and source-portal RBAC, not this alert-opening route or its stated roles. | Fix: Replace the entire sentence beginning 'In the agent registry' with: 'In Insider Risk Management, the Insider Risk Management, Insider Risk Management Analysts and Insider Risk Management Investigators role groups can access and investigate alerts; Global Administrator alone does not grant that access.' Use https://learn.microsoft.com/purview/insider-risk-management-permissions, already cited. Remove the unsupported claim about opening alerts from registry risk details.
+- [unsupported, major] Governance controls, final paragraph / behaviour: If the unified audit log is off, Insider Risk Management has nothing to read. | Found: Searched: Insider Risk Management auditing disabled policies. Read configure, audit-log-enable-disable, policy indicators and overview excerpts. They require auditing and describe its use, but do not state that disabling it removes every input Insider Risk Management can read. | Fix: Replace 'Auditing is a prerequisite: if the unified audit log is off, Insider Risk Management has nothing to read.' with 'Auditing is a prerequisite: Insider Risk Management policies and analytics scans use the Microsoft 365 audit log to detect risk activities.' The existing source https://learn.microsoft.com/purview/insider-risk-management-configure states this narrower dependency.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance; Governance controls table / admin-path: Microsoft Purview portal > Insider Risk Management > Policies > Agent policy reaches the agent-policy dashboard. | Found: Go to the Insider Risk Management solution. ... Select Policies in the left navigation. ... Your policies are separated into two categories: User policy and Agent policy. Switch between the two to locate relevant policy details. | Fix: Extend controls[0].ui.path and its rendered table path to 'Insider Risk Management > Policies > Agent policy > policy' to reach policy details, as documented at https://learn.microsoft.com/purview/insider-risk-management-policies. Keep the existing note about selecting a policy. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
+- [supported, minor] controls[0].ui; Governance guidance; Governance controls table / admin-path: Microsoft Purview portal > Insider Risk Management > Policies > Agent policy reaches the agent-policy dashboard. | Found: Go to the Insider Risk Management solution. ... Select Policies in the left navigation. ... Your policies are separated into two categories: User policy and Agent policy. Switch between the two to locate relevant policy details. | Fix: Extend controls[0].ui.path and the corresponding rendered table path to 'Insider Risk Management > Policies > Agent policy > policy' to reach policy details. The cited page documents the separate Agent policy category under Policy dashboard and selecting a policy to see its details. Keep the existing note about selecting a policy. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
 -->

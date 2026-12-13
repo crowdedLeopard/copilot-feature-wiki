@@ -111,18 +111,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 75
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "18c8ecf0273397df3d2dc901deee7b57"
 ---
 
@@ -216,8 +218,11 @@ cost: Low. The roadmap item makes it available to Copilot Chat users without a M
 impact: Medium. PowerPoint on the web users who open Copilot, including those without a Copilot licence, gain a way to have Copilot rewrite and restyle their decks; users who never open Copilot notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls table / default: The apps-only page says its option is enabled by default for EU/EFTA and UK tenants created after March 25, 2026. | Found: This setting is enabled by default for tenants in the EU, EFTA, and UK that were created after March 25, 2026. ... If the All users for Microsoft 365 apps only option is currently selected, the selection will change to the All users option. | Fix: Append to controls[1].note and the corresponding rendered table note: 'Starting December 9, 2026, the apps-only option is removed; tenants with that option or no previous selection move to All users, while other selections remain unchanged. Microsoft recommends checking this setting before December 9.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps#important-setting-changes-taking-effect-on-december-9-2026. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: Claude models used in Copilot in Microsoft 365 apps are excluded from the EU Data Boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment. | Fix: Replace the blanket exclusion in Risk assessment with: 'As of December 9, 2026, Microsoft documents EU Data Boundary support for Claude Opus 5.5 and Claude Sonnet 5.5 for eligible customers; other Claude models are not yet covered.' In Before rollout, replace 'given Microsoft's EU Data Boundary exclusion for Claude' with 'taking account of Microsoft's model-specific EU Data Boundary commitments'. Keep the existing subprocessor-page citation. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [contradicted, blocker] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The Anthropic access path ends at Choose who can access Anthropic models for Copilot and generative AI experiences. | Found: Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Replace controls[1].ui.path and the rendered route with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. Use that final setting label in Before rollout as well. Change the control's docs URL to https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models, the current section documenting this route. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [contradicted, blocker] controls[1].note; Governance controls table / default: The general subprocessor page says Claude is off by default in the EU/EFTA and UK. | Found: If you hadn't previously made any selection, the option is now set to All users. ... If you had selected any other option, including No users, your selection hasn't changed. | Fix: Replace the clause 'The general subprocessor page says Claude is off by default in the EU/EFTA and UK' in controls[1].note and the rendered note with 'Microsoft now says Claude models are on by default for most commercial-cloud customers'. The current wording is at https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor; do not describe the former regional opt-in rule as the current default. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+- [contradicted, blocker] controls[1].note; Governance controls table / default: The apps-only page says its option is enabled by default for EU/EFTA and UK tenants created after March 25, 2026. | Found: On December 9, 2026, we retired the All users for Microsoft 365 apps only option ... If the All users for Microsoft 365 apps only option was previously selected, the selection is now set to the All users option. | Fix: Replace the apps-only default clause in controls[1].note and the rendered note with: 'On December 9, 2026, Microsoft retired the apps-only option: a previous apps-only selection or no previous selection now becomes All users; other selections, including No users, remain unchanged.' Keep the citation to https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
 -->

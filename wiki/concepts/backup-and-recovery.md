@@ -4,8 +4,8 @@ title: "Microsoft 365 Backup: what is protected, for how long, and what it costs
 slug: "backup-and-recovery"
 summary: "Microsoft 365 Backup keeps point-in-time copies of SharePoint, OneDrive and Exchange data under admin-set policies, billed per GiB of protected content. Administrators use it to decide what can be rolled back, how far back, and who may delete backups."
 created: "2026-11-27"
-updated: "2026-11-27"
-version: 2
+updated: "2026-12-13"
+version: 3
 tags: ["backup-and-recovery","sharepoint","onedrive","exchange","pay-as-you-go","ransomware","m365-admin-center","cost-management","entra-id"]
 covers: []
 sources:
@@ -75,12 +75,12 @@ controls:
       kind: "graph"
       call: "POST /v1.0/roleManagement/directory/roleAssignments"
       docs: "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal"
-    note: "Requires at least Privileged Role Administrator."
+    note: "Requires at least Privileged Role Administrator. The request body identifies the role with roleDefinitionId."
   - governs: "Which Azure subscription pays for Microsoft 365 Backup (pay-as-you-go billing policy)"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Billing > Pay-as-you-go > Billing policies > Add a billing policy"
+      path: "Billing > Pay-as-you-go > Billing policies > Add a billing policy > Billing details > Subscription"
       docs: "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node"
     api: null
     note: "Customers onboarded before April 1, 2026 may still bill through Setup > Billing and licenses > Activate pay-as-you-go services."
@@ -96,13 +96,13 @@ controls:
     scope: "site"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Microsoft 365 Backup > SharePoint > Set up policy"
+      path: "Settings > Microsoft 365 Backup > SharePoint > Set up policy > Choose selection method > Select sites individually"
       docs: "https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies"
     api:
       kind: "graph"
       call: "POST /v1.0/solutions/backupRestore/sharePointProtectionPolicies"
       docs: "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointprotectionpolicies?view=graph-rest-1.0"
-    note: "A policy created through Graph starts inactive. Each site can be in one policy only."
+    note: "A policy created through Graph starts inactive. Each site can be in one policy only. The request body lists sites in siteProtectionUnits."
   - governs: "Recovery window (how long recovery points are kept) on a SharePoint backup policy"
     scope: "site"
     ui:
@@ -135,9 +135,9 @@ controls:
       kind: "powershell"
       call: "Update-MgSolutionBackupRestoreEmailNotificationSetting -IsEnabled -Recipients <IMicrosoftGraphNotificationRecipients>"
       docs: "https://learn.microsoft.com/powershell/module/microsoft.graph.backuprestore/update-mgsolutionbackuprestoreemailnotificationsetting?view=graph-powershell-1.0"
-    note: "Global admins and Microsoft 365 Backup admins can turn it on. Up to 20 individual recipients, and can include distribution lists and mail-enabled security groups."
+    note: "Global and Microsoft 365 Backup admins can turn it on. Up to 20 individual recipients, plus distribution lists and mail-enabled security groups. Turn on notifications, then add recipients to the Backup Notification List."
 confidence: "high"
-dependents: 7
+dependents: 13
 changes:
   - date: "2026-11-27"
     note: "New concept page explaining Microsoft 365 Backup policies, recovery windows, the pay-as-you-go storage meter and its controls."
@@ -147,18 +147,22 @@ changes:
     note: "Corrected: Full Workload Backup now has its beta PowerShell control; notification groups must be mail-enabled; recovery points also expire or are deleted when a recovery window is shortened, not only through offboarding."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Corrected minor findings: the budget risk no longer says disconnecting the payment method is the only way to stop billing; billing-policy and site-selection paths now reach their settings; role, site-policy and notification rows name the setting that decides them."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 116 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
-  version: 2
+  date: "2026-12-13"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 111
-  confirmed: 111
+  claims: 116
+  confirmed: 116
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "ed6a1a323d40aed87155e69c6399df8c"
+  hash: "3b90a73a20ad30ea86beda94ed407acb"
 ---
 
 ## What it is
@@ -192,7 +196,7 @@ For how pay-as-you-go billing works across Microsoft 365, see [Copilot Credits](
 
 ## Risks and limits
 
-- **A budget is not a cap.** Reaching 100% of a pay-as-you-go budget does not stop the service or billing; the only way to stop billing is to disconnect the payment method.
+- **A budget is not a cap.** Reaching 100% of a pay-as-you-go budget does not stop the service or billing.
 - **Billing failure starts offboarding.** Offboarding grace periods start on an unhealthy billing state as well as on an explicit request, so a lapsed Azure subscription puts backups on the path to deletion.
 - **Offboarding deletes backups.** Append-only storage prevents backup overwrites; decreasing a recovery window can delete older recovery points after a 30-day grace period. A 90-day grace period allows recovery after offboarding; shortening it to seven days needs two approvers under Backup critical action approval. Once purged, an item cannot be restored.
 - **Lengthening the window does not reach back.** Increasing the recovery window does not create older recovery points or bring back expired ones.
@@ -208,13 +212,13 @@ For how pay-as-you-go billing works across Microsoft 365, see [Copilot Credits](
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can run Microsoft 365 Backup for SharePoint, OneDrive and Exchange (Microsoft 365 Backup Administrator role)</strong><br><small>Tenant</small><br><small class="controls__note">Requires at least Privileged Role Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Identity › Roles &amp; admins › role › Add assignments <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which Azure subscription pays for Microsoft 365 Backup (pay-as-you-go billing policy)</strong><br><small>Tenant</small><br><small class="controls__note">Customers onboarded before April 1, 2026 may still bill through Setup &gt; Billing and licenses &gt; Activate pay-as-you-go services.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Billing policies › Add a billing policy <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can run Microsoft 365 Backup for SharePoint, OneDrive and Exchange (Microsoft 365 Backup Administrator role)</strong><br><small>Tenant</small><br><small class="controls__note">Requires at least Privileged Role Administrator. The request body identifies the role with roleDefinitionId.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Identity › Roles &amp; admins › role › Add assignments <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which Azure subscription pays for Microsoft 365 Backup (pay-as-you-go billing policy)</strong><br><small>Tenant</small><br><small class="controls__note">Customers onboarded before April 1, 2026 may still bill through Setup &gt; Billing and licenses &gt; Activate pay-as-you-go services.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Billing policies › Add a billing policy › Billing details › Subscription <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Spending budget and alert thresholds on the billing policy</strong><br><small>Tenant</small><br><small class="controls__note">Alerts only: reaching 100% does not stop the service or billing.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › policy › Budget › Settings › Set a budget for this policy <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which SharePoint sites a backup policy protects</strong><br><small>Site</small><br><small class="controls__note">A policy created through Graph starts inactive. Each site can be in one policy only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft 365 Backup › SharePoint › Set up policy <a href="https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/solutions/backupRestore/sharePointProtectionPolicies</code> <a href="https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointprotectionpolicies?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which SharePoint sites a backup policy protects</strong><br><small>Site</small><br><small class="controls__note">A policy created through Graph starts inactive. Each site can be in one policy only. The request body lists sites in siteProtectionUnits.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft 365 Backup › SharePoint › Set up policy › Choose selection method › Select sites individually <a href="https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/solutions/backupRestore/sharePointProtectionPolicies</code> <a href="https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointprotectionpolicies?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Recovery window (how long recovery points are kept) on a SharePoint backup policy</strong><br><small>Site</small><br><small class="controls__note">The request body sets retentionSettings. Only on an active policy with no run in progress.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft 365 Backup › Backup policies › policy › View details › Recovery window <a href="https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/solutions/backupRestore/sharePointProtectionPolicies/{sharePointProtectionPolicyId}</code> <a href="https://learn.microsoft.com/graph/api/sharepointprotectionpolicy-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Full Workload Backup policy that protects all sites not in another policy</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Path shown for SharePoint; OneDrive and Exchange use the same set-up. The cmdlet is beta: subject to change and not supported in production.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft 365 Backup › Back up sites › All sites <a href="https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-MgBetaSolutionBackupRestoreSharePointProtectionPolicy -ProtectionMode fullServiceBackup</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.graph.beta.backuprestore/new-mgbetasolutionbackuprestoresharepointprotectionpolicy?view=graph-powershell-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who is emailed about harmful and routine Microsoft 365 Backup events</strong><br><small>Tenant</small><br><small class="controls__note">Global admins and Microsoft 365 Backup admins can turn it on. Up to 20 individual recipients, and can include distribution lists and mail-enabled security groups.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft 365 Backup › Email notifications <a href="https://learn.microsoft.com/microsoft-365/backup/backup-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MgSolutionBackupRestoreEmailNotificationSetting -IsEnabled -Recipients &lt;IMicrosoftGraphNotificationRecipients&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.graph.backuprestore/update-mgsolutionbackuprestoreemailnotificationsetting?view=graph-powershell-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who is emailed about harmful and routine Microsoft 365 Backup events</strong><br><small>Tenant</small><br><small class="controls__note">Global and Microsoft 365 Backup admins can turn it on. Up to 20 individual recipients, plus distribution lists and mail-enabled security groups. Turn on notifications, then add recipients to the Backup Notification List.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft 365 Backup › Email notifications <a href="https://learn.microsoft.com/microsoft-365/backup/backup-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MgSolutionBackupRestoreEmailNotificationSetting -IsEnabled -Recipients &lt;IMicrosoftGraphNotificationRecipients&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.graph.backuprestore/update-mgsolutionbackuprestoreemailnotificationsetting?view=graph-powershell-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -238,13 +242,12 @@ For how pay-as-you-go billing works across Microsoft 365, see [Copilot Credits](
 - Is there a Graph or PowerShell operation for the pay-as-you-go billing policies and budgets that Microsoft 365 Backup uses?
 - What are the offboarding grace periods for each trigger, which Microsoft publishes only as an image?
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: A budget is not a cap / cost: The only way to stop billing is to disconnect the payment method. | Found: The only way to stop billing is to disconnect the payment method. | Fix: Remove '; the only way to stop billing is to disconnect the payment method'. The general commerce page states this, but https://learn.microsoft.com/microsoft-365/backup/backup-offboarding says existing Entra Premium backups continue to be billed until they expire. Keep the supported sentence 'Reaching 100% of a pay-as-you-go budget does not stop the service or billing.' | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node
-- [supported, minor] controls[0].api; Governance controls: first table row / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a directory role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "roleDefinitionId": "<ID of role definition>" | Fix: Append 'The request body identifies the role with roleDefinitionId.' to controls[0].note and the corresponding rendered table note. The call is correct, but the note does not name its deciding body property. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
-- [supported, minor] controls[1].ui; Governance controls: second table row / admin-path: Billing > Pay-as-you-go > Billing policies > Add a billing policy opens billing-policy setup in Microsoft 365 admin center. | Found: On the Billing policies tab, select Add a billing policy. ... On the Billing details page ... From the Subscription drop-down list, select an existing Azure subscription | Fix: Extend controls[1].ui.path and the corresponding rendered path to 'Billing > Pay-as-you-go > Billing policies > Add a billing policy > Billing details > Subscription'. The existing route opens the correct wizard but stops before its subscription control. | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node
-- [supported, minor] controls[3].ui; Governance controls: fourth table row / admin-path: Settings > Microsoft 365 Backup > SharePoint > Set up policy opens SharePoint policy setup. | Found: in the SharePoint section, select Set up policy. ... On the Choose selection method page ... Under Select sites individually, you can search and select sites | Fix: Extend controls[3].ui.path and the corresponding rendered path to 'Settings > Microsoft 365 Backup > SharePoint > Set up policy > Choose selection method > Select sites individually'. The existing route reaches the correct wizard but stops before site selection. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies
-- [supported, minor] controls[3].api; Governance controls: fourth table row / command: POST /v1.0/solutions/backupRestore/sharePointProtectionPolicies creates a SharePoint protection policy containing selected sites. | Found: POST https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointProtectionPolicies ... siteProtectionUnits ... Collection of the siteProtectionUnits to be added ... Required. | Fix: Append 'The request body lists sites in siteProtectionUnits.' to controls[3].note and the corresponding rendered table note. The call is correct, but the note does not name its deciding body property. | Source: https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointprotectionpolicies?view=graph-rest-1.0
-- [supported, minor] controls[6].ui; Governance controls: seventh table row / admin-path: Email notification settings are reached through Settings > Microsoft 365 Backup > Email notifications. | Found: Go to the Email notifications option on the Microsoft 365 Backup home page. ... Turn on notifications. ... Add users, distribution lists, or security groups (only email enabled) to the Backup Notification List. | Fix: Keep the supported path and append 'Turn on notifications, then add recipients to the Backup Notification List.' to controls[6].note and its rendered table note, completing the recipient-setting instructions after the path opens the settings page. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-setup
+- [supported, minor] What it is: Restore points / behaviour: Exchange has ten-minute recovery points throughout its recovery window. | Found: Exchange Online | 10 minutes | 10 minutes | Fix: After this statement add: 'The restore documentation gives ten-minute Exchange recovery points beyond fourteen days, while the overview still describes ten-minute points for the prior 52 weeks.' Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview alongside the existing restore-data source. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-restore-data
+- [supported, minor] controls[1].note / date: Customers onboarded before April 1, 2026 may still use Setup > Billing and licenses > Activate pay-as-you-go services. | Found: Existing customers who onboarded to Backup before April 1, 2026 ... can now migrate their billing management from Setup tab in Microsoft Admin Center using the new Migrate feature | Fix: Append to the existing note: 'The billing-node article still says existing Backup customers must use Setup; the Backup setup article documents migration to Billing.' Both https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node and https://learn.microsoft.com/microsoft-365/backup/backup-setup are already cited. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-setup
+- [supported, minor] controls[3].ui / admin-path: Select protected sites through Settings > Microsoft 365 Backup > SharePoint > Set up policy > Choose selection method > Select sites individually. | Found: On the Overview page, review the backup features for SharePoint, and then select Next. ... On the Choose selection method page ... Under Select sites individually, you can search and select sites | Fix: Include the pass-through Overview page: 'Settings > Microsoft 365 Backup > SharePoint > Set up policy > Overview > Choose selection method > Select sites individually'. The existing documentation URL gives this route. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies
+- [supported, minor] controls[5].ui / admin-path: Start Full Workload Backup through Settings > Microsoft 365 Backup > Back up sites > All sites. | Found: On Microsoft 365 Backup dashboard, select Back up sites, and then choose All sites. | Fix: The route correctly opens setup but stops before its remaining choices. For protecting all sites, extend it to 'Settings > Microsoft 365 Backup > Back up sites > All sites > Overview page > Exclude sites > No > Review and finish'. The existing documentation URL gives those pages; the overview checkbox is a pass-through confirmation. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies
+- [supported, minor] Governance controls: Roles / role: Microsoft Entra Backup Administrator can manage Entra backup. | Found: Microsoft Entra Backup Administrator |  |  |  | ✓ | Fix: Use 'Microsoft Entra Backup Administrator (listed as Entra Backup Administrator in the Entra built-in roles reference) covers Entra'. The differing role label is at https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#all-roles, already represented in sources. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-setup
 -->

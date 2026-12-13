@@ -28,6 +28,9 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     kind: "learn"
+  - title: "Set-CsTeamsCallingPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy"
+    kind: "learn"
   - title: "Release notes for Microsoft Teams admin features"
     url: "https://learn.microsoft.com/officeupdates/teams-admin"
     kind: "learn"
@@ -63,10 +66,10 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams"
-    note: "Enabled by default per the Interpreter page. Calls support simultaneous interpretation only."
+    note: "Enabled by default per the Interpreter page. Calls support simultaneous interpretation only. The Set-CsTeamsCallingPolicy reference says AIInterpreter has not been released and enabling or disabling it has no effect."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-13"
 roadmapModified: "2026-08-05T22:47:32"
 changes:
   - date: "2026-11-29"
@@ -75,26 +78,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 71 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-13"
+    note: "Corrected where the new Interpreter features are documented, described per-speaker voices as distinct rather than automated, and noted that the calling policy reference says AIInterpreter is not yet released."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 76
-  confirmed: 74
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "f565cb32375824aa1359c1c132262a8b"
+  confirmed: 76
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "c57fa08f5613119246415ab12bd0dfd6"
 ---
 
 ## What's changing
 
 Interpreter's simultaneous mode in Teams meetings and calls gets a set of enhancements, including a way for admins to remove voice simulation completely. The roadmap item states that admins can fully disable voice simulation through PowerShell, that each speaker is automatically assigned a distinct voice, that shimmer effects are shown only to Interpreter users, that audio notifications confirm activation, and that users get in-product feedback. Microsoft's Teams admin release notes for July 29, 2026 describe the same release as making interpreter audio and live captions use the same selected language, letting admins fully disable voice simulation, and giving users more voice options with dynamic voice assignments.
 
-The admin control is documented. On the [Interpreter admin page](https://learn.microsoft.com/microsoftteams/interpreter-agent-teams), the `-VoiceSimulationInInterpreter` meeting policy parameter takes three values: **Enabled** sets **Choose your voice when interpreted** to **Simulate my voice**; **Disabled** sets it to **Automated voice** (Ava by default); and **VoiceSimulationDisabled** hides the **Simulate my voice** option so users can't select voice simulation. The preset automated voices are Ava (female), Andrew (male) and Fable Turbo (neutral). The speaker-voice assignment, shimmer effects, audio notifications and feedback are described only in the roadmap item and release notes; the Interpreter admin page does not cover them at the time of writing (November 2026).
+The admin control is documented. On the [Interpreter admin page](https://learn.microsoft.com/microsoftteams/interpreter-agent-teams), the `-VoiceSimulationInInterpreter` meeting policy parameter takes three values: **Enabled** sets **Choose your voice when interpreted** to **Simulate my voice**; **Disabled** sets it to **Automated voice** (Ava by default); and **VoiceSimulationDisabled** hides the **Simulate my voice** option so users can't select voice simulation. The preset automated voices are Ava (female), Andrew (male) and Fable Turbo (neutral). The Interpreter admin page does not cover the speaker-voice assignment, shimmer effects, audio notifications or feedback at the time of writing (November 2026).
 
 The roadmap item is **Launched**, with a target of July CY2026, for General Availability and Targeted Release in Worldwide (Standard Multi-Tenant) on Android, Desktop, iOS and Mac.
 
@@ -117,7 +124,7 @@ There is a documentation conflict worth knowing before scripting: the Interprete
 - No change: the roadmap item describes no new actions. Automatic voice assignment per speaker is a presentation change described by the roadmap item.
 
 **Change & support**
-- Users who turn on Interpreter will hear different automated voices for different speakers and new activation sounds, which may prompt helpdesk questions.
+- Users who turn on Interpreter will hear distinct voices for different speakers and new activation sounds, which may prompt helpdesk questions.
 - The in-product feedback is new; what it sends to Microsoft is not described on the Interpreter admin page.
 
 ## Cost and licensing
@@ -145,7 +152,7 @@ There is a documentation conflict worth knowing before scripting: the Interprete
 
 ### At rollout
 - Run `Set-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled` on the policies where voice simulation should be hidden, or `Disabled` to make an automated voice the default while letting users opt in.
-- Tell Interpreter users that each speaker may now get a distinct automated voice, that an audio notification confirms activation, and where **Choose your voice when interpreted** sits in **Interpreter settings**.
+- Tell Interpreter users that each speaker may now get a distinct voice, that an audio notification confirms activation, and where **Choose your voice when interpreted** sits in **Interpreter settings**.
 
 ### After rollout
 - Join a test meeting with a Copilot-licensed account under each policy and confirm that **Simulate my voice** is shown or hidden as intended.
@@ -161,7 +168,7 @@ There is a documentation conflict worth knowing before scripting: the Interprete
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can select voice simulation in Interpreter in meetings, and the default voice</strong><br><small>Tenant</small><br><small class="controls__note">VoiceSimulationDisabled hides Simulate my voice; Disabled makes Automated voice the default; Enabled makes Simulate my voice the default. Simultaneous mode only.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -VoiceSimulationInInterpreter VoiceSimulationDisabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can use Interpreter in Teams meetings (both modes)</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default per the Interpreter page. Not documented for Teams events, where Interpreter is not supported.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AIInterpreter Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can use Interpreter in 1:1 Teams VoIP calls</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default per the Interpreter page. Calls support simultaneous interpretation only.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -AIInterpreter Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can use Interpreter in 1:1 Teams VoIP calls</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default per the Interpreter page. Calls support simultaneous interpretation only. The Set-CsTeamsCallingPolicy reference says AIInterpreter has not been released and enabling or disabling it has no effect.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -AIInterpreter Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -178,15 +185,4 @@ Microsoft's Interpreter page states that PowerShell must be used to manage Inter
 risk: Medium. Voice simulation stays available and, per the Interpreter page, is the default voice choice until an admin sets the meeting policy; the new VoiceSimulationDisabled value is the control that removes it.
 cost: Low. Interpreter comes with the Microsoft Copilot licence and Microsoft says the simultaneous licensing model is unchanged; the cost is admin time to choose a policy value and tell users.
 impact: Medium. Users who turn on Interpreter in multilingual meetings and calls notice the new voices, cues and feedback prompts; other users see no change.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / absence: In-product Interpreter feedback is described only in the roadmap item and release notes. | Found: To provide feedback, select the Interpreter indicator in your meeting window. Select either the thumbs up or down button. ... Add your feedback and select **Submit** to send your comments directly to Microsoft. | Fix: Replace the sentence beginning 'The speaker-voice assignment' with 'The Interpreter admin page does not cover the speaker-voice assignment, shimmer effects, audio notifications or feedback at the time of writing (November 2026).' This removes the false claim that no other Microsoft page describes feedback. | Source: https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d
-- [unsupported, major] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: The new distinct-speaker voice assignments give different speakers different automated voices. | Found: Searched: Teams Interpreter simultaneous automatically assigned distinct automated preset voices shimmer audio notifications in-product feedback. Read interpreter-agent-teams, July 29 teams-admin and Support Interpreter; none identifies distinct assignments as automated presets. | Fix: Replace 'different automated voices for different speakers' with 'distinct voices for different speakers' in Risk assessment, and replace 'a distinct automated voice' with 'a distinct voice' in Governance guidance.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost / licensing: Interpreter is included as part of the Microsoft Copilot licence. | Found: Interpreter agent is available as part of the Microsoft Copilot license. | Fix: Keep the admin page's licensing statement and add: 'Microsoft Support specifies Microsoft Copilot (Premium) for simultaneous interpretation in scheduled meetings, or Teams Rooms Pro for instant meetings in Rooms.' Cite https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d, whose comparison table states 'Requires Microsoft Copilot (Premium) for scheduled meetings or Teams Rooms Pro for instant meetings in Rooms.' | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] Scope: Languages / availability: The admin page lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: Replace the Languages bullet with 'Languages: the Interpreter admin page lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish; Microsoft Support also lists Taiwanese.' Cite https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d, whose Supported languages section includes Taiwanese. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] controls[2].api; Governance controls; Risk assessment; Governance guidance / command: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled turns off Interpreter in 1:1 Teams VoIP calls. | Found: To turn off Interpreter for your entire organization, use the following script: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled | Fix: Keep the call and add to its note: 'The Interpreter admin page documents this calling control, but the Set-CsTeamsCallingPolicy reference says AIInterpreter has not been released and enabling or disabling it has no effect.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy#-aiinterpreter, which states 'This feature has not been released yet and will have no changes if it is enabled or disabled.' | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
 -->

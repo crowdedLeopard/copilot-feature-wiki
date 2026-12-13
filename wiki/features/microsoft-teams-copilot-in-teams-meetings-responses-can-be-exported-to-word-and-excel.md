@@ -40,6 +40,12 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     kind: "learn"
+  - title: "Microsoft Teams Premium licensing"
+    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams"
+    kind: "learn"
+  - title: "Get started with Copilot in Microsoft Teams meetings"
+    url: "https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1"
+    kind: "docs"
   - title: "Microsoft 365 Roadmap item 481352"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=481352"
     kind: "roadmap"
@@ -92,7 +98,7 @@ controls:
     note: "Microsoft Learn documents no setting specific to this option at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-13"
 roadmapModified: "2025-05-01T23:15:57"
 changes:
   - date: "2026-11-29"
@@ -105,19 +111,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected the licensing note: Microsoft lists the organiser copy restriction itself as a Teams Premium feature. Removed 'and admins' from the impact rationale and added the Copilot in Teams meetings support page to sources."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 52
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "5ab69d2078db2673800f85db715f9cc7"
+  claims: 50
+  confirmed: 50
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "d30767e0766a22f6e80bb608965b9f3c"
 ---
 
 ## What's changing
@@ -156,7 +166,7 @@ If nobody acts, the option reaches Copilot-licensed users as it rolls out; no ad
 
 **Licence.** The option is part of Copilot in Teams meetings. The Teams page *Manage Teams meeting transcription* lists its prerequisite as "An add-on Microsoft Copilot license for intended users". Microsoft publishes no separate licence, price or meter for the export option at the time of writing (November 2026).
 
-**Enforcing the copy restriction.** The *Manage chat for sensitive Teams meetings* page states that meeting options in sensitivity labels and custom meeting templates require Teams Premium. Tenants without Teams Premium can let organisers use the restriction but cannot enforce it with a label or template.
+**Enforcing the copy restriction.** The *Manage chat for sensitive Teams meetings* page states that meeting options in sensitivity labels and custom meeting templates require Teams Premium. Microsoft lists the organiser copy restriction itself as a Teams Premium feature ([Microsoft Teams Premium licensing](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams)).
 
 **Indirect costs.** Admin time to review meeting policies and labels, and to brief users on when export is blocked.
 
@@ -216,16 +226,11 @@ No setting specific to the export option is documented; it follows the meeting's
 <!-- rationale
 risk: Medium. Copilot answers drawn from a meeting can leave the meeting as editable Word and Excel files; the roadmap ties export to the meeting's copy and forward restriction, which organisers set and admins can only enforce through labels or templates.
 cost: Low. Copilot in Teams meetings already needs the add-on Microsoft Copilot licence; Microsoft publishes no separate licence or meter for the export option, so the known cost is admin and communication time.
-impact: Medium. Copilot-licensed meeting participants on Teams desktop and Mac see the new option on qualifying responses; people without the licence and admins see nothing new.
+impact: Medium. Copilot-licensed meeting participants on Teams desktop and Mac see the new option on qualifying responses; people without the licence see nothing new.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Enforcing the copy restriction / licensing: Tenants without Teams Premium can let organisers use the copy restriction. | Found: | Feature | Teams | Teams Premium | | Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts | | [checkmark] | | Fix: Replace 'Tenants without Teams Premium can let organisers use the restriction but cannot enforce it with a label or template.' with 'Microsoft lists the organiser copy restriction itself as a Teams Premium feature.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams. The overview at https://learn.microsoft.com/microsoftteams/enhanced-teams-experience also explicitly lists this restriction among features requiring Teams Premium. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; controls[2]; rationale: cost / licensing: The Teams Copilot page lists an add-on Microsoft Copilot licence as a prerequisite for intended users. | Found: An add-on Microsoft Copilot license for intended users. | Fix: After quoting the Teams prerequisite, add: 'The general Copilot licensing page also says Microsoft Copilot is available with Microsoft 365 E7.' Cite https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing, which states 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on'. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
-- [supported, minor] controls[1].api; Governance controls / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled sets the organiser's default Copilot option to Off. | Found: To set the organizer's default Copilot option to Off and allow them to change it, use the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled | Fix: Add to controls[1].note: 'The Teams guidance documents Disabled; the cmdlet reference currently lists only Enabled and EnabledWithTranscript under possible Copilot values.' The discrepant reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Exported responses can be further edited and shared as Word or Excel documents for collaboration. | Found: Edit Copilot's responses in Word or Excel Copilot in Teams for meetings can help your team get started on important documents that can be exported to Word or Excel for further collaboration. | Fix: Add https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1 to sources for export and collaboration behaviour. | Source: https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1
-- [unsupported, minor] rationale: impact / behaviour: Administrators see nothing new from this feature. | Found: Searched: 'Copilot Teams meetings export Word Excel sign in permissions user action'. Read Teams Copilot, sensitive-meeting chat, Set-CsTeamsMeetingPolicy and meeting Support pages; none states the admin experience is unchanged. | Fix: Remove 'and admins' from the impact rationale's final clause, leaving 'people without the licence see nothing new'.
+- [supported, minor] Risk assessment: Change & support / behaviour: Depending on Purview retention policies, Copilot meeting prompts and responses might be retained for compliance. | Found: Depending on your organization's Microsoft Purview retention policies, Copilot prompts and responses during meetings might be retained for compliance purposes, even if recording and transcription are turned off. | Fix: After the retention sentence, add: 'Microsoft's Purview considerations page instead says that auditing, eDiscovery and retention for Copilot in Teams are not supported if transcripts are turned off.' Cite https://learn.microsoft.com/purview/ai-m365-copilot-considerations#compliance-management-considerations-for-microsoft-365-copilot. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
 -->

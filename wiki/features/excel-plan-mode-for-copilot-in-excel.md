@@ -49,6 +49,9 @@ sources:
   - title: "copilotPolicySetting resource type"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting"
     kind: "learn"
+  - title: "Minimum versions for sensitivity labels in Office apps"
+    url: "https://learn.microsoft.com/purview/sensitivity-labels-versions"
+    kind: "learn"
   - title: "Whether Copilot features, Plan Mode included, are available in Excel and other Office apps (Group Policy Management)"
     url: "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls"
     kind: "learn"
@@ -82,7 +85,7 @@ controls:
       kind: "powershell"
       call: "Set-Label -Identity <label GUID> -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}"
       docs: "https://learn.microsoft.com/purview/sensitivity-labels-office-apps"
-    note: "Not available in the Microsoft Purview portal. Labelled content stays available to Copilot in other scenarios such as Teams and Copilot Chat."
+    note: "Not available in the Microsoft Purview portal. Labelled content stays available to Copilot in other scenarios such as Teams and Copilot Chat. Depends on supported Office client versions; not available in Excel for the web."
   - governs: "Searching audit records of Copilot interactions, including those in Excel"
     scope: "tenant"
     ui:
@@ -101,7 +104,7 @@ controls:
     note: "No separate Plan Mode switch is documented. Microsoft describes Copilot in Excel as a Copilot Chat tool and says all admin settings controlling access to Copilot Chat apply."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-13"
 roadmapModified: "2026-10-07T23:01:35"
 changes:
   - date: "2026-11-28"
@@ -114,19 +117,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Added that the sensitivity label exclusion depends on supported Office client versions and is not available in Excel for the web; noted the Graph Copilot policy settings API is in preview."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
+  claims: 55
   confirmed: 55
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "b0b881dffeb74062ac0dc13a3c1a6c10"
+  contradicted: 0
+  attempts: 0
+  hash: "cd8e9a5417f5b5a44d2a7dce2b5da1cb"
 ---
 
 ## What's changing
@@ -146,7 +153,7 @@ Microsoft Learn documents no admin setting specific to Plan Mode at the time of 
 ## Risk assessment
 
 **Data exposure**
-- The roadmap says the plan shows which data or capabilities Copilot may use; the mode is not described as reaching anything beyond Copilot in Excel. Workbooks carrying a sensitivity label with the BlockContentAnalysisServices setting are excluded from Microsoft 365 Copilot in the named Office apps, though Microsoft's page says that content remains available to Copilot in other scenarios such as Teams and Copilot Chat.
+- The roadmap says the plan shows which data or capabilities Copilot may use; the mode is not described as reaching anything beyond Copilot in Excel. Workbooks carrying a sensitivity label with the BlockContentAnalysisServices setting are excluded from Microsoft 365 Copilot in the named Office apps, though Microsoft's page says that content remains available to Copilot in other scenarios such as Teams and Copilot Chat. This protection depends on supported Office client versions and is not available in Excel for the web.
 
 **Security & identity**
 - No change specific to Plan Mode: the roadmap describes a review step inside Copilot in Excel, not a new connection, permission or identity.
@@ -175,7 +182,7 @@ Microsoft Learn documents no admin setting specific to Plan Mode at the time of 
 
 ### Before rollout
 - Decide whether any group should not have Copilot in Excel at all, and if so set **Allow the use of connected experiences in Office that analyze content** for them, knowing it removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word, not only Plan Mode.
-- Apply the BlockContentAnalysisServices advanced setting to sensitivity labels whose workbooks must stay out of Copilot in Office apps, using Security & Compliance PowerShell.
+- Apply the BlockContentAnalysisServices advanced setting to sensitivity labels whose workbooks must stay out of Copilot in Office apps, using Security & Compliance PowerShell. This protection depends on supported Office client versions and is not available in Excel for the web.
 - Brief the help desk and Excel champions that Plan Mode, edit mode and chat mode are three ways of using the same Copilot in Excel.
 
 ### At rollout
@@ -194,13 +201,13 @@ Microsoft Learn documents no admin setting specific to Plan Mode at the time of 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Copilot features, Plan Mode included, are available in Excel and other Office apps</strong><br><small>User</small><br><small class="controls__note">Existing control. Turning it off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word. Also settable through Cloud Policy.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value UserContentDisabled set to 2 (Disabled) under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether workbooks with a given sensitivity label are excluded from Copilot in Office apps</strong><br><small class="controls__note">Not available in the Microsoft Purview portal. Labelled content stays available to Copilot in other scenarios such as Teams and Copilot Chat.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label GUID&gt; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether workbooks with a given sensitivity label are excluded from Copilot in Office apps</strong><br><small class="controls__note">Not available in the Microsoft Purview portal. Labelled content stays available to Copilot in other scenarios such as Teams and Copilot Chat. Depends on supported Office client versions; not available in Excel for the web.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label GUID&gt; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Searching audit records of Copilot interactions, including those in Excel</strong><br><small>Tenant</small><br><small class="controls__note">Records carry an AppHost value such as Excel. Requires a role that can search audit logs, such as Audit Reader.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Audit › Search › Workloads › Copilot <a href="https://learn.microsoft.com/copilot/manage/copilot-admin-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;date&gt; -EndDate &lt;date&gt; -Operations CopilotInteraction</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant or group setting that turns Plan Mode on or off separately from Copilot in Excel</strong><br><small>Tenant</small><br><small class="controls__note">No separate Plan Mode switch is documented. Microsoft describes Copilot in Excel as a Copilot Chat tool and says all admin settings controlling access to Copilot Chat apply.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns Plan Mode on or off separately from Copilot in Excel at the time of writing (November 2026); the Microsoft Graph Copilot policy settings API accepts a fixed list of setting identifiers, none of them for Excel or Plan Mode. The connected experiences policy works on whole apps: Microsoft's privacy page says it applies to the most current apps on Windows, Mac, iOS and Android, and Microsoft's regulated-customer guidance says the web experiences and modern apps are controlled exclusively by Cloud Policy, with Group Policy taking precedence for Win32 apps where both are used. The sensitivity label setting is not available in the Microsoft Purview portal and is set only through PowerShell. Audit searches need a role such as Audit Reader.
+Microsoft Learn documents no setting that turns Plan Mode on or off separately from Copilot in Excel at the time of writing (November 2026); the preview Microsoft Graph Copilot policy settings API currently accepts a fixed list of setting identifiers, none of them for Excel or Plan Mode. The connected experiences policy works on whole apps: Microsoft's privacy page says it applies to the most current apps on Windows, Mac, iOS and Android, and Microsoft's regulated-customer guidance says the web experiences and modern apps are controlled exclusively by Cloud Policy, with Group Policy taking precedence for Win32 apps where both are used. The sensitivity label setting is not available in the Microsoft Purview portal and is set only through PowerShell. Audit searches need a role such as Audit Reader.
 
 ## Open questions
 
@@ -209,15 +216,7 @@ Microsoft Learn documents no setting that turns Plan Mode on or off separately f
 - When will Plan Mode reach GCC, GCC High and DoD, given Edit with Copilot in Excel is not yet available there? Watch the roadmap and the service description.
 
 <!-- rationale
-risk: Low. Plan Mode adds a review step before Copilot edits a workbook; the existing Copilot in Excel controls (connected experiences policy, sensitivity labels) still decide what Copilot can work on.
+risk: Low. Plan Mode adds a review step before Copilot edits a workbook; the existing Copilot in Excel controls (connected experiences policy, sensitivity labels) still decide what Copilot can work on. The label protection depends on supported Office client versions and is not available in Excel for the web.
 cost: Low. The only cost the sources show is communication and support time.
 impact: Low. Noticed by Copilot in Excel users who choose to have Copilot plan a task before it edits; administrators have no Plan Mode setting to change.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; controls[1].governs; Governance guidance; rationale: risk / applicability: The label setting excludes labelled workbooks from Copilot in Office apps without qualifying its protection by Excel client or version. | Found: For capabilities available for those files in that scenario, refer to the Web column. For example, "Prevent some connected experiences that analyze content" isn't available in that scenario because that capability isn't available for the web. | Fix: Add this qualification to the label guidance in Data exposure, the Before rollout label bullet, controls[1].note and its rendered table, and the risk rationale: 'This protection depends on supported Office client versions and is not available in Excel for the web.' Add https://learn.microsoft.com/purview/sensitivity-labels-versions to sources. Retain the command and the Teams/Copilot Chat exception. | Source: https://learn.microsoft.com/purview/sensitivity-labels-versions
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: paragraph after table / behaviour: The Graph Copilot policy settings API accepts a fixed list of setting identifiers, none for Excel or Plan Mode. | Found: This API is currently in preview. The following setting identifiers are supported at launch. Only these values are accepted as the {id} path parameter. Requesting an unsupported identifier returns a 404 Not Found error. | Fix: Replace the API clause with 'the preview Microsoft Graph Copilot policy settings API currently accepts a fixed list of setting identifiers, none of them for Excel or Plan Mode.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting
 -->

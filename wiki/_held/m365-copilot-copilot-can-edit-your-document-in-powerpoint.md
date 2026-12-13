@@ -97,18 +97,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 60
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "f05240704e4b3cb8cb13d09a7a9b7634"
 ---
 
@@ -198,9 +200,13 @@ cost: Low. The roadmap says no Microsoft 365 Copilot licence is needed, leaving 
 impact: Medium. PowerPoint desktop users who open Copilot notice it, including people without a Copilot licence; nothing changes for users who do not use Copilot.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].ui; Governance controls / admin-path: The Anthropic path ends at Choose who can access Anthropic models for Copilot and generative AI experiences. | Found: Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Replace controls[2].ui.path and its rendered counterpart with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. Change its docs URL to https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models, the current section documenting this route. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; rationale: risk / availability: Claude models used in Microsoft 365 apps are currently excluded from the EU Data Boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment. | Fix: Replace the blanket EU Data Boundary exclusion in Why it matters, Risk assessment and the risk rationale with: 'Since 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary. Other Claude models remain outside that commitment. To keep all processing within the boundary, Microsoft says to select Models hosted within the EU and disable flex routing.' Cite https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Why it matters; Scope; Governance guidance; Governance controls; rationale: risk / applicability: Turning off connected experiences that analyze content makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word. | Found: If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'This applies when running the most current version of these apps' to controls[0].note and qualify the corresponding prose with the same clause, as stated at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#microsoft-copilot-and-privacy-controls-for-connected-experiences. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Where enabled, users of Edit with Copilot can select Claude models. | Found: In capabilities such as Edit with Copilot in Microsoft 365 apps or Researcher, users can select Claude. | Fix: Add this qualification beside the Claude model-selection statement: 'The Copilot overview limits Anthropic subprocessors to applicable Microsoft 365 licensed experiences and says they are not available to all users by default; eligibility for this roadmap item's users without the add-on remains an open question.' The passage is at https://learn.microsoft.com/copilot/plan/copilot-overview under Compare Microsoft 365 Copilot licenses. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] controls[0].note; Why it matters; Scope; Governance guidance; Governance controls; rationale: risk / applicability: Turning off connected experiences that analyze content removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word, not only presentation editing. | Found: If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'This applies when running the most current version of these apps' to controls[0].note and the corresponding prose, as qualified at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#microsoft-copilot-and-privacy-controls-for-connected-experiences. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Where enabled, users of Edit with Copilot in Microsoft 365 apps can select Claude models. | Found: In capabilities such as Edit with Copilot in Microsoft 365 apps or Researcher, users can select Claude. | Fix: Qualify the Claude-selection statement with: 'The Copilot overview limits Anthropic subprocessors to applicable Microsoft 365 licensed experiences and says they are not available to all users by default; eligibility for this roadmap item's users without the add-on remains an open question.' This qualification is at https://learn.microsoft.com/copilot/plan/copilot-overview under Compare Microsoft 365 Copilot licenses. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] Governance guidance: After rollout / date: Microsoft scheduled important changes to the Microsoft-365-apps-only Anthropic setting for 9 December 2026. | Found: On December 9, 2026, we retired the All users for Microsoft 365 apps only option ... If the All users for Microsoft 365 apps only option was previously selected, the selection is now set to the All users option. | Fix: Replace the past-deadline advice with: 'Review your tenant's current Anthropic subprocessor configuration. On 9 December 2026, Microsoft retired All users for Microsoft 365 apps only; tenants with that option selected, or with no previous selection, now have All users selected.' Cite and add https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps to sources. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
 -->

@@ -95,18 +95,20 @@ changes:
     note: "Corrected after the independent check: the Autonomy bullet now states the documented outcome, pre-built agent coverage is cited to Microsoft's education guide, the Incident reports and compliance-URL checklist steps are removed, and the rule step is added to the Processing prompts path."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 87
+  confirmed: 85
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "e2cd38e8addbf6450414a31b67745749"
 ---
 
@@ -214,8 +216,11 @@ cost: Low. The Microsoft Purview service description lists DLP to safeguard prom
 impact: Low. Administrators configure it; users notice only when an enforced rule matches their typed prompt and Copilot replies that the request can't be completed.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls; Open questions / absence: Microsoft has not documented PowerShell automation or a RestrictAccess setting value for the Processing prompts action. | Found: `@{setting="UploadText"; value="Block"}`: Copilot doesn't process prompts that contain the sensitive information types that are specified by the ContentContainsSensitiveInformation parameter. | Fix: Populate controls[0].api with kind 'powershell', call 'Set-DlpComplianceRule -Identity "<rule>" -RestrictAccess @(@{setting="UploadText";value="Block"})', and docs https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule. State in the note that this sets prompt blocking on a SIT-based rule in the Microsoft 365 Copilot and Copilot Chat location. Replace the undocumented-PowerShell sentence with 'Microsoft documents -RestrictAccess @(@{setting="UploadText";value="Block"}) for blocking sensitive prompts in a Copilot DLP rule.' Remove the open question asking which RestrictAccess setting value scripts Processing prompts. Carry the populated API into the rendered table. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule
+- [contradicted, blocker] Governance controls / command: The New-DlpComplianceRule reference lists RestrictAccess without a description. | Found: The RestrictAccess parameter specifies an action for the DLP rule that restricts an activity on content that matches the rule. | Fix: Replace 'The New-DlpComplianceRule reference lists -RestrictAccess without a description and documents -RestrictWebGrounding, which blocks web grounding and is a different action' with 'The New-DlpComplianceRule reference documents -RestrictAccess @(@{setting="UploadText";value="Block"}) for sensitive-prompt blocking; -RestrictWebGrounding blocks web grounding and is a different action.' Keep the existing New-DlpComplianceRule source link. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Limits / availability: Administrative-unit scoping at the Copilot location is in preview and rolling out. | Found: Administrative unit support for this location, including Cowork, is in preview and is rolling out. The option might not yet be available in your tenant. | Fix: Append to the administrative-unit sentence: 'The cited education deployment guide still says this location does not support administrative units, whereas the Copilot DLP feature page documents preview support.' The conflicting guide is https://learn.microsoft.com/microsoft-365/education/guide/1-reference/purview-data-security-posture-management-education and says 'The policy location doesn't support Administrative Units.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Scope: Limits / availability: Administrative-unit scoping is in preview and rolling out. | Found: Administrative unit support for this location, including Cowork, is in preview and is rolling out. The option might not yet be available in your tenant. | Fix: Append: 'The cited education deployment guide still says this location does not support administrative units, whereas the Copilot DLP feature page documents preview support.' The conflicting guide is https://learn.microsoft.com/microsoft-365/education/guide/1-reference/purview-data-security-posture-management-education and states: 'The policy location doesn't support Administrative Units.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

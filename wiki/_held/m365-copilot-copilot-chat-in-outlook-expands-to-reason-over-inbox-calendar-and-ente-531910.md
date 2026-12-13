@@ -106,18 +106,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 90 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 76
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 0
+  claims: 90
+  confirmed: 86
+  unconfirmed: 1
+  contradicted: 3
+  attempts: 1
   hash: "9f9761b22155cf65c2692b9afa1500d4"
 ---
 
@@ -227,11 +229,13 @@ cost: Low. Microsoft's requirements page says a Microsoft Copilot licence is not
 impact: High. It changes what Copilot Chat in Outlook answers from for every Copilot Chat user without a Microsoft 365 Copilot licence, on desktop, web and mobile.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Indirect costs; controls[2].note; Governance guidance: Before rollout / licensing: The Purview DLP page refers readers to licensing guidance rather than naming a plan. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels | Fix: Replace the last sentence of Indirect costs with 'Your tenant must have an E5 licence to configure Content contains > Sensitivity labels in the Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP location.' Add 'Requires an E5 licence in the tenant.' to controls[2].note and its rendered note. In the Before rollout DLP bullet, add 'after verifying the tenant has the required E5 licence'. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; rendered table / admin-path: The printed Purview route reaches a sensitivity-label condition in a custom policy for the Copilot location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... Content contains > Sensitivity labels ... Prevent Copilot and Cowork from processing content | Fix: Set controls[2].ui.path and the rendered route to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Add a rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. The current route reaches the condition but stops before its enforcement action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] rationale: impact / behaviour: The impact rationale describes the expansion as changing answers for every Copilot Chat user without a Microsoft 365 Copilot licence. | Found: Copilot Chat in Outlook for affected users will expand from reasoning over a single email thread to reasoning over the user's entire inbox, calendar, meetings, and other enterprise data that is already available to them through Microsoft 365. | Fix: Replace the impact rationale with 'High. It changes what Copilot Chat in Outlook answers from for affected Copilot Chat users without a Microsoft 365 Copilot licence, on desktop, web and mobile.' This retains Microsoft's affected-user qualification. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to configure external-email exclusion, but the controls table has no row for that control. | Found: After rollout: Add the preview Email is received from > External users condition to the DLP policy. Table: self-install availability; Block app; sensitivity-labelled emails and files; open-message restriction. | Fix: Remove the After rollout bullet 'Add the preview Email is received from > External users condition to the DLP policy if external mail should not ground answers.' The external-email control can remain described in Risk assessment and Governance controls; do not add a row during correction.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to use Purview audit and eDiscovery, but neither tool has a controls-table row. | Found: Search Copilot Chat prompts and responses with Purview audit and eDiscovery when investigating. Table: self-install availability; Block app; sensitivity-labelled emails and files; open-message restriction. | Fix: Remove the After rollout bullet 'Search Copilot Chat prompts and responses with Purview audit and eDiscovery when investigating, since Microsoft logs them in Exchange.' Logging can remain described in Risk assessment; do not add rows during correction.
+- [supported, minor] controls[2].ui; rendered table / admin-path: The printed Purview custom-policy route reaches the Copilot location's sensitivity-label condition. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... Content contains > Sensitivity labels ... Prevent Copilot and Cowork from processing content | Fix: Set controls[2].ui.path and the rendered route to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Add a rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. This completes the route at the enforcement action documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [unsupported, minor] rationale: impact / behaviour: The expansion changes answers for every Copilot Chat user without a Microsoft 365 Copilot licence. | Found: Searched: 531910 in the release notes and Copilot Chat Outlook default/inbox queries. Read the complete July 01, 2026 entry, requirements, roadmap and privacy/protections. The release notes say 'for affected users'; no passage establishes the rationale's universal 'every'. | Fix: Replace the impact rationale with 'High. It changes what Copilot Chat in Outlook answers from for affected Copilot Chat users without a Microsoft 365 Copilot licence, on desktop, web and mobile.' This preserves the qualification at https://learn.microsoft.com/microsoft-365/copilot/release-notes.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to configure external-email exclusion without a corresponding controls-table row. | Found: Checklist: 'Add the preview Email is received from > External users condition'. Table rows: self-install availability; Block app; sensitivity-labelled emails/files; open-message restriction. | Fix: Remove the After rollout bullet 'Add the preview Email is received from > External users condition to the DLP policy if external mail should not ground answers.' Its description can remain in the risk and governance prose; do not add a control row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to use Purview audit and eDiscovery without corresponding controls-table rows. | Found: Checklist: 'Search Copilot Chat prompts and responses with Purview audit and eDiscovery'. Table rows: self-install availability; Block app; sensitivity-labelled emails/files; open-message restriction. | Fix: Remove the After rollout bullet 'Search Copilot Chat prompts and responses with Purview audit and eDiscovery when investigating, since Microsoft logs them in Exchange.' The verified logging statement can remain in Risk assessment; do not add control rows.
 -->

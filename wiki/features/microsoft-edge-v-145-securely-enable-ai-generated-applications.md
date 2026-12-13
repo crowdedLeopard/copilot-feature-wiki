@@ -50,7 +50,7 @@ controls:
     note: "Deprecated from version 158, obsolete from 164; from 158 Edge removes automatically installed copies whatever the setting. Per profile. macOS preference key: EdgeSafeHostingExtensionEnabled."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-13"
 roadmapModified: "2026-02-20T00:00:24"
 changes:
   - date: "2026-11-29"
@@ -61,19 +61,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-13"
+    note: "Corrected Why it matters: it no longer calls EdgeSafeHostingExtensionEnabled the only documented way to stop the automatic install, only that the policy controlled it."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
-  unconfirmed: 1
+  claims: 53
+  confirmed: 53
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "a58f7857f03e7bff581266fcc90ddccb"
+  attempts: 0
+  hash: "9c81f4d49d1201b7d2c45c986ca3e917"
 ---
 
 ## What's changing
@@ -88,7 +92,7 @@ The roadmap item is Launched, with a target of February CY2026, for the Worldwid
 
 ## Why it matters
 
-For most tenants this item is now a clean-up note. Between version 145 and version 157, Edge installed a Microsoft component extension in the background when users opened supported Microsoft services, and the only documented way to stop that was the EdgeSafeHostingExtensionEnabled policy. Organisations that set that policy, or that inventory extensions on managed devices, will see the extension disappear and the policy marked deprecated after devices reach version 158.
+For most tenants this item is now a clean-up note. Between version 145 and version 157, Edge installed a Microsoft component extension in the background when users opened supported Microsoft services, and the EdgeSafeHostingExtensionEnabled policy controlled that automatic installation. Organisations that set that policy, or that inventory extensions on managed devices, will see the extension disappear and the policy marked deprecated after devices reach version 158.
 
 The point to watch is the gap between channels. The retirement is tied to version 158, and the Stable release notes list Extended Stable at version 156 in November 2026, so devices on Extended Stable keep the version 145 behaviour until they move to version 158 or later. Keep the policy setting in place until then, and remove it before version 164, when it becomes obsolete.
 
@@ -159,10 +163,4 @@ The policy is deprecated from version 158 and, from that version, has no effect 
 risk: Low. From Edge 158 the browser no longer installs the Safe Hosting extension and removes automatically installed copies, whatever the policy says, so the exposure left is on devices still below version 158.
 cost: Low. Microsoft publishes no licence or meter for the extension; the cost the sources show is admin time to retire the deprecated EdgeSafeHostingExtensionEnabled policy setting.
 impact: Low. Edge installed it in the background for supported Microsoft services, and Microsoft says those services no longer depend on it; administrators who track extensions are the ones who notice.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters / applicability: Between Edge 145 and 157, EdgeSafeHostingExtensionEnabled was the only documented way to stop automatic Safe Hosting installation. | Found: Searched: "EdgeSafeHostingExtensionEnabled" "only"; "Safe Hosting" "ExtensionSettings" block component extension; "Microsoft Edge" "component extensions" "block". Read the policy and general extension-policy excerpts; none establishes exclusivity for Safe Hosting. | Fix: Replace 'the only documented way to stop that was the EdgeSafeHostingExtensionEnabled policy' with 'the EdgeSafeHostingExtensionEnabled policy controlled that automatic installation', as documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgesafehostingextensionenabled.
 -->

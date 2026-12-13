@@ -4,7 +4,7 @@ slug: "sharepoint-admin-policy-for-expiring-people-in-your-organization-links"
 roadmapId: 553220
 topic: "modern-work"
 products: ["OneDrive","SharePoint"]
-summary: "Administrators can set a tenant-wide maximum lifetime, and a suggested lifetime, for \"People in your organization\" sharing links, separately for SharePoint sites and OneDrive. Initial state not stated; documented only as PowerShell parameters."
+summary: "Administrators can set a tenant-wide maximum, and a suggested, lifetime for \"People in your organization\" links under Other links (not the hero link), separately for SharePoint and OneDrive. Initial state not stated; set by PowerShell."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -47,7 +47,7 @@ sources:
     url: "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites"
     kind: "learn"
 videos: []
-related: ["m365-expiration-for-access-on-sharing-main-links","m365-the-next-generation-of-file-and-folder-sharing","sharepoint-admin-center-detailed-report-on-everyone-except-external-user-permissions"]
+related: ["m365-expiration-for-access-on-sharing-main-links","m365-the-next-generation-of-file-and-folder-sharing"]
 controls:
   - governs: "Maximum lifetime of organisation sharing links on all SharePoint sites (not OneDrive)"
     scope: "tenant"
@@ -99,7 +99,7 @@ controls:
     note: "0 removes the expiration requirement. Requires SharePoint Online administrator and site collection administrator."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-13"
 roadmapModified: "2026-07-20T22:37:15"
 changes:
   - date: "2026-11-29"
@@ -112,26 +112,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected: the policy covers only links under Other links, not the hero link; Learn now describes the feature; existing links are judged by their creation date. Removed the two open questions this answers."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 68
-  confirmed: 64
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "8416d902106441d3dcf44a5b7b2f0a38"
+  contradicted: 0
+  attempts: 0
+  hash: "991d4760d299ca1573c4823220dc8a6a"
 ---
 
 ## What's changing
 
-Administrators can set an organisation-wide policy that makes **People in your organization** sharing links expire after a set period. The roadmap item gives 30 days, 90 days or a custom period as examples. These links work for anyone who signs in as a member of the organisation's Microsoft 365 directory, and recipients can forward them to other members.
+Administrators can set an organisation-wide policy that makes **People in your organization** sharing links expire after a set period. The roadmap item gives 30 days, 90 days or a custom period as examples. These links work for anyone who signs in as a member of the organisation's Microsoft 365 directory, and recipients can forward them to other members. The expiration policy applies only to additional sharing links listed under **Other links**; it does not apply to the hero link.
 
-Microsoft Learn has no article on this feature at the time of writing (November 2026). The policy appears as parameters in the SharePoint Online PowerShell reference. `Set-SPOTenant` has two pairs of tenant-wide settings, one for SharePoint sites (not including OneDrive) and one for OneDrive:
+Microsoft Learn now describes organisation-link expiration in [How shareable links work in OneDrive and SharePoint in Microsoft 365](https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization); configuration is documented through SharePoint Online PowerShell parameters. `Set-SPOTenant` has two pairs of tenant-wide settings, one for SharePoint sites (not including OneDrive) and one for OneDrive:
 
 - a **maximum** number of days before organisation sharing links expire, from 7 to 720 days, where 0 removes the expiration requirement;
 - a **recommended** number of days, which suggests an expiry to users when they create sharing links. It must be no more than the maximum, and when set to 0 it takes the maximum's value.
@@ -142,15 +146,15 @@ The roadmap item is **Launched** (General Availability), with a target of March 
 
 ## Why it matters
 
-Learn describes an organisation link as one that recipients can forward to other members of the directory. A maximum lifetime limits how long such a link keeps working. Learn's sharing settings page documents a required expiry in the admin centre for **Anyone** links only. For tenants that steer users towards organisation links in place of Anyone links, this policy gives internal sharing a comparable time limit.
+Learn describes an organisation link as one that recipients can forward to other members of the directory. A maximum lifetime limits how long such a link keeps working, for additional links listed under **Other links**; the policy does not apply to the hero link. Learn's sharing settings page documents a required expiry in the admin centre for **Anyone** links only. For tenants that steer users towards organisation links in place of Anyone links, this policy gives internal sharing a comparable time limit.
 
 Microsoft has not stated what value the tenant has before an administrator sets one, and no source says existing behaviour changes on arrival. The SharePoint and OneDrive settings are separate, so a policy set for SharePoint sites leaves OneDrive untouched until its own parameter is set. A site-level override can be looser than the tenant value, so the tenant maximum does not limit every site.
 
 ## Risk assessment
 
 **Data exposure**
-- Organisation links can be forwarded to any member of the directory. A maximum expiry limits how long a forwarded link keeps working. It does not remove access granted another way: Learn says a user's effective access is the highest permission from any source, including direct access, a group or the parent site.
-- What a new or shorter maximum does to links that already exist is not stated for organisation links.
+- Organisation links can be forwarded to any member of the directory. A maximum expiry limits how long a forwarded link keeps working, for additional links listed under **Other links**; it does not apply to the hero link. It does not remove access granted another way: Learn says a user's effective access is the highest permission from any source, including direct access, a group or the parent site.
+- Enabling the policy does not automatically modify existing organisation links. When an existing link is accessed after the policy takes effect, SharePoint or OneDrive evaluates its age from its original creation date against the configured limit; links exceeding that age are treated as expired.
 
 **Security & identity**
 - No change: organisation links still require the recipient to sign in as a member of the directory, and they do not work for guests.
@@ -160,7 +164,7 @@ Microsoft has not stated what value the tenant has before an administrator sets 
 
 **Change & support**
 - Expect access requests and help-desk calls from people whose links have expired, especially for long-running internal documents shared with an organisation link.
-- Microsoft Learn documents the policy only as PowerShell parameters at the time of writing (November 2026), with no admin centre setting. Record the values you set in your own change log.
+- Microsoft Learn documents configuration through SharePoint Online PowerShell parameters, with no admin centre setting at the time of writing (November 2026). Record the values you set in your own change log.
 
 ## Cost and licensing
 
@@ -172,7 +176,7 @@ Microsoft has not stated what value the tenant has before an administrator sets 
 
 ## Scope
 
-- **Who it affects:** people who create **People in your organization** links in SharePoint sites and OneDrive. The tenant settings apply to all SharePoint sites (not including OneDrive sites) or to all OneDrive sites, and all geos inherit them.
+- **Who it affects:** people who create **People in your organization** links in SharePoint sites and OneDrive. The expiration policy applies only to additional sharing links listed under **Other links**, not to the hero link. The tenant settings apply to all SharePoint sites (not including OneDrive sites) or to all OneDrive sites, and all geos inherit them.
 - **Who configures it:** `Set-SPOTenant` requires a SharePoint Online administrator. `Set-SPOSite` requires a SharePoint Online administrator who is also a site collection administrator.
 - **Site overrides:** the `Set-SPOSite` reference lists the valid parameters for OneDrive site collections and for Groups site collections. Neither list includes the organisation-link expiry parameters, so whether overrides work on those sites is unclear.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
@@ -193,9 +197,9 @@ Microsoft has not stated what value the tenant has before an administrator sets 
 - Apply site exceptions with `Set-SPOSite -OverrideTenantOrganizationSharingLinkExpirationPolicy $true` and the site's own maximum.
 
 ### After rollout
-- Test on a non-critical site what happens to an organisation link created before the policy, and adjust your communication.
+- Test on a non-critical site how an organisation link created before the policy behaves once its age exceeds the limit, and adjust your communication.
 - Review site overrides periodically, since they can be less restrictive than the tenant value.
-- Watch the Learn sharing settings page for an admin centre setting, and the related [main-link expiration briefing](/features/m365-expiration-for-access-on-sharing-main-links/) for how this interacts with the hero link.
+- Watch the Learn sharing settings page for an admin centre setting.
 
 ## Governance controls
 
@@ -222,8 +226,6 @@ The site override replaces both the tenant maximum and the recommended value on 
 ## Open questions
 
 - What value does a tenant have before an administrator sets one: no expiry, or a default maximum? Watch Message center and the `Set-SPOTenant` reference.
-- When a maximum is set or shortened, do existing organisation links take the new limit, as Microsoft documents for **Anyone** links when the new setting is shorter?
-- Does the maximum apply to the hero link when its scope is set to **People in your organization**, or only to extra links under **Other links**? See the [main-link expiration briefing](/features/m365-expiration-for-access-on-sharing-main-links/).
 - Do site-level overrides work on OneDrive and group-connected sites, given that the `Set-SPOSite` parameter lists for those site types omit them?
 - Will an admin center setting for this policy be added to **Policies > Sharing**? Watch the Learn sharing settings page.
 
@@ -231,13 +233,4 @@ The site override replaces both the tenant maximum and the recommended value on 
 risk: Low. This is a new control that narrows internal sharing. Microsoft has not stated its default, so rated on today's behaviour: organisation links work only for signed-in members of the directory, and nothing new is exposed.
 cost: Low. Users need a licence that includes SharePoint; no licence or meter specific to this policy is published. The cost is admin time to script the settings and help-desk calls when links expire.
 impact: Low. Microsoft has not stated that anything changes on arrival. With the initial policy state not stated, this rating assumes today's behaviour continues.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; What's changing; Why it matters; Scope; Risk assessment / applicability: The policy limits the lifetime of People in your organization sharing links without distinguishing additional links from the hero link. | Found: These expiration policies apply only to additional sharing links listed under Other links. They don't apply to the hero link. | Fix: Qualify the policy's scope wherever described: 'The expiration policy applies only to additional People in your organization sharing links listed under Other links; it does not apply to the hero link.' Cite https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization. | Source: https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization
-- [contradicted, blocker] What's changing; summary; Risk assessment: Change & support; Governance controls / absence: Microsoft Learn has no article describing the feature and documents it only as PowerShell parameters. | Found: Administrators can configure expiration policies for People in your organization sharing links in SharePoint and OneDrive. When administrators enable an expiration policy, new links get an expiration date and stop working after that date. | Fix: Replace the no-article and only-parameters statements with 'Microsoft Learn now describes organisation-link expiration in How shareable links work in OneDrive and SharePoint in Microsoft 365; configuration is documented through SharePoint Online PowerShell parameters.' Retain the independently confirmed absence of an admin centre setting. Cite https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization. | Source: https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions: existing links; Governance guidance: After rollout / absence: Microsoft has not stated what setting or shortening an organisation-link maximum does to existing links. | Found: when someone accesses an existing link after the policy takes effect, SharePoint or OneDrive evaluates the link against the configured expiration limit using its original creation date. | Fix: Replace the absence statement and existing-link open question with 'Enabling the policy does not automatically modify existing organisation links. When an existing link is accessed after the policy takes effect, SharePoint or OneDrive evaluates its age from its original creation date against the configured limit; links exceeding that age are treated as expired.' Cite https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization. Keep pilot testing as advice, not as an undocumented mechanism. | Source: https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization
-- [contradicted, blocker] Open questions: hero link / absence: Whether the organisation-link maximum applies to the hero link or only to Other links remains undocumented. | Found: These expiration policies apply only to additional sharing links listed under Other links. They don't apply to the hero link. | Fix: Remove the hero-link open question and replace it in the scope description with 'The expiration policy applies only to additional sharing links listed under Other links, not to the hero link.' Cite https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization. | Source: https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization
 -->

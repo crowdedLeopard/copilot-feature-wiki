@@ -97,15 +97,17 @@ changes:
     note: "Corrected after verification: device update checks now point to the Teams Rooms Pro Management portal, the Teams admin center retirement for Android rooms is noted, the unsupported signed-in room account statement is removed, and the survey control is attributed to the feedback policies page."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-13"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 62
+  confirmed: 61
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -203,8 +205,8 @@ cost: Low. The only cost the sources show is admin time for device updates and u
 impact: Medium. People who attend meetings on Teams Rooms on Android devices will periodically be prompted after a meeting ends.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist's instruction to check device update status is represented in the controls table. | Found: Check device update status in the Teams Rooms Pro Management portal under Rooms > device > Updates ... Whether Teams Rooms devices show in-product surveys, including call quality feedback prompts | Fix: Remove the At rollout bullet beginning 'Check device update status in the Teams Rooms Pro Management portal'. The device-update control has no row in the controls table; do not add a row as part of this correction.
+- [contradicted, minor] Governance guidance: At rollout / controls table / consistency: The checklist's device-update-status control has a corresponding row in the controls table. | Found: Check device update status in the Teams Rooms Pro Management portal under Rooms > device > Updates ... The table contains only: Whether Teams Rooms devices show in-product surveys, including call quality feedback prompts. | Fix: Remove the At rollout bullet beginning 'Check device update status in the Teams Rooms Pro Management portal'. The checklist names a control with no table row; do not add a row as part of this correction.
 -->

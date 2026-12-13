@@ -110,14 +110,16 @@ changes:
     note: "Corrected: role-based sharing needs both the selected role and Skill Sharing Role (general and direct access are unaffected); Work IQ governs availability; change timing and session refresh are stated for Sales agent only; sharing switch absence reworded as undocumented."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 118 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 112 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 118
-  confirmed: 117
+  claims: 112
+  confirmed: 111
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -206,8 +208,8 @@ Microsoft tracks this cost by the experience used, not by a business application
 - Which audit events, if any, record an agent retrieving and following a skill?
 - Will Microsoft publish a consumption rate for following a skill, separate from the experience that uses it?
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] What to check: list active skills, owners and access / consistency: Every control the checklist asks readers to review appears in the controls table. | Found: Checklist: "list the active skills, their owners and who has access". Table: availability, activation, Copilot audience, Work IQ MCP blocking and allowed Dataverse MCP clients; no skill-sharing row. | Fix: Narrow the checklist bullet to: 'Open Business skills in Power Apps for each Work IQ environment and list the active skills.'
+- [contradicted, minor] What to check: list the active skills, their owners and who has access / consistency: Every control the checklist asks administrators to review appears in the controls table. | Found: Checklist: "list the active skills, their owners and who has access". Table: environment availability, skill activation, Copilot audience, Work IQ MCP availability and allowed Dataverse MCP clients; no skill-sharing control. | Fix: Replace the checklist bullet with: 'Open Business skills in Power Apps for each Work IQ environment and list the active skills.'
 -->
