@@ -74,7 +74,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false"
       docs: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap"
-    note: "Default True. Existing recaps from meetings with saved transcripts are not affected. Admin centre option is rolling out. The cmdlet reference says the setting has no effect yet; confirm enforcement."
+    note: "Default True. Existing recaps from meetings with saved transcripts are not affected. Admin centre option is rolling out."
   - governs: "Whether users can transcribe meetings, which audio recap draws on"
     scope: "user"
     ui:
@@ -103,7 +103,7 @@ controls:
     note: "Not documented at the time of writing (November 2026)."
 confidence: "high"
 created: "2026-11-29"
-updated: "2026-12-02"
+updated: "2026-12-13"
 roadmapModified: "2026-03-03T00:00:03"
 changes:
   - date: "2026-11-29"
@@ -122,19 +122,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-13"
+    note: "Corrected: removed the claim that the Set-CsTeamsMeetingPolicy reference says AllowIntelligentRecap has no effect; the reference confirms Teams honours the policy for newly created meetings that save a transcript."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f0df28396291c5bac5faa2eacf5e4d32"
+  contradicted: 0
+  attempts: 0
+  hash: "ed2d326a9039a31f7f9996d5d3318985"
 ---
 
 ## What's changing
@@ -193,7 +197,7 @@ The controls an administrator has are the broad ones: the intelligent recap swit
 - Ask records and legal teams to decide how AI-generated audio files in users' OneDrive **Recordings > AudioRecaps** folders should be treated under existing OneDrive retention and eDiscovery practice.
 ### At rollout
 - Tell Copilot-licensed users that audio recaps are AI-generated, may contain inaccuracies, are saved to their OneDrive for 60 days, and are supported in the languages Microsoft Support lists: Chinese, variations across English, French, German, Italian, Japanese, Portuguese and Spanish.
-- Set `-AllowIntelligentRecap $false` with `Set-CsTeamsMeetingPolicy` on policies for groups that must not have AI recaps, knowing it turns off intelligent recap, not only audio. Policy changes apply to newly created meetings organised by assigned users; existing recaps from meetings with saved transcripts are not affected. The [cmdlet reference](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap) still says this setting has no effect because the feature has not been fully released, conflicting with the intelligent recap admin article; confirm enforcement before relying on it.
+- Set `-AllowIntelligentRecap $false` with `Set-CsTeamsMeetingPolicy` on policies for groups that must not have AI recaps, knowing it turns off intelligent recap, not only audio. Policy changes apply to newly created meetings organised by assigned users; existing recaps from meetings with saved transcripts are not affected. The [cmdlet reference](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap) confirms that Teams honors this policy for newly created meetings that save a transcript; it does not apply retroactively to meetings created earlier.
 ### After rollout
 - Ask pilot users to confirm that recaps land in **Recordings > AudioRecaps** and are removed after 60 days.
 - Watch the intelligent recap admin page for audio recap leaving public preview and for any audio-specific setting.
@@ -205,7 +209,7 @@ The controls an administrator has are the broad ones: the intelligent recap swit
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether intelligent recap is allowed for newly created meetings organised by users assigned the policy</strong><br><small>User</small><br><small class="controls__note">Default True. Existing recaps from meetings with saved transcripts are not affected. Admin centre option is rolling out. The cmdlet reference says the setting has no effect yet; confirm enforcement.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Intelligent recap <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policyname&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether intelligent recap is allowed for newly created meetings organised by users assigned the policy</strong><br><small>User</small><br><small class="controls__note">Default True. Existing recaps from meetings with saved transcripts are not affected. Admin centre option is rolling out.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Intelligent recap <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policyname&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can transcribe meetings, which audio recap draws on</strong><br><small>User</small><br><small class="controls__note">On by default for new policies. Microsoft Support says only meetings that have transcripts can be used to generate audio recaps.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft Copilot licence that audio recap requires</strong><br><small>User</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for audio recap separate from other intelligent recap features</strong><br><small>User</small><br><small class="controls__note">Not documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -226,10 +230,4 @@ Microsoft Learn documents no switch for audio recap alone at the time of writing
 risk: Medium. Each recap is a new AI-generated audio copy of meeting content in the user's OneDrive, kept for 60 days, which records, legal and privacy teams have to account for in their OneDrive retention and eDiscovery practice.
 cost: Low. Audio recap needs the Microsoft Copilot licence and no separate charge for it is published; the known extra costs are OneDrive storage for the audio files and time spent on communication.
 impact: Medium. Users with a Microsoft Copilot licence who attend transcribed scheduled meetings see the option; other users do not.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance guidance: At rollout; Governance controls / command: The cmdlet reference still says AllowIntelligentRecap has no effect because the feature is not fully released, conflicting with the admin article. | Found: For newly created meetings that save a transcript, Teams honors the configured value of this policy. This behavior doesn't apply retroactively to meetings created earlier. | Fix: Remove the no-effect warning from controls[0].note and its rendered table note. Replace the final sentence of Governance guidance > At rollout with: 'The cmdlet reference confirms that Teams honors this policy for newly created meetings that save a transcript; it does not apply retroactively to meetings created earlier.' Retain the reference link https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap and remove the assertion that this reference conflicts with the admin article. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 -->

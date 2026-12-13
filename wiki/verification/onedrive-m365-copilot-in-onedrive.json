@@ -3,7 +3,7 @@
   "roadmapId": 557174,
   "title": "OneDrive: Microsoft 365 Copilot chat experience in OneDrive on the web",
   "status": "verified-with-gaps",
-  "date": "2026-12-05",
+  "date": "2026-12-13",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -20,9 +20,9 @@
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The roadmap facts and documented control paths and commands check out. Update the licensing paragraph to reflect Microsoft's revised purchase guidance rather than the prerequisite-plan table still returned by Learn search; the new OneDrive experience's specific entitlement and metering remain undocumented in the material checked.",
+  "summary": "The briefing passes: the roadmap facts and documented control paths and commands are supported, and targeted searches did not establish the feature-specific details it reports as unknown. Two minor corrections are needed: qualify the older prerequisite-plan information against the current licensing page, and complete the abbreviated licence-check path in the checklist. Earlier verification comments were treated as history, not instructions.",
   "claims": [
     {
       "n": 1,
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The planned chat is designed for working with files across Microsoft 365.",
+      "claim": "The roadmap describes the experience as working with users' files across Microsoft 365.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "designed to make working with your files simpler, smarter, and more seamless across Microsoft 365.",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The supplied roadmap record shows In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "General Availability is the roadmap release phase.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "April CY2026 is the roadmap target, already past on December 5, 2026, while the record still says In development.",
+      "claim": "April CY2026 is the roadmap target, not a committed availability date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"April CY2026\", \"status\": \"In development\"",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: platforms; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Web is the only platform listed in the roadmap record.",
+      "claim": "Web is the only platform listed in the roadmap.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the roadmap record's listed cloud.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only listed cloud; government clouds are not listed.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -125,17 +125,6 @@
     },
     {
       "n": 10,
-      "where": "Scope",
-      "type": "record",
-      "claim": "Government clouds are not listed in the roadmap record, without an explicit exclusion.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-02-12T00:15:53.",
@@ -146,30 +135,151 @@
       "fix": null
     },
     {
+      "n": 11,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The April CY2026 target has passed while the supplied roadmap still says In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\", \"status\": \"In development\"; the supplied run date is 2026-12-13.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "The default state of this planned OneDrive chat experience is not stated.",
+      "claim": "No Message center post was supplied for this item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot in OneDrive\" \"default\" \"license\"; OneDrive \"unified Copilot chat\" 557174 license default admin disable PowerShell. Read roadmap record, Copilot overview, admin-center configuration and release notes; no default for this item found.",
+      "quote": "Searched: supplied pre-check and roadmap record for Message Center posts or message_center_post content; neither supplies a post. This checks supplied material, not whether a tenant notice exists elsewhere.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Add-on is a documented licensing model for the Microsoft Copilot product that this new option belongs to.",
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated what this new experience does on arrival, so its default state is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "source": null,
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat tenant admin disable PowerShell policy default rollout; opened configure-copilot-admin-center, copilot-overview and release-notes. No default for this roadmap experience was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "What's changing; changes: first briefing; confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this particular roadmap experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"unified Copilot chat\"; \"OneDrive\" \"557174\"; OneDrive unified Copilot chat experience 557174 default licensing admin switch. Opened release-notes and copilot-overview; results describe other experiences, not this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify which files the new chat can use.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "a new unified Copilot chat experience designed to make working with your files simpler, smarter, and more seamless across Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the new chat replaces or coexists with existing OneDrive Copilot entry points.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"unified Copilot chat\"; \"OneDrive\" \"557174\". Opened release-notes: the floating previewer button is described under roadmap 513432, with no connection to 557174.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Rollout mechanics for this new experience are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat tenant admin disable PowerShell policy default rollout; \"OneDrive\" \"557174\". Opened release-notes and configure-copilot-admin-center; no item-specific rollout mechanics found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "Copilot already has a floating button in the OneDrive and SharePoint file previewer on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Floating Copilot icon in File Previewer for OneDrive [Web] ... The file previewer in OneDrive and SharePoint now shows a floating Copilot button at the bottom right corner instead of the command bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The floating previewer button is documented in the July 29, 2026 release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "July 29, 2026 ... Floating Copilot icon in File Previewer for OneDrive [Web] ... Roadmap ID: 513432",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The floating previewer button offers prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This button offers prompts tailored to the file type",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The floating previewer button offers access to Copilot chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This button offers prompts tailored to the file type and quick access to Copilot chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "licensing.notes; summary; Cost and licensing; controls[1].note; Scope",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence requirement specific to this new OneDrive chat experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat license credits create save share permissions; \"OneDrive\" \"557174\". Opened copilot-license-options, copilot-overview and usage-based-billing-overview-copilot-credits; none identifies this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "licensing.notes; Cost and licensing; Scope; Open questions",
+      "type": "absence",
+      "claim": "Whether users without the Copilot add-on receive this OneDrive chat experience is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat license credits create save share permissions; \"OneDrive\" \"557174\". Opened copilot-overview and copilot-license-options; Basic app lists do not identify this OneDrive experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Microsoft Copilot is available with Microsoft 365 E7.",
       "status": "supported",
@@ -179,10 +289,21 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 25,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The add-on licensing model reflects Microsoft Copilot's published product-level entitlement, not a confirmed feature-specific requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft describes Copilot add-on availability for eligible commercial, US Government and education subscription plans.",
+      "claim": "Microsoft Copilot's add-on is available for eligible commercial, US Government and education subscription plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
       "quote": "as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
@@ -190,252 +311,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 27,
       "where": "Cost and licensing: first paragraph",
       "type": "licensing",
-      "claim": "The licensing page lists OneDrive for work or school Plan 1 and Plan 2 among eligible prerequisite plans.",
+      "claim": "The licensing page lists OneDrive for work or school Plan 1 and Plan 2 as eligible prerequisite plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses",
-      "quote": "Search excerpt: | OneDrive for work or school | OneDrive for work or school Plan 2OneDrive for work or school Plan 1 |. Current fetched page: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription.",
+      "quote": "Search: | OneDrive for work or school | OneDrive for work or school Plan 2OneDrive for work or school Plan 1 |. Direct fetch: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription.",
       "severity": "minor",
-      "fix": "Replace 'and lists OneDrive for work or school Plan 1 and Plan 2 among the eligible prerequisite plans' with '. The current page also says: \"You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license.\"' Keep the existing licensing-page citation. Learn search still returns the older prerequisite table, but both direct fetches show the revised page."
-    },
-    {
-      "n": 17,
-      "where": "summary; licensing.notes; controls[1].note; Cost and licensing; Governance controls",
-      "type": "absence",
-      "claim": "Licensing specific to this new unified OneDrive experience has not been published in the checked Microsoft documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"unified Copilot chat\" \"OneDrive\"; \"OneDrive\" \"Copilot chat\" \"new\" \"license\"; \"557174\". Read license options, Copilot overview, service description and billing overview; results describe surrounding products, not this item's entitlement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "licensing.notes; Cost and licensing; Scope; Open questions",
-      "type": "absence",
-      "claim": "Whether people without the Copilot add-on will receive this OneDrive experience is not published in the checked documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \"Copilot chat\" \"new\" \"license\"; \"Get started with Copilot in OneDrive\" unified chat license. Read Copilot overview, license options and service description; none identifies Basic-user access to this planned chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0]; summary; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No OneDrive-specific tenant switch for this experience is documented on either the admin UI or automation surface in the checked material.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \"Copilot\" disable tenant switch Set-SPOTenant Graph admin settings; \"OneDrive\" \"Copilot\" \"Graph\" \"disable\" chat settings. Read Configure Microsoft Copilot settings, Manage Copilot Chat and Set-SPOTenant; no switch for this item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Direct user licence assignment is under Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the selected licence directly to a user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].note; Scope; Governance controls table",
-      "type": "role",
-      "claim": "Licence assignment requires at least License Administrator or User Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You must be at least a License or User Administrator to assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Restricted Content Discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "In the SharePoint admin center, expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Enable Restricted Content Discovery for a site ... Use PowerShell ... Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Restricted Content Discovery is supported for SharePoint sites, not OneDrive sites, so it does not govern a user's OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "You can only apply this feature to SharePoint sites. It's not supported for OneDrive sites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[2].governs; Risk assessment: Data exposure; Governance guidance",
-      "type": "applicability",
-      "claim": "Restricted Content Discovery limits content discovery from selected SharePoint sites in organisation-wide search and Microsoft Copilot responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Governance controls: final paragraph",
-      "type": "licensing",
-      "claim": "Restricted Content Discovery requires the organisation to have a Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Ensure your organization has a Microsoft Copilot license. Restricted Content Discovery is intended for Microsoft Copilot deployment and governance scenarios.",
-      "severity": null,
-      "fix": null
+      "fix": "Replace 'and lists OneDrive for work or school Plan 1 and Plan 2 among the eligible prerequisite plans' with '. The current page also says: \"You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license.\"' Keep the existing licensing-page citation. The search excerpt supports the older table, but the directly fetched page now gives this qualification."
     },
     {
       "n": 28,
-      "where": "Governance controls: final paragraph",
-      "type": "licensing",
-      "claim": "Restricted Content Discovery requires SharePoint Advanced Management to be available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Governance controls: final paragraph",
-      "type": "role",
-      "claim": "By default only SharePoint administrators can manage Restricted Content Discovery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; front matter: changes",
-      "type": "absence",
-      "claim": "No Microsoft Learn page describing this roadmap item's new unified OneDrive chat experience was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"unified Copilot chat\" \"OneDrive\"; \"557174\"; \"OneDrive\" \"unified\" \"Copilot\" rollout licence permissions. Read release notes and the returned excerpts; they describe other Copilot changes, including the existing previewer button.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap description does not specify which files this chat can use.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "a new unified Copilot chat experience designed to make working with your files simpler, smarter, and more seamless across Microsoft 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "The checked sources do not say whether the new experience replaces or coexists with existing OneDrive Copilot entry points.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"unified Copilot chat\" \"OneDrive\"; \"OneDrive\" \"Copilot\" \"chat experience\" default rollout permissions create save share. Read roadmap and release notes, searching 557174 and file previewer; the previewer entry identifies a different item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Rollout mechanics for this new OneDrive chat experience are not published in the checked documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \"unified\" \"Copilot\" rollout licence permissions; \"OneDrive\" \"Copilot\" \"chat experience\" default rollout permissions create save share. Read roadmap, release notes and configuration guide; no rollout mechanics for this item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
-      "type": "behaviour",
-      "claim": "An existing floating Copilot button appears in the OneDrive and SharePoint file previewer on the web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-29,-2026",
-      "quote": "Floating Copilot icon in File Previewer for OneDrive [Web] ... The file previewer in OneDrive and SharePoint now shows a floating Copilot button at the bottom right corner instead of the command bar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The existing floating button offers contextual prompts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-29,-2026",
-      "quote": "This button offers prompts tailored to the file type",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The existing floating button provides access to Copilot chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-29,-2026",
-      "quote": "This button offers prompts tailored to the file type and quick access to Copilot chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The release-notes entry describing the existing floating button is dated July 29, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-29,-2026",
-      "quote": "July 29, 2026 ... Floating Copilot icon in File Previewer for OneDrive [Web] ... Roadmap ID: 513432",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
       "where": "Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Basic) describes users without the Copilot add-on who have access to in-app Copilot capabilities.",
+      "claim": "Microsoft 365 Copilot (Basic) describes users without the Copilot add-on who have in-app Copilot capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
@@ -443,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 29,
       "where": "Cost and licensing; Open questions",
-      "type": "availability",
-      "claim": "The overview lists Word, Excel, PowerPoint and OneNote as Microsoft 365 app access points for Copilot (Basic).",
+      "type": "licensing",
+      "claim": "The overview lists Word, Excel, PowerPoint and OneNote as apps through which Microsoft 365 Copilot (Basic) is accessible.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You can access Microsoft 365 Copilot (Basic) through: ... Microsoft 365 apps (Word, Excel, PowerPoint, and OneNote)",
@@ -454,76 +344,54 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "OneDrive is not in that overview's list of Microsoft 365 Copilot (Basic) app access points.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched the fetched Microsoft Copilot overview for Basic and OneDrive. Read Microsoft 365 Copilot (Basic) license and experience: the app access list is Word, Excel, PowerPoint and OneNote, without OneDrive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Advanced work in OneDrive is listed among services managed by Copilot Credits usage-based billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-      "quote": "Services managed by usage-based billing in the Microsoft admin center now include: ... Advanced work in OneDrive (Copilot license required)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 30,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The billing table labels Advanced work in OneDrive as requiring a Copilot licence.",
+      "claim": "OneDrive is not in that overview list of Microsoft 365 apps for Basic access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You can access Microsoft 365 Copilot (Basic) through: ... Microsoft 365 apps (Word, Excel, PowerPoint, and OneNote)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "cost",
+      "claim": "Microsoft lists Advanced work in OneDrive (Copilot license required) as a service managed by Copilot Credits usage-based billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-      "quote": "Advanced work in OneDrive (Copilot license required)",
+      "quote": "Services managed by usage-based billing in the Microsoft admin center now include: ... | Advanced work in OneDrive (Copilot license required) | |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 32,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Whether this specific new chat consumes Copilot Credits is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat license credits create save share permissions; \"OneDrive\" \"557174\". Opened usage-based-billing-overview-copilot-credits and copilot-overview; no text ties this roadmap chat to a metered service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The cited billing overview supplies no description of Advanced work in OneDrive.",
+      "type": "cost",
+      "claim": "The billing overview gives no service description or information link for Advanced work in OneDrive.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \"Advanced work\" \"chat\" Copilot Credits. Read the entire usage-based billing overview and its services table: Advanced work in OneDrive has an empty information cell and no service description elsewhere on the page.",
+      "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
+      "quote": "| Microsoft 365 Copilot | For more information, see | ... | Advanced work in OneDrive (Copilot license required) | |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The billing overview does not connect Advanced work in OneDrive to this roadmap item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \"Advanced work\" \"chat\" Copilot Credits; \"557174\". Read the usage-based billing overview: its OneDrive row has no link and the page does not identify this roadmap item or the new unified chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Why it matters; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Whether this specific new OneDrive chat consumes Copilot Credits remains unpublished in the checked documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \"Advanced work\" \"chat\" Copilot Credits; \"unified Copilot chat\" \"OneDrive\". Read billing overview, license options and Copilot overview; none connects the planned chat to a credit-consuming operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 34,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Spending policies can automatically cover future supported services.",
+      "type": "cost",
+      "claim": "Spending policies can automatically apply to future supported services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
       "quote": "Spending policies can automatically apply to future supported Microsoft Copilot services and agents.",
@@ -531,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 35,
       "where": "Cost and licensing",
       "type": "default",
       "claim": "Auto-apply new services is enabled by default for spending policies.",
@@ -542,65 +410,208 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "No new identity, permission or consent model for this experience is described in the checked documentation.",
+      "claim": "Microsoft has not described a new identity model for this experience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"OneDrive\" \"Copilot\" \"chat experience\" \"permissions\" \"save\"; \"OneDrive\" \"unified\" \"Copilot\" rollout licence permissions. Read roadmap and returned protection excerpts; these give general Copilot boundaries, not a new model for this item.",
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat license credits create save share permissions; \"OneDrive\" \"557174\". Opened copilot-overview and release-notes; no identity-model change for this item found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described a new permission model for this experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat license credits create save share permissions; \"OneDrive\" \"557174\". Opened copilot-overview and release-notes; general permission scoping is documented, but no new model for this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described a new consent model for this experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat license credits create save share permissions; \"OneDrive\" \"557174\". Opened copilot-overview, release-notes and configure-copilot-admin-center; no new consent model for this item found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not described whether this chat can create files from OneDrive.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat license credits create save share permissions; \"OneDrive\" \"unified Copilot chat\". Opened copilot-overview and release-notes; file creation for this item is not described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not described whether this chat can save files from OneDrive.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat license credits create save share permissions; \"OneDrive\" \"unified Copilot chat\". Opened copilot-overview and release-notes; file saving for this item is not described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not described whether this chat can share files from OneDrive.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat license credits create save share permissions; \"OneDrive\" \"557174\". Opened release-notes; sharing summaries are documented for other roadmap items, not this new chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].ui; controls[0].api; summary; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No OneDrive-specific tenant switch, in admin UI or automation, is documented for this new chat experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat tenant admin disable PowerShell policy default rollout; OneDrive unified Copilot chat experience 557174 default licensing admin switch. Opened configure-copilot-admin-center and blueprint-copilot-reqconfig; no specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Assigning licences requires at least the License Administrator or User Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].ui; Governance controls; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Direct licence assignment is under Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section",
+      "severity": "minor",
+      "fix": "The control row is correct. In Governance guidance > Before rollout, replace the abbreviated parenthetical path 'Microsoft 365 admin center > Users > Active users' with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses'. The checklist currently stops on the correct user-list page rather than at the licence control."
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified licence directly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Restricted Content Discovery is under SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].api; Governance controls",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Enable Restricted Content Discovery for a site ... Use PowerShell ... Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery is a site-level control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery is a site-level setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Whether the new chat can create files is not described in the checked sources.",
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; controls[2].governs",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery limits SharePoint-site content discovery in organisation-wide search and Copilot responses.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \"Copilot\" \"chat experience\" default rollout permissions create save share. Read roadmap, release notes and returned excerpts; creation descriptions concern other experiences, not this new OneDrive chat.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Whether the new chat can save files is not described in the checked sources.",
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery applies only to SharePoint sites, is not supported for OneDrive sites, and therefore does not govern a user's OneDrive.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \"Copilot\" \"chat experience\" \"permissions\" \"save\". Read roadmap, release notes and returned privacy excerpts; file-saving descriptions concern other experiences and do not identify this chat.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can only apply this feature to SharePoint sites. It's not supported for OneDrive sites.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Whether the new chat can share files is not described in the checked sources.",
+      "where": "Governance controls: final paragraph",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires the organisation to be licensed for Copilot.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \"Copilot\" \"chat experience\" default rollout permissions create save share. Read roadmap and release notes; sharing descriptions identify other OneDrive changes, not this item's unified chat.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "An admin role configuring this specific experience is not published in the checked sources.",
+      "where": "Governance controls: final paragraph",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires SharePoint Advanced Management to be available.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive\" \"Copilot\" \"admin role\" \"new chat\". Read Configure Microsoft Copilot settings and returned excerpts; AI Administrator is documented for general Copilot settings, but no setting or configuring role identifies this specific experience.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
+      "where": "Governance controls: final paragraph",
+      "type": "role",
+      "claim": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Governance controls: paragraph after table",
       "type": "applicability",
-      "claim": "The regulated-customer guide describes Microsoft Copilot in SharePoint as the licence component for SharePoint and OneDrive integration.",
+      "claim": "The regulated-customer guide describes the Microsoft Copilot in SharePoint licence component as covering SharePoint and OneDrive integration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig",
       "quote": "Microsoft Copilot in SharePoint ... Integration with SharePoint in Microsoft 365 and OneDrive is a core feature in Microsoft Copilot. Enable this license item unless you disable SharePoint in Microsoft 365 and OneDrive.",
@@ -608,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 55,
       "where": "Governance controls: paragraph after table",
       "type": "behaviour",
-      "claim": "Components of the Microsoft Copilot user subscription licence can be enabled or disabled for individual users.",
+      "claim": "Copilot licence components can be enabled or disabled for individual users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig",
       "quote": "The Microsoft Copilot user subscription license ... contains eight separate components, which you can enable or disable for individual users.",
@@ -619,48 +630,37 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 56,
       "where": "Governance controls: paragraph after table",
       "type": "absence",
-      "claim": "The checked documentation does not identify this new chat's specific dependency on the Microsoft Copilot in SharePoint service-plan component.",
+      "claim": "Whether this new roadmap chat depends on the Microsoft Copilot in SharePoint component is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot in OneDrive\" \"default\" \"license\"; \"unified Copilot chat\" \"OneDrive\". Read Required configuration for Copilot guidance and license options; the former describes general OneDrive integration but not this new chat's component dependency.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "The checked sources do not say this planned capability changes existing OneDrive behaviour on arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"unified Copilot chat\" \"OneDrive\"; \"OneDrive\" \"unified\" \"Copilot\" rollout licence permissions. Read roadmap and release notes; neither specifies a replacement or automatic behaviour change for this roadmap item.",
+      "quote": "Searched: OneDrive Microsoft 365 Copilot unified chat license credits create save share permissions; \"OneDrive\" \"557174\". Opened blueprint-copilot-reqconfig; general integration is described, but this chat's component dependency is not.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "What's changing",
+      "where": "Why it matters; rationale for action: review",
       "type": "absence",
-      "claim": "No Message center post was supplied for this item.",
+      "claim": "No source found states that this new roadmap experience changes existing behaviour on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched the supplied pre-check file and roadmap record for Message Center posts and message_center_post material. The task supplies the roadmap record and deterministic findings, but no tenant notice.",
+      "quote": "Searched: \"OneDrive\" \"unified Copilot chat\"; \"OneDrive\" \"557174\". Opened release-notes and copilot-overview; no arrival-related behaviour change tied to this roadmap item found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T06:54:57.651Z",
+    "at": "2026-12-13T03:19:49.402Z",
     "summary": {
       "links": 10,
-      "unreachable": 6,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -671,18 +671,18 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
@@ -691,13 +691,13 @@
       },
       {
         "url": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
@@ -711,8 +711,8 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -744,28 +744,23 @@
         "side": "ui",
         "governs": "Which SharePoint sites Microsoft Copilot can discover content from",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Sites",
           "Active sites",
           "Settings",
           "Restrict content from Microsoft Copilot"
         ],
-        "missing": [
-          "Sites",
-          "Active sites",
-          "Settings",
-          "Restrict content from Microsoft Copilot"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which SharePoint sites Microsoft Copilot can discover content from",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOSite",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -786,6 +781,12 @@
     {
       "date": "2026-12-04",
       "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"
     }

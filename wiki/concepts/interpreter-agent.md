@@ -4,8 +4,8 @@ title: "Interpreter agent in Teams: who can translate speech in meetings and cal
 slug: "interpreter-agent"
 summary: "Interpreter is the Teams agent that translates spoken language in meetings, 1:1 calls and Teams Rooms. Administrators use Teams meeting and calling policies, set in PowerShell, to allow it and limit voice simulation, and spending policies to bound its Copilot Credits use."
 created: "2026-12-02"
-updated: "2026-12-02"
-version: 1
+updated: "2026-12-13"
+version: 2
 tags: ["interpreter-agent","teams","m365-copilot","meeting-policy","copilot-credits","spending-policies","teams-rooms","powershell"]
 covers: []
 sources:
@@ -77,7 +77,7 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create"
     note: "The request body sets serviceId and state. Beta API. Consecutive mode is charged to the organiser's applicable billing policy."
 confidence: "high"
-dependents: 5
+dependents: 8
 changes:
   - date: "2026-12-02"
     note: "New concept page: Interpreter's two modes, their licensing and Copilot Credits billing, and the meeting, calling and spending policy controls."
@@ -89,18 +89,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-13"
+    note: "Corrected: Teams roles need a valid Teams licence to administer calling policies; language list and Teams Rooms Pro allowance attributed to the Interpreter administration page; Auto-apply check dropped from the checklist."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 83 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 76
-  unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "7ec49a8cc3c1befc77112eab8bd64122"
+  claims: 83
+  confirmed: 82
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "bd4c1dc5b039286803f59e71cd3cdf33"
 ---
 
 ## What it is
@@ -114,7 +118,7 @@ Interpreter is an agent in Microsoft Teams that translates what people say into 
 
 In simultaneous mode, participants choose how their voice reaches others: Interpreter can simulate their own voice, or use one of three preset automated voices (Ava, Andrew, Fable Turbo). Consecutive mode is a shared, turn-by-turn conversation in two languages the organiser selects, designed for small groups with a maximum of 50 meeting participants. Once an eligible organiser turns it on, every participant hears the interpreted audio, whether or not they hold a Microsoft Copilot licence.
 
-Interpreter supports nine languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. Microsoft describes the processing as real-time speech-to-speech translation using Azure Cognitive Services: speech is recognised into English text, machine-translated, then spoken by text-to-speech, with a bot transmitting meeting audio for cloud-based processing.
+The Interpreter administration page lists nine languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. Microsoft describes the processing as real-time speech-to-speech translation using Azure Cognitive Services: speech is recognised into English text, machine-translated, then spoken by text-to-speech, with a bot transmitting meeting audio for cloud-based processing.
 
 Administrators govern Interpreter through two Teams policies set in PowerShell: the [Teams meeting policy](/concepts/meeting-policy/) for meetings (both modes, plus voice simulation) and the Teams calling policy for 1:1 calls. Consecutive mode also depends on a [spending policy](/concepts/spending-policies/) for Copilot Credits.
 
@@ -126,7 +130,7 @@ Voice simulation is the setting most organisations will want to decide deliberat
 
 ## Cost and licensing
 
-**Simultaneous mode.** Microsoft states that the Interpreter agent is available as part of the Microsoft Copilot licence, with 20 hours of interpretation included per user per month; access beyond the included hours is subject to available capacity. Users also need an eligible Microsoft 365 base licence (listed on the Microsoft Copilot licensing page) and an eligible Teams licence. On Teams Rooms devices a Teams Rooms Pro licence is required in place of the Microsoft Copilot licence, also with 20 hours included per user per month.
+**Simultaneous mode.** Microsoft states that the Interpreter agent is available as part of the Microsoft Copilot licence, with 20 hours of interpretation included per user per month; access beyond the included hours is subject to available capacity. Users also need an eligible Microsoft 365 base licence (listed on the Microsoft Copilot licensing page) and an eligible Teams licence. On Teams Rooms devices, the Interpreter administration page requires a Teams Rooms Pro licence in place of the Microsoft Copilot licence, and states that 20 hours are included per user per month with it.
 
 **Consecutive mode** is a usage-based billing experience that consumes [Copilot Credits](/concepts/copilot-credits/), billed separately from simultaneous mode. The organiser needs Microsoft Copilot (Premium), with Copilot Credits usage-based billing enabled through the applicable spending policy, and the organiser's applicable billing policy is charged. It appears in Microsoft's list of services managed by usage-based billing as **Teams: Consecutive interpretation**. For rates and sizing, the Interpreter page points to Microsoft's Copilot Credits Guide.
 
@@ -154,7 +158,7 @@ Voice simulation is the setting most organisations will want to decide deliberat
 </tbody>
 </table>
 
-Microsoft states that Interpreter must be managed with PowerShell; the Teams admin center has no documented Interpreter setting. The Teams Administrator and Teams Communications Administrator roles both manage meeting policies and calling policies. Roles for spending policies are on the [spending policies](/concepts/spending-policies/) page.
+Microsoft states that Interpreter must be managed with PowerShell; the Teams admin center has no documented Interpreter setting. The Teams Administrator and Teams Communications Administrator roles both manage meeting policies and calling policies. For calling-policy administration, the administrator account must also have a valid Teams licence. Roles for spending policies are on the [spending policies](/concepts/spending-policies/) page.
 
 The Interpreter page calls these parameters org-wide, but they live in policies: users get the Global policy unless a custom one is assigned, so set the value in the Global policy and in every custom policy. Microsoft does not state whether the meeting setting follows the organiser's policy or each participant's.
 
@@ -165,7 +169,7 @@ Copilot Credits drawn by consecutive interpretation appear in the Cost Managemen
 - Check the `-AIInterpreter` value in the Global meeting policy and every custom meeting policy, and decide which users should keep Interpreter.
 - Check the `-VoiceSimulationInInterpreter` value in each meeting policy, and set `VoiceSimulationDisabled` where simulated voices are not acceptable.
 - Check the `-AIInterpreter` value in each Teams calling policy for 1:1 VoIP calls.
-- Review which spending policies have **Teams: Consecutive interpretation** selected under **Agents and services**, and which have **Auto-apply new services** on.
+- Review which spending policies have **Teams: Consecutive interpretation** selected under **Agents and services**.
 - Count Microsoft Copilot and Teams Rooms Pro licence holders to know who can use simultaneous mode today.
 
 ## Open questions
@@ -176,16 +180,10 @@ Copilot Credits drawn by consecutive interpretation appear in the Cost Managemen
 - Which `serviceId` identifies Teams: Consecutive interpretation in the Copilot Cost Management API?
 - When Interpreter reaches Teams events, will the meeting policy or the events policy govern it?
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: administrator roles / role: Teams Administrators can manage calling policies. | Found: Manage voice, including calling policies, phone number inventory and assignment, and voice application policies.^1,3^ ^3^ Teams administrator account must have a valid Teams license. | Fix: Add immediately after the sentence about both roles managing meeting and calling policies: 'For calling-policy administration, the administrator account must also have a valid Teams licence.' Cite https://learn.microsoft.com/microsoftteams/using-admin-roles. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
-- [contradicted, blocker] Governance controls: administrator roles / role: Teams Communications Administrators can manage calling policies. | Found: Manage voice, including calling policies, phone number inventory and assignment, and resource account creation and management.^1,3^ ^3^ Teams administrator account must have a valid Teams license. | Fix: Use the same qualification for both roles: 'For calling-policy administration, the administrator account must also have a valid Teams licence.' Cite https://learn.microsoft.com/microsoftteams/using-admin-roles. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
+- [unsupported, major] What it is: consecutive-mode description / behaviour: Consecutive interpretation operates as a turn-by-turn conversation. | Found: Searched: Teams consecutive interpretation "turn-by-turn". Read microsoftteams/interpreter-agent-teams and returned excerpts: they describe a shared bilingual conversation but do not state turn-taking behaviour. The linked Support page could not be opened because access was denied. | Fix: Remove 'turn-by-turn' from the sentence, leaving: 'Consecutive mode is a shared conversation in two languages the organiser selects, designed for small groups with a maximum of 50 meeting participants.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Simultaneous row; Cost and licensing; What to check / licensing: Teams Rooms devices require Teams Rooms Pro in place of the Microsoft Copilot licence. | Found: For Teams Rooms devices, a Teams Rooms Pro license is required in place of the Microsoft Copilot license. | Fix: Attribute this statement to the Interpreter administration page. Add: 'The Interpreter support page instead lists Microsoft Copilot (Premium) for scheduled meetings and Teams Rooms Pro for instant meetings in Rooms.' Cite https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] What it is: consecutive conversation / behaviour: Consecutive interpretation proceeds turn by turn. | Found: With consecutive interpretation turned on, all meeting participants hear the interpreted speech after each speaker finishes their turn. | Fix: Add the Microsoft pages relied on but missing from sources: https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d, https://learn.microsoft.com/officeupdates/teams-admin, and https://learn.microsoft.com/microsoftteams/teams-calling-policy. Cite the support page beside 'turn-by-turn'. | Source: https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d
-- [supported, minor] What it is: supported languages / availability: Interpreter supports the nine listed languages for speaking and listening. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: Begin the sentence 'The Interpreter administration page lists nine languages for speaking and listening'. Add: 'The Interpreter support page also lists Taiwanese, and the Teams admin release notes state that Traditional Chinese is officially supported.' Cite https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d and https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026. Do not infer a reconciled total. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] Cost and licensing: Simultaneous mode / cost: The Interpreter administration page includes 20 interpretation hours per user per month with Teams Rooms Pro. | Found: 20 hours of interpretation is included per user per month with a Microsoft Teams Rooms Pro license. | Fix: Attribute '20 hours included per user per month' to the Interpreter administration page. Add: 'The Teams Rooms release notes describe the allowance as 20 hours per room account per month.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note#teams-rooms-on-windows-feature-introduction-and-issue-resolution, and add that URL to the missing-source list. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] controls[2].api / command: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled disables Interpreter in the selected calling policy. | Found: To turn off Interpreter for your entire organization, use the following script: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled | Fix: Keep the command and its reference link: the reference documents the cmdlet, Identity, AIInterpreter and Disabled. Add to the row note: 'The Interpreter administration page documents this control, but the Set-CsTeamsCallingPolicy reference still says the feature has not been released and enabling or disabling it has no effect.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy#-aiinterpreter. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [contradicted, minor] What to check: spending-policy bullet / consistency: Every control the checklist asks readers to review has a corresponding controls-table row. | Found: Checklist: 'and which have Auto-apply new services on'. The spending-policy table row governs access to Teams: Consecutive interpretation, not automatic inclusion of future services. | Fix: Remove ', and which have **Auto-apply new services** on' from the checklist bullet. Keep the Risks and limits explanation; do not add a control row.
+- [supported, minor] controls[2].api; Governance controls table; What to check / command: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled disables Interpreter in supported 1:1 VoIP calls. | Found: To turn off Interpreter for your entire organization, use the following script: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled | Fix: Add this qualification to the calling-control note and corresponding governance prose: 'The Interpreter administration page documents this call control, but the Set-CsTeamsCallingPolicy reference still says the feature has not been released and enabling or disabling it has no effect.' The conflicting note is under -AIInterpreter at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy; retain the documented command. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
 -->

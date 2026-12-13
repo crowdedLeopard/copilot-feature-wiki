@@ -81,18 +81,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 70 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
-  unconfirmed: 0
+  claims: 70
+  confirmed: 68
+  unconfirmed: 1
   contradicted: 1
-  attempts: 0
+  attempts: 1
   hash: "92d8aa6324c2b14752e2899ab4c8d77b"
 ---
 
@@ -188,8 +190,10 @@ cost: Variable. Microsoft Learn lists Clipchamp: Copilot video creation among se
 impact: Low. Only people who create videos with Copilot in Clipchamp notice, and they see differently styled drafts.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Why it matters: first paragraph / cost: For most tenants the new layouts and animations do not change spend. | Found: Searched: Clipchamp Copilot "text animations" "layouts" pricing credits; Clipchamp Copilot video creation pricing new layouts animations Copilot Credits Guide. Read roadmap, billing overview and video-creation help; none establishes unchanged spend or credit use for these changes. | Fix: Replace 'For most tenants this is a change to what users see, not to data, identity or spend.' with 'The roadmap describes a change to the appearance of generated video drafts.' Keep the later statement that Microsoft has not stated whether the new layouts and animations change how many credits a draft uses.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist's credit-monitoring control has a corresponding controls-table row. | Found: Checklist: 'Review credit use for the Clipchamp service on the Cost Management Consumption tab, by service and by user.' The table's two rows cover service consumption access and monthly spending limits, not consumption monitoring. | Fix: Remove the After rollout bullet 'Review credit use for the Clipchamp service on the Cost Management Consumption tab, by service and by user.' It has no corresponding controls-table row; do not add a row in this correction.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist's consumption-monitoring control is represented in the controls table. | Found: Checklist: 'Review credit use for the Clipchamp service on the Cost Management Consumption tab, by service and by user.' Table: 'Whether a spending policy's users can consume Copilot Credits' and 'Monthly spending limit for a policy and per user'. | Fix: Remove the After rollout bullet 'Review credit use for the Clipchamp service on the Cost Management Consumption tab, by service and by user.' It has no matching controls-table row; do not add a row in this correction.
 -->

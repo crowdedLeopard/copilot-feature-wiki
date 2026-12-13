@@ -78,18 +78,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 30 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 32 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 32
-  confirmed: 32
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 42
+  confirmed: 39
+  unconfirmed: 2
+  contradicted: 1
+  attempts: 1
   hash: "4e6303a6771e3b3f035c2f01927786e6"
 ---
 
@@ -181,8 +183,12 @@ cost: Low. The only cost the sources show is communication and support time. Mic
 impact: Medium. OneDrive web users who rename files or upload a single supported file will see suggestions; how many depends on licensing Microsoft has not published.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment / Data exposure; Governance controls; Open questions / DLP / applicability: Because OneDrive is not in the DLP app list, whether a DLP policy keeps labelled files out of rename suggestions is an open question. | Found: A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork and supports the following content: - File items, which are stored and items that are actively open. | Fix: Replace the inference from the missing OneDrive app name in Risk assessment and Governance controls with: 'Copilot DLP can exclude supported files with selected sensitivity labels from Microsoft 365 Copilot processing, including stored files. A tenant E5 licence is required to configure this label-based control.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. Narrow the open question to: 'How does the new rename dialog reflect a Copilot DLP restriction on a supported labelled file?' Do not claim that the new UI is already documented or that every supported rename file type supports sensitivity labels. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [unsupported, major] Why it matters; rationale: risk / behaviour: Nothing is renamed unless a person picks a suggestion. | Found: Searched: "Copilot Suggested Rename" "automatically" "user"; opened Copilot release notes and service description. The roadmap says users can pick a suggestion with a click; no text explicitly guarantees that this is the only way any rename occurs. | Fix: Replace 'Nothing is renamed unless the user picks a suggestion, so the exposure depends on what users accept' with 'The roadmap describes users picking a suggested name with a click; it does not describe autonomous renaming.' Replace the risk rationale with 'Low. The roadmap describes name recommendations and user selection with a click, not autonomous renaming.'
+- [unsupported, major] Why it matters / second paragraph / behaviour: Every OneDrive web user already sees the dialogs this feature changes. | Found: Searched: OneDrive web rename file dialog upload file notification file name permissions; "Copilot Suggested Rename". Read roadmap and Copilot release notes; no source establishes that every user, regardless of permissions and account configuration, sees both dialogs. | Fix: Replace 'the item describes a change to dialogs every OneDrive web user already sees' with 'the item describes suggestions in the rename dialog and after a single supported-file upload'. Keep the service-desk and communication advice as analysis.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. | Fix: Add to licensing.notes and the licensing paragraph: 'Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users must have licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the existing licensing-page citation. The same page now states this purchasing qualification; it does not establish a licence specific to suggested rename. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: Add to licensing.notes and the licensing paragraph: 'Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users must have licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the existing licensing-page citation and the narrower feature-specific gap. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 -->

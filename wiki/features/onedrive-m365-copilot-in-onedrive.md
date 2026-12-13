@@ -97,10 +97,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -198,8 +200,9 @@ cost: Medium. Microsoft Copilot is an add-on licence, or comes with Microsoft 36
 impact: Medium. People who work with files in OneDrive on the web would notice it; the roadmap lists Web as the only platform and does not say which users get it.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: first paragraph / licensing: The licensing page lists OneDrive for work or school Plan 1 and Plan 2 among eligible prerequisite plans. | Found: Search excerpt: | OneDrive for work or school | OneDrive for work or school Plan 2OneDrive for work or school Plan 1 |. Current fetched page: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: Replace 'and lists OneDrive for work or school Plan 1 and Plan 2 among the eligible prerequisite plans' with '. The current page also says: "You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license."' Keep the existing licensing-page citation. Learn search still returns the older prerequisite table, but both direct fetches show the revised page. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
+- [supported, minor] Cost and licensing: first paragraph / licensing: The licensing page lists OneDrive for work or school Plan 1 and Plan 2 as eligible prerequisite plans. | Found: Search: | OneDrive for work or school | OneDrive for work or school Plan 2OneDrive for work or school Plan 1 |. Direct fetch: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: Replace 'and lists OneDrive for work or school Plan 1 and Plan 2 among the eligible prerequisite plans' with '. The current page also says: "You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license."' Keep the existing licensing-page citation. The search excerpt supports the older table, but the directly fetched page now gives this qualification. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
+- [supported, minor] controls[1].ui; Governance controls; Governance guidance: Before rollout / admin-path: Direct licence assignment is under Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses. | Found: go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section | Fix: The control row is correct. In Governance guidance > Before rollout, replace the abbreviated parenthetical path 'Microsoft 365 admin center > Users > Active users' with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses'. The checklist currently stops on the correct user-list page rather than at the licence control. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

@@ -82,18 +82,20 @@ changes:
     note: "New briefing: Teams call reporting, its two on-by-default settings, where reports go and the licence discrepancy between Learn pages."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 66
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "213886847466e4ee984fa6fbb1bab20d"
 ---
 
@@ -192,11 +194,13 @@ cost: Low. Microsoft Learn ties call reporting to Microsoft Defender for Office 
 impact: Medium. Teams users see a Report call option in call history, but the work lands on security operations, who receive reports and default alerts to triage.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls / command: Set-CsTeamsCallingPolicy -Identity <policy name> -ReportCall Disabled is the automation equivalent of disabling users' ability to report calls. | Found: Controls if the Report call toggle should show up in calling settings for a tenant. - **Disabled**: Report call is hidden in calling settings. This feature has not been fully released yet, so the setting will have no effect. | Fix: Set controls[0].api to null and render that side as Not yet documented. Retain the reference warning in prose, but describe it exactly: 'The -ReportCall reference describes showing or hiding the Report call toggle in calling settings, and says the setting currently has no effect.' Do not present it as a working command to disable users' reporting. Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Governance guidance: Before rollout / default: The default reporting mailbox is the global admin's Exchange Online mailbox unless changed. | Found: The default user reporting mailbox is the Exchange Online mailbox of the global admin. The value for older Microsoft 365 organizations is unchanged. | Fix: After the default-mailbox sentence, add: 'For older Microsoft 365 organisations, Microsoft says the existing mailbox value is unchanged.' Apply the same qualification to the instruction to replace the default global admin mailbox. | Source: https://learn.microsoft.com/defender-office-365/submissions-teams
-- [supported, minor] Risk assessment: Data exposure / behaviour: Choosing My reporting mailbox only stops user reports going to Microsoft. | Found: If you select Send the reported items to > My reporting mailbox only, reported items don't go to Microsoft for analysis unless an admin manually submits the item from the User reported tab on the Submissions page | Fix: Replace the destination-setting sentence with: 'Setting Send the reported items to to My reporting mailbox only (or -ReportChatMessageEnabled $false) stops automatic sending of user reports to Microsoft; an admin can still manually submit an item from the User reported tab on the Submissions page.' | Source: https://learn.microsoft.com/defender-office-365/submissions-teams
-- [supported, minor] Governance guidance: After rollout / admin-path: Teams admin center > Analytics & reports > Protection reports > User reported security submissions > Calling reaches reported-call information. | Found: go to Analytics & reports > Protection reports. ... On the View reports tab, under Report, select User reported security submissions. ... Under Report category, choose ... Calling | Fix: Replace the path with 'Teams admin center > Analytics & reports > Protection reports > View reports > Report > User reported security submissions > Report category > Calling'; then say to select a Date range and Run report. | Source: https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: The checklist's alert-routing and caller-blocking controls are represented in the controls table. | Found: Checklist: 'Route the Teams call reported by user as a security risk alert' and 'Block repeat malicious callers'. The table covers only Report call, Monitor reported items in Microsoft Teams, and report destinations. | Fix: The 'Route the Teams call reported by user as a security risk alert' and 'Block repeat malicious callers' checklist steps have no corresponding controls-table rows. Remove those two checklist bullets; retain the independently supported descriptions of alerts and caller identifiers elsewhere.
+- [supported, minor] Risk assessment: Data exposure; Governance guidance: Before rollout / default: The reporting mailbox defaults to the global admin's Exchange Online mailbox unless changed. | Found: The default user reporting mailbox is the Exchange Online mailbox of the global admin. The value for older Microsoft 365 organizations is unchanged. | Fix: After the default-mailbox sentence, add: 'For older Microsoft 365 organisations, Microsoft says the existing mailbox value is unchanged.' Replace 'replace the default global admin mailbox' in Before rollout with 'check the existing reporting mailbox and replace it if it is not monitored'. | Source: https://learn.microsoft.com/defender-office-365/submissions-teams
+- [supported, minor] Risk assessment: Data exposure / behaviour: Choosing My reporting mailbox only stops reports going to Microsoft. | Found: If you select **Send the reported items to** > **My reporting mailbox only**, reported items don't go to Microsoft for analysis unless an admin manually submits the item from the **User reported** tab on the **Submissions** page | Fix: Replace the destination-setting sentence with: 'Setting Send the reported items to to My reporting mailbox only (or -ReportChatMessageEnabled $false) stops automatic sending of user reports to Microsoft; an admin can still manually submit an item from the User reported tab on the Submissions page.' | Source: https://learn.microsoft.com/defender-office-365/submissions-teams
+- [supported, minor] Governance guidance: After rollout / admin-path: Analytics & reports > Protection reports > User reported security submissions > Calling reaches the reported-call report. | Found: On the **View reports** tab, under **Report**, select **User reported security submissions**. 3. Under **Report category**, choose one of the following categories: - **Calling** | Fix: Replace the path with 'Teams admin center > Analytics & reports > Protection reports > View reports > Report > User reported security submissions > Report category > Calling'; then say to select a Date range and Run report. | Source: https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal
+- [contradicted, minor] Governance guidance: At rollout and After rollout; controls / consistency: The checklist directs readers to route an alert, review the Teams report and block callers, but the controls table does not represent those controls. | Found: Route the Teams call reported by user as a security risk alert; Review reported calls ... in Teams admin center; Block repeat malicious callers ... . The table contains only reporting availability, Defender monitoring and report destinations. | Fix: The alert-routing instruction, the Teams admin center report-review instruction and the caller-blocking instruction have no corresponding controls-table rows. Remove those checklist instructions rather than adding unverified control rows; their supported descriptive statements elsewhere can remain.
 -->

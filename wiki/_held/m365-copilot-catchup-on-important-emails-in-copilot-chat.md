@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's requirements page says Copilot Chat is available to users with an eligible Microsoft 365 subscription, and full work data grounding needs the Microsoft Copilot licence. No licensing specific to this feature is published."
+  notes: "Microsoft's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses; its privacy page says full work data grounding needs the Microsoft Copilot licence. No licensing specific to this feature is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["copilot-chat","m365-copilot","outlook","exchange","licensing","unlicensed-users"]
 sources:
@@ -30,6 +30,9 @@ sources:
     kind: "learn"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+    kind: "learn"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
   - title: "Manage Copilot Chat"
     url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
@@ -89,7 +92,7 @@ controls:
     note: "Microsoft Copilot licence assignment determines entitlement to full work data grounding; availability of this specific catch-up feature by licence is not yet published."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-13"
 roadmapModified: "2026-01-15T00:15:15"
 changes:
   - date: "2026-12-01"
@@ -102,19 +105,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected after the independent check: Microsoft Copilot licensing now says it can be bought without a qualifying Microsoft 365 subscription; Copilot Chat inclusion attributed to the overview; overview's description of Copilot Chat in Outlook added; checklist step narrowed."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 65
-  confirmed: 63
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "187c8a556b5f35e98be005ae45e09abc"
+  contradicted: 1
+  attempts: 2
+  hash: "f4363c09e41169fba9949e31eedc2eae"
 ---
 
 ## What's changing
@@ -127,7 +134,7 @@ The roadmap item is **In development**, with a target of **March CY2026** for Ge
 
 ## Why it matters
 
-This is a reading feature over mail the user can already see, so the exposure is small. Its value, and its support load, depend on which Copilot Chat a user has. Microsoft's privacy page says Copilot Chat is grounded in web data only, except in select cases, one of which is Copilot Chat in Outlook, where it can reach the user's emails, calendar, meetings, chats and limited files to "prioritize and triage their emails". Full work data through Work IQ and semantic indexing is available only to users with the Microsoft Copilot licence. Expect users without that licence to get different answers to the same inbox prompt depending on where they ask it, and plan help-desk guidance for that.
+This is a reading feature over mail the user can already see, so the exposure is small. Its value, and its support load, depend on which Copilot Chat a user has. Microsoft's privacy page says Copilot Chat is grounded in web data only, except in select cases, one of which is Copilot Chat in Outlook, where it can reach the user's emails, calendar, meetings, chats and limited files to "prioritize and triage their emails". Microsoft's [overview](https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps) instead describes Copilot Chat (Basic) in Outlook as using content the user has open; the privacy page documents broader mailbox access. Full work data through Work IQ and semantic indexing is available only to users with the Microsoft Copilot licence. Expect users without that licence to get different answers to the same inbox prompt depending on where they ask it, and plan help-desk guidance for that.
 
 Microsoft has not stated what happens on arrival. No source says existing behaviour changes for users who do not ask about their inbox. Inbox summaries can lead people to skip mail the feature does not rank as important, so adoption teams should present it as a triage aid.
 
@@ -149,7 +156,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 
 ## Cost and licensing
 
-- **Licence.** Microsoft's [requirements page](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription, and that Microsoft Copilot needs a Microsoft Copilot licence and a qualifying prerequisite licence. The [privacy page](https://learn.microsoft.com/copilot/plan/privacy-and-protections) says full work data through Work IQ and semantic indexing is available only to users with the Microsoft Copilot licence.
+- **Licence.** Microsoft's [overview](https://learn.microsoft.com/copilot/plan/copilot-overview) says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses. Microsoft's [requirements page](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) says Microsoft Copilot requires a Microsoft Copilot licence and can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it. The [privacy page](https://learn.microsoft.com/copilot/plan/privacy-and-protections) says full work data through Work IQ and semantic indexing is available only to users with the Microsoft Copilot licence.
 - **Mailbox.** The requirements page says an Exchange Online mailbox is required for experiences that use email, calendar, meeting or other mailbox data.
 - **Meter.** Microsoft publishes no meter or separate charge for this feature at the time of writing.
 - **Indirect costs.** Admin time to decide who keeps access to the Copilot app, and adoption material that explains the different results for licensed and unlicensed users.
@@ -168,7 +175,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 
 ### Before rollout
 - Check which users hold a Microsoft Copilot licence (Users > Active users > user > Licenses and Apps), since full work data grounding depends on it.
-- Review Copilot app self-install availability and existing admin deployments in Integrated Apps. Availability controls self-install access; it does not override admin deployments.
+- Review Copilot app self-install availability in Integrated Apps. Availability controls self-install access; it does not override admin deployments.
 - Prepare a short user note explaining that the important-email list is a triage aid and does not replace reading the inbox.
 
 ### At rollout
@@ -210,16 +217,12 @@ Microsoft Learn documents no setting that turns this feature on or off separatel
 
 <!-- rationale
 risk: Low. The feature answers a user's own prompt about their own mailbox, and Microsoft documents mailbox access by Copilot Chat in Outlook and by licensed Microsoft Copilot as existing behaviour.
-cost: Low. Copilot Chat is available with an eligible Microsoft 365 subscription; no feature-specific licence or meter is published, so the known cost is admin time and user communication.
+cost: Low. Microsoft's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses; no feature-specific licence or meter is published, so the known cost is admin time and user communication.
 impact: Medium. The roadmap describes a desktop inbox catch-up capability invoked through prompts; no source says existing behaviour changes for users who do not ask about their inbox.
 -->
 
 <!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence / licensing: The requirements page says Microsoft Copilot needs both a Microsoft Copilot license and a qualifying prerequisite license. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the claim that Microsoft Copilot needs a qualifying prerequisite license with: "Microsoft Copilot requires a Microsoft Copilot license and can be purchased without a qualifying Microsoft 365 subscription; users need licenses for the Microsoft 365 apps and services where they plan to use it." Keep the requirements-page citation. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Governance guidance: At rollout / behaviour: The privacy page describes Copilot Chat as web-grounded except in selected cases, including broader user-data access in Outlook. | Found: Unlike Microsoft Copilot, Copilot Chat is not grounded in organizational content like files, emails, or chats as part of the chat experience—it is grounded in data from the web only. | Fix: After the Outlook-access explanation, add: "Microsoft's overview instead describes Copilot Chat (Basic) in Outlook as using content the user has open; the privacy page documents broader mailbox access." Cite https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps alongside the privacy page. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections
-- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost / licensing: Copilot Chat is included with eligible Microsoft 365 licenses. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Retain licensing.model as included. Replace the attribution to the requirements page for the eligible-subscription statement with an attribution and citation to https://learn.microsoft.com/copilot/plan/copilot-overview: "Microsoft's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses." | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist asks the reader to review existing admin deployments, but the controls table has no deployment-assignment row. | Found: Checklist: "Review Copilot app self-install availability and existing admin deployments in Integrated Apps." Table: separate feature switch, app blocking, self-install availability and license assignment; no deployment-assignment row. | Fix: Replace the checklist sentence with: "Review Copilot app self-install availability in Integrated Apps." Retain the following sentence explaining that availability does not override admin deployments.
+- [contradicted, blocker] Risk assessment: Data exposure / applicability: Sensitivity-label DLP can protect email content in Microsoft 365 Copilot and Copilot Chat, without stating the licence qualification for configuring that protection. | Found: Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: After the sensitivity-label DLP description in Risk assessment > Data exposure, add: 'Configuring this sensitivity-label DLP control requires an E5 licence in the tenant.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

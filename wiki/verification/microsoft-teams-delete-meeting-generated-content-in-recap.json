@@ -4,37 +4,35 @@
   "title": "Microsoft Teams: organisers can delete meeting recording, transcript and AI notes from the recap",
   "status": "held",
   "date": "2026-12-13",
-  "version": 4,
+  "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
-  "notes": [
-    "claim 62: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
+  "notes": [],
   "hold": {
     "reason": "failed",
     "since": "2026-12-13",
     "reasons": [
-      "1 blocking finding (claim 58)"
+      "3 blocking findings (claims 33, 65, 66)"
     ]
   },
   "counts": {
-    "claims": 63,
-    "confirmed": 60,
-    "unconfirmed": 1,
-    "contradicted": 2,
-    "blocker": 1,
+    "claims": 66,
+    "confirmed": 63,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 3,
     "major": 0,
-    "minor": 3
+    "minor": 1
   },
-  "summary": "Hold: the briefing incorrectly says the AI summary expiration setting has no effect because it has not been released. The current PowerShell reference documents an effective setting, with a tenant-dependent limitation for disabling expiration. The control paths and sample commands are supported.",
+  "summary": "The briefing overlooks published guidance that co-organisers can delete recap content, that deletion cannot be undone, and that it includes meeting memory. Most roadmap facts, licensing statements and policy controls are supported, but those permissions and deletion details must replace the reported gaps.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing",
+      "where": "What's changing; title; summary",
       "type": "record",
       "claim": "Teams has a new delete button on the meeting recap page.",
       "status": "supported",
@@ -45,61 +43,50 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Scope; rationale: risk and impact",
+      "where": "What's changing; title; summary; Scope; rationale: risk and impact",
       "type": "record",
-      "claim": "Meeting organisers can use the recap delete button.",
+      "claim": "Meeting organisers can use the button to delete the meeting recording.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Meeting organizers can now easily delete meeting generated content",
+      "quote": "Meeting organizers can now easily delete meeting generated content including recording, transcript, AI summary, and notes through the new delete button in recap page.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Governance guidance; rationale: risk",
+      "where": "What's changing; title; summary; Why it matters; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "The recap delete button deletes the meeting recording.",
+      "claim": "Meeting organisers can use the button to delete the meeting transcript.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Meeting organizers can now easily delete meeting generated content including recording, transcript, AI summary, and notes",
+      "quote": "Meeting organizers can now easily delete meeting generated content including recording, transcript, AI summary, and notes through the new delete button in recap page.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Governance guidance; rationale: risk",
+      "where": "What's changing; summary; Governance guidance",
       "type": "record",
-      "claim": "The recap delete button deletes the meeting transcript.",
+      "claim": "Meeting organisers can use the button to delete the AI summary.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Meeting organizers can now easily delete meeting generated content including recording, transcript, AI summary, and notes",
+      "quote": "Meeting organizers can now easily delete meeting generated content including recording, transcript, AI summary, and notes through the new delete button in recap page.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "title; summary; What's changing; Governance guidance; rationale: risk",
+      "where": "What's changing; title; summary; Why it matters; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "The recap delete button deletes the AI summary.",
+      "claim": "Meeting organisers can use the button to delete meeting-generated notes.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Meeting organizers can now easily delete meeting generated content including recording, transcript, AI summary, and notes",
+      "quote": "Meeting organizers can now easily delete meeting generated content including recording, transcript, AI summary, and notes through the new delete button in recap page.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "summary; What's changing; Governance guidance; rationale: risk",
-      "type": "record",
-      "claim": "The recap delete button deletes the meeting notes.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Meeting organizers can now easily delete meeting generated content including recording, transcript, AI summary, and notes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
       "type": "record",
       "claim": "Files shared in the meeting are not deleted by the recap delete button.",
@@ -110,7 +97,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -121,7 +108,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is May CY2026.",
@@ -132,95 +119,73 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
+      "claim": "The listed release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Desktop platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Desktop.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The cited Learn recap deletion pages do not explicitly identify their actions with this roadmap item.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
+      "source": null,
+      "quote": "Searched: Teams \"557170\" recap organizer delete; opened ai-archive-teams-meetings and intelligent-recap-without-saving-transcripts. Both describe deletion but neither explicitly names roadmap 557170.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The meeting memory page says organisers can delete meeting memory by deleting the meeting recap.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "The meeting organizer can delete meeting memory by deleting the meeting recap.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft Teams and Microsoft Copilot (Microsoft 365).",
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "The documented meeting memory deletion route is to navigate to the meeting recap, open its ellipsis menu and select Delete recap content.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "First, navigate to the meeting recap. Then, open the … menu, and select Delete recap content.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap was modified on 2026-10-08T23:04:12.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-08T23:04:12\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The related Microsoft Learn recap deletion pages do not explicitly identify their actions with roadmap item 557170.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams delete recap content admin policy switch license roadmap 557170. Opened Memory for Microsoft Teams Meetings and Intelligent recap in Teams meetings without saving transcripts; neither identifies item 557170.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "admin-path",
-      "claim": "The meeting memory page documents organiser deletion through meeting recap > the ellipsis menu > Delete recap content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "The meeting organizer can delete meeting memory by deleting the meeting recap. First, navigate to the meeting recap. Then, open the … menu, and select Delete recap content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
       "where": "What's changing",
       "type": "availability",
       "claim": "Meeting memory is in preview.",
@@ -231,7 +196,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 16,
       "where": "What's changing",
       "type": "availability",
       "claim": "Meeting memory is only available to organisations in the Teams TAP programme.",
@@ -242,10 +207,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Organisers can delete the AI summary for recap without saved transcripts from the Recap tab.",
+      "claim": "For intelligent recap without saving transcripts, organisers can delete the AI summary from the Recap tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
       "quote": "Meeting organizers can delete the AI summary from the Recap tab or the corresponding Word document in OneDrive.",
@@ -253,10 +218,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Organisers can delete that AI summary through the corresponding Word document in OneDrive.",
+      "claim": "For intelligent recap without saving transcripts, organisers can delete the AI summary from its corresponding Word document in OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
       "quote": "Meeting organizers can delete the AI summary from the Recap tab or the corresponding Word document in OneDrive.",
@@ -264,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Deleting the AI summary from either location also deletes it from the other.",
+      "claim": "Deleting that AI summary from either location also deletes it from the other.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
       "quote": "Deleting the AI summary from either location also deletes it from the other location.",
@@ -275,7 +240,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 20,
       "where": "Why it matters; Risk assessment: Change & support",
       "type": "applicability",
       "claim": "Purview retention covers files in OneDrive, SharePoint and SharePoint Embedded.",
@@ -286,7 +251,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Deleting an item subject to retention preserves its original content for compliance.",
@@ -297,40 +262,40 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Why it matters; Risk assessment: Change & support; Open questions; rationale: risk",
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Change & support; rationale: risk; Open questions",
       "type": "absence",
-      "claim": "The exact artifact-level effects of this roadmap item's button and its interaction with retention remain unconfirmed beyond the roadmap description.",
+      "claim": "The complete artifact-by-artifact outcome of the recap delete button under the tenant's retention and legal hold settings remains to be confirmed.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams delete meeting generated content recap organizers co-organizers recover retention AI summary notes. Opened recap without transcripts, meeting memory and recording compliance; no complete mapping of item 557170's deletion to stored artifacts or retention was stated.",
+      "quote": "Searched: Teams Delete recap content artifacts Purview retention legal hold recovery; opened Recap in Microsoft Teams, meeting memory, recap without transcripts and Purview retention. General retention is documented; Loop deletion depends on meeting type and owner permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
       "where": "controls[0]; summary; Why it matters; Governance guidance; Governance controls",
       "type": "absence",
-      "claim": "No tenant or meeting-policy switch specifically for the recap delete button is documented.",
+      "claim": "No tenant or meeting-policy switch specifically for the recap delete button is documented on the admin UI or automation surfaces.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams delete recap policy; Teams delete recap content admin policy switch. Opened manage-intelligent-recap-meetings, ai-archive-teams-meetings and Set-CsTeamsMeetingPolicy; searched the reference for recap deletion. Generation controls exist, but no button-specific switch was found.",
+      "quote": "Searched: Teams recap delete button disable admin policy Set-CsTeamsMeetingPolicy Microsoft Graph; opened Manage intelligent recap, Recap in Microsoft Teams and the Set-CsTeamsMeetingPolicy reference; searched that reference for delete. No button-specific switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "The feature is user-opt-in: available organisers choose to use the delete button without a documented button-specific admin enablement.",
+      "claim": "The delete capability is user-opt-in: organisers can use it without a documented button-specific admin enablement step.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams delete recap policy; Teams delete recap content admin policy switch. Opened Set-CsTeamsMeetingPolicy and recap management pages; no button-specific switch found. Roadmap: Meeting organizers can now easily delete meeting generated content through the new delete button.",
+      "source": "roadmap record",
+      "quote": "Meeting organizers can now easily delete meeting generated content including recording, transcript, AI summary, and notes through the new delete button in recap page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 25,
       "where": "Risk assessment: Data exposure; Scope",
       "type": "behaviour",
       "claim": "Non-channel meeting recordings normally save to the organiser's OneDrive.",
@@ -341,7 +306,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 26,
       "where": "Risk assessment: Data exposure; Scope",
       "type": "behaviour",
       "claim": "Channel meeting recordings save to the channel's SharePoint site.",
@@ -352,21 +317,32 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 27,
       "where": "Risk assessment: Data exposure; Scope",
       "type": "behaviour",
-      "claim": "When an organiser has no OneDrive, recording storage falls back to a co-organiser or the recording initiator.",
+      "claim": "When the organiser lacks OneDrive, recording storage falls back to a co-organiser's OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change",
-      "quote": "The recording is saved to the co-organizer's OneDrive ... If none of the co-organizers have OneDrive accounts, the recording is saved to the OneDrive account of the user who initiated the recording.",
+      "quote": "The recording is saved to the co-organizer's OneDrive, while the meeting or event organizer retains permissions to edit and share the recording.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Scope",
+      "type": "behaviour",
+      "claim": "Recording storage can fall back to the recording initiator when the organiser and co-organisers lack OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change",
+      "quote": "If none of the co-organizers have OneDrive accounts, the recording is saved to the OneDrive account of the user who initiated the recording.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Other internal attendees normally have read access to ordinary non-channel meeting recordings.",
+      "claim": "Other internal participants in ordinary non-channel meetings normally have read access to the recording.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change",
       "quote": "All other members of the meeting from the same organization as the organizer have read access.",
@@ -374,10 +350,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Some participants in large meetings may not automatically receive recording access.",
+      "claim": "Some participants in large meetings may not receive recording access automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change",
       "quote": "For large meetings with more than 2,000 participants, some participants may not automatically receive permissions to the recording file.",
@@ -385,10 +361,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Channel meeting recording permissions are inherited from channel permissions.",
+      "claim": "Channel meeting recording permissions inherit channel permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change",
       "quote": "For Channel meetings, permissions are inherited from the owners and members list in the channel.",
@@ -396,10 +372,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 32,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap description describes deletion and no new data access.",
+      "claim": "The roadmap describes deletion rather than new data access.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Meeting organizers can now easily delete meeting generated content including recording, transcript, AI summary, and notes through the new delete button in recap page. Shared files in the meeting won't be deleted.",
@@ -407,21 +383,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 33,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The exact eligibility for this button beyond the roadmap's word organisers is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams delete meeting generated content recap organizers co-organizers. Opened roadmap record, meeting memory, recap without transcripts and recording storage permissions; no button-specific expansion of the roadmap's organiser role was found.",
-      "severity": null,
-      "fix": null
+      "claim": "Who can use the button beyond the roadmap's word 'organizers' is not stated.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef",
+      "quote": "Meeting organizers and co-organizers can delete a recap and its contents, such as the meeting recording, transcript, memory and other details captured in the recap.",
+      "severity": "blocker",
+      "fix": "Replace 'Who counts as an organiser for the button, beyond the roadmap's word \"organizers\", is not stated' with 'Microsoft Support says meeting organisers and co-organisers can delete recap content.' Cite https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef."
     },
     {
-      "n": 36,
+      "n": 34,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes an organiser using the button, not automatic or agent-driven deletion.",
+      "claim": "The roadmap describes organiser-initiated deletion through a button, not automatic or agent-driven deletion.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Meeting organizers can now easily delete meeting generated content including recording, transcript, AI summary, and notes through the new delete button in recap page.",
@@ -429,10 +405,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "controls[2].note; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "End users can modify the expiration dates of recordings they control, so expiry settings are not legal protection on their own.",
+      "claim": "End users can modify the expiration date of recordings they control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-compliance",
       "quote": "End users can modify the expiration date of any recordings they control, so you shouldn't rely on meeting expiration settings for legal protection.",
@@ -440,10 +416,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Change & support; Governance controls",
+      "n": 36,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Meeting memory is not automatically deleted when the recording or transcript is deleted or expires.",
+      "claim": "Meeting expiration settings should not be relied on for legal protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-compliance",
+      "quote": "End users can modify the expiration date of any recordings they control, so you shouldn't rely on meeting expiration settings for legal protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Meeting memory is not automatically deleted when the transcript or recording is deleted or expires.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "Meeting memory won't automatically be deleted if the transcript or recording is deleted or expired.",
@@ -451,10 +438,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 38,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Teams use requires a Teams licence.",
+      "claim": "Teams use by the organisation's users requires a Teams licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
       "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
@@ -462,43 +449,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included as a new option inside licensed Teams, with no separately published button requirement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "You manage access to Teams at the user level by assigning or removing a Microsoft Teams product license. Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a licence requirement specifically for the recap delete button.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams delete recap content license; Teams delete recap content admin policy switch license roadmap 557170. Opened user-access, intelligent-recap-calls-meetings, manage-meeting-recaps-app and recap without transcripts; none names a separate licence for the button.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is documented for the recap delete button.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams delete recap content admin policy switch license roadmap 557170. Opened Teams licensing, intelligent recap licensing, Meeting Recaps app licensing and recap deletion pages; none documents a meter for this button.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Intelligent recap separately requires Teams Premium or Microsoft Copilot.",
+      "claim": "Intelligent recap requires Teams Premium or Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "You must assign a Teams Premium license or Microsoft Copilot license to your users.",
@@ -506,7 +460,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 40,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "AI-generated recap experiences including audio and video recap require Microsoft Copilot.",
@@ -517,13 +471,57 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 41,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Recap without saving transcripts requires an organiser with a Microsoft Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
       "quote": "The meeting organizer has a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "A licence requirement specific to the recap delete button is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams recap delete button license price meter billing; Teams \"delete recap content\" licensing pricing. Opened Manage Teams licenses, Intelligent recap, Meeting Recaps app, recap without transcripts and Recap in Microsoft Teams; no button-specific licence stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for the recap delete button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams recap delete button license price meter billing; Teams \"delete recap content\" licensing pricing. Opened Manage Teams licenses, Intelligent recap, Meeting Recaps app and Recap in Microsoft Teams; no meter for recap deletion stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included in the product's Teams licence, with no published button-specific requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap does not explicitly exclude clouds it does not list.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\" ]",
       "severity": null,
       "fix": null
     },
@@ -553,7 +551,7 @@
       "n": 48,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "If recording is turned off, recap lacks the recording, speakers, topics and chapters.",
+      "claim": "When recording is turned off, recap does not include the recording, speakers, topics or chapters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
       "quote": "If recording is turned off, users experience recap without the recording, speakers, topics, and chapters.",
@@ -573,20 +571,31 @@
     },
     {
       "n": 50,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The transcription setting is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "where": "Governance guidance: Before rollout; controls[1].note",
+      "type": "applicability",
+      "claim": "The transcription policy determines whether meeting transcripts can be created.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... Toggle Transcription On or Off.",
+      "quote": "For meetings and events to include transcripts, the organizer must have this setting turned on. The user who starts the recording or transcript must also have this setting turned on.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "controls[1].api; Governance controls",
+      "where": "controls[1].ui; Governance controls: transcription row",
+      "type": "admin-path",
+      "claim": "Transcription is configured in Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit or create a new one. Toggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].api; Governance controls: transcription row",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true allows transcription for that policy.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true enables transcription in the specified meeting policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
@@ -594,10 +603,21 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[2].ui; Governance controls",
+      "n": 53,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The transcription control governs transcripts, not a separate switch for the recap delete button.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "As an admin, you can manage whether your users can use and access transcripts and captions for Teams meetings and events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].ui; Governance controls: recording expiration row",
       "type": "admin-path",
-      "claim": "Automatic recording and transcript expiry is at Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Recordings and transcriptions automatically expire.",
+      "claim": "Recording expiration is configured in Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Recordings and transcriptions automatically expire.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
       "quote": "You can turn off the Recordings and transcriptions automatically expire setting in the Teams admin center under Meetings > Meeting policies > Recording & transcription.",
@@ -605,10 +625,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[2].api; Governance controls",
+      "n": 55,
+      "where": "controls[2].api; Governance controls: recording expiration row",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -NewMeetingRecordingExpirationDays <days> sets recording and transcript expiration days.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -NewMeetingRecordingExpirationDays <days> sets the recording and transcript expiration time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
       "quote": "To set the expiration time using PowerShell, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -NewMeetingRecordingExpirationDays <days>",
@@ -616,10 +636,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 56,
       "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Changes to recording and transcript expiry affect only newly created recordings and transcripts.",
+      "claim": "Changes to recording expiration affect only newly created recordings and transcripts, not existing ones.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
       "quote": "Any changes to this setting only affect newly created recordings and transcripts. You can't change the expiration time on existing meeting recordings and transcripts.",
@@ -627,21 +647,21 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[3].ui; Governance controls",
+      "n": 57,
+      "where": "controls[3].ui; Governance controls: AI summary expiration row",
       "type": "admin-path",
-      "claim": "AI summary expiry is at Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings.",
+      "claim": "AI summary expiration is configured under the specified policy's Copilot and other AI section using Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents",
-      "quote": "Go to Meetings > Meeting policies. ... Select an existing policy or create a new one. ... Under Copilot and other AI, next to Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings, enter the number of days that documents are retained.",
+      "quote": "Go to Meetings > Meeting policies. Select an existing policy or create a new one. Under Copilot and other AI, next to Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings, enter the number of days that documents are retained.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[3].api; Governance controls",
+      "n": 58,
+      "where": "controls[3].api; Governance controls: AI summary expiration row",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policyname> -IntelligentRecapDocxFileExpirationDays 180 sets AI summary document expiry to 180 days for meetings without a saved transcript.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policyname> -IntelligentRecapDocxFileExpirationDays 180 sets AI summary document expiration to 180 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents",
       "quote": "The following example sets the default expiration time to 180 days. Set-CsTeamsMeetingPolicy -Identity \"SalesMeetingPolicy\" -IntelligentRecapDocxFileExpirationDays 180",
@@ -649,29 +669,51 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[3].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The Manage intelligent recap page gives 1 to 9999 days, or -1 for no expiration, for summaries without saved transcripts.",
+      "n": 59,
+      "where": "controls[3].note",
+      "type": "applicability",
+      "claim": "The AI summary expiration setting currently applies only to meetings without a saved transcript.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents",
-      "quote": "This setting currently applies only to AI summary documents from meetings without a saved transcript. ... You can specify a value from 1 to 9999 days, or -1 for no expiration.",
+      "quote": "This setting currently applies only to AI summary documents from meetings without a saved transcript.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3].note",
+      "type": "date",
+      "claim": "The Manage intelligent recap page gives an expiration range of 1 to 9999 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents",
+      "quote": "You can specify a value from 1 to 9999 days, or -1 for no expiration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[3].note",
+      "type": "date",
+      "claim": "The Manage intelligent recap page gives -1 as the value for no AI summary expiration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents",
+      "quote": "You can specify a value from 1 to 9999 days, or -1 for no expiration.",
       "severity": "minor",
-      "fix": "Replace the range sentence in controls[3].note and its rendered row with: 'Applies to recap without saving transcripts. The Teams admin center guide gives 1 to 9999 days or -1; the PowerShell reference gives 1 to 99999 days or -1 and says support for -1 is rolling out, with a 120-day fallback until available in the tenant.' Retain both existing cited pages: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents and https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps."
+      "fix": "Add to the row note: 'The PowerShell reference differs: it allows 1 to 99999 days and says support for -1 is rolling out; until available in the tenant, -1 falls back to the 120-day default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. The existing 180-day command remains correct."
     },
     {
-      "n": 58,
-      "where": "controls[3].note; Governance controls",
+      "n": 62,
+      "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "The Set-CsTeamsMeetingPolicy reference says the AI summary expiration feature has not been fully released and its setting has no effect.",
-      "status": "contradicted",
+      "claim": "The cmdlet reference says AI summary expiration changes apply only to newly generated recaps, not existing files.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-      "quote": "Controls how many days Intelligent Recap .docx summary files for meetings without a saved transcript are stored in the organizer's OneDrive before they expire. Changes apply to newly generated recaps only and don't apply retroactively to existing files.",
-      "severity": "blocker",
-      "fix": "Replace 'The Set-CsTeamsMeetingPolicy reference says this feature has not been fully released yet, so the setting will have no effect.' in controls[3].note and its rendered row with 'The Set-CsTeamsMeetingPolicy reference says changes apply only to newly generated recaps, not existing files.' The current reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps."
+      "quote": "Changes apply to newly generated recaps only and don't apply retroactively to existing files.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 59,
+      "n": 63,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "Where Purview retention applies, file retention takes precedence over Teams recording expiration.",
@@ -682,52 +724,41 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 64,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Remove-AIGeneratedKnowledge -ThreadId <String> -CallId <String> deletes a meeting memory file.",
+      "claim": "A Teams admin can delete a meeting memory file with Remove-AIGeneratedKnowledge -ThreadId <String> -CallId <String>.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "A Microsoft Teams admin can also delete a meeting memory file through PowerShell: ... Remove-AIGeneratedKnowledge -ThreadId <String> -CallId <String>",
+      "quote": "A Microsoft Teams admin can also delete a meeting memory file through PowerShell: Run the following command (ThreadId is required; CallId is optional). Remove-AIGeneratedKnowledge -ThreadId <String> -CallId <String>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "A Teams admin can perform the documented PowerShell meeting memory deletion.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "A Microsoft Teams admin can also delete a meeting memory file through PowerShell: ... Run Connect-MicrosoftTeams and sign in with your Teams admin account.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "rationale: impact",
-      "type": "behaviour",
-      "claim": "Attendees lose access to anything an organiser deletes.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams delete recap content access notes; Teams delete meeting generated content recap recover retention AI summary notes. Opened recording compliance, meeting memory, recap without transcripts and intelligent recap privacy; no statement covers every deleted artifact.",
-      "severity": "minor",
-      "fix": "Remove 'and attendees lose access to anything an organiser deletes' from the impact rationale."
-    },
-    {
-      "n": 63,
-      "where": "front matter: action; Why it matters; rationale: risk",
-      "type": "consistency",
-      "claim": "Action prepare fits a launched change that reaches organisers without admin enablement, is rated medium risk and calls for a retention decision.",
+      "n": 65,
+      "where": "Open questions: recovery",
+      "type": "absence",
+      "claim": "Whether deleted recap content can be recovered is an open documentation question.",
       "status": "contradicted",
-      "source": "page",
-      "quote": "status: launched; risk: medium; action: prepare. Why it matters: 'if nobody acts, organisers of launched tenants can use it' and 'test the retention behaviour and tell organisers what the button removes'.",
-      "severity": "minor",
-      "fix": "Change front matter action from 'prepare' to 'act-now': the change is launched, reaches users without admin enablement, and the medium-risk briefing calls for a retention decision and organiser communication."
+      "source": "https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef",
+      "quote": "This action permanently deletes supported recap contents and can't be undone.",
+      "severity": "blocker",
+      "fix": "Remove 'Can deleted recap content be recovered' from the open question. Add to What's changing: 'Microsoft Support says deleting recap content permanently deletes supported recap contents and cannot be undone.' Cite https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef. Keep the separate question about the OneDrive AI summary document."
+    },
+    {
+      "n": 66,
+      "where": "Open questions: meeting memory",
+      "type": "absence",
+      "claim": "Whether the recap delete button also deletes meeting memory is an open documentation question.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef",
+      "quote": "Deleting recap content permanently deletes supported recap artifacts, including meeting memory if it exists.",
+      "severity": "blocker",
+      "fix": "Remove the meeting memory part of the open question and replace the remaining question with 'Does deleting recap content also delete the OneDrive AI summary document? Watch the recap pages on Microsoft Learn.' Add to What's changing: 'Microsoft Support says deleting recap content includes meeting memory if it exists.' Cite https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef."
     }
   ],
   "precheck": {
-    "at": "2026-12-13T01:55:56.531Z",
+    "at": "2026-12-13T03:19:36.406Z",
     "summary": {
       "links": 14,
       "unreachable": 0,
@@ -915,6 +946,12 @@
     {
       "date": "2026-12-02",
       "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
+      "status": "held",
       "version": 4,
       "model": "gpt-6.1-sol"
     }

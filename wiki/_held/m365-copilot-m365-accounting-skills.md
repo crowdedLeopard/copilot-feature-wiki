@@ -86,18 +86,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 74
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "1cf80ba6acd0d8741fe644625b9b630b"
 ---
 
@@ -200,8 +202,11 @@ cost: Variable. Cowork skill calls consume Copilot Credits under usage-based bil
 impact: Medium. Finance and accounting staff notice it, with roadmap figures of more than 8,000 Insiders users in seven days; most other users do not.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Risk assessment: Change & support; Scope; Open questions / availability: The current Learn plugin catalog describes Accounting for Cowork as available for users in the Frontier program. | Found: Accounting for Cowork is available to users with an active Microsoft 365 Copilot commercial license. | Fix: Replace the repeated current Frontier-availability statements with: 'The current plugin catalog says Accounting for Cowork is available to users with an active Microsoft 365 Copilot commercial licence; the Manage plugins page still labels it Accounting for Cowork (Frontier Public).' Cite https://learn.microsoft.com/copilot/cowork/cowork-available-plugins and https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins. Remove 'and when does it move out of the Frontier program?' from the final open question. | Source: https://learn.microsoft.com/copilot/cowork/cowork-available-plugins
+- [contradicted, blocker] summary; Governance controls: Excel control absence; rationale: risk / absence: Microsoft Learn does not document controls for the Excel accounting skills. | Found: When you invoke an accounting capability in Excel, start an audit trail from the capability's invocation experience. The audit trail creates a chat history record of what Copilot changed and why. | Fix: Narrow the summary's 'Excel controls' to 'a separate Excel accounting on/off switch'. Replace 'The Learn pages read do not describe a control for the Excel accounting skills' with 'An administrator on/off switch specifically for the built-in Excel accounting skills is not yet documented; Microsoft documents starting the Excel accounting audit trail from the capability invocation experience.' Cite https://learn.microsoft.com/copilot/finance/reconcile/reconcile-overview. In the risk rationale replace 'no Excel-side control is documented' with 'no administrator on/off switch specific to the built-in Excel accounting skills is documented'. Searches for Excel accounting enable/disable controls and Microsoft Graph/PowerShell found no such specific switch. | Source: https://learn.microsoft.com/copilot/finance/reconcile/reconcile-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: dated description of Learn research / absence: The briefing's November research description says the cited Learn material did not describe built-in Excel accounting skills. | Found: Searched: "accounting skills" "Excel". Opened Cowork catalog, Excel custom-skills overview and Finance Agent reconciliation overview. The cited material covers Cowork or custom skills; the additional reconciliation page now describes the Excel accounting audit trail. | Fix: Replace the dated sentence beginning 'At the time of writing (November 2026), the Learn pages found' with: 'Microsoft Learn now describes starting the Excel accounting audit trail from a capability invocation; its Reconciliation in Excel page distinguishes the Finance Agent reconciliation workflow from the broader accounting skills. Other Excel behaviour described here follows the roadmap.' Cite https://learn.microsoft.com/copilot/finance/reconcile/reconcile-overview.
+- [supported, minor] What's changing: dated description of Learn research / absence: The cited Learn material describes the Cowork plugin or custom Excel skills rather than the built-in Excel accounting skills. | Found: You can create custom skills to accomplish complex tasks for AI agents and Copilot for Excel. ... This article provides only supplementary guidance for creating skills that use Office.js to interact with an Excel workbook. | Fix: Replace the dated sentence beginning 'At the time of writing (November 2026), the Learn pages found' with 'Microsoft Learn now documents starting the Excel accounting audit trail from the capability invocation experience. Its Reconciliation in Excel page distinguishes the Finance Agent reconciliation workflow from the broader accounting skills; other Excel behaviour described here follows the roadmap.' Cite https://learn.microsoft.com/copilot/finance/reconcile/reconcile-overview. | Source: https://learn.microsoft.com/office/dev/add-ins/excel/excel-skills
 -->

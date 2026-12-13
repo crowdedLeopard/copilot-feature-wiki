@@ -46,11 +46,14 @@ sources:
   - title: "Up to date cards"
     url: "https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/cards/universal-actions-for-adaptive-cards/up-to-date-views"
     kind: "learn"
-  - title: "Whether an individual app is allowed or blocked for the organisation (PowerShell)"
-    url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    kind: "learn"
   - title: "Use sensitivity labels to protect calendar items, Teams meetings, and chat"
     url: "https://learn.microsoft.com/purview/sensitivity-labels-meetings"
+    kind: "learn"
+  - title: "Microsoft Teams Premium licensing"
+    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams"
+    kind: "learn"
+  - title: "Whether an individual app is allowed or blocked for the organisation (PowerShell)"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
 videos: []
 related: ["app-management"]
@@ -88,19 +91,23 @@ changes:
     note: "Corrected: noted that sensitivity labels can restrict forwarding in channel and meeting chats; the missing control is narrowed to a dedicated app-card setting in messaging policies; exposure and cost wording narrowed to what sources state."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-13"
+    note: "Corrected: the sensitivity-label forwarding restriction now states that it needs Teams Premium with a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription, citing the Teams Premium licensing page."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 1
-  attempts: 3
-  hash: "11f170061e17fb4c68e2bb8be7878851"
+  contradicted: 0
+  attempts: 0
+  hash: "7f8c8b2e664bff01a0dcf51c1cd557e2"
 ---
 
 ## What's changing
@@ -120,7 +127,7 @@ The roadmap item describes the option as one each user chooses from the message 
 ## Risk assessment
 
 **Data exposure**
-- Forwarding app-card messages creates a risk of wider sharing; confirm what recipients can see for each app. Microsoft Learn documents no dedicated app-card forwarding setting in Teams messaging policies. [Sensitivity labels](https://learn.microsoft.com/purview/sensitivity-labels-meetings) can restrict forwarding in channel chats, including outside channel meetings, and in non-channel meeting chats; this is not a tenant-wide app-card switch. The setting cannot prevent screen captures and does not apply to developer tools or third-party apps. Allowing or blocking an app controls access to the app; it is not a dedicated forwarding control.
+- Forwarding app-card messages creates a risk of wider sharing; confirm what recipients can see for each app. Microsoft Learn documents no dedicated app-card forwarding setting in Teams messaging policies. With the required [Teams Premium](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams) licence and a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription, [sensitivity labels](https://learn.microsoft.com/purview/sensitivity-labels-meetings) can restrict forwarding in channel chats, including outside channel meetings, and in non-channel meeting chats; this is not a tenant-wide app-card switch. The setting cannot prevent screen captures and does not apply to developer tools or third-party apps. Allowing or blocking an app controls access to the app; it is not a dedicated forwarding control.
 - Whether a forwarded card re-fetches data for the recipient or shows a copy is not described, so the reach of a forwarded card for an app that personalises its content is unclear.
 
 **Security & identity**
@@ -184,10 +191,4 @@ Microsoft Learn documents no setting in Teams messaging policies, and no paramet
 risk: Medium. Forwarding creates a risk of sharing app-card content beyond its original conversation, so owners of apps that post sensitive content should review the change.
 cost: Low. Chat and channels are listed in every Teams plan in the Teams service description; the known indirect cost is telling users and app owners, and Microsoft publishes no feature-specific licence or charge.
 impact: Low. Users see one more option, Forward, in the more actions menu of messages with app cards, and notice it only when they use it.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / applicability: Sensitivity labels can restrict forwarding in channel chats, including outside channel meetings, and in non-channel meeting chats. | Found: Assign Microsoft Purview Information Protection sensitivity labels for meetings¹. ¹This feature is only available to Teams Premium users with a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription. | Fix: Replace the sensitivity-label sentence with: 'With the required Teams Premium licence and a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription, sensitivity labels can restrict forwarding in channel chats, including outside channel meetings, and in non-channel meeting chats; this is not a tenant-wide app-card switch.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams alongside the existing sensitivity-label reference. The existing sentence omits a qualification that changes which licences administrators need to use this control. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams
 -->

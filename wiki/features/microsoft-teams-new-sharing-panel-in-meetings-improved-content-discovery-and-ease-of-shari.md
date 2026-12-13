@@ -38,7 +38,7 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=502520"
     kind: "roadmap"
 videos: []
-related: ["meeting-policy","microsoft-teams-search-in-quick-sharing-experience","microsoft-teams-two-presenters-can-share-their-screens-or-windows-simultaneously-in-meetin","microsoft-teams-annotations-on-teams-single-window-sharing-on-windows-os"]
+related: ["meeting-policy","microsoft-teams-search-in-quick-sharing-experience","microsoft-teams-annotations-on-teams-single-window-sharing-on-windows-os"]
 controls:
   - governs: "A tenant-wide switch for the new sharing panel"
     scope: "tenant"
@@ -58,7 +58,7 @@ controls:
     note: "Per-user policy that controls whether a user can share a desktop and window in a Teams meeting. It is not documented as a control over the new panel."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-02"
+updated: "2026-12-13"
 roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-11-16"
@@ -83,19 +83,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-13"
+    note: "Corrected the first Before rollout step: it now says MC1317197 scheduled sharing controls to begin rolling out in September 2026, rather than that all of the notice's sharing rollout dates have passed."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 73
-  confirmed: 72
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0106b57d804cfcf983b0682b607c5e0c"
+  contradicted: 0
+  attempts: 0
+  hash: "00aaf68a36fafb851b728b9a3f067940"
 ---
 
 ## What's changing
@@ -147,7 +151,7 @@ A Teams licence is needed to use Teams (see Cost and licensing). Microsoft has n
 ## Governance guidance
 
 ### Before rollout
-- Check a current Teams desktop client in your tenant for the new panel, since MC1317197's sharing rollout dates have passed while the roadmap now targets January CY2027 for preview and February CY2027 for release.
+- Check a current Teams desktop client in your tenant for the new panel, since MC1317197 scheduled sharing controls to begin rolling out in September 2026 while the roadmap now targets January CY2027 for preview and February CY2027 for release.
 - Review the **Screen sharing mode** value on each meeting policy in the Teams admin center (Meetings > Meeting policies > policy > Content sharing > Screen sharing mode) so you know who can share an entire screen, a single application or nothing.
 - Draft a short note for presenters and help desk staff on the new layout, the two-step share confirmation and the temporary user opt-out in Teams settings.
 - Track MC1317197 and roadmap item 502520 in Message center for updated dates.
@@ -188,10 +192,4 @@ The second row is an existing control, not a control over the new panel: Screen 
 risk: Low. The change redesigns how presenters choose what to share; Microsoft has not said it reaches new data, and the existing Screen sharing mode meeting policy setting still decides what each user may share.
 cost: Low. The cost the sources show is admin and communications time. Teams needs a Teams licence; a licence requirement specific to the new panel is not yet published.
 impact: High. MC1317197 says the redesigned experience is enabled by default for all Teams work and school users joining meetings on Windows desktop, Mac desktop and the web, and cannot be disabled at the tenant level.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout, first bullet / date: MC1317197's sharing rollout dates have passed. | Found: General Availability (DoD): We will begin rolling out in mid-December 2026 (previously late November) and expect to complete by early January 2027 (previously late December 2026). | Fix: Replace the first Before rollout bullet with: 'Check a current Teams desktop client in your tenant for the new panel, since MC1317197 scheduled sharing controls to begin rolling out in September 2026 while the roadmap now targets January CY2027 for preview and February CY2027 for release.' This refers only to the elapsed start date, not the still-current GCC/GCC High and future DoD windows.
 -->

@@ -104,15 +104,17 @@ changes:
     note: "Removed checklist steps on dashboard role assignments and exclusion lists, which had no controls table row, and updated the roadmap target to January CY2027 to match the record."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-01"
+  date: "2026-12-13"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0

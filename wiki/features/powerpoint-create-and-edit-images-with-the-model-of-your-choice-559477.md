@@ -77,10 +77,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 57 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 62 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -177,9 +179,9 @@ cost: Low. Copilot in PowerPoint comes with the Basic experience or the Microsof
 impact: Medium. Users who generate or edit images with Copilot in PowerPoint on the web see a new model choice; other users and admins see nothing new.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Prompts and images sent for editing go to the model the user or Auto picks. | Found: Searched: PowerPoint GPT Image Azure OpenAI prompts reference images processing same prompt Flux. Read roadmap, ai-models-overview and release-notes; none specifies routing of both editing inputs to the selected model. | Fix: Replace the first sentence with: 'The roadmap describes choosing an image model when creating or editing images with Copilot in PowerPoint.'
-- [unsupported, major] Governance guidance: At rollout / behaviour: Images can differ between GPT Image, Flux and Auto for the same prompt. | Found: Searched: Copilot PowerPoint image model selector Flux GPT same prompt different images. Read release-notes and ai-models-overview; no same-prompt comparison of these PowerPoint options is stated. | Fix: Replace the service-desk bullet with: 'Brief the service desk that the roadmap describes GPT Image, Flux and Auto as image-model choices.'
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Prompts and images sent for editing go to the model the user or Auto picks. | Found: Searched: Copilot PowerPoint image models prompts editing input routing GPT Flux comparison; PowerPoint GPT Image FLUX licensing prompts editing images Azure OpenAI. Read roadmap, AI models overview and release notes; none specifies routing of both editing inputs. | Fix: Replace the first sentence of Data exposure with: 'The roadmap describes choosing an image model when creating or editing images with Copilot in PowerPoint.'
+- [unsupported, major] Governance guidance: At rollout / behaviour: Images can differ between GPT Image, Flux and Auto for the same prompt. | Found: Searched: PowerPoint image models same prompt; Copilot PowerPoint image models prompts editing input routing GPT Flux comparison. Read roadmap, release notes and AI models overview; none states a same-prompt comparison of these PowerPoint options. | Fix: Replace the service-desk bullet with: 'Brief the service desk that the roadmap describes GPT Image, Flux and Auto as image-model choices.'
 -->
