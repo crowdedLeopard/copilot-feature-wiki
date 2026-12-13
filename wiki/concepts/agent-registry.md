@@ -5,7 +5,7 @@ slug: "agent-registry"
 summary: "The agent registry is the Microsoft 365 admin center inventory of agents in a tenant, with owners, risk signals and actions to block, install, delete or reassign them. It shows what exists and lets administrators act on it."
 created: "2026-11-23"
 updated: "2026-12-13"
-version: 3
+version: 4
 tags: ["agent-registry","agent-365","agent-governance","agents","admin-controls"]
 covers: []
 sources:
@@ -23,6 +23,9 @@ sources:
     kind: "learn"
   - title: "Connected platforms in Microsoft Agent 365"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms"
+    kind: "learn"
+  - title: "Create and manage connected platform connections in Microsoft Agent 365 (preview)"
+    url: "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections"
     kind: "learn"
   - title: "Agent settings in Microsoft 365 admin center"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings"
@@ -96,10 +99,10 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Agents > All Agents > Connected platforms > Manage > + Connect a platform"
-      docs: "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms"
+      path: "Agents > All agents > Manage connected platforms > + Add connection"
+      docs: "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections"
     api: null
-    note: "Agent 365 AI administrator creates the connection; the platform administrator supplies key-based credentials."
+    note: "Agent 365 AI administrator creates the connection; the platform administrator configures secretless authentication or supplies a credential, depending on the platform and chosen sign-in method."
   - governs: "Reassigning ownership of an agent"
     scope: "agent"
     ui:
@@ -139,18 +142,22 @@ changes:
     note: "Corrected after the independent check: the User access row now gives the preview API request settings, and a checklist step to remove registry entries, which had no control row, is taken out."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 109 statements contradicted, 3 unconfirmed; taken offline until corrected"
+  - date: "2026-12-13"
+    note: "Corrected after the independent check: connected platforms now described as syncing on a schedule or on demand, the connection path and credential note updated, the unsupported one-hour risk-count lag and Frontier label removed, and the sync checklist step reworded."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 109
-  confirmed: 102
-  unconfirmed: 3
-  contradicted: 4
-  attempts: 1
-  hash: "e8f665dd332ea1bb3c79672559d9f754"
+  claims: 122
+  confirmed: 122
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a65159e573f7f76b09e8a2bcfa8a28c0"
 ---
 
 ## What it is
@@ -199,11 +206,11 @@ Controls that apply to agents through Microsoft Entra, such as Conditional Acces
 - **A block is per agent, not per plugin.** If an agent is in a plugin, Microsoft says not to assume the action applies to the plugin package, its skills, shared MCP servers or connections, and that blocking does not necessarily revoke connected-service permissions or credentials. Manage those under **Agents** > **Tools**.
 - **A block does not reach every host.** Blocking an agent created with SharePoint only affects its availability in Microsoft Copilot Chat. For Foundry, the agent-actions page says a block affects only Copilot Chat, but Foundry guidance says Block disables the agent for agents created on or after October 23, 2026 at 16:00 UTC; older agents bypass that enforcement through a legacy exception.
 - **Duplicate-looking rows are separate records.** Blocking or removing one entry for a Copilot Studio agent does not remove the other.
-- **Connected platforms sync by hand.** Agent 365 does not sync on a schedule, and an agent removed from the source platform is not guaranteed to disappear from the registry. Stale entries may remain and need manual removal.
-- **Observability collection starts on.** New connections have **Collect agent observability data** enabled by default, which can generate charges at the source platform. The feature is part of the Frontier preview.
+- **Connected platforms support scheduled and on-demand sync.** The first sync starts automatically; subsequent syncs follow the chosen schedule or can be started on demand. An agent removed from the source platform is not guaranteed to disappear from the registry. Stale entries may remain and need manual removal.
+- **Observability collection starts on.** New connections have **Collect agent observability data** enabled by default, which can generate charges at the source platform. The feature is in preview.
 - **Delete is recoverable for 30 days; permanent delete is not.** A deleted agent is kept for 30 days and can be restored in that window. Permanently deleting removes the agent and its resources and cannot be undone. For Foundry, separate guidance says governance deletion does not automatically delete Azure resources; infrastructure deletion is a separate action.
 - **Reassigning ownership removes the old owner's access.** The previous owner loses all access, including read rights.
-- **The inventory lags and has gaps.** Risk counts can be up to an hour behind the security portals, and draft-agent visibility is currently limited to Copilot Studio; drafts from Agent Builder, Foundry and SharePoint are not currently visible.
+- **The inventory has gaps.** Draft-agent visibility is currently limited to Copilot Studio; drafts from Agent Builder, Foundry and SharePoint are not currently visible.
 
 ## Governance controls
 
@@ -215,7 +222,7 @@ Controls that apply to agents through Microsoft Entra, such as Conditional Acces
 <tr><td data-label="Control"><strong>Blocking or unblocking an agent for the whole organisation</strong><br><small>Agent</small><br><small class="controls__note">Preview. Needs Agent 365 licence and delegated CopilotPackages.ReadWrite.All. Acts on the selected agent, not its plugin.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups can access agents and plugins</strong><br><small>Tenant</small><br><small class="controls__note">UI: All users (default), No users, Specific users or groups. API: mode applyOnce, baseline.resources resourceType microsoft.agent.useraccess, resourceVersion 1; properties.valueObject.userAssignmentCategory sets everyone or noOne.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Bulk lifecycle rules, such as blocking ownerless agents without usage</strong><br><small>Tenant</small><br><small class="controls__note">Apply template is a one-time bulk operation, not a scheduled rule.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › Agent management rules › Add rule <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Connections that sync agents from external platforms into the registry</strong><br><small>Tenant</small><br><small class="controls__note">Agent 365 AI administrator creates the connection; the platform administrator supplies key-based credentials.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All Agents › Connected platforms › Manage › + Connect a platform <a href="https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Connections that sync agents from external platforms into the registry</strong><br><small>Tenant</small><br><small class="controls__note">Agent 365 AI administrator creates the connection; the platform administrator configures secretless authentication or supplies a credential, depending on the platform and chosen sign-in method.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › Manage connected platforms › + Add connection <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Reassigning ownership of an agent</strong><br><small>Agent</small><br><small class="controls__note">Preview. The request body sets userId. UI reassigns only Agent Builder and Copilot Studio shared agents.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Assign new owner <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/reassign</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-reassign" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Reading the agent inventory</strong><br><small>Tenant</small><br><small class="controls__note">Read-only. The API needs an Agent 365 licence; least-privileged permission is CopilotPackages.Read.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › Registry <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -239,7 +246,7 @@ Controls that apply to agents through Microsoft Entra, such as Conditional Acces
 - Filter for duplicate-looking entries before blocking, so you act on the right record.
 - Review the **User access** setting and confirm whether it is still on its default of all users.
 - Review any agent management rules for what they block, reject or reassign before running them.
-- List your connected platforms, re-run **Sync agents** before any review.
+- List your connected platforms and sync on demand from each connection's details before any review.
 
 ## Open questions
 
@@ -249,18 +256,8 @@ Controls that apply to agents through Microsoft Entra, such as Conditional Acces
 - When will the block, unblock and reassign calls move from `/beta` to a supported version?
 - How will the Microsoft Entra and Microsoft 365 admin center views of an agent be reconciled when an agent has no Entra Agent ID?
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risks and limits: Connected platforms sync by hand / behaviour: Connected platforms synchronize only manually and Agent 365 does not sync on a schedule. | Found: The first sync starts automatically when you create the connection. After that, Agent 365 syncs on the schedule that you choose, and you can start a sync at any time. | Fix: Replace the heading and first clause with: 'Connected platforms support scheduled and on-demand sync. The first sync starts automatically; subsequent syncs follow the chosen schedule or can be started on demand.' Keep the separately supported warning about deletion reconciliation. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms
-- [unsupported, blocker] Risks and limits: Observability collection starts on / availability: Connected-platform observability collection is part of the Frontier preview. | Found: Searched: 'connected platforms Frontier' and 'connected platforms observability Frontier'; opened connected-platforms, manage-platform-connections and microsoft-agent-365/frontier. Current platform guidance says public preview, without stating Frontier enrollment. | Fix: Replace 'The feature is part of the Frontier preview' with 'The feature is in preview.' The current preview banner is at https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections.
-- [unsupported, blocker] Risks and limits: The inventory lags and has gaps / behaviour: Risk counts can lag the security portals by up to one hour. | Found: Searched: 'agent registry hour' and 'agent registry risk counts delay security portals one hour'; read agent-registry-overview risk section, agent-365-overview and agent-details. No passage states the one-hour bound. | Fix: Remove 'Risk counts can be up to an hour behind the security portals, and'. No current passage checked establishes that numerical delay limit.
-- [contradicted, blocker] controls[3].ui / admin-path: Connections are created through Agents > All Agents > Connected platforms > Manage > + Connect a platform. | Found: In the navigation pane, select Agents > All agents, and then select Manage connected platforms. ... Select + Add connection. The Add a connection pane opens. | Fix: Replace the path in front matter and the rendered table with 'Agents > All agents > Manage connected platforms > + Add connection'. Set this side's docs to https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections; the currently cited overview no longer gives the connection-creation steps. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections
-- [contradicted, blocker] controls[3].note / behaviour: The source-platform administrator must supply key-based credentials for a connection. | Found: A platform administrator prepares access in the source platform. They set up secretless authentication or create a credential, grant the required permissions, and turn on telemetry when needed. | Fix: Replace the note's second clause in front matter and the table with 'the platform administrator configures secretless authentication or supplies a credential, depending on the platform and chosen sign-in method.' See https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms
-- [unsupported, blocker] What to check, final bullet / admin-path: The connected-platform manual synchronization action is labeled Sync agents. | Found: Searched: 'connected platforms Sync agents'; read connected-platforms and manage-platform-connections. Current instructions describe syncing on demand from a connection's details but do not give the printed Sync agents label. | Fix: Replace the final checklist bullet with 'List your connected platforms and sync on demand from each connection's details before any review.' This is documented at https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections#synchronize-agents.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is, final paragraph / behaviour: Microsoft Entra has the narrower inventory of agents with a Microsoft Entra Agent ID. | Found: Identity administrators can see agents that have a Microsoft Entra Agent ID for viewing and managing them. The comprehensive agent inventory, including agents without a Microsoft Entra agent identity, is available in Agent 365. | Fix: Replace the Entra sentence with: 'Microsoft's convergence guidance directs administrators to Entra for Agent ID identities and to Agent 365 for the comprehensive inventory; its separate registry-only-agent guidance still describes viewing agents without identities in Entra.' Cite https://learn.microsoft.com/entra/agent-id/manage-agents-without-identity alongside the convergence page. | Source: https://learn.microsoft.com/entra/agent-id/agent-registry-convergence
-- [supported, minor] Risks and limits: The inventory lags and has gaps / availability: Draft visibility is limited to Copilot Studio, excluding Agent Builder, Foundry and SharePoint drafts. | Found: Currently, you can only view draft agents from Copilot Studio. Support for draft agents from other platforms, such as Agent Builder, Foundry, and SharePoint, isn't currently available. | Fix: Add immediately after the draft-visibility sentence: 'Microsoft's total-agent-count guidance instead lists drafts from Copilot Studio or Agent Builder among included agents, so the two pages differ on Agent Builder drafts.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/total-agent-count. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview
-- [supported, minor] Governance controls: User access API / availability: TCM is available only in the global service. | Found: TCM is available only in the global service, not in national clouds. | Fix: Replace the final sentence with: 'TCM remediation and applyOnce guidance says global service only, while the create-monitor API availability table also lists US Government L4 and L5.' Both pages are already cited: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources and https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
-- [contradicted, minor] sources / consistency: Supporting or qualifying Microsoft pages used for connection behavior and inventory differences are missing from the sources list. | Found: Sources cite connected-platforms, agent-365-overview and agent-registry-convergence, but omit manage-platform-connections, total-agent-count and manage-agents-without-identity. | Fix: Add these sources together: https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections ; https://learn.microsoft.com/microsoft-agent-365/admin/total-agent-count ; https://learn.microsoft.com/entra/agent-id/manage-agents-without-identity .
+- [supported, minor] Risks and limits: inventory gaps / behaviour: Draft-agent visibility is currently limited to Copilot Studio. | Found: Currently, you can only view draft agents from Copilot Studio. | Fix: Replace the inventory-gaps bullet with: 'The agent-management overview says draft visibility is limited to Copilot Studio and excludes Agent Builder, Foundry and SharePoint. OpenAI connection guidance also says a synchronized OpenAI agent without a session is Draft.' Add https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms-openai to sources; its 'What Agent 365 syncs' section states: 'An agent with at least one session is Published, and an agent without one is Draft.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview
 -->

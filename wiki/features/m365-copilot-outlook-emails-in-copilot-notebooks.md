@@ -90,10 +90,10 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name <rule name> -Policy <policy name> -AdvancedRule $advRule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
-    note: "Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action. Reach: Microsoft 365 Copilot, Copilot Chat and Cowork; files and emails sent on or after January 1, 2025."
+    note: "Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action. Your tenant must have an E5 licence to configure this condition. Reach: emails sent on or after January 1, 2025."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-13"
 roadmapModified: "2026-08-10T22:43:02"
 changes:
   - date: "2026-11-30"
@@ -112,19 +112,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-13"
+    note: "Corrected: configuring the sensitivity-label DLP exclusion for Copilot needs an E5 tenant licence; now stated in the control note, risk assessment, Before rollout and cost sections."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 87
-  confirmed: 86
+  confirmed: 87
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0d4269bb1df907add5ef2ef80dd21e2c"
+  contradicted: 0
+  attempts: 0
+  hash: "64fccfe2658a2dfd4b9ef5ccf43d769b"
 ---
 
 ## What's changing
@@ -145,7 +149,7 @@ If nobody acts, users who can use Copilot Notebooks can use this: the notebook p
 
 **Data exposure**
 - Emails a user adds become references in the notebook. Sharing a notebook gives recipients access to all files referenced in it, granted automatically where possible; Microsoft has not documented whether this extends to email references. Copilot Notebooks don't support external sharing, so the exposure is to people inside the tenant.
-- A DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location with a sensitivity label condition excludes labelled items from Copilot processing. Microsoft documents sensitivity-label exclusion for Microsoft 365 Copilot processing supported files and emails sent on or after January 1, 2025. Test enforcement with notebook email references in your tenant.
+- A DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location with a sensitivity label condition excludes labelled items from Copilot processing. Your tenant must have an E5 licence to configure **Content contains** > **Sensitivity labels** for this DLP location. Microsoft documents sensitivity-label exclusion for Microsoft 365 Copilot processing supported files and emails sent on or after January 1, 2025. Test enforcement with notebook email references in your tenant.
 
 **Security & identity**
 - In the pilot, test whether an externally received email can be added as a notebook reference and used for grounding. The preview external-email condition **Email is received from** > **External users** applies to Microsoft 365 Copilot and Copilot Chat email summarization and reasoning experiences that use email data. Confirm the condition is available in your tenant and test notebook email references.
@@ -165,6 +169,8 @@ If nobody acts, users who can use Copilot Notebooks can use this: the notebook p
 
 **Meter.** The same requirements page names a licence for notebooks and no meter.
 
+**DLP control prerequisite.** Your tenant must have an E5 licence to configure **Content contains** > **Sensitivity labels** for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** DLP location ([Microsoft Purview DLP for Microsoft 365 Copilot and Cowork](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing)). This is a prerequisite for that DLP control, not the licence for adding emails to notebooks.
+
 **Indirect costs.** The requirements article says SharePoint quota; the storage article distinguishes legacy notebooks, which use SharePoint quota, from newer notebooks, which count against the user's OneDrive storage limit. Expect admin time to test DLP behaviour and notebook sharing with email references, and to brief users.
 
 ## Scope
@@ -179,7 +185,7 @@ If nobody acts, users who can use Copilot Notebooks can use this: the notebook p
 
 ### Before rollout
 - Decide whether Copilot Notebooks should stay available to everyone; if not, set **Create and view Copilot Pages and Copilot Notebooks** to Disabled for a group in the Microsoft 365 Apps admin center, knowing it also turns off Copilot Pages creation.
-- Check which sensitivity labels your DLP policies on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location exclude from processing, and list the mail labels that should never ground Copilot.
+- Check which sensitivity labels your DLP policies on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location exclude from processing, and list the mail labels that should never ground Copilot. Configuring the **Content contains** > **Sensitivity labels** condition for this location requires an E5 licence for the tenant.
 - Brief users that sharing a notebook gives recipients access to the files referenced in it, and ask them not to add emails to notebooks they plan to share until you have tested what recipients see.
 
 ### At rollout
@@ -199,7 +205,7 @@ If nobody acts, users who can use Copilot Notebooks can use this: the notebook p
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can create and view Copilot Notebooks, and so add emails to them</strong><br><small>Group</small><br><small class="controls__note">UI is group-scoped; the preview API is tenant-wide (mode applyOnce, resourceType microsoft.copilot.copilotpagesnotebooks, properties.value 0 or 1). Not configured leaves notebooks available. Also governs Copilot Pages.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for Outlook emails as notebook references</strong><br><small>Tenant</small><br><small class="controls__note">The admin policies article lists two Cloud Policy settings for Pages and Notebooks, neither specific to email references.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot processes emails and files carrying chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Add a rule with Content contains &gt; Sensitivity labels and the Prevent Copilot and Cowork from processing content action. Reach: Microsoft 365 Copilot, Copilot Chat and Cowork; files and emails sent on or after January 1, 2025.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &lt;rule name&gt; -Policy &lt;policy name&gt; -AdvancedRule $advRule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot processes emails and files carrying chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Add a rule with Content contains &gt; Sensitivity labels and the Prevent Copilot and Cowork from processing content action. Your tenant must have an E5 licence to configure this condition. Reach: emails sent on or after January 1, 2025.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &lt;rule name&gt; -Policy &lt;policy name&gt; -AdvancedRule $advRule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -222,10 +228,8 @@ cost: Low. Microsoft's requirements page ties Copilot Notebooks to the Microsoft
 impact: Medium. Notebook users who choose to add emails notice it, as do the colleagues they share those notebooks with.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].note; Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: Administrators can configure the recommended sensitivity-label DLP exclusion without the briefing stating any tenant licence prerequisite for that control. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels | Fix: Add 'Your tenant must have an E5 licence to configure Content contains > Sensitivity labels for this DLP location' to controls[2].note and its rendered note, and qualify the sensitivity-label DLP recommendation in Risk assessment and Before rollout with that requirement. Add the same control prerequisite to Cost and licensing, citing https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. Do not describe the E5 requirement as the licence for adding notebook email references. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: table / admin-path: The Purview path Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the policy location for sensitivity-label exclusion. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: In controls[2].ui and the rendered table, extend the path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. Retain the note naming the 'Prevent Copilot and Cowork from processing content' action. The cited article documents that condition after the policy location. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview route for sensitivity-label DLP ends at Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[2].ui.path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. Keep the existing note naming the Prevent Copilot and Cowork from processing content action. The cited article documents the label condition under 'Block files and emails with sensitivity labels from being processed'. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

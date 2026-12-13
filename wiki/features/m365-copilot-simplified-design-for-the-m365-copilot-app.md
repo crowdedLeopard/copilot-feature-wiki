@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Part of the Microsoft 365 Copilot app. Learn's requirements page says Copilot Chat is available to users with an eligible Microsoft 365 subscription, and licensed Microsoft Copilot capabilities need a Microsoft Copilot licence plus a qualifying prerequisite licence. Nothing specific to the redesign is published."
+  notes: "Part of the Microsoft 365 Copilot app. The Microsoft Copilot requirements page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription, and that a Microsoft Copilot licence isn't required for Copilot Chat. Nothing specific to the redesign is published."
 audiences: ["end-user","change-adoption","m365-admin"]
 tags: ["m365-copilot","copilot-chat","user-experience","adoption"]
 sources:
@@ -53,7 +53,7 @@ controls:
     note: "No such setting is documented in Copilot > Settings or in the Graph copilotPolicySetting list at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-13"
 roadmapModified: "2026-08-04T22:45:42"
 changes:
   - date: "2026-11-30"
@@ -66,19 +66,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-13"
+    note: "Corrected the licensing statements to the current requirements page: a Microsoft Copilot licence can be bought without a qualifying Microsoft 365 subscription, and Copilot Chat needs no Copilot licence; removed the network check from the checklist."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 56
-  confirmed: 54
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "e4ea587899682f6bf9c4fe5451c3c3c8"
+  contradicted: 0
+  attempts: 0
+  hash: "87f3b34a86184b1f44f6dd905dcd4f9c"
 ---
 
 ## What's changing
@@ -112,7 +116,7 @@ Microsoft describes no new data access, sign-in change or autonomous behaviour, 
 
 ## Cost and licensing
 
-**Licence.** The redesign is part of the Microsoft 365 Copilot app, so it follows the app's own requirements. The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page says Microsoft Copilot Chat "is available to users with an eligible Microsoft 365 subscription", and that for Microsoft Copilot "users need a Microsoft Copilot license and a qualifying prerequisite license".
+**Licence.** The redesign is part of the Microsoft 365 Copilot app, so it follows the app's own requirements. The current [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot. The same page says a Microsoft Copilot licence isn't required for Copilot Chat.
 
 **Meter.** The release note and the design blog publish no separate licence, price or meter for the redesign.
 
@@ -124,7 +128,7 @@ Microsoft describes no new data access, sign-in change or autonomous behaviour, 
 - **Platforms:** Desktop, Mac and Web in the roadmap record; the release note lists Windows, Mac and Web. Mobile apps are not listed.
 - **Clouds:** Worldwide (Standard Multi-Tenant) is the only cloud the record lists.
 - **Roles:** nothing to configure for the redesign. Copilot settings in general are managed with a role such as AI Administrator; Global Reader can view but not change them.
-- **Prerequisites:** a Microsoft Entra ID work or school account and an eligible Microsoft 365 subscription.
+- **Prerequisites:** a Microsoft Entra ID work or school account; Copilot Chat does not require a Microsoft Copilot licence for eligible users, while licensed Microsoft Copilot capabilities require a Microsoft Copilot licence.
 
 ## Governance guidance
 
@@ -134,7 +138,6 @@ Microsoft describes no new data access, sign-in change or autonomous behaviour, 
 
 ### At rollout
 - Tell users through your usual adoption channel that the home screen, answer layout and navigation pane have changed, and show where recent conversations are now.
-- Ask the network team to confirm that *.cloud.microsoft and copilot.cloud.microsoft are allowed through proxies and firewalls, as the Learn requirements guidance asks.
 
 ### After rollout
 - Track service desk tickets about Copilot navigation for a few weeks and add the common answers to your Copilot FAQ.
@@ -166,10 +169,9 @@ cost: Low. The redesign comes with the app users already have under Copilot Chat
 impact: High. Users who open the Copilot app on the web or desktop see a rearranged home screen, navigation pane and answer layout.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Prerequisites / licensing: Microsoft Copilot users must also have a qualifying prerequisite licence or eligible Microsoft 365 subscription. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the qualifying-prerequisite requirement in licensing.notes and the Licence paragraph with: 'The current Microsoft Copilot requirements page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Replace Scope's Prerequisites bullet with: 'A Microsoft Entra ID work or school account; Copilot Chat is included with eligible Microsoft 365 licences, while licensed Microsoft Copilot capabilities require a Microsoft Copilot licence.' Keep the requirements URL. Its search index still returns the older prerequisite wording, but the fetched page states the revised requirement. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the governance checklist asks readers to check is represented in the controls table. | Found: Checklist: 'Ask the network team to confirm that *.cloud.microsoft and copilot.cloud.microsoft are allowed through proxies and firewalls'. Only table row: 'Whether users keep or can return to the previous Copilot app design'. | Fix: Remove the At rollout bullet beginning 'Ask the network team to confirm'. Retain the sourced network requirements in Risk assessment; do not add a controls row.
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. | Fix: Keep the requirements-page statement, but add: 'Microsoft's service description still describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot, whose Available plan section uses that wording. The current license-options page also permits purchase without a qualifying subscription. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [supported, minor] Governance controls / applicability: The admin center's Copilot controls include Chat pinning in the app. | Found: Control whether Copilot Chat is pinned across experiences, such as in the Microsoft 365 app and other Copilot surfaces, based on licensing. | Fix: Remove 'Chat pinning' from the examples said to control this app. Cite https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar if retaining a pinning discussion: it explicitly says 'The Pin Copilot Chat in Microsoft 365 apps setting no longer applies to the Microsoft Copilot app,' unlike the broader wording in the cited overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-controls
 -->

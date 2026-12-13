@@ -87,7 +87,7 @@ controls:
     note: "Decides who gets Copilot Chat with full work data; it removes all of Microsoft 365 Copilot, not only this capability."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-13"
 roadmapModified: "2026-04-03T22:15:57"
 changes:
   - date: "2026-11-29"
@@ -102,19 +102,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected after the independent check: the Purview DLP sensitivity-label exclusion now notes that configuring it requires an E5 licence in the tenant."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "e0b5bd6a7ef340ef8cf7e02e024db99c"
+  contradicted: 0
+  attempts: 0
+  hash: "0daa2de6e3d4c469832c209456bc2fda"
 ---
 
 ## What's changing
@@ -134,7 +138,7 @@ The feature has launched, but Microsoft has not stated its arrival default. The 
 ## Risk assessment
 
 **Data exposure**
-- Code interpreter can now analyse files found through Copilot Chat enterprise search without explicit linking or uploading. Microsoft Purview DLP can exclude sensitivity-labelled items from processing even when they appear in response citations ([Microsoft Purview DLP for Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)). Restricted Content Discovery keeps chosen SharePoint sites out of Microsoft Copilot discovery; it does not apply to OneDrive sites.
+- Code interpreter can now analyse files found through Copilot Chat enterprise search without explicit linking or uploading. Microsoft Purview DLP can exclude sensitivity-labelled items from processing even when they appear in response citations; configuring this sensitivity-label control requires an E5 licence in the tenant ([Microsoft Purview DLP for Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)). Restricted Content Discovery keeps chosen SharePoint sites out of Microsoft Copilot discovery; it does not apply to OneDrive sites.
 - Generated charts and files can be downloaded during the session, according to Microsoft's code interpreter page, so derived extracts of overshared data can leave Microsoft 365 as new files.
 
 **Security & identity**
@@ -205,8 +209,8 @@ cost: Low. Microsoft's code interpreter page says the capability is available to
 impact: Medium. Licensed users who analyse data in Copilot Chat, such as analysts and finance staff, notice it.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / applicability: Microsoft Purview DLP can exclude sensitivity-labelled items from processing even when they appear in response citations. | Found: Your tenant must have an E5 license to configure the following DLP controls ... **Content contains** > **Sensitivity labels**, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Replace the DLP sentence with: 'Microsoft Purview DLP can exclude sensitivity-labelled items from processing even when they appear in response citations; configuring this sensitivity-label control requires an E5 licence in the tenant.' Keep the existing Microsoft Purview DLP link, whose Licensing section explicitly lists Content contains > Sensitivity labels. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] title / behaviour: The title uses the former Microsoft 365 Copilot Chat product name. | Found: Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat. Some experiences, licenses, and capabilities might continue to reference Microsoft 365 Copilot and Microsoft 365 Copilot Chat during the transition period. | Fix: Change the title to 'Microsoft Copilot Chat: code interpreter analyses files found through enterprise search'. Keep historical source titles and documented licence names unchanged. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections
 -->

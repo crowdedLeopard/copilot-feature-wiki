@@ -4,7 +4,7 @@ slug: "microsoft-purview-insider-risk-management-ability-to-preview-content-in-i
 roadmapId: 557189
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Investigators can preview files and emails behind an Insider Risk Management alert from Activity explorer, before opening a case. Launched on the roadmap; Learn still labels it preview. No separate switch is documented."
+summary: "Investigators can preview files and emails behind an Insider Risk Management alert from Activity explorer, before opening a case. The roadmap lists the feature as Launched. No separate switch is documented."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -70,7 +70,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-30"
+updated: "2026-12-13"
 roadmapModified: "2026-08-28T21:59:29"
 changes:
   - date: "2026-11-23"
@@ -91,30 +91,34 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-13"
+    note: "Corrected: Learn's Content preview section carries no preview label, so removed statements saying it does; noted the unified alert experience and dropped the dashboard-view wording from Scope."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "327e1ed3300f90356b2815b4ba887d0d"
+  contradicted: 0
+  attempts: 0
+  hash: "780eae5ffd4cf97b1c9d9cbd7b834a4d"
 ---
 
 ## What's changing
 
 Insider Risk Management now lets reviewers preview content from inside an alert. The roadmap item says users with appropriate permissions can preview relevant files referenced in Activity explorer in each alert, without creating a case first.
 
-Microsoft Learn describes the same capability as **Content preview (preview)** on the Activity explorer tab. It says investigators can preview related content there "to quickly validate risk without creating a case", to decide whether an activity contains sensitive data, is a false positive, or needs escalation to a full investigation. The Activity explorer tab is available for alerts in both dashboard views.
+Microsoft Learn describes the same capability as **Content preview** on the Activity explorer tab. It says investigators can preview related content there "to quickly validate risk without creating a case", to decide whether an activity contains sensitive data, is a false positive, or needs escalation to a full investigation. The Activity explorer tab is available for alerts in both dashboard views. The same Learn page also describes a unified alert experience that combines classic and agent-triaged alerts and removes the dashboard toggle.
 
 Learn lists the activities that support it: SharePoint and OneDrive for Business file accessed, file download and full file sync download, and Exchange email sent (hygiene events) and data loss prevention rule matches. It does not support state changes, permission changes, deletions or signal-only events, including endpoint activities (file deletion, copying, printing, USB transfers), browser or removable media events, metadata-only events and renamed files.
 
-The roadmap record gives the status as Launched, with a preview date of April CY2026 and a target date of July CY2026, for Worldwide, GCC, GCC High and DoD, on the web. The record lists both General Availability and Preview as release phases, and the Learn section is still labelled preview, so treat limits on the Learn page as those of a preview.
+The roadmap record gives the status as Launched, with a preview date of April CY2026 and a target date of July CY2026, for Worldwide, GCC, GCC High and DoD, on the web. The record lists both General Availability and Preview as release phases; the current Learn section is titled Content preview without a preview label.
 
 ## Why it matters
 
@@ -136,7 +140,6 @@ Microsoft has not stated what happens on arrival, such as whether the capability
 - No autonomous action is described. Preview is a read action by a reviewer; confirming an alert, creating a case or dismissing it remain separate steps.
 
 **Change & support**
-- The Learn section is labelled preview while the roadmap says Launched, so behaviour and limits may still change.
 - Microsoft Learn documents no setting to turn Content preview off separately. Role group membership governs alert access; Content preview permissions are not specified. Role group changes can take up to 30 minutes to apply.
 
 ## Cost and licensing
@@ -149,7 +152,7 @@ Learn also says some Insider Risk Management indicators are only available with 
 
 **Who:** Learn describes Content preview for investigators; its role-group permission mapping is not yet documented.
 
-**Where:** the Activity explorer tab of an alert in the Microsoft Purview portal, in both the Standard and Triage Agent dashboard views, for supported activities, including the SharePoint, OneDrive for Business and Exchange activities listed above.
+**Where:** the Activity explorer tab of an alert in the Microsoft Purview portal, for supported activities, including the SharePoint, OneDrive for Business and Exchange activities listed above.
 
 **Clouds and platform:** the roadmap record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, on the web.
 
@@ -189,7 +192,7 @@ If you scope people with administrative units, restricted administrators are lim
 - Which Insider Risk Management role groups can use Content preview, and does it need a permission beyond *Access & investigate alerts*? Watch the permissions page on Microsoft Learn.
 - Is Content preview on for all tenants, or must an administrator enable it? Learn's Activity explorer note refers to an organisation enabling the feature without naming a setting. Watch Message center and the Activity explorer page.
 - Is a content preview recorded in the Insider Risk Management audit log or the unified audit log?
-- Will a licence or meter specific to Content preview be published once it leaves preview on Learn?
+- Will a licence or meter specific to Content preview be published?
 
 <!-- rationale
 risk: Medium. Investigators can preview supported content within an alert before creating a case; Microsoft Learn documents no separate switch.
@@ -197,10 +200,8 @@ cost: Low. The only cost the sources show is admin and analyst time, plus the In
 impact: Low. The documented preview is an investigator-facing capability inside Insider Risk Management alerts.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; What's changing; Risk assessment: Change & support; Open questions / behaviour: The current Microsoft Learn section labels Content preview as preview. | Found: #### Content preview For supported activities, investigators can preview related content directly within Activity explorer to quickly validate risk without creating a case. | Fix: Replace the summary's 'Launched on the roadmap; Learn still labels it preview.' with 'The roadmap lists the feature as Launched.' In What's changing, replace 'Content preview (preview)' with 'Content preview' and replace the last sentence with 'The record lists both General Availability and Preview as release phases; the current Learn section is titled Content preview without a preview label.' Remove the Change & support bullet asserting a Learn preview label. In the last Open questions bullet, remove 'once it leaves preview on Learn'. Leave dated historical change-log entries unchanged. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: second paragraph; Scope: Where / availability: The Activity explorer tab is available for alerts in both Standard and Triage Agent dashboard views. | Found: The Activity explorer tab is available for alerts in both dashboard views. / The ability to toggle between the Triage Agent and classic alert dashboards is no longer available. Both alert types appear in a single unified view. | Fix: After the sentence about both dashboard views, add: 'The same Learn page also describes a unified alert experience that combines classic and agent-triaged alerts and removes the dashboard toggle.' In Scope: Where, remove 'in both the Standard and Triage Agent dashboard views,'. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
+- [supported, minor] What's changing / behaviour: The Activity explorer tab is available for alerts in both dashboard views. | Found: The Activity explorer tab is available for alerts in both dashboard views. ... The classic and new alert experiences will both be available for at least 60 days. After August 31, only the unified experience will be supported. | Fix: Remove the sentence 'The Activity explorer tab is available for alerts in both dashboard views.' Keep the following sentence describing the unified experience; the same Learn page limits support after August 31 to that experience. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
 -->

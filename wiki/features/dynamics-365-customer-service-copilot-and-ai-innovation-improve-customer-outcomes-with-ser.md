@@ -110,10 +110,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -228,8 +230,8 @@ cost: Medium. Dynamics 365 Customer Service users need a Dynamics 365 Enterprise
 impact: Medium. The audience is customer service representatives, leads and supervisors, a specific set of roles rather than most users in a tenant.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls; Governance guidance: At rollout / admin-path: The tenant Dataverse setting is at Microsoft 365 admin center > Copilot > Settings > Dataverse data available in Microsoft Copilot. | Found: Navigate to Copilot > Settings. ... Enable Dataverse data available in Microsoft Copilot. | Fix: Keep the cited path, but add to controls[3].note: 'The Business Applications in Work IQ default settings page instead gives Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot > No users, All users or Specific groups.' Add https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings#cascading-control-settings to sources. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp
+- [supported, minor] controls[3].ui; Governance controls; Governance guidance: At rollout / admin-path: The tenant Dataverse control is at Microsoft 365 admin center > Copilot > Settings > Dataverse data available in Microsoft Copilot. | Found: Navigate to Copilot > Settings. Enable Dataverse data available in Microsoft Copilot. | Fix: Keep the cited path, but append to controls[3].note: 'Microsoft also documents this tenant control at Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot, with No users, All users or Specific groups.' Add https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings#tenant-level-setting to sources. That page gives this alternative path and says All users is the default. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp
 -->

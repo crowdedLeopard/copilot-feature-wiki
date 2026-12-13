@@ -84,19 +84,23 @@ changes:
     note: "Corrected the DLP note to say what Copilot DLP's label rule covers (stored files, tenant E5 licence) and narrowed that open question; removed claims that nothing is renamed without a user and that every web user sees the dialogs."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected the impact rationale so it no longer says users will see suggestions; it now says Microsoft has not stated the arrival default or which users are entitled."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 39
+  claims: 38
+  confirmed: 38
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "ed05ca94a33a4c9f4defd06e5ebd75d6"
+  contradicted: 0
+  attempts: 0
+  hash: "526050b715e391eb7b7b7b3f66763c49"
 ---
 
 ## What's changing
@@ -184,11 +188,5 @@ Microsoft documents no switch for suggested rename at the time of writing (Decem
 <!-- rationale
 risk: Low. The roadmap describes name recommendations and user selection with a click, not autonomous renaming.
 cost: Low. The only cost the sources show is communication and support time. Microsoft has not published whether suggested rename needs a Microsoft Copilot licence.
-impact: Medium. OneDrive web users who rename files or upload a single supported file will see suggestions; how many depends on licensing Microsoft has not published.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] rationale: impact; front matter: defaultState; What's changing / consistency: The impact rationale promises that users who rename or upload supported files will see suggestions, despite the page saying the arrival default is not stated. | Found: defaultState: "unknown"; "Microsoft has not stated what happens on arrival."; "OneDrive web users who rename files or upload a single supported file will see suggestions; how many depends on licensing Microsoft has not published." | Fix: Replace the impact rationale with: "Medium. The roadmap plans suggestions in OneDrive web rename dialogs and after a single supported-file upload. Microsoft has not stated the arrival default or which users are entitled to this feature."
+impact: Medium. The roadmap plans suggestions in OneDrive web rename dialogs and after a single supported-file upload. Microsoft has not stated the arrival default or which users are entitled to this feature.
 -->

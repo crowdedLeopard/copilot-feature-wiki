@@ -93,7 +93,7 @@ controls:
     note: "No setting specific to this capability is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-13"
 roadmapModified: "2026-10-08T23:04:12"
 changes:
   - date: "2026-11-29"
@@ -112,19 +112,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Removed the open question on external-email DLP, whose documented reach includes email reasoning experiences, and dropped the DLP alerts checklist step."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 69
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "144cc034447b2b2a80ae6b1c3a6a91bb"
+  contradicted: 0
+  attempts: 0
+  hash: "02c8456db013de4d7f857eee72a4d0a9"
 ---
 
 ## What's changing
@@ -188,7 +192,6 @@ The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilo
 - Ask authors to read email-derived slides for content that should stay with the original recipients before sharing the deck.
 
 ### After rollout
-- Review DLP alerts for the Copilot location to see which labelled emails were excluded.
 - Track help-desk questions about the wrong email being used or an email being left out.
 - Re-check the Microsoft 365 Copilot release notes and Message center for an admin setting for this capability.
 
@@ -205,12 +208,11 @@ The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilo
 </tbody>
 </table>
 
-The licence row is a general control: it decides who has Microsoft Copilot, not whether this capability is on. The DLP row is the data boundary: Microsoft lists blocking sensitivity-labelled files and emails for Copilot in Word, Excel, and PowerPoint, and the rule covers emails sent on or after January 1, 2025. The Purview page says the location is only available in the Custom policy template, that selecting it disables all other locations for that policy, and that updates can take up to four hours to reach Copilot. The same location offers an Email is received from > External users rule (preview), which the page says applies to Microsoft 365 Copilot and Copilot Chat; it does not name Copilot in PowerPoint for that rule. Microsoft Learn documents no setting, in the Microsoft 365 admin center or in the Microsoft Graph Copilot admin settings, that turns referencing an email in Copilot in PowerPoint on or off at the time of writing (November 2026).
+The licence row is a general control: it decides who has Microsoft Copilot, not whether this capability is on. The DLP row is the data boundary: Microsoft lists blocking sensitivity-labelled files and emails for Copilot in Word, Excel, and PowerPoint, and the rule covers emails sent on or after January 1, 2025. The Purview page says the location is only available in the Custom policy template, that selecting it disables all other locations for that policy, and that updates can take up to four hours to reach Copilot. The same location offers an Email is received from > External users rule (preview), which the page says applies to Microsoft 365 Copilot and Copilot Chat; its documented reach includes email summarization and reasoning experiences that use email data. Microsoft Learn documents no setting, in the Microsoft 365 admin center or in the Microsoft Graph Copilot admin settings, that turns referencing an email in Copilot in PowerPoint on or off at the time of writing (November 2026).
 
 ## Open questions
 
 - Can users with Microsoft 365 Copilot (Basic), who have Copilot in PowerPoint without the add-on licence, reference an email on Mac, or is it limited to Premium? Watch the Microsoft Copilot overview and the release notes.
-- Does the external-email DLP rule (preview) also exclude external emails referenced from Copilot in PowerPoint? Watch the Purview DLP for Microsoft 365 Copilot page.
 - Does a sensitivity label on a referenced email carry over to the presentation Copilot creates? Watch the Microsoft Purview guidance for Copilot.
 - Does the Work IQ on or off choice described on the Microsoft Copilot overview also stop Copilot in PowerPoint referencing an email?
 
@@ -218,14 +220,4 @@ The licence row is a general control: it decides who has Microsoft Copilot, not 
 risk: Medium. Email content becomes slide material that can be shared beyond the original recipients; Copilot only surfaces data the user can already view, and a Purview DLP policy can keep sensitivity-labelled emails out of Copilot's processing.
 cost: Medium. Microsoft Copilot comes with Microsoft 365 E7 or as an add-on, and Microsoft's overview places grounding in emails through Work IQ in the add-on licensed (Premium) experience. No licence statement specific to this feature is published.
 impact: Medium. Presentation authors on PowerPoint for Mac notice it when they choose to reference an email in a Copilot prompt; nobody else sees a change.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: external-email DLP coverage / absence: Whether external-email DLP excludes external emails referenced by Copilot in PowerPoint remains undocumented. | Found: It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data. ... Copilot excludes that email from grounding, summarization, and citation. | Fix: Remove the Open questions bullet 'Does the external-email DLP rule (preview) also exclude external emails referenced from Copilot in PowerPoint? Watch the Purview DLP for Microsoft 365 Copilot page.' The updated cited page explicitly covers email reasoning experiences that use email data; this feature is such an experience. Retain the preview qualification. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview route reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Replace the first sentence of controls[1].note and its rendered counterpart with: 'The route ends at the policy location. To exclude labelled items, add a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' Keep the policy-creation sentence. See https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] Governance controls / behaviour: The external-email rule section does not explicitly name Copilot in PowerPoint. | Found: It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data. | Fix: Replace 'it does not name Copilot in PowerPoint for that rule' with 'its documented reach includes email summarization and reasoning experiences that use email data' at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. The missing individual app name no longer explains a coverage gap. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to review DLP alerts, but no controls-table row covers the monitoring control. | Found: 'Review DLP alerts for the Copilot location to see which labelled emails were excluded.' The table lists licence assignment, sensitivity-label processing restrictions and a feature-specific tenant-switch gap, not alert monitoring. | Fix: Remove the After rollout bullet 'Review DLP alerts for the Copilot location to see which labelled emails were excluded.' It names a monitoring control with no controls-table row; do not add a row in this correction.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 553223,
   "title": "Microsoft Teams: voice tethering attributes an interpreter's voicing to the signer in captions and transcripts",
   "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "date": "2026-12-13",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 67,
+    "claims": 62,
+    "confirmed": 62,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap facts, licensing qualification and existing meeting controls are supported. The cited Microsoft pages are accessible, but they use different labels for the live captions default; the briefing should acknowledge that discrepancy.",
+  "summary": "The briefing matches the roadmap and the documented Teams policy controls. A minor correction should acknowledge Microsoft's differing labels for the live captions default; the searches found no documentation resolving the voice-tethering-specific configuration gaps.",
   "claims": [
     {
       "n": 1,
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "What's changing; Scope: Prerequisites",
+      "where": "What's changing; Scope: Users and Prerequisites; rationale: impact",
       "type": "record",
-      "claim": "Voice tethering builds on Sign Language Mode.",
+      "claim": "The roadmap describes voice tethering as building on Sign Language Mode.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The voice tethering feature builds on the recent introduction of Sign Language Mode.",
@@ -48,23 +48,23 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Scope: Users",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Captions attribute speech voiced by an interpreter for a D/HH signer to the signer rather than the interpreter.",
+      "claim": "Captions attribute the interpreter's voicing for a D/HH signer to the signer rather than the interpreter.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "It ensures that when an interpreter voices for a D/HH signer, captions and transcripts attribute the spoken content to the signer rather than the interpreter.",
+      "quote": "when an interpreter voices for a D/HH signer, captions and transcripts attribute the spoken content to the signer rather than the interpreter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "title; summary; What's changing; Why it matters; Governance guidance",
+      "where": "title; summary; What's changing; Why it matters; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "Transcripts attribute speech voiced by an interpreter for a D/HH signer to the signer rather than the interpreter.",
+      "claim": "Transcripts attribute the interpreter's voicing for a D/HH signer to the signer rather than the interpreter.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "It ensures that when an interpreter voices for a D/HH signer, captions and transcripts attribute the spoken content to the signer rather than the interpreter.",
+      "quote": "when an interpreter voices for a D/HH signer, captions and transcripts attribute the spoken content to the signer rather than the interpreter.",
       "severity": null,
       "fix": null
     },
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap says the attribution improvement carries through to Copilot notes.",
+      "claim": "The roadmap says downstream meeting intelligence such as Copilot benefits through correct attribution of notes.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It also improves downstream meeting intelligence such as Copilot so that notes, summaries, action items, and insights are attributed to the correct participant.",
@@ -81,9 +81,9 @@
     },
     {
       "n": 6,
-      "where": "What's changing; Why it matters",
+      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap says the attribution improvement carries through to Copilot summaries.",
+      "claim": "The roadmap says downstream meeting summaries are attributed to the correct participant.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It also improves downstream meeting intelligence such as Copilot so that notes, summaries, action items, and insights are attributed to the correct participant.",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap says the attribution improvement carries through to Copilot action items.",
+      "claim": "The roadmap says downstream meeting action items are attributed to the correct participant.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It also improves downstream meeting intelligence such as Copilot so that notes, summaries, action items, and insights are attributed to the correct participant.",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the attribution improvement carries through to Copilot insights.",
+      "claim": "The roadmap says downstream meeting insights are attributed to the correct participant.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It also improves downstream meeting intelligence such as Copilot so that notes, summaries, action items, and insights are attributed to the correct participant.",
@@ -114,7 +114,7 @@
     },
     {
       "n": 9,
-      "where": "summary; front matter: status; What's changing; Scope: Release",
+      "where": "front matter: status; summary; What's changing; Scope: Release",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -246,45 +246,45 @@
     },
     {
       "n": 21,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated what voice tethering does on arrival or whether it applies automatically with Sign Language Mode.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record's modification timestamp is 2026-08-05T22:47:32.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"voice tethering\" \"default\"', '\"voice tethering\" Teams admin enable default license interpreter signer'; read roadmap, accessibility guide, settings/policies and meeting-policy references. None states an arrival default.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-05T22:47:32\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing",
+      "where": "front matter: defaultState; What's changing; Why it matters",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe voice tethering, so its described feature behaviour rests on the roadmap.",
+      "claim": "Microsoft has not stated voice tethering's default or whether it applies automatically with Sign Language Mode.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"voice tethering\" Teams admin enable default license interpreter signer', '\"Sign Language Mode\" Teams admin policy configuration'; read accessibility guide, settings/policies, meeting-policy and captions references. No voice tethering description found.",
+      "quote": "Searched: Teams \"voice tethering\" default automatic setup pairing guest SpeakerAttributionMode; opened roadmap record, https://learn.microsoft.com/microsoftteams/settings-policies-reference and https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Scope: Prerequisites; Risk assessment: Security & identity",
+      "where": "What's changing; front matter: confidence",
       "type": "absence",
-      "claim": "No setup prerequisites or signer/interpreter pairing procedure are specified for voice tethering.",
+      "claim": "Microsoft Learn does not describe voice tethering itself, leaving the roadmap as the source for its behaviour.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams \"voice tethering\" signer interpreter pairing prerequisites guest own speech SpeakerAttributionMode'; read roadmap, accessibility guide, settings/policies and meeting-policy references. No setup prerequisites or pairing procedure found.",
+      "quote": "Searched: \"voice tethering\"; Teams \"voice tethering\" Sign Language Mode admin policy default licensing interpreter guest attribution. Opened https://learn.microsoft.com/microsoftteams/accessibility-guide-admin and meeting-transcription-captions; no feature documentation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Risk assessment: Security & identity; Open questions",
+      "where": "What's changing; Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "Support for voice tethering with guest or external interpreters is not documented.",
+      "claim": "Microsoft has not documented how signers and interpreters are paired or what they must set up for voice tethering.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams \"voice tethering\" signer interpreter pairing prerequisites guest own speech SpeakerAttributionMode'; read accessibility guide and roadmap. General guest invitations are documented, but voice tethering support for guests or external interpreters is not.",
+      "quote": "Searched: Teams \"voice tethering\" default automatic setup pairing guest SpeakerAttributionMode; Teams \"Sign Language Mode\" admin settings policy PowerShell. Opened roadmap record and https://learn.microsoft.com/microsoftteams/accessibility-guide-admin; no pairing instructions found.",
       "severity": null,
       "fix": null
     },
@@ -292,21 +292,21 @@
       "n": 25,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented how voice tethering handles an interpreter speaking for themselves.",
+      "claim": "Microsoft has not documented voice tethering's handling of an interpreter also speaking for themselves.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams \"voice tethering\" signer interpreter pairing prerequisites guest own speech SpeakerAttributionMode'; read roadmap and accessibility guide. Neither explains attribution when the interpreter speaks for themselves.",
+      "quote": "Searched: Teams \"voice tethering\" Sign Language Mode admin policy default licensing interpreter guest attribution; \"voice tethering\". Opened roadmap record and https://learn.microsoft.com/microsoftteams/accessibility-guide-admin; no handling of mixed interpreter speech documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0]; summary; Governance controls; Open questions",
+      "where": "controls[0]; summary; Governance controls: first row and closing prose",
       "type": "absence",
-      "claim": "No tenant or meeting-policy admin UI or automation switch is documented for voice tethering or Sign Language Mode.",
+      "claim": "No admin UI or API availability setting for voice tethering or Sign Language Mode is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"voice tethering\" Teams admin enable default license interpreter signer', '\"Sign Language Mode\" Teams admin policy configuration'; searched full settings/policies and Set-CsTeamsMeetingPolicy references for tether and sign language; no matching switch found.",
+      "quote": "Searched: Teams \"Sign Language Mode\" admin settings policy PowerShell; \"voice tethering\". Opened https://learn.microsoft.com/microsoftteams/settings-policies-reference and https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy; neither names such a control.",
       "severity": null,
       "fix": null
     },
@@ -314,65 +314,65 @@
       "n": 27,
       "where": "controls[1].ui; controls[1].note; Governance controls",
       "type": "absence",
-      "claim": "SpeakerAttributionMode is listed as PowerShell-only, with no documented admin UI path.",
+      "claim": "SpeakerAttributionMode is documented as PowerShell-only rather than as an admin UI setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"SpeakerAttributionMode\" \"admin center\"'; read settings/policies reference, including 'PowerShell-only recording & transcription policies', Set-CsTeamsMeetingPolicy and Teams Rooms/Copilot. No admin UI path found.",
+      "quote": "Searched: \"SpeakerAttributionMode\" \"admin center\". Opened https://learn.microsoft.com/microsoftteams/settings-policies-reference, which lists SpeakerAttributionMode under \"PowerShell-only recording & transcription policies\"; no admin UI control found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[1].api; Governance controls: speaker identification API",
+      "where": "controls[1].api; Governance controls: speaker identification row",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -SpeakerAttributionMode Enabled is a documented way to enable speaker attribution.",
+      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsMeetingPolicy -Identity <policy name> -SpeakerAttributionMode Enabled to identify speakers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "-SpeakerAttributionMode\nDetermines if users are identified in transcriptions and if they can change the value of the Automatically identify me in meeting captions and transcripts setting.\nEnabled: Speakers are identified in transcription.",
+      "quote": "[-SpeakerAttributionMode <String>]\nEnabled: Speakers are identified in meeting captions and transcriptions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[1].governs; Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "SpeakerAttributionMode controls identification in transcriptions and whether users can change their identification setting.",
+      "where": "controls[1].note; Governance controls: closing prose",
+      "type": "default",
+      "claim": "SpeakerAttributionMode defaults to EnabledUserOverride.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Determines if users are identified in transcriptions and if they can change the value of the Automatically identify me in meeting captions and transcripts setting.",
+      "quote": "### -SpeakerAttributionMode\nDefault value: | EnabledUserOverride",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[1].note; Governance controls",
-      "type": "default",
-      "claim": "SpeakerAttributionMode defaults to EnabledUserOverride.",
+      "where": "controls[1].note; Governance controls: closing prose",
+      "type": "behaviour",
+      "claim": "EnabledUserOverride identifies speakers by default but lets users choose not to be identified in their Teams profile settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "| SpeakerAttributionMode | EnabledUserOverride | Speakers are identified in transcription. If enabled, users can override this setting and choose not to be identified in their Teams profile settings. |",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "EnabledUserOverride: By default, speakers are identified in meeting captions and transcriptions. Users can override this setting and choose not to be identified in their Teams profile settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[1].note; controls[1].api",
-      "type": "behaviour",
-      "claim": "Enabled is an allowed SpeakerAttributionMode value that identifies speakers in transcription.",
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "DisabledUserOverride leaves speakers unidentified by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Possible values:\nEnabled: Speakers are identified in transcription.",
+      "quote": "DisabledUserOverride: By default, speakers are not identified in meeting captions and transcriptions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[1].note; Governance controls",
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "EnabledUserOverride identifies speakers but lets users choose not to be identified in their Teams profile settings.",
+      "claim": "DisabledUserOverride lets users choose to be identified in their Teams profile settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "EnabledUserOverride: Speakers are identified in transcription. If enabled, users can override this setting and choose not to be identified in their Teams profile settings.",
+      "quote": "DisabledUserOverride: By default, speakers are not identified in meeting captions and transcriptions. Users can override this setting and choose to be identified in their Teams profile settings.",
       "severity": null,
       "fix": null
     },
@@ -380,40 +380,29 @@
       "n": 33,
       "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Disabled prevents speaker identification in transcription.",
+      "claim": "SpeakerAttributionMode Disabled prevents speaker identification in transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Disabled: Speakers are not identified in transcription.",
+      "quote": "Disabled: Speakers are not identified in meeting captions and transcriptions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "DisabledUserOverride leaves speakers unidentified but lets users choose to be identified in their Teams profile settings.",
+      "where": "Risk assessment: Change & support; Governance controls: closing prose; Open questions",
+      "type": "absence",
+      "claim": "How the listed transcription, caption and speaker identification policies interact specifically with voice tethering is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "DisabledUserOverride: Speakers are not identified in transcription. If enabled, users can override this setting and choose to be identified in their Teams profile settings.",
+      "source": null,
+      "quote": "Searched: Teams \"voice tethering\" default automatic setup pairing guest SpeakerAttributionMode. Opened https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy and https://learn.microsoft.com/microsoftteams/meeting-transcription-captions; no interaction stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Change & support; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "How voice tethering interacts with the existing caption, transcription and speaker-identification controls is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"voice tethering\" \"SpeakerAttributionMode\" guests interpreter pairing licensing'; read roadmap, captions, settings/policies, meeting-policy and Teams Rooms/Copilot references. None describes voice tethering interactions with these controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[2].ui; Governance controls: transcription admin UI",
+      "where": "controls[2].ui; Governance controls: transcription row",
       "type": "admin-path",
-      "claim": "The Transcription control is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "claim": "The Teams admin center path Meetings > Meeting policies > policy > Transcription reaches the meeting transcription setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect the policy that you want to edit or create a new one.\nToggle Transcription On or Off.",
@@ -421,32 +410,32 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[2].api; Governance controls: transcription API",
+      "n": 36,
+      "where": "controls[2].api; Governance controls: transcription row",
       "type": "command",
       "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true allows meeting transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To allow specific users in your organization to transcribe, run the following commands:\nSet-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Scope: Prerequisites; Governance controls: closing prose",
+      "type": "applicability",
+      "claim": "The organiser must have the Transcription meeting policy setting on for a meeting to include a transcript.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[2].note; Scope: Prerequisites; Governance guidance",
+      "where": "controls[2].note; Scope: Prerequisites; Governance controls: closing prose",
       "type": "applicability",
-      "claim": "The meeting organizer must have transcription enabled for the meeting to include a transcript.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "For meetings and events to include transcripts, the organizer must have this setting turned on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[2].note; Scope: Prerequisites",
-      "type": "applicability",
-      "claim": "The user starting the transcript must also have transcription enabled.",
+      "claim": "The user starting the transcript must also have the Transcription policy setting on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "The user who starts the recording or transcript must also have this setting turned on.",
@@ -454,19 +443,8 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].scope; Governance controls",
-      "type": "applicability",
-      "claim": "Transcription is both a per-organizer and per-user meeting policy setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Transcription is both a per-organizer and per-user policy setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[2].note; Governance controls",
+      "n": 39,
+      "where": "controls[2].note; Governance controls: transcription row",
       "type": "default",
       "claim": "Transcription is on by default for new meeting policies.",
       "status": "supported",
@@ -476,21 +454,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[3].ui; Governance controls: live captions admin UI",
+      "n": 40,
+      "where": "controls[3].ui; Governance controls: live captions row",
       "type": "admin-path",
-      "claim": "The Live captions control is at Teams admin center > Meetings > Meeting policies > policy > Live captions.",
+      "claim": "The Teams admin center path Meetings > Meeting policies > policy > Live captions reaches the live captions setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect the policy that you want to edit or create a new one.\nFrom the drop-down for Live captions, select Not enabled, but users can enable(default value) or Off.",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect the policy that you want to edit or create a new one.\nFrom the drop-down for Live captions, select Not enabled, but users can enable (default value) or Off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[3].api; Governance controls: live captions API",
+      "n": 41,
+      "where": "controls[3].api; Governance controls: live captions row",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled turns off live captions for users assigned the policy.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled turns off live captions for assigned users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "To turn off live captions for users with this policy, run the following script:\nSet-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled",
@@ -498,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[3].scope; controls[3].governs; Governance controls",
+      "n": 42,
+      "where": "controls[3].scope; Governance controls: live captions row",
       "type": "applicability",
-      "claim": "Live captions availability is controlled by a per-user meeting policy.",
+      "claim": "Live captions availability is governed by a per-user meeting policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "This setting is a per-user policy and applies during a meeting. This setting controls whether the Turn on live captions option is available for the user",
@@ -509,21 +487,21 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[3].note; Governance controls: live captions default",
+      "n": 43,
+      "where": "controls[3].note; Governance controls: live captions row",
       "type": "default",
-      "claim": "Live captions default to Not enabled, but users can enable (DisabledUserOverride).",
+      "claim": "The live captions default is Not enabled, but users can enable, represented by DisabledUserOverride.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "| Not enabled, but users can enable | DisabledUserOverride | This value is the default setting. Live captions are off by default, but users with this assigned policy can turn on live captions during meetings or events. |",
       "severity": "minor",
-      "fix": "Add to Governance controls: 'The captions reference calls this option \"Not enabled, but users can enable\"; the accessibility guide and settings and policies reference instead call it \"Off, but organizers and co-organizers can turn them on\" (https://learn.microsoft.com/microsoftteams/accessibility-guide-admin and https://learn.microsoft.com/microsoftteams/settings-policies-reference). The policy values here follow the captions reference.'"
+      "fix": "Add: 'The captions reference calls this option \"Not enabled, but users can enable\"; the accessibility guide and settings and policies reference call it \"Off, but organizers and co-organizers can turn them on\" (https://learn.microsoft.com/microsoftteams/accessibility-guide-admin and https://learn.microsoft.com/microsoftteams/settings-policies-reference). The policy values here follow the captions reference.'"
     },
     {
-      "n": 46,
-      "where": "Scope: Prerequisites; Governance guidance: Before rollout; controls[3]",
-      "type": "behaviour",
-      "claim": "Users assigned a policy with Live captions set to Off (Disabled) cannot use live captions.",
+      "n": 44,
+      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Users assigned a meeting policy with Live captions set to Off cannot use live captions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "| Off | Disabled | Users with this assigned policy can't use live captions in meetings or events. |",
@@ -531,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 45,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Transcripts are stored together with meeting recordings in OneDrive and SharePoint.",
@@ -542,9 +520,20 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 46,
       "where": "Why it matters",
       "type": "behaviour",
+      "claim": "Meeting participants can view speaker attribution in transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Participants can view the transcript after the meeting along with timestamps and speaker attribution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters",
+      "type": "applicability",
       "claim": "Meeting transcript content can be searched with eDiscovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-search-teams",
@@ -553,9 +542,9 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 48,
       "where": "Why it matters",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "Meeting transcript content can be reviewed with eDiscovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-search-teams",
@@ -564,21 +553,32 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Teams can be licensed as part of qualifying Microsoft 365 offerings.",
+      "n": 49,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft's accessibility guide says sign language interpreters likely do not work for the organisation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "source": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
+      "quote": "Sign language interpreters and CART captioners likely don't work for your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Sign language interpreters can be invited to Teams meetings through guest access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
+      "quote": "Sign language interpreters and CART captioners likely don't work for your organization, but you can invite them to Microsoft Teams meetings by by giving them guest access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Teams can be licensed as a standalone SKU.",
+      "claim": "The included licensing model rests on Teams being licensed through qualifying Microsoft 365 offerings or a standalone Teams SKU.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
@@ -589,7 +589,7 @@
       "n": 52,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Teams service description lists Meetings as available in Teams Business plans.",
+      "claim": "The Teams service description lists Meetings in its Business, Enterprise, GCC and Education plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
@@ -598,86 +598,86 @@
     },
     {
       "n": 53,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Teams service description lists Meetings as available in Teams Enterprise plans.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no licence requirement specific to voice tethering.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "source": null,
+      "quote": "Searched: Teams \"voice tethering\" license price meter; \"voice tethering\". Opened https://learn.microsoft.com/office365/servicedescriptions/teams-service-description and https://learn.microsoft.com/microsoftteams/meeting-transcription-captions; no voice-tethering-specific licence found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Teams service description lists Meetings as available in GCC plans.",
+      "type": "absence",
+      "claim": "Microsoft has published no price specific to voice tethering.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "source": null,
+      "quote": "Searched: Teams \"voice tethering\" license price meter; \"voice tethering\". Opened https://learn.microsoft.com/office365/servicedescriptions/teams-service-description; no voice-tethering-specific price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Teams service description lists Meetings as available in Education plans.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no meter specific to voice tethering.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "source": null,
+      "quote": "Searched: Teams \"voice tethering\" license price meter; \"voice tethering\". Opened https://learn.microsoft.com/office365/servicedescriptions/teams-service-description; no voice-tethering-specific meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included under the product-level Teams entitlement, qualified by the lack of feature-specific licensing documentation.",
+      "where": "Governance controls: closing prose",
+      "type": "behaviour",
+      "claim": "Meeting policies can be assigned to specific users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To specific users: Select your policy, select Manage users > Assign users, enter the names of specific users in the search bar, select Add, and then select Apply.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence requirement specific to voice tethering.",
+      "where": "Governance controls: closing prose",
+      "type": "behaviour",
+      "claim": "Meeting policies can be assigned to groups.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"voice tethering\" \"license\"', 'Teams \"voice tethering\" pricing meter charge license'; read Teams service description, roadmap and accessibility guide. No feature-specific licence requirement found.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To groups: Select the Group policy assignment tab, select Add, enter the group name, select the policy name, and then select Apply.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no price specific to voice tethering.",
+      "where": "Governance controls: closing prose",
+      "type": "behaviour",
+      "claim": "The Global meeting policy applies to users without an existing policy assignment.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams \"voice tethering\" pricing meter charge license'; read Teams service description and roadmap. No voice tethering price found; unrelated Teams Phone and Azure Communication Services results do not describe this feature.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To apply changes to all users in your organization who don't have an existing policy assignment, use the Global policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to voice tethering.",
+      "where": "Scope: Prerequisites",
+      "type": "record",
+      "claim": "The roadmap says voice tethering builds on Sign Language Mode without specifying setup prerequisites.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams \"voice tethering\" pricing meter charge license'; read Teams service description and roadmap. No voice tethering meter found; consumption pricing returned for unrelated calling services is not evidence about this feature.",
+      "source": "roadmap record",
+      "quote": "The voice tethering feature builds on the recent introduction of Sign Language Mode. It ensures that when an interpreter voices for a D/HH signer, captions and transcripts attribute the spoken content to the signer rather than the interpreter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes a change to attribution in captions and transcripts, not a new data source.",
+      "claim": "The roadmap describes an attribution change, not a new data source.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It ensures that when an interpreter voices for a D/HH signer, captions and transcripts attribute the spoken content to the signer rather than the interpreter.",
@@ -688,7 +688,7 @@
       "n": 61,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes attribution changes to Copilot outputs, not actions taken on a participant's behalf.",
+      "claim": "The roadmap describes no action taken on anyone's behalf beyond correcting content attribution.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It also improves downstream meeting intelligence such as Copilot so that notes, summaries, action items, and insights are attributed to the correct participant.",
@@ -697,80 +697,25 @@
     },
     {
       "n": 62,
-      "where": "Scope: Users; rationale: impact",
-      "type": "record",
-      "claim": "The described change concerns D/HH signers, their interpreters and readers of the resulting meeting outputs; other meetings are not described as changing.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "It ensures that when an interpreter voices for a D/HH signer, captions and transcripts attribute the spoken content to the signer rather than the interpreter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance controls",
+      "where": "controls[1].scope and governs; Governance controls: speaker identification row",
       "type": "applicability",
-      "claim": "Meeting policies can be assigned to specific users.",
+      "claim": "The speaker identification control is a meeting policy assignable to users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To specific users: Select your policy, select Manage users > Assign users, enter the names of specific users in the search bar, select Add, and then select Apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Meeting policies can be assigned through groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To groups: Select the Group policy assignment tab, select Add, enter the group name, select the policy name, and then select Apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Global policy applies to users without an existing policy assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To apply changes to all users in your organization who don't have an existing policy assignment, use the Global policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Microsoft's accessibility guide says sign language interpreters likely do not work for the meeting host's organization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
-      "quote": "Sign language interpreters and CART captioners likely don't work for your organization",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Sign language interpreters can be invited to Teams meetings through guest access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
-      "quote": "Sign language interpreters and CART captioners likely don't work for your organization, but you can invite them to Microsoft Teams meetings by by giving them guest access.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies that can be assigned to particular users to control Teams features related to meetings.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T06:08:51.703Z",
+    "at": "2026-12-13T06:09:54.159Z",
     "summary": {
       "links": 8,
-      "unreachable": 6,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -781,28 +726,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
@@ -811,8 +756,8 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/edisc-search-teams",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -821,61 +766,53 @@
         "side": "api",
         "governs": "Whether speakers are identified in transcription, and whether users can change it",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether users can transcribe meetings",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Transcription"
         ],
-        "missing": [
-          "Meetings",
-          "Meeting policies",
-          "Transcription"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether users can transcribe meetings",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Whether live captions are available in meetings",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Live captions"
         ],
-        "missing": [
-          "Meetings",
-          "Meeting policies",
-          "Live captions"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether live captions are available in meetings",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -901,6 +838,12 @@
     },
     {
       "date": "2026-12-01",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

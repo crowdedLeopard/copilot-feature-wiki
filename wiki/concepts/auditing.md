@@ -2,11 +2,11 @@
 kind: "concept"
 title: "Microsoft Purview Audit: what the unified audit log records, how long it keeps it and what it costs"
 slug: "auditing"
-summary: "Microsoft Purview Audit records user, admin and Copilot activity in one searchable log. Administrators use it to confirm logging is on, set retention, search records and see what Copilot or an agent touched."
+summary: "Microsoft Purview Audit records user, admin, Copilot and agent activity in one searchable log. Administrators use it to confirm logging is on, set how long records are kept, search them and see which resources Copilot or an agent touched."
 created: "2026-11-18"
-updated: "2026-11-18"
-version: 3
-tags: ["auditing","purview","retention","dataverse","agents","powershell","admin-controls"]
+updated: "2026-12-13"
+version: 4
+tags: ["auditing","purview","retention","m365-copilot","agents","dataverse","pay-as-you-go","powershell","microsoft-graph"]
 covers: []
 sources:
   - title: "Learn about auditing solutions in Microsoft Purview"
@@ -33,24 +33,21 @@ sources:
   - title: "Enable Microsoft Purview pay-as-you-go features for new customers"
     url: "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement"
     kind: "learn"
-  - title: "Manage Dataverse auditing"
-    url: "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing"
-    kind: "learn"
-  - title: "Configure auditing"
-    url: "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure"
-    kind: "learn"
   - title: "Search-UnifiedAuditLog"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog"
     kind: "learn"
   - title: "Create auditLogQuery"
     url: "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries"
     kind: "learn"
-  - title: "Configure data policies for agents"
-    url: "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention"
+  - title: "Manage Dataverse auditing"
+    url: "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing"
     kind: "learn"
-related: ["microsoft-power-platform-governance-and-administration-security-and-compliance-prevent-sen","m365-backup-activity-logs","data-policies","agent-identity"]
+  - title: "Configure auditing"
+    url: "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure"
+    kind: "learn"
+related: ["agent-identity","data-policies","role-groups","retention","microsoft-teams-external-bot-detection-and-activity-reports-in-admin-center"]
 controls:
-  - governs: "Whether the unified audit log records activity for the organisation"
+  - governs: "Whether the unified audit log records user and admin activity for the organisation"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
@@ -60,7 +57,7 @@ controls:
       kind: "powershell"
       call: "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true"
       docs: "https://learn.microsoft.com/purview/audit-log-enable-disable"
-    note: "Exchange Online PowerShell. The portal banner appears only when auditing is off; turning it off is documented in PowerShell. Needs the Audit Logs role in Exchange Online."
+    note: "Exchange Online PowerShell; $false turns auditing off, which is documented in PowerShell only. The portal banner shows only while auditing is off. Needs the Audit Logs role in Exchange Online."
   - governs: "Searching and exporting audit records"
     scope: "tenant"
     ui:
@@ -69,9 +66,9 @@ controls:
       docs: "https://learn.microsoft.com/purview/audit-search"
     api:
       kind: "powershell"
-      call: "Search-UnifiedAuditLog -StartDate <start> -EndDate <end> -UserIds <users> -Operations <operations> -ResultSize <n>"
+      call: "Search-UnifiedAuditLog -StartDate <start date> -EndDate <end date> -RecordType <record type> -Operations <operations>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog"
-    note: "Needs the Audit Logs or View-Only Audit Logs role. A restricted admin sees only logs within their administrative units."
+    note: "Needs the Audit Logs or View-Only Audit Logs role. A restricted admin sees only user-generated logs within their administrative units."
   - governs: "Programmatic audit search through Microsoft Graph"
     scope: "tenant"
     ui:
@@ -82,7 +79,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/security/auditLog/queries"
       docs: "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries"
-    note: "Needs an AuditLogsQuery permission, for example AuditLogsQuery.Read.All."
+    note: "Creates an audit log query. Least privileged permission AuditLogsQuery-Entra.Read.All; AuditLogsQuery.Read.All covers more."
   - governs: "How long audit records are retained (Audit (Premium) retention policies)"
     scope: "tenant"
     ui:
@@ -91,10 +88,10 @@ controls:
       docs: "https://learn.microsoft.com/purview/audit-log-retention-policies"
     api:
       kind: "powershell"
-      call: "New-UnifiedAuditLogRetentionPolicy -Name \"<name>\" -RecordTypes <record type> -RetentionDuration <duration> -Priority <priority>"
+      call: "New-UnifiedAuditLogRetentionPolicy -Name <name> -RecordTypes <record types> -RetentionDuration <duration> -Priority <priority>"
       docs: "https://learn.microsoft.com/purview/audit-log-retention-policies"
-    note: "Security & Compliance PowerShell. Needs the Organization Configuration role. Up to 50 policies; the default policy cannot be modified."
-  - governs: "Inspecting Dataverse environment audit settings and retention"
+    note: "Security & Compliance PowerShell. Needs the Organization Configuration role. Up to 50 policies; the default policy can't be modified."
+  - governs: "Whether Dataverse auditing is on for an environment, and its retention"
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
@@ -102,11 +99,11 @@ controls:
       docs: "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing"
     api:
       kind: "rest"
-      call: "GET [Organization URI]/api/data/v9.2/organizations?$select=auditsettings,isauditenabled,auditretentionperiodv2,isuseraccessauditenabled,useraccessauditinginterval"
+      call: "PATCH [Organization URI]/api/data/v9.2/organizations([Organization ID])"
       docs: "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure"
-    note: "Changing these settings needs System Administrator or System Customizer; anyone can view the configuration. Table and column auditing are set separately. Dataverse logs consume log storage capacity. The REST call is read-only."
+    note: "Dataverse Web API: the request body sets organization columns such as isauditenabled and auditretentionperiodv2. Needs System Administrator or System Customizer. Table and column auditing are set separately."
 confidence: "medium"
-dependents: 12
+dependents: 165
 changes:
   - date: "2026-11-18"
     note: "New concept page on Microsoft Purview Audit, with Dataverse auditing as the second sense of the tag."
@@ -122,55 +119,77 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 108 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 110 statements confirmed"
+  - date: "2026-12-13"
+    note: "Re-checked against Microsoft Learn: the Dataverse row now gives the Web API call that changes audit settings, and the page adds Copilot record properties, pay-as-you-go enablement, cmdlet result limits and which workloads the one-year default covers."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 134 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-11-25"
-  version: 3
+  status: "verified-with-gaps"
+  date: "2026-12-13"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 110
-  unconfirmed: 0
+  claims: 134
+  confirmed: 133
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
-  hash: "5b176bde3a39634b0f9dc241502a38b7"
+  hash: "24a73f4f161b1ff997219a01cd8c3816"
 ---
 
 ## What it is
 
-Microsoft Purview Audit records the operations that users and admins perform across Microsoft 365 services in one searchable store, the unified audit log. Each audited activity produces an audit record. Administrators search the records in the Microsoft Purview portal, with the Search-UnifiedAuditLog cmdlet in Exchange Online PowerShell, or through Microsoft Graph.
+Microsoft Purview Audit records the operations that users and admins perform across Microsoft services in one store, the unified audit log, so that authorised people can search it. Each audited activity produces an audit record.
 
-There are two tiers. **Audit (Standard)** is on by default for organisations with the appropriate subscription and keeps records for 180 days. **Audit (Premium)** adds audit log retention policies, retention of up to one year (up to 10 years with an add-on licence), intelligent insights and higher Office 365 Management Activity API bandwidth.
+Records are reached through the Audit search tool in the Microsoft Purview portal, the Search-UnifiedAuditLog cmdlet in Exchange Online PowerShell and the Audit Search Graph API. To download audit data programmatically, for example into a SIEM, Microsoft points to the Office 365 Management Activity API.
 
-**Copilot and agent records.** Microsoft documents that interactions with Copilot, Cowork and AI applications are logged automatically as part of Audit (Standard). A record names the user, the time and the host app, lists the resources Copilot accessed, and carries agent properties such as AgentId, AgentName and AgentVersion. Admin changes to Copilot settings, plug-ins, promptbooks and workspaces are logged too.
+### Two tiers
 
-**Dataverse auditing is a different log.** It records changes to records, and user access, inside one Dataverse environment. Dataverse stores it, and it consumes log storage capacity. It is configured per environment, table and column. User access logging and Read logs can be sent to Purview for production environments only; the option to turn on activity logging is visible only when the minimum Microsoft Office licensing requirements are met. See [Power Platform: Dataverse audit events sent to Purview](/features/microsoft-power-platform-governance-and-administration-security-and-compliance-prevent-sen/).
+| | Audit (Standard) | Audit (Premium) |
+| --- | --- | --- |
+| Retention | 180 days | Up to one year; up to 10 years with an add-on |
+| Audit log retention policies | No | Yes |
+| Intelligent insights | No | Yes |
+| Office 365 Management Activity API | Baseline bandwidth | About twice the bandwidth |
+
+### Copilot and agent records
+
+Interactions with Copilot, Cowork and AI applications are logged automatically as part of Audit (Standard); once auditing is on, nothing else needs configuring. A record says which user interacted, when and where, and its AccessedResources property lists the files, emails and other resources Copilot accessed. AgentId, AgentName and AgentVersion identify the agent involved. Admin activity on Copilot settings, plugins, promptbooks and workspaces is logged too. For whose permissions an agent uses, see [Agent identity](/concepts/agent-identity/).
+
+### Dataverse auditing is a separate log
+
+Dataverse auditing logs changes to records, and user access, in an environment with a Dataverse database. Dataverse stores these logs, which consume log storage capacity. User access and activity logging is sent to Purview for production environments only.
 
 ## Why it matters
 
-Audit is where an administrator answers who did what, when and to which resource, including what a Copilot or agent interaction accessed. How long the answer is available depends on the licence of the person who performed the activity, so the same event can be searchable for 180 days or for a year.
+Audit is where an organisation answers who did what, when and to which item, including which files a Copilot or agent interaction read. Whether that answer exists depends on two things: whether audit ingestion is on, and the licence held by the person who acted, which sets how long the record is kept.
 
-Microsoft says auditing is not enabled by default for Small and Medium Business licences (Business Basic, Standard and Premium) or for unmanaged tenants on enterprise trials. If auditing is turned off, Purview searches and Search-UnifiedAuditLog return no results, and the Office 365 Management Activity API and Microsoft Sentinel cannot be used to access the data.
+Microsoft states that auditing isn't enabled by default for Microsoft 365 Business Basic, Business Standard and Business Premium, or for unmanaged tenants on free trials of enterprise licences. With auditing off, audit searches in Purview and Search-UnifiedAuditLog return no results, and the Office 365 Management Activity API and Microsoft Sentinel can't be used to access the audit data. A tenant that has not checked may find the gap only when an investigation needs the records.
 
 ## Cost and licensing
 
-Licensing for Audit (Standard) and Audit (Premium) needs the appropriate organisation subscription plus the per-user licensing required to log and retain records; Microsoft lists the plans on its subscription requirements page.
+Microsoft lists the Office 365 and Microsoft 365 subscriptions that support unified audit logging on its subscription requirements page (aka.ms/M365EnterprisePlans). Retention then follows the licence of the user who performs the activity:
 
-- **One year retention:** the user who performs the activity needs an Office 365 E5 or Microsoft 365 E5 licence, or a Microsoft Purview Suite or E5 eDiscovery and Audit add-on licence.
-- **10-year retention:** a per-user 10-Year Audit Log Retention add-on on top of that.
-- **Non-Microsoft AI applications:** audit logs for user interactions are billed pay-as-you-go, by the number of audit records processed, and retained for 180 days. This needs an Azure subscription linked to Purview. Microsoft's Copilot audit page states that Microsoft applications, including Security Copilot, Copilot in Fabric and Copilot Studio custom applications, are included in Audit (Standard); its Get started page lists some of the same products under pay-as-you-go. See Open questions. No per-record rate appears on the Copilot audit page.
-- **Dataverse auditing:** audit logs consume Dataverse log storage capacity.
+- **180 days**: users with any other (non-E5) Office 365 or Microsoft 365 licence, and guest users.
+- **Up to one year**: users with Office 365 E5 or Microsoft 365 E5, or a Microsoft Purview Suite (formerly Microsoft 365 E5 Compliance) or E5 eDiscovery and Audit add-on licence.
+- **10 years**: those users also need the per-user 10-Year Audit Log Retention add-on licence.
+
+**Pay-as-you-go for non-Microsoft AI applications.** Audit logs for interactions with non-Microsoft AI applications are not included in the enterprise subscription. They use Purview pay-as-you-go billing, are retained for 180 days and are turned on by enabling pay-as-you-go features. The Copilot audit page charges by audit records ingested; the billing models page names the unit as audit records processed. Billing is Azure based, with an Azure bill at the end of the month, so the tenant must be associated with an active Azure subscription. Microsoft applications, including Security Copilot, Copilot in Microsoft Fabric and custom applications built with Copilot Studio and Microsoft Foundry, are included in Audit (Standard). The audit pages give no per-record rate; the billing models page links to Microsoft's Purview pricing page.
+
+**Dataverse auditing** consumes Dataverse log storage capacity.
 
 ## Risks and limits
 
-- **Logging can be off without anyone noticing.** SMB and trial tenants must turn it on; verify with Get-AdminAuditLogConfig in Exchange Online PowerShell, because the same cmdlet in Security & Compliance PowerShell always shows False.
-- **Retention follows the user's licence.** Records for non-E5 and guest users are kept for 180 days. A 10-year policy is not retroactive.
-- **Non-user actors get a fixed year.** Records generated by service principals, system events and application activities are kept for one year, not configurable, and custom retention policies do not apply to them.
-- **Records are not instant.** Core services typically appear 60 to 90 minutes after an event, Microsoft commits to no time, and broad searches in large tenants can take up to 48 hours.
-- **Search has ceilings.** A search covers at most 180 days; each admin can run up to 10 search jobs at once, with a limit of one unfiltered search job; export is capped at 50,000 rows for Standard and 1,000,000 for Premium.
-- **Admin units narrow what an admin sees.** A restricted admin can only search user-generated logs within their units; unrestricted admins see logs from non-user and system accounts.
-- **Dataverse auditing has gaps.** It does not audit retrieve or export operations, table or column definition changes, or authentication; Read logs cover retrieval and export.
-- **Dataverse retention is stamped at write time.** Changing the period does not change existing records. The same admin guide also says the Security page auditing option can apply retention to existing logs, while the developer configuration reference marks ApplyRetentionToExistingLogs as ignored; Microsoft documentation is inconsistent on this point.
+- **Checking in the wrong shell gives a false alarm.** In Security & Compliance PowerShell the UnifiedAuditLogIngestionEnabled property is always False; check in Exchange Online PowerShell.
+- **E5 does not lengthen every record.** The default one-year policy covers Exchange Online, SharePoint, OneDrive and Microsoft Entra records only. Records for all other activities, Copilot interactions among them, are kept 180 days unless a custom policy covers them.
+- **A custom policy can shorten retention.** Custom policies take priority over the default, so a policy shorter than one year for Exchange mailbox activity shortens how long those records are kept.
+- **Retention is fixed when a record is written.** Licence or policy changes don't update items already committed, and a 10-year policy is not retroactive.
+- **Non-user records get one year.** Records from service principal actions, system events and application activities are kept for a fixed year that isn't configurable; custom policies don't apply to them.
+- **Records are not immediate.** Core services typically appear 60 to 90 minutes after an event, Microsoft doesn't commit to a time, and broadly scoped search jobs in large tenants may take up to 48 hours.
+- **Search has ceilings.** A search covers at most 180 days; each user can run 10 search jobs at once, one of them unfiltered; export stops at 50,000 rows for Audit (Standard) and 1,000,000 for Audit (Premium). Search-UnifiedAuditLog returns at most 5,000 results per ResultSize call and 50,000 by paging with ReturnLargeSet.
+- **Administrative units narrow what an admin sees.** A restricted admin can only search and export user-generated logs within their units.
+- **Dataverse auditing misses reads.** It doesn't support retrieve or export operations, table or column definition changes, or authentication; activity logging covers retrieve and export.
+- **Dataverse retention is stamped on each record.** Changing the period in environment settings doesn't change existing records. The admin guide says the Security page auditing option can apply retention to existing logs, while the developer reference marks ApplyRetentionToExistingLogs as ignored.
 
 ## Governance controls
 
@@ -179,27 +198,41 @@ Licensing for Audit (Standard) and Audit (Premium) needs the appropriate organis
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the unified audit log records activity for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Exchange Online PowerShell. The portal banner appears only when auditing is off; turning it off is documented in PowerShell. Needs the Audit Logs role in Exchange Online.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Start recording user and admin activity <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true</code> <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Searching and exporting audit records</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Audit Logs or View-Only Audit Logs role. A restricted admin sees only logs within their administrative units.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;start&gt; -EndDate &lt;end&gt; -UserIds &lt;users&gt; -Operations &lt;operations&gt; -ResultSize &lt;n&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Programmatic audit search through Microsoft Graph</strong><br><small>Tenant</small><br><small class="controls__note">Needs an AuditLogsQuery permission, for example AuditLogsQuery.Read.All.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/security/auditLog/queries</code> <a href="https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>How long audit records are retained (Audit (Premium) retention policies)</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell. Needs the Organization Configuration role. Up to 50 policies; the default policy cannot be modified.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Create audit retention policy <a href="https://learn.microsoft.com/purview/audit-log-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-UnifiedAuditLogRetentionPolicy -Name &quot;&lt;name&gt;&quot; -RecordTypes &lt;record type&gt; -RetentionDuration &lt;duration&gt; -Priority &lt;priority&gt;</code> <a href="https://learn.microsoft.com/purview/audit-log-retention-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Inspecting Dataverse environment audit settings and retention</strong><br><small>Environment</small><br><small class="controls__note">Changing these settings needs System Administrator or System Customizer; anyone can view the configuration. Table and column auditing are set separately. Dataverse logs consume log storage capacity. The REST call is read-only.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Compliance › Auditing › environment › Set up auditing › Turn on auditing <a href="https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>GET [Organization URI]/api/data/v9.2/organizations?$select=auditsettings,isauditenabled,auditretentionperiodv2,isuseraccessauditenabled,useraccessauditinginterval</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the unified audit log records user and admin activity for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Exchange Online PowerShell; $false turns auditing off, which is documented in PowerShell only. The portal banner shows only while auditing is off. Needs the Audit Logs role in Exchange Online.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Start recording user and admin activity <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true</code> <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Searching and exporting audit records</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Audit Logs or View-Only Audit Logs role. A restricted admin sees only user-generated logs within their administrative units.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;start date&gt; -EndDate &lt;end date&gt; -RecordType &lt;record type&gt; -Operations &lt;operations&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Programmatic audit search through Microsoft Graph</strong><br><small>Tenant</small><br><small class="controls__note">Creates an audit log query. Least privileged permission AuditLogsQuery-Entra.Read.All; AuditLogsQuery.Read.All covers more.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/security/auditLog/queries</code> <a href="https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>How long audit records are retained (Audit (Premium) retention policies)</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell. Needs the Organization Configuration role. Up to 50 policies; the default policy can't be modified.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Create audit retention policy <a href="https://learn.microsoft.com/purview/audit-log-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-UnifiedAuditLogRetentionPolicy -Name &lt;name&gt; -RecordTypes &lt;record types&gt; -RetentionDuration &lt;duration&gt; -Priority &lt;priority&gt;</code> <a href="https://learn.microsoft.com/purview/audit-log-retention-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Dataverse auditing is on for an environment, and its retention</strong><br><small>Environment</small><br><small class="controls__note">Dataverse Web API: the request body sets organization columns such as isauditenabled and auditretentionperiodv2. Needs System Administrator or System Customizer. Table and column auditing are set separately.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Compliance › Auditing › environment › Set up auditing › Turn on auditing <a href="https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH [Organization URI]/api/data/v9.2/organizations([Organization ID])</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-**Roles.** Searching needs the Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal, held by the Audit Reader and Audit Manager role groups by default. The cmdlets need the same roles in the Exchange admin center. Turning auditing on or off needs the Audit Logs role in Exchange Online. Creating retention policies needs the Organization Configuration role. Changing Dataverse auditing needs System Administrator, System Customizer or equivalent.
+**Roles.** Searching or exporting needs the View-Only Audit Logs or Audit Logs role in the Microsoft Purview portal, which the Audit Reader and Audit Manager role groups hold by default; the cmdlets need the same roles in the Exchange admin center. See [Microsoft Purview role groups](/concepts/role-groups/). Turning auditing on or off needs the Audit Logs role in Exchange Online, held by default by the Compliance Management and Organization Management role groups. Retention policies need the Organization Configuration role. Changing Dataverse audit settings needs System Administrator or System Customizer; anyone can view them.
 
-**How they interact.** A custom retention policy overrides the default policy; a lower priority number wins. These controls decide what is recorded, kept and searchable. They do not restrict the activity being recorded; for that, see [Data policies](/concepts/data-policies/). The documented pay-as-you-go enablement flow is a separate Purview billing step and is marked preview: see Enable Microsoft Purview pay-as-you-go features.
+**How they interact.** Policy priority runs from 1 (highest) to 10000, and any custom policy beats the default. The default policy is not shown on the dashboard or returned by Get-UnifiedAuditLogRetentionPolicy. Changes to the auditing status are themselves audited.
+
+**Pay-as-you-go.** Only a Global Administrator can enable it, by associating the tenant with an Azure subscription and resource group in the Microsoft Purview portal (also reachable from Settings > Account details); Microsoft marks this enablement flow as preview.
+
+**What they do not do.** These controls decide what is recorded, kept and searchable. They do not restrict the activity itself; for agents, see [Data policies](/concepts/data-policies/).
 
 ## What to check
 
-- Run Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled in Exchange Online PowerShell and confirm True.
-- Compare the licences of your users with the retention you need; list audit retention policies with Get-UnifiedAuditLogRetentionPolicy and review their priorities.
-- Search for a recent Copilot interaction and confirm the record shows the agent and resources you expect.
-- Review each production Dataverse environment under Security > Compliance > Auditing and its retention setting.
+- Run Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled in Exchange Online PowerShell and confirm it returns True.
+- Search for the Set-AdminAuditLogConfig operation to see who last changed the auditing status.
+- Compare your users' licences with the retention your investigations need, and list custom policies and their priorities with Get-UnifiedAuditLogRetentionPolicy.
+- Search a recent CopilotInteraction record and confirm AccessedResources and AgentName show what you expect.
+- Review each production Dataverse environment under Security > Compliance > Auditing, and its retention period.
 
 ## Open questions
 
-- Which Copilot Studio and Security Copilot interactions need pay-as-you-go: the Copilot audit page says they are included in Audit (Standard), while Get started lists them under non-Microsoft 365 AI data.
-- What is the per-record rate for pay-as-you-go audit? The Copilot audit page names the unit but states no rate.
-- What is the default Dataverse audit retention? The Power Platform admin guide says Forever; the developer reference for the organization table says 30 days.
+- What is the default Dataverse audit retention? The admin guide gives Forever; the developer reference for the organization table gives 30 days.
+- Does the Security page option really apply a new Dataverse retention period to existing logs, given that ApplyRetentionToExistingLogs is documented as ignored?
+- What does pay-as-you-go audit for non-Microsoft AI applications cost per record, and are records ingested and records processed the same count?
+
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Governance controls: What they do not do / behaviour: These auditing controls do not restrict the activity itself. | Found: Searched: Microsoft Purview auditing controls record retain search do not restrict activity auditing. Read audit-solutions-overview, audit-search, audit-log-enable-disable, audit-log-retention-policies and manage-dataverse-auditing; no explicit statement of this nonrestriction was found. | Fix: Remove 'They do not restrict the activity itself'; retain the supported description that the controls decide what is recorded, kept and searchable and the link to Data policies.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[4].ui / admin-path: Dataverse auditing and retention are configured at Security > Compliance > Auditing > environment > Set up auditing > Turn on auditing. | Found: Select Set up auditing. In the Auditing pane, select Turn on auditing. ... Review and update the Event log retention by selecting the dropdown menu. | Fix: For the row's retention setting, extend the path to 'Security > Compliance > Auditing > environment > Set up auditing > Turn on auditing > Event log retention'; the existing path reaches the correct pane but stops before the retention selector. | Source: https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing
+- [supported, minor] Cost and licensing: Pay-as-you-go / licensing: Microsoft applications, including Security Copilot, Copilot in Fabric and custom applications built with Copilot Studio and Microsoft Foundry, are included in Audit (Standard). | Found: All Microsoft applications, including Microsoft Copilots like Microsoft Security Copilot, Copilot in Microsoft Fabric, and custom applications built using Microsoft Copilot Studio and Microsoft Foundry are included in Audit Standard. | Fix: Add: 'Microsoft documentation disagrees: the Copilot audit page includes Microsoft applications in Audit Standard without pay-as-you-go, while the getting-started page says auditing non-Microsoft 365 AI data requires pay-as-you-go and includes Fabric, Security Copilot and Copilot Studio (https://learn.microsoft.com/purview/audit-get-started). Confirm the applicable billing treatment before relying on the exemption.' Both pages are already cited. | Source: https://learn.microsoft.com/purview/audit-copilot
+-->

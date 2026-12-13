@@ -111,15 +111,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-13"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 58
+  claims: 66
+  confirmed: 64
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -218,10 +220,10 @@ cost: Variable. The Customer Intent Agent page lists a pay-as-you-go plan as a p
 impact: Low. Representatives in the experience profiles an administrator selects see the actions; other users and customers do not.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: row 1; Governance guidance: At rollout / admin-path: The printed Copilot Service admin center path reaches Actions on the page used to select experience profiles. | Found: Select Productivity in Support experience. ... Select Manage for Intent-based suggestions. ... In the Turn on intent-based suggestions section ... Actions ... In Enable in experience profiles, select Select experience profiles. | Fix: Extend controls[0].ui.path and the rendered row 1 path to 'Support experience > Productivity > Intent-based suggestions > Manage > Turn on intent-based suggestions > Actions > Enable in experience profiles > Select experience profiles'. The existing path correctly reaches Actions but stops before the profile-selection control documented at https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks readers to check controls absent from the controls table. | Found: Before rollout: Confirm ... Ask a question ... Check ... pay-as-you-go ... custom security roles ... data movement rules. Governance controls: The controls table does not cover the prerequisite, billing, security-role and data-movement checks in the governance checklist. | Fix: The Before rollout checks for Intent or knowledge management, Ask a question, pay-as-you-go billing, custom-role privileges and cross-region data movement have no corresponding controls-table rows. Remove those unmatched checklist bullets and the sentence 'The controls table does not cover the prerequisite, billing, security-role and data-movement checks in the governance checklist.' Keep the documented facts in Scope, Cost and licensing, and Risk assessment; do not add control rows as part of this correction.
-- [unsupported, minor] rationale: impact / behaviour: Other users and customers do not see the actions. | Found: Searched: '"next best actions" "customers" "experience profiles"'; read configure-copilot-features, enable-intent-for-service-reps, use-intent-suggestions, create-agent-experience-profile and the next-action tool. None states this blanket exclusion. | Fix: Remove '; other users and customers do not' from the impact rationale. Retain 'Representatives in the experience profiles an administrator selects see the actions.'
+- [supported, minor] controls[0].ui; Governance controls: row 1; Governance guidance: At rollout / admin-path: Copilot Service admin center > Support experience > Productivity > Intent-based suggestions > Manage > Turn on intent-based suggestions > Actions reaches the next-best-action control. | Found: Select Productivity in Support experience. ... Select Manage for Intent-based suggestions. ... In the Turn on intent-based suggestions section ... Actions ... In Enable in experience profiles, select Select experience profiles. | Fix: Replace controls[0].ui.path and the rendered row 1 path with 'Support experience > Productivity > Intent-based suggestions > Manage > Turn on intent-based suggestions > Actions > Enable in experience profiles > Select experience profiles'. The existing path reaches Actions but stops before profile selection, which the same row also governs, as documented at https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps
+- [unsupported, minor] rationale: impact / behaviour: Other users and customers do not see the actions. | Found: Searched: "next best actions" "customers" "experience profiles" access. Read configure-copilot-features, enable-intent-for-service-reps, use-intent-suggestions, create-agent-experience-profile, setup guidance and the updated next-action tool; none states this blanket exclusion. | Fix: Replace the impact rationale with 'Low. Representatives in the experience profiles an administrator selects see the actions.' Remove the unsupported exclusion of other users and customers.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks readers to check controls that have no corresponding controls-table row. | Found: Before rollout: Confirm ... Ask a question ... Check ... pay-as-you-go ... custom security roles ... data movement rules. Governance controls: The controls table does not cover the prerequisite, billing, security-role and data-movement checks in the governance checklist. | Fix: Remove the four Before rollout checklist bullets checking Intent or knowledge management and Ask a question, pay-as-you-go billing, custom-role privileges, and cross-region data movement; these controls have no table rows. Remove 'The controls table does not cover the prerequisite, billing, security-role and data-movement checks in the governance checklist.' Retain the verified facts in Scope, Cost and licensing and Risk assessment; do not add control rows.
 -->

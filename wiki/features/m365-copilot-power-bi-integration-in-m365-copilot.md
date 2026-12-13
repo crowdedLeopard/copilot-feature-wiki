@@ -49,11 +49,11 @@ sources:
   - title: "copilotPolicySetting resource type"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting"
     kind: "learn"
+  - title: "Copilot and Agent tenant settings"
+    url: "https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot"
+    kind: "learn"
   - title: "Whether Fabric shares Power BI report metadata with Microsoft 365 for Copilot search and attachment (REST API)"
     url: "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting"
-    kind: "learn"
-  - title: "Whether Power BI data can be processed outside the Fabric tenant's geography (Microsoft Fabric)"
-    url: "https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot"
     kind: "learn"
   - title: "Whether read-only users can use Copilot, including Microsoft 365 Copilot Chat, on a semantic model (Power BI service)"
     url: "https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models"
@@ -79,12 +79,12 @@ controls:
       kind: "rest"
       call: "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update"
       docs: "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting"
-    note: "Fabric administrator. On by default when Fabric and Microsoft 365 tenants share a geography. The request body sets enabled."
+    note: "Fabric administrator. On by default when Fabric and Microsoft 365 tenants share a geography. If geographies do not align, or in a sovereign cloud, sharing also needs the second, cross-geography toggle. The request body sets enabled."
   - governs: "Whether Power BI data can be processed outside the Fabric tenant's geography"
     scope: "tenant"
     ui:
       surface: "Microsoft Fabric"
-      path: "OneLake catalog > Govern > Configurations > Tenant settings > Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance"
+      path: "OneLake catalog > Govern > Configurations > Tenant settings > Copilot and AI > Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance"
       docs: "https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot"
     api:
       kind: "rest"
@@ -101,7 +101,7 @@ controls:
     note: "Set per semantic model by its owner or a user with Write permission. Enabled by default; not inherited by models built on another model."
 confidence: "high"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-13"
 roadmapModified: "2026-09-01T23:00:02"
 changes:
   - date: "2026-11-30"
@@ -114,19 +114,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 96 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected availability: Power BI data answering in Copilot Chat is generally available. Metadata sharing needs a second cross-geography toggle when geographies differ and in sovereign clouds. Row 3 path now includes Copilot and AI."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 94
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "f8e9848aa041e7db6819b1e77b9e81e9"
+  claims: 98
+  confirmed: 98
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "bb4aca33bb1f37cd89e1f439fca5e442"
 ---
 
 ## What's changing
@@ -135,7 +139,7 @@ Microsoft 365 Copilot can answer questions from Power BI reports and semantic mo
 
 Copilot uses the user's existing permissions, including row-level security (RLS) and object-level security (OLS), so two users can get different answers to the same question. Answers reflect the last refresh of the semantic model, not real-time data. Paginated reports, dashboards and top-level apps are not supported, and a semantic model is used directly only when the user pastes its URL ([Fabric IQ in Microsoft 365 Copilot Chat](https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview)).
 
-The roadmap item is Rolling out, with a preview target of June CY2026 and a general availability target of August CY2026. Microsoft's pages do not agree on status: the Fabric IQ page calls data answering in Microsoft 365 Copilot Chat generally available, while the Fabric page on sharing metadata with Microsoft 365 still labels asking Microsoft 365 Copilot about Power BI data "[Frontier only]" and says access requires Microsoft 365 admin approval. Both the admin page and the Fabric IQ page describe the Microsoft 365 setting as enabled by default.
+The roadmap item is Rolling out, with a preview target of June CY2026 and a general availability target of August CY2026. The Fabric IQ page calls Power BI data answering in Microsoft 365 Copilot Chat generally available. The metadata-sharing page says access requires Microsoft 365 admin approval; both the Microsoft 365 admin page and the Fabric IQ page describe the Microsoft 365 setting as enabled by default.
 
 ## Why it matters
 
@@ -147,7 +151,7 @@ Because the Microsoft 365 setting is on by default and the roadmap item is rolli
 
 **Data exposure**
 - Copilot runs a DAX query against the semantic model with the signed-in user's permissions, and RLS and OLS apply. Over-broad workspace roles or sharing now surface as chat answers; **Fabric data in Microsoft Copilot** (row 1) decides which users get the feature at all.
-- With **Share Fabric data with your Microsoft 365 services** on (row 2), Fabric sends Microsoft 365 report names, descriptions, who has access, page names, chart titles and column or measure names for search and the attachment menu. Turning it off stops that discovery, but users can still paste report links or name reports.
+- With **Share Fabric data with your Microsoft 365 services** on (row 2), Fabric sends Microsoft 365 report names, descriptions, who has access, page names, chart titles and column or measure names for search and the attachment menu. If Fabric and Microsoft 365 tenant geographies do not align, sharing also requires a Fabric admin to enable the second, cross-geography sharing toggle. Sovereign cloud customers require that second-toggle consent even when geographies align. Turning it off stops that discovery, but users can still paste report links or name reports.
 - Microsoft states that query data from Microsoft Copilot is shared with Fabric, which operates separately from Microsoft Copilot under the Fabric Product Terms.
 - Copilot honours sensitivity labels on Power BI reports and semantic models: the conversation takes the most restrictive label, and content created from it, such as an exported spreadsheet, inherits that label. A DLP policy that stops Copilot processing a label also stops it using Power BI content with that label.
 
@@ -198,8 +202,8 @@ Because the Microsoft 365 setting is on by default and the roadmap item is rolli
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users can use Power BI and Fabric data in Microsoft 365 Copilot</strong><br><small>Tenant</small><br><small class="controls__note">Options are No users, All users or Specific groups. Enabled by default.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › Fabric data in Microsoft Copilot › Step 1 <a href="https://learn.microsoft.com/copilot/manage/copilot-powerbi-copilot-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Fabric shares Power BI report metadata with Microsoft 365 for Copilot search and attachment</strong><br><small>Tenant</small><br><small class="controls__note">Fabric administrator. On by default when Fabric and Microsoft 365 tenants share a geography. The request body sets enabled.</small></td><td data-label="Admin UI"><strong>Microsoft Fabric</strong><br>OneLake catalog › Govern › Configurations › Tenant settings › Share Fabric data with your Microsoft 365 services <a href="https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update</code> <a href="https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Power BI data can be processed outside the Fabric tenant's geography</strong><br><small>Tenant</small><br><small class="controls__note">Fabric administrator. Needed only for Fabric tenants outside the United States or European Union. The request body sets enabled.</small></td><td data-label="Admin UI"><strong>Microsoft Fabric</strong><br>OneLake catalog › Govern › Configurations › Tenant settings › Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance <a href="https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update</code> <a href="https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Fabric shares Power BI report metadata with Microsoft 365 for Copilot search and attachment</strong><br><small>Tenant</small><br><small class="controls__note">Fabric administrator. On by default when Fabric and Microsoft 365 tenants share a geography. If geographies do not align, or in a sovereign cloud, sharing also needs the second, cross-geography toggle. The request body sets enabled.</small></td><td data-label="Admin UI"><strong>Microsoft Fabric</strong><br>OneLake catalog › Govern › Configurations › Tenant settings › Share Fabric data with your Microsoft 365 services <a href="https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update</code> <a href="https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Power BI data can be processed outside the Fabric tenant's geography</strong><br><small>Tenant</small><br><small class="controls__note">Fabric administrator. Needed only for Fabric tenants outside the United States or European Union. The request body sets enabled.</small></td><td data-label="Admin UI"><strong>Microsoft Fabric</strong><br>OneLake catalog › Govern › Configurations › Tenant settings › Copilot and AI › Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance <a href="https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update</code> <a href="https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether read-only users can use Copilot, including Microsoft 365 Copilot Chat, on a semantic model</strong><br><small class="controls__note">Set per semantic model by its owner or a user with Write permission. Enabled by default; not inherited by models built on another model.</small></td><td data-label="Admin UI"><strong>Power BI service</strong><br>semantic model › Settings › Explore and AI access › Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports <a href="https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -212,7 +216,6 @@ Microsoft's pages name the Microsoft 365 setting three ways: **Fabric data in Mi
 
 ## Open questions
 
-- Is the feature generally available to every tenant, or still "[Frontier only]" with Microsoft 365 admin approval as the Fabric metadata page says? Watch that page and Message center.
 - Does the Microsoft Graph Copilot policy settings API gain an identifier for **Fabric data in Microsoft Copilot**? Watch the copilotPolicySetting supported settings list.
 - Does the feature work in GCC, GCC High and DoD, given that it needs Azure OpenAI processing in the United States or European Union and broad Fabric regional support? Watch the Fabric IQ page.
 - How do Copilot answers from Power BI appear in Microsoft Purview Audit, and do they identify the report or semantic model queried? Watch the Copilot auditing documentation.
@@ -221,13 +224,4 @@ Microsoft's pages name the Microsoft 365 setting three ways: **Fabric data in Mi
 risk: Medium. On by default, but Copilot queries Power BI with each user's own permissions, row-level security and sensitivity labels, so exposure follows how well Power BI access is already set.
 cost: Medium. Needs a Microsoft 365 Copilot Premium licence, and each question runs a query that consumes the hosting Premium or Fabric capacity as interactive usage.
 impact: Medium. Microsoft 365 Copilot licence holders who can open Power BI reports notice it, along with the owners of busy semantic models and capacities.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing: third paragraph; Open questions: first bullet / availability: The Fabric metadata-sharing page still labels Power BI questions in Microsoft 365 Copilot Frontier-only, leaving a documented availability disagreement. | Found: Searched: Power BI Microsoft 365 Copilot Chat Frontier only availability. Read Share data with your Microsoft 365 services and Fabric IQ in Microsoft 365 Copilot Chat: the former no longer says Frontier-only; the latter explicitly says generally available. | Fix: Replace the final two sentences of What's changing with "The Fabric IQ page calls Power BI data answering in Microsoft 365 Copilot Chat generally available. The metadata-sharing page says access requires Microsoft 365 admin approval; both the Microsoft 365 admin page and the Fabric IQ page describe the Microsoft 365 setting as enabled by default." Remove the first Open questions bullet about a Frontier-only restriction. Keep the separately attributed roadmap status and target dates.
-- [contradicted, blocker] Risk assessment: Data exposure, second bullet; controls[1].note; Governance controls: row 2 / applicability: Having Share Fabric data with your Microsoft 365 services on is sufficient for Fabric to send report metadata to Microsoft 365 across the briefing's stated cloud scope. | Found: For sovereign cloud customers, cross-geography consent is always required. Fabric doesn't share data through this setting unless a Fabric admin explicitly enables the second toggle, even when the tenant geographies align. | Fix: Qualify the metadata-sharing sentence and controls[1].note, including the rendered row, with: "If Fabric and Microsoft 365 tenant geographies do not align, sharing also requires a Fabric admin to enable the second, cross-geography sharing toggle. Sovereign cloud customers require that second-toggle consent even when geographies align." The same source states that enabling the main toggle alone is insufficient for mismatched geographies. This is metadata-sharing consent, not row 3's separate Copilot processing consent; do not change row 3 or add a control row. | Source: https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: row 3 / admin-path: The cross-geography Azure OpenAI processing setting is reached through Microsoft Fabric > OneLake catalog > Govern > Configurations > Tenant settings. | Found: Copilot in Fabric and Agent settings are controlled by the Copilot and AI tenant settings group. ... Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance | Fix: Set controls[2].ui.path and the corresponding table path to "OneLake catalog > Govern > Configurations > Tenant settings > Copilot and AI > Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance". The entry route is documented at https://learn.microsoft.com/fabric/admin/about-tenant-settings and the group and setting at https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot; both are already cited. | Source: https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot
 -->

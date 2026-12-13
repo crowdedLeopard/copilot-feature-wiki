@@ -103,18 +103,20 @@ changes:
     note: "Corrected the Copilot meeting-policy note (Off is a default organisers can change, not a block), narrowed the export-gate sentence in Why it matters, and removed an unbacked label or template step from the checklist."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
+  claims: 54
   confirmed: 52
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "5ab69d2078db2673800f85db715f9cc7"
 ---
 
@@ -217,11 +219,13 @@ cost: Low. Copilot in Teams meetings already needs the add-on Microsoft Copilot 
 impact: Medium. Copilot-licensed meeting participants on Teams desktop and Mac see the new option on qualifying responses; people without the licence and admins see nothing new.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Enforcing the copy restriction / licensing: Tenants without Teams Premium can let organisers use the copy restriction. | Found: | Feature | Teams | Teams Premium | | Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts | | [checkmark] | | Fix: Replace 'Tenants without Teams Premium can let organisers use the restriction but cannot enforce it with a label or template.' with 'Microsoft lists the organiser copy restriction itself as a Teams Premium feature.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams. The overview at https://learn.microsoft.com/microsoftteams/enhanced-teams-experience also explicitly lists this restriction among features requiring Teams Premium. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled sets the organizer's default Copilot option to Off. | Found: To set the organizer's default Copilot option to Off and allow them to change it, use the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled | Fix: Add to this row's note: 'The Teams guidance documents Disabled; the cmdlet reference currently lists only Enabled and EnabledWithTranscript under possible Copilot values.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy for that discrepancy. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The exported Word and Excel documents can be further edited and shared for collaboration. | Found: Edit Copilot's responses in Word or Excel Copilot in Teams for meetings can help your team get started on important documents that can be exported to Word or Excel for further collaboration. | Fix: Add https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1 to sources for the documented export and collaboration behavior. | Source: https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1
-- [supported, minor] What's changing / absence: Microsoft Learn does not yet describe this export option, so the briefing attributes its behavior to the roadmap. | Found: Searched: 'Copilot Teams edit in' and 'Teams meetings Word Excel edit 481352'; read Manage Teams meeting transcription and Manage chat for sensitive Teams meetings. The export option is described on Microsoft Support, not those Learn pages. | Fix: Replace the second sentence of What's changing with: 'Microsoft Support documents opening qualifying responses in Word or Excel; the roadmap additionally describes sensitivity-label inheritance.' Cite https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1.
-- [unsupported, minor] rationale: impact / behaviour: Administrators see nothing new from this feature. | Found: Searched: 'Teams Copilot meeting responses export Word Excel sign-in permissions autonomous automatic user select admin experience'; opened Manage Teams meeting transcription, Manage chat for sensitive Teams meetings and the Teams Copilot support page; no unchanged-admin-UX statement. | Fix: Remove 'and admins' from the rationale's final clause, leaving 'people without the licence see nothing new'.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; controls[2]; rationale: cost / licensing: The Teams Copilot page lists an add-on Microsoft Copilot licence as a prerequisite for intended users. | Found: An add-on Microsoft Copilot license for intended users. | Fix: After quoting the Teams prerequisite, add: 'The general Copilot licensing page also says Microsoft Copilot is available with Microsoft 365 E7.' Cite https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing, which states 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on'. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
+- [supported, minor] controls[1].api; Governance controls / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled sets the organiser's default Copilot option to Off. | Found: To set the organizer's default Copilot option to Off and allow them to change it, use the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled | Fix: Add to controls[1].note: 'The Teams guidance documents Disabled; the cmdlet reference currently lists only Enabled and EnabledWithTranscript under possible Copilot values.' The discrepant reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Exported responses can be further edited and shared as Word or Excel documents for collaboration. | Found: Edit Copilot's responses in Word or Excel Copilot in Teams for meetings can help your team get started on important documents that can be exported to Word or Excel for further collaboration. | Fix: Add https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1 to sources for export and collaboration behaviour. | Source: https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1
+- [unsupported, minor] rationale: impact / behaviour: Administrators see nothing new from this feature. | Found: Searched: 'Copilot Teams meetings export Word Excel sign in permissions user action'. Read Teams Copilot, sensitive-meeting chat, Set-CsTeamsMeetingPolicy and meeting Support pages; none states the admin experience is unchanged. | Fix: Remove 'and admins' from the impact rationale's final clause, leaving 'people without the licence see nothing new'.
 -->

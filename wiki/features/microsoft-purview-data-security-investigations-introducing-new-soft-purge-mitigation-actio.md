@@ -115,15 +115,17 @@ changes:
     note: "New briefing: soft purge in Data Security Investigations, with purge permissions, deleted item retention, audit and compute-unit billing."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -227,8 +229,8 @@ cost: Variable. Microsoft says you pay for the processing needed to purge throug
 impact: Low. Investigators and Data Security Investigations administrators use it; mailbox owners notice only when an investigator purges items from their mailbox.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout, final bullet / consistency: The checklist tells readers to delete investigations as a storage-spend control, but no controls-table row covers investigation deletion. | Found: delete closed investigations to stop storage charges. Controls cover purge permissions, availability, method choice, mailbox retention, audit search and the Usage dashboard; none covers deleting investigations. | Fix: Replace the final After rollout bullet with 'Review compute-unit and storage use on the DSI Usage dashboard.' Keep the documented explanation of deletion and storage charges in Cost and licensing; do not add a control row.
+- [contradicted, minor] Governance guidance: After rollout, final bullet; Governance controls / consistency: The checklist recommends deleting investigations as a storage-spend control without a corresponding controls-table row. | Found: delete closed investigations to stop storage charges. The table covers purge rights, purge availability, purge method, mailbox retention, audit search and the Usage dashboard, but not investigation deletion. | Fix: Replace the final After rollout bullet with 'Review compute-unit and storage use on the DSI Usage dashboard.' Keep the documented deletion and storage-charge explanation in Cost and licensing; do not add a control row.
 -->

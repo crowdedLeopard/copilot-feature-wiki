@@ -112,18 +112,20 @@ changes:
     note: "Corrected licensing to the subscriptions Microsoft's Excel FAQ lists for Copilot in Excel, reworded the Plan Mode switch note, and removed an unsupported claim that Plan Mode reaches no new data."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 56
-  confirmed: 56
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "b0b881dffeb74062ac0dc13a3c1a6c10"
 ---
 
@@ -210,4 +212,12 @@ Microsoft Learn documents no setting that turns Plan Mode on or off separately f
 risk: Low. Plan Mode adds a review step before Copilot edits a workbook; the existing Copilot in Excel controls (connected experiences policy, sensitivity labels) still decide what Copilot can work on.
 cost: Low. The only cost the sources show is communication and support time.
 impact: Low. Noticed by Copilot in Excel users who choose to have Copilot plan a task before it edits; administrators have no Plan Mode setting to change.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure; controls[1].governs; Governance guidance; rationale: risk / applicability: The label setting excludes labelled workbooks from Copilot in Office apps without qualifying its protection by Excel client or version. | Found: For capabilities available for those files in that scenario, refer to the Web column. For example, "Prevent some connected experiences that analyze content" isn't available in that scenario because that capability isn't available for the web. | Fix: Add this qualification to the label guidance in Data exposure, the Before rollout label bullet, controls[1].note and its rendered table, and the risk rationale: 'This protection depends on supported Office client versions and is not available in Excel for the web.' Add https://learn.microsoft.com/purview/sensitivity-labels-versions to sources. Retain the command and the Teams/Copilot Chat exception. | Source: https://learn.microsoft.com/purview/sensitivity-labels-versions
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls: paragraph after table / behaviour: The Graph Copilot policy settings API accepts a fixed list of setting identifiers, none for Excel or Plan Mode. | Found: This API is currently in preview. The following setting identifiers are supported at launch. Only these values are accepted as the {id} path parameter. Requesting an unsupported identifier returns a 404 Not Found error. | Fix: Replace the API clause with 'the preview Microsoft Graph Copilot policy settings API currently accepts a fixed list of setting identifiers, none of them for Excel or Plan Mode.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting
 -->

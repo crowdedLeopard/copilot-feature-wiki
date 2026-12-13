@@ -64,7 +64,7 @@ controls:
     note: "Microsoft Learn documents no admin setting for the presenter display mode at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-30"
+updated: "2026-12-13"
 roadmapModified: "2026-09-01T23:00:02"
 changes:
   - date: "2026-11-29"
@@ -77,19 +77,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 56 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected two unsupported statements: the claim that the change does not touch data, identity or spend, and the claim that nothing acts on its own, now give what MC1462473 states."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 52
-  unconfirmed: 4
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "b51f164651b84a7c49d54f2b4bddae4b"
+  attempts: 0
+  hash: "291c0e0cc2c56af390877f75d0c617b5"
 ---
 
 ## What's changing
@@ -102,7 +106,7 @@ The roadmap item is **Rolling out**, with a target of September CY2026, for Gene
 
 ## Why it matters
 
-This is a presenter-side appearance change with an accessibility angle: high contrast and light modes give presenters with visual needs, or in bright rooms, a view that suits them. It does not touch data, identity or spend. The practical effect for a service owner is support load: presenters who notice a different-looking PowerPoint Live view may ask the helpdesk whether attendees see the same thing, and Microsoft's notice says they do not.
+This is a presenter-side appearance change with an accessibility angle: high contrast and light modes give presenters with visual needs, or in bright rooms, a view that suits them. Microsoft's notice says the change does not alter presentation content or attendee viewing experiences. The practical effect for a service owner is support load: presenters who notice a different-looking PowerPoint Live view may ask the helpdesk whether attendees see the same thing, and Microsoft's notice says they do not.
 
 If nobody acts, the option arrives for presenters on Desktop, Mac and Web as the rollout completes. Microsoft recommends informing users who regularly present in Teams meetings; that is the whole of the work.
 
@@ -115,7 +119,7 @@ If nobody acts, the option arrives for presenters on Desktop, Mac and Web as the
 - No change: the mode is a presenter's display choice, and Microsoft describes no new permission, sign-in or sharing behaviour.
 
 **Autonomy & actions**
-- No change: nothing acts on its own.
+- Microsoft's notice describes presenters selecting a display mode and identifies no autonomous actions.
 
 **Change & support**
 - Presenters may see PowerPoint Live in a different mode from the one they are used to. The roadmap says the choice follows "preferences and system settings", but Microsoft has not described whether the mode is picked up automatically from the presenter's theme, so expect some "why does my presenter view look different" questions.
@@ -175,13 +179,4 @@ The **PowerPoint Live** meeting policy setting decides whether a user can presen
 risk: Low. Microsoft's notice MC1462473 says the change does not alter presentation content or attendee viewing experiences; it changes only how the presenter's view looks.
 cost: Low. The only cost shown is the time to tell presenters; the Teams service description lists PowerPoint sharing in every Teams plan, and no licence specific to the display modes is published.
 impact: Low. Only presenters who share slides with PowerPoint Live notice the new display mode choice; attendees' view is unchanged, according to Microsoft's notice.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The change does not touch data. | Found: Searched: "PowerPoint Live" light mode data permissions identity autonomous actions no charge. Opened PowerPoint Live support, content sharing and sensitive presentation guidance; MC1462473 states unchanged presentation content, not that no data is touched. | Fix: Replace 'It does not touch data, identity or spend.' with 'Microsoft's notice says the change does not alter presentation content or attendee viewing experiences.'
-- [unsupported, major] Why it matters / behaviour: The change does not touch identity. | Found: Searched: "PowerPoint Live" light mode data permissions identity autonomous actions no charge. Opened PowerPoint Live support, content sharing and sensitive presentation guidance; no passage states that the new display modes do not touch identity. | Fix: Replace 'It does not touch data, identity or spend.' with 'Microsoft's notice says the change does not alter presentation content or attendee viewing experiences.'
-- [unsupported, blocker] Why it matters / cost: The change does not affect spend. | Found: Searched: Teams PowerPoint Live light mode licensing price meter; "PowerPoint Live" light mode data permissions identity autonomous actions no charge. Opened Teams service description and Teams Premium licensing; no passage states that the display-mode change cannot affect spend. | Fix: Replace 'It does not touch data, identity or spend.' with 'Microsoft's notice says the change does not alter presentation content or attendee viewing experiences.' Retain the narrower statement in Cost and licensing that Microsoft documents no meter for this feature.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own as part of the change. | Found: Searched: "PowerPoint Live" light mode data permissions identity autonomous actions no charge. Opened PowerPoint Live support, content sharing and sensitive presentation guidance; MC1462473 describes presenter selections but does not state the categorical absence of autonomous actions. | Fix: Replace 'No change: nothing acts on its own.' with 'Microsoft's notice describes presenters selecting a display mode and identifies no autonomous actions.'
 -->

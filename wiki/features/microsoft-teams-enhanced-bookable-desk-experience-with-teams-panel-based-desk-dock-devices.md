@@ -126,15 +126,17 @@ changes:
     note: "Corrected: a desk whose dock device already uses a Shared Space licence needs no extra Single Space licence, so the budgeting step and that open question were fixed; the Teams Premium transition sentence now follows Microsoft Places licensing."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-13"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -244,8 +246,8 @@ cost: Medium. Each desk hub needs its own Teams Shared Space licence, an add-on 
 impact: Low. Only people who sit at desks fitted with a Teams desk hub, and the facilities and Teams device admins who deploy them, notice the change.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Price / admin-path: Purchase Shared Space through Microsoft 365 admin center > Billing > Purchase services > View products > Collaboration and communication > Microsoft Teams Shared Space > Details. | Found: go to Billing > Purchase services. Find the Purchase from Microsoft section, and select View products. Select the Collaboration and communication filter. In the product list, find Microsoft Teams Shared Space, and select Details. | Fix: Replace the purchase path with 'Microsoft 365 admin center > Billing > Purchase services > Purchase from Microsoft > View products > Collaboration and communication > Microsoft Teams Shared Space > Details' to include the documented section heading. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
+- [supported, minor] Cost and licensing: Price / admin-path: Purchase through Microsoft 365 admin center > Billing > Purchase services > View products > Collaboration and communication > Microsoft Teams Shared Space > Details. | Found: go to Billing > Purchase services. 2. Find the Purchase from Microsoft section, and select View products. 3. Select the Collaboration and communication filter. 4. In the product list, find Microsoft Teams Shared Space, and select Details. | Fix: Replace the purchase path with 'Microsoft 365 admin center > Billing > Purchase services > Purchase from Microsoft > View products > Collaboration and communication > Microsoft Teams Shared Space > Details' to include the documented section heading. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
 -->

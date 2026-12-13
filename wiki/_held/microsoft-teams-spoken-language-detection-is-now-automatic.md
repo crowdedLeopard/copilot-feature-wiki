@@ -91,18 +91,20 @@ changes:
     note: "Corrected the Scope section: the listed licence prerequisites are now labelled as those for simultaneous interpretation, since consecutive interpretation reaches participants without a Microsoft Copilot licence."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
+  claims: 64
   confirmed: 62
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "01619039a16be156bfd61c1b6536f4c5"
 ---
 
@@ -195,4 +197,15 @@ No row in the table changes how Teams detects the spoken language. The Interpret
 risk: Low. The change alters how the spoken language is chosen, not what Teams captures or where transcripts are stored; the main exposure is inaccurate text where detection misjudges a language.
 cost: Low. The roadmap item names no licence or charge for the change; the cost is communication and help-desk time. Interpreter keeps its Microsoft Copilot licence requirement.
 impact: Medium. People who hold meetings with Interpreter or multilingual speech recognition lose the manual spoken language choice; other meetings are not named in the roadmap item.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] title; summary; Why it matters; Risk assessment; Governance guidance; rationale: impact / behaviour: Users lose manual spoken language selection and cannot correct detection by choosing their language. | Found: To turn off auto detection for live captions or transcription: ... In the Your spoken language dropdown menu, change your selection from Auto-detect to your preferred language. | Fix: Replace the title with 'Microsoft Teams: automatic spoken language detection for captions and transcripts'. Replace unqualified statements that manual selection disappears, including the support checklist and impact rationale, with: 'Microsoft Support documents a participant override: in the Transcript pane select Language settings, or next to captions select Open caption settings > Language settings, then change Your spoken language from Auto-detect to a preferred language.' Cite https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d. Remove the assertion that a detection error leaves speakers no manual correction. | Source: https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d
+- [contradicted, blocker] Open questions: multilingual speech recognition organiser licence / absence: Microsoft has not said which licence an organiser needs to enable multilingual speech recognition. | Found: Ensure the meeting organizer has either a Microsoft Copilot or Teams Premium license. Turn on multilingual speech recognition in your meeting options so all participants can individually select their spoken languages and translation settings | Fix: Replace the multilingual speech recognition cost bullet with: 'Microsoft Support names Microsoft Copilot or Teams Premium for the meeting organiser to enable multilingual speech recognition.' Cite https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d. Narrow the open question to 'Can administrators turn multilingual speech recognition off by policy?' | Source: https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; controls[0].note; Governance guidance / record: The roadmap item states that manual spoken language selection will no longer be available. | Found: Manual spoken language selection will no longer be available. | Fix: Keep this explicitly attributed to the roadmap, but add: 'Current Microsoft Support guidance differs: participants can replace Auto-detect with a preferred language in captions or transcript language settings.' Cite https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d.
+- [supported, minor] Cost and licensing: Live translated captions and transcription / licensing: The captions admin page requires the meeting organiser to have Teams Premium for live translated captions. | Found: The meeting or event organizer must have a Teams Premium license for attendees to use live translated captions. | Fix: Replace the licensing bullet with: 'The transcription and captions admin page names Teams Premium for organiser-enabled live translated captions and transcription. Microsoft Support also documents Microsoft Copilot as an alternative and access for individually licensed participants.' Cite https://support.microsoft.com/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260 alongside the existing admin page. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
+- [supported, minor] Cost and licensing: Live translated captions and transcription / licensing: The captions admin page requires the meeting organiser to have Teams Premium for live translated transcription. | Found: The meeting or event organizer must have a Teams Premium license for attendees to use live translated transcription. | Fix: Use the replacement licensing bullet that reports both pages: 'The transcription and captions admin page names Teams Premium for organiser-enabled live translated captions and transcription. Microsoft Support also documents Microsoft Copilot as an alternative and access for individually licensed participants.' Cite https://support.microsoft.com/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
 -->

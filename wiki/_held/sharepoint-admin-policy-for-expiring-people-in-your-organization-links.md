@@ -110,18 +110,20 @@ changes:
     note: "Corrected the summary, scope and impact rationale so they no longer say users notice the policy only after an administrator sets it, since Microsoft has not stated its initial state; added the Management Shell source."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 68
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "8416d902106441d3dcf44a5b7b2f0a38"
 ---
 
@@ -229,4 +231,13 @@ The site override replaces both the tenant maximum and the recommended value on 
 risk: Low. This is a new control that narrows internal sharing. Microsoft has not stated its default, so rated on today's behaviour: organisation links work only for signed-in members of the directory, and nothing new is exposed.
 cost: Low. Users need a licence that includes SharePoint; no licence or meter specific to this policy is published. The cost is admin time to script the settings and help-desk calls when links expire.
 impact: Low. Microsoft has not stated that anything changes on arrival. With the initial policy state not stated, this rating assumes today's behaviour continues.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; What's changing; Why it matters; Scope; Risk assessment / applicability: The policy limits the lifetime of People in your organization sharing links without distinguishing additional links from the hero link. | Found: These expiration policies apply only to additional sharing links listed under Other links. They don't apply to the hero link. | Fix: Qualify the policy's scope wherever described: 'The expiration policy applies only to additional People in your organization sharing links listed under Other links; it does not apply to the hero link.' Cite https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization. | Source: https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization
+- [contradicted, blocker] What's changing; summary; Risk assessment: Change & support; Governance controls / absence: Microsoft Learn has no article describing the feature and documents it only as PowerShell parameters. | Found: Administrators can configure expiration policies for People in your organization sharing links in SharePoint and OneDrive. When administrators enable an expiration policy, new links get an expiration date and stop working after that date. | Fix: Replace the no-article and only-parameters statements with 'Microsoft Learn now describes organisation-link expiration in How shareable links work in OneDrive and SharePoint in Microsoft 365; configuration is documented through SharePoint Online PowerShell parameters.' Retain the independently confirmed absence of an admin centre setting. Cite https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization. | Source: https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions: existing links; Governance guidance: After rollout / absence: Microsoft has not stated what setting or shortening an organisation-link maximum does to existing links. | Found: when someone accesses an existing link after the policy takes effect, SharePoint or OneDrive evaluates the link against the configured expiration limit using its original creation date. | Fix: Replace the absence statement and existing-link open question with 'Enabling the policy does not automatically modify existing organisation links. When an existing link is accessed after the policy takes effect, SharePoint or OneDrive evaluates its age from its original creation date against the configured limit; links exceeding that age are treated as expired.' Cite https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization. Keep pilot testing as advice, not as an undocumented mechanism. | Source: https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization
+- [contradicted, blocker] Open questions: hero link / absence: Whether the organisation-link maximum applies to the hero link or only to Other links remains undocumented. | Found: These expiration policies apply only to additional sharing links listed under Other links. They don't apply to the hero link. | Fix: Remove the hero-link open question and replace it in the scope description with 'The expiration policy applies only to additional sharing links listed under Other links, not to the hero link.' Cite https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization. | Source: https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization
 -->

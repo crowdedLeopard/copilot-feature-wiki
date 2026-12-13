@@ -59,18 +59,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
-  unconfirmed: 0
+  claims: 51
+  confirmed: 50
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "a58f7857f03e7bff581266fcc90ddccb"
 ---
 
@@ -157,4 +159,10 @@ The policy is deprecated from version 158 and, from that version, has no effect 
 risk: Low. From Edge 158 the browser no longer installs the Safe Hosting extension and removes automatically installed copies, whatever the policy says, so the exposure left is on devices still below version 158.
 cost: Low. Microsoft publishes no licence or meter for the extension; the cost the sources show is admin time to retire the deprecated EdgeSafeHostingExtensionEnabled policy setting.
 impact: Low. Edge installed it in the background for supported Microsoft services, and Microsoft says those services no longer depend on it; administrators who track extensions are the ones who notice.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Why it matters / applicability: Between Edge 145 and 157, EdgeSafeHostingExtensionEnabled was the only documented way to stop automatic Safe Hosting installation. | Found: Searched: "EdgeSafeHostingExtensionEnabled" "only"; "Safe Hosting" "ExtensionSettings" block component extension; "Microsoft Edge" "component extensions" "block". Read the policy and general extension-policy excerpts; none establishes exclusivity for Safe Hosting. | Fix: Replace 'the only documented way to stop that was the EdgeSafeHostingExtensionEnabled policy' with 'the EdgeSafeHostingExtensionEnabled policy controlled that automatic installation', as documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgesafehostingextensionenabled.
 -->

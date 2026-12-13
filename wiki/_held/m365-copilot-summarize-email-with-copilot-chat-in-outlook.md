@@ -127,18 +127,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 88
+  confirmed: 87
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "7301f70a9a97889c55dfe7f7fa8543b9"
 ---
 
@@ -243,9 +245,11 @@ cost: Low. Copilot Chat (Basic) is included with eligible Microsoft 365 licences
 impact: High. It reaches every Outlook user who has Copilot Chat pinned without a Microsoft 365 Copilot licence, and pinning is the default setting.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Cost and licensing: Indirect costs; controls[4] / applicability: Administrators can configure sensitivity-label DLP for Copilot Chat email summaries without a stated E5 tenant-licensing prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: ... Content contains > Sensitivity labels | Fix: Qualify the sensitivity-label DLP recommendation and controls[4].note with: 'Your tenant must have an E5 licence to configure Content contains > Sensitivity labels for this Copilot policy location.' In Cost and licensing, replace the generic DLP licensing referral with that sentence and the cited Purview URL. Do not change the included licensing model for email summaries themselves. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout; rendered controls table / admin-path: Tenant pinning is configured in Microsoft 365 admin center at Copilot > Settings > Pin Microsoft Copilot Chat. | Found: Sign in to the Microsoft 365 admin center. ... Go to Copilot > Settings. ... Select Pin Microsoft Copilot Chat. | Fix: Keep the cited route and add: 'Configure Microsoft Copilot settings also documents Copilot > Settings > User access > Pin Copilot Chat.' Cite https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-user-access for that alternative route. | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
-- [supported, minor] controls[4].ui; rendered controls table / admin-path: The Copilot DLP location is reached through Purview > Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the supported path and add to controls[4].note: 'The UI path ends at the policy location; configure the rule using Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content.' These labels are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; rendered controls table / admin-path: Tenant pinning is configured at Microsoft 365 admin center > Copilot > Settings > Pin Microsoft Copilot Chat. | Found: Sign in to the Microsoft 365 admin center. ... Go to Copilot > Settings. ... Select Pin Microsoft Copilot Chat. | Fix: Keep the cited route and add: 'Configure Microsoft Copilot settings also lists Copilot > Settings > User access > Pin Copilot Chat; location can vary by tenant and rollout.' Cite https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-user-access. | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
+- [supported, minor] controls[4].ui; rendered controls table / admin-path: The DLP policy location is reached through Purview > Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the supported path, but explicitly identify its early endpoint in controls[4].note: 'The UI path ends at policy location selection. Add a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' Retain the email-date and PowerShell qualifications. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->
