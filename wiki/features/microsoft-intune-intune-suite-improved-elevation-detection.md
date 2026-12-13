@@ -104,15 +104,17 @@ changes:
     note: "Corrected: the default elevation response is now described as applying to unmatched files a user requests through Run with elevated access; removed policy-creation Graph calls from three controls; licensing now notes EPM in Microsoft 365 E5 from July 2026."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "verified-with-gaps"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -208,4 +210,11 @@ EPM settings are set through policies assigned to groups. The elevation settings
 risk: Medium. Wider detection could change which actions are allowed or denied; Microsoft has not stated its arrival behaviour, so this assessment assumes today's behaviour continues. Review the existing default response and rules before rollout.
 cost: Medium. Where EPM is not already included in the tenant's licence, it must be licensed as an Intune add-on capability; Microsoft has published no separate licence for this improvement.
 impact: Medium. Standard users on Windows devices that have an EPM elevation settings policy, and the service desk that handles their elevation requests, are the people who would notice.
+-->
+
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls / admin-path: The printed Intune admin-center path reaches Default elevation response through Windows elevation settings policy. | Found: Endpoint security > Endpoint Privilege Management > select the Policies tab > and then select Create Policy. Set the Platform to Windows, Profile to Windows elevation settings policy, and then select Create. | Fix: Keep the printed path. Add to controls[0].note: 'The cited Azure Dev Box guide uses different labels: Windows 10 and later > Elevation settings policy, and expands Privilege management elevation client settings on Configuration settings; this row follows the EPM settings guide.' | Source: https://learn.microsoft.com/intune/epm/manage-elevation-settings
+- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed Intune admin-center path reaches Elevation type through the rules-policy wizard and Rule properties. | Found: To configure a rule, select Edit instance to open its Rule properties page ... Elevation conditions ... Elevation type | Fix: Replace controls[1].ui.path and its rendered counterpart with 'Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation rules policy > Create > Basics > Configuration settings > Edit instance > Rule properties > Elevation conditions > Elevation type'. | Source: https://learn.microsoft.com/intune/epm/create-elevation-rules
 -->

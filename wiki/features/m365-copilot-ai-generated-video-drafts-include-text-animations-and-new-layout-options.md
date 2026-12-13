@@ -70,7 +70,7 @@ controls:
     note: "Beta API. The request body sets periodLimit or perUserLimit. Users who hit the limit lose access until credits reset on the first of the month."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-13"
 roadmapModified: "2026-09-08T22:57:21"
 changes:
   - date: "2026-11-30"
@@ -83,19 +83,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 70 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-13"
+    note: "Corrected: removed the unsupported statement that the change does not affect spend, and dropped the after-rollout step on reviewing consumption, which had no control row."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 68
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "92d8aa6324c2b14752e2899ab4c8d77b"
+  claims: 78
+  confirmed: 78
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "002a0cd33070ec077317a566bd51cfba"
 ---
 
 ## What's changing
@@ -108,7 +112,7 @@ The roadmap record lists the item as Launched, with a target of May CY2026, in G
 
 ## Why it matters
 
-For most tenants this is a change to what users see, not to data, identity or spend. Going by the roadmap wording, users who can already create videos with Copilot get the new layouts and text animations in their drafts without an administrator doing anything. Teams that check generated videos against a house style before publishing should expect drafts to look different from the ones they are used to.
+The roadmap describes a change to the appearance of generated video drafts. Going by the roadmap wording, users who can already create videos with Copilot get the new layouts and text animations in their drafts without an administrator doing anything. Teams that check generated videos against a house style before publishing should expect drafts to look different from the ones they are used to.
 
 The point for a service owner is the service around the change. Microsoft Learn lists Clipchamp: Copilot video creation among the services managed by usage-based billing in Copilot Credits, so the spending policies that cover it decide who can use it and how much they can spend. Microsoft has not stated whether the new layouts and animations change how many credits a draft uses.
 
@@ -155,7 +159,6 @@ The point for a service owner is the service around the change. Microsoft Learn 
 - Ask communications or brand owners to review a few new drafts against the house video style before videos are published.
 
 ### After rollout
-- Review credit use for the Clipchamp service on the Cost Management Consumption tab, by service and by user.
 - Adjust the services or limits in each spending policy if video creation use grows.
 
 ## Governance controls
@@ -188,12 +191,4 @@ Both rows govern the Clipchamp video creation service as a whole through Copilot
 risk: Low. The roadmap describes a change to how generated drafts look; Microsoft documents no new data source, permission or action for it.
 cost: Variable. Microsoft Learn lists Clipchamp: Copilot video creation among services billed in Copilot Credits; no credit rate for it, or for the new layouts, is given on that page.
 impact: Low. Only people who create videos with Copilot in Clipchamp notice, and they see differently styled drafts.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: first paragraph / cost: For most tenants the new layouts and animations do not change spend. | Found: Searched: Clipchamp Copilot "text animations" "layouts" pricing credits; Clipchamp Copilot video creation pricing new layouts animations Copilot Credits Guide. Read roadmap, billing overview and video-creation help; none establishes unchanged spend or credit use for these changes. | Fix: Replace 'For most tenants this is a change to what users see, not to data, identity or spend.' with 'The roadmap describes a change to the appearance of generated video drafts.' Keep the later statement that Microsoft has not stated whether the new layouts and animations change how many credits a draft uses.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist's consumption-monitoring control is represented in the controls table. | Found: Checklist: 'Review credit use for the Clipchamp service on the Cost Management Consumption tab, by service and by user.' Table: 'Whether a spending policy's users can consume Copilot Credits' and 'Monthly spending limit for a policy and per user'. | Fix: Remove the After rollout bullet 'Review credit use for the Clipchamp service on the Cost Management Consumption tab, by service and by user.' It has no matching controls-table row; do not add a row in this correction.
 -->

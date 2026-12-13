@@ -49,6 +49,9 @@ sources:
   - title: "Microsoft Edge - Policies"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies"
     kind: "learn"
+  - title: "Set-DlpComplianceRule"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule?view=exchange-ps"
+    kind: "learn"
 videos: []
 related: ["microsoft-purview-data-loss-prevention-for-m365-copilot-to-safeguard-prompts","microsoft-purview-data-loss-prevention-expanded-inline-protection-for-unmanaged-apps-in-ed","microsoft-purview-inline-data-security-controls-dlp-for-more-unmanaged-genai-apps-in-edge","microsoft-purview-inline-data-security-controls-dlp-for-file-uploads-to-unmanaged-genai-ap","endpoint-dlp"]
 controls:
@@ -71,11 +74,14 @@ controls:
       surface: "Microsoft Purview portal"
       path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitive information types"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
-    api: null
-    note: "Set the rule action to Restrict Copilot from processing content > Processing prompts. Blocking SITs in prompts is in preview and rolling out."
+    api:
+      kind: "powershell"
+      call: "Set-DlpComplianceRule -Identity <rule> -RestrictAccess @(@{setting=\"UploadText\";value=\"Block\"})"
+      docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule?view=exchange-ps"
+    note: "Rule action: Restrict Copilot from processing content > Processing prompts (preview, rolling out). RestrictAccess with setting UploadText and value Block prevents processing prompts matching the rule's sensitive information types."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-13"
 roadmapModified: "2026-05-11T23:15:11"
 changes:
   - date: "2026-12-01"
@@ -98,19 +104,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 71 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected: added the Set-DlpComplianceRule RestrictAccess (UploadText, Block) automation for the Copilot prompt control, narrowed the autonomy statement to the roadmap's wording and removed the activity explorer step."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 72
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "733fb806ae6e5e982a56839dbec8fe56"
+  claims: 70
+  confirmed: 70
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "6bacf38dd0f97675cc95dfca8dc8e5fe"
 ---
 
 ## What's changing
@@ -138,7 +148,7 @@ Microsoft has not stated whether the option appears automatically on existing bl
 - Purview browser data security policies don't apply to B2B guest users, so guests see neither the block nor the redirect.
 
 **Autonomy & actions**
-- No change: the roadmap describes an option the user chooses; nothing is sent to Copilot without the user acting.
+- The roadmap describes an option the user chooses to open Microsoft 365 Copilot and send the same prompt there; it does not describe how or when prompt content is transferred.
 
 **Change & support**
 - Users who were used to a hard stop will see a new prompt to use Copilot. Expect questions to the help desk on why Copilot then refuses the same prompt where a Copilot DLP rule restricts processing of prompts.
@@ -171,7 +181,6 @@ Microsoft has not stated whether the option appears automatically on existing bl
 - Tell users in scope that blocked prompts can be sent to Microsoft 365 Copilot, and that Copilot may refuse the same data.
 
 ### After rollout
-- Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches.
 - Watch the Edge release notes and Message center for a setting that controls the redirect option.
 
 ## Governance controls
@@ -183,7 +192,7 @@ Microsoft has not stated whether the option appears automatically on existing bl
 <tbody>
 <tr><td data-label="Control"><strong>Whether blocked users are offered the redirect to Microsoft 365 Copilot</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no Edge policy or DLP rule setting for the redirect option at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which prompts to unmanaged AI apps in Edge for Business are blocked, and for whom</strong><br><small>User</small><br><small class="controls__note">There, set Text sent to or shared with cloud or AI apps to Block. Intune-managed Windows devices; activation needs Directory Reader, Edge and Intune administration. Not supported where Intune multi-admin approval is used.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › + Create policy › Inline web traffic › Custom › Custom policy › + Add cloud apps › Adaptive app scopes › All unmanaged AI apps › Edge for Business › + Create rule › Restrict browser and network activities <a href="https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Microsoft 365 Copilot answers prompts containing sensitive information types</strong><br><small>User</small><br><small class="controls__note">Set the rule action to Restrict Copilot from processing content &gt; Processing prompts. Blocking SITs in prompts is in preview and rolling out.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › rule › Content contains › Sensitive information types <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Microsoft 365 Copilot answers prompts containing sensitive information types</strong><br><small>User</small><br><small class="controls__note">Rule action: Restrict Copilot from processing content &gt; Processing prompts (preview, rolling out). RestrictAccess with setting UploadText and value Block prevents processing prompts matching the rule's sensitive information types.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › rule › Content contains › Sensitive information types <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-DlpComplianceRule -Identity &lt;rule&gt; -RestrictAccess @(@{setting=&quot;UploadText&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -205,14 +214,9 @@ cost: Low. Microsoft publishes no separate charge for the redirect; browser DLP 
 impact: Medium. Only users who are in scope of a Purview DLP policy for AI apps in Edge for Business, and who hit a block, see the new option.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls table / absence: Automation for preventing Copilot from processing sensitive prompts is not documented. | Found: @{setting="UploadText"; value="Block"}: Copilot doesn't process prompts that contain the sensitive information types that are specified by the ContentContainsSensitiveInformation parameter. | Fix: Replace controls[2].api null with kind powershell, call 'Set-DlpComplianceRule -Identity <rule> -RestrictAccess @(@{setting="UploadText";value="Block"})', and docs https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule?view=exchange-ps. Update the rendered automation cell and add that URL to sources. In the existing note append: 'In Security & Compliance PowerShell, RestrictAccess with setting UploadText and value Block prevents processing prompts matching the rule sensitive information types.' | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule?view=exchange-ps
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing is sent to Copilot without the user acting. | Found: Searched: '"Edge" "DLP" "Copilot" "redirect" "automatically"' and '"Edge" "Shadow AI" "prompt" "transfer"'. Read roadmap and Stable/Beta descriptions; they describe an option, not when or how prompt content is transmitted. | Fix: Replace the Autonomy & actions bullet with: 'The roadmap describes an option the user chooses to open Microsoft 365 Copilot and send the same prompt there; it does not describe how or when prompt content is transferred.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview path reaches the unmanaged-AI rule's Restrict browser and network activities setting. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. ... On the Customize advanced DLP rules page, select + Create rule. ... Under Actions, add an action | Fix: Use this path in the structured row and rendered table: Data loss prevention > Policies > + Create policy > Inline web traffic > Custom > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Choose where to enforce the policy > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Actions > Restrict browser and network activities > Text sent to or shared with cloud or AI apps > Block. The omitted headings and already-selected option are minor omissions. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The printed Purview path reaches the Copilot policy's sensitive-information-type condition. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page ... Add a rule with the Content contains > Sensitive information types condition | Fix: Extend the structured and rendered path through the action already given in the note: Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitive information types > Restrict Copilot from processing content > Processing prompts. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] Governance guidance: After rollout / behaviour: Activity explorer also records Copilot DLP rule matches. | Found: DLP rule match | A data loss prevention rule was matched when a user interacted with a generative AI site. Includes DLP for Microsoft 365 Copilot. | Fix: Remove the After rollout bullet 'Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches.' Its Copilot-match premise relies on https://learn.microsoft.com/purview/data-security-posture-management-considerations, which is not cited. Removing the bullet also resolves the checklist/table mismatch without adding a control row. | Source: https://learn.microsoft.com/purview/data-security-posture-management-considerations
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to review activity explorer matches, but the controls table contains no monitoring row. | Found: Review DLP rule matches for the browser in activity explorer ... alongside Copilot DLP matches. ... The table contains only redirect availability, browser prompt blocking and Copilot prompt blocking controls. | Fix: Remove the After rollout bullet 'Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches.' Do not add a control row.
+- [supported, minor] controls[1].ui / admin-path: The printed Purview path reaches the unmanaged-AI rule's Restrict browser and network activities action. | Found: On the **Customize advanced DLP rules** page, select **+ Create rule**. Under **Actions**, add an action with these values: **Restrict browser and network activities** **Text sent to or shared with cloud or AI apps** > **Block** | Fix: Use the full path: Data loss prevention > Policies > + Create policy > Inline web traffic > Custom > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Actions > Restrict browser and network activities > Text sent to or shared with cloud or AI apps > Block. The current steps are correct but omit wizard headings and stop before the final action, which is currently only in the note. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
+- [supported, minor] controls[2].ui / admin-path: The printed Purview path reaches the Copilot-location rule and its Sensitive information types condition. | Found: Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. Add a rule with the **Content contains** > **Sensitive information types** condition | Fix: Extend the existing path to the action documented in the note: Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitive information types > Restrict Copilot from processing content > Processing prompts. The current path reaches the correct rule but stops at its condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

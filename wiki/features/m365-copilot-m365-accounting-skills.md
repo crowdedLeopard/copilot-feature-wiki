@@ -4,7 +4,7 @@ slug: "m365-copilot-m365-accounting-skills"
 roadmapId: 578864
 topic: "m365-copilot"
 products: ["Excel","Microsoft Copilot (Microsoft 365)"]
-summary: "Accounting skills for reconciliations, journal entries and reporting are planned for Copilot in Excel and Cowork. Admins can block the Cowork plugin; Excel controls and any separate price are not yet documented."
+summary: "Accounting skills for reconciliations, journal entries and reporting are planned for Copilot in Excel and Cowork. Admins can block the Cowork plugin; a separate Excel accounting on/off switch and any separate price are not yet documented."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -49,6 +49,9 @@ sources:
   - title: "Overview of Copilot skills for Excel (preview)"
     url: "https://learn.microsoft.com/office/dev/add-ins/excel/excel-skills"
     kind: "learn"
+  - title: "Reconciliation in Excel"
+    url: "https://learn.microsoft.com/copilot/finance/reconcile/reconcile-overview"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-copilot-cowork-access-business-applications-with-work-iq","auditing"]
 controls:
@@ -65,7 +68,7 @@ controls:
     note: "Role: tenant administrator or Copilot administrator. API needs an Agent 365 licence; confirm the plugin appears as a package. Beta API: subject to change, not supported in production."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-12-01"
+updated: "2026-12-13"
 roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-19"
@@ -88,19 +91,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-13"
+    note: "Corrected Accounting for Cowork availability to the plugin catalog's Microsoft 365 Copilot commercial licence statement, and narrowed the Excel control gap to an on/off switch, citing the Excel accounting audit trail."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 72
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "1cf80ba6acd0d8741fe644625b9b630b"
+  contradicted: 0
+  attempts: 0
+  hash: "d64cefd8731a11a5c94b591dc1d67ce5"
 ---
 
 ## What's changing
@@ -109,9 +116,9 @@ The roadmap item adds accounting skills to Copilot in Excel and Cowork. Its desc
 
 The record also says finance professionals will be able to start an audit trail whenever they invoke an accounting capability. If chosen, it creates a record in their chat history of what Copilot changed and why. The roadmap states this is available today in Excel and coming soon to Cowork. It reports that in seven days of limited Insiders availability more than 8,000 unique users invoked accounting skills over 44,000 times across more than 18,000 Copilot conversations.
 
-On Cowork, Microsoft Learn documents a plugin called Accounting for Cowork (Frontier), described as currently available for users in the Frontier program. It includes skills for journal entries, reconciliation, financial statements, budget and forecast, financial presentations and tax preparation. A user adds it from the Plugins page in Cowork. The roadmap item does not name this plugin, so confirm that the two are the same before relying on the Learn page. At the time of writing (November 2026), the Learn pages found describe the Cowork plugin and not the Excel accounting skills, so the Excel behaviour below is the roadmap's description.
+On Cowork, Microsoft Learn documents a plugin called Accounting for Cowork. The current [plugin catalog](https://learn.microsoft.com/copilot/cowork/cowork-available-plugins) says Accounting for Cowork is available to users with an active Microsoft 365 Copilot commercial licence; the [Manage plugins page](https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins) still labels it Accounting for Cowork (Frontier Public). It includes skills for journal entries, reconciliation, financial statements, budget and forecast, financial presentations and tax preparation. A user adds it from the Plugins page in Cowork. The roadmap item does not name this plugin, so confirm that the two are the same before relying on the Learn page. Microsoft Learn documents starting the Excel accounting audit trail from the capability invocation experience. Its [Reconciliation in Excel](https://learn.microsoft.com/copilot/finance/reconcile/reconcile-overview) page distinguishes the Finance Agent reconciliation workflow from the broader accounting skills; other Excel behaviour described here follows the roadmap.
 
-The roadmap shows the status as Launched, with a preview date of October CY2026 and a target date of November CY2026, for Desktop, Mac and Web in the Worldwide (Standard Multi-Tenant) cloud, in General Availability and Preview phases. The Learn page describes the Cowork plugin as currently available for users in the Frontier program.
+The roadmap shows the status as Launched, with a preview date of October CY2026 and a target date of November CY2026, for Desktop, Mac and Web in the Worldwide (Standard Multi-Tenant) cloud, in General Availability and Preview phases.
 
 ## Why it matters
 
@@ -138,7 +145,7 @@ Microsoft has not stated what happens on arrival in Excel, so no source says exi
 
 **Change & support**
 
-- The roadmap shows Launched, while Learn describes the Cowork plugin as currently available for users in the Frontier program, so users may ask for it. Agree the answer in advance.
+- The roadmap shows Launched and the current plugin catalog says Accounting for Cowork is available to users with an active Microsoft 365 Copilot commercial licence, so users may ask for it. Agree the answer in advance.
 - The roadmap says the audit trail is available in Excel today and coming soon to Cowork, so users may see different behaviour in the two apps.
 
 ## Cost and licensing
@@ -151,7 +158,7 @@ Indirect cost: finance reviewers need time to verify Copilot's output, as Micros
 
 ## Scope
 
-Users: finance and accounting staff who use Excel or Cowork. For Cowork plugins, Microsoft's page requires Microsoft 365 Copilot licences for users. Cowork availability for this plugin is described as currently available for users in the Frontier program.
+Users: finance and accounting staff who use Excel or Cowork. For Cowork plugins, Microsoft's page requires Microsoft 365 Copilot licences for users. The current plugin catalog says Accounting for Cowork is available to users with an active Microsoft 365 Copilot commercial licence; the Manage plugins page still labels it Accounting for Cowork (Frontier Public).
 
 Platforms and cloud, from the roadmap record: Desktop, Mac and Web, in the Worldwide (Standard Multi-Tenant) cloud. Release phases are General Availability and Preview. Rollout mechanics for Excel are not stated.
 
@@ -162,7 +169,7 @@ Roles: a tenant administrator or the Copilot administrator role manages Cowork p
 ### Before rollout
 
 - Decide with the finance lead which accountants may use accounting skills, and whether the Cowork plugin should be available to everyone or to specific groups (controls table, row 1).
-- Confirm with Microsoft's documentation or your account team whether the roadmap item and the Accounting for Cowork (Frontier) plugin are the same capability.
+- Confirm with Microsoft's documentation or your account team whether the roadmap item and the Accounting for Cowork plugin are the same capability.
 - Write a review rule for AI-drafted journal entries and reconciliations that names who verifies output before it is posted, in line with Microsoft's warning.
 
 ### At rollout
@@ -172,7 +179,7 @@ Roles: a tenant administrator or the Copilot administrator role manages Cowork p
 
 ### After rollout
 
-- Re-check the Learn plugin page for any move out of Frontier and for Excel documentation when the roadmap status changes.
+- Re-check the Learn plugin page and the Excel documentation when the roadmap status changes.
 
 ## Governance controls
 
@@ -187,26 +194,17 @@ Roles: a tenant administrator or the Copilot administrator role manages Cowork p
 
 Blocking a plugin takes effect for new conversations; conversations already in progress that use the plugin continue until they end. Microsoft's page names the plugin availability options as available to all users, available to specific users or groups, or block.
 
-This row governs the Cowork plugin only. The Learn pages read do not describe a control for the Excel accounting skills. Plugin activity appears in Microsoft Purview audit logs under Copilot activities; see [Auditing](/concepts/auditing/).
+This row governs the Cowork plugin only. An administrator on/off switch specifically for the built-in Excel accounting skills is not yet documented; Microsoft documents starting the Excel accounting audit trail from the capability invocation experience ([Reconciliation in Excel](https://learn.microsoft.com/copilot/finance/reconcile/reconcile-overview)). Plugin activity appears in Microsoft Purview audit logs under Copilot activities; see [Auditing](/concepts/auditing/).
 
 ## Open questions
 
 - Which admin control, if any, turns the Excel accounting skills on or off, and where is it documented? Watch the Microsoft 365 roadmap item and Learn.
 - Is the audit trail setting something an administrator can require, or does each user choose it, in Excel and in Cowork when it arrives?
 - Does use of accounting skills in Excel carry any accounting-specific licence or Copilot Credits consumption beyond Microsoft 365 Copilot?
-- Is the roadmap item the same capability as the Accounting for Cowork (Frontier) plugin, and when does it move out of the Frontier program?
+- Is the roadmap item the same capability as the Accounting for Cowork plugin?
 
 <!-- rationale
-risk: Medium. Accountants will point Copilot at ledgers, bank statements and journal entries, and Microsoft's own page says its output must be verified before entries are posted; the plugin can be blocked, but no Excel-side control is documented.
+risk: Medium. Accountants will point Copilot at ledgers, bank statements and journal entries, and Microsoft's own page says its output must be verified before entries are posted; the plugin can be blocked, but no administrator on/off switch specific to the built-in Excel accounting skills is documented.
 cost: Variable. Cowork skill calls consume Copilot Credits under usage-based billing; admin and finance review time add indirect cost. No accounting-specific tariff was found.
 impact: Medium. Finance and accounting staff notice it, with roadmap figures of more than 8,000 Insiders users in seven days; most other users do not.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Risk assessment: Change & support; Scope; Open questions / availability: The current Learn plugin catalog describes Accounting for Cowork as available for users in the Frontier program. | Found: Accounting for Cowork is available to users with an active Microsoft 365 Copilot commercial license. | Fix: Replace the repeated current Frontier-availability statements with: 'The current plugin catalog says Accounting for Cowork is available to users with an active Microsoft 365 Copilot commercial licence; the Manage plugins page still labels it Accounting for Cowork (Frontier Public).' Cite https://learn.microsoft.com/copilot/cowork/cowork-available-plugins and https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins. Remove 'and when does it move out of the Frontier program?' from the final open question. | Source: https://learn.microsoft.com/copilot/cowork/cowork-available-plugins
-- [contradicted, blocker] summary; Governance controls: Excel control absence; rationale: risk / absence: Microsoft Learn does not document controls for the Excel accounting skills. | Found: When you invoke an accounting capability in Excel, start an audit trail from the capability's invocation experience. The audit trail creates a chat history record of what Copilot changed and why. | Fix: Narrow the summary's 'Excel controls' to 'a separate Excel accounting on/off switch'. Replace 'The Learn pages read do not describe a control for the Excel accounting skills' with 'An administrator on/off switch specifically for the built-in Excel accounting skills is not yet documented; Microsoft documents starting the Excel accounting audit trail from the capability invocation experience.' Cite https://learn.microsoft.com/copilot/finance/reconcile/reconcile-overview. In the risk rationale replace 'no Excel-side control is documented' with 'no administrator on/off switch specific to the built-in Excel accounting skills is documented'. Searches for Excel accounting enable/disable controls and Microsoft Graph/PowerShell found no such specific switch. | Source: https://learn.microsoft.com/copilot/finance/reconcile/reconcile-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: dated description of Learn research / absence: The cited Learn material describes the Cowork plugin or custom Excel skills rather than the built-in Excel accounting skills. | Found: You can create custom skills to accomplish complex tasks for AI agents and Copilot for Excel. ... This article provides only supplementary guidance for creating skills that use Office.js to interact with an Excel workbook. | Fix: Replace the dated sentence beginning 'At the time of writing (November 2026), the Learn pages found' with 'Microsoft Learn now documents starting the Excel accounting audit trail from the capability invocation experience. Its Reconciliation in Excel page distinguishes the Finance Agent reconciliation workflow from the broader accounting skills; other Excel behaviour described here follows the roadmap.' Cite https://learn.microsoft.com/copilot/finance/reconcile/reconcile-overview. | Source: https://learn.microsoft.com/office/dev/add-ins/excel/excel-skills
 -->

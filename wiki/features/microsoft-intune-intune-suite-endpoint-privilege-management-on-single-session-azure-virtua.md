@@ -136,17 +136,19 @@ changes:
     note: "Corrected after the independent check: removed unsupported Graph calls for EPM policy settings, noted that child-process elevation skips deny rules, qualified Windows 10 support and narrowed the role and scope statements."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
+  claims: 89
   confirmed: 87
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 2
   attempts: 0
   hash: "81abc689914a2e7020ba3d852faeefa3"
 ---
@@ -249,10 +251,13 @@ cost: Medium. EPM needs a subscription in addition to Intune Plan 1 or Plan 2; f
 impact: Low. Only Intune administrators and the Azure Virtual Desktop users they target with EPM policies notice; nobody else sees a change.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure / behaviour: Diagnostic data and all endpoint elevations sends details of every endpoint elevation to Microsoft. | Found: About: data about all elevations happening on the endpoint. Create policy: The device reports diagnostic data and details about all file elevations that EPM facilitates. | Fix: Add: 'The same settings page's creation steps describe this scope more narrowly as all file elevations that EPM facilitates; the data-collection reference describes all endpoint elevations.' Cite https://learn.microsoft.com/intune/epm/ref-data-collection. | Source: https://learn.microsoft.com/intune/epm/manage-elevation-settings
+- [supported, minor] Risk assessment: Data exposure / behaviour: Reported elevation details can include users' business justifications. | Found: Justification | Justification string (if provided) provided by the user when completing the elevation | Fix: Add https://learn.microsoft.com/intune/epm/ref-data-collection to sources for the collected justification data. | Source: https://learn.microsoft.com/intune/epm/ref-data-collection
 - [supported, minor] Risk assessment: Change & support / behaviour: A personal desktop normally serves one user. | Found: Personal desktops have one-to-one mapping, which means a single user can only be assigned to a single personal desktop. Every time the user signs in, their user session is directed to their assigned personal desktop session host. | Fix: Add https://learn.microsoft.com/azure/virtual-desktop/configure-host-pool-personal-desktop-assignment-type to sources for the personal-desktop user mapping. | Source: https://learn.microsoft.com/azure/virtual-desktop/configure-host-pool-personal-desktop-assignment-type
-- [supported, minor] Open questions: GCC / availability: The roadmap explicitly names GCC whereas the planning page's cloud list does not name GCC separately. | Found: Public cloud Sovereign cloud environments: - U.S. Government Community Cloud (GCC) High - U.S. Department of Defense (DoD) | Fix: Remove the GCC open question and add to Scope: 'Intune GCC uses the commercial service instance; Microsoft does not operate a separate Intune GCC instance.' Cite https://learn.microsoft.com/intune/fundamentals/government-service, which states 'GCC is the same instance as Microsoft Intune in the commercial space.' The difference in list labels alone is not an unresolved exclusion. | Source: https://learn.microsoft.com/intune/epm/deployment-planning
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The local-administrator membership change recommended in the checklist has no corresponding controls-table row. | Found: Checklist: 'Remove local administrator rights from AVD users once their elevation needs are covered by rules.' The six controls rows cover EPM enablement, default response, file rules, reporting, approvals and custom-role permissions, not local administrator membership. | Fix: The After rollout step 'Remove local administrator rights from AVD users once their elevation needs are covered by rules' names a local-administrator membership control absent from the controls table. Remove this checklist bullet to reconcile the checklist with the existing table.
+- [supported, minor] Scope: Clouds; Open questions: GCC / availability: The planning page names public cloud, GCC High and DoD, without naming GCC separately. | Found: Public cloud - Sovereign cloud environments: U.S. Government Community Cloud (GCC) High - U.S. Department of Defense (DoD) | Fix: Remove the GCC open question and add to Scope: 'Intune GCC uses the commercial service instance; Microsoft does not operate a separate Intune GCC instance.' Cite https://learn.microsoft.com/intune/fundamentals/government-service, which states 'GCC is the same instance as Microsoft Intune in the commercial space.' | Source: https://learn.microsoft.com/intune/epm/deployment-planning
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist recommends removing local administrator rights, but the controls table has no local-administrator membership control. | Found: Checklist: 'Remove local administrator rights from AVD users once their elevation needs are covered by rules.' The table covers EPM enablement, default response, file rules, reporting, request approvals and custom-role permissions, not local administrator membership. | Fix: Remove the After rollout bullet 'Remove local administrator rights from AVD users once their elevation needs are covered by rules' to reconcile the checklist with the existing controls table.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to allow EPM endpoints through a proxy, but the controls table has no network-access control. | Found: Checklist: 'Allow the EPM endpoints through any proxy on the AVD virtual network without SSL inspection.' The six table rows describe EPM policy settings, approvals and custom-role permissions, not proxy or firewall access. | Fix: Remove the Before rollout bullet 'Allow the EPM endpoints through any proxy on the AVD virtual network without SSL inspection' to reconcile the checklist with the existing controls table; retain the documented connectivity prerequisite in Scope.
 -->

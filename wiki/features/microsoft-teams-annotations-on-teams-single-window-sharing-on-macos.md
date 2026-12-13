@@ -76,10 +76,12 @@ changes:
     note: "New briefing: annotation on single-window shares in Teams on Mac, with the meeting policy settings that govern annotations."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 40 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 40 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -177,9 +179,9 @@ cost: Low. Teams is licensed through qualifying Microsoft 365 offerings or as a 
 impact: Low. Only Mac presenters who share a single window and choose to turn on annotation, and the participants in those meetings, notice the change.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The change makes no change to sign-in or identity. | Found: Searched: Teams annotation sign-in identity; Teams annotation single window Mac documentation storage retention audit sign in identity. Read the roadmap, content-sharing page and Teams sign-in search excerpts; none states this change leaves identity behaviour unchanged. | Fix: Remove 'No change to sign-in or identity.' Retain the separately supported sentence about the Collaborative annotations and Whiteboard policies.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on its own and changes no autonomous behaviour. | Found: Searched: Teams annotations no action; Teams macOS single window sharing annotations admin policy setting enable no admin action required. Read roadmap, content-sharing page and Microsoft's annotation support page; manual initiation is stated, but this broader assurance is not. | Fix: Replace 'No change: the feature takes no action on its own; a presenter starts it in a meeting.' with 'The roadmap describes the presenter as enabling participants to annotate.'
+- [unsupported, major] Risk assessment: Security & identity / behaviour: The change makes no change to sign-in or identity. | Found: Searched: "Teams" "annotation" "sign-in" "identity"; Teams annotations single window macOS storage retention audit sign-in identity autonomous automatic admin action rollout. Read roadmap, content-sharing guidance and sign-in search excerpts; none states this assurance. | Fix: Remove 'No change to sign-in or identity.' Keep the following sentence about the Collaborative annotations and Whiteboard meeting-policy settings.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on its own and introduces no autonomous behaviour. | Found: Searched: "Teams" "annotations" "automatically" presenter; Teams annotations single window macOS storage retention audit sign-in identity autonomous automatic admin action rollout. Read roadmap and content-sharing guidance; presenter initiation is stated, not this broader assurance. | Fix: Replace 'No change: the feature takes no action on its own; a presenter starts it in a meeting.' with 'The roadmap describes the presenter as enabling participants to annotate.'
 -->

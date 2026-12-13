@@ -90,14 +90,16 @@ changes:
     note: "Corrected: the CRUD statement now applies to filtered ownership tables only; added the AddPrivilegesRole Web API for granting filter privileges; fixed the filter privilege docs link; removed an unsupported claim about solution customisers; extended two maker paths."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -181,9 +183,9 @@ A user with the System Administrator security role must configure the feature an
 - Are changes to record filters, entity record filters and filter privileges recorded in Dataverse auditing or Microsoft Purview Audit?
 - Is there a limit on the number of record filters per table or per role?
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Power Apps exposes the table association at environment > Solutions > solution > + New > More > Other > EntityRecordFilter > Related Entity. | Found: Select **EntityRecordFilter**. 5. Enter a **Name**, such as *City of Redmond*. 6. Select the **Record Filter**, such as *City of Redmond*. 7. Enter the **Related Entity**, the logical name of the table, such as account. | Fix: Complete the picker step in the front matter and rendered table: environment > Solutions > solution > + New > More > Other > EntityRecordFilter > Record Filter > Related Entity. The omitted Record Filter picker identifies which filter the table association applies to. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership
-- [supported, minor] controls[2].note; controls[2].api / command: AddPrivilegesRole accepts a Privileges collection of RolePrivilege entries, whose RecordFilterId or RecordFilterUniqueName identifies the record filter. | Found: RecordFilterId | Edm.Guid | The Record Filter of the privilege. | | RecordFilterUniqueName | Edm.String | The Unique Name for the Record Filter of the privilege. | Fix: Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample#section-8-bound-action-addprivilegesrole to sources. Its request explicitly confirms POST /api/data/v9.2/roles(<roleid>)/Microsoft.Dynamics.CRM.AddPrivilegesRole and the Privileges collection; the already-cited action and RolePrivilege references confirm the binding and filter properties. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/roleprivilege
+- [supported, minor] controls[1].ui / admin-path: The table association is configured in Power Apps at environment > Solutions > solution > + New > More > Other > EntityRecordFilter > Related Entity. | Found: Select **EntityRecordFilter**. 5. Enter a **Name**, such as *City of Redmond*. 6. Select the **Record Filter**, such as *City of Redmond*. 7. Enter the **Related Entity**, the logical name of the table, such as account. | Fix: Include the Record Filter field before Related Entity in controls[1].ui.path and the rendered table: environment > Solutions > solution > + New > More > Other > EntityRecordFilter > Record Filter > Related Entity. The printed route reaches the correct form, but omits the filter picker on it. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership
+- [supported, minor] controls[2].api / command: POST [Organization URI]/api/data/v9.2/roles(<roleid>)/Microsoft.Dynamics.CRM.AddPrivilegesRole adds privileges to the specified security role. | Found: POST [Organization Uri]/api/data/v9.2/roles(44ee44ee-ff55-aa66-bb77-88cc88cc88cc)/Microsoft.Dynamics.CRM.AddPrivilegesRole HTTP/1.1 | Fix: Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample#section-8-bound-action-addprivilegesrole to sources. It explicitly shows the versioned POST request and Privileges body. Retain the existing AddPrivilegesRole docs link, which documents the bound action and its parameter. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample#section-8-bound-action-addprivilegesrole
 -->

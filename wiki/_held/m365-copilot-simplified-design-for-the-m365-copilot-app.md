@@ -64,18 +64,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 56
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "e4ea587899682f6bf9c4fe5451c3c3c8"
 ---
 
@@ -164,8 +166,10 @@ cost: Low. The redesign comes with the app users already have under Copilot Chat
 impact: High. Users who open the Copilot app on the web or desktop see a rearranged home screen, navigation pane and answer layout.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Prerequisites / licensing: Microsoft Copilot users must also have a qualifying prerequisite licence or eligible Microsoft 365 subscription. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the qualifying-prerequisite requirement in licensing.notes and the Licence paragraph with: 'The current Microsoft Copilot requirements page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Replace Scope's Prerequisites bullet with: 'A Microsoft Entra ID work or school account; Copilot Chat is included with eligible Microsoft 365 licences, while licensed Microsoft Copilot capabilities require a Microsoft Copilot licence.' Keep the requirements URL. Its search index still returns the older prerequisite wording, but the fetched page states the revised requirement. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the governance checklist asks readers to check is represented in the controls table. | Found: Ask the network team to confirm that *.cloud.microsoft and copilot.cloud.microsoft are allowed through proxies and firewalls. The table's only row is: Whether users keep or can return to the previous Copilot app design. | Fix: Remove the At rollout bullet beginning 'Ask the network team to confirm'. Retain the sourced network requirements under Risk assessment; do not add a controls row.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the governance checklist asks readers to check is represented in the controls table. | Found: Checklist: 'Ask the network team to confirm that *.cloud.microsoft and copilot.cloud.microsoft are allowed through proxies and firewalls'. Only table row: 'Whether users keep or can return to the previous Copilot app design'. | Fix: Remove the At rollout bullet beginning 'Ask the network team to confirm'. Retain the sourced network requirements in Risk assessment; do not add a controls row.
 -->

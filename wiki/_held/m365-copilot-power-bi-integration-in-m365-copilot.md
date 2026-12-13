@@ -112,18 +112,20 @@ changes:
     note: "Corrected who manages each semantic model's Copilot access setting (model owners or users with Write permission), and removed checklist steps that had no matching control row."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 96 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 104
-  confirmed: 104
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 96
+  confirmed: 94
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
   hash: "f8e9848aa041e7db6819b1e77b9e81e9"
 ---
 
@@ -221,8 +223,11 @@ cost: Medium. Needs a Microsoft 365 Copilot Premium licence, and each question r
 impact: Medium. Microsoft 365 Copilot licence holders who can open Power BI reports notice it, along with the owners of busy semantic models and capacities.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] What's changing: third paragraph; Open questions: first bullet / availability: The Fabric metadata-sharing page still labels Power BI questions in Microsoft 365 Copilot Frontier-only, leaving a documented availability disagreement. | Found: Searched: Power BI Microsoft 365 Copilot Chat Frontier only availability. Read Share data with your Microsoft 365 services and Fabric IQ in Microsoft 365 Copilot Chat: the former no longer says Frontier-only; the latter explicitly says generally available. | Fix: Replace the final two sentences of What's changing with "The Fabric IQ page calls Power BI data answering in Microsoft 365 Copilot Chat generally available. The metadata-sharing page says access requires Microsoft 365 admin approval; both the Microsoft 365 admin page and the Fabric IQ page describe the Microsoft 365 setting as enabled by default." Remove the first Open questions bullet about a Frontier-only restriction. Keep the separately attributed roadmap status and target dates.
+- [contradicted, blocker] Risk assessment: Data exposure, second bullet; controls[1].note; Governance controls: row 2 / applicability: Having Share Fabric data with your Microsoft 365 services on is sufficient for Fabric to send report metadata to Microsoft 365 across the briefing's stated cloud scope. | Found: For sovereign cloud customers, cross-geography consent is always required. Fabric doesn't share data through this setting unless a Fabric admin explicitly enables the second toggle, even when the tenant geographies align. | Fix: Qualify the metadata-sharing sentence and controls[1].note, including the rendered row, with: "If Fabric and Microsoft 365 tenant geographies do not align, sharing also requires a Fabric admin to enable the second, cross-geography sharing toggle. Sovereign cloud customers require that second-toggle consent even when geographies align." The same source states that enabling the main toggle alone is insufficient for mismatched geographies. This is metadata-sharing consent, not row 3's separate Copilot processing consent; do not change row 3 or add a control row. | Source: https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: row 3 / admin-path: The cross-geography processing setting is under Microsoft Fabric > OneLake catalog > Govern > Configurations > Tenant settings. | Found: Copilot in Fabric and Agent settings are controlled by the Copilot and AI tenant settings group. ... Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance | Fix: Set controls[2].ui.path to "OneLake catalog > Govern > Configurations > Tenant settings > Copilot and AI > Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance". The entry route is documented at https://learn.microsoft.com/fabric/admin/about-tenant-settings; the setting and its group are documented at https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot. Both sources are already cited. | Source: https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot
+- [supported, minor] controls[2].ui; Governance controls: row 3 / admin-path: The cross-geography Azure OpenAI processing setting is reached through Microsoft Fabric > OneLake catalog > Govern > Configurations > Tenant settings. | Found: Copilot in Fabric and Agent settings are controlled by the Copilot and AI tenant settings group. ... Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance | Fix: Set controls[2].ui.path and the corresponding table path to "OneLake catalog > Govern > Configurations > Tenant settings > Copilot and AI > Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance". The entry route is documented at https://learn.microsoft.com/fabric/admin/about-tenant-settings and the group and setting at https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot; both are already cited. | Source: https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot
 -->

@@ -97,15 +97,17 @@ changes:
     note: "Corrected after verification: default state now Not stated; licensing set to included with the Copilot Studio licence requirements; admin paths extended to the display controls; custom guidance scoped to the standard harness."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-13"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,10 +197,10 @@ cost: Low. The known cost is admin time to write and maintain the message. No fe
 impact: Low. The audience is Copilot Studio makers in managed environments where an admin has configured the message.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Creating and managing agents under the standard harness requires a Copilot Studio User License for each user. | Found: To create and manage agents with Copilot Studio, you need: - A license for each user, also known as a per user license (or Copilot Studio User License | Fix: Qualify the licensing sentence and front-matter notes as 'For the per-user and tenant licensing route, creating and managing standard-harness agents requires a Copilot Studio User License for each user and a Copilot Studio tenant license.' Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing and add: 'Microsoft's standard-harness licensing overview also lists alternative access configurations, including the Copilot Studio authors role for applicable pay-as-you-go scenarios and a trial license.' That overview says 'To use Copilot Studio, you need one of the following configurations', unlike the unconditional requirement on the cited page. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Creating and managing standard-harness agents requires a Copilot Studio tenant license. | Found: A license for your organization, also known as a tenant license (or Copilot Studio as referred to on the Microsoft 365 admin center). | Fix: Apply the same per-user-and-tenant-route qualification as for the user-license sentence, once in each repeated passage. Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing, which also states that pay-as-you-go gets organizations started 'without any license commitment or upfront purchasing'; do not present the tenant-license route as the sole documented route. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing
-- [supported, minor] controls[1].note; Governance controls: second row / admin-path: Select Save and then Publish rules on the group's Rules tab to apply the rule. | Found: On the environment group's Rules tab, select Save, and then select Publish rules. | Fix: Keep the feature-specific instructions, but append to this note: 'The environment group rules gallery documentation instead calls the enforcement action Apply.' Add https://learn.microsoft.com/power-platform/admin/environment-group-rules-gallery to sources; that page says 'Once configured, enforce rules across all environments in the group by selecting Apply.' | Source: https://learn.microsoft.com/power-platform/admin/maker-guidelines
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Creating and managing standard-harness agents requires a Copilot Studio User License for each user. | Found: To create and manage agents with Copilot Studio, you need: - A license for each user, also known as a per user license (or Copilot Studio User License | Fix: Replace the licensing sentence in the notes and body with 'For the per-user and tenant licensing route, creating and managing standard-harness agents requires a Copilot Studio User License for each user and a Copilot Studio tenant license.' Add https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing to sources and append 'The standard-harness licensing overview also lists the Copilot Studio authors role for applicable pay-as-you-go scenarios and a trial license as alternative access configurations.' The cited requirements page supports the existing sentence, but the overview documents alternatives. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Creating and managing standard-harness agents requires a Copilot Studio tenant license. | Found: A license for your organization, also known as a tenant license (or Copilot Studio as referred to on the Microsoft 365 admin center). | Fix: Apply the same per-user-and-tenant-route qualification once in each repeated licensing passage: 'For the per-user and tenant licensing route, creating and managing standard-harness agents requires a Copilot Studio User License for each user and a Copilot Studio tenant license.' Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing, which also says pay-as-you-go permits building agents 'without any license commitment or upfront purchasing'. Do not present the tenant-license route as the sole documented route. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing
+- [supported, minor] controls[1].note; Governance controls: second row / admin-path: Select Save and then Publish rules on the group's Rules tab to apply the rule. | Found: On the environment group's Rules tab, select Save, and then select Publish rules. | Fix: Keep the feature-specific instructions and append to the note: 'The environment group rules gallery documentation instead calls the enforcement action Apply.' Add https://learn.microsoft.com/power-platform/admin/environment-group-rules-gallery to sources; it states 'Once configured, enforce rules across all environments in the group by selecting Apply.' | Source: https://learn.microsoft.com/power-platform/admin/maker-guidelines
 -->

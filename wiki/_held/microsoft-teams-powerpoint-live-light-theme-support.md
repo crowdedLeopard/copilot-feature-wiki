@@ -75,18 +75,20 @@ changes:
     note: "Updated the rollout window to MC1462473's 30 November revision (General Availability now expected to complete by late January 2027, notice ends 1 March 2027) and added the PowerPoint Live support article as a source."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 56 statements contradicted, 4 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
-  unconfirmed: 0
+  claims: 56
+  confirmed: 52
+  unconfirmed: 4
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "b51f164651b84a7c49d54f2b4bddae4b"
 ---
 
@@ -173,4 +175,13 @@ The **PowerPoint Live** meeting policy setting decides whether a user can presen
 risk: Low. Microsoft's notice MC1462473 says the change does not alter presentation content or attendee viewing experiences; it changes only how the presenter's view looks.
 cost: Low. The only cost shown is the time to tell presenters; the Teams service description lists PowerPoint sharing in every Teams plan, and no licence specific to the display modes is published.
 impact: Low. Only presenters who share slides with PowerPoint Live notice the new display mode choice; attendees' view is unchanged, according to Microsoft's notice.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters / behaviour: The change does not touch data. | Found: Searched: "PowerPoint Live" light mode data permissions identity autonomous actions no charge. Opened PowerPoint Live support, content sharing and sensitive presentation guidance; MC1462473 states unchanged presentation content, not that no data is touched. | Fix: Replace 'It does not touch data, identity or spend.' with 'Microsoft's notice says the change does not alter presentation content or attendee viewing experiences.'
+- [unsupported, major] Why it matters / behaviour: The change does not touch identity. | Found: Searched: "PowerPoint Live" light mode data permissions identity autonomous actions no charge. Opened PowerPoint Live support, content sharing and sensitive presentation guidance; no passage states that the new display modes do not touch identity. | Fix: Replace 'It does not touch data, identity or spend.' with 'Microsoft's notice says the change does not alter presentation content or attendee viewing experiences.'
+- [unsupported, blocker] Why it matters / cost: The change does not affect spend. | Found: Searched: Teams PowerPoint Live light mode licensing price meter; "PowerPoint Live" light mode data permissions identity autonomous actions no charge. Opened Teams service description and Teams Premium licensing; no passage states that the display-mode change cannot affect spend. | Fix: Replace 'It does not touch data, identity or spend.' with 'Microsoft's notice says the change does not alter presentation content or attendee viewing experiences.' Retain the narrower statement in Cost and licensing that Microsoft documents no meter for this feature.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own as part of the change. | Found: Searched: "PowerPoint Live" light mode data permissions identity autonomous actions no charge. Opened PowerPoint Live support, content sharing and sensitive presentation guidance; MC1462473 describes presenter selections but does not state the categorical absence of autonomous actions. | Fix: Replace 'No change: nothing acts on its own.' with 'Microsoft's notice describes presenters selecting a display mode and identifies no autonomous actions.'
 -->

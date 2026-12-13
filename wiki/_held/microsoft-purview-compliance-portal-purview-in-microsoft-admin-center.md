@@ -75,18 +75,20 @@ changes:
     note: "Corrected: removed claims about what the dashboard does on arrival, replaced the PowerShell call with the New-DLPComplianceRule blocking rule, reworded the dashboard's data and remediation role to Learn's terms, and trimmed checklist items without table rows."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 76
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "1ec7a1af845897b20a08c5e894ff49e4"
 ---
 
@@ -180,9 +182,12 @@ cost: Medium. DLP that stops Copilot processing labelled files and emails is inc
 impact: Low. Only administrators see the dashboard. Users notice a DLP policy for Copilot when it blocks prompts or excludes content.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: DLP to safeguard prompts / licensing: Blocking web searches containing sensitive information types is included in the DLP capability available to all Copilot and Copilot Chat users. | Found: Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitive information types with the Prevent Copilot from processing content > Performing Web Searches action | Fix: Replace the first licensing bullet with: 'DLP to safeguard prompts: the Microsoft Purview service description includes this in every listed plan column and says it is available to all Microsoft Copilot and Copilot Chat users. The feature page separately requires an E5 licence in the tenant to configure Content contains > Sensitive information types with Prevent Copilot from processing content > Performing Web Searches.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. Remove 'or web searches' from the all-users entitlement statement. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; rendered controls table / admin-path: The Purview route Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork leads to the Copilot DLP policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the documented location-selection path, but clarify in controls[1].note that it stops before configuring the restriction: 'After selecting this location, configure a rule with Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content to exclude labelled files and emails.' These remaining rule settings are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] Governance guidance: At rollout, administrative unit / applicability: Copilot DLP policies can be scoped to an administrative unit. | Found: Administrative unit support for this location, including Cowork, is in preview and is rolling out. The option might not yet be available in your tenant. | Fix: Replace the pilot-scoping bullet with: 'Scope early policies to a pilot group, then widen them. Administrative-unit support is in preview and rolling out and might not yet be available in your tenant; before using it, configure administrative units in Microsoft Entra ID and assign them to the appropriate Microsoft Purview role group members.' The qualification is documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#admin-units. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].ui; rendered controls table / admin-path: The Purview route Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the Copilot DLP policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the location-selection path and add to controls[1].note: 'After selecting this location, configure a rule with Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content to exclude labelled files and emails.' The remaining control steps are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Governance guidance: At rollout / applicability: Copilot DLP policies can be scoped to an administrative unit. | Found: Administrative unit support for this location, including Cowork, is in preview and is rolling out. The option might not yet be available in your tenant. | Fix: Remove 'or administrative unit' from the pilot-scoping bullet. Administrative-unit support is in preview, rolling out and might not yet be available in the tenant, as documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#admin-units. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks administrators to set simulation mode and pilot scope, but neither setting has a corresponding control row. | Found: Create Copilot DLP policies in simulation mode first ... Scope early policies to a pilot group or administrative unit ... Table rows: Where administrators view ...; Whether a DLP policy restricts what ... process. | Fix: The At rollout steps for simulation mode and pilot-group or administrative-unit scope have no corresponding setting row in the controls table. Remove 'in simulation mode first' from the policy-creation bullet and remove the pilot-scoping bullet; do not add control rows as part of this correction.
 -->

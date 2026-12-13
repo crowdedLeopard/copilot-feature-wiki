@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "verified-with-gaps"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -213,4 +215,10 @@ In tenants that meet Microsoft's criteria, dashboard access includes senior lead
 risk: Low. The insight classifies Copilot activity the dashboard already processes and shows it by group, subject to the tenant's minimum group size (10 employees by default).
 cost: None. The Learn page says the dashboard is available with a Microsoft 365 or Office 365 business or enterprise subscription, and viewers need no paid Viva Insights or Copilot licence.
 impact: Low. Only people with Copilot Dashboard access see it: senior leaders enabled automatically, Global Administrators, delegates and users an admin has added.
+-->
+
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: Who is measured / licensing: One assigned Copilot licence including the Viva Insights service plan satisfies the dashboard's data-processing threshold. | Found: A minimum of 50 assigned Viva Insights licenses, or 1 assigned Copilot license (including the Viva Insights service plan), is required for data processing to kick off. | Fix: Add: 'The Environment requirements for Viva Insights page instead says at least 50 assigned Viva Insights licences are required to access the Copilot Dashboard; the dashboard-specific page gives the threshold of one assigned Copilot licence above.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements alongside the existing dashboard source. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
 -->

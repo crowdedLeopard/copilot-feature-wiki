@@ -76,15 +76,17 @@ changes:
     note: "Corrected: removed the statement that Microsoft has not documented where users opt in, and replaced that open question with the documented Teams setting, Use macOS content sharing, citing the Teams support article."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 37 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 35
+  claims: 37
+  confirmed: 36
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -176,10 +178,10 @@ cost: Low. The known indirect cost is support and communication time for Mac use
 impact: Low. Only Mac users notice, and only those who choose to use the new experience, according to the roadmap item.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing, second paragraph / absence: Microsoft Learn does not describe this feature yet, so the following behaviour description is attributed to the roadmap. | Found: Searched: site:learn.microsoft.com/microsoftteams "native" "macOS" "sharing". Opened Teams for Mac prerequisites, content sharing policies and Present content in Microsoft Teams meetings; the feature-specific instructions are on Microsoft Support, not Learn. | Fix: Replace 'Microsoft Learn does not describe this feature yet at the time of writing (November 2026), so what follows about its behaviour is the roadmap's description.' with 'Microsoft Support also describes the native macOS experience as opt-in and documents its Use macOS content sharing setting.' Cite https://support.microsoft.com/en-us/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8.
-- [supported, minor] Risk assessment: Change & support, second bullet / absence: Microsoft Learn documents no setting that turns the macOS experience on or off for users. | Found: Searched: "Teams" "macOS" "sharing" "policy" "Use macOS content sharing". Opened content sharing policies and the cmdlet reference; neither documents this switch. Microsoft Support instead documents General > Screen sharing > Use macOS content sharing. | Fix: Narrow the sentence to 'Microsoft Learn documents no admin setting specific to this experience at the time of writing (November 2026); users opt in through Use macOS content sharing, and the general Screen sharing mode policy applies.' This distinguishes the missing administrator control from the existing user setting already documented in Open questions.
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: Every control the governance checklist asks readers to address appears in the controls table. | Found: Remind Mac users that Teams needs the macOS screen recording permission and a Teams restart after granting it. ... Controls: Screen sharing mode; Tenant or policy switch for the native macOS sharing experience. | Fix: The At rollout screen-recording-permission reminder names a control with no table row. To resolve this without adding a control row, remove that reminder from the checklist; retain the verified permission guidance in Scope.
+- [supported, minor] What's changing, second paragraph / absence: Microsoft Learn does not describe the native feature, so its behaviour is described only from the roadmap. | Found: Searched: site:learn.microsoft.com/microsoftteams "native macOS sharing experience". Opened Teams for Mac prerequisites, content sharing policies and Present content in Microsoft Teams meetings; feature-specific instructions are on Microsoft Support rather than Learn. | Fix: Replace the first sentence of this paragraph with 'Microsoft Support also describes the native macOS experience as opt-in and documents its Use macOS content sharing setting.' Cite https://support.microsoft.com/en-us/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8.
+- [supported, minor] Risk assessment: Change & support, second bullet / absence: Microsoft Learn documents no setting that turns the macOS experience on or off for users. | Found: Searched: "Teams" "native macOS" "admin"; Teams macOS native content sharing Use macOS content sharing admin policy single application. Opened content sharing policies and cmdlet reference; neither gives this switch. Microsoft Support documents Use macOS content sharing. | Fix: Replace this bullet with 'Microsoft Learn documents no admin setting specific to this experience at the time of writing (November 2026); users opt in through Use macOS content sharing, and the general Screen sharing mode policy applies.' Cite https://support.microsoft.com/en-us/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the governance checklist asks readers to address appears in the controls table. | Found: Remind Mac users that Teams needs the macOS screen recording permission and a Teams restart after granting it. Controls: Whether a user can share a desktop or window in Teams meetings (Screen sharing mode); Tenant or policy switch for the native macOS sharing experience. | Fix: Remove the At rollout bullet 'Remind Mac users that Teams needs the macOS screen recording permission and a Teams restart after granting it.' This checklist control has no table row; retain the verified permission guidance in Scope without adding a row.
 -->

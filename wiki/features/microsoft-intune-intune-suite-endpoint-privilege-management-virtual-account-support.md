@@ -112,15 +112,17 @@ changes:
     note: "Corrected: dropped the claim that nothing changes if nobody acts; the Graph create call is no longer given as automation for a rule's elevation type; role-assignment permissions spelled out; rule path completed; child process checklist step removed."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -224,9 +226,9 @@ cost: Low. The option sits inside Endpoint Privilege Management, which Microsoft
 impact: Low. Only users of the specific apps an administrator moves to this elevation type notice, through a credential prompt and the app keeping their own profile and settings.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/deviceManagement/roleAssignments creates a role assignment to control administrative role membership. | Found: POST https://graph.microsoft.com/v1.0/deviceManagement/roleAssignments ... members | String collection | Indicates the list of role member security group Entra IDs. | Fix: Keep the call unchanged and append to controls[1].note: 'The request body's members property lists the role-member security group Entra IDs.' Apply the same note to the rendered table. | Source: https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0
-- [supported, minor] Governance guidance: Before rollout, role-review bullet / admin-path: Tenant administration > Roles is the entry area for reviewing assignments of Endpoint Privilege Manager or Endpoint Security Manager. | Found: go to Tenant administration > Roles > All roles. ... Select the role you want to assign and then select Assignments > + Assign. | Fix: Replace 'through Tenant administration > Roles' with 'through Tenant administration > Roles > All roles > role > Assignments'. The existing controls[1] row already covers role assignments; no new row is needed. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/deviceManagement/roleAssignments creates an administrative role assignment. | Found: POST https://graph.microsoft.com/v1.0/deviceManagement/roleAssignments ... members | String collection | Indicates the list of role member security group Entra IDs. | Fix: Keep the call unchanged and append to controls[1].note and the matching rendered table note: 'The request body's members property lists the role-member security group Entra IDs.' | Source: https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0
+- [supported, minor] Governance guidance: Before rollout, role-review bullet / admin-path: Tenant administration > Roles is the entry area for reviewing Endpoint Privilege Manager or Endpoint Security Manager assignments. | Found: go to Tenant administration > Roles > All roles. ... Select the role you want to assign and then select Assignments > + Assign. | Fix: Replace 'through Tenant administration > Roles' with 'through Tenant administration > Roles > All roles > role > Assignments'. The existing controls[1] row already covers role assignments; no new row is needed. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
 -->

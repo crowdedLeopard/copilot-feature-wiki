@@ -4,8 +4,8 @@ title: "Agent and app management: who can use which Teams app or agent?"
 slug: "app-management"
 summary: "The Teams admin center settings that allow, block and assign Teams apps and agents per user or group, set defaults for new ones, and sync with the Microsoft 365 admin center once a tenant is unified."
 created: "2026-11-22"
-updated: "2026-11-22"
-version: 3
+updated: "2026-12-13"
+version: 4
 tags: ["app-management","teams","agents","third-party-apps","admin-controls","m365-admin-center","powershell"]
 covers: []
 sources:
@@ -111,7 +111,7 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     note: "The API is in beta, needs the delegated CopilotPackages.ReadWrite.All permission and a Microsoft Agent 365 licence."
 confidence: "medium"
-dependents: 11
+dependents: 98
 changes:
   - date: "2026-11-22"
     note: "First concept page for Teams and Microsoft 365 agent and app management: availability types, org-wide defaults, unified management and where each control lives."
@@ -129,18 +129,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Corrected: Facilitator and Channel Agent setup routes now include the Actions menu and Channel Agent's preview status; the paid third-party apps note now says Microsoft is retiring embedded purchasing in Teams in favour of Microsoft Marketplace and the Microsoft 365 admin center."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
-  version: 3
+  status: "verified"
+  date: "2026-12-13"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "40f51aea349ecf1cdad957b6b2e1d68f"
+  hash: "c534158a8d83df4dd383c6663f14e7f5"
 ---
 
 ## What it is
@@ -159,7 +163,7 @@ Microsoft states that to allow an agent or app you must set all of these, while 
 
 **Unified management.** Once a tenant is unified, changes to org-wide settings, app status or availability in the Teams admin center are synchronised to the Microsoft 365 admin center and the reverse, so one decision governs Teams, Outlook and Microsoft Copilot apps. Tenants that never changed these settings in either centre are unified automatically; tenants that did opt in through a wizard on **Manage apps**.
 
-**Built-in Teams agents** such as Channel Agent and Facilitator are managed on their own page, not on **Manage apps**. The Manage apps overview directs built-in agents to Built-in Teams agents; the [Facilitator setup page](https://learn.microsoft.com/microsoftteams/facilitator-teams) still directs administrators to Teams apps > Manage apps > Facilitator > Allow or Block. The [Channel Agent setup page](https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams) likewise directs administrators to Teams apps > Manage apps > Channel Agent > Allow or Block. For the Facilitator agent, see [/concepts/facilitator/](/concepts/facilitator/). For unified management at work, see [/features/microsoft-teams-m365-admin-centers-manage-teams-apps-that-work-on-outlook-and-m365-app/](/features/microsoft-teams-m365-admin-centers-manage-teams-apps-that-work-on-outlook-and-m365-app/).
+**Built-in Teams agents** such as Channel Agent and Facilitator are managed on their own page, not on **Manage apps**. The Manage apps overview directs built-in agents to Built-in Teams agents; the [Facilitator setup page](https://learn.microsoft.com/microsoftteams/facilitator-teams) still directs administrators to Teams apps > Manage apps > Facilitator > Actions > Allow or Block. The [Channel Agent setup page](https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams), which marks Channel Agent as public preview, likewise directs administrators to Teams apps > Manage apps > Channel Agent > Actions > Allow or Block. For the Facilitator agent, see [/concepts/facilitator/](/concepts/facilitator/). For unified management at work, see [/features/microsoft-teams-m365-admin-centers-manage-teams-apps-that-work-on-outlook-and-m365-app/](/features/microsoft-teams-m365-admin-centers-manage-teams-apps-that-work-on-outlook-and-m365-app/).
 
 ## Why it matters
 
@@ -173,7 +177,7 @@ Microsoft's pages on **Manage apps**, app centric management and unified managem
 
 Costs arise from what you manage, and those belong on the product's own page:
 
-- **Paid third-party apps.** Licences for a third-party app's service are bought on **Manage apps**, by credit card, debit card or invoice billing. Plans and pricing appear on the app's details page in the admin center. Invoice billing needs an account with the Teams Administrator and Billing Administrator roles.
+- **Paid third-party apps.** Microsoft is retiring embedded third-party app purchasing, subscription management and licence management in Teams and the Teams admin center; it directs purchasers to Microsoft Marketplace and subscription and licence administrators to the Microsoft 365 admin center. Plans and pricing appear on the app's details page in the admin center. Invoice billing needs an account with the Teams Administrator and Billing Administrator roles.
 - **Frontline tailoring.** The **Show tailored apps** setting applies to users with an F licence.
 - **Agent package API.** The Microsoft Graph Package Management API used to block an agent requires a Microsoft Agent 365 licence.
 
@@ -224,11 +228,3 @@ To stop users buying third-party apps, Microsoft documents disabling purchases w
 - Which Org-wide app setting does each Update-M365UnifiedTenantSettings setting name (DefaultApp, GlobalApp, PrivateApp, EnableCopilotExtensibility) change? The reference does not map them.
 - Does Update-M365TeamsApp with -IsBlocked $true block or unblock? The reference's own examples describe it as unblocking while the parameter is described as the state of the app.
 - Is there a PowerShell or API call to move a tenant to unified app management? Microsoft documents only the admin centre route.
-
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Facilitator setup route / admin-path: The Facilitator setup page directs administrators through Teams apps > Manage apps > Facilitator > Allow or Block. | Found: In the left rail navigation, select Teams apps > Manage apps. Select Facilitator from the app list. In the actions menu, select Allow or Block. | Fix: Replace the attributed route with 'Teams apps > Manage apps > Facilitator > Actions > Allow or Block'. Keep the existing explanation that the Manage apps overview directs built-in agents to a different page. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
-- [supported, minor] What it is: Channel Agent setup route / admin-path: The Channel Agent setup page directs administrators through Teams apps > Manage apps > Channel Agent > Allow or Block. | Found: The following feature is currently in public preview. In the left rail navigation, select Teams apps > Manage apps. Select Channel Agent from the app list. In the Actions menu, select Allow or Block | Fix: Replace the sentence with: 'The Channel Agent setup page, which marks Channel Agent as public preview, likewise directs administrators to Teams apps > Manage apps > Channel Agent > Actions > Allow or Block.' Keep its existing link. | Source: https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams
-- [supported, minor] Cost and licensing: Paid third-party apps / admin-path: Third-party app service licences are purchased on Manage apps. | Found: You can purchase licenses for services offered by third-party apps from the Manage apps page in the Teams admin center. We're retiring the embedded purchasing, subscription management, and license management experiences for third-party apps in Microsoft Teams and the Teams admin center. | Fix: Replace the first sentence of the Paid third-party apps bullet with: 'Microsoft is retiring embedded third-party app purchasing, subscription management and licence management in Teams and the Teams admin center; it directs purchasers to Microsoft Marketplace and subscription and licence administrators to the Microsoft 365 admin center.' The same source still documents the Manage apps purchase flow and payment methods, so do not assert that retirement has already completed or invent a retirement date. | Source: https://learn.microsoft.com/microsoftteams/purchase-third-party-apps
--->

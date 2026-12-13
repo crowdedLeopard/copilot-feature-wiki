@@ -67,7 +67,7 @@ controls:
     note: "Context only: Microsoft has not published whether suggested rename requires a Microsoft Copilot licence."
 confidence: "low"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-13"
 roadmapModified: "2026-05-29T22:30:02"
 changes:
   - date: "2026-12-01"
@@ -80,19 +80,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 32 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-13"
+    note: "Corrected the DLP note to say what Copilot DLP's label rule covers (stored files, tenant E5 licence) and narrowed that open question; removed claims that nothing is renamed without a user and that every web user sees the dialogs."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-13"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
+  claims: 40
   confirmed: 39
-  unconfirmed: 2
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "4e6303a6771e3b3f035c2f01927786e6"
+  attempts: 2
+  hash: "ed05ca94a33a4c9f4defd06e5ebd75d6"
 ---
 
 ## What's changing
@@ -105,15 +109,15 @@ Microsoft has not stated whether the suggestions appear for every user on arriva
 
 ## Why it matters
 
-This puts an AI-generated suggestion in front of users at two routine moments, renaming and uploading. The suggestion is built from the file's content, so a proposed name can surface wording from inside a document, such as a client or project name, into a file name that anyone who can see the file will read. Nothing is renamed unless the user picks a suggestion, so the exposure depends on what users accept.
+This puts an AI-generated suggestion in front of users at two routine moments, renaming and uploading. The suggestion is built from the file's content, so a proposed name can surface wording from inside a document, such as a client or project name, into a file name that anyone who can see the file will read. The roadmap describes users picking a suggested name with a click; it does not describe autonomous renaming.
 
-Microsoft has not stated what happens on arrival. No source says existing behaviour changes for unlicensed users, but the item describes a change to dialogs every OneDrive web user already sees, so expect questions to the service desk and plan a short note to users before rollout.
+Microsoft has not stated what happens on arrival. No source says existing behaviour changes for unlicensed users, but the item describes suggestions in the rename dialog and after a single supported-file upload, so expect questions to the service desk and plan a short note to users before rollout.
 
 ## Risk assessment
 
 **Data exposure**
 - Suggested names are drawn from file content. A name a user accepts can carry sensitive wording out of the document into the file name, which anyone who can see the file will read. No control specific to the suggestions is documented.
-- Microsoft Purview's page on data loss prevention (DLP) for Copilot says label-based exclusion is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint. OneDrive is not in that list, so whether a DLP policy keeps labelled files out of rename suggestions is an open question.
+- Copilot DLP can exclude supported files with selected sensitivity labels from Microsoft 365 Copilot processing, including stored files. A tenant E5 licence is required to configure this label-based control.
 
 **Security & identity**
 - No change documented: the roadmap describes suggestions for files the user is already renaming or has just uploaded, and no new sharing or permission is described.
@@ -167,18 +171,18 @@ No meter or usage charge is documented for this feature at the time of writing. 
 </tbody>
 </table>
 
-Microsoft documents no switch for suggested rename at the time of writing (December 2026): the Copilot settings page in the Microsoft 365 admin center lists no OneDrive setting, and Set-SPOTenant has no parameter for it. Licence assignment decides who holds Microsoft Copilot, but Microsoft has not published that suggested rename needs it, so treat that row as context, not as a control over this feature. Purview's [DLP for Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about) lists the apps its label exclusion covers, and OneDrive is not among them.
+Microsoft documents no switch for suggested rename at the time of writing (December 2026): the Copilot settings page in the Microsoft 365 admin center lists no OneDrive setting, and Set-SPOTenant has no parameter for it. Licence assignment decides who holds Microsoft Copilot, but Microsoft has not published that suggested rename needs it, so treat that row as context, not as a control over this feature. [Copilot DLP](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about) can exclude supported files with selected sensitivity labels from Microsoft 365 Copilot processing, including stored files. A tenant E5 licence is required to configure this label-based control.
 
 ## Open questions
 
 - Is suggested rename on by default for all OneDrive web users, and is there a tenant or user setting to turn it off? Watch Message center.
 - Does it require a Microsoft Copilot licence, or is it offered to users with Copilot Chat only?
-- Does a DLP policy using the Microsoft Copilot, Copilot Chat, and Copilot Cowork location, or a sensitivity label, stop suggestions for protected files?
+- How does the new rename dialog reflect a Copilot DLP restriction on a supported labelled file?
 - Is the rename that follows a suggestion logged in the audit log as an ordinary file rename, or with a Copilot event?
 - What is the revised target date, given that June CY2026 has passed with the item still In development? Watch the roadmap item and Message center.
 
 <!-- rationale
-risk: Low. Copilot only proposes names; the roadmap says the user picks one with a click, so nothing is renamed without a person choosing it.
+risk: Low. The roadmap describes name recommendations and user selection with a click, not autonomous renaming.
 cost: Low. The only cost the sources show is communication and support time. Microsoft has not published whether suggested rename needs a Microsoft Copilot licence.
 impact: Medium. OneDrive web users who rename files or upload a single supported file will see suggestions; how many depends on licensing Microsoft has not published.
 -->
@@ -186,9 +190,5 @@ impact: Medium. OneDrive web users who rename files or upload a single supported
 <!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment / Data exposure; Governance controls; Open questions / DLP / applicability: Because OneDrive is not in the DLP app list, whether a DLP policy keeps labelled files out of rename suggestions is an open question. | Found: A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork and supports the following content: - File items, which are stored and items that are actively open. | Fix: Replace the inference from the missing OneDrive app name in Risk assessment and Governance controls with: 'Copilot DLP can exclude supported files with selected sensitivity labels from Microsoft 365 Copilot processing, including stored files. A tenant E5 licence is required to configure this label-based control.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. Narrow the open question to: 'How does the new rename dialog reflect a Copilot DLP restriction on a supported labelled file?' Do not claim that the new UI is already documented or that every supported rename file type supports sensitivity labels. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [unsupported, major] Why it matters; rationale: risk / behaviour: Nothing is renamed unless a person picks a suggestion. | Found: Searched: "Copilot Suggested Rename" "automatically" "user"; opened Copilot release notes and service description. The roadmap says users can pick a suggestion with a click; no text explicitly guarantees that this is the only way any rename occurs. | Fix: Replace 'Nothing is renamed unless the user picks a suggestion, so the exposure depends on what users accept' with 'The roadmap describes users picking a suggested name with a click; it does not describe autonomous renaming.' Replace the risk rationale with 'Low. The roadmap describes name recommendations and user selection with a click, not autonomous renaming.'
-- [unsupported, major] Why it matters / second paragraph / behaviour: Every OneDrive web user already sees the dialogs this feature changes. | Found: Searched: OneDrive web rename file dialog upload file notification file name permissions; "Copilot Suggested Rename". Read roadmap and Copilot release notes; no source establishes that every user, regardless of permissions and account configuration, sees both dialogs. | Fix: Replace 'the item describes a change to dialogs every OneDrive web user already sees' with 'the item describes suggestions in the rename dialog and after a single supported-file upload'. Keep the service-desk and communication advice as analysis.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: Add to licensing.notes and the licensing paragraph: 'Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users must have licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the existing licensing-page citation and the narrower feature-specific gap. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [contradicted, blocker] rationale: impact; front matter: defaultState; What's changing / consistency: The impact rationale promises that users who rename or upload supported files will see suggestions, despite the page saying the arrival default is not stated. | Found: defaultState: "unknown"; "Microsoft has not stated what happens on arrival."; "OneDrive web users who rename files or upload a single supported file will see suggestions; how many depends on licensing Microsoft has not published." | Fix: Replace the impact rationale with: "Medium. The roadmap plans suggestions in OneDrive web rename dialogs and after a single supported-file upload. Microsoft has not stated the arrival default or which users are entitled to this feature."
 -->

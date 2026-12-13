@@ -109,19 +109,23 @@ changes:
     note: "Corrected after the independent check: Microsoft Copilot licensing now says it can be bought without a qualifying Microsoft 365 subscription; Copilot Chat inclusion attributed to the overview; overview's description of Copilot Chat in Outlook added; checklist step narrowed."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-13"
+    note: "Corrected after the independent check: the sensitivity-label DLP description now states that configuring it requires an E5 licence in the tenant."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "f4363c09e41169fba9949e31eedc2eae"
+  contradicted: 0
+  attempts: 0
+  hash: "3452a503d0dbb4f3ce14deeede6cd731"
 ---
 
 ## What's changing
@@ -142,7 +146,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 
 **Data exposure**
 - The feature works over the user's own mailbox. Microsoft's privacy page says user data used by Copilot Chat in Outlook is accessed through lexical indexing, and that the security, privacy and compliance commitments for Microsoft Copilot extend to Copilot Chat. No new data source is described for this feature.
-- Microsoft's Manage Copilot Chat page points to Microsoft Purview data loss prevention (DLP) to stop items with specific sensitivity labels being used in response summarisation in Microsoft Copilot and Copilot Chat. The linked [Purview documentation](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#coverage-of-email-and-file-content) says sensitivity-label DLP applies to Microsoft 365 Copilot and Copilot Chat and covers emails sent on or after January 1, 2025; calendar invites are not supported.
+- Microsoft's Manage Copilot Chat page points to Microsoft Purview data loss prevention (DLP) to stop items with specific sensitivity labels being used in response summarisation in Microsoft Copilot and Copilot Chat. The linked [Purview documentation](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#coverage-of-email-and-file-content) says sensitivity-label DLP applies to Microsoft 365 Copilot and Copilot Chat and covers emails sent on or after January 1, 2025; calendar invites are not supported. Configuring this sensitivity-label DLP control requires an E5 licence in the tenant ([licensing](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing)).
 
 **Security & identity**
 - No change described. Copilot Chat users sign in with a Microsoft Entra ID work or school account for enterprise data protection.
@@ -219,10 +223,4 @@ Microsoft Learn documents no setting that turns this feature on or off separatel
 risk: Low. The feature answers a user's own prompt about their own mailbox, and Microsoft documents mailbox access by Copilot Chat in Outlook and by licensed Microsoft Copilot as existing behaviour.
 cost: Low. Microsoft's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses; no feature-specific licence or meter is published, so the known cost is admin time and user communication.
 impact: Medium. The roadmap describes a desktop inbox catch-up capability invoked through prompts; no source says existing behaviour changes for users who do not ask about their inbox.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / applicability: Sensitivity-label DLP can protect email content in Microsoft 365 Copilot and Copilot Chat, without stating the licence qualification for configuring that protection. | Found: Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: After the sensitivity-label DLP description in Risk assessment > Data exposure, add: 'Configuring this sensitivity-label DLP control requires an E5 licence in the tenant.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

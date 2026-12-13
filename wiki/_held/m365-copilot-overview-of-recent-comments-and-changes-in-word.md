@@ -85,18 +85,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
+  claims: 51
   confirmed: 50
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ff391c5b6142aea261a7d5b4bec13813"
 ---
 
@@ -193,4 +195,12 @@ Microsoft has not stated what happens on arrival or which licence tier includes 
 risk: Low. The roadmap describes a summary of comments and changes in a user's Word files, shown in the Copilot chat pane, and the existing controls over Copilot features in Word apply to it.
 cost: Low. It is part of Copilot in Word, which Microsoft entitles through Microsoft 365 Copilot (Basic) or the Microsoft 365 Copilot add-on; no licence or meter specific to this summary is published. The known cost is user communication.
 impact: Medium. Noticed by people who co-author and review Word documents.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Base subscription / licensing: The Microsoft Copilot requirements page requires an eligible Microsoft 365 subscription or base licence for Microsoft Copilot. | Found: Fetched page: 'You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription.' Indexed excerpt: 'Users need a Microsoft Copilot license and a qualifying prerequisite license.' | Fix: Replace the Base subscription paragraph with: 'The current Microsoft Copilot requirements page says Copilot can be purchased without a qualifying Microsoft 365 subscription, but users need licences for the apps and services where they use it. Indexed Learn excerpts still list a qualifying prerequisite licence; confirm the applicable purchase terms before budgeting.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].governs; Risk assessment: Data exposure; Governance guidance; rationale: risk / applicability: BlockContentAnalysisServices excludes labelled content from Microsoft 365 Copilot in Word, Excel, PowerPoint and Outlook. | Found: Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps ... Support for this setting differs for clients and apps. | Fix: Add to row 2's note: 'Support differs by client and app; check the minimum supported versions in Microsoft's sensitivity-label capabilities tables.' The cited page links these at https://learn.microsoft.com/purview/sensitivity-labels-versions. | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
 -->

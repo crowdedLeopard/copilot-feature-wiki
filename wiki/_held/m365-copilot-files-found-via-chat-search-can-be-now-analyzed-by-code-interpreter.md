@@ -100,18 +100,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "e0b5bd6a7ef340ef8cf7e02e024db99c"
 ---
 
@@ -201,4 +203,10 @@ Microsoft documents no setting that turns off code interpreter's access to searc
 risk: Medium. Python analysis now reaches files found through Copilot Chat enterprise search, so overshared spreadsheets become easier to mine, and Microsoft documents no setting that turns this behaviour off on its own.
 cost: Low. Microsoft's code interpreter page says the capability is available to users with a Microsoft 365 Copilot licence; no meter or price for this change is published, so the cost is admin time on oversharing review.
 impact: Medium. Licensed users who analyse data in Copilot Chat, such as analysts and finance staff, notice it.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure / applicability: Microsoft Purview DLP can exclude sensitivity-labelled items from processing even when they appear in response citations. | Found: Your tenant must have an E5 license to configure the following DLP controls ... **Content contains** > **Sensitivity labels**, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Replace the DLP sentence with: 'Microsoft Purview DLP can exclude sensitivity-labelled items from processing even when they appear in response citations; configuring this sensitivity-label control requires an E5 licence in the tenant.' Keep the existing Microsoft Purview DLP link, whose Licensing section explicitly lists Content contains > Sensitivity labels. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

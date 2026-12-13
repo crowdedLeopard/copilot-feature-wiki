@@ -18,13 +18,16 @@ defaultState: "user-opt-in"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Teams use requires a Teams licence. No requirement specific to the recap delete button is published. Intelligent recap separately requires Teams Premium or Microsoft Copilot; recap without saved transcripts requires Microsoft Copilot."
+  notes: "Teams use requires a Teams licence. No requirement specific to the recap delete button is published. Intelligent recap separately requires Teams Premium or Microsoft Copilot; recap without saving transcripts requires Microsoft Copilot."
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["teams","m365-copilot","intelligent-recap","meeting-transcripts","meeting-memory","meeting-policy","retention","ediscovery","gcc","gcc-high"]
 sources:
   - title: "Microsoft 365 Roadmap 557170"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=557170"
     kind: "roadmap"
+  - title: "Recap in Microsoft Teams"
+    url: "https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef"
+    kind: "docs"
   - title: "Intelligent recap for Teams calls, meetings, and events"
     url: "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings"
     kind: "learn"
@@ -136,19 +139,23 @@ changes:
     note: "Corrected after verification: the AI summary expiry row now says, per the cmdlet reference, that changes apply only to newly generated recaps; the impact rationale's claim about attendee access is removed; action is now act-now."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-13"
+    note: "Corrected after verification: Microsoft Support says organisers and co-organisers can delete recap content, and that deletion is permanent and includes meeting memory; the open questions on recovery and memory are removed."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 63
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 3
-  attempts: 2
-  hash: "59d5c5d9a23e9d3f3163db5d87a90ea6"
+  contradicted: 0
+  attempts: 0
+  hash: "fea776e5435c6de9ab7ef2378dc1622e"
 ---
 
 ## What's changing
@@ -158,6 +165,8 @@ Teams has a new delete button on the meeting recap page. The roadmap item states
 The roadmap record gives the status as Launched, with a target of May CY2026, release phases General Availability and Targeted Release, for Worldwide (Standard Multi-Tenant), GCC and GCC High, on desktop. Microsoft Learn documents related recap deletion actions but does not explicitly identify them with this roadmap item as of November 2026, so what follows about its behaviour is the roadmap's description.
 
 Two Learn pages describe nearby delete actions. The meeting memory page says an organiser deletes meeting memory by deleting the meeting recap: open the **…** menu on the recap and select **Delete recap content**. That page says meeting memory is in preview and only available to organisations in the Teams TAP programme. The page on intelligent recap without saving transcripts says organisers can delete the AI summary from the **Recap** tab or from the Word document in OneDrive, and that deleting it in either place deletes it in the other. Neither page says it describes this roadmap item.
+
+Microsoft Support says deleting recap content permanently deletes supported recap contents and cannot be undone, and that it includes meeting memory if it exists ([Recap in Microsoft Teams](https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef)).
 
 ## Why it matters
 
@@ -173,7 +182,7 @@ Purview retention covers files in OneDrive, SharePoint and SharePoint Embedded; 
 - The roadmap says shared files in the meeting are not deleted, so files shared in the meeting remain after the recap content is gone.
 
 **Security & identity**
-- No new data access is described: the roadmap describes deletion only. Who counts as an organiser for the button, beyond the roadmap's word 'organizers', is not stated.
+- No new data access is described: the roadmap describes deletion only. Microsoft Support says meeting organisers and co-organisers can delete recap content ([Recap in Microsoft Teams](https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef)).
 
 **Autonomy & actions**
 - The roadmap describes an organiser selecting the button. It does not describe automatic or agent-driven deletion.
@@ -230,7 +239,7 @@ Where Purview retention applies, Learn says file retention takes precedence over
 
 - Which artifacts does the recap delete button remove, and are they preserved under Purview retention and legal hold where a policy applies? Watch the Teams recap pages on Microsoft Learn.
 - Will Microsoft add a meeting policy setting or admin control for the button? Watch the Set-CsTeamsMeetingPolicy reference and Message center.
-- Can deleted recap content be recovered, and does the button also delete meeting memory and the OneDrive AI summary document? Watch the recap pages on Microsoft Learn.
+- Does deleting recap content also delete the OneDrive AI summary document? Watch the recap pages on Microsoft Learn.
 - Does the button need any licence beyond Teams itself? Watch the Teams licensing pages.
 
 <!-- rationale
@@ -239,12 +248,8 @@ cost: Low. No licence or meter is documented for the delete button; the cost sho
 impact: Medium. Meeting organisers who use Teams recap see the button.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity / absence: Who can use the button beyond the roadmap's word 'organizers' is not stated. | Found: Meeting organizers and co-organizers can delete a recap and its contents, such as the meeting recording, transcript, memory and other details captured in the recap. | Fix: Replace 'Who counts as an organiser for the button, beyond the roadmap's word "organizers", is not stated' with 'Microsoft Support says meeting organisers and co-organisers can delete recap content.' Cite https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef. | Source: https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef
-- [contradicted, blocker] Open questions: recovery / absence: Whether deleted recap content can be recovered is an open documentation question. | Found: This action permanently deletes supported recap contents and can't be undone. | Fix: Remove 'Can deleted recap content be recovered' from the open question. Add to What's changing: 'Microsoft Support says deleting recap content permanently deletes supported recap contents and cannot be undone.' Cite https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef. Keep the separate question about the OneDrive AI summary document. | Source: https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef
-- [contradicted, blocker] Open questions: meeting memory / absence: Whether the recap delete button also deletes meeting memory is an open documentation question. | Found: Deleting recap content permanently deletes supported recap artifacts, including meeting memory if it exists. | Fix: Remove the meeting memory part of the open question and replace the remaining question with 'Does deleting recap content also delete the OneDrive AI summary document? Watch the recap pages on Microsoft Learn.' Add to What's changing: 'Microsoft Support says deleting recap content includes meeting memory if it exists.' Cite https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef. | Source: https://support.microsoft.com/office/meeting-recap-in-microsoft-teams-c2e3a0fe-504f-4b2c-bf85-504938f110ef
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note / date: The Manage intelligent recap page gives -1 as the value for no AI summary expiration. | Found: You can specify a value from 1 to 9999 days, or -1 for no expiration. | Fix: Add to the row note: 'The PowerShell reference differs: it allows 1 to 99999 days and says support for -1 is rolling out; until available in the tenant, -1 falls back to the 120-day default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. The existing 180-day command remains correct. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents
+- [supported, minor] controls[3].note; Governance controls: AI summary expiry row / behaviour: Learn gives a range of 1 to 9999 days for AI summary document expiry. | Found: You can specify a value from **1** to **9999** days, or **-1** for no expiration. | Fix: Replace 'Learn gives 1 to 9999 days, or -1 for no expiration' with 'The Teams admin center instructions give 1 to 9999 days, or -1 for no expiration; the Set-CsTeamsMeetingPolicy PowerShell reference instead lists 1 to 99999 days, or -1.' The differing PowerShell range is at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps#-intelligentrecapdocxfileexpirationdays. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents
 -->

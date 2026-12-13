@@ -110,18 +110,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 71
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "144cc034447b2b2a80ae6b1c3a6a91bb"
 ---
 
@@ -218,9 +220,12 @@ cost: Medium. Microsoft Copilot comes with Microsoft 365 E7 or as an add-on, and
 impact: Medium. Presentation authors on PowerPoint for Mac notice it when they choose to reference an email in a Copilot prompt; nobody else sees a change.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: external-email DLP coverage / absence: Whether external-email DLP excludes external emails referenced by Copilot in PowerPoint remains undocumented. | Found: It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data. ... Copilot excludes that email from grounding, summarization, and citation. | Fix: Remove the Open questions bullet 'Does the external-email DLP rule (preview) also exclude external emails referenced from Copilot in PowerPoint? Watch the Purview DLP for Microsoft 365 Copilot page.' The updated cited page explicitly covers email reasoning experiences that use email data; this feature is such an experience. Retain the preview qualification. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview route reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Replace the first sentence of controls[1].note and its rendered counterpart with: 'The route ends at the policy location. To exclude labelled items, add a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' Keep the policy-creation sentence. The steps are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist directs readers to review DLP alerts, but no controls-table row covers that monitoring control. | Found: Review DLP alerts for the Copilot location to see which labelled emails were excluded. The controls table instead lists licence assignment, sensitivity-label processing exclusions and a feature-specific tenant-switch gap. | Fix: Remove the After rollout bullet 'Review DLP alerts for the Copilot location to see which labelled emails were excluded.' It names a monitoring control with no controls-table row; do not add a row in this correction.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview route reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Replace the first sentence of controls[1].note and its rendered counterpart with: 'The route ends at the policy location. To exclude labelled items, add a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' Keep the policy-creation sentence. See https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Governance controls / behaviour: The external-email rule section does not explicitly name Copilot in PowerPoint. | Found: It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data. | Fix: Replace 'it does not name Copilot in PowerPoint for that rule' with 'its documented reach includes email summarization and reasoning experiences that use email data' at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. The missing individual app name no longer explains a coverage gap. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to review DLP alerts, but no controls-table row covers the monitoring control. | Found: 'Review DLP alerts for the Copilot location to see which labelled emails were excluded.' The table lists licence assignment, sensitivity-label processing restrictions and a feature-specific tenant-switch gap, not alert monitoring. | Fix: Remove the After rollout bullet 'Review DLP alerts for the Copilot location to see which labelled emails were excluded.' It names a monitoring control with no controls-table row; do not add a row in this correction.
 -->

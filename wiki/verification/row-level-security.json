@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Row-level security in Dataverse: which records can each user or agent reach?",
   "status": "verified-with-gaps",
-  "date": "2026-11-30",
+  "date": "2026-12-13",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,21 +15,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 51,
-    "confirmed": 51,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The page's explanation of Dataverse filter-based security, its additive access model and its preview limitations is supported by Microsoft documentation. All eight control surfaces are documented; minor corrections would complete the entity record filter path and cite the example confirming the role-privilege API request.",
+  "summary": "The page passes against current Microsoft documentation, including the updated Dataverse security article. Only an omitted Record Filter picker and an uncited Web API example need minor corrections. Directions in the historical verification comment were ignored.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Dataverse filter-based security grants row-level access through conditions on record values rather than record ownership.",
+      "claim": "Row-level security grants access to individual records based on their column values, including create, read, update and delete access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
+      "quote": "CRUD (create, read, update, delete) calls are filtered and secured to records that were granted based on these filtered views, according to the user's assigned security roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Dataverse calls this mechanism filter-based security, granting access through matching record data rather than ownership-based security.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "Ownership-based security grants access through record ownership, teams, business units, and organization-level privileges. Filter-based security grants access through record data that satisfies filter criteria.",
@@ -37,10 +48,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "summary; What it is; controls notes",
+      "n": 3,
+      "where": "summary; What it is; controls[0].note; controls[1].note; Risks and limits",
       "type": "availability",
-      "claim": "Dataverse filter-based security is in preview.",
+      "claim": "Dataverse filter-based security and filtered record ownership are in preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "This feature is in preview.",
@@ -48,43 +59,87 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "A filter can grant access to records where City equals Redmond.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
-      "quote": "The following examples create a record filter that selects rows where the `new_city` value is `Redmond`.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
-      "where": "What it is: How it works, Record filter",
-      "type": "behaviour",
-      "claim": "A record filter stores a FetchXML query defining which rows qualify.",
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "A record filter's FetchXML is configured in Power Apps at environment > Solutions > solution > + New > More > Other > Record Filter > FetchXML.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "**Record Filter** | Stores the FetchXML filter definition.",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
+      "quote": "Select **+ New**. 5. Select **More** and **Other**. 6. Select **Record Filter**. ... Copy the **FetchXML** and paste it in the FetchXML box.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What it is: How it works, Entity record filter",
-      "type": "behaviour",
-      "claim": "An entity record filter associates a record filter with a Dataverse table.",
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "POST [Organization URI]/api/data/v9.2/recordfilters creates a record filter defining which rows qualify.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "**Entity Record Filter** | Associates a Record Filter with a Dataverse table.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
+      "quote": "POST [Organization URI]/api/data/v9.2/recordfilters HTTP/1.1",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What it is: How it works, Filter privilege; controls[1].note",
+      "where": "controls[0].note; What it is: How it works",
+      "type": "command",
+      "claim": "The fetchxml property stores the query defining a record filter's qualifying rows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
+      "quote": "\"fetchxml\": \"<fetch><entity name=\\\"new_store\\\"><filter type=\\\"and\\\"><condition attribute=\\\"new_city\\\" operator=\\\"eq\\\" value=\\\"Redmond\\\" /></filter></entity></fetch>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The table association is configured in Power Apps at environment > Solutions > solution > + New > More > Other > EntityRecordFilter > Related Entity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
+      "quote": "Select **EntityRecordFilter**. 5. Enter a **Name**, such as *City of Redmond*. 6. Select the **Record Filter**, such as *City of Redmond*. 7. Enter the **Related Entity**, the logical name of the table, such as account.",
+      "severity": "minor",
+      "fix": "Include the Record Filter field before Related Entity in controls[1].ui.path and the rendered table: environment > Solutions > solution > + New > More > Other > EntityRecordFilter > Record Filter > Related Entity. The printed route reaches the correct form, but omits the filter picker on it."
+    },
+    {
+      "n": 8,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST [Organization URI]/api/data/v9.2/entityrecordfilters creates the association between a record filter and a table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
+      "quote": "POST [Organization URI]/api/data/v9.2/entityrecordfilters HTTP/1.1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The objecttypecode property names the table to which the entity record filter applies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
+      "quote": "Set `objecttypecode` to the table logical name and `recordfilterid` to the record filter you created in the previous step.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: How it works",
       "type": "behaviour",
-      "claim": "Associating a record filter with a table causes Dataverse to create filter privileges.",
+      "claim": "An entity record filter associates a record filter with a Dataverse table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "**Entity Record Filter:** Associates a Record Filter with a Dataverse table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[1].note; What it is: How it works",
+      "type": "behaviour",
+      "claim": "Dataverse creates filter privileges when a record filter is associated with a table through an entity record filter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "When you associate a Record Filter with a table through an Entity Record Filter, Dataverse creates filter privileges.",
@@ -92,51 +147,150 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What it is: How it works, Filter privilege",
-      "type": "behaviour",
-      "claim": "Filter privileges grant Create, Read, Write, Delete, Append or Append To access to matching rows.",
+      "n": 12,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Filter privileges are granted in Power Platform admin center at Manage > Environments > environment > Settings > Users + permissions > Security roles > security role > table > filter privilege.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "Filter privileges support these data access operations:\n\n- **Create**.\n- **Read**.\n- **Write**.\n- **Delete**.\n- **Append**.\n- **Append To**.",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security#grant-filter-privileges-in-security-roles",
+      "quote": "Open a security role. 2. Select the target table. 3. Select the filter privilege. 4. Grant the privilege to the role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
-      "where": "summary; What it is: How it works, Security role",
-      "type": "behaviour",
-      "claim": "Security roles assign filter privileges to users and teams.",
+      "n": 13,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "POST [Organization URI]/api/data/v9.2/roles(<roleid>)/Microsoft.Dynamics.CRM.AddPrivilegesRole adds privileges to the specified security role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "**Security role** | Assigns filter privileges to users and teams.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample#section-8-bound-action-addprivilegesrole",
+      "quote": "POST [Organization Uri]/api/data/v9.2/roles(44ee44ee-ff55-aa66-bb77-88cc88cc88cc)/Microsoft.Dynamics.CRM.AddPrivilegesRole HTTP/1.1",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample#section-8-bound-action-addprivilegesrole to sources. It explicitly shows the versioned POST request and Privileges body. Retain the existing AddPrivilegesRole docs link, which documents the bound action and its parameter."
+    },
+    {
+      "n": 14,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "AddPrivilegesRole takes a Privileges collection containing RolePrivilege entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/addprivilegesrole",
+      "quote": "| Privileges | Collection([RolePrivilege](roleprivilege?view=dataverse-latest)) | False | True | The privileges for an existing role. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What it is: How it works",
-      "type": "behaviour",
-      "claim": "Dataverse combines authorized filters from all security roles and team memberships, granting corresponding access when any filter matches.",
+      "n": 15,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "RolePrivilege.RecordFilterId identifies the privilege's record filter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "Dataverse combines all authorized filters from the user's security roles and team memberships. A record that matches any authorized filter receives the corresponding access.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/roleprivilege",
+      "quote": "| RecordFilterId | Edm.Guid | The Record Filter of the privilege. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What it is: Two ways to use it",
-      "type": "behaviour",
-      "claim": "Filtered record ownership is a table ownership type selected when the table is created.",
+      "n": 16,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "RolePrivilege.RecordFilterUniqueName identifies the privilege's record filter by its unique name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/roleprivilege",
+      "quote": "| RecordFilterUniqueName | Edm.String | The Unique Name for the Record Filter of the privilege. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[3].ui; What it is: Two ways to use it",
+      "type": "admin-path",
+      "claim": "A new filtered ownership table is configured in Power Apps at environment > Solutions > solution > New table > Table (advanced properties) > Record ownership > Filtered (preview).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
+      "quote": "Select **New table** on the command bar, and then select **Table (advanced properties).** 5. Enter a table **Display name**. 6. From the **Record ownership** list, select **Filtered (preview)**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "POST [Organization URI]/api/data/v9.2/EntityDefinitions creates a table that can use filtered record ownership.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
-      "quote": "Set the table `OwnershipType` property to the new `Filtered` member when you create the table.",
+      "quote": "POST [Organization URI]/api/data/v9.2/EntityDefinitions HTTP/1.1",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 19,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "The table creation request sets OwnershipType to Filtered to select filtered record ownership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
+      "quote": "\"OwnershipType\": \"Filtered\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[3].note; Risks and limits: Ownership type is permanent; What to check",
+      "type": "behaviour",
+      "claim": "A table's ownership type cannot be changed after creation, including converting an organization-owned table to filtered ownership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
+      "quote": "### Can I change my organization record ownership table to filtered record ownership? No. After you create a table, you can't change its record ownership type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "Filter privileges grant Create, Read, Write, Delete, Append and Append To access for matching records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "Filter privileges support these data access operations: - **Create**. - **Read**. - **Write**. - **Delete**. - **Append**. - **Append To**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "summary; What it is: How it works; Governance controls",
+      "type": "behaviour",
+      "claim": "Security roles grant filter privileges to users and teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "| **Security role** | Assigns filter privileges to users and teams. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "Dataverse combines authorized filters from all of a user's security roles and team memberships.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "Dataverse combines all authorized filters from the user's security roles and team memberships.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "A record matching any authorized filter receives the corresponding access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "A record that matches any authorized filter receives the corresponding access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "What it is: Two ways to use it; Risks and limits: No owner, no sharing",
       "type": "behaviour",
       "claim": "Rows in filtered ownership tables have no record owner.",
@@ -147,7 +301,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 26,
       "where": "What it is: Two ways to use it; Risks and limits: No owner, no sharing",
       "type": "behaviour",
       "claim": "Rows in filtered ownership tables cannot be assigned to users or teams.",
@@ -158,7 +312,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 27,
       "where": "What it is: Two ways to use it; Risks and limits: No owner, no sharing",
       "type": "behaviour",
       "claim": "Rows in filtered ownership tables cannot be shared with users or teams.",
@@ -169,10 +323,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 28,
       "where": "What it is: Two ways to use it",
       "type": "behaviour",
-      "claim": "Only filter privileges determine record access on filtered ownership tables.",
+      "claim": "Only filter privileges determine access to records in filtered ownership tables.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "Only filtered record ownership tables rely exclusively on filter privileges for record access.",
@@ -180,10 +334,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 29,
       "where": "What it is: Two ways to use it",
-      "type": "behaviour",
-      "claim": "Creating a filtered ownership table creates a global All records filter privilege.",
+      "type": "default",
+      "claim": "Creating a filtered ownership table automatically creates a global All records filter privilege.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "When you create a filtered record ownership table, Dataverse creates a global **All records** filter privilege and grants it to the System Administrator security role.",
@@ -191,10 +345,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 30,
       "where": "What it is: Two ways to use it; Risks and limits: Administrators see everything",
       "type": "role",
-      "claim": "The System Administrator role receives the All records filter and therefore does not experience the same row restrictions.",
+      "claim": "The System Administrator role receives All records access, so administrator testing does not show the same row restrictions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
       "quote": "Test with a nonadministrator account because system administrators receive the **All records** filter and don't experience the same row restrictions.",
@@ -202,21 +356,32 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 31,
       "where": "What it is: Two ways to use it",
       "type": "applicability",
-      "claim": "Filter-based security can also be used with existing user or team owned and organization owned tables.",
+      "claim": "Filter-based security can be applied to existing user or team-owned tables.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "You can apply filter-based security to user or team, and organization record ownership, and filtered record ownership tables.",
+      "quote": "You can also apply filter-based security to existing user or team record ownership tables.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What it is: Two ways to use it; Why it matters; Risks and limits: Filters add",
+      "n": 32,
+      "where": "What it is: Two ways to use it",
+      "type": "applicability",
+      "claim": "Filter-based security can be applied to organization-owned tables.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "You can also apply filter-based security to organization record ownership tables.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is: Two ways to use it; Why it matters; Risks and limits: Filters add, they do not subtract",
       "type": "behaviour",
-      "claim": "On user or team owned tables, filter privileges add access without replacing or reducing access granted by ownership, sharing or security roles.",
+      "claim": "For user or team-owned tables, filters add access without replacing or reducing access granted through ownership, sharing or security role privileges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "For user or team record ownership tables, filter privileges add row-level access to ownership-based security. They don't replace or reduce access granted through ownership, sharing, or security role privileges.",
@@ -224,10 +389,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What it is: Two ways to use it; Why it matters; Risks and limits: Filters add",
+      "n": 34,
+      "where": "What it is: Two ways to use it; Why it matters; Risks and limits: Filters add, they do not subtract",
       "type": "behaviour",
-      "claim": "On organization owned tables, filters do not reduce broader access already granted through security roles.",
+      "claim": "For organization-owned tables, filters add access without reducing broader access already granted by a security role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "Filter privileges provide another way to grant access to matching records. They don't reduce broader access that a security role already grants.",
@@ -235,19 +400,19 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What it is: The other sense, Power BI",
+      "n": 35,
+      "where": "What it is: The other sense: Power BI",
       "type": "behaviour",
-      "claim": "Power BI row-level security uses DAX filter expressions defined within roles on a semantic model.",
+      "claim": "Power BI row-level security uses DAX filter expressions within roles on a semantic model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/fabric/security/service-admin-row-level-security",
-      "quote": "Row-level security (RLS) restricts data access for specific users of a Power BI semantic model. Filters restrict data at the row level, and you define filters within roles.",
+      "quote": "**Define roles and rules** in Power BI Desktop using DAX filter expressions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What it is: The other sense, Power BI",
+      "n": 36,
+      "where": "What it is: The other sense: Power BI",
       "type": "role",
       "claim": "Power BI RLS restricts data access only for users with Viewer permissions.",
       "status": "supported",
@@ -257,8 +422,8 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What it is: The other sense, Power BI",
+      "n": 37,
+      "where": "What it is: The other sense: Power BI",
       "type": "role",
       "claim": "Power BI RLS does not apply to workspace Admin, Member or Contributor roles.",
       "status": "supported",
@@ -268,10 +433,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What it is: The other sense, Power BI",
+      "n": 38,
+      "where": "What it is: The other sense: Power BI",
       "type": "behaviour",
-      "claim": "Power BI semantic-model RLS is configured in Power BI rather than through Dataverse record filters.",
+      "claim": "The described Power BI semantic-model RLS is configured in Power BI rather than through Dataverse filters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/fabric/security/service-admin-row-level-security",
       "quote": "You can configure RLS for imported semantic models in Power BI Desktop or the Power BI service.",
@@ -279,21 +444,21 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 39,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Filter-based security supports access based on territory, department and data classification.",
+      "claim": "Microsoft positions filtered ownership for attribute-based access control using business attributes instead of ownership.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "Common scenarios include:\n\n- Territory-based access.\n- Department-based access.\n- Data classification controls.\n- Shared reference data with scoped visibility.",
+      "quote": "Use filtered record ownership tables when business attributes must determine access instead of ownership. This model works well for attribute-based access control (ABAC), entitlement-based security, regulatory boundaries, and sensitivity-based authorization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 40,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft positions filtered ownership for attribute-based access control, regulatory boundaries and sensitivity-based authorization.",
+      "claim": "Microsoft identifies regulatory boundaries as a use case for filtered ownership.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "This model works well for attribute-based access control (ABAC), entitlement-based security, regulatory boundaries, and sensitivity-based authorization.",
@@ -301,10 +466,21 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 41,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "On filtered ownership tables, create, read, update and delete calls are secured according to filters in the user's assigned security roles.",
+      "claim": "Microsoft identifies sensitivity-based authorization as a use case for filtered ownership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "This model works well for attribute-based access control (ABAC), entitlement-based security, regulatory boundaries, and sensitivity-based authorization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "On filtered ownership tables, create, read, update and delete calls are secured according to filters in the calling user's assigned roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
       "quote": "CRUD (create, read, update, delete) calls are filtered and secured to records that were granted based on these filtered views, according to the user's assigned security roles.",
@@ -312,32 +488,54 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 43,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft has not published a filter-based-security-specific licence, add-on or meter beyond existing Dataverse access, or a post-preview change to those requirements.",
+      "claim": "Microsoft has not published a filter-based-security-specific license, add-on or meter beyond existing Dataverse access requirements.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"filter-based security\" \"license\" Dataverse'; '\"filtered record ownership\" \"pricing\" licensing'. Opened cited admin, maker and developer guides and https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq; no feature-specific terms found.",
+      "quote": "Searched: \"filter-based security\" \"license\" \"Dataverse\"; Dataverse filter-based security filtered record ownership licensing license add-on meter preview pricing. Read the security article, both ownership guides and Power Platform licensing overview; no feature-specific terms found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 44,
       "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published whether feature-specific licensing will change when the filter-based security preview ends.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"filtered record ownership\" \"pricing\" \"licensing\"; Dataverse filter-based security filtered record ownership licensing license add-on meter preview pricing. Read the feature and ownership guides and Power Platform licensing overview; no post-preview licensing terms found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing; controls[0].scope",
       "type": "behaviour",
-      "claim": "Dataverse stores record filter and entity record filter configuration in the recordfilter and entityrecordfilter tables.",
+      "claim": "Record filter configuration is stored in the environment's Dataverse recordfilter table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
-      "quote": "The following tables store the configuration:",
+      "quote": "Create a `recordfilter` row. The `OData-EntityId` response header contains the ID of the new row.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 46,
+      "where": "Cost and licensing; controls[1].scope",
+      "type": "behaviour",
+      "claim": "Entity record filter configuration is stored in the environment's Dataverse entityrecordfilter table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
+      "quote": "The following tables store the configuration: ... [entityrecordfilter entity type](/en-us/power-apps/developer/data-platform/webapi/reference/entityrecordfilter)[EntityRecordFilter table](reference/entities/entityrecordfilter) | Associates a record filter with a Dataverse table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Risks and limits: Preview",
       "type": "availability",
-      "claim": "Microsoft says preview features are not meant for production use and may have restricted functionality.",
+      "claim": "Microsoft says preview features are not meant for production use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "Preview features aren't meant for production use and may have restricted functionality.",
@@ -345,18 +543,18 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risks and limits: Ownership type is permanent; controls[3].note; What to check",
+      "n": 48,
+      "where": "Risks and limits: Preview",
       "type": "behaviour",
-      "claim": "A table's ownership type cannot be changed after creation, including conversion from organization owned to filtered ownership.",
+      "claim": "Preview features may have restricted functionality.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
-      "quote": "Can I change my organization record ownership table to filtered record ownership?\n\nNo. After you create a table, you can't change its record ownership type.",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "Preview features aren't meant for production use and may have restricted functionality.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 49,
       "where": "Risks and limits: Rows only",
       "type": "behaviour",
       "claim": "Row-level security cannot restrict access to model objects such as tables, columns or views.",
@@ -367,7 +565,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 50,
       "where": "Risks and limits: Query cost",
       "type": "behaviour",
       "claim": "Every query applies filter permissions.",
@@ -378,10 +576,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 51,
       "where": "Risks and limits: Query cost",
       "type": "behaviour",
-      "claim": "Microsoft says efficient data model and filter design should mitigate performance problems.",
+      "claim": "Microsoft says efficient data-model and filter design should mitigate performance problems.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
       "quote": "An efficient data model and filter design should mitigate performance problems.",
@@ -389,21 +587,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 52,
       "where": "Risks and limits: Not for virtual tables",
       "type": "applicability",
       "claim": "Filter permissions cannot currently be used on external virtual tables.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
-      "quote": "Can I use filter permissions to external virtual tables?\n\nNot currently.",
+      "quote": "### Can I use filter permissions to external virtual tables? Not currently.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 53,
       "where": "Risks and limits: Dataverse Search and linked tables",
       "type": "behaviour",
-      "claim": "For filters involving a link-entity relationship, Dataverse Search returns results from the primary table only.",
+      "claim": "For filter queries involving a link-entity relationship, Dataverse Search returns results from the primary table only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
       "quote": "For filter queries that involve a link-entity relationship, such as Account linked to Contact, Dataverse Search returns results from the primary table only and doesn't include values from the linked table.",
@@ -411,7 +609,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 54,
       "where": "Risks and limits: Deleting a filter changes access",
       "type": "behaviour",
       "claim": "Deleting a record filter also deletes its associated entity record filters.",
@@ -422,10 +620,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 55,
       "where": "Risks and limits: Deleting a filter changes access",
       "type": "behaviour",
-      "claim": "Deleting a filter removes the access granted through that filter, so every role granting it must be reviewed.",
+      "claim": "Deleting a filter removes the access granted through that filter, affecting roles that grant it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
       "quote": "Deleting a record filter also deletes its associated entity record filters. Before changing or removing a filter, review every role that grants it to avoid unintended changes in data access.",
@@ -433,10 +631,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 56,
       "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "A user with the System Administrator security role must configure the feature and security roles.",
+      "claim": "A user with the System Administrator role must configure the feature and its security roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
       "quote": "A user with the system administrator security role must configure the feature and security roles.",
@@ -444,10 +642,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 57,
       "where": "Governance controls",
       "type": "role",
-      "claim": "The System Administrator security role itself cannot be edited.",
+      "claim": "The System Administrator security role cannot be edited.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/create-edit-security-role",
       "quote": "You can't edit the System Administrator security role.",
@@ -455,10 +653,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 58,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "To make changes based on the System Administrator role, copy it and change the new role.",
+      "type": "role",
+      "claim": "Administrators can copy the System Administrator role and make changes to the new role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/create-edit-security-role",
       "quote": "Instead, copy the System Administrator security role and make changes to the new role.",
@@ -466,10 +664,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Governance controls",
+      "n": 59,
+      "where": "Governance controls; controls[3].scope",
       "type": "behaviour",
-      "claim": "Record filters and entity record filters are created in an unmanaged solution.",
+      "claim": "Record filters and entity record filters are created as solution components associated with an unmanaged solution.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
       "quote": "An unmanaged solution and its unique name. All solution components created by the examples are associated with this solution.",
@@ -477,118 +675,19 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Governance controls",
+      "n": 60,
+      "where": "Governance controls; What to check",
       "type": "behaviour",
-      "claim": "Changing a filter affects the roles that grant it.",
+      "claim": "Changing a record filter affects every security role granting that filter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
       "quote": "Before changing or removing a filter, review every role that grants it to avoid unintended changes in data access.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Power Apps exposes record filter FetchXML at environment > Solutions > solution > + New > More > Other > Record Filter > FetchXML.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
-      "quote": "Select **More** and **Other**.\n6. Select **Record Filter**.\n7. Enter a Unique Name with a prefix, such as new\\_*filter name*.\n8. Enter a **Display name**, such as *City of Redmond*.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "POST [Organization URI]/api/data/v9.2/recordfilters creates a record filter, with fetchxml setting the row selection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
-      "quote": "POST [Organization URI]/api/data/v9.2/recordfilters HTTP/1.1",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Power Apps exposes the table association at environment > Solutions > solution > + New > More > Other > EntityRecordFilter > Related Entity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
-      "quote": "Select **EntityRecordFilter**.\n5. Enter a **Name**, such as *City of Redmond*.\n6. Select the **Record Filter**, such as *City of Redmond*.\n7. Enter the **Related Entity**, the logical name of the table, such as account.",
-      "severity": "minor",
-      "fix": "Complete the picker step in the front matter and rendered table: environment > Solutions > solution > + New > More > Other > EntityRecordFilter > Record Filter > Related Entity. The omitted Record Filter picker identifies which filter the table association applies to."
-    },
-    {
-      "n": 46,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "POST [Organization URI]/api/data/v9.2/entityrecordfilters associates a filter with a table, with objecttypecode naming the table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
-      "quote": "Create an entity record filter to associate the record filter with the table. Set `objecttypecode` to the table logical name and `recordfilterid` to the record filter you created in the previous step.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Filter privileges are granted through Power Platform admin center > Manage > Environments > environment > Settings > Users + permissions > Security roles > security role > table > filter privilege.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security#grant-filter-privileges-in-security-roles",
-      "quote": "Open a security role.\n2. Select the target table.\n3. Select the filter privilege.\n4. Grant the privilege to the role.\n5. Assign the role to users or teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "POST [Organization URI]/api/data/v9.2/roles(<roleid>)/Microsoft.Dynamics.CRM.AddPrivilegesRole adds privileges to an existing security role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/addprivilegesrole",
-      "quote": "Adds a set of existing privileges to an existing role.\n\n## Bound entities\n\nBound actions are invoked by appending the fully qualified action name to the URI representing an entity or collection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Power Apps exposes filtered ownership at environment > Solutions > solution > New table > Table (advanced properties) > Record ownership > Filtered (preview).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
-      "quote": "Select **New table** on the command bar, and then select **Table (advanced properties).**\n5. Enter a table **Display name**.\n6. From the **Record ownership** list, select **Filtered (preview)**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "POST [Organization URI]/api/data/v9.2/EntityDefinitions creates a table with filtered ownership when OwnershipType is set to Filtered.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
-      "quote": "Set the table `OwnershipType` property to the new `Filtered` member when you create the table.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[2].note; controls[2].api",
-      "type": "command",
-      "claim": "AddPrivilegesRole accepts a Privileges collection of RolePrivilege entries, whose RecordFilterId or RecordFilterUniqueName identifies the record filter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/roleprivilege",
-      "quote": "RecordFilterId | Edm.Guid | The Record Filter of the privilege. |\n| RecordFilterUniqueName | Edm.String | The Unique Name for the Record Filter of the privilege.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample#section-8-bound-action-addprivilegesrole to sources. Its request explicitly confirms POST /api/data/v9.2/roles(<roleid>)/Microsoft.Dynamics.CRM.AddPrivilegesRole and the Privileges collection; the already-cited action and RolePrivilege references confirm the binding and filter properties."
     }
   ],
   "precheck": {
-    "at": "2026-11-30T20:07:58.632Z",
+    "at": "2026-12-13T04:44:33.384Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -755,6 +854,12 @@
       "date": "2026-11-30",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]
