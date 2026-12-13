@@ -65,15 +65,17 @@ changes:
     note: "New briefing: Interpreter agent in Teams Rooms on Windows with Teams Rooms Pro, including the differing wording of the 20-hour allowance on two Microsoft pages."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -173,11 +175,10 @@ cost: Low. Learn says Teams Rooms Pro includes 20 hours of interpretation a mont
 impact: Medium. People in meeting rooms with Pro-licensed Teams Rooms on Windows devices notice it; other users and clients are unaffected by this change.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Languages; Governance guidance: At rollout / behaviour: Interpreter supports the nine languages listed on its admin page. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: Qualify the language statements: 'The Interpreter admin page lists nine languages; the May 20, 2026 Teams admin release notes also announce Traditional Chinese support.' Cite https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026, which says 'Traditional Chinese is now officially supported.' Do not infer a revised language count. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] controls[1].api / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled hides voice simulation. | Found: To hide the Simulate my voice option, use the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled | Fix: Keep the call, which the feature page explicitly documents. Add to the row note: 'The Set-CsTeamsMeetingPolicy reference currently lists only Enabled and Disabled, whereas the Interpreter management page also documents VoiceSimulationDisabled.' The reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] controls[1].note; Why it matters / default: VoiceSimulationInInterpreter defaults to Enabled, making Simulate my voice the initial voice choice. | Found: Enabled: Sets the default value for Choose your voice when interpreted to Simulate my voice. ... This is the default value. | Fix: Retain the attribution to the Interpreter admin page and add: 'The Set-CsTeamsMeetingPolicy reference instead lists Disabled as the default for VoiceSimulationInInterpreter; verify the effective policy value rather than assuming either default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] Why it matters / behaviour: A Teams Room signs in through a room resource account shared by devices dedicated to that space. | Found: Each physical meeting room needs its own Teams Rooms resource account. Teams devices dedicated for that space can share the same resource account | Fix: Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-deploy#creating-resource-accounts-for-your-microsoft-teams-rooms for the shared room account premise. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-deploy#creating-resource-accounts-for-your-microsoft-teams-rooms
+- [supported, minor] What's changing; Scope: Languages; Governance guidance: At rollout / behaviour: The Interpreter admin page lists nine languages: Mandarin Chinese, English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: Qualify the current language statements with: 'The Interpreter admin page lists nine languages; the May 20, 2026 Teams admin release notes also announce Traditional Chinese support.' Add https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026 to sources; it says 'Traditional Chinese is now officially supported.' Do not infer a revised language count. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] controls[1].note; Why it matters; Governance controls: second row / default: The Interpreter admin page describes Enabled as the default for VoiceSimulationInInterpreter. | Found: By default, this parameter is set to enabled. | Fix: Retain the attribution to the Interpreter admin page and add: 'The Set-CsTeamsMeetingPolicy reference is internally inconsistent: its possible-values list marks Enabled as the default, but its parameter-properties table lists Disabled. Verify the effective policy value rather than assuming either default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] Why it matters / behaviour: A Teams Room uses a shared room resource account rather than requiring each room participant to sign in individually. | Found: Each physical meeting room needs its own Teams Rooms resource account. Teams devices dedicated for that space can share the same resource account | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/rooms-deploy#creating-resource-accounts-for-your-microsoft-teams-rooms to sources for the shared room account premise. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-deploy
 -->

@@ -72,7 +72,7 @@ controls:
     note: "Use row 1 or row 2, which remove Copilot features in Word more broadly."
 confidence: "medium"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-13"
 roadmapModified: "2025-07-21T23:15:32"
 changes:
   - date: "2026-12-02"
@@ -85,19 +85,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected the licensing paragraph: Microsoft Copilot requirements says Copilot can be bought without a qualifying Microsoft 365 subscription, with licences needed for the apps where it is used."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-12"
-  version: 2
+  status: "verified"
+  date: "2026-12-13"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6b50db1e2bde5383ff447297edadad33"
+  contradicted: 0
+  attempts: 0
+  hash: "c6b4812261101b3e4e783986829a7157"
 ---
 
 ## What's changing
@@ -134,7 +138,7 @@ Microsoft has not stated whether the tab is on by default or which licence tier 
 
 **Licence.** The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) says users without the Microsoft 365 Copilot add-on licence can use Copilot in Word, Excel, PowerPoint and OneNote (Microsoft 365 Copilot (Basic)), with in-app features including "Word: Draft, rewrite, and summarize documents". Add-on holders (Microsoft 365 Copilot (Premium)) get the full experience of Copilot in Word. Users with only Copilot Chat (Basic) do not have access to Copilot in Word. Which tier includes the Activity tab is not yet published.
 
-**Base subscription.** [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) lists an eligible Microsoft 365 subscription or base licence as required.
+**App licences.** [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) says Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it.
 
 **Meter.** No meter is documented for this feature at the time of writing (December 2026). The overview page says some features are subject to fair use limits.
 
@@ -189,12 +193,4 @@ Microsoft Learn documents no setting that turns off the Activity tab or the docu
 risk: Low. The roadmap describes a summary of comments and changes already in the document, shown to someone who has it open; no new data source, sharing or action is described.
 cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) and the Microsoft 365 Copilot add-on licence; no meter is documented for this tab, and which tier includes it is not yet published. The known cost is communication and help desk time.
 impact: Medium. Copilot in Word users on Windows desktop who work on shared, commented documents will see a new tab; administrators see no new setting.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Base subscription / licensing: Microsoft Copilot requirements lists an eligible Microsoft 365 subscription or base licence as required. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the Base subscription paragraph with: '**App licences.** Microsoft Copilot requirements says Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it.' Keep the existing requirements-page link. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: The July 8, 2025 release notes say Copilot generates a summary in the Word window when users open a document. | Found: Automatic summary of documents on file-open in Word [Windows, Mac, Web] When users open a document, Copilot generates a summary in the Word window. | Fix: Keep the historical release-note attribution, but add: 'The current support page qualifies automatic summaries: they only show as open with a Microsoft Copilot (work) license and a document saved in OneDrive or SharePoint; automatic generation requires at least 200 words.' Cite https://support.microsoft.com/office/create-a-summary-of-your-document-with-copilot-in-word-79bb7a0a-3bf7-41fe-8c09-56f855b669bf. | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
 -->

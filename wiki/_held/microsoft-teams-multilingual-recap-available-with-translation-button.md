@@ -121,18 +121,20 @@ changes:
     note: "Added the Teams admin center path for the intelligent recap meeting policy option, linked the AllowIntelligentRecap command to Manage intelligent recap for Teams meetings, and narrowed its reach to newly created meetings organised by users with the policy."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "4a74c74e5a9202328117ed6a17065d29"
 ---
 
@@ -227,4 +229,10 @@ Microsoft Learn documents no setting that turns the translation button on or off
 risk: Low. The roadmap describes users changing the language of a recap they already have, and intelligent recap itself stays under the existing licence and meeting policy controls.
 cost: Low. Known indirect costs are communication and help-desk time for users already licensed for intelligent recap. Microsoft has not published a price or licence rule specific to the translation button.
 impact: Low. Users who hold a Teams Premium or Microsoft Copilot licence and attend meetings with live translated transcription are the ones who notice the option.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].note; Governance controls: rendered row note and prose / applicability: The Set-CsTeamsMeetingPolicy reference says AllowIntelligentRecap is not fully released and will have no effect. | Found: Controls whether Intelligent Recap is allowed for the user's meetings. Set this parameter to $false to turn off Intelligent Recap for meetings with or without a saved transcript. This setting doesn't turn off Copilot. | Fix: Remove 'Cmdlet reference: AllowIntelligentRecap not fully released and will have no effect.' from controls[1].note and the rendered row note. Replace the prose sentence beginning 'The Set-CsTeamsMeetingPolicy reference says' with 'The Set-CsTeamsMeetingPolicy reference now documents -AllowIntelligentRecap $false as turning off intelligent recap for meetings with or without a saved transcript, and states that Teams honors the configured value for newly created meetings that save a transcript.' Keep the existing reference URL: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 -->

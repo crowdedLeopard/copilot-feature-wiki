@@ -118,15 +118,17 @@ changes:
     note: "Corrected: status now Launched, per the roadmap record (MC1485411's October 2026 rollout window kept as Microsoft's schedule); the Security & identity bullet now says only that no identity change is described."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-01"
+  status: "verified-with-gaps"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -226,4 +228,10 @@ If nobody acts, the capability reaches users who already have Copilot in Excel, 
 risk: Medium. Excel canvas presents workbook data as a finished-looking, self-refreshing report written by Copilot. It reaches users without an admin switch of its own, so the existing Copilot privacy, label and audit controls are what govern it.
 cost: Low. The known cost is user communication and training. Copilot in Excel comes with or without the Microsoft 365 Copilot add-on licence, and Microsoft has not published which of those includes Excel canvas.
 impact: Medium. Microsoft says it affects users with access to Copilot in Excel. Analysts and report owners who build summaries from workbooks are the people most likely to notice it.
+-->
+
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters / behaviour: Users could already ask Copilot to analyze Excel data before Excel canvas arrived. | Found: September, 2024 ... Copilot in Excel, now no longer in Preview but Generally Available, works alongside you to analyze and explore your data, answering questions in natural language and revealing insights without the need for complex formulas. | Fix: Cite https://learn.microsoft.com/copilot/improve/release-notes-archive#september,-2024 for the existing ability to ask Copilot to analyze Excel data. | Source: https://learn.microsoft.com/copilot/improve/release-notes-archive#september,-2024
 -->

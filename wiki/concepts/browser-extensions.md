@@ -4,8 +4,8 @@ title: "Browser extensions in Microsoft Edge: which extensions can users install
 slug: "browser-extensions"
 summary: "Edge extension policies decide which add-ons users may install, which are installed for them, which permissions and websites extensions may use, and whether users can sideload or request blocked ones."
 created: "2026-12-12"
-updated: "2026-12-12"
-version: 2
+updated: "2026-12-13"
+version: 3
 tags: ["browser-extensions","microsoft-edge","edge-management-service","edge-for-business","group-policy","third-party-apps","admin-controls"]
 covers: []
 sources:
@@ -45,6 +45,18 @@ sources:
   - title: "Configure Microsoft Edge policy settings on Windows devices"
     url: "https://learn.microsoft.com/deployedge/configure-microsoft-edge"
     kind: "learn"
+  - title: "Manage Microsoft Edge extensions in the enterprise"
+    url: "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions"
+    kind: "learn"
+  - title: "Overview of Microsoft Edge extensions"
+    url: "https://learn.microsoft.com/microsoft-edge/extensions/"
+    kind: "learn"
+  - title: "Publish and update extensions in the Microsoft Edge Add-ons website"
+    url: "https://learn.microsoft.com/microsoft-edge/extensions/publish/hosting-and-updating"
+    kind: "learn"
+  - title: "Archived release notes for Microsoft Edge Stable Channel"
+    url: "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel"
+    kind: "learn"
 related: ["microsoft-edge-extensions-monitoring-in-the-edge-management-service","microsoft-edge-v-145-adding-protection-against-malicious-sideloaded-extensions","microsoft-edge-v-145-securely-enable-ai-generated-applications","group-policy","insider-risk-management","endpoint-dlp"]
 controls:
   - governs: "Whether users can install extensions by default, or only those explicitly allowed"
@@ -73,7 +85,7 @@ controls:
     scope: "other"
     ui:
       surface: "Group Policy Management Editor"
-      path: "Administrative Templates > Microsoft Edge > Extensions > Control which extensions cannot be installed"
+      path: "Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Extensions > Control which extensions cannot be installed"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist"
     api:
       kind: "other"
@@ -84,7 +96,7 @@ controls:
     scope: "other"
     ui:
       surface: "Group Policy Management Editor"
-      path: "Administrative Templates > Microsoft Edge > Extensions > Control which extensions are installed silently"
+      path: "Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Extensions > Control which extensions are installed silently"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist"
     api:
       kind: "other"
@@ -117,7 +129,7 @@ controls:
     scope: "other"
     ui:
       surface: "Group Policy Management Editor"
-      path: "Administrative Templates > Microsoft Edge > Extensions > Control the availability of developer mode on extensions page"
+      path: "Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Extensions > Control the availability of developer mode on extensions page"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings"
     api:
       kind: "other"
@@ -146,18 +158,22 @@ changes:
     note: "Corrected blocked_permissions (optional permissions are declined at runtime), the developer-mode policy interplay, management-service precedence (override policy exists) and the extension-request prerequisite (ExtensionSettings or BlockExternalExtensions)."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 121 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-13"
+    note: "Corrected the installation-mode table: force_installed and normal_installed apply only to an individual extension's entry, not the default or update-URL scope. Gave full Group Policy routes and added sources."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 123 statements not yet confirmed"
 verification:
-  status: "held"
-  date: "2026-12-12"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-13"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 121
-  confirmed: 120
+  claims: 123
+  confirmed: 123
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "245aff80877ff4191ea31267f8c5cb80"
+  contradicted: 0
+  attempts: 0
+  hash: "f6caff03899169f12f612fad9d716b0f"
 ---
 
 ## What it is
@@ -166,7 +182,7 @@ A browser extension is an add-on that a user adds to Microsoft Edge, from the Mi
 
 ### How it works
 
-The central policy is **ExtensionSettings** (Group Policy name: *Configure extension management settings*). It holds a JSON configuration with a default scope, written as `*`, and optional entries for individual extension IDs or store update URLs. An extension takes its settings from one scope: its own entry if it has one, otherwise the default. Within each scope, `installation_mode` sets the outcome:
+The central policy is **ExtensionSettings** (Group Policy name: *Configure extension management settings*). It holds a JSON configuration with a default scope, written as `*`, and optional entries for individual extension IDs or store update URLs. An extension takes its settings from one scope: its own entry if it has one, otherwise the default. For an individual extension entry, `installation_mode` sets the outcome:
 
 | Mode | Effect |
 |---|---|
@@ -213,11 +229,11 @@ The Edge policy reference pages for these extension policies publish no licence 
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can install extensions by default, or only those explicitly allowed</strong><br><small>Group</small><br><small class="controls__note">In the JSON value, installation_mode in the &quot;*&quot; scope sets the default. Group Policy name: Configure extension management settings.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Extensions › Manage extensions › Block all extensions <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value ExtensionSettings (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a specific extension is allowed, blocked, force-installed or installed normally</strong><br><small>Group</small><br><small class="controls__note">installation_mode in the extension's own entry; force_installed and normal_installed also need update_url.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Extensions › extension › Manage installation policy <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value ExtensionSettings (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which extensions users cannot install; '*' blocks all and all unpacked extensions</strong><br><small class="controls__note">Can be overwritten by ExtensionSettings. Already installed extensions are disabled, not uninstalled.</small></td><td data-label="Admin UI"><strong>Group Policy Management Editor</strong><br>Administrative Templates › Microsoft Edge › Extensions › Control which extensions cannot be installed <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry key SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallBlocklist, values 1, 2, 3 (REG_SZ) set to &lt;extension ID&gt; or *</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which extensions are installed silently and cannot be removed</strong><br><small class="controls__note">Supersedes ExtensionInstallBlocklist. Does not apply to InPrivate mode.</small></td><td data-label="Admin UI"><strong>Group Policy Management Editor</strong><br>Administrative Templates › Microsoft Edge › Extensions › Control which extensions are installed silently <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry key SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist, values 1, 2, 3 (REG_SZ) set to &lt;extension ID&gt;;&lt;update URL&gt;</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which extensions users cannot install; '*' blocks all and all unpacked extensions</strong><br><small class="controls__note">Can be overwritten by ExtensionSettings. Already installed extensions are disabled, not uninstalled.</small></td><td data-label="Admin UI"><strong>Group Policy Management Editor</strong><br>Computer Configuration or User Configuration › Policies › Administrative Templates › Microsoft Edge › Extensions › Control which extensions cannot be installed <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry key SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallBlocklist, values 1, 2, 3 (REG_SZ) set to &lt;extension ID&gt; or *</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which extensions are installed silently and cannot be removed</strong><br><small class="controls__note">Supersedes ExtensionInstallBlocklist. Does not apply to InPrivate mode.</small></td><td data-label="Admin UI"><strong>Group Policy Management Editor</strong><br>Computer Configuration or User Configuration › Policies › Administrative Templates › Microsoft Edge › Extensions › Control which extensions are installed silently <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry key SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist, values 1, 2, 3 (REG_SZ) set to &lt;extension ID&gt;;&lt;update URL&gt;</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which required API permissions block an extension's install or load; optional ones are declined at runtime</strong><br><small>Group</small><br><small class="controls__note">The JSON field blocked_permissions sets this, in the &quot;*&quot; scope or an extension's own entry.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Extensions › Manage extensions › Block extensions that require these permissions <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value ExtensionSettings (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which websites extensions may not read or modify</strong><br><small>Group</small><br><small class="controls__note">The JSON field runtime_blocked_hosts sets this; up to 100 entries.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Extensions › Manage extensions › Blocked hosts <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value ExtensionSettings (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can turn on developer mode on edge://extensions, the route for loading unpacked extensions</strong><br><small class="controls__note">Edge 128 and later on Windows and macOS.</small></td><td data-label="Admin UI"><strong>Group Policy Management Editor</strong><br>Administrative Templates › Microsoft Edge › Extensions › Control the availability of developer mode on extensions page <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value ExtensionDeveloperModeSettings (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge, 1 = Disallow</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can turn on developer mode on edge://extensions, the route for loading unpacked extensions</strong><br><small class="controls__note">Edge 128 and later on Windows and macOS.</small></td><td data-label="Admin UI"><strong>Group Policy Management Editor</strong><br>Computer Configuration or User Configuration › Policies › Administrative Templates › Microsoft Edge › Extensions › Control the availability of developer mode on extensions page <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value ExtensionDeveloperModeSettings (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge, 1 = Disallow</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can request blocked extensions from administrators</strong><br><small>Group</small><br><small class="controls__note">Cloud policies only. Configure ExtensionSettings or BlockExternalExtensions through the management service; requests are not sent if either policy is set through Group Policy or Intune.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Extensions › Requests › Manage request settings <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value EdgeManagementExtensionsFeedbackEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -244,13 +260,9 @@ Extension requests work only in a Cloud-type configuration policy, with Extensio
 - When will extensions monitoring report from macOS and mobile devices?
 - Does Edge's detection and revocation of malicious sideloaded extensions have an administrator setting or exemption list?
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What it is: sentence introducing installation modes table / behaviour: Within each scope, installation_mode can produce all five outcomes in the table, including force_installed and normal_installed. | Found: The following keys are allowed at the global scope (*): ... installation_mode - only "blocked", "allowed", or "removed" are the valid values in this scope. ... You can't use this setting with * because Microsoft Edge wouldn't know which extension to automatically install. | Fix: Replace 'Within each scope, installation_mode sets the outcome:' with 'For an individual extension entry, installation_mode sets the outcome:' so the table no longer presents force_installed and normal_installed as valid default or update-URL scope modes. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: Control which extensions cannot be installed is at Administrative Templates > Microsoft Edge > Extensions in Group Policy Management Editor. | Found: GP name: Control which extensions cannot be installed; GP path (Mandatory): Administrative Templates/Microsoft Edge/Extensions | Fix: Give the full route: Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Extensions > Control which extensions cannot be installed. The opening scope steps are documented at https://learn.microsoft.com/deployedge/configure-microsoft-edge. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist
-- [supported, minor] controls[3].ui / admin-path: Control which extensions are installed silently is at Administrative Templates > Microsoft Edge > Extensions in Group Policy Management Editor. | Found: GP name: Control which extensions are installed silently; GP path (Mandatory): Administrative Templates/Microsoft Edge/Extensions | Fix: Give the full route: Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Extensions > Control which extensions are installed silently. The opening scope steps are documented at https://learn.microsoft.com/deployedge/configure-microsoft-edge. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist
-- [supported, minor] controls[6].ui / admin-path: Control the availability of developer mode on extensions page is at Administrative Templates > Microsoft Edge > Extensions in Group Policy Management Editor. | Found: GP name: Control the availability of developer mode on extensions page; GP path (Mandatory): Administrative Templates/Microsoft Edge/Extensions | Fix: Give the full route: Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Extensions > Control the availability of developer mode on extensions page. See https://learn.microsoft.com/deployedge/configure-microsoft-edge. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings
-- [supported, minor] What it is; Why it matters; controls[6]; Open questions / behaviour: The definition, broad host-permission reach, developer-mode unpacked loading and Edge 145 detection example are supported by Microsoft pages missing from sources. | Found: Host permissions require the extension to list webpages it may view or modify. | Fix: Add these Microsoft sources: https://learn.microsoft.com/microsoft-edge/extensions/; https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions; https://learn.microsoft.com/microsoft-edge/extensions/publish/hosting-and-updating; https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel; https://learn.microsoft.com/graph/browser-edge-concept-overview. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions
+- [supported, minor] controls[0].api / command: The default installation mode is configured through the REG_SZ ExtensionSettings JSON value under SOFTWARE\Policies\Microsoft\Edge. | Found: Path (Mandatory): SOFTWARE\Policies\Microsoft\Edge Value name: ExtensionSettings Value type: REG_SZ | Fix: Keep the registry call. After the JSON configuration description, add: 'The ExtensionSettings policy reference documents a REG_SZ JSON value, whereas the detailed configuration guide also shows an ExtensionSettings subkey layout.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings and https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide for this documentation difference. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings
+- [supported, minor] Governance controls: Watching / default: Extensions monitoring is an opt-in management-service capability. | Found: Extensions monitoring is an opt-in capability in the Microsoft Edge management service. | Fix: After the monitoring description, add: 'The Edge Stable Channel release notes describe extensions monitoring as public preview accessed through targeted release in the Microsoft 365 admin center; the monitoring article specifically marks third-party risk scores as public preview.' Cite the already-listed https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1470391260-april-10,-2026-stable alongside https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring to report the differing preview descriptions. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring
 -->

@@ -130,18 +130,20 @@ changes:
     note: "Corrected after verification: the AI summary expiry row now links to the Manage intelligent recap page that gives its path and command, the recording expiry path includes the policy step, and the Purview pilot-test checklist items are removed."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 63 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-13"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 63
+  confirmed: 60
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "32a309cfd6fec0c27c412a51a26e99e5"
 ---
 
@@ -233,8 +235,12 @@ cost: Low. No licence or meter is documented for the delete button; the cost sho
 impact: Medium. Meeting organisers who use Teams recap see the button, and attendees lose access to anything an organiser deletes.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[3].note; Governance controls / behaviour: The Set-CsTeamsMeetingPolicy reference says the AI summary expiration feature has not been fully released and its setting has no effect. | Found: Controls how many days Intelligent Recap .docx summary files for meetings without a saved transcript are stored in the organizer's OneDrive before they expire. Changes apply to newly generated recaps only and don't apply retroactively to existing files. | Fix: Replace 'The Set-CsTeamsMeetingPolicy reference says this feature has not been fully released yet, so the setting will have no effect.' in controls[3].note and its rendered row with 'The Set-CsTeamsMeetingPolicy reference says changes apply only to newly generated recaps, not existing files.' The current reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Attendees lose access to anything an organiser deletes. | Found: Searched: Teams delete recap content no longer access participants AI summary notes deleted. Opened recording compliance, meeting memory and recap without transcripts; recording access loss is stated, but equivalent wording covering every deleted artifact was not found. | Fix: Remove 'and attendees lose access to anything an organiser deletes' from the impact rationale.
+- [supported, minor] controls[3].note; Governance controls / behaviour: The Manage intelligent recap page gives 1 to 9999 days, or -1 for no expiration, for summaries without saved transcripts. | Found: This setting currently applies only to AI summary documents from meetings without a saved transcript. ... You can specify a value from 1 to 9999 days, or -1 for no expiration. | Fix: Replace the range sentence in controls[3].note and its rendered row with: 'Applies to recap without saving transcripts. The Teams admin center guide gives 1 to 9999 days or -1; the PowerShell reference gives 1 to 99999 days or -1 and says support for -1 is rolling out, with a 120-day fallback until available in the tenant.' Retain both existing cited pages: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents and https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents
+- [unsupported, minor] rationale: impact / behaviour: Attendees lose access to anything an organiser deletes. | Found: Searched: Teams delete recap content access notes; Teams delete meeting generated content recap recover retention AI summary notes. Opened recording compliance, meeting memory, recap without transcripts and intelligent recap privacy; no statement covers every deleted artifact. | Fix: Remove 'and attendees lose access to anything an organiser deletes' from the impact rationale.
+- [contradicted, minor] front matter: action; Why it matters; rationale: risk / consistency: Action prepare fits a launched change that reaches organisers without admin enablement, is rated medium risk and calls for a retention decision. | Found: status: launched; risk: medium; action: prepare. Why it matters: 'if nobody acts, organisers of launched tenants can use it' and 'test the retention behaviour and tell organisers what the button removes'. | Fix: Change front matter action from 'prepare' to 'act-now': the change is launched, reaches users without admin enablement, and the medium-risk briefing calls for a retention decision and organiser communication.
 -->

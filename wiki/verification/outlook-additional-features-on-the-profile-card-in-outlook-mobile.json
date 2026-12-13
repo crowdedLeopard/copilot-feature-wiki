@@ -2,37 +2,868 @@
   "slug": "outlook-additional-features-on-the-profile-card-in-outlook-mobile",
   "roadmapId": 464205,
   "title": "Outlook mobile: reachability, hybrid location and pronouns on the profile card, with calendar replacing the Events panel",
-  "status": "held",
-  "date": "2026-12-12",
+  "status": "verified-with-gaps",
+  "date": "2026-12-13",
   "version": 2,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 1,
-  "hold": {
-    "reason": "unverified",
-    "since": "2026-12-12",
-    "reasons": [
-      "Written but not yet checked against Microsoft Learn."
-    ]
-  },
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
+    "claims": 67,
+    "confirmed": 67,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
+  "summary": "Pass. The roadmap facts, governance controls and corrected Outlook mobile licensing are supported. One minor clarification should distinguish manual location sharing from administrator-enabled automatic workplace check-in.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "This roadmap change is for Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap plans a reachability panel on the Outlook mobile profile card.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Reachability panel, hybrid location, and pronouns (read only) will be available on the Outlook profile card in iOS and Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap plans hybrid location on the Outlook mobile profile card.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Reachability panel, hybrid location, and pronouns (read only) will be available on the Outlook profile card in iOS and Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap plans read-only pronouns on the Outlook mobile profile card.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Reachability panel, hybrid location, and pronouns (read only) will be available on the Outlook profile card in iOS and Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap states that the Events panel will be replaced with the calendar in Outlook mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Events panel will be replaced with the calendar in Outlook mobile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The record still lists the feature as Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is June CY2025, which has passed by the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is January CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"January CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview as release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; summary; Scope: Users",
+      "type": "record",
+      "claim": "Android and iOS are the platforms named in the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The roadmap record was last modified in May 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-05-06T23:15:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the new mobile panels arrive without administrator action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook profile card reachability default; Outlook mobile reachability panel profile card admin disable configuration default calendar Events licensing. Read the record, Outlook mobile app configuration and profile-card support; no feature default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "These new Outlook mobile panels fall under the app's existing product-level licensing rather than a published feature-specific licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Commercial Outlook mobile users generally need an Office 365 or Microsoft 365 subscription including the Office desktop applications, subject to the stated small-screen exceptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Apps for Business is one of the qualifying subscriptions listed in the FAQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Standard is one of the qualifying subscriptions listed in the FAQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Apps for enterprise is one of the qualifying subscriptions listed in the FAQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 Enterprise E3 is one of the qualifying subscriptions listed in the FAQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 Enterprise E5 is one of the qualifying subscriptions listed in the FAQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The FAQ also permits the corresponding Government and Education versions of those plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Office 365 Enterprise E1 permits commercial Outlook mobile use on devices with integrated screens 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 F1 permits commercial Outlook mobile use on devices with integrated screens 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 A1 permits commercial Outlook mobile use on devices with integrated screens 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Basic permits commercial Outlook mobile use on devices with integrated screens 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "An Exchange Online-only licence permits commercial Outlook mobile use on devices with integrated screens 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has published no licence, add-on or meter specific to these profile card additions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook mobile\" \"profile card\" \"license\". Read Outlook mobile FAQ licensing, app configuration, Graph pronouns and profile-card support; no panel-specific licence, add-on or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The pronouns switch is in Microsoft 365 admin center > Settings > Org settings > Security & privacy > Pronouns > Turn on and allow pronouns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/turn-pronouns-on-or-off",
+      "quote": "go to the Settings > Org settings page, and select the Security & privacy tab. 2. Select Pronouns. 3. To turn on the pronouns feature, in the Pronouns pane, select the Turn on and allow pronouns checkbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "PATCH /v1.0/admin/people/pronouns configures the organisation's pronouns setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/admin/people/pronouns\nContent-Type: application/json\n\n{\n  \"isEnabledInOrganization\": true\n}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Governance controls table; Scope; rationale: risk",
+      "type": "default",
+      "claim": "Pronouns are off by default and require administrator enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/turn-pronouns-on-or-off",
+      "quote": "The pronouns feature is off by default and requires configuration to turn on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Scope: Roles; Governance controls table",
+      "type": "role",
+      "claim": "The admin center pronouns article requires Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/turn-pronouns-on-or-off",
+      "quote": "You must be a Global Administrator to do the task in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Scope: Roles; Governance controls table",
+      "type": "role",
+      "claim": "The Graph pronouns article says Global Administrators or People Administrators can enable or disable pronouns for everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability",
+      "quote": "Global Administrators or People Administrators can enable or disable pronouns for everyone in the organization, using the Microsoft 365 admin center or Microsoft Graph API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Governance controls table and prose",
+      "type": "command",
+      "claim": "The Graph request body sets isEnabledInOrganization to control tenant-wide pronoun display.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability",
+      "quote": "When this property is set to true, pronouns are displayed for everyone within the organization. When this property is set to false, pronouns are not displayed for anyone within or outside the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Set-MailboxCalendarConfiguration -Identity <MailboxIdParameter> -LocationDetailsInFreeBusy None sets the target mailbox's work location detail to None.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "Set-MailboxCalendarConfiguration\n    [-Identity] <MailboxIdParameter>\n[-LocationDetailsInFreeBusy <LocationDetailsPermissionInFreeBusy>]\nNone: No location information is returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Scope: Roles; Governance controls table and prose",
+      "type": "availability",
+      "claim": "LocationDetailsInFreeBusy is available only in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "### -LocationDetailsInFreeBusy\nApplicable: Exchange Online\nThis parameter is available only in the cloud-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].scope and note; Governance controls table and prose; Governance guidance",
+      "type": "applicability",
+      "claim": "The work location detail control is set per mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "The Identity parameter specifies the mailbox that you want to modify. You can use any value that uniquely identifies the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Why it matters; Governance controls table; Governance guidance",
+      "type": "default",
+      "claim": "The default value of LocationDetailsInFreeBusy is Desk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "Desk: All work location information is returned, including Building and Desk, if provided. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1]; Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "None returns no work location information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "None: No location information is returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1]; Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Building returns only Office or Remote, where provided.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "Building: Only Office or Remote are returned as work location information, if provided.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1]; Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Desk returns all work location information, including building and desk information where provided.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "Desk: All work location information is returned, including Building and Desk, if provided.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls table and prose; Why it matters",
+      "type": "applicability",
+      "claim": "LocationDetailsInFreeBusy controls other users' view of work location information across Microsoft 365 application experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "Work location information is visible across several Microsoft 365 application experiences, and the level of location information that's shown to other users in the organization is controlled by this parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "An administrator UI for the None, Building or Desk mailbox detail control is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: LocationDetailsInFreeBusy admin center None Building Desk work location settings UI. Read User work location in Teams and Set-MailboxCalendarConfiguration; results documented no admin UI for this mailbox detail setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2]; Governance controls table and prose",
+      "type": "absence",
+      "claim": "No administrator setting or Outlook mobile app configuration key is documented for the reachability panel or the Events-to-calendar replacement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile reachability panel profile card admin disable configuration default calendar Events licensing. Read Outlook mobile app configuration, including all configuration keys, and profile-card support; no panel switch or matching key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Once enabled, users can add and manage pronouns on their profile card in Outlook on the web and Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability",
+      "quote": "When pronouns are enabled, a user can optionally add and manage pronouns in the profile card in Outlook on the web and Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing; Why it matters; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Pronouns appear by the user's name on profile cards in Outlook and Teams under the organisation's pronouns control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability",
+      "quote": "Pronouns appear by the user's name on the profile card in Outlook and Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Anyone with an account in the organisation, including guests, can see pronouns on profile cards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability",
+      "quote": "Anyone that has an account in the organization, including guest accounts, can see pronouns on profile cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Users cannot choose who within their organisation sees their pronouns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/turn-pronouns-on-or-off",
+      "quote": "Users can't control who can see their pronouns in Microsoft 365 in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Pronouns are not visible outside the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/turn-pronouns-on-or-off",
+      "quote": "However, pronouns aren't visible to people outside the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning pronouns on or off can take up to seven hours to be reflected for users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/turn-pronouns-on-or-off",
+      "quote": "When you turn the pronouns feature on or off, it can take up to seven hours for users to see changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning the pronouns feature off deletes the pronouns data users created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/turn-pronouns-on-or-off",
+      "quote": "When you turn the pronouns feature off, all the pronouns data created by users is deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Deleting pronouns data after disabling the feature can take up to 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/turn-pronouns-on-or-off",
+      "quote": "The data deletion process could take up to 30 days to complete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Re-enabling pronouns within the deletion period makes hidden pronouns that have not yet been deleted visible again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/turn-pronouns-on-or-off",
+      "quote": "If you turn the pronouns feature back on within that period, any hidden pronouns that haven't yet been deleted from Microsoft servers become visible in Microsoft 365 experiences, such as profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The documented Microsoft Graph PowerShell commands for pronouns settings are available only in beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability",
+      "quote": "The PowerShell commands for pronouns settings are only available in beta. Switch to the beta experience before you run the following commands.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Update-MgBetaAdminPeoplePronoun -IsEnabledInOrganization:$false disables pronouns for the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability",
+      "quote": "Alternatively, you can make pronouns unavailable for your organization using the following command, where you specify -IsEnabledInOrganization as false.\nUpdate-MgBetaAdminPeoplePronoun -IsEnabledInOrganization:$false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Work location is existing user profile information in Teams and throughout Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams",
+      "quote": "Work location is part of a user's profile in Microsoft Teams and throughout Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Documented work location options include remote, office and office with building details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams",
+      "quote": "Working remotely\nWorking from office\nWorking from office, with building details such as floor number, room, or workspace",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "By default, anyone in the organisation using Teams can see others' shared work locations in nearly real time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams",
+      "quote": "By default, anyone in the organization using Teams can see, in nearly real time, locations shared by others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Existing profile cards show work location information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams",
+      "quote": "Profile cards make it easy for users to quickly get an overview of coworkers' online status, next available time to meet, work hours, local time, and work location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: paragraph beginning LocationDetailsInFreeBusy",
+      "type": "behaviour",
+      "claim": "The cited Teams article says users must opt in to work location sharing by setting up their work locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams",
+      "quote": "Users must opt in to location sharing by manually setting up their work locations. By opting in, users enable anyone in their organization to view this information.",
+      "severity": "minor",
+      "fix": "Replace 'Separately, users choose whether to share a work location at all: Learn says users must opt in by setting up their work locations.' with 'Separately, users choose whether to share their work location.' This narrower wording accommodates https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location: administrator-enabled automatic workplace check-in has an Inform mode in which location is shared unless users opt out, subject to operating-system location permission."
+    },
+    {
+      "n": 60,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "Users need buildings added to Microsoft Places to set work locations with building details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams",
+      "quote": "The tenant admin must add buildings to Microsoft Places so that users can set their locations with building details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Prerequisites",
+      "type": "availability",
+      "claim": "In Exchange hybrid environments, users with on-premises mailboxes cannot use work plans or many other Places features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams",
+      "quote": "In Exchange hybrid environments, Places features are only available for users with a mailbox managed in Exchange Online. Users with an on-premises mailbox can't use work plans or many other Places features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Outlook mobile lets users open a person's profile card from their picture.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/profile-cards-in-microsoft-365-e80f931f-5fc4-4a59-ba6e-c1e35a85b501",
+      "quote": "To see a profile card in Outlook mobile, tap a person's picture.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The existing Events section lets users see upcoming calendar events they share with a colleague.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/profile-cards-in-microsoft-365-e80f931f-5fc4-4a59-ba6e-c1e35a85b501",
+      "quote": "Profile cards in Outlook mobile include an Events section. Scroll down on anyone's profile card to see upcoming Outlook calendar events you have in common.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new sign-in or permission requirement is described for these mobile profile card additions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile profile card reachability hybrid location pronouns Events calendar rollout default admin configuration licensing 464205. Read the record, Graph pronouns, Outlook FAQ, app configuration and profile-card support; no new panel-specific sign-in or permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "Learn does not yet describe the mobile profile card additions or the reachability panel in detail.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"reachability\" \"profile\". Read Outlook mobile app configuration, FAQ, Graph pronouns and profile-card support; no Learn description of the new reachability panel found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[1].note; Governance controls table; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not identify which underlying signal it calls hybrid location.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Reachability panel, hybrid location, and pronouns (read only) will be available on the Outlook profile card in iOS and Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "Desktop and web clients are not named as platforms for this roadmap change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-13T01:55:41.532Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/add-users/turn-pronouns-on-or-off",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/user-work-location-in-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/office/profile-cards-in-microsoft-365-e80f931f-5fc4-4a59-ba6e-c1e35a85b501",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=464205",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether pronouns are shown on profile cards across the organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/add-users/turn-pronouns-on-or-off",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Security & privacy",
+          "Pronouns",
+          "Turn on and allow pronouns"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether pronouns are shown on profile cards across the organisation",
+        "docs": "https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability",
+        "reachable": true,
+        "token": "/v1.0/admin/people",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "How much work location detail other users see (None, Building or Desk)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-MailboxCalendarConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
   "history": [
     {
       "date": "2026-12-12",
       "status": "held",
       "version": 1,
       "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-12",
+      "status": "held",
+      "version": 2,
+      "model": "none"
     }
   ]
 }

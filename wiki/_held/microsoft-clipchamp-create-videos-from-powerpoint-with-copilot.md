@@ -102,18 +102,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 55
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d343820f4ba7684aa153e00a16aff890"
 ---
 
@@ -209,8 +211,10 @@ cost: Low. The only cost the sources show is admin time; feature-specific licens
 impact: Medium. People who present and communicate with PowerPoint on desktop and Mac are the ones who notice; the default is not stated.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; Governance controls: rendered row 2 / absence: There is no documented admin UI for enabling the video sensitivity-label support that governs Clipchamp projects and MP4 label inheritance. | Found: Option 1: Microsoft Purview portal 1. Sign in to the Microsoft Purview portal. 2. Go to Settings > Information Protection > MP4 video file support. 3. Enable MP4 video file support. | Fix: Set controls[1].ui to surface 'Microsoft Purview portal', path 'Settings > Information Protection > MP4 video file support', docs 'https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files'. Add to its note: 'The portal enables MP4 support; disabling it requires SharePoint Online PowerShell.' Make the rendered row agree. | Source: https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: related route paragraph / behaviour: A related video-creation route outside PowerPoint was documented in the Microsoft 365 Copilot app. | Found: With the upgraded AI Video Creator in Microsoft 365 Copilot ... In Microsoft 365 Copilot, select Create and upload a Word, PDF, or PowerPoint file to generate your first video draft. | Fix: Replace 'A related route already exists outside PowerPoint.' with 'A related route was documented outside PowerPoint in December 2025.' After the historical quotation, add 'Current support guidance places AI video creation in Clipchamp Home and supports PowerPoint conversion, not other document types.' Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot, which states that AI video creation moved from Copilot Create Hub and the editor to Clipchamp Home and that conversion from other document types is not supported. | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
+- [supported, minor] What's changing: 'A related route already exists outside PowerPoint.' / behaviour: A related route outside PowerPoint exists, described here through the older Copilot-app instructions. | Found: AI video creation has moved from Copilot Create Hub and the Clipchamp video editor to Clipchamp Home. | Fix: Replace 'A related route already exists outside PowerPoint.' with 'A related route was documented outside PowerPoint in December 2025.' After the historical quotation, add 'Current support guidance places AI video creation in Clipchamp Home and supports PowerPoint conversion, not other document types.' Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot. | Source: https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot
 -->

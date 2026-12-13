@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 543208"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=543208"
     kind: "roadmap"
+  - title: "Release Notes for Microsoft 365 Copilot"
+    url: "https://learn.microsoft.com/copilot/improve/release-notes"
+    kind: "learn"
   - title: "Understand licensing in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options"
     kind: "learn"
@@ -47,7 +50,7 @@ sources:
     url: "https://learn.microsoft.com/office/vba/outlook/concepts/electronic-business-cards/setting-items-for-follow-up"
     kind: "learn"
 videos: []
-related: ["outlook-add-custom-flag-descriptions-for-clearer-follow-ups","outlook-sort-your-subfolders-from-a-to-z","outlook-new-cloud-policy-controls"]
+related: ["outlook-add-custom-flag-descriptions-for-clearer-follow-ups","outlook-sort-your-subfolders-from-a-to-z"]
 controls:
   - governs: "Whether users can sort the message list by flag status, due date or start date"
     scope: "tenant"
@@ -56,7 +59,7 @@ controls:
     note: "Microsoft Learn documents no admin setting, mailbox policy parameter or mailbox configuration parameter for message list sorting at the time of writing (December 2026)."
 confidence: "low"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-13"
 roadmapModified: "2026-11-25T00:10:31"
 changes:
   - date: "2026-12-04"
@@ -71,32 +74,36 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 40 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected: removed the unsupported claim about where flagged or soonest-due mail appears, and replaced 'Learn does not describe this feature' with the November 17, 2026 release note on Flag Due Date sorting (roadmap item 564803)."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-12"
-  version: 2
+  status: "verified"
+  date: "2026-12-13"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 41
-  confirmed: 38
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "06af607b062b00af291ab1c656ac7a50"
+  confirmed: 41
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "8c02899b3d707199a10edff1edf08008"
 ---
 
 ## What's changing
 
-Outlook adds three ways to sort email: by flag status, by flag due date and by flag start date. A flag is the follow-up marker a user puts on a message, which can carry a start date and a due date, so these options let a user bring flagged mail, or mail due soonest, to the top of a folder's list.
+Outlook adds three ways to sort email: by flag status, by flag due date and by flag start date. A flag is the follow-up marker a user puts on a message, which can carry a start date and a due date.
 
-Microsoft Learn does not describe this feature yet, so what follows is the roadmap's description. The roadmap item names Outlook and lists the Desktop and Web platforms; it does not say which Outlook clients for Windows (classic or new Outlook for Windows) receive the options, and the release notes for new Outlook for Windows do not list the change at the time of writing (December 2026). The item says nothing about changes to the flags themselves.
+The roadmap item describes these three sort options. Microsoft's release notes for Microsoft 365 Copilot (November 17, 2026) describe sorting by Flag Due Date in Outlook for Web and Outlook for Windows under a related roadmap item, 564803, not all three options together. The roadmap item names Outlook and lists the Desktop and Web platforms; it does not say which Outlook clients for Windows (classic or new Outlook for Windows) receive the options, and the release notes for new Outlook for Windows do not list the change at the time of writing (December 2026). The item says nothing about changes to the flags themselves.
 
 The roadmap item is **Launched**, in General Availability, with a target of **May CY2026**, for the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds. No Message center post was supplied for this item.
 
 ## Why it matters
 
-This is a convenience change to the message list, and it reaches a tenant mainly through support. People who manage follow-ups with flags often ask the service desk how to see flagged mail in date order alongside the rest of the folder; once the option is in their client, the answer is a sort choice rather than a separate flagged-mail view or search folder.
+This is a convenience change to the message list, and it reaches a tenant mainly through support. Tell users who manage follow-ups with flags about the new sort options once the pilot confirms their client offers them.
 
 There is nothing for an administrator to configure: Microsoft Learn documents no admin setting or mailbox policy parameter for message list sorting at the time of writing (December 2026). Microsoft has not stated what happens to existing message-list views on arrival.
 
@@ -164,14 +171,4 @@ Microsoft Learn documents no admin setting for sorting the message list by flag 
 risk: Low. The roadmap item describes new sort options for messages a user can already see, not new access to data or any automatic action.
 cost: Low. No licence or meter specific to this feature is published; it comes with the licence Outlook already needs, so the only cost is a line in user and service desk communications.
 impact: Low. The roadmap describes message-list sorting and does not state that existing views change; administrators have no setting to change.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph; Why it matters / behaviour: The new sort options can bring flagged mail to the top of a folder's list alongside other messages. | Found: Searched: Outlook "sort by flag"; Outlook "flag due date" "sort"; "Change how the message list is displayed in Outlook" flag sort due date earliest. Read roadmap, Outlook and Copilot release notes, Flag and Setting Items for Follow-up; none establishes flagged-versus-unflagged placement. | Fix: Remove the clause beginning ', so these options let a user' from the first paragraph of What's changing. Replace the sentence beginning 'People who manage follow-ups' in Why it matters with 'Tell users who manage follow-ups with flags about the new sort options once the pilot confirms their client offers them.'
-- [unsupported, major] What's changing: first paragraph; Why it matters / behaviour: The new sort options can bring mail due soonest to the top of a folder's list. | Found: Searched: Outlook "flag due date" "flag start date" sorting; "Change how the message list is displayed in Outlook" flag sort due date earliest. Read roadmap, Outlook and Copilot release notes, Flag and Setting Items for Follow-up; none states earliest-due placement for these options. | Fix: Remove the clause beginning ', so these options let a user' from the first paragraph of What's changing. Replace the sentence beginning 'People who manage follow-ups' in Why it matters with 'Tell users who manage follow-ups with flags about the new sort options once the pilot confirms their client offers them.'
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe this feature yet. | Found: We will also support sorting by Flag Due Date. 1. Open Outlook for Web or Windows. 2. Click the Sort By dropdown above your message list. 3. Select a field like Size or Flag Due Date to see the new column appear. | Fix: Replace 'Microsoft Learn does not describe this feature yet, so what follows is the roadmap's description.' with 'The roadmap item describes these three sort options.' Learn's November 17, 2026 Copilot release notes describe Flag Due Date sorting under related roadmap item 564803, not all three options together. | Source: https://learn.microsoft.com/copilot/improve/release-notes
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: first paragraph / behaviour: Outlook has an existing search-folder mechanism for its flagged-item To-Do view. | Found: Flagged items don't appear in the To-Do list. For the To-Do issue, right-click the To-Do Search folder, and then select Edit Search Criteria. | Fix: Add https://learn.microsoft.com/troubleshoot/outlook/user-interface/outlook-search-folders-issue-online-mode to sources for the existing flagged-item search-folder mechanism. | Source: https://learn.microsoft.com/troubleshoot/outlook/user-interface/outlook-search-folders-issue-online-mode
 -->

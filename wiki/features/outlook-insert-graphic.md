@@ -62,15 +62,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 35 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
+  claims: 45
+  confirmed: 44
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -165,8 +167,8 @@ cost: Low. It comes with new Outlook for Windows and Outlook on the web under th
 impact: Medium. Everyone who composes mail in new Outlook for Windows or Outlook on the web gets a new button on the Insert tab, but nothing changes for a user until they choose to use it.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The Graphics panel reads no mailbox data. | Found: Searched: 'new Outlook Graphics panel image service search terms permissions mailbox data'; '"Outlook" "content picker" connected experiences permissions search terms mailbox data'. Read release notes and policy management; neither states the panel's mailbox-data access boundaries. | Fix: Remove 'it reads no mailbox data' from the risk rationale. Replace the rationale with: 'Low. The panel inserts content a user picks into a message they are writing, though Microsoft has not said which service supplies the images or receives the searches.'
+- [unsupported, minor] rationale: risk / behaviour: The Graphics panel reads no mailbox data. | Found: Searched: '"Outlook" "content picker" licensing permissions mailbox search terms'. Read release notes, policy management and search excerpts; none states the panel's mailbox-access boundaries. | Fix: Replace the risk rationale with: 'Low. The panel only inserts content a user picks into a message they are writing, though Microsoft has not said which service supplies the images or receives the searches.'
 -->

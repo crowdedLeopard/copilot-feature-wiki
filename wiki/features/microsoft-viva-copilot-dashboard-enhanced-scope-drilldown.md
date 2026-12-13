@@ -104,15 +104,17 @@ changes:
     note: "Corrected: the automatic senior-leader access control now shows its Microsoft 365 admin center feature-access path; added the role difference between Learn pages and removed two hierarchy-maintenance checklist items."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-02"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
   contradicted: 0
   attempts: 0

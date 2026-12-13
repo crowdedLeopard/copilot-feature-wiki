@@ -120,18 +120,20 @@ changes:
     note: "Corrected: intelligent recap has a Teams admin center option (rolling out); the PowerShell link now points to the page that gives the cmdlet; policy changes apply to newly created meetings; dropped the claim that intelligent recap generally needs transcription."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 61
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "f0df28396291c5bac5faa2eacf5e4d32"
 ---
 
@@ -224,4 +226,10 @@ Microsoft Learn documents no switch for audio recap alone at the time of writing
 risk: Medium. Each recap is a new AI-generated audio copy of meeting content in the user's OneDrive, kept for 60 days, which records, legal and privacy teams have to account for in their OneDrive retention and eDiscovery practice.
 cost: Low. Audio recap needs the Microsoft Copilot licence and no separate charge for it is published; the known extra costs are OneDrive storage for the audio files and time spent on communication.
 impact: Medium. Users with a Microsoft Copilot licence who attend transcribed scheduled meetings see the option; other users do not.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Governance guidance: At rollout; Governance controls / command: The cmdlet reference still says AllowIntelligentRecap has no effect because the feature is not fully released, conflicting with the admin article. | Found: For newly created meetings that save a transcript, Teams honors the configured value of this policy. This behavior doesn't apply retroactively to meetings created earlier. | Fix: Remove the no-effect warning from controls[0].note and its rendered table note. Replace the final sentence of Governance guidance > At rollout with: 'The cmdlet reference confirms that Teams honors this policy for newly created meetings that save a transcript; it does not apply retroactively to meetings created earlier.' Retain the reference link https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap and remove the assertion that this reference conflicts with the admin article. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 -->

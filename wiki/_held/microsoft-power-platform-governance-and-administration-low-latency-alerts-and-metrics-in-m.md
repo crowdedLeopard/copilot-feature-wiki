@@ -111,18 +111,20 @@ changes:
     note: "Corrected: Managed Environments licence note now includes pay-as-you-go meters; rule allowance restated (turned-off daily rules do not count); removed unsupported claims on hourly history and resource changes; admin paths completed."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
+  claims: 73
   confirmed: 72
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a75136263b3ed8c1429fa0906776eb8f"
 ---
 
@@ -224,9 +226,11 @@ cost: Low. Microsoft publishes no separate licence, meter or charge for hourly r
 impact: Low. Only tenant, environment, Global or Power Platform admins and the up to five email recipients named on each rule notice the change.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Change & support / behaviour: A low-latency alert emails when it fires without stating that Email notification type must be selected. | Found: In the Notification type list, select one of the following options: None: No email is sent. Return to the Monitor area to check the alert status. Email: You can specify up to 5 users (including security groups) to receive an email when the alert triggers. | Fix: Replace the opening sentence of the Change & support bullet with: 'When Email is selected as the notification type, a low-latency alert emails when it fires, then sends a reminder every four hours while the issue continues, for up to seven days.' The same Email/None qualification is documented on the Power Platform alerts page. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Power Platform alert-rule management is reached through Monitor > Alerts > Alert rules. | Found: Go to Power Platform admin center and select Monitor > Alerts and manage existing rules on the Alert rules tab. | Fix: The path reaches the correct list but stops before its controls. Set controls[2].ui.path to 'Monitor > Alerts > Alert rules > Status'; retain the note explaining that the rule's More user actions menu provides editing and deletion. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/alerts#where-do-i-manage-my-created-alerts
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Microsoft 365 rule management is reached through Apps > Monitor > Alert rules. | Found: You can manage your alert rules by going to Monitor under Apps and then selecting the Alert rules tab. To edit or delete, select the menu option and select the desired action. | Fix: The path reaches the correct list but stops before the action. Set controls[3].ui.path to 'Apps > Monitor > Alert rules > rule menu > desired action', retaining the note that rules can also be turned on or off on the Alert rules tab. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts#how-to-manage-alert-rules
+- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: After rollout / admin-path: Power Platform rule management is reached at Monitor > Alerts > Alert rules. | Found: Go to Power Platform admin center and select Monitor > Alerts and manage existing rules on the Alert rules tab. ... Turn your alert rule on or off by using the toggle in the Status column. | Fix: Set controls[2].ui.path to 'Monitor > Alerts > Alert rules > Status'. Retain the note that More user actions provides editing and deletion; the current path stops on the correct list before the control. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/alerts#where-do-i-manage-my-created-alerts
+- [supported, minor] controls[3].ui; Governance controls table; Governance guidance: After rollout / admin-path: Microsoft 365 rule management is reached at Apps > Monitor > Alert rules. | Found: You can manage your alert rules by going to Monitor under Apps and then selecting the Alert rules tab. ... To edit or delete, select the menu option and select the desired action. | Fix: Set controls[3].ui.path to 'Apps > Monitor > Alert rules > rule menu > desired action'. Retain the note that rules can also be turned on or off on the Alert rules tab; the current path stops on the correct list. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/alerts#how-to-manage-alert-rules
 -->

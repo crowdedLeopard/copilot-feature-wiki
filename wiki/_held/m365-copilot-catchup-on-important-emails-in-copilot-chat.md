@@ -100,18 +100,20 @@ changes:
     note: "Corrected after the independent check: sensitivity-label DLP coverage of emails now stated from Purview, Integrated Apps availability advice and licence-control note narrowed, impact rationale aligned with the unstated default."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 65
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "187c8a556b5f35e98be005ae45e09abc"
 ---
 
@@ -212,9 +214,12 @@ cost: Low. Copilot Chat is available with an eligible Microsoft 365 subscription
 impact: Medium. The roadmap describes a desktop inbox catch-up capability invoked through prompts; no source says existing behaviour changes for users who do not ask about their inbox.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Licence / licensing: The requirements page says Microsoft Copilot needs both a Microsoft Copilot license and a qualifying prerequisite license. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the claim that Microsoft Copilot needs a qualifying prerequisite license with: "Microsoft Copilot requires a Microsoft Copilot license and can be purchased without a qualifying Microsoft 365 subscription; users need licenses for the Microsoft 365 apps and services where they plan to use it." Keep the requirements-page citation. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Governance guidance: At rollout / behaviour: The privacy page describes Copilot Chat as web-grounded except in select cases, including broader user-data access in Outlook. | Found: Unlike Microsoft Copilot, Copilot Chat is not grounded in organizational content like files, emails, or chats as part of the chat experience—it is grounded in data from the web only. | Fix: After the Outlook-access explanation, add: "Microsoft's overview instead describes Copilot Chat (Basic) in Outlook as using content the user has open; the privacy page documents broader mailbox access." Cite https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps alongside the existing privacy citation. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections
-- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist asks the reader to review existing admin deployments, but the controls table has no deployment-assignment control row. | Found: Checklist: "Review Copilot app self-install availability and existing admin deployments in Integrated Apps." Table: separate feature switch, app blocking, self-install availability and licence assignment; no admin deployment-assignment row. | Fix: Replace the checklist sentence with: "Review Copilot app self-install availability in Integrated Apps." Retain the following sentence explaining that availability does not override admin deployments.
+- [supported, minor] Why it matters; Governance guidance: At rollout / behaviour: The privacy page describes Copilot Chat as web-grounded except in selected cases, including broader user-data access in Outlook. | Found: Unlike Microsoft Copilot, Copilot Chat is not grounded in organizational content like files, emails, or chats as part of the chat experience—it is grounded in data from the web only. | Fix: After the Outlook-access explanation, add: "Microsoft's overview instead describes Copilot Chat (Basic) in Outlook as using content the user has open; the privacy page documents broader mailbox access." Cite https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps alongside the privacy page. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections
+- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost / licensing: Copilot Chat is included with eligible Microsoft 365 licenses. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Retain licensing.model as included. Replace the attribution to the requirements page for the eligible-subscription statement with an attribution and citation to https://learn.microsoft.com/copilot/plan/copilot-overview: "Microsoft's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses." | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist asks the reader to review existing admin deployments, but the controls table has no deployment-assignment row. | Found: Checklist: "Review Copilot app self-install availability and existing admin deployments in Integrated Apps." Table: separate feature switch, app blocking, self-install availability and license assignment; no deployment-assignment row. | Fix: Replace the checklist sentence with: "Review Copilot app self-install availability in Integrated Apps." Retain the following sentence explaining that availability does not override admin deployments.
 -->

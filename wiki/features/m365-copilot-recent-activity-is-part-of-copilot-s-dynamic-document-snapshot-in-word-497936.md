@@ -41,7 +41,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
     kind: "learn"
 videos: []
-related: ["m365-copilot-overview-of-recent-comments-and-changes-in-word","m365-copilot-see-a-summary-from-copilot-of-the-latest-changes-and-comments-in-the-word-exc","microsoft-purview-data-loss-prevention-to-prevent-m365-copilot-processing-content-with-sen","sensitivity-labels","enterprise-data-protection"]
+related: ["m365-copilot-overview-of-recent-comments-and-changes-in-word","m365-copilot-see-a-summary-from-copilot-of-the-latest-changes-and-comments-in-the-word-exc","sensitivity-labels","enterprise-data-protection"]
 controls:
   - governs: "Whether Copilot, Copilot in Word included, may process files carrying chosen sensitivity labels"
     scope: "tenant"
@@ -53,7 +53,7 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "The rule uses Content contains > Sensitivity labels with the Prevent Copilot and Cowork from processing content action. Security & Compliance PowerShell. Updates can take up to four hours."
+    note: "Tenant needs an E5 licence. The UI route stops at the location; add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action. Updates can take up to four hours."
   - governs: "Switch for the Activity tab or the document summary on its own"
     scope: "tenant"
     ui: null
@@ -61,7 +61,7 @@ controls:
     note: "Use row 1 to keep labelled content out of Copilot in Word."
 confidence: "low"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-13"
 roadmapModified: "2025-07-08T23:15:08"
 changes:
   - date: "2026-12-02"
@@ -70,19 +70,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-13"
+    note: "Corrected: the sensitivity-label DLP control (row 1) needs an E5 licence in the tenant, now stated in the control note, cost section and rollout step."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-12"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-13"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a98ec76b5663fe60b310096d9f1f5e48"
+  contradicted: 0
+  attempts: 0
+  hash: "b5dc1ad6c6d453a7ec5177766d211a8e"
 ---
 
 ## What's changing
@@ -97,13 +101,13 @@ Roadmap item 497936 covers **Web**, with status **In development** and a target 
 
 This is a catch-up aid placed where users already look when a document opens. For a service owner, the effect is on expectations rather than on data or spend: comments and edits that colleagues made in a shared draft are condensed by Copilot into a short account for whoever opens the file, and that account can be wrong. Microsoft's privacy page says generative AI responses "aren't guaranteed to be 100% factual", so readers should treat an activity summary as a pointer back to the comments, not a record of who said what.
 
-Microsoft has not stated what happens on arrival, nor which licence tier includes the tab. No setting specific to it is documented. The control that already governs what Copilot in Word may process is a Microsoft Purview data loss prevention (DLP) policy that excludes files with chosen sensitivity labels.
+Microsoft has not stated what happens on arrival, nor which licence tier includes the tab. No setting specific to it is documented. The control that already governs what Copilot in Word may process is a Microsoft Purview data loss prevention (DLP) policy that excludes files with chosen sensitivity labels; Microsoft's DLP page says the tenant must have an E5 licence to configure that control.
 
 ## Risk assessment
 
 **Data exposure**
 - The roadmap describes a summary of comments and changes in the document the user has open. Microsoft's DLP page says all Microsoft 365 Copilot prompts run in the security context of the user who initiates them.
-- A DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location can stop Copilot in Word processing files with chosen sensitivity labels (row 1). In Word it is evaluated at file open, so a label applied mid-session takes effect the next time the file is opened.
+- A DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location can stop Copilot in Word processing files with chosen sensitivity labels (row 1), in tenants with an E5 licence, which Microsoft's DLP page requires to configure this control. In Word it is evaluated at file open, so a label applied mid-session takes effect the next time the file is opened.
 - Copilot Chat (Basic), Microsoft 365 Copilot (Basic) and Microsoft 365 Copilot (Premium) are covered by Enterprise Data Protection when users sign in with Microsoft Entra accounts.
 
 **Security & identity**
@@ -122,7 +126,7 @@ Microsoft has not stated what happens on arrival, nor which licence tier include
 
 **Meter.** No meter is documented for this feature at the time of writing (December 2026).
 
-**Indirect costs.** Help desk time and a short note to users of Copilot in Word for the web. Configuring row 1 needs a DLP policy author in Microsoft Purview.
+**Indirect costs.** Help desk time and a short note to users of Copilot in Word for the web. Configuring row 1 needs a DLP policy author in Microsoft Purview. Your tenant must have an E5 licence to configure this sensitivity-label DLP control, per [Microsoft's DLP page for the Copilot location](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about).
 
 ## Scope
 
@@ -141,7 +145,7 @@ Microsoft has not stated what happens on arrival, nor which licence tier include
 - Prepare a user note saying the activity summary is Copilot-generated and should be checked against the comments and changes themselves.
 
 ### At rollout
-- Create or update the DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location in the Microsoft Purview portal with a sensitivity-label rule (row 1).
+- If your tenant has an E5 licence, create or update the DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location in the Microsoft Purview portal with a sensitivity-label rule (row 1).
 - Test with a labelled document after allowing for policy updates, which Microsoft says can take up to four hours to reach Copilot experiences.
 
 ### After rollout
@@ -155,7 +159,7 @@ Microsoft has not stated what happens on arrival, nor which licence tier include
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot, Copilot in Word included, may process files carrying chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">The rule uses Content contains &gt; Sensitivity labels with the Prevent Copilot and Cowork from processing content action. Security &amp; Compliance PowerShell. Updates can take up to four hours.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot, Copilot in Word included, may process files carrying chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Tenant needs an E5 licence. The UI route stops at the location; add a rule with Content contains &gt; Sensitivity labels and the Prevent Copilot and Cowork from processing content action. Updates can take up to four hours.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for the Activity tab or the document summary on its own</strong><br><small>Tenant</small><br><small class="controls__note">Use row 1 to keep labelled content out of Copilot in Word.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -178,10 +182,8 @@ cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) or the Micro
 impact: Medium. Users of Copilot in Word for the web who work on shared, commented documents will notice it; admins have nothing new to configure.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].governs/note; Why it matters; Risk assessment; Cost and licensing; Governance guidance / applicability: A sensitivity-label DLP policy on the Copilot location can stop Copilot in Word processing chosen labelled files, without a stated tenant licence prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Append to controls[0].note and the Cost and licensing indirect-costs paragraph: 'Your tenant must have an E5 licence to configure this sensitivity-label DLP control.' Qualify the rollout instruction with 'If your tenant has an E5 licence'. Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. The control's applicability to Copilot in Word itself is supported. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first table row; Governance guidance: At rollout / admin-path: The Purview route reaches the Copilot location through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the route. Append to controls[0].note: 'The UI route stops at location selection; configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action to block labelled content.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[0].ui; governance controls table / admin-path: The Purview route is Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. 3. Select the **Custom** template, then **Custom policy**. 4. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: Extend controls[0].ui.path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels', using 'rule' as the rule placeholder. Retain the note naming the 'Prevent Copilot and Cowork from processing content' action; remove its statement that the route stops at the location. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

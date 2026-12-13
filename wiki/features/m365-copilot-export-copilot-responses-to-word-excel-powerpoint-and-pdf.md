@@ -50,7 +50,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
     kind: "learn"
 videos: []
-related: ["onedrive-convert-copilot-response-into-a-word-file","microsoft-teams-copilot-in-teams-meetings-responses-can-be-exported-to-word-and-excel","m365-copilot-researcher-output-formats","sensitivity-labels"]
+related: ["microsoft-teams-copilot-in-teams-meetings-responses-can-be-exported-to-word-and-excel","m365-copilot-researcher-output-formats","sensitivity-labels"]
 controls:
   - governs: "Whether users can export Copilot responses to files"
     scope: "tenant"
@@ -67,10 +67,10 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "The rule uses the Content contains > Sensitivity labels condition; matching items stay in citations but their content is not used. Security & Compliance PowerShell."
+    note: "Your tenant must have an E5 license to configure the Content contains > Sensitivity labels condition for this location. Matching items stay in citations but their content is not used. Security & Compliance PowerShell."
 confidence: "low"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-13"
 roadmapModified: "2026-12-01T23:59:32"
 changes:
   - date: "2026-12-02"
@@ -85,19 +85,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected: added the tenant E5 licence requirement for the sensitivity-label Copilot DLP control to the control note, the licence paragraph and the before-rollout checklist."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-12"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-13"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "197b529b3cdadf76dd89f482ca962f4b"
+  attempts: 0
+  hash: "432383ba43d928eeee7c065e82c11231"
 ---
 
 ## What's changing
@@ -132,7 +136,7 @@ If nobody acts, users get the new formats when the feature reaches the tenant, a
 
 ## Cost and licensing
 
-**Licence.** Microsoft's licensing page says "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans" ([License options for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/copilot-license-options)). The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) also describes a Copilot Chat (Basic) experience for users without the add-on. Which of these experiences gets the new export formats is not yet published.
+**Licence.** Microsoft's licensing page says "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans" ([License options for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/copilot-license-options)). The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) also describes a Copilot Chat (Basic) experience for users without the add-on. Which of these experiences gets the new export formats is not yet published. Your tenant must have an E5 license to configure the Content contains > Sensitivity labels DLP control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location ([Learn about using Microsoft Purview Data Loss Prevention to protect interactions with Microsoft 365 Copilot, Copilot Chat, and Cowork](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)).
 
 **Indirect costs.** Admin time to test label behaviour on each export format, and support time for users comparing an exported file with the chat response.
 
@@ -148,7 +152,7 @@ If nobody acts, users get the new formats when the feature reaches the tenant, a
 ## Governance guidance
 
 ### Before rollout
-- Check in the Microsoft Purview portal whether a DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes your most sensitive labels, since that keeps their content out of the responses users export.
+- If your tenant has the required E5 license, check in the Microsoft Purview portal whether a DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes your most sensitive labels, since that keeps their content out of the responses users export.
 - Agree with your compliance team which labels must not leave the organisation in a PDF.
 - Brief help desk staff that exported files are written by the model and can differ from the chat response.
 
@@ -167,7 +171,7 @@ If nobody acts, users get the new formats when the feature reaches the tenant, a
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can export Copilot responses to files</strong><br><small>Tenant</small><br><small class="controls__note">No export setting appears in Copilot &gt; Settings or in the Graph Copilot policy settings list at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which labelled items Copilot may use in responses, and so in what users export</strong><br><small>User</small><br><small class="controls__note">The rule uses the Content contains &gt; Sensitivity labels condition; matching items stay in citations but their content is not used. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which labelled items Copilot may use in responses, and so in what users export</strong><br><small>User</small><br><small class="controls__note">Your tenant must have an E5 license to configure the Content contains &gt; Sensitivity labels condition for this location. Matching items stay in citations but their content is not used. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -185,14 +189,13 @@ If nobody acts, users get the new formats when the feature reaches the tenant, a
 
 <!-- rationale
 risk: Medium. Exported files carry Copilot output out of the chat into editable, shareable documents, and Microsoft documents no setting that turns export off; sensitivity label inheritance and Copilot DLP policies are the controls that apply.
-cost: Low. The only cost the sources show is admin and support time; Microsoft has not published which Copilot licence tier gets the new export formats.
+cost: Low. The only cost the sources show for export itself is admin and support time; Microsoft has not published which Copilot licence tier gets the new export formats, and the sensitivity-label DLP control needs a tenant E5 licence.
 impact: Medium. Copilot chat users who export responses notice new formats and model-written files; administrators and compliance teams notice more Copilot-generated documents.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Cost and licensing; Governance guidance: Before rollout / licensing: The recommended sensitivity-label DLP control is presented as configurable without stating its tenant E5 licensing qualification. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels | Fix: Add to controls[1].note, its rendered note and the Licence paragraph: 'Your tenant must have an E5 license to configure the Content contains > Sensitivity labels DLP control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. Qualify the Before rollout DLP checklist item with 'If your tenant has the required E5 license'. Keep the new export formats' own licence-tier coverage as not yet published. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: rendered table / admin-path: The Purview route is Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the route, which reaches the correct location, and append to controls[1].note and the rendered note: 'Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' The cited page's Supported conditions and actions table gives this condition and action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Purview route is Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: Continue controls[1].ui.path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The existing path reaches the correct location but stops before its label condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, minor] front matter: action / consistency: The act-now rating is not reconciled with the briefing's optional, user-chosen export capability and absence of an administrative deadline. | Found: action: "act-now"; defaultState: "user-opt-in"; "The roadmap describes export as something users do ... so this briefing treats it as a user choice." | Fix: Set action to 'review': the standard assigns review to an optional capability that users choose to use, and no supplied Message Center post sets an administrative deadline.
 -->

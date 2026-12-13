@@ -4,7 +4,7 @@ slug: "microsoft-teams-forward-messages-with-app-cards"
 roadmapId: 469506
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams users on desktop and Mac can forward chat and channel messages that contain app cards. Microsoft Learn documents no admin switch for it; tell owners of apps whose cards carry sensitive content."
+summary: "Teams users on desktop and Mac can forward chat and channel messages that contain app cards. Microsoft Learn documents no dedicated app-card forwarding setting in Teams messaging policies; tell owners of apps whose cards carry sensitive content."
 status: "rolling-out"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -49,10 +49,13 @@ sources:
   - title: "Whether an individual app is allowed or blocked for the organisation (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
+  - title: "Use sensitivity labels to protect calendar items, Teams meetings, and chat"
+    url: "https://learn.microsoft.com/purview/sensitivity-labels-meetings"
+    kind: "learn"
 videos: []
 related: ["app-management"]
 controls:
-  - governs: "Whether users can forward messages that contain app cards"
+  - governs: "Dedicated app-card forwarding setting in Teams messaging policies"
     scope: "user"
     ui: null
     api: null
@@ -70,7 +73,7 @@ controls:
     note: "Governs the app, not forwarding. Teams Administrator role. Third-party apps are blocked by default in GCC, GCC High and DoD."
 confidence: "low"
 created: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-13"
 roadmapModified: "2025-02-21T00:15:07"
 changes:
   - date: "2026-12-12"
@@ -81,19 +84,23 @@ changes:
     note: "Corrected: allowing or blocking an app is now described as controlling access to the app, not whether its cards are posted; forwarding reach narrowed; risk raised to medium; card reference pages added."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected: noted that sensitivity labels can restrict forwarding in channel and meeting chats; the missing control is narrowed to a dedicated app-card setting in messaging policies; exposure and cost wording narrowed to what sources state."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
-  date: "2026-12-12"
-  version: 2
+  date: "2026-12-13"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 36
-  unconfirmed: 2
+  claims: 42
+  confirmed: 41
+  unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "4463f9eb043698747d14e87da80a1f1b"
+  attempts: 3
+  hash: "11f170061e17fb4c68e2bb8be7878851"
 ---
 
 ## What's changing
@@ -106,14 +113,14 @@ The roadmap item is **Rolling out**, with a target of February CY2025, for Gener
 
 ## Why it matters
 
-App cards often carry content from line-of-business systems: approval requests, ticket details, alerts from workflows. Forwarding creates a risk that card content is shared beyond its original conversation. For most cards this is a convenience. For cards from apps that post sensitive data, it widens who can see it.
+App cards often carry content from line-of-business systems: approval requests, ticket details, alerts from workflows. Forwarding creates a risk that card content is shared beyond its original conversation. For most cards this is a convenience. For cards from apps that post sensitive data, it creates a risk of wider sharing.
 
-The roadmap item describes the option as one each user chooses from the message menu, and Microsoft Learn documents no Teams messaging policy setting that turns forwarding off at the time of writing (December 2026). The control an administrator has is over the apps themselves: allowing or blocking an app controls access to the app; it is not a dedicated forwarding control.
+The roadmap item describes the option as one each user chooses from the message menu, and Microsoft Learn documents no Teams messaging policy setting that turns forwarding off at the time of writing (December 2026). Allowing or blocking an app controls access to the app; it is not a dedicated forwarding control.
 
 ## Risk assessment
 
 **Data exposure**
-- A card's content can be forwarded to people who were not in the original chat or channel. Microsoft Learn documents no forwarding-specific control. Allowing or blocking an app controls access to the app; it is not a dedicated forwarding control.
+- Forwarding app-card messages creates a risk of wider sharing; confirm what recipients can see for each app. Microsoft Learn documents no dedicated app-card forwarding setting in Teams messaging policies. [Sensitivity labels](https://learn.microsoft.com/purview/sensitivity-labels-meetings) can restrict forwarding in channel chats, including outside channel meetings, and in non-channel meeting chats; this is not a tenant-wide app-card switch. The setting cannot prevent screen captures and does not apply to developer tools or third-party apps. Allowing or blocking an app controls access to the app; it is not a dedicated forwarding control.
 - Whether a forwarded card re-fetches data for the recipient or shows a copy is not described, so the reach of a forwarded card for an app that personalises its content is unclear.
 
 **Security & identity**
@@ -158,7 +165,7 @@ Forwarding app cards is part of Teams chat and channels. The [Microsoft Teams se
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can forward messages that contain app cards</strong><br><small>User</small><br><small class="controls__note">Teams messaging policies and the tenant messaging configuration list no forwarding setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Dedicated app-card forwarding setting in Teams messaging policies</strong><br><small>User</small><br><small class="controls__note">Teams messaging policies and the tenant messaging configuration list no forwarding setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether an individual app is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">Governs the app, not forwarding. Teams Administrator role. Third-party apps are blocked by default in GCC, GCC High and DoD.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -174,15 +181,13 @@ Microsoft Learn documents no setting in Teams messaging policies, and no paramet
 - When will web and mobile clients get it? The roadmap item lists Desktop and Mac only.
 
 <!-- rationale
-risk: Medium. Forwarding can share app-card content beyond its original conversation, so owners of apps that post sensitive content should review the change.
-cost: Low. Chat and channels are listed in every Teams plan in the Teams service description, and nothing is published for this feature; the only cost is telling users and app owners.
+risk: Medium. Forwarding creates a risk of sharing app-card content beyond its original conversation, so owners of apps that post sensitive content should review the change.
+cost: Low. Chat and channels are listed in every Teams plan in the Teams service description; the known indirect cost is telling users and app owners, and Microsoft publishes no feature-specific licence or charge.
 impact: Low. Users see one more option, Forward, in the more actions menu of messages with app cards, and notice it only when they use it.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; Why it matters; rationale: risk / behaviour: A forwarded app card's content can be seen by people outside its original chat or channel. | Found: Searched: forward messages Teams another chat channel; forward app cards Teams recipient; chatMessage forwardToChat app cards attachments. Read roadmap, Cards, Up to date views and Graph forwardToChat; none states what an outside recipient can see in a forwarded app card. | Fix: Replace the factual assertion in Data exposure with: 'Forwarding app-card messages creates a risk of wider sharing; confirm what recipients can see for each app.' In Why it matters, replace 'it widens who can see it' with 'it creates a risk of wider sharing'. Keep the risk rationale as analysis of possible exposure, not a confirmed recipient-access rule.
-- [contradicted, blocker] controls[0] (both sides null); summary; Risk assessment: Data exposure / absence: Microsoft Learn documents no administrator control over forwarding messages containing app cards. | Found: The setting is enforced for all channel chats, even outside channel meetings. For non-channel meetings, it's enforced only for meetings. The methods supported to prevent these actions: - Select the text and then right-click > Copy or Ctrl+C - Forward messages | Fix: Narrow controls[0].governs to 'Dedicated app-card forwarding setting in Teams messaging policies', retaining its null sides and existing note. Replace the summary's no-admin-switch clause and the Data exposure no-control sentence with 'Microsoft Learn documents no dedicated app-card forwarding setting in Teams messaging policies.' Replace 'The control an administrator has is over the apps themselves' with 'Allowing or blocking an app controls access to the app'. Add the qualification: 'Sensitivity labels can restrict forwarding in channel chats, including outside channel meetings, and in non-channel meeting chats; this is not a tenant-wide app-card switch. The setting cannot prevent screen captures and does not apply to developer tools or third-party apps.' Cite https://learn.microsoft.com/purview/sensitivity-labels-meetings. Do not add a control row. | Source: https://learn.microsoft.com/purview/sensitivity-labels-meetings
-- [unsupported, blocker] rationale: cost / cost: Communication to users and app owners is the only cost of the feature. | Found: Searched: Teams forward messages app cards license pricing charge. Read Teams service description; it establishes product entitlement but does not say app-card forwarding has no additional charge. | Fix: Replace the cost rationale's final clause with: 'the known indirect cost is telling users and app owners; Microsoft publishes no feature-specific licence or charge.' Keep cost: low.
+- [contradicted, blocker] Risk assessment: Data exposure / applicability: Sensitivity labels can restrict forwarding in channel chats, including outside channel meetings, and in non-channel meeting chats. | Found: Assign Microsoft Purview Information Protection sensitivity labels for meetings¹. ¹This feature is only available to Teams Premium users with a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription. | Fix: Replace the sensitivity-label sentence with: 'With the required Teams Premium licence and a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription, sensitivity labels can restrict forwarding in channel chats, including outside channel meetings, and in non-channel meeting chats; this is not a tenant-wide app-card switch.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams alongside the existing sensitivity-label reference. The existing sentence omits a qualification that changes which licences administrators need to use this control. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams
 -->

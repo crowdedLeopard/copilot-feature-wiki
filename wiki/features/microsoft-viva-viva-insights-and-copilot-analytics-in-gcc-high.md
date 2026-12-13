@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-05"
+  status: "verified-with-gaps"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,4 +208,10 @@ The settings page also describes a unified exclusion list managed with VFAM or P
 risk: Medium. The dashboards analyse employee collaboration and Copilot usage data, but VFAM access and exclusion-list policies are documented as unavailable in GCC High; Microsoft has not stated how the features arrive in GCC High.
 cost: Medium. Learn says GCC High tenants need a Microsoft 365 G5 licence plus a Microsoft 365 Copilot licence for Copilot Analytics, with the G5 requirement due to end mid-November to early December 2026; no price is published on the pages read.
 impact: Medium. Leaders, analysts and admins use the dashboards, while Copilot-licensed employees become part of the measured population; most other users do not see a change.
+-->
+
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; licensing.notes; Why it matters; Cost and licensing; Governance guidance; rationale: cost / licensing: Learn gives a G5-plus-Copilot requirement for GCC-H, with removal of G5 due during mid-November through early December 2026. | Found: To access Copilot Analytics features in GCC-H, your tenant must have a Microsoft 365 G5 license in addition to a Microsoft 365 Copilot license. After mid-November through early December 2026, your tenant won't need a G5 license | Fix: Update the current-tense G5 requirement and future-tense transition wording in the summary, licensing notes, body, checklist and cost rationale to: 'Learn says the G5 requirement ends during mid-November through early December 2026, after which GCC-H tenants need only standalone Copilot functionality; confirm your tenant's post-transition licensing with Microsoft.' The published window has passed as of 13 December 2026. Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments
 -->
