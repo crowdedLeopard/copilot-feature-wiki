@@ -103,7 +103,7 @@ controls:
     note: "Learn says the default setting is enabled. Per room."
 confidence: "high"
 created: "2026-11-19"
-updated: "2026-11-26"
+updated: "2026-12-13"
 roadmapModified: "2026-10-21T23:02:10"
 changes:
   - date: "2026-11-19"
@@ -118,19 +118,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected Scope: Learn now says Facilitator in-person notes are available on Teams Rooms on Android as well as Windows, not projected for a future release."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 85 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "181d50a81749e0ecb889ffb5bcaf2808"
+  claims: 85
+  confirmed: 84
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "953426e01cc7a69905bbde0a48f00e18"
 ---
 
 ## What's changing
@@ -178,7 +182,7 @@ For a service owner the decision is whether to leave that default in place. The 
 
 ## Scope
 
-**Who and where.** Rooms with Teams Rooms on Windows devices whose resource accounts hold a Teams Rooms Pro licence. The roadmap lists Worldwide (Standard Multi-Tenant) and GCC, on Teams and Surface Devices. Learn says the feature is available on Teams Rooms on Windows and projected for Teams Rooms on Android in a future release; Microsoft tracks Android as roadmap item 560700.
+**Who and where.** Rooms with Teams Rooms on Windows devices whose resource accounts hold a Teams Rooms Pro licence. The roadmap lists Worldwide (Standard Multi-Tenant) and GCC, on Teams and Surface Devices. Learn says the feature is available on Teams Rooms on Windows and Teams Rooms on Android; Microsoft tracks Android as roadmap item 560700.
 
 **Rollout.** Per the notice, the rollout runs from late October 2026 to mid-November 2026. The notice says the feature is available automatically once licensing and prerequisite configurations are met.
 
@@ -235,10 +239,9 @@ cost: Low. Learn says the feature is currently included with Teams Rooms Pro and
 impact: Medium. People who meet in rooms with Teams Rooms Pro devices see a Take notes button and an on-screen Facilitator; users elsewhere notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Who and where / availability: Learn says Facilitator on Teams Rooms on Android is projected for a future release. | Found: Facilitator is available on Teams Rooms on Windows and Teams Rooms on Android. | Fix: Replace the sentence beginning 'Learn says the feature is available' with: 'Learn says the feature is available on Teams Rooms on Windows and Teams Rooms on Android; Microsoft tracks Android as roadmap item 560700.' The feature page now states this directly, and the Teams Rooms release notes also list in-person Facilitator notes under the November 2026 Android release. | Source: https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Licence / licensing: Learn says only the meeting organiser needs a Copilot licence when a Teams Rooms device joins a scheduled meeting. | Found: This is a consumption-only experience for in-room participants. Only the meeting organizer requires a Copilot license. | Fix: Append: 'The room experience is consumption-only. The separate Facilitator setup page says only licensed users can initiate Facilitator and unlicensed users cannot prompt it.' Both https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms and https://learn.microsoft.com/microsoftteams/facilitator-teams are already cited. | Source: https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Facilitator allow or block is reached through Teams admin center > Teams apps > Manage apps > Facilitator > Allow or Block. | Found: select Teams apps > Manage apps. Select Facilitator from the app list. In the actions menu, select Allow or Block. | Fix: Include the intervening menu in controls[0].ui.path and the rendered table: 'Teams apps > Manage apps > Facilitator > actions menu > Allow or Block'. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
+- [unsupported, minor] rationale: impact / behaviour: Users elsewhere notice nothing. | Found: Searched: Facilitator Teams Rooms in-person notes users outside room unaffected participants personal devices access. Opened Facilitator in Teams Rooms and read Rooms release-note search results; neither states that all users elsewhere are unaffected. | Fix: Remove '; users elsewhere notice nothing' from the impact rationale. Keep the supported statement that in-room participants see the Take notes entry point and Facilitator display.
 -->

@@ -132,18 +132,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 7
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-13"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 74
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "9341e1f2765ad7b3abcdd509d724fc62"
 ---
 
@@ -235,10 +237,12 @@ cost: Low. Maintaining the CSV and running the script take administrator time; f
 impact: High. The tenant exclusion list changes which web page sources Copilot and Copilot Chat users may see cited once configured.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].note; What's changing; Risk assessment: Data exposure; Governance controls: final paragraph / applicability: Administrators can configure the described Purview DLP action to block external web search when prompts match sensitive information types. | Found: Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitive information types with the Prevent Copilot from processing content > Performing Web Searches action | Fix: Qualify the DLP guidance and controls[2].note (including its rendered note) with: 'Your tenant must have an E5 license to configure the Performing Web Searches DLP action.' Add the same qualification to the DLP statement in What's changing and Risk assessment, and the final DLP setup paragraph. The cited Purview page explicitly requires it and says to verify E5 if the rule cannot be saved. Keep the domain-exclusion licensing model unchanged. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview path reaches the Copilot DLP location in a Custom policy. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Complete controls[2].ui.path and the rendered path as 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitive information types > Prevent Copilot from processing content > Performing Web Searches'. The current path stops early on the correct configuration page; these remaining steps are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-web-search. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 - [supported, minor] controls[1].api; Governance controls table and Graph paragraph / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web-search policy through an applyOnce baseline. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call. Append to controls[1].note and the rendered note: 'Request body: mode=applyOnce; baseline.resources uses resourceType=microsoft.copilot.allowwebsearch, resourceVersion=1 and properties.value as a string (0 enables, 1 disables, 2 disables Work mode only).' These properties are documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview path through Data Loss Prevention, Policies and a Custom policy reaches the Copilot location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Complete controls[2].ui.path and the rendered path as 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitive information types > Prevent Copilot from processing content > Performing Web Searches'. The current path stops on the correct location; the remaining steps are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-web-search. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The full Copilot experience uses the Microsoft 365 Copilot add-on license. | Found: Microsoft 365 Copilot (Premium) is the full add-on licensed experience | Fix: Replace this clause in licensing.notes and Cost and licensing with 'The overview describes Microsoft 365 Copilot (Premium) as the full add-on licensed experience; Microsoft's license-options page also states that Microsoft Copilot is available with Microsoft 365 E7 or as an add-on, and can be purchased without a qualifying Microsoft 365 subscription, with experiences depending on users' app and service licenses.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. Keep the included licensing model. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The full Copilot experience uses the Microsoft 365 Copilot add-on license. | Found: Microsoft 365 Copilot (Premium) is the full add-on licensed experience | Fix: Replace the clause in licensing.notes and Cost and licensing with: 'The overview describes Microsoft 365 Copilot (Premium) as the full add-on licensed experience. Microsoft's license-options page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on, and can be purchased without a qualifying Microsoft 365 subscription; available experiences depend on users' app and service licenses.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states those alternatives. Keep the included licensing model. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

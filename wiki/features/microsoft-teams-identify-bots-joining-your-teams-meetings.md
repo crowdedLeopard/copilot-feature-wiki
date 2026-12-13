@@ -78,15 +78,17 @@ changes:
     note: "Corrected after verification: licensing now cites the Teams licence requirement, the AllowAllBots value is noted, and the unsupported cap statement and audit-log bullet were removed."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "verified-with-gaps"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -191,4 +193,10 @@ The lobby row is a related control, not a bot setting: Learn says organisers can
 risk: Medium. Detected bots are held in the lobby by default, but Microsoft says some bots go undetected and then follow the meeting's existing access settings.
 cost: Low. Neither the Learn page nor Message center names a licence or meter for this feature; the known cost is admin time to review policies and brief organisers. No feature-specific licence or meter is published.
 impact: Medium. Meeting organisers see new lobby labels and approval prompts, and by default they must admit detected bots before they join.
+-->
+
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Risk assessment: Autonomy & actions; controls[0] / behaviour: Block all detected bots automatically blocks detected bots rather than leaving an admission decision to the organizer. | Found: Detected bots are automatically blocked from joining the meeting. They aren't placed in the meeting lobby for organizer approval, and meeting organizers can't admit them. | Fix: Add this qualification to the blocking description: 'The cmdlet reference also documents AllowedExternalBotAppIds for allowing registered bots under RequireApprovalWhenDetected or BlockDetectedBots where the external bot allowlist feature is enabled; other meeting policies and admission requirements still apply.' The reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps, sections -AllowedExternalBotAppIds and -ExternalBotAccessMode. | Source: https://learn.microsoft.com/microsoftteams/manage-external-bots
 -->

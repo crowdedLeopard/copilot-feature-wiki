@@ -62,7 +62,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
 videos: []
-related: ["frontier-program","data-residency","web-search","agent-registry"]
+related: ["frontier-program","web-search","agent-registry"]
 controls:
   - governs: "Which users may use Anthropic (Claude) models, and so run Council"
     scope: "user"
@@ -123,19 +123,23 @@ changes:
     note: "Corrected after the independent check: EU Data Boundary coverage now given per Claude model, the 9 December 2026 Anthropic setting change replaces the old EU, EFTA and UK default, and the Anthropic setting label is updated."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-13"
+    note: "Corrected after the independent check: the EU Data Boundary statement now says all Claude processing stays in the boundary only with Models hosted within the EU selected and flex routing disabled; stale pre-December advice reworded."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "48b5fe3d7bd2d6d8276d2a948877c234"
+  contradicted: 0
+  attempts: 0
+  hash: "4a096f226b9a01d0968e6c142091051d"
 ---
 
 ## What's changing
@@ -148,14 +152,14 @@ The blog says Council has been broadly available in the Microsoft Frontier progr
 
 ## Why it matters
 
-Council runs an Anthropic and an OpenAI model simultaneously; Microsoft has not documented how retrieved work content is distributed between those models. Whether that is acceptable is a data-processing decision, not a feature decision: Microsoft's Anthropic page says that, as of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary; other Claude models are not yet covered by that commitment. On 9 December 2026, eligible tenants with no prior selection or with **All users for Microsoft 365 apps only** selected were moved to **All users**. Other explicit selections, including **No users**, were preserved. Check your tenant's current Anthropic assignment.
+Council runs an Anthropic and an OpenAI model simultaneously; Microsoft has not documented how retrieved work content is distributed between those models. Whether that is acceptable is a data-processing decision, not a feature decision: Microsoft's Anthropic page says that, as of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary; other Claude models are not yet covered by that commitment. To keep all Claude processing within the EU Data Boundary, select **Models hosted within the EU** and disable flex routing; with flex routing enabled, LLM inferencing may occur outside the boundary during peak demand. On 9 December 2026, eligible tenants with no prior selection or with **All users for Microsoft 365 apps only** selected were moved to **All users**. Other explicit selections, including **No users**, were preserved. Check your tenant's current Anthropic assignment.
 
-Council is something each user chooses in the model picker, so nothing runs through it until someone selects it. With the general availability target only days away, the time to confirm the Anthropic and OpenAI provider assignments, and to tell Researcher users what a Council report is and is not, is before December 2026.
+Council is something each user chooses in the model picker, so nothing runs through it until someone selects it. With general availability targeted for December CY2026, review provider assignments and brief Researcher users now.
 
 ## Risk assessment
 
 **Data exposure**
-- Each Council run uses an Anthropic model. As of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary; other Claude models are not yet covered by that commitment, per Microsoft's Anthropic page. The **AI providers operating as Microsoft subprocessors** setting decides who can use Anthropic models.
+- Each Council run uses an Anthropic model. As of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary; other Claude models are not yet covered by that commitment, per Microsoft's Anthropic page. To keep all Claude processing within the EU Data Boundary, select **Models hosted within the EU** and disable flex routing; with flex routing enabled, LLM inferencing may occur outside the boundary during peak demand. The **AI providers operating as Microsoft subprocessors** setting decides who can use Anthropic models.
 - The FAQ says that, by default, the content of Researcher sessions isn't directly accessible to admins or compliance tools, so Council reports are not something to plan an eDiscovery process around.
 
 **Security & identity**
@@ -230,10 +234,8 @@ cost: Low. Researcher comes with the Microsoft Copilot licence according to the 
 impact: Medium. Only Researcher users who choose Model Council in the model picker notice it, typically analysts and decision-makers preparing high-stakes reports.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: first paragraph; Risk assessment: Data exposure / applicability: As of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary. | Found: If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing. | Fix: In both Why it matters and Risk assessment, qualify the positive EU processing statement with: 'To keep all Claude processing within the EU Data Boundary, select Models hosted within the EU and disable flex routing; with flex routing enabled, LLM inferencing may occur outside the boundary during peak demand.' These requirements are documented at https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: targetDate; What's changing; Why it matters; Scope; Open questions / record: General availability is targeted for December CY2026. | Found: "targetDate": "December CY2026", "status": "In development" | Fix: In Why it matters, replace the sentence beginning 'With the general availability target only days away' with 'With general availability targeted for December CY2026, review provider assignments and brief Researcher users now.' The month-only target supplies no day, and advice to act before December is stale on 13 December.
+- [supported, minor] Scope: Users; controls[2].governs; Governance guidance: Before rollout / availability: Users must be enrolled in Frontier to use Council during preview. | Found: You need to be part of the Frontier program to use the new features in Auto and Model Council. | Fix: Add https://support.microsoft.com/office/use-model-choice-in-the-researcher-agent to sources and cite it for the Council-specific Frontier enrollment requirement. | Source: https://support.microsoft.com/office/use-model-choice-in-the-researcher-agent
 -->

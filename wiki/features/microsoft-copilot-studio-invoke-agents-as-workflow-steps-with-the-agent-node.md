@@ -255,15 +255,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 version: 36
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-13"
   version: 36
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 96
+  claims: 88
+  confirmed: 87
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -371,8 +373,9 @@ cost: Variable. The node's usage is billed in Copilot Credits, drawn from an env
 impact: Medium. Makers who build workflows notice it first; the people who feed or receive a workflow's output see decisions made by an agent instead of a fixed rule.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist directs readers to review the Workflows credit-usage column, but that view has no matching controls-table row. | Found: Review the Credit usage (last 30 days) column on the Workflows page ... The table's credit-consumption row instead gives Power Platform admin center > Licensing > Products > Copilot Studio > Environments > environment > Copilot Credits capacity > Copilot credit consumption details. | Fix: Replace the first After rollout checklist sentence with 'Review the **Agent flow actions** line in the Power Platform admin center each month.' This removes the unmatched Workflows-page view without adding a control row.
+- [supported, minor] What's changing: optional Work IQ setting / default: The node article describes Work IQ as a setting that the maker turns on. | Found: Turn on Work IQ to let the agent use the running user's recent work activity, including mail, Teams, calendar, OneDrive, and SharePoint context, to ground its responses. | Fix: After the sentence describing the optional settings, add: 'The node article describes turning Work IQ on; the Work IQ article now says Work IQ is added by default to every new agent using the Microsoft Copilot harness.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq for the second statement. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's instruction to review the Workflows credit-usage column has a matching controls-table row. | Found: Review the Credit usage (last 30 days) column on the Workflows page ... The credit-consumption row instead gives Power Platform admin center > Licensing > Products > Copilot Studio > Environments > environment > Copilot Credits capacity > Copilot credit consumption details. | Fix: Replace the first After rollout checklist sentence with: 'Review the **Agent flow actions** line in the Power Platform admin center each month.' This removes the unmatched monitoring view without adding a control row.
 -->

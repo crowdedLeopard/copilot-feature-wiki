@@ -2,47 +2,53 @@
   "slug": "m365-copilot-powerpoint-agent",
   "roadmapId": 543421,
   "title": "Microsoft Copilot: PowerPoint Agent builds presentations from chat",
-  "status": "verified-with-gaps",
-  "date": "2026-12-07",
+  "status": "held",
+  "date": "2026-12-13",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 76,
-    "confirmed": 75,
-    "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 0,
-    "major": 0,
-    "minor": 2
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-13",
+    "reasons": [
+      "4 blocking findings (claims 36, 37, 52, 54)"
+    ]
   },
-  "summary": "The briefing passes: the roadmap facts, licensing disagreement and documented controls are supported. Add the separate Learn page's qualification about EU/EFTA and UK Anthropic settings and their December 9 change. The sensitivity-label checklist step has no corresponding control row, a minor consistency issue.",
+  "counts": {
+    "claims": 72,
+    "confirmed": 67,
+    "unconfirmed": 0,
+    "contradicted": 5,
+    "blocker": 4,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: both Anthropic configuration paths use labels replaced in Microsoft's current instructions. The briefing also incorrectly describes all Claude models as excluded from the EU Data Boundary and retains regional default assumptions superseded by the December 9 changes.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "The roadmap identifies PowerPoint and Microsoft Copilot (Microsoft 365) as the products.",
+      "claim": "This roadmap item concerns PowerPoint Agent in Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "Microsoft Copilot (Microsoft 365): PowerPoint Agent",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing",
+      "where": "summary; What's changing",
       "type": "record",
       "claim": "PowerPoint Agent builds presentations through chat.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "PowerPoint Agent helps you build polished presentations with strong storytelling and visual structure. It streamlines research, formatting, and layout so you can stay focused on your message. Use multi‑turn chat to refine content",
+      "quote": "PowerPoint Agent helps you build polished presentations with strong storytelling and visual structure. ... Use multi‑turn chat to refine content",
       "severity": null,
       "fix": null
     },
@@ -83,7 +89,7 @@
       "n": 6,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can refine content through multiple chat turns.",
+      "claim": "Users can refine content over multiple chat turns.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Use multi‑turn chat to refine content",
@@ -114,17 +120,6 @@
     },
     {
       "n": 9,
-      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; Open questions; rationales",
-      "type": "record",
-      "claim": "The roadmap says PowerPoint Agent is available to Microsoft 365 users with or without a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Available to Microsoft 365 users with or without a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -135,7 +130,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is March CY2026.",
@@ -146,7 +141,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is November CY2025.",
@@ -157,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "claim": "The listed release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -168,10 +163,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap lists Desktop, Mac and Web as platforms.",
+      "claim": "The listed platforms are Desktop, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
@@ -179,10 +174,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: clouds; What's changing; Scope: Clouds and regions",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -190,32 +185,21 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: roadmapModified",
+      "n": 15,
+      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; rationales",
       "type": "record",
-      "claim": "The record's modification timestamp is 2026-06-17T23:15:06.",
+      "claim": "The roadmap says the agent is available to Microsoft 365 users with or without a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-06-17T23:15:06\"",
+      "quote": "Available to Microsoft 365 users with or without a Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft Learn describes the Word, Excel and PowerPoint Agents together on one page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "Get started with Word, Excel, and PowerPoint Agents in Microsoft Copilot",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope: Users; rationale: cost",
+      "n": 16,
+      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; rationales",
       "type": "licensing",
-      "claim": "Learn says the agents require a paid Microsoft 365 Copilot licence.",
+      "claim": "Learn says Word, Excel and PowerPoint Agents require a paid Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
       "quote": "Word, Excel, and PowerPoint Agents are premium capabilities available only to users with a paid Microsoft 365 Copilot license.",
@@ -223,10 +207,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "licensing.notes; What's changing; Cost and licensing; Risk assessment: Change & support",
+      "n": 17,
+      "where": "licensing.notes; What's changing; Cost and licensing; Scope: Users",
       "type": "licensing",
-      "claim": "Learn says the agents are not available to Copilot Chat users without a Microsoft 365 Copilot licence.",
+      "claim": "Learn says the agents are unavailable to Copilot Chat users without a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
       "quote": "The agents aren't available to Copilot Chat users who don't have a Microsoft 365 Copilot license.",
@@ -234,10 +218,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: licensing.model",
+      "n": 18,
+      "where": "front matter: licensing.model; Risk assessment: Autonomy & actions",
       "type": "licensing",
-      "claim": "The agents are included capabilities of the paid Microsoft 365 Copilot experience, the licence named in the notes.",
+      "claim": "The agents are part of the licensed Microsoft 365 Copilot experience, represented by the included licensing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
       "quote": "As part of the premium, licensed Microsoft 365 Copilot experience, Word, Excel, and PowerPoint Agents can access organizational data.",
@@ -245,21 +229,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 19,
+      "where": "summary; What's changing; controls[0].governs",
       "type": "behaviour",
-      "claim": "The agents create Word, Excel and PowerPoint files within Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "These agents use advanced AI models to create Word, Excel, and PowerPoint files within Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "These agents use Anthropic's AI models exclusively.",
+      "claim": "The agents exclusively use Anthropic's AI models.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
       "quote": "These agents exclusively use Anthropic's AI models.",
@@ -267,21 +240,21 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Scope: Users and Rollout; controls[0].governs",
+      "n": 20,
+      "where": "What's changing; Scope: Users; Scope: Rollout; rationale: impact",
       "type": "applicability",
-      "claim": "Enabling Anthropic models is mandatory for these agents to function.",
+      "claim": "Anthropic models must be enabled for these agents to function.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "These agents exclusively use Anthropic's AI models. This AI model must be enabled. These requirements are mandatory for Word, Excel, and PowerPoint Agents to function.",
+      "quote": "This AI model must be enabled. These requirements are mandatory for Word, Excel, and PowerPoint Agents to function.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Scope: Rollout; rationale: impact",
+      "n": 21,
+      "where": "What's changing; Scope: Rollout",
       "type": "behaviour",
-      "claim": "The agents in the Microsoft Copilot app are installed by Microsoft.",
+      "claim": "The agents are installed by Microsoft.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
       "quote": "Word, Excel, and PowerPoint Agents in the Microsoft Copilot app are installed by Microsoft.",
@@ -289,10 +262,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Governance guidance: At rollout; Scope: Rollout",
+      "n": 22,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "For licensed users, the agents appear in the Tools menu when Anthropic models are enabled for the tenant.",
+      "claim": "For paid licensed users, the agents appear in the Microsoft Copilot app's Tools menu when Anthropic is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
       "quote": "For users with a paid Microsoft 365 Copilot license, the agents appear in the Tools menu and under All Agents in the left navigation pane when Anthropic models are enabled for the tenant.",
@@ -300,13 +273,46 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Governance guidance: At rollout; Scope: Rollout",
+      "n": 23,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "For licensed users, the agents appear under All Agents in the app's left navigation when Anthropic models are enabled.",
+      "claim": "For paid licensed users, the agents also appear under All Agents in the app's left navigation when Anthropic is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
       "quote": "For users with a paid Microsoft 365 Copilot license, the agents appear in the Tools menu and under All Agents in the left navigation pane when Anthropic models are enabled for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The agents use Work IQ to retrieve information from files the licensed user can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "The agents use Work IQ to retrieve information from files, emails, meetings, and sites that the licensed user has permission to access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The agents use Work IQ to retrieve information from emails the licensed user can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "The agents use Work IQ to retrieve information from files, emails, meetings, and sites that the licensed user has permission to access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The agents use Work IQ to retrieve information from meetings the licensed user can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "The agents use Work IQ to retrieve information from files, emails, meetings, and sites that the licensed user has permission to access",
       "severity": null,
       "fix": null
     },
@@ -314,70 +320,15 @@
       "n": 27,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The agents use Work IQ to retrieve organizational information.",
+      "claim": "The agents use Work IQ to retrieve information from sites the licensed user can access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "The agents use Work IQ to retrieve information from files, emails, meetings, and sites that the licensed user has permission to access, similar to other Microsoft 365 Copilot experiences.",
+      "quote": "The agents use Work IQ to retrieve information from files, emails, meetings, and sites that the licensed user has permission to access",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Files are among the information sources the agents retrieve through Work IQ.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "The agents use Work IQ to retrieve information from files, emails, meetings, and sites that the licensed user has permission to access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Emails are among the information sources the agents retrieve through Work IQ.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "The agents use Work IQ to retrieve information from files, emails, meetings, and sites that the licensed user has permission to access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Meetings are among the information sources the agents retrieve through Work IQ.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "The agents use Work IQ to retrieve information from files, emails, meetings, and sites that the licensed user has permission to access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Sites are among the information sources the agents retrieve through Work IQ.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "The agents use Work IQ to retrieve information from files, emails, meetings, and sites that the licensed user has permission to access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The agents retrieve only information the licensed user is authorized to access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "So the data provided is limited to what you are authorized to view, with sensitivity labels and compliance policies fully respected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Microsoft performs the searches.",
@@ -388,7 +339,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 29,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
       "claim": "Only relevant context is shared with the reasoning model.",
@@ -399,8 +350,41 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; Risk assessment: Data exposure; Cost and licensing; Governance guidance: After rollout",
+      "n": 30,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The data provided is limited to what the user is authorised to view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "So the data provided is limited to what you are authorized to view",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Sensitivity labels are respected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "with sensitivity labels and compliance policies fully respected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Compliance policies are respected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "with sensitivity labels and compliance policies fully respected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Risk assessment: Data exposure; Cost and licensing: Indirect costs",
       "type": "behaviour",
       "claim": "Generated content is stored in OneDrive.",
       "status": "supported",
@@ -410,46 +394,68 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Documents created by the agents are saved within the organization's tenant.",
+      "claim": "Documents generated by the agents are saved within the organisation's tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "All documents created by these agents are saved within your organization's tenant, maintaining governance and compliance standards.",
+      "quote": "All documents created by these agents are saved within your organization's tenant",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The feature is on for its licensed audience in most commercial tenants without admin action, through the default-enabled Anthropic prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Microsoft enables Claude models on by default for most customers in commercial cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Data exposure; Scope: Clouds and regions",
+      "type": "default",
+      "claim": "EU/EFTA and UK customers are excluded from default enablement and their Anthropic setting defaults to No users.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "The following changes took effect on December 9, 2026: ... If you hadn't previously made any selection, the option is now set to All users. ... If you had selected any other option, including No users, your selection hasn't changed.",
+      "severity": "blocker",
+      "fix": "Remove the blanket EU/EFTA and UK No users default statements. Replace them with: 'On 9 December 2026, previously unset and apps-only Anthropic selections changed to All users; an explicit No users selection remains unchanged. Check the tenant's actual selection.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps."
     },
     {
       "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Anthropic acts as a Microsoft subprocessor for these capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "Starting on January 7, 2026, Anthropic will operate as a Microsoft subprocessor for these Microsoft Copilot capabilities under Microsoft's direction and contractual safeguards.",
-      "severity": null,
-      "fix": null
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; Open questions; rationale: risk",
+      "type": "availability",
+      "claim": "Anthropic models are currently excluded from the EU Data Boundary.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment.",
+      "severity": "blocker",
+      "fix": "Replace the blanket exclusion, including its repetition in the risk rationale, with: 'As of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary; other Claude models are not yet covered. Keeping all processing within that boundary requires Models hosted within the EU and disabled flex routing.' Retain the separate in-country processing exclusion. In Before rollout, replace the exclusion-acceptance bullet with 'Ask your data protection owner to review the applicable model and routing commitments before leaving Anthropic enabled.' Remove the EU Data Boundary portion of the Open questions bullet, retaining only the question about in-country processing. Cite https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor."
     },
     {
       "n": 38,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Use of Anthropic models for these Microsoft Copilot capabilities falls under Enterprise Data Protection.",
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
+      "type": "availability",
+      "claim": "Claude models remain excluded from applicable in-country processing commitments.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "In addition, use of Anthropic models in Microsoft Copilot will fall under our Enterprise Data Protection and will be covered by the Customer Copyright Commitment.",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
       "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "The Customer Copyright Commitment covers this use of Anthropic models in Microsoft Copilot.",
+      "type": "behaviour",
+      "claim": "Anthropic operates as a Microsoft subprocessor for these agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "In addition, use of Anthropic models in Microsoft Copilot will fall under our Enterprise Data Protection and will be covered by the Customer Copyright Commitment.",
+      "quote": "Anthropic operates as a Microsoft subprocessor for these Microsoft Copilot capabilities under Microsoft's direction and contractual safeguards.",
       "severity": null,
       "fix": null
     },
@@ -457,10 +463,10 @@
       "n": 40,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Learn says sensitivity labels are respected when the agents retrieve organizational information.",
+      "claim": "Use of Anthropic as a Microsoft subprocessor is covered by Enterprise Data Protection.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "So the data provided is limited to what you are authorized to view, with sensitivity labels and compliance policies fully respected.",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Unless models are labeled \"Anthropic models with Data Retention,\" the Microsoft Product Terms and Microsoft Data Protection Addendum (DPA) apply ... Such use is also covered under our Enterprise Data Protection.",
       "severity": null,
       "fix": null
     },
@@ -468,95 +474,293 @@
       "n": 41,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Learn says compliance policies are respected.",
+      "claim": "The Customer Copyright Commitment covers Claude use in Microsoft Copilot.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "So the data provided is limited to what you are authorized to view, with sensitivity labels and compliance policies fully respected.",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "The Microsoft Customer Copyright Commitment (CCC) applies to Claude models used within products covered by the CCC, including Microsoft Copilot and Copilot Studio.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "summary; Why it matters; Governance guidance: Before rollout",
-      "type": "default",
-      "claim": "Anthropic models are on by default for most commercial-cloud customers, excluding EU/EFTA and UK.",
+      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "An AI Administrator can change the Anthropic setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Microsoft enables Claude models on by default for most customers in commercial cloud (excluding EU/EFTA and UK).",
+      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "front matter: defaultState; Why it matters; Scope: Rollout; rationale: impact",
-      "type": "default",
-      "claim": "The default is on for the typical commercial tenant's licensed users, with regional exceptions explained in the body.",
+      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "A Global Administrator can change the Anthropic setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "For users with a paid Microsoft 365 Copilot license, the agents appear in the Tools menu and under All Agents in the left navigation pane when Anthropic models are enabled for the tenant.",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Why it matters; Risk assessment: Data exposure; Scope: Clouds and regions",
-      "type": "default",
-      "claim": "The cited Anthropic page says the EU/EFTA and UK provider setting defaults to No users.",
+      "where": "controls[0].note; Why it matters; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Provider access assignments apply at provider level, not to an individual model or PowerPoint Agent alone.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "For these regions, the AI providers operating as Microsoft subprocessors setting for Claude models appears but the default is set to No users. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK).",
-      "severity": "minor",
-      "fix": "Keep this attributed statement, but add and cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps: 'A separate Learn page says the apps-only Anthropic option is enabled by default for EU/EFTA and UK tenants created after March 25, 2026. Starting on December 9, 2026, apps-only and unset selections change to All users; an explicit No users selection remains unchanged.' This reports the other page's qualification without changing the present-day default for these agents."
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+      "quote": "AI provider assignments are: Applied at the AI provider level, not the AI model level",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 45,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk",
-      "type": "availability",
-      "claim": "The cited Learn pages currently exclude Anthropic models from the EU Data Boundary.",
+      "where": "controls[1].governs; Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Assigning users or Microsoft Entra ID security groups to Anthropic restricts access to features and agents that require that provider.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "Note that Anthropic models are currently excluded from EU Data Boundary and when applicable, in-country/region processing commitments.",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "When access is limited by user or group membership, only the assigned users can use Copilot features or agents that rely on that AI provider.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
-      "type": "availability",
-      "claim": "Anthropic models are currently excluded from applicable in-country or region processing commitments.",
+      "where": "controls[1].note; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Each AI provider supports up to 999 combined user and group assignments.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "Note that Anthropic models are currently excluded from EU Data Boundary and when applicable, in-country/region processing commitments.",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+      "quote": "Up to 999 combined user and group assignments are supported per AI provider.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Scope: Clouds and regions",
-      "type": "availability",
-      "claim": "Claude models are unavailable for federal customers in GCC.",
+      "where": "Why it matters; Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling Anthropic makes the agents unavailable even to paid licensed users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Claude models aren't available for federal customers in GCC or for any customers in GCC High and Department of Defense (DoD) environments.",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "If administrators disable Anthropic models, Word, Excel, and PowerPoint Agents are unavailable, including for users with a paid Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Scope: Clouds and regions",
-      "type": "availability",
-      "claim": "Claude models are unavailable for all GCC High customers.",
+      "where": "Why it matters; controls[0].note",
+      "type": "applicability",
+      "claim": "Disabling Anthropic can also make other dependent features inaccessible.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Claude models aren't available for federal customers in GCC or for any customers in GCC High and Department of Defense (DoD) environments.",
+      "quote": "Some features are only available when Claude models are enabled. If you turn off Anthropic as a subprocessor, certain features may no longer be accessible.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The agent may still appear in the agent store after Anthropic is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "The Office Agent might still appear in the agent store, but users can't access or use it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Agent-store visibility does not prove that Anthropic is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "Visibility in the agent store doesn't indicate that Anthropic models are enabled for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Learn says these agents can be managed similarly to other agents installed by Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "Admins can manage these agents similarly to other agents that were installed by Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "Tenant Anthropic access is disabled through Copilot > Settings > User access > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Disable Anthropic as a Microsoft subprocessor.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "select Copilot > Settings > View all. ... select Anthropic. ... Under Choose which users can access Anthropic models, select No users",
+      "severity": "blocker",
+      "fix": "Replace controls[0].ui.path and the corresponding rendered table path with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > No users'. Keep the existing Microsoft 365 admin center surface and docs URL."
+    },
+    {
+      "n": 53,
+      "where": "controls[0].api; Governance controls: API absence",
+      "type": "absence",
+      "claim": "No API for disabling the tenant's Anthropic provider is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Anthropic AI providers Microsoft Graph API PowerShell access; \"AI providers operating as Microsoft subprocessors\" \"API\". Opened connect-to-ai-subprocessor and copilot-ai-provider-user-sec-group-access; searched Graph references. No provider-disable operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].ui; Governance controls: second table row",
+      "type": "admin-path",
+      "claim": "The user/group access path ends at Choose who can access Anthropic models for Copilot and generative AI experiences.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save.",
+      "severity": "blocker",
+      "fix": "Replace controls[1].ui.path and its rendered table path with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > Specific users and groups'. The current label is on the cited subprocessor page; the Specific users and groups option is confirmed at https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. Add that source."
+    },
+    {
+      "n": 55,
+      "where": "controls[1].api; Governance controls: API absence",
+      "type": "absence",
+      "claim": "No API for the provider's user/group access setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph/api Anthropic provider access settings users groups; \"AI providers operating as Microsoft subprocessors\" \"API\". Opened copilot-ai-provider-user-sec-group-access and connect-to-ai-subprocessor. No assignment-setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].ui; Governance guidance: At rollout; Governance controls: third table row",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block blocks access across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].api; Governance controls: third table row",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block prevents use of a Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The package block API is beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].note; Governance controls",
+      "type": "licensing",
+      "claim": "Access to the package management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].note; Governance controls",
+      "type": "absence",
+      "claim": "The documentation does not identify which admin-centre agent entry represents PowerPoint Agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"PowerPoint Agent\" \"storage\" \"Block\" admin center. Opened wordexcelppt-agents and agent-actions; neither names the corresponding registry entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Open questions: individual versus combined blocking",
+      "type": "absence",
+      "claim": "Whether PowerPoint Agent has an individual block target or shares one with Word and Excel Agents is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word Excel PowerPoint Agents pricing meter credits storage limits PowerPoint agent admin block entry; \"PowerPoint Agent\" \"storage\" \"Block\" admin center. Opened wordexcelppt-agents and agent-actions; no individual-versus-combined block mapping found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: Graph qualification",
+      "type": "behaviour",
+      "claim": "The Graph reference documents blocking a Copilot package rather than a named PowerPoint Agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The Word, Excel and PowerPoint Agents Learn page names no separate meter or price for these agents.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word Excel PowerPoint Agents pricing meter credits storage limits; \"PowerPoint Agent\" \"meter\" \"price\". Read wordexcelppt-agents in full; it specifies a paid Copilot licence but no separate price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "A rate specific to PowerPoint Agent is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"PowerPoint Agent\" \"meter\" \"price\"; Word Excel PowerPoint Agents pricing meter credits storage limits. Read wordexcelppt-agents; inspected Copilot pay-as-you-go meters search excerpts. No rate specific to this agent found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "absence",
+      "claim": "The agents' Learn page gives no storage figure for generated decks.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"PowerPoint Agent\" \"storage\" \"Block\" admin center; Word Excel PowerPoint Agents pricing meter credits storage limits. Read wordexcelppt-agents in full: OneDrive storage is named, but no storage figure is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist tells readers to check sensitivity labels although that control has no table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied. | Controls: tenant Anthropic availability, provider user/group access, and organisation-wide agent blocking.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet 'Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied.' Do not add a control row."
+    },
+    {
+      "n": 67,
       "where": "Scope: Clouds and regions",
       "type": "availability",
-      "claim": "Claude models are unavailable for all DoD customers.",
+      "claim": "Claude models are unavailable to federal customers in GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Claude models aren't available for federal customers in GCC or for any customers in GCC High and Department of Defense (DoD) environments.",
@@ -564,7 +768,29 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 68,
+      "where": "Scope: Clouds and regions",
+      "type": "availability",
+      "claim": "Claude models are unavailable to any customers in GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Claude models aren't available for federal customers in GCC or for any customers in GCC High and Department of Defense (DoD) environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Scope: Clouds and regions",
+      "type": "availability",
+      "claim": "Claude models are unavailable to any customers in DoD environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Claude models aren't available for federal customers in GCC or for any customers in GCC High and Department of Defense (DoD) environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
       "where": "Scope: Clouds and regions",
       "type": "date",
       "claim": "A setting for non-federal GCC customers to use Claude models has been available since July 22, 2026.",
@@ -575,328 +801,64 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Why it matters; Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling Anthropic models makes these agents unavailable even to users with a paid Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "If administrators disable Anthropic models, Word, Excel, and PowerPoint Agents are unavailable, including for users with a paid Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Why it matters; controls[0].note",
-      "type": "behaviour",
-      "claim": "Disabling Anthropic as a subprocessor may also make other dependent features inaccessible.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Some features are only available when Claude models are enabled. If you turn off Anthropic as a subprocessor, certain features may no longer be accessible.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Learn says the agent might still appear in the agent store when Anthropic is disabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "The Office Agent might still appear in the agent store, but users can't access or use it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Agent-store visibility does not indicate that Anthropic models are enabled for the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "Visibility in the agent store doesn't indicate that Anthropic models are enabled for the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Risk assessment: Security & identity; controls[1].governs; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Administrators can restrict AI-provider access to individual users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Organizations that use third-party AI providers with Microsoft Copilot or Copilot Studio can restrict access to those AI providers by assigning permissions to specific users or Microsoft Entra ID security groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risk assessment: Security & identity; controls[1].governs; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Administrators can restrict AI-provider access to Microsoft Entra ID security groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Organizations that use third-party AI providers with Microsoft Copilot or Copilot Studio can restrict access to those AI providers by assigning permissions to specific users or Microsoft Entra ID security groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls table",
-      "type": "availability",
-      "claim": "Up to 999 combined user and group assignments are supported per AI provider.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Up to 999 combined user and group assignments are supported per AI provider.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "The assignment control operates at the AI-provider level rather than the individual-model level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Applied at the AI provider level, not the AI model level",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[1].governs; Governance guidance: At rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Provider user and group assignments limit access to the Copilot features and agents relying on that provider, not only PowerPoint Agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "When access is limited by user or group membership, only the assigned users can use Copilot features or agents that rely on that AI provider.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[0].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "The AI Administrator role can change the Anthropic setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[0].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "The Global Administrator role can change the Anthropic setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center disabling path is Copilot > Settings > User access > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Disable Anthropic as a Microsoft subprocessor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "On the AI providers operating as Microsoft subprocessors page, under Available subprocessors for your organization, select Disable Anthropic as a Microsoft subprocessor.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No API for disabling Anthropic through the AI providers setting is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"AI providers operating as Microsoft subprocessors\" \"API\"; site:learn.microsoft.com/graph Anthropic \"provider\" \"settings\". Read connect-to-ai-subprocessor; no matching operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center opt-in assignment path is Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Go to the Microsoft 365 admin center and select Copilot > Settings > View all. ... Under Choose who can access Anthropic models for Copilot and generative AI experiences, select your users or groups and Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "No API for assigning users or groups to the AI-provider setting is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Anthropic\" \"Microsoft Graph\" \"assign\" \"Copilot\"; site:learn.microsoft.com \"Anthropic\" \"PowerShell\" \"access\". Read connect-to-ai-subprocessor and copilot-ai-provider-user-sec-group-access; no assignment operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "The general organization-wide agent Block action is at Microsoft 365 admin center > Agents > All agents > agent > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[2].note; Governance controls",
-      "type": "availability",
-      "claim": "The package block API is beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[2].note; Governance controls",
-      "type": "licensing",
-      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[2].note; Governance controls",
-      "type": "applicability",
-      "claim": "Learn says administrators can manage these agents similarly to other agents installed by Microsoft.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-      "quote": "Admins can manage these agents similarly to other agents that were installed by Microsoft.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 71,
-      "where": "controls[2].note; Governance controls",
-      "type": "absence",
-      "claim": "The cited generic governance and package-block pages do not name a PowerPoint Agent catalog entry or package.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Learn describes the agents as creating Word, Excel and PowerPoint files within Microsoft Copilot.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint Agent\" \"Block\" \"admin\". Read wordexcelppt-agents, agent-actions and copilotpackage-block; the generic block instructions and package reference do not identify a PowerPoint Agent entry or package ID.",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "These agents use advanced AI models to create Word, Excel, and PowerPoint files within Microsoft Copilot.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "The agents' Learn page names no separate price or meter for these agents.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-06-17T23:15:06.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Word Excel PowerPoint Agents pricing meter credits storage license; \"PowerPoint Agent\" \"credits\" \"pricing\". Read wordexcelppt-agents in full; it requires paid Microsoft 365 Copilot but publishes no separate agent price or meter.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-17T23:15:06\"",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "A rate specific to PowerPoint Agent is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint Agent\" \"credits\" \"pricing\"; Word Excel PowerPoint Agents pricing meter credits storage license. Read wordexcelppt-agents; results supplied no PowerPoint Agent rate. Resources for Agents results concern other agent products.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "absence",
-      "claim": "Learn gives no storage figure for the generated decks.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint Agent\" \"storage\" \"size\". Read wordexcelppt-agents in full and its Enterprise Data search excerpt; OneDrive storage is stated but no generated-deck storage figure is given.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Open questions: independent blocking; Governance controls",
-      "type": "absence",
-      "claim": "The read documentation does not resolve whether PowerPoint Agent has an independently blockable entry or shares one with Word and Excel Agents.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint Agent\" \"Block\" \"admin\". Read wordexcelppt-agents, agent-actions and copilotpackage-block; they describe provider disabling and generic agent/package blocking but not the Word/Excel/PowerPoint catalog-entry granularity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist asks readers to check sensitivity labels although the controls table has no corresponding row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied. | Controls table: tenant Anthropic availability, provider user/group access, and organization-wide agent blocking.",
-      "severity": "minor",
-      "fix": "Remove the After rollout bullet 'Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied.' It names a control absent from the table; do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-12-07T05:42:49.498Z",
+    "at": "2026-12-13T19:54:58.958Z",
     "summary": {
       "links": 6,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=543421",
@@ -910,7 +872,7 @@
         "side": "ui",
         "governs": "Whether Anthropic models, which these agents require, are available to the tenant",
         "docs": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Settings",
@@ -920,11 +882,6 @@
           "Disable Anthropic as a Microsoft subprocessor"
         ],
         "missing": [
-          "Copilot",
-          "Settings",
-          "User access",
-          "AI providers operating as Microsoft subprocessors",
-          "Available subprocessors for your organization",
           "Disable Anthropic as a Microsoft subprocessor"
         ]
       },
@@ -933,7 +890,7 @@
         "side": "ui",
         "governs": "Which users or groups can use Anthropic models, and so these agents",
         "docs": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Settings",
@@ -944,12 +901,6 @@
           "Choose who can access Anthropic models for Copilot and generative AI experiences"
         ],
         "missing": [
-          "Copilot",
-          "Settings",
-          "View all",
-          "AI providers operating as Microsoft subprocessors",
-          "Available subprocessors for your organization",
-          "Anthropic",
           "Choose who can access Anthropic models for Copilot and generative AI experiences"
         ]
       },
@@ -958,26 +909,22 @@
         "side": "ui",
         "governs": "Whether an agent is blocked for the whole organisation",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "All agents",
           "Block"
         ],
-        "missing": [
-          "Agents",
-          "All agents",
-          "Block"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether an agent is blocked for the whole organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/copilot/admin",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -991,6 +938,12 @@
     },
     {
       "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

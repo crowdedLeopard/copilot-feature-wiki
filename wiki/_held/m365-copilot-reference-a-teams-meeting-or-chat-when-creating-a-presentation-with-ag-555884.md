@@ -88,18 +88,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 53
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "8291137b60c7b02b88453cb44fc80437"
 ---
 
@@ -191,8 +193,10 @@ cost: Low. The only cost the sources show is admin time and any Copilot licence 
 impact: Medium. Users of Agent Mode in PowerPoint on desktop notice it, because they can now name a Teams meeting or chat in a prompt; the roadmap record gives Desktop as the platform for this item.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing; Governance controls; Open questions: licensing / absence: Which licence this feature needs remains unpublished or unstated. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote; Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the statements that the required licence is unstated and the licensing open question with: 'Microsoft's service description lists Edit with Copilot in PowerPoint as requiring a Microsoft 365 Copilot licence; Microsoft's editing overview identifies Agent Mode as its former name. The release-notes entry does not name a separate licence for Teams references.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office. Keep licensing.model as included: this is an option within the licensed Copilot experience, not a documented separate add-on. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instruction to check the generated deck's protection has no corresponding controls-table row. | Found: At rollout: "confirm what content appears in the slides and check the generated deck's protection". The controls table lists only Copilot licence assignment and the absence of a feature-specific switch. | Fix: Remove "and check the generated deck's protection" from the first At rollout checklist item, retaining "then confirm what content appears in the slides".
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instruction to check the generated deck's protection has a corresponding controls-table row. | Found: At rollout: 'confirm what content appears in the slides and check the generated deck's protection'. The controls table lists only Copilot licence assignment and the absence of a feature-specific switch. | Fix: Remove 'and check the generated deck's protection' from the first At rollout checklist item, retaining 'then confirm what content appears in the slides'.
 -->

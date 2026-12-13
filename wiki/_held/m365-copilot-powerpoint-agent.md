@@ -85,18 +85,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 72
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 5
+  attempts: 1
   hash: "9e6bb3e05d5a16a2cd602c2f52b62e3b"
 ---
 
@@ -202,9 +204,13 @@ cost: Low. The Learn page names a paid Microsoft 365 Copilot licence as the requ
 impact: Medium. Learn says users with a paid Microsoft 365 Copilot licence see the agents in the Copilot app when Anthropic models are enabled; the roadmap also says users without that licence can use it.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Scope: Clouds and regions / default: EU/EFTA and UK customers are excluded from default enablement and their Anthropic setting defaults to No users. | Found: The following changes took effect on December 9, 2026: ... If you hadn't previously made any selection, the option is now set to All users. ... If you had selected any other option, including No users, your selection hasn't changed. | Fix: Remove the blanket EU/EFTA and UK No users default statements. Replace them with: 'On 9 December 2026, previously unset and apps-only Anthropic selections changed to All users; an explicit No users selection remains unchanged. Check the tenant's actual selection.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Governance guidance; Open questions; rationale: risk / availability: Anthropic models are currently excluded from the EU Data Boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment. | Fix: Replace the blanket exclusion, including its repetition in the risk rationale, with: 'As of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary; other Claude models are not yet covered. Keeping all processing within that boundary requires Models hosted within the EU and disabled flex routing.' Retain the separate in-country processing exclusion. In Before rollout, replace the exclusion-acceptance bullet with 'Ask your data protection owner to review the applicable model and routing commitments before leaving Anthropic enabled.' Remove the EU Data Boundary portion of the Open questions bullet, retaining only the question about in-country processing. Cite https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [contradicted, blocker] controls[0].ui; Governance controls: first table row / admin-path: Tenant Anthropic access is disabled through Copilot > Settings > User access > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Disable Anthropic as a Microsoft subprocessor. | Found: select Copilot > Settings > View all. ... select Anthropic. ... Under Choose which users can access Anthropic models, select No users | Fix: Replace controls[0].ui.path and the corresponding rendered table path with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > No users'. Keep the existing Microsoft 365 admin center surface and docs URL. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [contradicted, blocker] controls[1].ui; Governance controls: second table row / admin-path: The user/group access path ends at Choose who can access Anthropic models for Copilot and generative AI experiences. | Found: Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Replace controls[1].ui.path and its rendered table path with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > Specific users and groups'. The current label is on the cited subprocessor page; the Specific users and groups option is confirmed at https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. Add that source. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; Scope: Clouds and regions / default: The cited Anthropic page says the EU/EFTA and UK provider setting defaults to No users. | Found: For these regions, the AI providers operating as Microsoft subprocessors setting for Claude models appears but the default is set to No users. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK). | Fix: Keep this attributed statement, but add and cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps: 'A separate Learn page says the apps-only Anthropic option is enabled by default for EU/EFTA and UK tenants created after March 25, 2026. Starting on December 9, 2026, apps-only and unset selections change to All users; an explicit No users selection remains unchanged.' This reports the other page's qualification without changing the present-day default for these agents. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to check sensitivity labels although the controls table has no corresponding row. | Found: Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied. | Controls table: tenant Anthropic availability, provider user/group access, and organization-wide agent blocking. | Fix: Remove the After rollout bullet 'Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied.' It names a control absent from the table; do not add a control row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist tells readers to check sensitivity labels although that control has no table row. | Found: Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied. | Controls: tenant Anthropic availability, provider user/group access, and organisation-wide agent blocking. | Fix: Remove the After rollout bullet 'Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied.' Do not add a control row.
 -->

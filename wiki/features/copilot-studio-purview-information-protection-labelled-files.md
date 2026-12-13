@@ -74,7 +74,7 @@ sources:
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
 videos: []
-related: ["agent-identity","purview-dlp-block-sensitive-data-in-copilot-web-search","microsoft-purview-dspm-copilot-readiness-and-data-explorer"]
+related: ["agent-identity","purview-dlp-block-sensitive-data-in-copilot-web-search"]
 controls:
   - governs: "Separate tenant or agent switch for labelled-file uploads"
     scope: "agent"
@@ -132,7 +132,7 @@ controls:
     note: "Portal summary reporting only; underlying activity events can be exported with Export-ActivityExplorerData. Wait at least a day for policy data."
 confidence: "medium"
 created: "2026-11-13"
-updated: "2026-11-25"
+updated: "2026-12-13"
 roadmapModified: "2026-10-19T23:15:15"
 changes:
   - date: "2026-11-13"
@@ -171,19 +171,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 8
+  - date: "2026-12-13"
+    note: "Corrected after verification: the Cost and licensing section and the DLP checklist step now state the tenant E5 licence the Copilot DLP location page requires for the Sensitivity labels condition."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 9
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
+  claims: 72
   confirmed: 72
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9d5c509e31bb05f39b83350ac65b8542"
+  contradicted: 0
+  attempts: 0
+  hash: "65505cce522bd54ee5393a783a4d226a"
 ---
 
 ## What's changing
@@ -225,7 +229,7 @@ Ordinary agent usage follows Copilot Credits billing, which measures the time an
 
 Using agents in Copilot Chat, Microsoft Teams or SharePoint for classic answers, generative answers or Microsoft Graph tenant grounding is not charged when the agent runs with the authenticated identity of a user who holds a Microsoft 365 Copilot licence. The Copilot Studio file-input page lists no licence for file input; whether labelled-upload support adds a licence is not yet published.
 
-Label review and agent retesting also take time: compliance time to review label encryption settings and DLP scope, and maker time to retest agents that accept uploads. Label encryption and Purview DLP carry their own Microsoft 365 licensing, which the Purview pages direct you to the Microsoft 365 service descriptions for; whether this feature adds to it is not stated.
+Label review and agent retesting also take time: compliance time to review label encryption settings and DLP scope, and maker time to retest agents that accept uploads. Label encryption and Purview DLP carry their own Microsoft 365 licensing, which the Purview pages direct you to the Microsoft 365 service descriptions for; whether this feature adds to it is not stated. The Copilot DLP location page states that the tenant must have an E5 licence to configure Content contains > Sensitivity labels; if labels cannot be selected in a rule, verify that prerequisite ([Learn](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)). This is a prerequisite of the existing DLP control, not a published licence for the planned upload feature.
 
 ## Scope
 
@@ -239,7 +243,7 @@ Label review and agent retesting also take time: compliance time to review label
 
 ### Before rollout
 - Record, for each sensitivity label, whether it applies encryption and whether the permissions include EXTRACT, and note labels that use user-defined permissions.
-- Decide which labels must never be processed by agents, and build or review a label-based Copilot DLP policy for them, knowing its documented coverage is SharePoint knowledge sources.
+- Decide which labels must never be processed by agents, and build or review a label-based Copilot DLP policy for them, knowing its documented coverage is SharePoint knowledge sources and that its Content contains > Sensitivity labels condition needs an E5 licence on the tenant.
 - Confirm sensitivity labels are enabled for SharePoint and OneDrive, run by a global administrator.
 - List agents on the Microsoft 365 channel with File uploads turned on, and which tools or flows receive uploaded files.
 
@@ -284,11 +288,9 @@ cost: Variable. Existing agent usage is measured in Copilot Credits; qualifying 
 impact: Medium. Makers of agents on the Microsoft 365 channel, their users and the compliance team that owns the label taxonomy would notice; users without agents on that channel would not.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing, final paragraph; Governance guidance: Before rollout / licensing: The recommended label-based Copilot DLP policy's prerequisites are described only as its own Microsoft 365 licensing, without the tenant E5 qualification. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: After the sentence about Purview's own licensing, add: 'The Copilot DLP location page states that the tenant must have an E5 licence to configure Content contains > Sensitivity labels; if labels cannot be selected in a rule, verify that prerequisite.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. This is a prerequisite of the existing DLP control, not a published licence for the planned upload feature. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview DLP path reaches the Copilot location in the custom policy wizard. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[2].ui.path and the matching table path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The existing path stops early on the correct policy page. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: The label-encryption path reaches Access control through the label scope and Control access choices. | Found: make sure the Files & other data assets option is selected for the label's scope ... on the Choose protection settings for the types of items you selected page ... select Control access. ... On the Access control page | Fix: Extend controls[3].ui.path and the matching table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now'. The cited create-sensitivity-labels page confirms the portal entry and Edit label steps. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview DLP path reaches the correct custom-policy Copilot location, but stops before configuring the sensitivity-label rule. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Clarify the continuation in controls[2].note and the rendered row: 'This route stops at the policy location. Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' These condition and action names are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: The encryption path correctly combines the label-edit route and encryption wizard, but ends at Access control before its configuration choices. | Found: Then, on the Choose protection settings for the types of items you selected page, make sure you select Control access. On the Access control page, select one of the following options: | Fix: Append ' > Configure access control settings > Assign permissions now' to controls[3].ui.path and the corresponding rendered path. The note already gives these choices, and https://learn.microsoft.com/purview/encryption-sensitivity-labels documents them. The preceding Solutions, Edit label and scope steps are supported by the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->
