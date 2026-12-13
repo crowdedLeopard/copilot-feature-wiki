@@ -74,15 +74,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -175,8 +177,8 @@ cost: Low. Microsoft's events licensing page says eligible Teams licences includ
 impact: Low. Only organisers, co-organisers and presenters of webinars and structured meetings on Teams desktop and Mac would notice; attendees are not part of this chat.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled turns off meeting chat. | Found: To turn off meeting chat for users with this assigned policy, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled | Fix: Keep the cited command, but add this qualification to the row note and cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps: 'The PowerShell reference additionally says that setting MeetingChatEnabledType to Disabled requires -LobbyChat Disabled; the meeting-chat guidance omits that parameter.' | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-chat
+- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled turns off meeting chat. | Found: To turn off meeting chat for users with this assigned policy, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled | Fix: Keep the cited command, but add this sentence to controls[1].note and the rendered row note, and cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps: 'The PowerShell reference additionally says that setting MeetingChatEnabledType to Disabled requires -LobbyChat Disabled; the meeting-chat guidance omits that parameter.' | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-chat
 -->

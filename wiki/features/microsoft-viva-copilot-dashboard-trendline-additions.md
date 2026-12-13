@@ -92,15 +92,17 @@ changes:
     note: "Corrected after the independent check: replaced the analysed-population statement with the Microsoft Copilot filter's documented scope, and extended the dashboard access path to Users > Add."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-27"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0

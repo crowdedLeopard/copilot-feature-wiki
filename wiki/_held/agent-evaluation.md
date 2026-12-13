@@ -121,17 +121,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 78
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "ec73b63da201b622b910d27c7fa9c191"
 ---
 
@@ -209,9 +211,12 @@ These credit controls govern all Copilot Studio usage in the environment or agen
 - Which of the two Microsoft pages is right about blocking the **Microsoft Copilot Studio** connector with a data policy?
 - Will Microsoft add an environment or tenant setting that turns agent evaluation off?
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risks and limits: GCC differences / availability: GCC makers cannot use the similarity test method. | Found: You can't use Text match for evaluations. All other test methods are available. | Fix: Replace the GCC bullet with: 'In Government Community Cloud, makers can't add a user profile to test sets and can't use the Text match test method.' The cited standard-harness page names Text match, not the new experience's Text similarity. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-intro
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: definition / behaviour: Evaluation works before and after publication. | Found: **Evaluations**: validate quality with test sets and a shared grader library before and after you publish. | Fix: Add https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio to sources for the existing statement that evaluations work before and after publication. | Source: https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
-- [contradicted, minor] What to check: Identify agents set to Authenticate manually / consistency: The checklist asks readers to take stock of an authentication setting that has no corresponding control row. | Found: Identify agents set to **Authenticate manually**, which evaluation does not support. | The table lists connector blocking, environment credits, agent limits, evaluation runs and an evaluation-off switch, but no authentication setting. | Fix: Remove the final What to check bullet, 'Identify agents set to **Authenticate manually**, which evaluation does not support.' Keep the supported authentication limitation in Risks and limits; do not add a control row.
+- [supported, minor] What it is: definition / behaviour: Evaluations can validate agents before and after publication. | Found: Evaluations: validate quality with test sets and a shared grader library before and after you publish. | Fix: Add https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio to sources for the existing before-and-after-publication statement. | Source: https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
+- [supported, minor] Governance controls: scope of credit controls / applicability: These credit controls govern all Copilot Studio usage in the environment or agent, not evaluation alone. | Found: The capacity and consumption controls in the Power Platform admin center apply across Copilot Studio. They aren't exclusive to the Microsoft Copilot harness. | Fix: Replace the sentence with: 'These capacity and consumption controls apply across Copilot Studio, not to evaluation alone.' This preserves the documented product-wide scope without implying that each control stops every type of usage; the capacity page states that per-agent limits do not stop agent flows. | Source: https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness
+- [contradicted, minor] What to check: Identify agents set to Authenticate manually / consistency: The checklist asks readers to take stock of an authentication setting that has no corresponding control row. | Found: Identify agents set to Authenticate manually, which evaluation does not support. | The controls table lists connector blocking, environment credits, agent limits, evaluation runs and an evaluation-off switch, but no authentication setting. | Fix: Remove the final What to check bullet, 'Identify agents set to Authenticate manually, which evaluation does not support.' Keep the supported authentication limitation in Risks and limits; do not add a control row.
 -->

@@ -131,7 +131,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-13"
     note: "Corrected: the sensitivity-label DLP condition for the Copilot location needs an E5 licence in the tenant; stated where DLP for labelled email is recommended and in the controls table."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
 version: 3
+verification:
+  status: "verified-with-gaps"
+  date: "2026-12-13"
+  version: 3
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 89
+  confirmed: 89
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "f38e24c89c38cfba7c6baa96450e6438"
 ---
 
 ## What's changing
@@ -233,4 +247,10 @@ If nobody acts, the feature stays available wherever Copilot Chat is pinned, whi
 risk: Medium. Unlicensed users can send open email that their permissions and protection settings allow Copilot to process, including external mail, to Copilot Chat for summarising; DLP for the Copilot location can exclude labelled email.
 cost: Low. Copilot Chat (Basic) is included with eligible Microsoft 365 licences, and neither the roadmap record nor the Copilot overview publishes a meter for these email summaries; the cost is admin time on pinning, app availability and DLP decisions.
 impact: High. It reaches every Outlook user who has Copilot Chat pinned without a Microsoft 365 Copilot licence, and pinning is the default setting.
+-->
+
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[4].ui; Governance controls / admin-path: The DLP route through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[4].ui.path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The current route is correct but stops at the policy location before the label condition described in the row. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

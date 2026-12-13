@@ -4,8 +4,8 @@ title: "Teams calling policy: which calling features does each user get?"
 slug: "calling-policy"
 summary: "A Teams calling policy is a named set of Teams admin center settings that decides which calling features, such as private calling, call recording, transcription, captions and Copilot in calls, are available to the users and groups it is assigned to."
 created: "2026-12-06"
-updated: "2026-12-07"
-version: 2
+updated: "2026-12-13"
+version: 3
 tags: ["calling-policy","teams","policy","admin-controls","powershell","teams-phone","recording-consent","copilot"]
 covers: []
 sources:
@@ -47,6 +47,15 @@ sources:
     kind: "learn"
   - title: "Grant-CsTeamsCallingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy"
+    kind: "learn"
+  - title: "Get-CsTeamsCallingPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamscallingpolicy"
+    kind: "learn"
+  - title: "Manage Microsoft Copilot for Teams phones"
+    url: "https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones"
+    kind: "learn"
+  - title: "Teams Phone licensing"
+    url: "https://learn.microsoft.com/microsoftteams/teams-phone-licensing"
     kind: "learn"
 related: ["meeting-policy","recording-consent","interpreter-agent","live-captions","microsoft-teams-copilot-summary-for-transferred-calls","microsoft-teams-new-policy-setting-to-require-explicit-consent-for-recording-and-transcrip"]
 controls:
@@ -137,7 +146,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsCallingPolicy -Identity <policy name> -ExplicitRecordingConsent <value>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy"
-    note: "Default value Disabled. Covers 1:1 VoIP and PSTN calls, not call queue calls."
+    note: "Default Disabled; not call queue calls. The call recording guide documents consent configuration, but the Set-CsTeamsCallingPolicy reference says ExplicitRecordingConsent has not been released and has no effect."
   - governs: "Whether real-time captions are available in calls"
     scope: "user"
     ui:
@@ -156,9 +165,9 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams"
-    note: "Enabled by default. Microsoft says PowerShell must be used to manage Interpreter."
+    note: "Enabled by default; PowerShell only. The Interpreter guide documents it, while the New- and Set-CsTeamsCallingPolicy references say AIInterpreter has not been released and has no effect."
 confidence: "medium"
-dependents: 5
+dependents: 14
 changes:
   - date: "2026-12-06"
     note: "New concept page explaining Teams calling policies: assignment and precedence, the recording, transcription, consent and Copilot settings, and who can change them."
@@ -170,18 +179,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Corrected: the consent and Interpreter rows now note that the cmdlet references call those parameters unreleased, the consent scope notes the PSTN conflict, the Calling Plan requirement is qualified, and three Microsoft sources were added."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 103 statements confirmed"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-10"
-  version: 2
+  status: "verified"
+  date: "2026-12-13"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 103
+  confirmed: 103
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "9325374447ef1409c5bd5758511a639e"
+  hash: "884b412312adc7c59d7743fba44651c7"
 ---
 
 ## What it is
@@ -212,12 +225,12 @@ The Teams settings reference lists **Cloud recording for calling** and **Transcr
 
 ## Cost and licensing
 
-Microsoft does not publish a licence or charge for the calling policy itself. Features it switches on have their own licences: Microsoft's page on Copilot in Teams calls says Copilot in 1:1 Teams calls needs an add-on Microsoft Copilot licence for the users, and that Copilot in PSTN calls also needs a Teams Phone licence and a calling plan. Interpreter in 1:1 Teams VoIP calls requires an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence; its costs are on [Interpreter agent in Teams](/concepts/interpreter-agent/).
+Microsoft does not publish a licence or charge for the calling policy itself. Features it switches on have their own licences: Microsoft's page on Copilot in Teams calls says Copilot in 1:1 Teams calls needs an add-on Microsoft Copilot licence for the users, and that Copilot in PSTN calls also needs a Teams Phone licence and a calling plan. The Teams Phone licensing page separately says a Microsoft Calling Plan licence is required when Microsoft provides PSTN access, but Microsoft does not require that additional licence when another PSTN operator provides access. Interpreter in 1:1 Teams VoIP calls requires an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence; its costs are on [Interpreter agent in Teams](/concepts/interpreter-agent/).
 
 ## Risks and limits
 
 - **Calls and meetings are governed separately.** Recording, transcription and Copilot set in a calling policy do not reach scheduled meetings or Meet now; Microsoft recommends checking the meeting recording settings too, because different settings for calls and meetings can confuse users.
-- **Consent stops at 1:1 calls.** The consent setting in a calling policy covers 1:1 VoIP and PSTN calls; audio conferencing and group calls are managed by the meeting policy, and explicit consent is not supported for call queue calls. See [recording consent](/concepts/recording-consent/).
+- **Consent stops at 1:1 calls.** The consent setting in a calling policy covers 1:1 VoIP and PSTN calls; audio conferencing and group calls are managed by the meeting policy, and explicit consent is not supported for call queue calls. The call recording guide includes PSTN calls, while the New-CsTeamsCallingPolicy reference lists PSTN endpoints as not yet supported. See [recording consent](/concepts/recording-consent/).
 - **A 1:1 call that becomes a group call keeps its content with the original chat.** Microsoft lists this as a known limitation: added participants cannot reach the recording, transcript and related content after the call.
 - **Copilot is not available in end-to-end encrypted calls**, whatever the calling policy says.
 - **Make private calls turns off all calling.** Switching it off in a policy removes every Teams calling capability for its users, not just one feature.
@@ -237,9 +250,9 @@ Microsoft does not publish a licence or charge for the calling policy itself. Fe
 <tr><td data-label="Control"><strong>Whether users' 1:1 Teams and PSTN calls can be recorded</strong><br><small>User</small><br><small class="controls__note">Off by default in the settings reference.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Cloud recording for calling <a href="https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -AllowCloudRecordingForCalls $true</code> <a href="https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can transcribe calls</strong><br><small>User</small><br><small class="controls__note">Off by default. Copilot after the call depends on it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -AllowTranscriptionForCalling $true</code> <a href="https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether and how Copilot is available in Teams calls</strong><br><small>User</small><br><small class="controls__note">Values: Enabled (On), EnabledWithTranscript (On with saved transcript required), Disabled (Off). Users need an add-on Microsoft Copilot licence.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -Copilot Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the other participant in a 1:1 call must agree before recording or transcription</strong><br><small>User</small><br><small class="controls__note">Default value Disabled. Covers 1:1 VoIP and PSTN calls, not call queue calls.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Edit › Require participant agreement for recording and transcription <a href="https://learn.microsoft.com/microsoftteams/teams-calling-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -ExplicitRecordingConsent &lt;value&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the other participant in a 1:1 call must agree before recording or transcription</strong><br><small>User</small><br><small class="controls__note">Default Disabled; not call queue calls. The call recording guide documents consent configuration, but the Set-CsTeamsCallingPolicy reference says ExplicitRecordingConsent has not been released and has no effect.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Edit › Require participant agreement for recording and transcription <a href="https://learn.microsoft.com/microsoftteams/teams-calling-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -ExplicitRecordingConsent &lt;value&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether real-time captions are available in calls</strong><br><small>User</small><br><small class="controls__note">On by default. DisabledUserOverride lets users turn captions on.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Real-time captions in Teams calls <a href="https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -LiveCaptionsEnabledTypeForCalling Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot-licensed users can use Interpreter in 1:1 Teams VoIP calls</strong><br><small>User</small><br><small class="controls__note">Enabled by default. Microsoft says PowerShell must be used to manage Interpreter.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -AIInterpreter Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot-licensed users can use Interpreter in 1:1 Teams VoIP calls</strong><br><small>User</small><br><small class="controls__note">Enabled by default; PowerShell only. The Interpreter guide documents it, while the New- and Set-CsTeamsCallingPolicy references say AIInterpreter has not been released and has no effect.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -AIInterpreter Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -260,13 +273,3 @@ The Activity log in the Teams admin center (**Dashboard > Activity Log > View de
 
 - Which value is the default for the Copilot setting? The Teams settings reference lists On with saved transcript required, while the page on Copilot in Teams calls says On (Enabled) is the default.
 - In what unit is CallingSpendUserLimit expressed?
-
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[7].api / command: Set-CsTeamsCallingPolicy -Identity <policy name> -ExplicitRecordingConsent <value> configures explicit recording consent. | Found: This setting controls whether users must provide or obtain explicit consent before recording a 1:1 PSTN or Teams call. | Fix: Add to the consent row note: 'The call recording guide documents consent configuration, but the Set-CsTeamsCallingPolicy reference also says ExplicitRecordingConsent has not been released and has no effect when enabled or disabled.' The conflicting pages are https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions and https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy
-- [supported, minor] controls[9].api; What it is: Interpreter / command: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled disables Interpreter for Copilot-licensed users in 1:1 Teams VoIP calls. | Found: To turn off Interpreter for your entire organization, use the following script: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled | Fix: Add to the Interpreter row note: 'The Interpreter guide documents this control as available, while the New-CsTeamsCallingPolicy and Set-CsTeamsCallingPolicy references say AIInterpreter has not been released and has no effect when enabled or disabled.' The conflicting references are https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy and https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] controls[7].note; Risks and limits: Consent / applicability: Calling-policy recording consent applies to 1:1 PSTN calls. | Found: This parameter manages recording consent for Teams 1:1 VoIP and PSTN calls. | Fix: Add to the consent scope sentence: 'The call recording guide includes PSTN calls, while the New-CsTeamsCallingPolicy reference lists PSTN endpoints as not yet supported.' The conflicting pages are https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions and https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy. | Source: https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions
-- [supported, minor] Cost and licensing: Copilot PSTN / licensing: The Copilot calls page says PSTN users also need a calling plan. | Found: For Public Switched Telephone Network (PSTN) calls, also assign a Teams Phone license and have a calling plan for your users. | Fix: Keep the attribution to the Copilot calls page and add: 'The Teams Phone licensing page separately says a Microsoft Calling Plan licence is required when Microsoft provides PSTN access, but Microsoft does not require that additional licence when another PSTN operator provides access.' Cite https://learn.microsoft.com/microsoftteams/teams-phone-licensing. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
-- [supported, minor] What to check: Get-CsTeamsCallingPolicy; sources / command: Get-CsTeamsCallingPolicy retrieves calling-policy information for inspecting settings, including the PowerShell-managed Interpreter setting. | Found: Returns information about the teams calling policies configured for use in your organization. | Fix: Add together the additional Microsoft sources used to support existing statements: https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamscallingpolicy for policy inspection; https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones for the transferred-call-summary dependency; and https://learn.microsoft.com/microsoftteams/teams-phone-licensing for the calling-plan qualification. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamscallingpolicy
--->

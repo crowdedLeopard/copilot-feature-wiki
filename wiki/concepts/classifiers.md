@@ -4,8 +4,8 @@ title: "Microsoft Purview classifiers: what recognises sensitive content, and wh
 slug: "classifiers"
 summary: "Classifiers are the Microsoft Purview rules and models that identify sensitive content for DLP, labels and other policies. This page covers the classifier types, trainable classifiers, on-demand classification and their cost and controls."
 created: "2026-11-23"
-updated: "2026-11-23"
-version: 2
+updated: "2026-12-13"
+version: 3
 tags: ["classifiers","purview","information-protection","dlp","sensitive-information-types","sensitivity-labels","auto-labeling","pay-as-you-go","retention"]
 covers: []
 sources:
@@ -20,6 +20,12 @@ sources:
     kind: "learn"
   - title: "Create and analyze an on-demand classification scan"
     url: "https://learn.microsoft.com/purview/on-demand-classification"
+    kind: "learn"
+  - title: "Get started with on-demand classification for endpoints"
+    url: "https://learn.microsoft.com/purview/on-demand-classification-endpoints"
+    kind: "learn"
+  - title: "Best practices for on-demand classification on endpoints and billing"
+    url: "https://learn.microsoft.com/purview/endpoints-best-practices"
     kind: "learn"
   - title: "New-SensitiveInformationScan"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-sensitiveinformationscan"
@@ -38,6 +44,9 @@ sources:
     kind: "learn"
   - title: "Microsoft Purview service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
+    kind: "learn"
+  - title: "Step 3: Data lifecycle management with Microsoft 365 A5 for education"
+    url: "https://learn.microsoft.com/microsoft-365/education/guide/4-advanced/security/advanced-security-data-lifecycle-management"
     kind: "learn"
 related: ["sensitive-information-types","sensitivity-labels","endpoint-dlp","microsoft-purview-unified-classification-management-experience","microsoft-purview-recurring-classifier-refresh","microsoft-purview-compliance-portal-information-protection-scan-existing-files-in-sharepoi"]
 controls:
@@ -85,7 +94,7 @@ controls:
     api: null
     note: "Microsoft says the new experience is in preview and runs alongside the existing ones."
 confidence: "medium"
-dependents: 10
+dependents: 28
 changes:
   - date: "2026-11-23"
     note: "New page: the Purview classifier types, trainable classifiers and on-demand classification, with cost, limits and controls."
@@ -97,18 +106,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Corrected minor findings: added the education guide's differing A5 trainable-classifier licensing statement, the endpoint rule for reusing previously classified results, and the endpoint on-demand classification sources."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 111 statements confirmed"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
-  version: 2
+  status: "verified"
+  date: "2026-12-13"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 111
+  confirmed: 111
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "edef7f998f2ed189366a4b8552bd35ed"
+  hash: "d5d87f1621aad0b95ad87824b9e798a6"
 ---
 
 ## What it is
@@ -138,7 +151,7 @@ On-demand classification is where classification meets existing content. Each sc
 
 ## Cost and licensing
 
-Microsoft's trainable classifier and on-demand classification pages do not name a licence; they point to the Microsoft 365 Enterprise Plans and the Microsoft 365 service descriptions. The Microsoft Purview service description lists, for auto-applying retention labels with a trainable classifier, Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW and Microsoft 365 E5/A5/F5/G5 Information Protection and Governance. Check the service description for the policy type you will use the classifier in.
+Microsoft's trainable classifier and on-demand classification pages do not name a licence; they point to the Microsoft 365 Enterprise Plans and the Microsoft 365 service descriptions. The Microsoft Purview service description lists, for auto-applying retention labels with a trainable classifier, Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW and Microsoft 365 E5/A5/F5/G5 Information Protection and Governance. Microsoft's [education guide](https://learn.microsoft.com/microsoft-365/education/guide/4-advanced/security/advanced-security-data-lifecycle-management#machine-learning-based-retention) differs: it says Microsoft 365 A5 for education does not include machine learning-based auto classification with trainable classifiers and requires additional licensing. Check the service description for the policy type you will use the classifier in.
 
 On-demand classification uses pay-as-you-go billing, per-user licensing, or both. Pay-as-you-go is billed through an Azure subscription associated with the tenant, and its unit of measure is the asset, counted by the number classified per scan. The billed amount can be lower than the estimate if items or locations are skipped, for example empty files or a cancelled scan. Cost follows the total number of files scanned, not the number of classifiers, though broader classifier selection can bring more files into scope. Rates are on Microsoft's Purview pay-as-you-go pricing page, not repeated here. For the meter in general, see [Microsoft Purview pay-as-you-go billing](https://learn.microsoft.com/purview/purview-billing-models).
 
@@ -152,7 +165,7 @@ On-demand classification uses pay-as-you-go billing, per-user licensing, or both
 - **Choosing specific classifiers narrows an on-demand scan's effect.** Only those classifiers have their results updated; others may stay unevaluated and may not trigger their policies.
 - **A scan can act on old files.** Review active policies, including any that apply or remove sensitivity labels, before you start.
 - **Scan limits apply.** A SharePoint or OneDrive scan processes up to 150,000 locations and 100 million files, and you can select up to 50 classifiers at a time. A location in scope of several active scans is processed by only one.
-- **Exact data match rescans previously classified files**, which can raise scan cost; excluding the exact data match classifier from the scope avoids that.
+- **Exact data match rescans previously classified files**, which can raise scan cost; excluding the exact data match classifier from the scope avoids that. [Endpoint guidance](https://learn.microsoft.com/purview/endpoints-best-practices#previously-classified-files) separately says previously classified results are reused without rescanning when content and classifier definitions are unchanged, the selected classifiers are the same or a subset, the prior classification used advanced classification, and the required Windows updates and post-update baseline scan are present.
 
 ## Governance controls
 
@@ -188,11 +201,3 @@ A classifier only recognises content. DLP, labelling, retention and the other po
 - Is there a PowerShell, Graph or other API to create, train or publish a trainable classifier? None is documented in the pages read.
 - Which licence covers trainable classifiers in DLP and sensitivity label conditions? The pages point to the service description, which names retention auto-apply licences.
 - Does a scan's estimate match the final charge for your tenant? Microsoft says the billed amount may be lower than the estimate.
-
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: policy evaluation / applicability: Scanned files are evaluated against DLP, Information Protection, Data Lifecycle Management and Insider Risk Management policies. | Found: Files are evaluated against DLP, Microsoft Information Protection (MIP), data lifecycle management (DLM), and insider risk management (IRM) policies simultaneously. | Fix: Add these Microsoft pages to sources: https://learn.microsoft.com/purview/on-demand-classification-endpoints (endpoint policy evaluation), https://learn.microsoft.com/purview/endpoints-best-practices (endpoint rescan qualification), and https://learn.microsoft.com/microsoft-365/education/guide/4-advanced/security/advanced-security-data-lifecycle-management (conflicting education licensing guidance). | Source: https://learn.microsoft.com/purview/on-demand-classification-endpoints
-- [supported, minor] Cost and licensing: retention auto-apply licences / licensing: The Purview service description lists Microsoft 365 E5/A5/G5 for auto-applying retention labels using a trainable classifier. | Found: To auto-apply retention labels using a trainable classifier, the following licenses provide user rights: - Microsoft 365 E5/A5/G5 | Fix: After the retention licence list, add: 'Microsoft's education guide differs: it says Microsoft 365 A5 for education does not include machine learning-based auto classification with trainable classifiers and requires additional licensing.' Cite https://learn.microsoft.com/microsoft-365/education/guide/4-advanced/security/advanced-security-data-lifecycle-management#machine-learning-based-retention. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
-- [supported, minor] Risks and limits: exact data match / behaviour: EDM on-demand scans rescan previously classified files and can increase scan costs. | Found: Tenants using EDM classifiers should be aware that On-Demand Classification scans (including estimation and classification) rescan previously classified files, which can increase overall scan costs. | Fix: After the EDM bullet, add: 'Endpoint guidance separately says previously classified results are reused without rescanning when content and classifier definitions are unchanged, the selected classifiers are the same or a subset, the prior classification used advanced classification, and the required Windows updates and post-update baseline scan are present.' Cite https://learn.microsoft.com/purview/endpoints-best-practices#previously-classified-files. | Source: https://learn.microsoft.com/purview/on-demand-classification
--->

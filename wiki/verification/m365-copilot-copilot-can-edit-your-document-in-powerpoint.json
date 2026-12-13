@@ -2,47 +2,162 @@
   "slug": "m365-copilot-copilot-can-edit-your-document-in-powerpoint",
   "roadmapId": 557277,
   "title": "PowerPoint for desktop: Copilot edits presentations through chat for Copilot Chat users",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-13",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-13",
-    "reasons": [
-      "2 blocking findings (claims 39, 44)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 58,
+    "claims": 64,
+    "confirmed": 64,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 2,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 0
   },
-  "summary": "The briefing still says Claude models are excluded from the EU Data Boundary, but Microsoft now documents EU-hosted Claude Opus 5.5 and Sonnet 5.5 for eligible customers. The Anthropic control's setting label has also changed, and the advice to act before December 9 needs updating.",
+  "summary": "The briefing passes: its roadmap facts and administrative controls are supported, including the updated Claude settings and December changes. It explicitly reports Microsoft's conflicting licensing statements rather than resolving them without evidence.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "summary; What's changing; Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "Copilot can generate presentation slides through natural conversation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "summary; What's changing; Autonomy & actions",
+      "type": "record",
+      "claim": "Users can ask Copilot to update presentation content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "asking Copilot to generate slides, update content, improve layouts, and polish design",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Autonomy & actions",
+      "type": "record",
+      "claim": "Users can ask Copilot to improve presentation layouts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "asking Copilot to generate slides, update content, improve layouts, and polish design",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Autonomy & actions",
+      "type": "record",
+      "claim": "Users can ask Copilot to polish presentation design.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "asking Copilot to generate slides, update content, improve layouts, and polish design",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale",
+      "type": "record",
+      "claim": "The conversational edits work directly in the open presentation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Users can start a new presentation with this capability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can start a new presentation or build on an existing one",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Users can build on an existing presentation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can start a new presentation or build on an existing one",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes preserving formatting during edits.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "while preserving formatting, structure, and branding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes preserving presentation structure during edits.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "while preserving formatting, structure, and branding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes preserving branding during edits.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "while preserving formatting, structure, and branding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; licensing.notes; What's changing; Why it matters; Cost and licensing; Scope; rationale",
+      "type": "record",
+      "claim": "The roadmap says the capability is available to Copilot Chat users without a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available to Copilot Chat users (without a Microsoft 365 Copilot license).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -53,19 +168,8 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "title; front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "n": 14,
+      "where": "title; front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "This roadmap item covers Desktop.",
       "status": "supported",
@@ -75,7 +179,18 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 15,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -86,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 17,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -97,131 +212,76 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The products are PowerPoint and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions; Governance guidance; rationale: risk",
-      "type": "record",
-      "claim": "Copilot creates, edits and refines presentations through natural conversation directly in the presentation.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Users can start a new presentation or build on an existing presentation.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can start a new presentation or build on an existing one",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Users can ask Copilot to generate slides.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "asking Copilot to generate slides",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Risk assessment: Data exposure; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Users can ask Copilot to update presentation content.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "asking Copilot to generate slides, update content",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Users can ask Copilot to improve layouts.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "improve layouts",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Users can ask Copilot to polish presentation design.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "polish design",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says Copilot preserves formatting.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "while preserving formatting, structure, and branding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says Copilot preserves presentation structure.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "while preserving formatting, structure, and branding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says Copilot preserves branding.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "while preserving formatting, structure, and branding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "summary; licensing.notes; What's changing; Why it matters; Cost and licensing; Scope; rationales",
-      "type": "record",
-      "claim": "The roadmap says the feature is available to Copilot Chat users without a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Available to Copilot Chat users (without a Microsoft 365 Copilot license).",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
+      "where": "What's changing: related roadmap item",
+      "type": "record",
+      "claim": "Roadmap item 499655 describes conversational PowerPoint editing for Microsoft 365 Copilot-licensed users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "499655: Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation. Available to Microsoft 365 Copilot–licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: related roadmap item",
+      "type": "record",
+      "claim": "Roadmap item 499655 has a March CY2026 target.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "499655: \"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: related roadmap item",
+      "type": "record",
+      "claim": "Roadmap item 499655 lists the same Desktop platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "499655: \"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: related roadmap item",
+      "type": "record",
+      "claim": "Roadmap item 499655 lists the same Worldwide (Standard Multi-Tenant) cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "499655: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope: Platform",
+      "type": "record",
+      "claim": "Mac presentation editing has separate roadmap items 557177 and 557276.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "557177 and 557276: \"title\": \"Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint\"; \"platforms\": [\"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope: Platform",
+      "type": "record",
+      "claim": "Web presentation editing has separate roadmap items 548520 and 548646.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "548520 and 548646: \"title\": \"Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint\"; \"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing: Copilot overview",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Basic) describes users without the add-on licence who have Copilot capabilities inside the apps.",
+      "claim": "Microsoft 365 Copilot (Basic) describes users without the Copilot add-on licence who have Copilot capabilities inside apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
@@ -229,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 25,
       "where": "What's changing: Copilot overview",
       "type": "behaviour",
       "claim": "The overview lists creating PowerPoint presentations from prompts or existing content for Basic users.",
@@ -240,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 26,
       "where": "What's changing: Copilot overview",
       "type": "behaviour",
       "claim": "The overview lists summarizing PowerPoint presentations for Basic users.",
@@ -251,40 +311,29 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing: Copilot overview; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The overview lists editing presentations by adding images for Basic users.",
+      "n": 27,
+      "where": "What's changing; Cost and licensing",
+      "type": "licensing",
+      "claim": "The overview lists presentation editing, including images and deck-wide formatting changes, for Basic users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "edit presentations (add images, apply deck-wide formatting changes)",
+      "quote": "PowerPoint: Create presentations from prompts or existing content, summarize presentations or edit presentations (add images, apply deck-wide formatting changes)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing: Copilot overview; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The overview lists editing presentations by applying deck-wide formatting changes for Basic users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "edit presentations (add images, apply deck-wide formatting changes)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
+      "n": 28,
       "where": "licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
       "claim": "The service description lists Edit with Copilot in Word, Excel, PowerPoint and OneNote as a Premium feature requiring a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote; Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 29,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "The service description calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites.",
@@ -295,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: licensing.model; licensing.notes; What's changing; Cost and licensing",
+      "n": 30,
+      "where": "licensing.notes; What's changing; Risk assessment; Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "The mixed licensing field reports a disagreement between the roadmap's unlicensed-user entitlement and the service description's Premium requirement.",
+      "claim": "The service description's licensing statement differs from the roadmap's statement about unlicensed Copilot Chat users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
@@ -306,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "Risk assessment: Change & support; Cost and licensing: Limits",
       "type": "licensing",
       "claim": "The overview says some features for users without the add-on licence are subject to fair use limits.",
@@ -317,362 +366,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: defaultState; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The feature is available to its target users without an administrator enabling it, subject to existing privacy policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "If you don't configure these policy settings, all connected experiences are available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Group Policy Management exposes Allow the use of connected experiences in Office that analyze content under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "If you're using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Setting UserContentDisabled to 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables the analyze-content policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "| Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled | ... [HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The connected-experiences policy can also be implemented through Cloud Policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].scope; Governance controls",
-      "type": "applicability",
-      "claim": "The documented connected-experiences Group Policy setting is per user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 32,
-      "where": "controls[0].note; Why it matters; Scope; Governance guidance; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Turning off connected experiences that analyze content removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word, not only presentation editing.",
+      "where": "Scope: Cloud",
+      "type": "availability",
+      "claim": "The service description marks Edit with Copilot as not currently available in GCC, GCCH and DoD.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
-      "severity": "minor",
-      "fix": "Add 'This applies when running the most current version of these apps' to controls[0].note and the corresponding prose, as qualified at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#microsoft-copilot-and-privacy-controls-for-connected-experiences."
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "| Edit with Copilot in Word, Excel, PowerPoint, and OneNote | Yes | Not currently available | Not currently available | Not currently available |",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 33,
-      "where": "controls[0].note; Why it matters; Governance controls",
+      "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "Connected experiences that analyze content are available when their policy is not configured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "You can use the Allow the use of connected experiences in Office that analyze content policy setting to control whether these types of connected experiences are available to your users. If you don't configure this policy setting, these connected experiences will be available to your users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].api; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "Set-Label -Identity <label GUID> -AdvancedSettings @{BlockContentAnalysisServices=\"True\"} configures the label's content-analysis restriction.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-      "quote": "Set-Label -Identity \"8faca7b8-8d20-48a3-8ea2-0f96310a848e\" -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].ui; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI is documented for configuring BlockContentAnalysisServices.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'BlockContentAnalysisServices sensitivity label configure portal UI PowerShell'; opened Manage sensitivity labels in Office apps, which says this configuration isn't available in the Microsoft Purview portal and must use PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].governs; Risk assessment: Data exposure; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "BlockContentAnalysisServices excludes labelled content from Microsoft 365 Copilot in Word, Excel, PowerPoint and Outlook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-      "quote": "The setting lets you prevent content in Word, Excel, PowerPoint, and Outlook ... Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "The label setting leaves labelled content available to Copilot in other scenarios, including Teams and Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-      "quote": "Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps, the content remains available to Microsoft 365 Copilot for other scenarios. For example, in Teams, and in Microsoft 365 Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "The label advanced setting is configured through Security & Compliance PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-      "quote": "You must use the PowerShell advanced setting BlockContentAnalysisServices with the Set-Label or New-Label cmdlet after you've connected to Security & Compliance PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[2].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The Anthropic path ends at Choose who can access Anthropic models for Copilot and generative AI experiences.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save.",
-      "severity": "blocker",
-      "fix": "Replace controls[2].ui.path and its rendered counterpart with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. Change its docs URL to https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models, the current section documenting this route."
-    },
-    {
-      "n": 40,
-      "where": "controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "No API or PowerShell operation is documented for setting Anthropic provider user access.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Anthropic models subprocessor user access Microsoft 365 admin center Graph API PowerShell configure'; opened Claude models from Anthropic in Microsoft Online Services and Assign AI provider access to users and groups. Both document admin-center assignments, not an automation operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[2].governs; controls[2].scope; controls[2].note; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "The Anthropic subprocessor control determines which users can use Claude models in Copilot experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "These assignments are applied at the provider level and enforced across Microsoft Copilot and Copilot Studio experiences. When access is limited by user or group membership, only the assigned users can use Copilot features or agents that rely on that AI provider.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[2].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Changing Anthropic subprocessor access requires AI Administrator or Global Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Where enabled, users of Edit with Copilot in Microsoft 365 apps can select Claude models.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "In capabilities such as Edit with Copilot in Microsoft 365 apps or Researcher, users can select Claude.",
-      "severity": "minor",
-      "fix": "Qualify the Claude-selection statement with: 'The Copilot overview limits Anthropic subprocessors to applicable Microsoft 365 licensed experiences and says they are not available to all users by default; eligibility for this roadmap item's users without the add-on remains an open question.' This qualification is at https://learn.microsoft.com/copilot/plan/copilot-overview under Compare Microsoft 365 Copilot licenses."
-    },
-    {
-      "n": 44,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "availability",
-      "claim": "Claude models used in Microsoft 365 apps are currently excluded from the EU Data Boundary.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment.",
-      "severity": "blocker",
-      "fix": "Replace the blanket EU Data Boundary exclusion in Why it matters, Risk assessment and the risk rationale with: 'Since 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary. Other Claude models remain outside that commitment. To keep all processing within the boundary, Microsoft says to select Models hosted within the EU and disable flex routing.' Cite https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers."
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Data exposure",
-      "type": "availability",
-      "claim": "Claude models in Microsoft offerings are excluded from in-country processing commitments where applicable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "Claude models are on by default for most commercial-cloud customers outside the EU, EFTA and UK.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Microsoft enables Claude models on by default for most customers in commercial cloud.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The supplied roadmap describes editing the user's presentation and names no new identity, permission or connection.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Microsoft says generative AI responses are not guaranteed to be 100% factual.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual. While we continue to improve responses, users should still use their judgment when reviewing the output before sending them to others.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Governance controls: closing paragraph",
-      "type": "applicability",
-      "claim": "Blocking Copilot through Integrated Apps blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "What's changing: roadmap item 499655",
-      "type": "record",
-      "claim": "Roadmap item 499655 describes conversational presentation editing for Microsoft 365 Copilot-licensed users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "499655: Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation. ... Available to Microsoft 365 Copilot–licensed users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "What's changing: roadmap item 499655",
-      "type": "record",
-      "claim": "Roadmap item 499655 also lists Desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "499655: \"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What's changing: roadmap item 499655",
-      "type": "record",
-      "claim": "Roadmap item 499655 has a March CY2026 target.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "499655: \"targetDate\": \"March CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "What's changing: roadmap item 499655",
-      "type": "record",
-      "claim": "Roadmap item 499655 lists the same Worldwide cloud as item 557277.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "499655: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Scope: Platform; What's changing",
-      "type": "record",
-      "claim": "Roadmap item 557177 covers the Mac version separately.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "557177: \"title\": \"Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint\"; \"platforms\": [\"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Scope: Platform; What's changing",
-      "type": "record",
-      "claim": "Roadmap item 557276 covers the Mac version for Copilot Chat users separately.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "557276: \"platforms\": [\"Mac\"]; \"description\": \"... Available to Copilot Chat users (without a Microsoft 365 Copilot license).\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Scope: Platform; What's changing",
-      "type": "record",
-      "claim": "Roadmap item 548520 covers the web version separately.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "548520: \"title\": \"Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint\"; \"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Scope: Platform; What's changing",
-      "type": "record",
-      "claim": "Roadmap item 548646 covers the web version for Copilot Chat users separately.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "548646: \"platforms\": [\"Web\"]; \"description\": \"... Available to Copilot Chat users (without a Microsoft 365 Copilot license).\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Governance guidance: After rollout",
-      "type": "date",
-      "claim": "Microsoft scheduled important changes to the Microsoft-365-apps-only Anthropic setting for 9 December 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
-      "quote": "On December 9, 2026, we retired the All users for Microsoft 365 apps only option ... If the All users for Microsoft 365 apps only option was previously selected, the selection is now set to the All users option.",
-      "severity": "minor",
-      "fix": "Replace the past-deadline advice with: 'Review your tenant's current Anthropic subprocessor configuration. On 9 December 2026, Microsoft retired All users for Microsoft 365 apps only; tenants with that option selected, or with no previous selection, now have All users selected.' Cite and add https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps to sources."
-    },
-    {
-      "n": 59,
-      "where": "front matter: cost; Cost and licensing: Indirect costs; rationale: cost",
-      "type": "cost",
-      "claim": "The low cost assessment uses the roadmap's no-Copilot-add-on entitlement and identifies indirect support and communication costs, while disclosing the service-description disagreement.",
+      "claim": "The feature is available without an administrator enabling it, subject to existing privacy policies.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Available to Copilot Chat users (without a Microsoft 365 Copilot license).",
@@ -680,24 +388,354 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Scope: Cloud",
-      "type": "availability",
-      "claim": "The service description marks Edit with Copilot in Word, Excel, PowerPoint and OneNote as not currently available in GCC, GCCH or DoD.",
+      "n": 34,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing field is qualified by the conflicting unlicensed-user and Premium licensing statements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "| Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ | Yes | Not currently available | Not currently available | Not currently available |",
+      "quote": "Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The low cost assessment uses the roadmap's no-Copilot-add-on audience while explicitly acknowledging the service description's different requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available to Copilot Chat users (without a Microsoft 365 Copilot license).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Group Policy Management exposes Allow the use of connected experiences in Office that analyze content at User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you’re using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Setting UserContentDisabled to 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables connected experiences that analyze content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "| Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled |\n[HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The connected-experiences policy is configured per user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The privacy policy can also be implemented through Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].governs and note; Why it matters; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off connected experiences that analyze content makes Copilot unavailable in current Excel, OneNote, Outlook, PowerPoint and Word apps, not just presentation editing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "default",
+      "claim": "Connected experiences that analyze content are available when the policy is not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you don’t configure this policy setting, these connected experiences will be available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].governs; Risk assessment: Data exposure; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "BlockContentAnalysisServices excludes labelled content from Microsoft 365 Copilot in the named Word, Excel, PowerPoint and Outlook apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps, the content remains available to Microsoft 365 Copilot for other scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "The label setting does not exclude the content from Copilot in other scenarios such as Teams and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "the content remains available to Microsoft 365 Copilot for other scenarios. For example, in Teams, and in Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "An admin UI for the BlockContentAnalysisServices label configuration is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: BlockContentAnalysisServices sensitivity label admin portal configure PowerShell only. Opened Manage sensitivity labels in Office apps: 'This configuration isn't available in the Microsoft Purview portal. You must use the PowerShell advanced setting'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; Governance guidance",
+      "type": "command",
+      "claim": "Set-Label -Identity <label GUID> -AdvancedSettings @{BlockContentAnalysisServices=\"True\"} configures the label's content-analysis exclusion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Set-Label -Identity \"8faca7b8-8d20-48a3-8ea2-0f96310a848e\" -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The label's content-analysis setting is configured through Security & Compliance PowerShell rather than the portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "This configuration isn't available in the Microsoft Purview portal. You must use the PowerShell advanced setting BlockContentAnalysisServices with the Set-Label or New-Label cmdlet after you've connected to Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Anthropic user-access control is at Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models",
+      "quote": "select Copilot > Settings > View all. Select AI providers operating as Microsoft subprocessors. under Available subprocessors for your organization, select Anthropic. Under Choose which users can access Anthropic models",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "An automation call for the Anthropic subprocessor user-access setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Anthropic subprocessor settings Microsoft Graph API PowerShell access Claude models admin; site:learn.microsoft.com/graph Anthropic subprocessor settings update Claude. Opened connect-to-ai-subprocessor and copilot-anthropic-apps; results documented UI, not an API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Managing the Anthropic subprocessor setting requires the AI Administrator or Global Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].governs, scope and note; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The Anthropic provider setting decides which users can use Claude models, including for Edit with Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "When access is limited by user or group membership, only the assigned users can use Copilot features or agents that rely on that AI provider.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Users can choose Claude in Edit with Copilot in Microsoft 365 apps when Claude access is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "In capabilities such as Edit with Copilot in Microsoft 365 apps or Researcher, users can select Claude.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "date",
+      "claim": "Since 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within that boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "availability",
+      "claim": "Other Claude models are not yet covered by the EU Data Boundary processing commitment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Other Claude models aren't yet covered by the EU Data Boundary processing commitment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Microsoft instructs eligible customers to select Models hosted within the EU to restrict availability to covered Claude models.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers",
+      "quote": "If you select Models hosted within the EU, only Claude models that are included in the EU Data Boundary will be available to your users. Currently, that's only Claude Opus 5.5 and Sonnet 5.5 models.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Microsoft also instructs customers to disable flex routing if all processing must remain within the EU Data Boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers",
+      "quote": "If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Microsoft enables Claude models by default for most commercial-cloud customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Microsoft enables Claude models on by default for most customers in commercial cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance guidance: After rollout",
+      "type": "date",
+      "claim": "Microsoft retired All users for Microsoft 365 apps only on 9 December 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "On December 9, 2026, we retired the All users for Microsoft 365 apps only option that was available for eligible tenants when Anthropic is enabled as a subprocessor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: After rollout",
+      "type": "default",
+      "claim": "Tenants previously using All users for Microsoft 365 apps only now have All users selected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "If the All users for Microsoft 365 apps only option was previously selected, the selection is now set to the All users option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: After rollout",
+      "type": "default",
+      "claim": "Tenants with no previous selection now have All users selected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "If you hadn't previously made any selection, the option is now set to All users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Reviewing the tenant's Anthropic configuration follows Microsoft's recommendation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "We recommend that all tenant admins check their tenant's Anthropic subprocessor configuration to make sure it aligns with their organization's requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft says generative AI responses are not guaranteed to be completely factual and users should review output before sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual. While we continue to improve responses, users should still use their judgment when reviewing the output before sending them to others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes editing a presentation and names no new identity, permission or connection.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot in PowerPoint lets you create, edit, and refine presentations through natural conversation, directly in your presentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: closing paragraph",
+      "type": "applicability",
+      "claim": "Blocking Copilot through Integrated Apps blocks it in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T07:46:52.581Z",
+    "at": "2026-12-13T09:15:30.692Z",
     "summary": {
-      "links": 10,
+      "links": 12,
       "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -744,12 +782,22 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
         "ok": true,
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models",
+        "url": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers",
         "ok": true,
         "status": 200
       }
@@ -794,7 +842,7 @@
         "index": 2,
         "side": "ui",
         "governs": "Which users can use Claude models, including in Edit with Copilot",
-        "docs": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models",
+        "docs": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models",
         "reachable": true,
         "segments": [
           "Copilot",
@@ -803,11 +851,9 @@
           "AI providers operating as Microsoft subprocessors",
           "Available subprocessors for your organization",
           "Anthropic",
-          "Choose who can access Anthropic models for Copilot and generative AI experiences"
+          "Choose which users can access Anthropic models"
         ],
-        "missing": [
-          "Choose who can access Anthropic models for Copilot and generative AI experiences"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -828,6 +874,12 @@
     {
       "date": "2026-12-01",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

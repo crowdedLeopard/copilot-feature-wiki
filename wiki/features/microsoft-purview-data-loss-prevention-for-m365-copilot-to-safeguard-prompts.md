@@ -40,6 +40,9 @@ sources:
   - title: "Microsoft 365 Roadmap 515945"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=515945"
     kind: "roadmap"
+  - title: "Whether Copilot answers prompts that contain chosen sensitive information types (PowerShell)"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule"
+    kind: "learn"
   - title: "Whether a Copilot DLP policy, including the default one, blocks or only simulates (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy"
     kind: "learn"
@@ -58,8 +61,11 @@ controls:
       surface: "Microsoft Purview portal"
       path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Prevent Copilot and Cowork from processing content > Processing prompts"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
-    api: null
-    note: "Rule uses the Content contains > Sensitive information types condition. Learn marks blocking SITs in prompts as preview and rolling out."
+    api:
+      kind: "powershell"
+      call: "Set-DlpComplianceRule -Identity \"<rule>\" -RestrictAccess @(@{setting=\"UploadText\";value=\"Block\"})"
+      docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule"
+    note: "Uses the Sensitive information types condition. The PowerShell call sets prompt blocking on a SIT-based rule in the Microsoft 365 Copilot and Copilot Chat location. Learn marks blocking SITs in prompts as preview and rolling out."
   - governs: "Whether a Copilot DLP policy, including the default one, blocks or only simulates"
     scope: "tenant"
     ui:
@@ -84,7 +90,7 @@ controls:
     note: "The Copilot DLP page lists Purview Data Security AI Admins among the role groups that can create or edit these policies. Needs the Role management role."
 confidence: "high"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-13"
 roadmapModified: "2026-05-14T23:15:59"
 changes:
   - date: "2026-11-28"
@@ -97,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected after the independent check: the prompt-blocking control now gives its PowerShell call (Set-DlpComplianceRule -RestrictAccess with UploadText Block), the notes describe -RestrictAccess as documented, and the open question on it is removed."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 85
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "e2cd38e8addbf6450414a31b67745749"
+  contradicted: 0
+  attempts: 0
+  hash: "b691350d412cbe3fdeb084992fdb5e45"
 ---
 
 ## What's changing
@@ -192,7 +202,7 @@ A price or meter specific to the Processing prompts action is not yet published.
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot answers prompts that contain chosen sensitive information types</strong><br><small>Tenant</small><br><small class="controls__note">Rule uses the Content contains &gt; Sensitive information types condition. Learn marks blocking SITs in prompts as preview and rolling out.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › rule › Prevent Copilot and Cowork from processing content › Processing prompts <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot answers prompts that contain chosen sensitive information types</strong><br><small>Tenant</small><br><small class="controls__note">Uses the Sensitive information types condition. The PowerShell call sets prompt blocking on a SIT-based rule in the Microsoft 365 Copilot and Copilot Chat location. Learn marks blocking SITs in prompts as preview and rolling out.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › rule › Prevent Copilot and Cowork from processing content › Processing prompts <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-DlpComplianceRule -Identity &quot;&lt;rule&gt;&quot; -RestrictAccess @(@{setting=&quot;UploadText&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a Copilot DLP policy, including the default one, blocks or only simulates</strong><br><small>Tenant</small><br><small class="controls__note">Editing the default policy needs DLP Compliance Management permissions. -Mode TestWithNotifications or TestWithoutNotifications keeps it in simulation.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss prevention › Policies › policy › Edit › Policy mode › Turn the policy on immediately <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-default-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-DlpCompliancePolicy -Identity &quot;&lt;policy&gt;&quot; -Mode Enable</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can create or edit DLP policies for the Copilot location (Purview role-group membership)</strong><br><small>Tenant</small><br><small class="controls__note">The Copilot DLP page lists Purview Data Security AI Admins among the role groups that can create or edit these policies. Needs the Role management role.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Role groups › Role groups for Microsoft Purview solutions › role group › Edit › Edit members of the role group › Choose users <a href="https://learn.microsoft.com/purview/purview-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -200,14 +210,13 @@ A price or meter specific to the Processing prompts action is not yet published.
 
 The prompt-blocking action is a rule inside a Custom DLP policy at the Copilot location; the Learn page names the action **Prevent Copilot and Cowork from processing content** in its table and **Restrict Copilot from processing content** in its worked example.
 
-Microsoft Learn documents no PowerShell value for the Processing prompts action at the time of writing (November 2026). The New-DlpComplianceRule reference lists -RestrictAccess without a description and documents -RestrictWebGrounding, which blocks web grounding and is a different action. Policy mode can be scripted with Set-DlpCompliancePolicy, where TestWithNotifications and TestWithoutNotifications are simulation modes.
+Microsoft documents `-RestrictAccess @(@{setting="UploadText";value="Block"})` for blocking sensitive prompts in a Copilot DLP rule. The New-DlpComplianceRule reference documents `-RestrictAccess @(@{setting="UploadText";value="Block"})` for sensitive-prompt blocking; `-RestrictWebGrounding` blocks web grounding and is a different action. Policy mode can be scripted with Set-DlpCompliancePolicy, where TestWithNotifications and TestWithoutNotifications are simulation modes.
 
 The Learn page for this location says DLP alerts and DLP notifications are supported, and the default policy raises an alert and a low-severity email to the admin when it matches.
 
 ## Open questions
 
 - When will Learn drop the preview label for blocking SITs in prompts, given the roadmap item says Launched and General Availability?
-- Which -RestrictAccess setting value, if any, scripts the Processing prompts action? Watch the New-DlpComplianceRule reference.
 - Will DLP evaluate files uploaded into prompts? Learn says it does not today.
 
 <!-- rationale
@@ -216,11 +225,9 @@ cost: Low. The Microsoft Purview service description lists DLP to safeguard prom
 impact: Low. Administrators configure it; users notice only when an enforced rule matches their typed prompt and Copilot replies that the request can't be completed.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls; Open questions / absence: Microsoft has not documented PowerShell automation or a RestrictAccess setting value for the Processing prompts action. | Found: `@{setting="UploadText"; value="Block"}`: Copilot doesn't process prompts that contain the sensitive information types that are specified by the ContentContainsSensitiveInformation parameter. | Fix: Populate controls[0].api with kind 'powershell', call 'Set-DlpComplianceRule -Identity "<rule>" -RestrictAccess @(@{setting="UploadText";value="Block"})', and docs https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule. State in the note that this sets prompt blocking on a SIT-based rule in the Microsoft 365 Copilot and Copilot Chat location. Replace the undocumented-PowerShell sentence with 'Microsoft documents -RestrictAccess @(@{setting="UploadText";value="Block"}) for blocking sensitive prompts in a Copilot DLP rule.' Remove the open question asking which RestrictAccess setting value scripts Processing prompts. Carry the populated API into the rendered table. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule
-- [contradicted, blocker] Governance controls / command: The New-DlpComplianceRule reference lists RestrictAccess without a description. | Found: The RestrictAccess parameter specifies an action for the DLP rule that restricts an activity on content that matches the rule. | Fix: Replace 'The New-DlpComplianceRule reference lists -RestrictAccess without a description and documents -RestrictWebGrounding, which blocks web grounding and is a different action' with 'The New-DlpComplianceRule reference documents -RestrictAccess @(@{setting="UploadText";value="Block"}) for sensitive-prompt blocking; -RestrictWebGrounding blocks web grounding and is a different action.' Keep the existing New-DlpComplianceRule source link. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Limits / availability: Administrative-unit scoping is in preview and rolling out. | Found: Administrative unit support for this location, including Cowork, is in preview and is rolling out. The option might not yet be available in your tenant. | Fix: Append: 'The cited education deployment guide still says this location does not support administrative units, whereas the Copilot DLP feature page documents preview support.' The conflicting guide is https://learn.microsoft.com/microsoft-365/education/guide/1-reference/purview-data-security-posture-management-education and states: 'The policy location doesn't support Administrative Units.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Scope: Cloud and platform / record: Government-cloud prompt safeguarding is covered by a separate roadmap item linked through the related briefing. | Found: "id": 561892; "title": "Microsoft Purview: Data Loss Prevention for Microsoft 365 Copilot to safeguard prompts for government clouds"; "clouds": ["GCC", "GCC High", "DoD"] | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=561892 beside the government-cloud sentence and add that roadmap URL to sources; the related briefing is not primary evidence.
+- [supported, minor] Scope: Limits / availability: Administrative-unit scoping for the Copilot location is in preview and rolling out. | Found: Administrative unit support for this location, including Cowork, is in preview and is rolling out. The option might not yet be available in your tenant. | Fix: Add after this sentence: "Microsoft's education deployment guide still says the policy location doesn't support Administrative Units; the feature page describes preview support that might not yet be available in your tenant." Both cited pages were read and disagree on this point. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

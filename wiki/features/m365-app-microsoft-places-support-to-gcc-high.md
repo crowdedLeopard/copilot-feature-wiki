@@ -129,15 +129,17 @@ changes:
     note: "Corrected: cost rated medium, since desk booking, autorelease, occupancy reports and AI features can need extra licences; Teams Premium transition narrowed to pre-April 2026 purchases; role path ends at Add users."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 108 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 113 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-26"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 108
+  claims: 113
+  confirmed: 113
   unconfirmed: 0
   contradicted: 0
   attempts: 0

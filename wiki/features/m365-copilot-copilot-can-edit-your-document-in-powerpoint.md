@@ -46,14 +46,17 @@ sources:
   - title: "Claude models from Anthropic in Microsoft Online Services"
     url: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor"
     kind: "learn"
+  - title: "The \"All users for Microsoft 365 apps only\" option for Claude models is now retired."
+    url: "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps"
+    kind: "learn"
   - title: "Manage Copilot Chat"
     url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
     kind: "learn"
   - title: "Which users can use Claude models, including in Edit with Copilot (Microsoft 365 admin center)"
-    url: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models"
+    url: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models"
     kind: "learn"
 videos: []
-related: ["m365-copilot-copilot-chat-agent-mode-in-word-enables-conversational-support-to-create-edit","m365-copilot-copilot-chat-agent-mode-in-excel","m365-copilot-access-copilot-chat-in-your-m365-apps","sensitivity-labels","m365-copilot-powerpoint-agent"]
+related: ["m365-copilot-copilot-chat-agent-mode-in-word-enables-conversational-support-to-create-edit","m365-copilot-copilot-chat-agent-mode-in-excel","m365-copilot-access-copilot-chat-in-your-m365-apps","sensitivity-labels"]
 controls:
   - governs: "Whether Copilot features, editing included, are available in PowerPoint and the other Office apps"
     scope: "user"
@@ -65,7 +68,7 @@ controls:
       kind: "other"
       call: "Registry value UserContentDisabled set to 2 (Disabled) under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy"
       docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls"
-    note: "Also settable through Cloud Policy. Turning it off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word, not editing alone. Unconfigured, these experiences stay available."
+    note: "Also settable through Cloud Policy. Turning it off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word (most current app versions), not editing alone. Unconfigured, these experiences stay available."
   - governs: "Whether content under a sensitivity label is excluded from Microsoft 365 Copilot in PowerPoint"
     scope: "other"
     ui: null
@@ -78,13 +81,13 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences"
-      docs: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models"
+      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models"
+      docs: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models"
     api: null
     note: "AI Administrator or Global Administrator. Decides who can use Claude models."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-13"
 roadmapModified: "2026-04-29T23:15:48"
 changes:
   - date: "2026-11-28"
@@ -99,19 +102,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected the Anthropic admin path and its link, replaced the EU Data Boundary exclusion with Microsoft's 9 December 2026 change covering Claude Opus 5.5 and Sonnet 5.5, and updated the advice on the retired Anthropic option."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 58
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "f05240704e4b3cb8cb13d09a7a9b7634"
+  contradicted: 0
+  attempts: 0
+  hash: "948f5a3fc6d369a16e1d4c2cedf2fa83"
 ---
 
 ## What's changing
@@ -126,13 +133,13 @@ The roadmap record shows the item as Launched, in General Availability, for Desk
 
 The roadmap describes presentation editing for the Copilot Chat population, not only for people with a Microsoft 365 Copilot licence. Expect questions about what unlicensed users may do, about slide quality and branding, and, in tenants with data residency commitments, about which AI model processed the content.
 
-If nobody acts, the feature is available: the roadmap says it is available to Copilot Chat users, and Microsoft's privacy-controls page says connected experiences that analyse content are available to users when the policy governing them is not configured. Tenants that have turned that policy off do not get Copilot features in PowerPoint at all. Where Claude models are enabled, users of Edit with Copilot can choose them, and Microsoft states those models are currently excluded from the EU Data Boundary.
+If nobody acts, the feature is available: the roadmap says it is available to Copilot Chat users, and Microsoft's privacy-controls page says connected experiences that analyse content are available to users when the policy governing them is not configured. Tenants that have turned that policy off do not get Copilot features in PowerPoint at all. Where Claude models are enabled, users of Edit with Copilot can choose them. Since 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary; other Claude models remain outside that commitment ([Claude models from Anthropic in Microsoft Online Services](https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers)).
 
 ## Risk assessment
 
 **Data exposure**
 - Copilot reads and rewrites the content of the open presentation. A sensitivity label configured with the BlockContentAnalysisServices advanced setting excludes labelled content from Microsoft 365 Copilot in Word, Excel, PowerPoint and Outlook; Microsoft's page says that content remains available to Copilot in other scenarios, such as Teams and Copilot Chat.
-- Users can select Claude in Edit with Copilot in Microsoft 365 apps. Microsoft states Claude models in Copilot in Microsoft 365 apps are excluded from the EU Data Boundary and, where applicable, in-country processing commitments, and are on by default for most commercial-cloud customers outside the EU, EFTA and UK. The Anthropic subprocessor setting decides who can use them.
+- Users can select Claude in Edit with Copilot in Microsoft 365 apps. Since 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary. Other Claude models remain outside that commitment. To keep all processing within the boundary, Microsoft says to select **Models hosted within the EU** and disable flex routing ([source](https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers)). Microsoft states Claude models are excluded from in-country processing commitments when applicable, and enables Claude models on by default for most customers in commercial cloud. The Anthropic subprocessor setting decides who can use them.
 
 **Security & identity**
 - No change to report: the roadmap describes Copilot editing the user's open presentation and names no new identity, permission or connection.
@@ -170,7 +177,7 @@ If nobody acts, the feature is available: the roadmap says it is available to Co
 
 ### After rollout
 - Re-check the Edit with Copilot row of the Copilot service description for a change in its licence footnote.
-- For tenants in the EU, EFTA or UK, read Microsoft's page on enabling Claude models only for Copilot experiences in Microsoft 365 apps before 9 December 2026, when Microsoft says important changes to that setting take effect.
+- Review your tenant's current Anthropic subprocessor configuration. On 9 December 2026, Microsoft retired **All users for Microsoft 365 apps only**; tenants with that option selected, or with no previous selection, now have **All users** selected ([source](https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps)).
 
 ## Governance controls
 
@@ -179,13 +186,13 @@ If nobody acts, the feature is available: the roadmap says it is available to Co
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot features, editing included, are available in PowerPoint and the other Office apps</strong><br><small>User</small><br><small class="controls__note">Also settable through Cloud Policy. Turning it off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word, not editing alone. Unconfigured, these experiences stay available.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value UserContentDisabled set to 2 (Disabled) under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features, editing included, are available in PowerPoint and the other Office apps</strong><br><small>User</small><br><small class="controls__note">Also settable through Cloud Policy. Turning it off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word (most current app versions), not editing alone. Unconfigured, these experiences stay available.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value UserContentDisabled set to 2 (Disabled) under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether content under a sensitivity label is excluded from Microsoft 365 Copilot in PowerPoint</strong><br><small class="controls__note">Security &amp; Compliance PowerShell. Labelled content stays available to Copilot in other scenarios, such as Teams and Copilot Chat.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label GUID&gt; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users can use Claude models, including in Edit with Copilot</strong><br><small>User</small><br><small class="controls__note">AI Administrator or Global Administrator. Decides who can use Claude models.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose who can access Anthropic models for Copilot and generative AI experiences <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users can use Claude models, including in Edit with Copilot</strong><br><small>User</small><br><small class="controls__note">AI Administrator or Global Administrator. Decides who can use Claude models.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose which users can access Anthropic models <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The connected-experiences policy is set per user through Group Policy or Cloud Policy; Microsoft's page lists Excel, OneNote, Outlook, PowerPoint and Word as the apps where Copilot features become unavailable when it is turned off, and when it is not configured these experiences are available. The sensitivity label setting is set only through Security & Compliance PowerShell and keeps labelled content out of Copilot in the named Office apps, not out of Copilot in Teams or Copilot Chat. The Anthropic setting decides who can use Claude models and needs the AI Administrator or Global Administrator role. Blocking the Copilot app in Integrated Apps blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web, according to [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat).
+The connected-experiences policy is set per user through Group Policy or Cloud Policy; Microsoft's page lists Excel, OneNote, Outlook, PowerPoint and Word as the apps where Copilot features become unavailable when it is turned off, which applies when running the most current version of these apps, and when it is not configured these experiences are available. The sensitivity label setting is set only through Security & Compliance PowerShell and keeps labelled content out of Copilot in the named Office apps, not out of Copilot in Teams or Copilot Chat. The Anthropic setting decides who can use Claude models and needs the AI Administrator or Global Administrator role. Blocking the Copilot app in Integrated Apps blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web, according to [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat).
 
 ## Open questions
 
@@ -195,18 +202,7 @@ The connected-experiences policy is set per user through Group Policy or Cloud P
 - Does editing for users without a Copilot licence draw on other organisational files, meetings or email, or only on the open presentation?
 
 <!-- rationale
-risk: Medium. Copilot rewrites content in users' open presentations without a Copilot licence rollout, and users can pick Claude models that Microsoft excludes from the EU Data Boundary; existing Office privacy, label and model settings cover it.
+risk: Medium. Copilot rewrites content in users' open presentations without a Copilot licence rollout, and users can pick Claude models, of which Microsoft's EU Data Boundary processing commitment currently covers only Opus 5.5 and Sonnet 5.5 for eligible customers; existing Office privacy, label and model settings cover it.
 cost: Low. The roadmap says no Microsoft 365 Copilot licence is needed, leaving support and communication time; Microsoft's service description instead lists Edit with Copilot as a feature that requires that licence.
 impact: Medium. PowerPoint desktop users who open Copilot notice it, including people without a Copilot licence; nothing changes for users who do not use Copilot.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui; Governance controls / admin-path: The Anthropic path ends at Choose who can access Anthropic models for Copilot and generative AI experiences. | Found: Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Replace controls[2].ui.path and its rendered counterpart with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. Change its docs URL to https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models, the current section documenting this route. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; rationale: risk / availability: Claude models used in Microsoft 365 apps are currently excluded from the EU Data Boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment. | Fix: Replace the blanket EU Data Boundary exclusion in Why it matters, Risk assessment and the risk rationale with: 'Since 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary. Other Claude models remain outside that commitment. To keep all processing within the boundary, Microsoft says to select Models hosted within the EU and disable flex routing.' Cite https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Why it matters; Scope; Governance guidance; Governance controls; rationale: risk / applicability: Turning off connected experiences that analyze content removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word, not only presentation editing. | Found: If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'This applies when running the most current version of these apps' to controls[0].note and the corresponding prose, as qualified at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#microsoft-copilot-and-privacy-controls-for-connected-experiences. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Where enabled, users of Edit with Copilot in Microsoft 365 apps can select Claude models. | Found: In capabilities such as Edit with Copilot in Microsoft 365 apps or Researcher, users can select Claude. | Fix: Qualify the Claude-selection statement with: 'The Copilot overview limits Anthropic subprocessors to applicable Microsoft 365 licensed experiences and says they are not available to all users by default; eligibility for this roadmap item's users without the add-on remains an open question.' This qualification is at https://learn.microsoft.com/copilot/plan/copilot-overview under Compare Microsoft 365 Copilot licenses. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [supported, minor] Governance guidance: After rollout / date: Microsoft scheduled important changes to the Microsoft-365-apps-only Anthropic setting for 9 December 2026. | Found: On December 9, 2026, we retired the All users for Microsoft 365 apps only option ... If the All users for Microsoft 365 apps only option was previously selected, the selection is now set to the All users option. | Fix: Replace the past-deadline advice with: 'Review your tenant's current Anthropic subprocessor configuration. On 9 December 2026, Microsoft retired All users for Microsoft 365 apps only; tenants with that option selected, or with no previous selection, now have All users selected.' Cite and add https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps to sources. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
 -->

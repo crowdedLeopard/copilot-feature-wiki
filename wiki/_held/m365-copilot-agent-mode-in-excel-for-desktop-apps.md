@@ -122,18 +122,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 55
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "f3e697d0c2237479a20e900c3c4ca0d3"
 ---
 
@@ -229,10 +231,14 @@ cost: Medium. Microsoft's service description lists Edit with Copilot in Excel a
 impact: Medium. Users who hold a Microsoft 365 Copilot licence and work in Excel on Windows or Mac see a new editing mode in the Copilot pane.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Scope: Claude models; rationale: risk / default: EU, EFTA and UK tenants are excluded from the commercial default and have No users as the Claude default. | Found: The following changes took effect on December 9, 2026: ... If you hadn't previously made any selection, the option is now set to All users. | Fix: Replace the regional No users statements with: 'On December 9, 2026, tenants with no prior selection or with All users for Microsoft 365 apps only moved to All users; existing No users and Specific users and groups selections were unchanged. Check the tenant's actual Anthropic setting.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. Remove the regional-default exception from the risk rationale. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+- [contradicted, blocker] Risk assessment: Data exposure, first bullet / behaviour: When Claude models are used in Copilot in Excel, PowerPoint or Word, processing occurs outside the EU Data Boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. | Fix: Replace the blanket outside-boundary statement and the adjacent future-tense boundary sentence with: 'As of December 9, 2026, eligible EU Data Boundary customers can select Models hosted within the EU for Claude Opus 5.5 and Sonnet 5.5. Microsoft says to disable flex routing as well if all processing must remain within the EU Data Boundary; other Claude models are not yet covered by that processing commitment.' Cite https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [contradicted, blocker] controls[1].ui; Governance controls / admin-path: The Anthropic path ends at Choose who can access Anthropic models for Copilot and generative AI experiences. | Found: Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Replace controls[1].ui.path and the corresponding rendered path with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. Change its docs fragment to #enable-the-use-claude-models at https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; Why it matters; rationale: impact / default: Editing is available without a separate administrator opt-in for eligible users, supporting defaultState on. | Found: Copilot in Excel offers three modes: edit, plan, or chat. By default, Copilot in Excel opens in edit mode. | Fix: Keep defaultState as on and add https://support.microsoft.com/topic/a2fd6fe4-97ac-416b-b89a-22f4d1357c7a to sources as 'Get started with Copilot in Excel'; this page explicitly states the editing default. | Source: https://support.microsoft.com/topic/a2fd6fe4-97ac-416b-b89a-22f4d1357c7a
-- [supported, minor] What's changing; Scope / default: The general Anthropic guidance describes the EU, EFTA and UK default as No users. | Found: the default is set to No users. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK). | Fix: After the regional-default statement, add: 'However, Microsoft's apps-specific guidance says the apps-only setting is enabled by default for EU, EFTA and UK tenants created after March 25, 2026; check the actual tenant setting.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps, which states: 'This setting is enabled by default for tenants in the EU, EFTA, and UK that were created after March 25, 2026.' | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: The shortened Copilot > Settings > View all > AI providers operating as Microsoft subprocessors route reaches the page holding the Anthropic control. | Found: Go to the Microsoft 365 admin center and select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. | Fix: Complete the first governance bullet's route as 'Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences', matching controls[1].ui. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] front matter: defaultState; Why it matters; rationale: impact / default: Editing is available to eligible users without a separate administrator opt-in, supporting defaultState on. | Found: Copilot in Excel offers three modes: edit, plan, or chat. By default, Copilot in Excel opens in edit mode. | Fix: Keep defaultState as on and add https://support.microsoft.com/topic/a2fd6fe4-97ac-416b-b89a-22f4d1357c7a to sources as 'Get started with Copilot in Excel'. | Source: https://support.microsoft.com/topic/a2fd6fe4-97ac-416b-b89a-22f4d1357c7a
+- [supported, minor] summary; Why it matters; controls[1].note; Change & support; Governance guidance: Before rollout / date: Microsoft's Anthropic options change on December 9, 2026, and the briefing tells administrators to act before that date. | Found: On December 9, 2026, we retired the All users for Microsoft 365 apps only option that was available for eligible tenants when Anthropic is enabled as a subprocessor. | Fix: The run date is December 13, 2026. Change the summary's last sentence to 'Review Claude model access following the December 9, 2026 setting change.' Describe the change in the past tense throughout. Replace the second Before rollout bullet with 'Check the tenant's current Anthropic scope and select No users or Specific users and groups if All users is not wanted.' | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Copilot > Settings > View all > AI providers operating as Microsoft subprocessors reaches the page containing the Anthropic control. | Found: Go to the Microsoft 365 admin center and select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. | Fix: Complete the route in the first Before rollout bullet as 'Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 -->

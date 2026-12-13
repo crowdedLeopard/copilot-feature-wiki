@@ -31,7 +31,7 @@ sources:
   - title: "Claude models from Anthropic in Microsoft Online Services"
     url: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor"
     kind: "learn"
-  - title: "Enable Claude models only for Copilot experiences in Microsoft 365 apps"
+  - title: "The \"All users for Microsoft 365 apps only\" option for Claude models is now retired."
     url: "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps"
     kind: "learn"
   - title: "Data, Privacy, and Security for Microsoft Copilot"
@@ -59,7 +59,7 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=548520"
     kind: "roadmap"
   - title: "Which users may use Claude models from Anthropic, including in Edit with Copilot in Microsoft 365 apps (Microsoft 365 admin center)"
-    url: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models"
+    url: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models"
     kind: "learn"
   - title: "Which users hold the Microsoft 365 Copilot licence the service description ties Edit with Copilot to (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -79,10 +79,10 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences"
-      docs: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models"
+      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models"
+      docs: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models"
     api: null
-    note: "AI Administrator or Global Administrator. The general subprocessor page says Claude is off by default in the EU/EFTA and UK; the apps-only page says its option is enabled by default for tenants there created after March 25, 2026."
+    note: "AI or Global Administrator. Claude is on by default for most commercial-cloud customers. On December 9, 2026 the apps-only option was retired: apps-only or no selection became All users; others, including No users, are unchanged."
   - governs: "Which users hold the Microsoft 365 Copilot licence the service description ties Edit with Copilot to"
     scope: "user"
     ui:
@@ -96,7 +96,7 @@ controls:
     note: "Governs this feature only if the service description is right; the roadmap item says users without this licence get it."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-13"
 roadmapModified: "2026-04-29T23:15:48"
 changes:
   - date: "2026-11-28"
@@ -113,19 +113,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected the Claude statements: EU Data Boundary now covers Claude Opus 5.5 and Sonnet 5.5 for eligible customers; Anthropic setting label and link updated; default and the December 9, 2026 retirement of the apps-only option restated."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 71
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "18c8ecf0273397df3d2dc901deee7b57"
+  contradicted: 0
+  attempts: 0
+  hash: "9f2b65321af99043f042dcd0e71e1903"
 ---
 
 ## What's changing
@@ -146,7 +150,7 @@ If the service description is right, users without a licence will not see edit m
 
 **Data exposure**
 - Microsoft's overview says Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users can't use organisational data through Microsoft Graph when interacting with Copilot Chat; they upload content or work with open content. For users without the add-on, Copilot works from the deck and what they supply.
-- Users can select Claude in Edit with Copilot in Microsoft 365 apps. Microsoft says Claude models in Copilot in Microsoft 365 apps are excluded from the EU Data Boundary and are on by default for most commercial customers outside the EU/EFTA and the UK. The Anthropic access setting (table) decides who can use them.
+- Users can select Claude in Edit with Copilot in Microsoft 365 apps. As of December 9, 2026, Microsoft documents EU Data Boundary support for Claude Opus 5.5 and Claude Sonnet 5.5 for eligible customers; other Claude models are not yet covered. Microsoft now says Claude models are on by default for most commercial-cloud customers. The Anthropic access setting (table) decides who can use them.
 
 **Security & identity**
 - Prompts and responses are covered by Enterprise Data Protection when users sign in with Microsoft Entra accounts, as for other Copilot use. No new connector or permission is described for this feature.
@@ -176,7 +180,7 @@ If the service description is right, users without a licence will not see edit m
 ### Before rollout
 - Open a presentation in PowerPoint on the web with a test account that has no Microsoft 365 Copilot licence and try to start edit with Copilot, to settle which licence statement applies in your tenant.
 - Check which users hold a Microsoft 365 Copilot licence in the Microsoft 365 admin center, since the service description ties Edit with Copilot to it.
-- Decide, with your data protection lead, who may use Claude models, and set **Choose who can access Anthropic models for Copilot and generative AI experiences** to match, given Microsoft's EU Data Boundary exclusion for Claude.
+- Decide, with your data protection lead, who may use Claude models, and set **Choose which users can access Anthropic models** to match, taking account of Microsoft's model-specific EU Data Boundary commitments.
 
 ### At rollout
 - Tell PowerPoint on the web users that Copilot can now change slides, layout and design directly, and ask owners of branded or shared decks to try it on a copy first.
@@ -194,7 +198,7 @@ If the service description is right, users without a licence will not see edit m
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Setting that turns Edit with Copilot in PowerPoint on the web on or off on its own</strong><br><small>Tenant</small><br><small class="controls__note">The connected-experiences control that removes Copilot from PowerPoint is stated for device apps; the web side-pane setting is not edit-specific.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users may use Claude models from Anthropic, including in Edit with Copilot in Microsoft 365 apps</strong><br><small>Group</small><br><small class="controls__note">AI Administrator or Global Administrator. The general subprocessor page says Claude is off by default in the EU/EFTA and UK; the apps-only page says its option is enabled by default for tenants there created after March 25, 2026.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose who can access Anthropic models for Copilot and generative AI experiences <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users may use Claude models from Anthropic, including in Edit with Copilot in Microsoft 365 apps</strong><br><small>Group</small><br><small class="controls__note">AI or Global Administrator. Claude is on by default for most commercial-cloud customers. On December 9, 2026 the apps-only option was retired: apps-only or no selection became All users; others, including No users, are unchanged.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose which users can access Anthropic models <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence the service description ties Edit with Copilot to</strong><br><small>User</small><br><small class="controls__note">Governs this feature only if the service description is right; the roadmap item says users without this licence get it.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -218,11 +222,8 @@ cost: Low. The roadmap item makes it available to Copilot Chat users without a M
 impact: Medium. PowerPoint on the web users who open Copilot, including those without a Copilot licence, gain a way to have Copilot rewrite and restyle their decks; users who never open Copilot notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: Claude models used in Copilot in Microsoft 365 apps are excluded from the EU Data Boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment. | Fix: Replace the blanket exclusion in Risk assessment with: 'As of December 9, 2026, Microsoft documents EU Data Boundary support for Claude Opus 5.5 and Claude Sonnet 5.5 for eligible customers; other Claude models are not yet covered.' In Before rollout, replace 'given Microsoft's EU Data Boundary exclusion for Claude' with 'taking account of Microsoft's model-specific EU Data Boundary commitments'. Keep the existing subprocessor-page citation. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [contradicted, blocker] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The Anthropic access path ends at Choose who can access Anthropic models for Copilot and generative AI experiences. | Found: Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Replace controls[1].ui.path and the rendered route with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. Use that final setting label in Before rollout as well. Change the control's docs URL to https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models, the current section documenting this route. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [contradicted, blocker] controls[1].note; Governance controls table / default: The general subprocessor page says Claude is off by default in the EU/EFTA and UK. | Found: If you hadn't previously made any selection, the option is now set to All users. ... If you had selected any other option, including No users, your selection hasn't changed. | Fix: Replace the clause 'The general subprocessor page says Claude is off by default in the EU/EFTA and UK' in controls[1].note and the rendered note with 'Microsoft now says Claude models are on by default for most commercial-cloud customers'. The current wording is at https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor; do not describe the former regional opt-in rule as the current default. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
-- [contradicted, blocker] controls[1].note; Governance controls table / default: The apps-only page says its option is enabled by default for EU/EFTA and UK tenants created after March 25, 2026. | Found: On December 9, 2026, we retired the All users for Microsoft 365 apps only option ... If the All users for Microsoft 365 apps only option was previously selected, the selection is now set to the All users option. | Fix: Replace the apps-only default clause in controls[1].note and the rendered note with: 'On December 9, 2026, Microsoft retired the apps-only option: a previous apps-only selection or no previous selection now becomes All users; other selections, including No users, remain unchanged.' Keep the citation to https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls: final bullet / applicability: The Anthropic row decides access to Claude, not whether users can edit with Copilot generally. | Found: You can choose between different AI models, including Claude from Anthropic and ChatGPT from OpenAI, to power your Copilot experience when making changes directly in your presentation. | Fix: Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 beside the final Governance controls statement and add it to sources; it documents the alternative models available when editing presentations. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
 -->

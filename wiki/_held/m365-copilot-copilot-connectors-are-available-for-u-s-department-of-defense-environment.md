@@ -114,18 +114,20 @@ changes:
     note: "Replaced the controls note on government-cloud enablement with the service description's own wording, and removed four checklist steps (role assignment, identity mapping, full crawls, firewall ranges) that had no row in the controls table."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 65 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
-  unconfirmed: 0
+  claims: 65
+  confirmed: 63
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "afaf52ac5240e5c37b574b678828db7f"
 ---
 
@@ -224,4 +226,11 @@ Connector deployment and gallery access configuration require the AI administrat
 risk: Low. Microsoft's service description says external connections and partner connectors aren't enabled by default for government clouds, so nothing is indexed until an administrator deploys a connection.
 cost: Low. Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences, and grounding in Copilot is included with the Microsoft 365 Copilot add-on; the cost is admin time to plan and run connections.
 impact: Low. Administrators notice first; users see external content in Copilot and Microsoft Search only after an AI administrator deploys a connection to them.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Risk assessment: Security & identity, firewall bullet / applicability: Microsoft publishes 57.17.40.192/26 as the usdodcentral Copilot connectors range to allow through source firewalls. | Found: Searched: Copilot connectors "usdodcentral" "57.17.40.192/26" "52.181.74.64/26"; "deployment-overview" "usdodcentral". Read deployment-overview IP firewall rules and returned SQL connector firewall table; neither documents this DoD range. | Fix: Remove the firewall bullet containing the two DoD ranges. The cited deployment page does not document these ranges, and the targeted searches found no Microsoft source connecting them to Copilot connectors.
+- [unsupported, blocker] Risk assessment: Security & identity, firewall bullet / applicability: Microsoft publishes 52.181.74.64/26 as the usdodeast Copilot connectors range to allow through source firewalls. | Found: Searched: Copilot connectors "usdodcentral" "57.17.40.192/26" "52.181.74.64/26"; "deployment-overview" "usdodcentral". Read deployment-overview IP firewall rules and returned SQL connector firewall table; neither documents this DoD range. | Fix: Remove the firewall bullet containing the two DoD ranges; do not substitute the generic government ranges as DoD-specific ranges.
 -->

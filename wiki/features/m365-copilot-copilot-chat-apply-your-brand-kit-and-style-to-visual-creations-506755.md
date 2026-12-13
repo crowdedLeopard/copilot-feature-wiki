@@ -113,15 +113,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -219,8 +221,8 @@ cost: Low. The roadmap item ties applying a brand kit to a Microsoft 365 Copilot
 impact: Medium. iPhone and iPad users who make posters, infographics or images in Copilot Chat see new choices, and the people your organisation names as brand managers gain a publishing role.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Generating a visual in response to a mobile user's prompt is existing behaviour rather than new autonomous behaviour. | Found: **Image generation in mobile Copilot chat** [Android, iOS] Create images using natural language to visualize concepts and ideas within the flow of work, directly in Copilot on Microsoft 365, Teams, and Outlook mobile apps. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes to sources and cite its May 13, 2025 mobile image-generation entry after 'No change: the feature makes a visual when a user asks for one.' | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#may-13,-2025
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Generating a visual in response to a mobile user's prompt is existing behaviour rather than new autonomous behaviour. | Found: Image generation in mobile Copilot chat [Android, iOS] Create images using natural language to visualize concepts and ideas within the flow of work, directly in Copilot on Microsoft 365, Teams, and Outlook mobile apps. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes to sources and cite its May 13, 2025 mobile image-generation entry after 'No change: the feature makes a visual when a user asks for one.' | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
 -->

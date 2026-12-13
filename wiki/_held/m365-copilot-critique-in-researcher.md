@@ -95,18 +95,20 @@ changes:
     note: "Corrected: Critique is documented as live in the Frontier program and as Researcher's default when Auto is selected; default state set to on and action to act-now."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 53
+  confirmed: 49
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "e98b5cc934409e0b91c41fe7797213e4"
 ---
 
@@ -197,4 +199,13 @@ For Researcher and Analyst, the **Edit users** panel is disabled, so availabilit
 risk: Medium. Critique puts an Anthropic model into Researcher answers, and Microsoft says Claude models in Researcher are excluded from the EU Data Boundary; the existing Anthropic subprocessor setting governs who can use features that rely on Claude.
 cost: Low. Researcher is part of the default experience for Microsoft Copilot licensed users; no licence, price or meter specific to Critique is published, so the known cost is admin time.
 impact: Medium. Researcher users using Auto encounter the Critique experience described in Microsoft's announcement.
+-->
+
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk / applicability: Microsoft currently excludes Claude models in Researcher from the EU Data Boundary without a model-specific qualification. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment. | Fix: Replace the blanket EU exclusion in Why it matters, Data exposure and the risk rationale with: 'As of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary; other Claude models are not yet covered. Microsoft says to select Models hosted within the EU and disable flex routing for all processing to remain within the boundary.' Replace the corresponding Open question with: 'Which Claude model does Critique use, and which processing commitments apply to it?' Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#exclusions. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [contradicted, blocker] controls[0].note; Why it matters; Scope: Prerequisite in practice / default: EU, EFTA and UK tenants start at No users by default. | Found: If you hadn't previously made any selection, the option is now set to All users. ... If you had selected any other option, including No users, your selection hasn't changed. | Fix: Remove the unqualified EU/EFTA/UK No users default from controls[0].note, its rendered table note and Scope. Replace 'EU, EFTA and UK tenants start at No users' in Why it matters with: 'As of 9 December 2026, tenants with no previous selection or the former All users for Microsoft 365 apps only selection are set to All users; an existing No users selection is unchanged.' Keep the following migration explanation consistent with this completed change. Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: The Microsoft Copilot requirements page says users also need a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and Cost and licensing, replace the qualifying-prerequisite requirement with: 'Users need a Microsoft Copilot licence. Microsoft says Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#licensing-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [contradicted, blocker] controls[0].ui; Governance controls: table; Governance guidance: Before rollout / admin-path: The Anthropic access path ends at Choose who can access Anthropic models for Copilot and generative AI experiences. | Found: Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Replace controls[0].ui.path and the rendered path with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. Replace the old setting label in Before rollout with 'Choose which users can access Anthropic models'. Set controls[0].ui.docs and its corresponding source/table link to https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models
 -->

@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-13"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -227,9 +229,9 @@ cost: Medium. The service description requires the Microsoft 365 Copilot add-on 
 impact: Medium. Analysts and finance staff with a Copilot licence notice it in Excel; no source documents a change for other users.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] licensing.notes; Cost and licensing: Licence / licensing: The licence options page lists Copilot as an add-on in GCC, GCC High and DoD for the US Government plans it lists. | Found: Microsoft Copilot is available as an add-on in Government Community Cloud (GCC), Government Community Cloud High (GCC High), and Department of Defense (DoD) environments for the following plans. | Fix: Replace the licence-options attribution in licensing.notes and Cost and licensing with 'The What you need to use Microsoft Copilot page says Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans. It also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription, but users need licences for the Microsoft 365 apps and services where they use it.' Update that source's title to 'What you need to use Microsoft Copilot' at https://learn.microsoft.com/copilot/plan/copilot-license-options. The search excerpt supports the existing wording, but the full page fetched in this run no longer lists government plans and gives the additional purchase route. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
+- [supported, minor] licensing.notes; Cost and licensing: Licence; sources / licensing: The licence options page lists Copilot as an add-on in GCC, GCC High and DoD for the US Government plans it lists. | Found: Microsoft Copilot is available as an add-on in Government Community Cloud (GCC), Government Community Cloud High (GCC High), and Department of Defense (DoD) environments for the following plans. | Fix: The Learn search excerpt supports the existing wording, but the fetched page no longer lists government plans. Replace the licence-options attribution in licensing.notes and Cost and licensing with: 'The What you need to use Microsoft Copilot page says Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans. It also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription, but users need licences for the Microsoft 365 apps and services where they use it.' Update that source's title to 'What you need to use Microsoft Copilot' at https://learn.microsoft.com/copilot/plan/copilot-license-options. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
 - [supported, minor] controls[1].ui; rendered controls table / admin-path: The printed Microsoft 365 admin center Anthropic route reaches non-federal GCC user access configuration. | Found: Review the information in the Terms and conditions section, and if they're acceptable, select the I acknowledge and agree to the above terms checkbox. ... Under Choose which users can access Anthropic models | Fix: Set controls[1].ui.path and the rendered path to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Terms and conditions > I acknowledge and agree to the above terms > Choose which users can access Anthropic models'. Terms and conditions is an omitted section heading, not a missing navigation choice. Source: https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc. | Source: https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc
 -->

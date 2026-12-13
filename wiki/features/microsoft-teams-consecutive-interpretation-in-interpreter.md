@@ -4,7 +4,7 @@ slug: "microsoft-teams-consecutive-interpretation-in-interpreter"
 roadmapId: 557180
 topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
-summary: "Meeting organisers with a Copilot licence can turn on turn-by-turn spoken interpretation for everyone in a Teams meeting, billed in Copilot Credits. Admins must cover it in a spending policy before anyone can use it."
+summary: "Eligible meeting organisers can turn on turn-by-turn spoken interpretation for everyone in a Teams meeting, billed in Copilot Credits. Admins must cover it in a spending policy before anyone can use it."
 status: "rolling-out"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "act-now"
 licensing:
   model: "mixed"
-  notes: "The organiser needs a Microsoft 365 base licence, a Teams licence and a Microsoft Copilot licence, and usage is billed in Copilot Credits through the organiser's spending policy. Participants need no Copilot licence to hear it."
+  notes: "The organiser needs a Microsoft 365 base licence, a Teams licence and a Microsoft Copilot licence (Learn says Microsoft Copilot (Premium); the Copilot Credits Guide names Microsoft Copilot USL), and usage is billed in Copilot Credits through the organiser's spending policy. Participants need no Copilot licence to hear it."
 audiences: ["m365-admin","finops","service-owner","end-user"]
 tags: ["teams","interpreter-agent","copilot-credits","spending-policies","usage-based-billing","cost-management","meeting-policy","m365-copilot","powershell"]
 sources:
@@ -130,14 +130,14 @@ controls:
       docs: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     api: null
     note: "On by default for spending policies."
-  - governs: "Turning off consecutive interpretation while keeping simultaneous interpretation"
+  - governs: "Separate meeting-policy switch for consecutive interpretation"
     scope: "tenant"
     ui: null
     api: null
     note: "The meeting policy switch covers both modes. Use spending policy coverage to decide who can use consecutive interpretation."
 confidence: "high"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-12-13"
 roadmapModified: "2026-05-01T21:45:13"
 changes:
   - date: "2026-11-28"
@@ -154,19 +154,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 117 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 114 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Qualified the organiser licence as Microsoft Copilot (Premium) on Learn and Microsoft Copilot USL in the Copilot Credits Guide, noted the public preview before General Availability, qualified the License administrator role and renamed the separate-switch control row."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 106 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 114
-  confirmed: 113
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a827ed7572f61d6847a6e4c4987748f8"
+  contradicted: 0
+  attempts: 0
+  hash: "28976733c8b000f7d2e40a777cf63d8b"
 ---
 
 ## What's changing
@@ -175,11 +179,11 @@ Interpreter in Teams meetings gains a second mode, consecutive interpretation. W
 
 Unlike simultaneous interpretation, this mode is billed in Copilot Credits. Microsoft Learn says it is a distinct mode, billed separately, charged to the eligible meeting organiser's applicable billing policy, and that once activated it gives interpreted audio to all participants whether or not they have a Microsoft Copilot licence. MC1239927 says administrators will need to set up spending policies to enable it, and that usage charges can begin after an administrator configures a spending policy and an eligible organiser turns it on. Simultaneous interpretation is unchanged.
 
-The roadmap item is **Rolling out**, with a target of May CY2026, for Targeted Release and General Availability in the Worldwide cloud. MC1239927, updated in November 2026, gives the later dates: Targeted Release rollout began in early May 2026 and was expected to complete by late May 2026; General Availability (Worldwide) rollout begins in mid-November 2026 and is expected to complete by early December 2026. The post sets no act-by date.
+The roadmap item is **Rolling out**, with a target of May CY2026, for Targeted Release and General Availability in the Worldwide cloud. MC1239927, updated in November 2026, gives the later dates: Targeted Release rollout began in early May 2026 and was expected to complete by late May 2026; General Availability (Worldwide) rollout begins in mid-November 2026 and is expected to complete by early December 2026. MC1239927 describes consecutive interpretation as currently in public preview ahead of its General Availability rollout. The post sets no act-by date.
 
 ## Why it matters
 
-This is a new consumption meter inside a meeting feature many users already know. The main decision is financial: who may spend credits on it, and how much. The Learn page describes the meeting policy switch that turns Interpreter on or off as enabled by default and covering both modes, and says it does not replace the licensing and spending policy prerequisites, so the spending policy is the real gate. The cost management pages say a spending policy with **Auto-apply new services** turned on adds newly supported services automatically, and Teams: Consecutive interpretation is on Microsoft's list of supported services. A tenant that has already activated a default spending policy for all users should therefore check whether that policy now covers this mode for every Copilot-licensed organiser.
+This is a new consumption meter inside a meeting feature many users already know. The main decision is financial: who may spend credits on it, and how much. The Learn page describes the meeting policy switch that turns Interpreter on or off as enabled by default and covering both modes, and says it does not replace the licensing and spending policy prerequisites, so the spending policy is the real gate. The cost management pages say a spending policy with **Auto-apply new services** turned on adds newly supported services automatically, and Teams: Consecutive interpretation is on Microsoft's list of supported services. A tenant that has already activated a default spending policy for all users should therefore check whether that policy now covers this mode for every eligible organiser.
 
 There is also a meeting-experience change: everyone in the meeting, including external or unlicensed participants, hears AI-generated speech in place of a human interpreter. MC1239927 says interpretation quality may vary with audio quality, speech patterns, network conditions and language pair, which matters for meetings where wording carries weight.
 
@@ -201,7 +205,7 @@ There is also a meeting-experience change: everyone in the meeting, including ex
 
 ## Cost and licensing
 
-**Licence.** The Learn page ([Manage Interpreter agent for your organization](https://learn.microsoft.com/microsoftteams/interpreter-agent-teams)) lists, for organisers who activate consecutive interpretation, an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence, with Copilot Credits usage-based billing enabled through the applicable spending policy. The 20 hours a month included with a Copilot licence belong to simultaneous interpretation; consecutive interpretation is billed separately.
+**Licence.** The Learn page ([Manage Interpreter agent for your organization](https://learn.microsoft.com/microsoftteams/interpreter-agent-teams)) lists, for organisers who activate consecutive interpretation, an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence, and explicitly says the organiser requires Microsoft Copilot (Premium), with Copilot Credits usage-based billing enabled through the applicable spending policy. The Copilot Credits Guide instead names Microsoft Copilot USL. The 20 hours a month included with a Copilot licence belong to simultaneous interpretation; consecutive interpretation is billed separately.
 
 **Meter.** Copilot Credits, charged to the organiser's applicable billing policy; the Copilot Credits Guide says attendees are not billed and that credits are consumed while consecutive interpretation is active, primarily based on the duration of the interpreted meeting. Its planning estimates: 160 to 260 credits for a 30-minute meeting, 190 to 320 for 45 minutes and 300 to 400 for 60 minutes, which it calls rough estimates. For how credits are bought and priced, see [/concepts/copilot-credits/](/concepts/copilot-credits/).
 
@@ -211,12 +215,12 @@ There is also a meeting-experience change: everyone in the meeting, including ex
 
 ## Scope
 
-- **Who can activate it:** Learn says only the meeting organiser can turn it on, using Teams desktop. The Copilot Credits Guide says the organiser or co-organisers can. Both sources require the person who activates it to have a Microsoft Copilot licence and Copilot Credits usage-based billing.
+- **Who can activate it:** Learn says only the meeting organiser can turn it on, using Teams desktop. The Copilot Credits Guide says the organiser or co-organisers can. Learn's consecutive-interpretation prerequisites list a Microsoft Copilot licence and explicitly say the organiser requires Microsoft Copilot (Premium); the Copilot Credits Guide instead names Microsoft Copilot USL. Both require Copilot Credits usage-based billing.
 - **Meetings:** Teams meetings only, not calls. MC1239927 says it is not currently supported in Teams Events, calls or Teams Rooms. Learn says it is designed for small-group discussions with a maximum of 50 participants, ideally 10 to 15.
 - **Platforms:** the roadmap lists Android, Desktop, iOS and Mac. MC1239927 says Windows, Mac and web. Learn says participants can listen on Teams desktop or mobile, and mobile participants cannot turn it on.
 - **Languages:** Learn lists nine Interpreter languages, including Chinese (Mandarin); the Copilot Credits Guide lists ten for consecutive interpretation, with Simplified and Traditional Chinese.
 - **Clouds:** Worldwide (Standard Multi-Tenant) on the roadmap item.
-- **Admin roles:** Global administrator or Billing administrator to activate usage-based billing; AI administrator and License administrator can edit spending policies, limits and alerts but cannot create them.
+- **Admin roles:** Global administrator or Billing administrator to activate usage-based billing; AI administrator and License administrator can edit spending policies, limits and alerts but cannot create them. The setup page also lists License Administrator among read-only roles that cannot change spending policies, limits or alerts; confirm effective permissions before relying on this role to edit them.
 
 ## Governance guidance
 
@@ -247,13 +251,13 @@ There is also a meeting-experience change: everyone in the meeting, including ex
 <tr><td data-label="Control"><strong>Monthly credit limit for the policy and for each user</strong><br><small>Group</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Users who hit the limit lose access until credits reset on the first of the month.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Policy usage alerts</strong><br><small>Group</small><br><small class="controls__note">Alerts notify only; they do not stop use. Beta API. The request body sets isEnabled and thresholds. This call configures alerts, not recipients; use the admin UI to manage recipients.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Alerts, and Email alert settings <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}/emailThresholdSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a spending policy picks up newly supported services automatically</strong><br><small>Group</small><br><small class="controls__note">On by default for spending policies.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Define the policy scope › Identity › Select agents and services › Auto-apply new services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Turning off consecutive interpretation while keeping simultaneous interpretation</strong><br><small>Tenant</small><br><small class="controls__note">The meeting policy switch covers both modes. Use spending policy coverage to decide who can use consecutive interpretation.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Separate meeting-policy switch for consecutive interpretation</strong><br><small>Tenant</small><br><small class="controls__note">The meeting policy switch covers both modes. Use spending policy coverage to decide who can use consecutive interpretation.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 The spending policy is the gate: the Learn page says turning Interpreter on through the meeting policy does not replace the licensing and spending policy prerequisites. The `-AIInterpreter` meeting policy setting is the switch the page documents for turning Interpreter on or off in meetings; it covers both modes, and the page says PowerShell must be used to manage Interpreter for the organisation. Microsoft Learn documents no setting that disables consecutive interpretation while leaving simultaneous interpretation on (November 2026).
 
-A user in more than one policy for the same service is assigned one policy (highest per-user limit first), and that policy applies in full. Creating a spending policy needs Global administrator or Billing administrator; AI administrator and License administrator can edit existing policies. The Cost Management API is in beta, and its service settings take a `serviceId`; the reference names `cowork` and `workIQ` as examples but not the value for consecutive interpretation.
+A user in more than one policy for the same service is assigned one policy (highest per-user limit first), and that policy applies in full. Creating a spending policy needs Global administrator or Billing administrator; AI administrator and License administrator can edit existing policies; the setup page also lists License Administrator among read-only roles that cannot change spending policies, limits or alerts, so confirm effective permissions before relying on this role to edit them. The Cost Management API is in beta, and its service settings take a `serviceId`; the reference names `cowork` and `workIQ` as examples but not the value for consecutive interpretation.
 
 ## Open questions
 
@@ -265,15 +269,5 @@ A user in more than one policy for the same service is assigned one policy (high
 <!-- rationale
 risk: Medium. Meeting audio is sent for cloud processing and every participant hears AI-generated interpretation, but use is gated by a spending policy whose limits end access for the month.
 cost: Variable. Each interpreted meeting consumes Copilot Credits, charged to the organiser's spending policy; Microsoft estimates 160 to 260 credits for a 30-minute meeting.
-impact: Medium. Organisers with a Copilot licence in a spending policy can turn it on, and everyone in those meetings hears the interpreted speech.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; summary; Cost and licensing; Scope; rationale: impact / licensing: The prerequisite is presented simply as a Microsoft Copilot licence, without Learn's Premium qualification. | Found: The experience is activated by a meeting organizer, who requires Microsoft Copilot (Premium) as a prerequisite, with Copilot Credits usage-based billing enabled through the applicable spending policy. | Fix: Qualify the licence requirement wherever it is presented as complete: "Learn's consecutive-interpretation prerequisites list a Microsoft Copilot licence and explicitly say the organiser requires Microsoft Copilot (Premium); the Copilot Credits Guide instead names Microsoft Copilot USL." Preserve the base-licence, Teams-licence and spending-policy requirements. In the summary and impact rationale, use "eligible organisers" rather than imply that any Copilot licence establishes eligibility. Both https://learn.microsoft.com/microsoftteams/interpreter-agent-teams and https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide are already cited. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: rollout / record: The notice describes consecutive interpretation's transition to General Availability. | Found: Consecutive interpretation in Interpreter for Teams meetings, currently in public preview, is planned to begin rolling out to general availability. | Fix: Add to the rollout paragraph: "MC1239927 describes consecutive interpretation as currently in public preview ahead of its General Availability rollout." Do not infer completed rollout or ended preview from the expected completion date.
-- [supported, minor] controls[6].ui; controls[6].api; Governance controls; Open questions / absence: No separate meeting-policy switch is documented for disabling consecutive interpretation while preserving simultaneous interpretation. | Found: Searched: Teams Interpreter AIInterpreter Teams admin center disable consecutive interpretation separately simultaneous meeting policy. Read Interpreter management and searched the meeting-policy reference; found the shared switch and spending-policy coverage, not a separate switch. | Fix: Change controls[6].governs and its rendered table label to "Separate meeting-policy switch for consecutive interpretation". Keep the null sides and the note explaining spending-policy coverage; the current label "Turning off consecutive interpretation while keeping simultaneous interpretation" is broader than the verified absence and obscures that documented alternative.
-- [supported, minor] Scope: Admin roles; Governance controls / role: License administrators can edit existing spending policies, limits and alerts. | Found: AI administrator and License administrator roles can edit spending policies ... AI Reader, Global Reader, License Administrator, and other supported reader-based roles ... don't allow administrators to create or change spending policies | Fix: Qualify the License administrator statements with: "The setup page also lists License Administrator among read-only roles that cannot change spending policies, limits or alerts; confirm effective permissions before relying on this role to edit them." The source is https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup
+impact: Medium. Eligible organisers in a spending policy can turn it on, and everyone in those meetings hears the interpreted speech.
 -->

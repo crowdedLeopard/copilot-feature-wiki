@@ -79,7 +79,7 @@ controls:
     note: "Prerequisite, not agent-specific. Needs the Audit Logs role in Exchange Online; run in Exchange Online PowerShell."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-28"
+updated: "2026-12-13"
 roadmapModified: "2026-11-04T00:02:09"
 changes:
   - date: "2026-11-20"
@@ -100,19 +100,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 74 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-13"
+    note: "Corrected after the independent check: the alert-access sentence now names the Insider Risk Management role groups that can investigate alerts, and the auditing note states the documented dependency on the audit log."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 72
-  unconfirmed: 2
+  claims: 76
+  confirmed: 76
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "8a79cd59e02b64cbe107e4d22accbcfe"
+  attempts: 0
+  hash: "f9de7223b28e18a980a218205cff915e"
 ---
 
 ## What's changing
@@ -137,7 +141,7 @@ The practical decision is who will see and act on agent alerts, and whether the 
 
 **Security & identity**
 - Agent risk calculated in Insider Risk Management is shared with Data Security Posture Management for AI and the Microsoft 365 admin center, so more teams see the result than the Insider Risk Management role groups alone.
-- In the agent registry, Learn says a Global Administrator alone is insufficient to open Insider Risk Management alerts from the risk details; the IRM Analyst or IRM Investigator role is needed.
+- In Insider Risk Management, the Insider Risk Management, Insider Risk Management Analysts and Insider Risk Management Investigators role groups can access and investigate alerts; Global Administrator alone does not grant that access.
 
 **Autonomy & actions**
 - The policy detects and alerts, and Learn's agent monitoring page describes investigation of alerts rather than any block or remediation of the agent. Plan the containment step with the owner of the Copilot Studio or Microsoft Foundry agent.
@@ -188,7 +192,7 @@ The setup page also says some Insider Risk Management indicators are only availa
 
 The Risky Agents policy and custom agent policies sit on the same Policies dashboard as user policies, in a separate Agent policy view. Learn documents no setting or API for turning the default policy off or scoping it at the time of writing (November 2026), and documents no API for managing Insider Risk Management policies.
 
-The Insider Risk Management role groups decide who can configure policies and who can investigate alerts; they are managed on the Role groups page in the Microsoft Purview portal. Auditing is a prerequisite: if the unified audit log is off, Insider Risk Management has nothing to read. Turning auditing on or off needs the Audit Logs role in Exchange Online.
+The Insider Risk Management role groups decide who can configure policies and who can investigate alerts; they are managed on the Role groups page in the Microsoft Purview portal. Auditing is a prerequisite: Insider Risk Management policies and analytics scans use the Microsoft 365 audit log to detect risk activities. Turning auditing on or off needs the Audit Logs role in Exchange Online.
 
 ## Open questions
 
@@ -201,13 +205,4 @@ The Insider Risk Management role groups decide who can configure policies and wh
 risk: Medium. Agent prompts, responses and file access become inputs to Insider Risk Management alerts, and Learn says the Risky Agents policy is present by default; role groups decide who can investigate them.
 cost: Low. Budget admin and analyst time; the service description also names future Microsoft 365 E7 and Agent365 support for Foundry and Entra-connected agent workloads; no meter specific to agent monitoring is documented, though some Insider Risk Management indicators need pay-as-you-go billing.
 impact: Low. Insider risk analysts, compliance administrators and the owners of monitored agents notice it; ordinary users and agent users see no change that the sources describe.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Security & identity, agent registry sentence / role: Learn documents opening Insider Risk Management alerts from agent-registry risk details with the IRM Analyst or IRM Investigator role. | Found: Searched: agent registry IRM Investigator; Insider Risk Management IRM Analyst registry. Read agent-registry-overview, agent-details and IRM permissions. The registry pages describe Dynamic Agent Risk and source-portal RBAC, not this alert-opening route or its stated roles. | Fix: Replace the entire sentence beginning 'In the agent registry' with: 'In Insider Risk Management, the Insider Risk Management, Insider Risk Management Analysts and Insider Risk Management Investigators role groups can access and investigate alerts; Global Administrator alone does not grant that access.' Use https://learn.microsoft.com/purview/insider-risk-management-permissions, already cited. Remove the unsupported claim about opening alerts from registry risk details.
-- [unsupported, major] Governance controls, final paragraph / behaviour: If the unified audit log is off, Insider Risk Management has nothing to read. | Found: Searched: Insider Risk Management auditing disabled policies. Read configure, audit-log-enable-disable, policy indicators and overview excerpts. They require auditing and describe its use, but do not state that disabling it removes every input Insider Risk Management can read. | Fix: Replace 'Auditing is a prerequisite: if the unified audit log is off, Insider Risk Management has nothing to read.' with 'Auditing is a prerequisite: Insider Risk Management policies and analytics scans use the Microsoft 365 audit log to detect risk activities.' The existing source https://learn.microsoft.com/purview/insider-risk-management-configure states this narrower dependency.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance; Governance controls table / admin-path: Microsoft Purview portal > Insider Risk Management > Policies > Agent policy reaches the agent-policy dashboard. | Found: Go to the Insider Risk Management solution. ... Select Policies in the left navigation. ... Your policies are separated into two categories: User policy and Agent policy. Switch between the two to locate relevant policy details. | Fix: Extend controls[0].ui.path and the corresponding rendered table path to 'Insider Risk Management > Policies > Agent policy > policy' to reach policy details. The cited page documents the separate Agent policy category under Policy dashboard and selecting a policy to see its details. Keep the existing note about selecting a policy. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
 -->
