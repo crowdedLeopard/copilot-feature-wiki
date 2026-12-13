@@ -3,33 +3,39 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Agent memory: what does Copilot remember about a user, and who can switch it off?",
-  "status": "verified-with-gaps",
-  "date": "2026-12-08",
+  "status": "held",
+  "date": "2026-12-13",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-13",
+    "reasons": [
+      "1 blocking finding (claim 74)"
+    ]
+  },
   "counts": {
-    "claims": 77,
-    "confirmed": 77,
+    "claims": 74,
+    "confirmed": 73,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 0,
     "minor": 3
   },
-  "summary": "Pass: Microsoft's documentation supports the controls, licensing, defaults and memory lifecycle described. Minor corrections should acknowledge conflicting deletion limits, name the purge request properties and add supporting citations. Directions in the historical verifier comment were ignored; the claims were checked afresh.",
+  "summary": "The page leaves governance of memory accessed through Work IQ MCP as an open question, but Microsoft now documents separate controls for memory generation and agent access. The three listed control paths and calls are supported; the deletion row also needs request-body guidance and a note about conflicting published purge limits.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].api",
+      "where": "controls[0].api; Governance controls; What to check",
       "type": "command",
-      "claim": "PATCH /beta/copilot/settings/people/enhancedpersonalization updates the Enhanced personalization setting.",
+      "claim": "PATCH /beta/copilot/settings/people/enhancedpersonalization updates the tenant's Enhanced personalization setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
       "quote": "PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization",
@@ -38,20 +44,20 @@
     },
     {
       "n": 2,
-      "where": "controls[0].governs; What it is; Governance controls",
-      "type": "applicability",
-      "claim": "Enhanced personalization controls whether Copilot memory can be used across the tenant.",
+      "where": "controls[0].note; Governance controls; What to check",
+      "type": "command",
+      "claim": "The request body uses the required Boolean isEnabledInOrganization to enable or disable the control.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "Enhanced personalization is the control that allows Copilot memory to be used by end-users.",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "isEnabledInOrganization | Boolean | If true, enables the enhanced personalization control and therefore related features as defined in control enhanced personalization privacy Required.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "controls[0].governs; Why it matters; What to check",
-      "type": "applicability",
-      "claim": "Enhanced personalization can be disabled for a Microsoft Entra group.",
+      "where": "controls[0].note; Why it matters; Governance controls; What to check",
+      "type": "command",
+      "claim": "The optional disabledForGroup property takes a Microsoft Entra group ID and disables the control for that group's users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
       "quote": "disabledForGroup | String | The ID of a Microsoft Entra group to which the value is used to disable the control for populated users. Optional.",
@@ -60,31 +66,9 @@
     },
     {
       "n": 4,
-      "where": "controls[0].note; Governance controls; What to check",
-      "type": "command",
-      "claim": "The PATCH request body uses the required Boolean isEnabledInOrganization to enable the control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "isEnabledInOrganization | Boolean | If true, enables the enhanced personalization control and therefore related features as defined in control enhanced personalization privacy Required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "controls[0].note; Governance controls; What to check",
-      "type": "command",
-      "claim": "The optional disabledForGroup request-body property takes a Microsoft Entra group ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "disabledForGroup | String | The ID of a Microsoft Entra group to which the value is used to disable the control for populated users. Optional.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "People Administrator is the least privileged Entra role Microsoft lists for updating Enhanced personalization.",
+      "claim": "People Administrator is the least privileged supported Entra role for the update.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
       "quote": "For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation.",
@@ -92,32 +76,32 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "controls[0].note; Risks and limits: The Graph control is beta",
       "type": "availability",
-      "claim": "The documented Enhanced personalization update operation uses Microsoft Graph beta.",
+      "claim": "The Enhanced personalization operation is beta, subject to change and not supported for production applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "Update enhancedPersonalizationSetting - Microsoft Graph beta",
+      "quote": "APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "controls[0].ui; Governance controls; Open questions",
       "type": "absence",
-      "claim": "An administrator UI path for Enhanced personalization is not documented.",
+      "claim": "An admin-centre path for Enhanced personalization is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Enhanced personalization\" \"admin center\" memory. Opened learn.microsoft.com/copilot/manage/copilot-personalization-memory and learn.microsoft.com/graph/control-enhanced-personalization-privacy; these document Graph configuration, not an admin-centre path.",
+      "quote": "Searched: \"Enhanced personalization\" \"admin center\" memory. Read Manage Copilot personalization and memory, the enhanced-personalization control overview and update reference; they document Graph configuration, not an admin-centre route.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "controls[1].ui",
+      "n": 7,
+      "where": "controls[1].ui; Governance controls; What to check",
       "type": "admin-path",
-      "claim": "In Copilot Studio, agent > Build > components panel > Memory reaches the agent's Memory toggle.",
+      "claim": "The maker path is Copilot Studio > agent > Build > components panel > Memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
       "quote": "1. Create or open the agent in Copilot Studio.\n2. Select the Build tab.\n3. In the components panel, use the Memory toggle to turn the feature on or off.",
@@ -125,21 +109,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "controls[1].api",
+      "n": 8,
+      "where": "controls[1].api; Governance controls",
       "type": "absence",
-      "claim": "An API for switching this Copilot Studio agent Memory feature on or off is not documented.",
+      "claim": "An API that sets the Microsoft Copilot harness agent's Memory toggle is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio agent Memory toggle API memory enabled management. Opened learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy and memory-overview; results give the maker toggle, not an API for it.",
+      "quote": "Searched: \"Copilot Studio\" \"Memory\" toggle API enable disable; \"Copilot Studio\" \"memory\" \"API\" \"toggle\" \"bot\". Read Memory management and privacy and returned FAQ excerpts; these describe the maker toggle, not an API operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "controls[1].governs and note; Why it matters; What to check",
+      "n": 9,
+      "where": "controls[1].note; What it is; Why it matters",
       "type": "applicability",
-      "claim": "Makers control Memory at the individual Copilot Studio agent level.",
+      "claim": "Makers control whether a Copilot Studio agent uses Memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
       "quote": "Makers control whether an agent uses Memory.",
@@ -147,32 +131,32 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning the agent's Memory off stops it saving memories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
+      "quote": "Turning Memory off stops the agent from saving or using memories.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning the agent's Memory off stops it using memories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
+      "quote": "Turning Memory off stops the agent from saving or using memories.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Turning a Copilot Studio agent's Memory off stops it saving memories.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
-      "quote": "Turning Memory off stops the agent from saving or using memories.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning a Copilot Studio agent's Memory off stops it using memories.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
-      "quote": "Turning Memory off stops the agent from saving or using memories.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning Copilot Studio Memory off does not immediately delete stored memories.",
+      "claim": "Turning the agent's Memory off does not delete stored memories immediately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
       "quote": "It doesn't delete stored memories right away.",
@@ -180,32 +164,21 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[2].api",
+      "n": 13,
+      "where": "controls[2].api; Governance controls",
       "type": "command",
-      "claim": "POST /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData deletes memory items returned by an eDiscovery search.",
+      "claim": "POST /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData deletes memory items returned by the eDiscovery search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
-      "quote": "run the following POST request to delete the items returned by the search that you created in Step 2. Use the value https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData",
+      "quote": "run the following POST request to delete the items returned by the search that you created in Step 2. Use the value `https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData`",
       "severity": "minor",
       "fix": "Keep the call unchanged. Add to controls[2].note and the rendered row: 'The request body sets purgeAreas to mailboxes; purgeType selects recoverable or permanentlyDelete.' These properties and values are documented at https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0 ."
     },
     {
-      "n": 16,
-      "where": "controls[2].ui",
-      "type": "absence",
-      "claim": "A native administrator UI operation for deleting a user's Copilot memory is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot memory delete memories Purview portal UI purge; \"Copilot\" \"memory\" \"delete\" \"Purview\" \"portal\" purgeData. Opened learn.microsoft.com/purview/edisc-search-copilot-data and the Copilot memory management page; deletion uses Graph, not the Purview UI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[2].note; Risks and limits; What to check",
+      "n": 14,
+      "where": "controls[2].note; Governance controls; What to check",
       "type": "role",
-      "claim": "The documented deletion workflow requires the Search And Purge role.",
+      "claim": "Deleting the memory data requires the Search And Purge role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
       "quote": "To delete AI activity data, you need to be assigned the Search And Purge role.",
@@ -213,10 +186,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 15,
       "where": "controls[2].note; Governance controls",
       "type": "command",
-      "claim": "Copilot memory is found by searching for the IPM.Contact item class.",
+      "claim": "The eDiscovery search for Copilot memory matches the IPM.Contact item class.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
       "quote": "Copilot memories are stored as the IPM.Contact item class and they match as contacts in the eDiscovery condition builder.",
@@ -224,7 +197,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 16,
       "where": "controls[2].note; Risks and limits: Deletion through eDiscovery",
       "type": "behaviour",
       "claim": "The cited AI-data deletion workflow removes up to 10 items per mailbox at a time.",
@@ -232,32 +205,32 @@
       "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
       "quote": "You can remove up to 10 items per mailbox at one time.",
       "severity": "minor",
-      "fix": "Keep the cited workflow's 10-item limit, but add to the row note and deletion-risk bullet: 'Microsoft's Graph purgeData reference instead states a maximum of 100 items per location; confirm which limit applies before deletion.' Cite https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0 ."
+      "fix": "Keep the cited workflow's limit, but add to controls[2].note, the rendered row and the deletion-risk bullet: 'Microsoft's Graph purgeData reference instead states a maximum of 100 items per location; confirm which limit applies before deletion.' Cite https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0 ."
     },
     {
-      "n": 20,
-      "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The deletion workflow uses a search created in eDiscovery.",
+      "n": 17,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "An admin-UI-only route for deleting a user's stored Copilot memory is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
-      "quote": "After you create a case, create an eDiscovery search for the AI application data that you want to delete.",
+      "source": null,
+      "quote": "Searched: \"Copilot memory\" delete \"Purview\" portal. Read Manage Copilot personalization and memory and Search for and delete AI application data in eDiscovery; the documented memory deletion uses Graph with Purview, not a portal-only deletion control.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Memory carries context about a person into later conversations so the person does not have to repeat it.",
+      "claim": "Memory carries information about a person between conversations so that it need not be repeated.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-overview",
-      "quote": "Memory lets an agent carry what it learns into later conversations, such as a person's role, preferences, and corrections. People don't need to repeat themselves, and the agent builds on what it already knows instead of starting over.",
+      "quote": "Memory lets an agent carry what it learns into later conversations, such as a person's role, preferences, and corrections. People don't need to repeat themselves",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 19,
       "where": "What it is: Microsoft 365 Copilot memory",
       "type": "behaviour",
       "claim": "Microsoft Copilot memory includes saved memories.",
@@ -268,7 +241,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 20,
       "where": "What it is: Microsoft 365 Copilot memory",
       "type": "behaviour",
       "claim": "Microsoft Copilot memory includes details inferred from chat history.",
@@ -279,7 +252,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What it is: Microsoft 365 Copilot memory",
       "type": "behaviour",
       "claim": "Microsoft Copilot memory includes custom instructions.",
@@ -290,21 +263,21 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "What it is: Microsoft 365 Copilot memory",
       "type": "behaviour",
-      "claim": "Microsoft Copilot memories are stored in a hidden folder in the user's Exchange mailbox.",
+      "claim": "These memories are stored in a hidden folder in the user's Exchange mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "Memories, which include saved memories, details inferred from chat history and custom instructions, are stored in the user's Exchange mailbox in a hidden folder.",
+      "quote": "are stored in the user's Exchange mailbox in a hidden folder.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
       "where": "What it is: Microsoft 365 Copilot memory",
       "type": "applicability",
-      "claim": "Microsoft describes these memories as following the same security and compliance policies as other mailbox data.",
+      "claim": "The memories follow the same security and compliance policies as other mailbox data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Thus, memories follow the same security and compliance policies as other mailbox data, such as Customer Lockbox and encryption at rest.",
@@ -312,10 +285,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "What it is: Microsoft 365 Copilot memory",
       "type": "availability",
-      "claim": "The Microsoft Copilot personalization and memory documentation marks the feature as preview.",
+      "claim": "The Microsoft 365 Copilot personalization and memory documentation marks the feature as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Copilot personalization and memory are in preview and subject to change.",
@@ -323,13 +296,46 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 25,
+      "where": "What it is: Microsoft 365 Copilot memory; Governance controls",
+      "type": "applicability",
+      "claim": "Enhanced personalization controls whether end-users can use Copilot memory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Enhanced personalization is the control that allows Copilot memory to be used by end-users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "What it is: Microsoft 365 Copilot memory",
       "type": "applicability",
-      "claim": "Enhanced personalization also covers personalized recommendations.",
+      "claim": "Enhanced personalization also governs personalized recommendations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
-      "quote": "Personalized recommendations - Microsoft Copilot users who have Copilot memory enabled can discover capabilities through personalized recommendations tailored to their role, experience level, and previous interactions.",
+      "quote": "When disabled, memory generation stops and dependent features, including Memory in Work IQ and recommendations in Copilot, are disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What it is: Microsoft 365 Copilot memory",
+      "type": "behaviour",
+      "claim": "The data processed for Enhanced personalization may include Teams chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+      "quote": "Processed data may include:\n- Microsoft Teams chats",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What it is: Microsoft 365 Copilot memory",
+      "type": "behaviour",
+      "claim": "The data processed for Enhanced personalization may include Outlook emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+      "quote": "Outlook emails",
       "severity": null,
       "fix": null
     },
@@ -337,10 +343,10 @@
       "n": 29,
       "where": "What it is: Microsoft 365 Copilot memory",
       "type": "behaviour",
-      "claim": "Enhanced personalization uses private communication data such as Teams chats, Outlook emails and transcripts.",
+      "claim": "The data processed for Enhanced personalization may include meeting transcripts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
-      "quote": "uses a user's private communication data connected to Microsoft 365, such as Microsoft Teams chats, Outlook emails, Microsoft transcripts",
+      "quote": "Microsoft meeting transcripts",
       "severity": null,
       "fix": null
     },
@@ -370,7 +376,7 @@
       "n": 32,
       "where": "What it is: Microsoft 365 Copilot memory",
       "type": "behaviour",
-      "claim": "Users cannot turn those personalization settings on while Enhanced personalization is disabled.",
+      "claim": "Users cannot re-enable those controls when Enhanced personalization is off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "They can't turn on these settings.",
@@ -379,12 +385,12 @@
     },
     {
       "n": 33,
-      "where": "What it is: Copilot Studio agent memory",
+      "where": "What it is: Copilot Studio agent memory; What to check",
       "type": "applicability",
-      "claim": "Copilot Studio agents built on the Microsoft Copilot harness support Memory.",
+      "claim": "Agents built on the Microsoft Copilot harness in Copilot Studio support Memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview",
-      "quote": "It natively creates and edits Word, Excel, PowerPoint, and PDF files, supports skills and memory, and runs each task in a secure sandbox governed by Copilot Studio.",
+      "quote": "It natively creates and edits Word, Excel, PowerPoint, and PDF files, supports skills and memory",
       "severity": null,
       "fix": null
     },
@@ -414,7 +420,7 @@
       "n": 36,
       "where": "What it is: Copilot Studio agent memory",
       "type": "behaviour",
-      "claim": "Makers can review their memories in the memory portal.",
+      "claim": "Makers and users can review what the agent remembers about them in a memory portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
       "quote": "Makers and users can both review and remove what the agent remembers about them in the memory portal.",
@@ -425,17 +431,6 @@
       "n": 37,
       "where": "What it is: Copilot Studio agent memory",
       "type": "behaviour",
-      "claim": "Users can review their memories in the memory portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
-      "quote": "Makers and users can both review and remove what the agent remembers about them in the memory portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What it is: Copilot Studio agent memory",
-      "type": "behaviour",
       "claim": "Each person sees only their own personal memories in the portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
@@ -444,51 +439,18 @@
       "fix": null
     },
     {
+      "n": 38,
+      "where": "What it is: Copilot Studio agent memory",
+      "type": "behaviour",
+      "claim": "Memories are separated by tenant, environment, agent and user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
+      "quote": "Memories are kept in Microsoft-managed storage, separated by tenant, environment, agent, and user.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 39,
-      "where": "What it is: Copilot Studio agent memory",
-      "type": "behaviour",
-      "claim": "Copilot Studio memories are isolated by tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
-      "quote": "Memories are kept in Microsoft-managed storage, separated by tenant, environment, agent, and user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What it is: Copilot Studio agent memory",
-      "type": "behaviour",
-      "claim": "Copilot Studio memories are isolated by environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
-      "quote": "Memories are kept in Microsoft-managed storage, separated by tenant, environment, agent, and user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What it is: Copilot Studio agent memory",
-      "type": "behaviour",
-      "claim": "Copilot Studio memories are isolated by agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
-      "quote": "Memories are kept in Microsoft-managed storage, separated by tenant, environment, agent, and user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What it is: Copilot Studio agent memory",
-      "type": "behaviour",
-      "claim": "Copilot Studio personal memories are isolated by user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
-      "quote": "Memories are kept in Microsoft-managed storage, separated by tenant, environment, agent, and user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
       "where": "What it is: Copilot Studio agent memory",
       "type": "behaviour",
       "claim": "One agent's memory is not available to another agent.",
@@ -499,21 +461,21 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 40,
       "where": "What it is: Copilot Studio agent memory",
       "type": "behaviour",
       "claim": "Agents that have their own account use shared memory instead of personal memory.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-overview",
-      "quote": "Agents that have their own account use shared memory instead of personal memory.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
+      "quote": "Agents that have their own account use shared memory instead, which is available to everyone who works with the agent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 41,
       "where": "What it is: Copilot Studio agent memory",
       "type": "availability",
-      "claim": "Learn describes Copilot Studio Memory as rolling out for general availability.",
+      "claim": "Copilot Studio Memory is rolling out for general availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-overview",
       "quote": "Memory is rolling out for general availability.",
@@ -521,7 +483,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 42,
       "where": "What it is: Copilot Studio agent memory",
       "type": "availability",
       "claim": "Copilot Studio Memory might still be in preview in some regions.",
@@ -532,7 +494,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 43,
       "where": "Why it matters",
       "type": "default",
       "claim": "Enhanced personalization is turned on by default.",
@@ -543,10 +505,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 44,
       "where": "Why it matters",
       "type": "default",
-      "claim": "No administrator action is needed to turn Copilot memory on.",
+      "claim": "No action is required to turn Copilot memory on; action is needed only to turn it off for end-users or the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "No action is required to turn on Copilot memory; you only need to turn off Copilot memory for end-users or the tenant if desired.",
@@ -554,9 +516,9 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 45,
       "where": "Why it matters; Risks and limits: There is no audit trail; What to check",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Copilot memory and personalization actions do not generate Purview audit log entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
@@ -565,7 +527,7 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Copilot memory is available to Copilot Chat users both with and without a Microsoft Copilot licence.",
@@ -576,18 +538,18 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The Manage Copilot personalization and memory page publishes no separate price or meter for memory.",
+      "claim": "The Manage Copilot personalization and memory page publishes no separate memory price or meter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot memory pricing meter memory Copilot Credits billing. Opened the complete learn.microsoft.com/copilot/manage/copilot-personalization-memory page; it states licence availability, but gives no separate memory price or meter.",
+      "quote": "Searched: \"Copilot memory\" \"price\" \"rate\". Read Manage Copilot personalization and memory in full; it states availability with and without a Copilot licence but gives no separate memory price or meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 48,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Copilot Studio agents built on the Microsoft Copilot harness use usage-based billing.",
@@ -598,7 +560,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 49,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Using, building, testing and evaluating these agents might consume Copilot Credits.",
@@ -609,18 +571,29 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 50,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The Copilot Studio memory pages publish no Memory-specific rate.",
+      "claim": "The memory pages publish no Memory-specific billing rate.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot memory pricing meter memory Copilot Credits billing. Opened the Studio memory overview, memory management, harnesses overview and agents-experience/billing-credit-overview pages; billing is documented, but no Memory-specific rate appears.",
+      "quote": "Searched: \"Copilot memory\" \"price\" \"rate\". Read the cited memory overview, memory management/privacy and Copilot personalization pages, plus How agents determine what to remember; they link billing guidance but publish no Memory-specific rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 51,
+      "where": "Risks and limits: Switching the control off; What to check",
+      "type": "behaviour",
+      "claim": "Disabling Enhanced personalization does not remove custom instructions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Copilot is stopped from applying custom instructions, but doesn't remove those custom instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Risks and limits: Switching the control off",
       "type": "behaviour",
       "claim": "Disabling Enhanced personalization stops Copilot applying custom instructions.",
@@ -631,29 +604,7 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risks and limits: Switching the control off; What to check",
-      "type": "behaviour",
-      "claim": "Disabling Enhanced personalization does not remove stored custom instructions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "Copilot is stopped from applying custom instructions, but doesn't remove those custom instructions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risks and limits: Switching the control off",
-      "type": "behaviour",
-      "claim": "Disabling Enhanced personalization stops Copilot applying saved memories.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Saved memories control is turned off at the end-user level, Copilot is stopped from applying saved memories to the chat",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
+      "n": 53,
       "where": "Risks and limits: Switching the control off; What to check",
       "type": "behaviour",
       "claim": "Disabling Enhanced personalization does not remove saved memories.",
@@ -664,7 +615,18 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 54,
+      "where": "Risks and limits: Switching the control off",
+      "type": "behaviour",
+      "claim": "Disabling Enhanced personalization stops Copilot applying saved memories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Saved memories control is turned off at the end-user level, Copilot is stopped from applying saved memories to the chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "Risks and limits: Switching the control off; What to check",
       "type": "behaviour",
       "claim": "When Enhanced personalization is disabled, details from chat history are deleted after 30 days.",
@@ -675,8 +637,8 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Risks and limits: Purview retention; Governance controls; Open questions",
+      "n": 56,
+      "where": "Risks and limits: Purview retention; Governance controls; What to check; Open questions",
       "type": "applicability",
       "claim": "Purview retention policies do not apply to Copilot memory.",
       "status": "supported",
@@ -686,7 +648,7 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 57,
       "where": "Risks and limits: Purview retention",
       "type": "applicability",
       "claim": "Purview retention labels do not apply to Copilot memory.",
@@ -697,10 +659,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risks and limits: Purview retention; Governance controls; What to check",
+      "n": 58,
+      "where": "Risks and limits: Purview retention",
       "type": "applicability",
-      "claim": "Microsoft documents no admin controls to enforce retention rules specifically for Copilot memory.",
+      "claim": "There are no admin controls to enforce retention rules specifically for Copilot memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "There are no admin controls to enforce retention rules specifically for Copilot memory.",
@@ -708,10 +670,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 59,
       "where": "Risks and limits: You cannot restrict what goes into memory",
       "type": "applicability",
-      "claim": "Administrators cannot restrict what type of information is added to Copilot memory.",
+      "claim": "Administrators cannot restrict the type of information added to Copilot memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "No, admins can't restrict what type of information is added to Copilot memory.",
@@ -719,7 +681,18 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 60,
+      "where": "Risks and limits: Deleting a chat",
+      "type": "behaviour",
+      "claim": "Deleting a conversation or message from Purview or eDiscovery does not delete the associated Copilot memory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
+      "quote": "Deleting a conversation or message from Microsoft Purview or eDiscovery doesn't delete the associated Copilot memory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "Risks and limits: Deleting a chat",
       "type": "behaviour",
       "claim": "Deleting a chat does not delete saved memories generated from that chat.",
@@ -730,21 +703,10 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Risks and limits: Deleting a chat",
-      "type": "behaviour",
-      "claim": "Deleting a conversation through Purview or eDiscovery does not delete its associated Copilot memory.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
-      "quote": "Deleting a conversation or message from Microsoft Purview or eDiscovery doesn't delete the associated Copilot memory.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
+      "n": 62,
       "where": "Risks and limits: Deletion through eDiscovery; Governance controls",
       "type": "behaviour",
-      "claim": "The search-and-deletion capability is an event-response or clean-up tool rather than a memory availability switch.",
+      "claim": "The eDiscovery search-and-removal workflow is an event-response tool rather than a memory availability switch.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
       "quote": "Because the search-and-removal capability is intended to be an event-response tool, the 10-item-per-mailbox limit helps ensure that AI activity data is removed quickly.",
@@ -752,10 +714,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 63,
       "where": "Risks and limits: Deletion through eDiscovery",
       "type": "behaviour",
-      "claim": "The deletion workflow requires removing holds or retention policies assigned to the target mailbox first.",
+      "claim": "Holds and retention policies on the target mailbox must be removed before the documented deletion workflow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-search-copilot-data",
       "quote": "Before you can delete Copilot or other AI application data from a mailbox, you have to remove any hold or retention policy that is assigned to a target mailbox.",
@@ -763,10 +725,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 64,
       "where": "Risks and limits: Deletion through eDiscovery",
       "type": "behaviour",
-      "claim": "Custom instructions are not discoverable through the administrator's memory discovery solutions.",
+      "claim": "Custom instructions are not discoverable through eDiscovery or Content Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions.",
@@ -774,21 +736,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 65,
       "where": "Risks and limits: The Graph control is beta",
       "type": "availability",
-      "claim": "Microsoft Graph beta APIs are subject to change and not supported for production applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Risks and limits: The Graph control is beta",
-      "type": "availability",
-      "claim": "The Enhanced personalization update API is unavailable in US Government L4.",
+      "claim": "The Enhanced personalization update operation is unavailable in US Government L4.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
       "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
@@ -796,10 +747,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 66,
       "where": "Risks and limits: The Graph control is beta",
       "type": "availability",
-      "claim": "The Enhanced personalization update API is unavailable in US Government L5 (DOD).",
+      "claim": "The Enhanced personalization update operation is unavailable in US Government L5 (DOD).",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
       "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
@@ -807,10 +758,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 67,
       "where": "Risks and limits: The Graph control is beta",
       "type": "availability",
-      "claim": "The Enhanced personalization update API is unavailable in China operated by 21Vianet.",
+      "claim": "The Enhanced personalization update operation is unavailable in China operated by 21Vianet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
       "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
@@ -818,8 +769,8 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Risks and limits: Copilot Studio memory",
+      "n": 68,
+      "where": "Risks and limits: Copilot Studio memory expires",
       "type": "behaviour",
       "claim": "Copilot Studio memories are deleted after 28 days of inactivity.",
       "status": "supported",
@@ -829,10 +780,10 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Risks and limits: Copilot Studio memory",
+      "n": 69,
+      "where": "Risks and limits: Copilot Studio memory expires",
       "type": "behaviour",
-      "claim": "Administrators can submit a support ticket to view Copilot Studio users' memories.",
+      "claim": "Administrators can submit a support ticket to view users' Copilot Studio memories.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy",
       "quote": "To view users' memories, admins can submit a support ticket.",
@@ -840,7 +791,29 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 70,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Microsoft directs tenant administrators to Microsoft Graph scripting to configure Enhanced personalization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "To configure the control programmatically via Microsoft Graph, a tenant administrator can write a script using Microsoft Graph.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "PeopleSettings.ReadWrite.All is the permission listed for the Enhanced personalization update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "| Delegated (work or school account) | PeopleSettings.ReadWrite.All | Not available. |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | PeopleSettings.ReadWrite.All | Not available. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
       "where": "Governance controls; What to check",
       "type": "command",
       "claim": "GET /beta/copilot/settings/people/enhancedpersonalization reads the current setting.",
@@ -851,30 +824,30 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Updating Enhanced personalization requires PeopleSettings.ReadWrite.All.",
+      "n": 73,
+      "where": "Governance controls; Open questions: Copilot Studio agent memory",
+      "type": "absence",
+      "claim": "The documentation does not state whether Enhanced personalization also switches off Copilot Studio's own agent-level Memory feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "| Delegated (work or school account) | PeopleSettings.ReadWrite.All | Not available. |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | PeopleSettings.ReadWrite.All | Not available. |",
+      "source": null,
+      "quote": "Searched: \"Enhanced personalization\" \"Copilot Studio\" memory. Read both memory systems' pages and the revised control overview; it covers Memory in Work IQ and MCP access but does not state that it governs Studio's separate agent-level Memory toggle.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Governance controls; Open questions",
+      "n": 74,
+      "where": "Open questions: Work IQ MCP memory controls",
       "type": "absence",
-      "claim": "The documentation does not state whether Enhanced personalization also controls Copilot Studio agent Memory.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio memory Enhanced personalization control tenant. Opened graph/control-enhanced-personalization-privacy, copilot/manage/copilot-personalization-memory and Studio memory-manage-privacy; the Studio toggle is documented, but no connection to Enhanced personalization is stated.",
-      "severity": null,
-      "fix": null
+      "claim": "Which controls govern memory used through Work IQ MCP for agents remains an open question.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+      "quote": "| Purpose | Govern consent to generate memory | Govern agent access to memory and other resources |\n| Controls | Data processing required for memory generation | Access through Work IQ MCP |",
+      "severity": "blocker",
+      "fix": "Replace the final Open questions bullet with: 'Enhanced personalization governs consent to generate memory, while Work IQ MCP policies govern agent access to memory and other resources.' Cite https://learn.microsoft.com/graph/control-enhanced-personalization-privacy . Do not conflate Work IQ memory access with Copilot Studio's separate agent-level Memory toggle."
     }
   ],
   "precheck": {
-    "at": "2026-12-08T03:51:12.338Z",
+    "at": "2026-12-13T23:07:11.467Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -965,6 +938,12 @@
     },
     {
       "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-08",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

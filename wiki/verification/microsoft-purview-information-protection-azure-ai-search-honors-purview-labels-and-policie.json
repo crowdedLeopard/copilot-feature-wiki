@@ -3,7 +3,7 @@
   "roadmapId": 534610,
   "title": "Azure AI Search: enforce Microsoft Purview sensitivity labels at indexing and query time",
   "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "date": "2026-12-13",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 79,
-    "confirmed": 78,
+    "claims": 76,
+    "confirmed": 75,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 1
   },
-  "summary": "The configuration, permissions, preview status and billing statements are supported, including by the updated cost guidance. The title overstates indexing-time enforcement: Microsoft documents label extraction during indexing and access enforcement at query time. The audit instructions should acknowledge the different navigation labels in the feature-specific guide.",
+  "summary": "The briefing passes: its configuration, permissions, preview status and billing statements are supported. The title overstates what happens during indexing, which extracts labels rather than enforcing users' access; the audit row should also acknowledge the feature guide's alternative navigation labels.",
   "claims": [
     {
       "n": 1,
@@ -31,7 +31,7 @@
       "claim": "Azure AI Search enforces Purview sensitivity labels at indexing time as well as query time.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Azure AI Search Purview sensitivity labels indexing enforce access query time. Read search-indexer-sensitivity-labels, search-query-sensitivity-labels and search-security-best-practices: indexing extracts metadata; access enforcement is described at query time.",
+      "quote": "Searched: Azure AI Search Purview sensitivity labels indexing enforcement. Read search-indexer-sensitivity-labels and search-query-sensitivity-labels; search-document-level-access-overview excerpts also describe ingestion followed by query-time enforcement, not access enforcement at indexing.",
       "severity": "major",
       "fix": "Replace the title with \"Azure AI Search: ingest Microsoft Purview sensitivity labels and enforce them at query time\"."
     },
@@ -39,26 +39,59 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Microsoft Learn uses the name Foundry IQ (Azure AI Search) for the service.",
+      "claim": "Azure AI Search indexers can ingest Purview sensitivity-label metadata.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
-      "quote": "At query time, Foundry IQ (Azure AI Search) can enforce sensitivity label policies (preview) defined in Microsoft Purview.",
+      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
+      "quote": "The indexer extracts document content and sensitivity-label metadata.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes Purview label ingestion and policy enforcement through built-in SharePoint, OneLake, Azure Blob and ADLS Gen2 indexers.",
+      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Ordinary label-enforced queries filter results according to the requesting user's label rights.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Azure AI Search now ingests Microsoft Purview sensitivity labels and enforces corresponding protection policies through built-in indexers (SharePoint, OneLake, Azure Blob, ADLS Gen2).",
+      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
+      "quote": "When Purview sensitivity label indexing is enabled, Foundry IQ checks each document's label metadata during query time. It applies access filters based on Purview policies to return only results the requesting user is allowed to access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Learn uses the service name Foundry IQ (Azure AI Search).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
+      "quote": "Foundry IQ (Azure AI Search) provides direct indexing and query APIs alongside higher-level knowledge source and knowledge base APIs for managed retrieval.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Risk assessment: Change & support; Open questions",
+      "type": "availability",
+      "claim": "Learn identifies label ingestion and query-time enforcement as Public Preview, not as generally available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
+      "quote": "Query-time enforcement of Microsoft Purview sensitivity labels is in Public Preview and is subject to the Supplemental Terms of Use for Microsoft Azure Previews.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes built-in SharePoint, OneLake, Azure Blob and ADLS Gen2 indexers for policy-aligned agentic RAG.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "through built-in indexers (SharePoint, OneLake, Azure Blob, ADLS Gen2). This enables secure, policy-aligned search over enterprise data, enabling agentic RAG scenarios where only authorized documents are returned or sent to LLMs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -69,18 +102,7 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is November CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"November CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 8,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target date is October CY2026.",
@@ -91,7 +113,18 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -102,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 11,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists the Web platform.",
@@ -113,54 +146,32 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "General Availability is a release phase listed in the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "Preview is a release phase listed in the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "summary; What's changing; Risk assessment",
-      "type": "availability",
-      "claim": "Sensitivity label ingestion is Public Preview and subject to Azure preview terms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Microsoft Purview sensitivity label ingestion is in Public Preview and is subject to the Supplemental Terms of Use for Microsoft Azure Previews.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "What's changing; Risk assessment; Open questions",
-      "type": "availability",
-      "claim": "Query-time Purview label enforcement is Public Preview and subject to Azure preview terms.",
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
-      "quote": "Query-time enforcement of Microsoft Purview sensitivity labels is in Public Preview and is subject to the Supplemental Terms of Use for Microsoft Azure Previews.",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "What's changing; Scope: Prerequisites; Governance controls",
       "type": "command",
-      "claim": "The documented indexer configuration uses REST API version 2026-11-01-preview or an equivalent preview SDK.",
+      "claim": "The indexer setup uses REST API version 2026-11-01-preview or an equivalent preview SDK.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
       "quote": "Use REST API version 2026-11-01-preview or an equivalent preview SDK package.",
@@ -168,32 +179,32 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "The indexer extracts document content and sensitivity-label metadata.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "The indexer extracts document content and sensitivity-label metadata.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Detected label changes update on subsequent indexer runs and are not reflected until a successful run.",
+      "where": "What's changing",
+      "type": "command",
+      "claim": "The query article demonstrates REST API version 2026-11-01-preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "On subsequent runs, it updates indexed values when it detects changes to a document's label, content, or metadata.\n\nThe index doesn't reflect label changes on source documents until the next successful indexer run.",
+      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
+      "quote": "POST  {{endpoint}}/indexes/sensitivity-docs/docs/search?api-version=2026-11-01-preview",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "summary; What's changing; Why it matters",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Query-time label enforcement evaluates the user's Microsoft Entra ID token and Purview label policies.",
+      "claim": "Later indexer runs update indexed labels when document changes are detected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
+      "quote": "On subsequent runs, it updates indexed values when it detects changes to a document's label, content, or metadata.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Query-time evaluation uses the user's Microsoft Entra ID token and Purview label policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
       "quote": "At query time, Foundry IQ evaluates sensitivity labels and enforces document-level access control based on the user's Microsoft Entra ID token and Microsoft Purview label policies.",
@@ -201,29 +212,7 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
-      "type": "behaviour",
-      "claim": "Label-enforced queries omit documents the requesting user is not authorised to retrieve.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
-      "quote": "If the user isn't authorized for a document's sensitivity label with EXTRACT permissions, that document is excluded from the query results.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The Learn feature articles do not describe Purview label filtering as generally available.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Azure AI Search Purview sensitivity labels indexing enforce access query time. Read search-indexer-sensitivity-labels and search-query-sensitivity-labels; both mark this feature Public Preview. Search result search-query-access-control-rbac-enforcement also says it remains preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
       "where": "What's changing; Governance controls; Open questions",
       "type": "availability",
       "claim": "The Azure portal does not support this feature.",
@@ -234,120 +223,54 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "What's changing; Scope: Sources",
       "type": "availability",
-      "claim": "Sensitivity-label ingestion does not support SharePoint list items.",
+      "claim": "Sensitivity-label ingestion does not support SharePoint list items or site pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
       "quote": "Sensitivity-label ingestion doesn't support SharePoint list items or site pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "availability",
+      "claim": "Guest accounts and cross-tenant queries are unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
+      "quote": "Guest accounts and cross-tenant queries aren't supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing; Scope: Sources",
+      "where": "What's changing",
       "type": "availability",
-      "claim": "Sensitivity-label ingestion does not support SharePoint site pages.",
+      "claim": "Autocomplete and Suggest are unsupported on Purview-enabled indexes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Sensitivity-label ingestion doesn't support SharePoint list items or site pages.",
+      "quote": "Autocomplete and Suggest APIs aren't supported for Purview-enabled indexes, as they can't yet enforce label-based access control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing; Risk assessment: Security & identity",
-      "type": "availability",
-      "claim": "Guest accounts are not supported.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Labelled documents are not processed when the skillset or indexer uses a Custom Web API skill, knowledge store, enrichment cache or debug sessions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Guest accounts and cross-tenant queries aren't supported.",
+      "quote": "If you use any of these features in a skillset or indexer, documents with sensitivity labels aren't processed.\n\nCustom Web API skill; Knowledge store; Indexer enrichment cache; Debug sessions",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Risk assessment: Security & identity",
-      "type": "availability",
-      "claim": "Cross-tenant queries are not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Guest accounts and cross-tenant queries aren't supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Autocomplete is not supported on Purview-enabled indexes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Autocomplete and Suggest APIs aren't supported for Purview-enabled indexes, as they can't yet enforce label-based access control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Suggest is not supported on Purview-enabled indexes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Autocomplete and Suggest APIs aren't supported for Purview-enabled indexes, as they can't yet enforce label-based access control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A pipeline using a Custom Web API skill does not process labelled documents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "If you use any of these features in a skillset or indexer, documents with sensitivity labels aren't processed.\n\n    - Custom Web API skill",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A pipeline using a knowledge store does not process labelled documents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "The following indexer features don't support documents with sensitivity labels. If you use any of these features in a skillset or indexer, documents with sensitivity labels aren't processed.\n\n    - Custom Web API skill\n    - Knowledge store",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A pipeline using the indexer enrichment cache does not process labelled documents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "If you use any of these features in a skillset or indexer, documents with sensitivity labels aren't processed. [...] Indexer enrichment cache",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A pipeline using debug sessions does not process labelled documents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "If you use any of these features in a skillset or indexer, documents with sensitivity labels aren't processed. [...] Debug sessions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Indexing stores a copy of document content in the search index.",
+      "claim": "The search index stores document content as well as label metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
       "quote": "When Foundry IQ indexes document content with sensitivity labels from sources like SharePoint, Azure Blob, and others, it stores both the content and the label metadata.",
@@ -355,21 +278,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 24,
       "where": "front matter: defaultState; summary; Why it matters",
       "type": "default",
-      "claim": "The feature is admin-opt-in rather than an automatic change to existing indexes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "If your existing index doesn't have purviewEnabled: true, create a new Purview-enabled index and retarget your indexer and any projection selectors to it. You can't enable this property on an existing index.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; Risk assessment: Data exposure; Governance guidance",
-      "type": "behaviour",
-      "claim": "purviewEnabled must be true at index creation and cannot be changed later.",
+      "claim": "The feature is admin-opt-in and requires explicit index configuration and privileged grants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
       "quote": "The purviewEnabled property must be set to true when the index is created. This setting is permanent and can't be modified later.",
@@ -377,21 +289,32 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance; rationale: risk",
-      "type": "role",
-      "claim": "The search service's managed identity needs Content.SuperUser for label and content extraction.",
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Data exposure; controls[0].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "An existing index without purviewEnabled set to true cannot be converted and must be replaced with a new Purview-enabled index.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Content.SuperUser for label and content extraction.",
+      "quote": "If your existing index doesn't have purviewEnabled: true, create a new Purview-enabled index and retarget your indexer and any projection selectors to it. You can't enable this property on an existing index.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance",
+      "n": 26,
+      "where": "Risk assessment: Data exposure; controls[2].note; Governance guidance; rationale: risk",
       "type": "role",
-      "claim": "The search service's managed identity needs UnifiedPolicy.Tenant.Read for Purview metadata access.",
+      "claim": "The managed identity needs Content.SuperUser for label and content extraction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
+      "quote": "assign these roles to the Foundry IQ system-assigned managed identity:\n\n- Content.SuperUser for label and content extraction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; controls[2].note; Governance guidance",
+      "type": "role",
+      "claim": "The managed identity needs UnifiedPolicy.Tenant.Read for Purview policy and label metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
       "quote": "UnifiedPolicy.Tenant.Read for Purview policy and label metadata access.",
@@ -399,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; Why it matters; Governance guidance",
-      "type": "role",
-      "claim": "Microsoft describes metadata access as highly privileged and asks for governance approval before assigning permissions.",
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft calls label-metadata access highly privileged and asks for governance approval before permissions are assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
       "quote": "Accessing Microsoft Purview sensitivity label metadata involves highly privileged operations. Engage your security or compliance teams and obtain approval through your organization's governance process before assigning permissions.",
@@ -410,10 +333,54 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[2].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "n": 29,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Source label changes do not reach the index until a successful indexer run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
+      "quote": "The index doesn't reflect label changes on source documents until the next successful indexer run.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Query evaluation uses labels as they stood at the last indexer run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
+      "quote": "The system evaluates labels only as they existed at the time of the last indexer run. Recent label changes might not be reflected until the next scheduled reindex.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Elevated read bypasses the requesting user's per-document label permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
+      "quote": "Foundry IQ skips the per-document label-based access check and returns matching documents, regardless of the requesting user's EXTRACT permissions on each label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Elevated read emits one Microsoft Purview audit entry for every returned document.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
+      "quote": "For each document in the response, Foundry IQ emits one entry to the Microsoft Purview audit log on behalf of the requesting tenant. A single search request that returns N documents produces N audit entries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity; Scope: Prerequisites; controls[2].note; Governance guidance",
       "type": "role",
-      "claim": "Only the service's system-assigned managed identity is supported, not a user-assigned identity.",
+      "claim": "Only the search service's system-assigned managed identity is supported, not a user-assigned identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
       "quote": "The Foundry IQ service must use its system-assigned managed identity to authenticate with Microsoft Purview. This feature doesn't support user-assigned managed identities.",
@@ -421,29 +388,18 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[2].note; Risk assessment: Security & identity; Scope: Roles; Governance guidance",
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Scope: Roles; controls[2].note; Governance guidance",
       "type": "role",
-      "claim": "A Global Administrator can grant the required Purview roles.",
+      "claim": "A Global Administrator or Privileged Role Administrator grants the Purview roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Once approved, engage a Global Administrator or Privileged Role Administrator to assign these roles to the Foundry IQ system-assigned managed identity:",
+      "quote": "Once approved, engage a Global Administrator or Privileged Role Administrator to assign these roles to the Foundry IQ system-assigned managed identity",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[2].note; Risk assessment: Security & identity; Scope: Roles; Governance guidance",
-      "type": "role",
-      "claim": "A Privileged Role Administrator can grant the required Purview roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Once approved, engage a Global Administrator or Privileged Role Administrator to assign these roles to the Foundry IQ system-assigned managed identity:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "availability",
       "claim": "The search service and querying user must be in the same Microsoft Entra tenant.",
@@ -454,32 +410,21 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 36,
       "where": "Risk assessment: Security & identity; Scope: Prerequisites",
-      "type": "role",
-      "claim": "Document operations on Purview-enabled indexes require Azure RBAC authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Purview-enabled indexes require RBAC authentication for document operations, including indexing content and querying.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "API-key document operations are not permitted on Purview-enabled indexes.",
+      "claim": "Purview-enabled indexes require Azure RBAC for document operations and do not accept API-key document operations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "This configuration doesn't permit API-key document operations on Purview-enabled indexes.",
+      "quote": "Purview-enabled indexes require RBAC authentication for document operations, including indexing content and querying. Keep both RBAC and API keys enabled if other service operations rely on API keys. This configuration doesn't permit API-key document operations on Purview-enabled indexes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 37,
       "where": "Risk assessment: Security & identity; Risk assessment: Autonomy & actions",
-      "type": "role",
-      "claim": "Ordinary user-facing label-enforced queries need the delegated user token.",
+      "type": "behaviour",
+      "claim": "Ordinary label-enforced queries require the delegated user token in x-ms-query-source-authorization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
       "quote": "The delegated user identity, provided in the x-ms-query-source-authorization header.\n\nBoth are required to authorize label-based visibility.",
@@ -487,43 +432,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "Elevated read bypasses the requesting user's per-document label rights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
-      "quote": "Foundry IQ skips the per-document label-based access check and returns matching documents, regardless of the requesting user's EXTRACT permissions on each label.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "Elevated read emits one Microsoft Purview audit entry for each document returned.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
-      "quote": "For each document in the response, Foundry IQ emits one entry to the Microsoft Purview audit log on behalf of the requesting tenant. A single search request that returns N documents produces N audit entries.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Elevated read requires Search Index Data Contributor at service or index scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
-      "quote": "The calling developer user must hold the Search Index Data Contributor role on the Foundry IQ service or index scope. Search Index Data Reader isn't sufficient.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "During a Purview outage, a non-elevated call without the user header from an application with at least Search Index Data Reader succeeds with unlabelled-only results.",
+      "claim": "During a Purview outage, a non-elevated call without the user header returns only unlabelled documents if the application has at least Search Index Data Reader.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
       "quote": "Calls without x-ms-query-source-authorization issued by an application with at least the Search Index Data Reader role: The request succeeds and returns only documents that don't have a sensitivity label. Labeled documents are omitted from the response.",
@@ -531,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 39,
       "where": "Risk assessment: Security & identity; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Microsoft limits the intended use of the unlabelled-only degraded path to non-user-facing workflows.",
+      "claim": "Microsoft reserves the unlabelled-only degraded path for non-user-facing workflows, not end-user search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
       "quote": "This degraded path is intended only for non-user-facing workflows that explicitly accept unlabeled-only results. Don't rely on it for end-user search experiences.",
@@ -542,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions; Why it matters",
       "type": "behaviour",
-      "claim": "When Purview is unreachable, standard label-enforced requests fail with 5xx rather than returning partial or unfiltered results.",
+      "claim": "Standard label-enforced requests fail with a 5xx error when Purview cannot be reached instead of returning partial or unfiltered results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
       "quote": "Standard label-enforced requests (with x-ms-query-source-authorization): The request fails with 5xx. Foundry IQ doesn't return partial or unfiltered results when it can't evaluate label policies.",
@@ -553,109 +465,43 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 41,
       "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Enabling extraction on an existing pipeline does not backfill unchanged files without an indexer reset and run.",
+      "type": "availability",
+      "claim": "Azure preview terms apply to the feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Enabling extraction, adding metadata fields, or retargeting the pipeline doesn't make unchanged files eligible for a normal incremental run. To reprocess those files, reset the indexer, then run it.",
+      "quote": "Microsoft Purview sensitivity label ingestion is in Public Preview and is subject to the Supplemental Terms of Use for Microsoft Azure Previews.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 42,
       "where": "Risk assessment: Change & support; Cost and licensing",
       "type": "behaviour",
-      "claim": "Resetting and running an indexer reprocesses all source documents.",
+      "claim": "Enabling extraction on a previously processed pipeline does not backfill unchanged files during an ordinary incremental run.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Reset clears change tracking and the subsequent run reprocesses all source documents; account for that workload.",
+      "quote": "Enabling extraction, adding metadata fields, or retargeting the pipeline doesn't make unchanged files eligible for a normal incremental run.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Dedicated search services are billed per hour based on Search Units.",
+      "n": 43,
+      "where": "Risk assessment: Change & support; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Backfilling unchanged files requires resetting and running the indexer, reprocessing all source documents.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-sku-manage-costs",
-      "quote": "Dedicated: Provisioned capacity with fixed pricing. You select a service tier and you're billed per hour based on Search Units (SUs).",
+      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
+      "quote": "To reprocess those files, reset the indexer, then run it. Reset clears change tracking and the subsequent run reprocesses all source documents; account for that workload.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Serverless compute is billed in Compute Units per hour.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-sku-manage-costs",
-      "quote": "Serverless: Consumption-based pricing measured by Compute Units per hour (CU/hr) and per-GB/month for indexed storage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Serverless indexed storage is billed per GB per month.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-sku-manage-costs",
-      "quote": "Indexed storage: Storage is billed per GB per month based on the on-disk size of your indexes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Both search pricing models have separate charges for premium features including semantic ranker, agentic retrieval and AI enrichment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-sku-manage-costs",
-      "quote": "Both models incur separate charges for premium features such as semantic ranker, agentic retrieval, and AI enrichment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The search cost page's premium-feature table has no sensitivity-label line.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Azure AI Search Purview sensitivity label ingestion licensing price charge licence. Read search-sku-manage-costs and its premium-feature table: no sensitivity-label entry.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A separate price or charge specific to sensitivity-label ingestion is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Azure AI Search Purview sensitivity label ingestion licensing price charge licence. Read search-sku-manage-costs, search-indexer-sensitivity-labels, search-query-sensitivity-labels and get-started-with-sensitivity-labels; none states a separate label-ingestion charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No Purview or Microsoft 365 licence requirement specific to label-aware Azure AI Search is published on the feature pages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Azure AI Search Purview sensitivity label ingestion licensing price charge licence. Read both feature articles, get-started-with-sensitivity-labels and Purview service-description search excerpts; found general label licensing, not a search-specific entitlement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Cost and licensing",
+      "n": 44,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "Purview publishes general sensitivity-label licensing and billing requirements.",
+      "claim": "The licensing model is mixed, combining Azure Search consumption with Purview sensitivity-label licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
       "quote": "A number of different per-user subscriptions support sensitivity labels for Microsoft 365 apps and services, and the licensing requirements for users depend on the features you use. Admins also need a license to manage sensitivity labels.",
@@ -663,18 +509,73 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects a metered Azure search service alongside Purview sensitivity-label licensing.",
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Dedicated search services are billed hourly based on Search Units.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
-      "quote": "Because features for this solutions use pay-as-you-go billing or per-user licensing for Microsoft Purview, you might find it helpful to use the Usage center to help you understand and manage your usage.",
+      "source": "https://learn.microsoft.com/azure/search/search-sku-manage-costs",
+      "quote": "Dedicated: Provisioned capacity with fixed pricing. You select a service tier and you're billed per hour based on Search Units (SUs).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Serverless search services are billed by Compute Units per hour and indexed storage per GB per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-sku-manage-costs",
+      "quote": "Serverless: Consumption-based pricing measured by Compute Units per hour (CU/hr) and per-GB/month for indexed storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating reflects metered search-service consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-sku-manage-costs",
+      "quote": "The Serverless pricing model charges based on usage, with no pre-provisioned or idle capacity. You pay only for the compute resources consumed by operations and the storage used by your indexes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Both pricing models have separate premium-feature charges, including semantic ranker, agentic retrieval and AI enrichment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-sku-manage-costs",
+      "quote": "Both models incur separate charges for premium features such as semantic ranker, agentic retrieval, and AI enrichment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cost page's premium-feature table contains no sensitivity-label line.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Azure AI Search sensitivity charge. Read search-sku-manage-costs, including its complete premium-feature table: image extraction, Custom Entity Lookup, skills, vectorizers, semantic ranker, agentic retrieval and shared private link; no sensitivity-label entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A charge or separate licence specific to label ingestion has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Azure AI Search Purview sensitivity labels licensing charge licence pricing ingestion; Azure AI Search sensitivity charge. Read search-sku-manage-costs, search-indexer-sensitivity-labels and get-started-with-sensitivity-labels; no label-ingestion-specific charge or licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Eligible paid Serverless services incur Compute Unit usage for indexer execution.",
@@ -685,150 +586,40 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Variable cost is appropriate because the service has Azure usage meters.",
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The feature pages do not publish which Purview or Microsoft 365 licence is required specifically for label-aware search.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-sku-manage-costs",
-      "quote": "Serverless: Consumption-based pricing measured by Compute Units per hour (CU/hr) and per-GB/month for indexed storage.",
+      "source": null,
+      "quote": "Searched: Azure AI Search sensitivity licensing; Azure AI Search Purview sensitivity labels licensing charge licence pricing ingestion. Read prerequisites and full setup/query feature guides and the Purview sensitivity-label licensing section; no search-specific SKU requirement found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "PUT {endpoint}/indexes('{indexName}')?api-version=2026-11-01-preview configures the index's purviewEnabled property.",
+      "n": 53,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Purview publishes general licensing and billing requirements for sensitivity labels.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/searchservice/indexes/create-or-update?view=rest-searchservice-2026-11-01-preview",
-      "quote": "PUT {endpoint}/indexes('{indexName}')?api-version=2026-11-01-preview\n\n| purviewEnabled | | boolean | A value indicating whether Purview is enabled for the index. |",
+      "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
+      "quote": "A number of different per-user subscriptions support sensitivity labels for Microsoft 365 apps and services, and the licensing requirements for users depend on the features you use. Admins also need a license to manage sensitivity labels.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "PUT {endpoint}/datasources('{dataSourceName}')?api-version=2026-11-01-preview updates indexerPermissionOptions on the data source.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/searchservice/data-sources/create-or-update?view=rest-searchservice-2026-11-01-preview",
-      "quote": "PUT {endpoint}/datasources('{dataSourceName}')?api-version=2026-11-01-preview\n\n| indexerPermissionOptions | | IndexerPermissionOption[] | Ingestion options with various types of permission data. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
-      "type": "command",
-      "claim": "Adding sensitivityLabel to indexerPermissionOptions enables extraction while existing options should be retained.",
+      "n": 54,
+      "where": "Scope: Sources",
+      "type": "availability",
+      "claim": "Supported sources are Azure Blob Storage, ADLS Gen2, SharePoint in Microsoft 365 document-library files and Microsoft OneLake.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "Add sensitivityLabel to indexerPermissionOptions in your configured data source. If other permission options are already enabled, retain them and append this option rather than replacing the array.",
+      "quote": "This functionality is available for the following data sources:\n\n- Azure Blob Storage\n- Azure Data Lake Storage Gen2\n- SharePoint in Microsoft 365\n- Microsoft OneLake",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[1].note; Governance controls",
-      "type": "absence",
-      "claim": "The 2026-11-01-preview REST reference enumeration does not list sensitivityLabel, despite its documentation in the setup article.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: sensitivityLabel and IndexerPermissionOption in the fetched Data Sources - Create Or Update 2026-11-01-preview reference. Enumeration lists userIds, groupIds, rbacScope, oneLakeParentFolders and oneLakeLakehouseId, but not sensitivityLabel; setup article documents it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[2].api; Governance controls",
-      "type": "command",
-      "claim": "New-EntraServicePrincipalAppRoleAssignment with ServicePrincipalId, PrincipalId, ResourceId and Id grants the managed identity its app roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-      "quote": "New-EntraServicePrincipalAppRoleAssignment `\n    -ServicePrincipalId $managedIdentityObjectId `\n    -PrincipalId $managedIdentityObjectId `\n    -ResourceId $MIPResourceSP.Id `\n    -Id \"8b2071cd-015a-4025-8052-1c0dba2d3f64\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[0].ui; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI for setting index-level Purview enforcement is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Azure AI Search Purview sensitivity labels indexing enforce access query time Azure portal purviewEnabled indexerPermissionOptions UI. Read search-indexer-sensitivity-labels: portal unsupported; REST and preview SDK configuration documented, no UI control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[1].ui; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI for configuring data-source sensitivity-label extraction is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Azure AI Search Purview sensitivity labels indexing enforce access query time Azure portal purviewEnabled indexerPermissionOptions UI. Read search-indexer-sensitivity-labels: portal unsupported; data-source extraction is configured by indexerPermissionOptions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[2].ui; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI for assigning the managed identity's required Purview application roles is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Azure AI Search Purview managed identity Content.SuperUser UnifiedPolicy.Tenant.Read assign roles portal admin center. Read search-indexer-sensitivity-labels and managed-identity/RBAC search excerpts: PowerShell grants documented; portal examples concern different Azure roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[3].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The general audit guide locates audit search at Microsoft Purview portal > Audit > Search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section.\n3. On the Search page, configure the following search criteria as applicable:",
-      "severity": "minor",
-      "fix": "Add to the audit row's note: \"The general audit guide uses Audit > Search; the feature-specific query guide lists Solutions > Audit > Audit Search (https://learn.microsoft.com/azure/search/search-query-sensitivity-labels#find-elevated-read-audit-logs-in-microsoft-purview).\""
-    },
-    {
-      "n": 71,
-      "where": "controls[3].api; Governance controls",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog is the PowerShell command for searching the unified audit log.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog. That means you can use this cmdlet to search the audit log instead of using the search tool on the Audit page in the Microsoft Purview portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[3].note; Governance controls",
-      "type": "role",
-      "claim": "Searching audit logs requires Audit Logs or View-Only Audit Logs permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[3].note; Governance guidance: After rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Purview audit search can filter the Foundry IQ record type to review elevated-read entries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
-      "quote": "Select Audit Search, and then filter by date range, user, or the Foundry IQ record type.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
+      "n": 55,
       "where": "Scope: Sources",
       "type": "availability",
       "claim": "Source file types must be supported by both Purview sensitivity labels and the search indexers.",
@@ -839,10 +630,21 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 56,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Elevated read requires Search Index Data Contributor at service or index scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
+      "quote": "The calling developer user must hold the Search Index Data Contributor role on the Foundry IQ service or index scope. Search Index Data Reader isn't sufficient.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "The documented prerequisites include configuring sensitivity-label policies and applying labels to documents before indexing.",
+      "claim": "Purview sensitivity-label policies and document labels must be configured before indexing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
       "quote": "Configure Microsoft Purview sensitivity label policies and apply them to documents before indexing.",
@@ -850,10 +652,131 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 58,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "PUT {endpoint}/indexes('{indexName}')?api-version=2026-11-01-preview sets purviewEnabled in the index definition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/searchservice/indexes/create-or-update?view=rest-searchservice-2026-11-01-preview",
+      "quote": "PUT {endpoint}/indexes('{indexName}')?api-version=2026-11-01-preview\n\npurviewEnabled | boolean | A value indicating whether Purview is enabled for the index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI for enabling Purview enforcement on an index is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Azure AI Search Purview sensitivity labels purviewEnabled indexerPermissionOptions Azure portal configure managed identity app role assignment UI. Read search-indexer-sensitivity-labels and search-document-level-access-overview excerpts; preview setup is REST/SDK, not Azure portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "PUT {endpoint}/datasources('{dataSourceName}')?api-version=2026-11-01-preview configures the data source's indexerPermissionOptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/searchservice/data-sources/create-or-update?view=rest-searchservice-2026-11-01-preview",
+      "quote": "PUT {endpoint}/datasources('{dataSourceName}')?api-version=2026-11-01-preview\n\nindexerPermissionOptions | IndexerPermissionOption[] | Ingestion options with various types of permission data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
+      "type": "command",
+      "claim": "The setup article documents adding sensitivityLabel to indexerPermissionOptions while retaining existing options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
+      "quote": "Add sensitivityLabel to indexerPermissionOptions in your configured data source. If other permission options are already enabled, retain them and append this option rather than replacing the array.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "The 2026-11-01-preview data-source reference's IndexerPermissionOption enumeration does not list sensitivityLabel.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched fetched data-sources/create-or-update?view=rest-searchservice-2026-11-01-preview for sensitivityLabel, indexerPermissionOptions and IndexerPermissionOption. Read the full enumeration: userIds, groupIds, rbacScope, oneLakeParentFolders and oneLakeLakehouseId; sensitivityLabel is absent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI for enabling sensitivity-label extraction on a data source is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Azure AI Search Purview sensitivity labels purviewEnabled indexerPermissionOptions Azure portal configure managed identity app role assignment UI. Read search-indexer-sensitivity-labels, especially Limitations and Configure the data source; no extraction UI is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[2].api; Governance controls",
+      "type": "command",
+      "claim": "New-EntraServicePrincipalAppRoleAssignment with ServicePrincipalId, PrincipalId, ResourceId and Id grants the managed identity its Purview application roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
+      "quote": "New-EntraServicePrincipalAppRoleAssignment `\n    -ServicePrincipalId $managedIdentityObjectId `\n    -PrincipalId $managedIdentityObjectId `\n    -ResourceId $MIPResourceSP.Id `\n    -Id \"8b2071cd-015a-4025-8052-1c0dba2d3f64\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI for assigning the required Purview application roles to this managed identity is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Content.SuperUser portal managed identity; managed identities assign app role Azure portal not supported Microsoft Graph. Read search-indexer-sensitivity-labels and Entra how-to-assign-app-role-managed-identity-powershell; grants use PowerShell or Graph, not a documented assignment UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[3].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The general audit guide locates audit search at Microsoft Purview portal > Audit > Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section.\n3. On the Search page, configure the following search criteria as applicable:",
+      "severity": "minor",
+      "fix": "Add to the audit row's note: \"The general audit guide uses Audit > Search; the feature-specific query guide gives Solutions > Audit > Audit Search (https://learn.microsoft.com/azure/search/search-query-sensitivity-labels#find-elevated-read-audit-logs-in-microsoft-purview).\""
+    },
+    {
+      "n": 67,
+      "where": "controls[3].api; Governance controls",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog searches the audit log from Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[3].note; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Audit searches can filter by the Foundry IQ record type to review elevated read entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
+      "quote": "Select Audit Search, and then filter by date range, user, or the Foundry IQ record type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
       "where": "Governance controls; Open questions",
       "type": "role",
-      "claim": "The indexer article describes document retrieval using the READ usage right.",
+      "claim": "The indexer article says users with the READ usage right can retrieve documents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
       "quote": "Only users authorized to access content with READ usage right under a given label can retrieve corresponding documents in search results.",
@@ -861,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 70,
       "where": "Governance controls; Open questions",
       "type": "role",
-      "claim": "The query article describes document retrieval using EXTRACT permissions, differing from the indexer article.",
+      "claim": "The query article says documents are excluded unless the user has EXTRACT permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
       "quote": "If the user isn't authorized for a document's sensitivity label with EXTRACT permissions, that document is excluded from the query results.",
@@ -872,10 +795,21 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 71,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Usage rights are configured on sensitivity labels in Purview, rather than by the search configuration and audit controls listed.",
+      "type": "behaviour",
+      "claim": "Usage rights are selected when sensitivity labels are configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
+      "quote": "Usage rights are selected when you configure sensitivity labels or rights management templates for encryption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The listed search configuration, identity grants and audit controls do not set a label's own usage rights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
       "quote": "Usage rights are selected when you configure sensitivity labels or rights management templates for encryption. For example, you can select roles that configure a logical grouping of usage rights, or configure the individual rights separately.",
@@ -883,68 +817,101 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 73,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "Searching the audit log in the portal requires Audit Logs or View-Only Audit Logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "front matter: roadmapId",
       "type": "record",
-      "claim": "The roadmap targets agentic RAG scenarios where only authorised documents are returned or sent to LLMs.",
+      "claim": "The roadmap item ID is 534610.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This enables secure, policy-aligned search over enterprise data, enabling agentic RAG scenarios where only authorized documents are returned or sent to LLMs, preventing data oversharing and aligning with enterprise data protection standards.",
+      "quote": "\"id\": 534610",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-06-25T23:15:45.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-25T23:15:45\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "Accessing audit cmdlets requires Audit Logs or View-Only Audit Logs in the Exchange admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T04:15:26.047Z",
+    "at": "2026-12-13T23:07:07.392Z",
     "summary": {
       "links": 10,
-      "unreachable": 9,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 4,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/azure/search/search-query-sensitivity-labels",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/azure/search/search-sku-manage-costs",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-search",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/rights-management-usage-rights",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/rest/api/searchservice/data-sources/create-or-update?view=rest-searchservice-2026-11-01-preview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/rest/api/searchservice/indexes/create-or-update?view=rest-searchservice-2026-11-01-preview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=534610",
@@ -953,8 +920,8 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels#licensing-and-billing-requirements-for-sensitivity-labels",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -963,51 +930,48 @@
         "side": "api",
         "governs": "Whether an index enforces Purview sensitivity labels",
         "docs": "https://learn.microsoft.com/rest/api/searchservice/indexes/create-or-update?view=rest-searchservice-2026-11-01-preview",
-        "reachable": false,
+        "reachable": true,
         "token": "PUT {endpoint}/indexes('{indexName}')?api-version=2026-11-01-preview",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether the indexer extracts sensitivity labels from a data source",
         "docs": "https://learn.microsoft.com/rest/api/searchservice/data-sources/create-or-update?view=rest-searchservice-2026-11-01-preview",
-        "reachable": false,
+        "reachable": true,
         "token": "PUT {endpoint}/datasources('{dataSourceName}')?api-version=2026-11-01-preview",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which Purview roles the search service's managed identity holds",
         "docs": "https://learn.microsoft.com/azure/search/search-indexer-sensitivity-labels",
-        "reachable": false,
+        "reachable": true,
         "token": "New-EntraServicePrincipalAppRoleAssignment",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Review of elevated-read and label-related activity in the audit log",
         "docs": "https://learn.microsoft.com/purview/audit-search",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Audit",
           "Search"
         ],
-        "missing": [
-          "Audit",
-          "Search"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Review of elevated-read and label-related activity in the audit log",
         "docs": "https://learn.microsoft.com/purview/audit-search",
-        "reachable": false,
+        "reachable": true,
         "token": "Search-UnifiedAuditLog",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1027,6 +991,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

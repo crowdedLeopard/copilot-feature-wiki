@@ -4,8 +4,8 @@ title: "Connected experiences in Office: which cloud features can your users' Of
 slug: "connected-experiences"
 summary: "Connected experiences are Office features that rely on Microsoft cloud services. Four privacy policy settings let administrators switch them off by class, which also decides whether Copilot works in Word, Excel, PowerPoint, Outlook and OneNote."
 created: "2026-12-08"
-updated: "2026-12-09"
-version: 2
+updated: "2026-12-13"
+version: 3
 tags: ["connected-experiences","privacy","microsoft-365-apps","cloud-policy","group-policy","sensitivity-labels","macos","copilot","admin-controls"]
 covers: []
 sources:
@@ -32,6 +32,9 @@ sources:
     kind: "learn"
   - title: "Data, privacy, and security for web search in Microsoft Copilot and Microsoft Copilot Chat"
     url: "https://learn.microsoft.com/copilot/plan/manage-public-web-access"
+    kind: "learn"
+  - title: "Policies for Microsoft 365 Apps"
+    url: "https://learn.microsoft.com/intune/app-management/configuration/microsoft-365-policies"
     kind: "learn"
   - title: "Whether most connected experiences are available, including co-authoring and online file storage (Microsoft 365 Apps admin center)"
     url: "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls#policy-setting-for-most-connected-experiences"
@@ -98,13 +101,13 @@ controls:
     scope: "user"
     ui:
       surface: "Group Policy Management"
-      path: "User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center"
+      path: "User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center > policy"
       docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls"
     api:
       kind: "other"
       call: "Registry values DisconnectedState, UserContentDisabled, DownloadContentDisabled and ControllerConnectedServicesEnabled under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy"
       docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls"
-    note: "Needs the current Administrative Template files (ADMX/ADML). Cloud Policy takes precedence over Group Policy."
+    note: "Needs the current Administrative Template files (ADMX/ADML). Cloud Policy takes precedence over Group Policy. Select one of the four connected-experience policy settings listed above."
   - governs: "Whether connected experiences that analyse content are available in Office for Mac"
     scope: "user"
     ui:
@@ -130,7 +133,7 @@ controls:
     api: null
     note: "Microsoft states that an admin cannot prevent this once the optional class is allowed."
 confidence: "high"
-dependents: 5
+dependents: 13
 changes:
   - date: "2026-12-08"
     note: "New page: the four connected-experience privacy settings, how they reach Windows, Mac and the web, and how they switch Copilot off in the Office apps."
@@ -142,18 +145,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Corrected: the Group Policy path now ends at the policy setting to select, and the Intune route now also gives the path in Microsoft's Intune article, Apps > Policies for Microsoft 365 > Create."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-10"
-  version: 2
+  status: "verified"
+  date: "2026-12-13"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "a7d58b08f6fa7b7f9e6cf36c70da033e"
+  hash: "05c71968fed54e5f4efdbe6fc7d4f837"
 ---
 
 ## What it is
@@ -207,14 +214,14 @@ Microsoft does not document a separate licence or meter for the privacy settings
 <tr><td data-label="Control"><strong>Whether connected experiences that analyse content, Copilot in the Office apps included, are available</strong><br><small>Group</small><br><small class="controls__note">Registry applies to Office on Windows.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls#policy-setting-for-connected-experiences-that-analyze-your-content" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value UserContentDisabled set to 2 (Disabled) under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether connected experiences that download online content are available</strong><br><small>Group</small><br><small class="controls__note">Registry applies to Office on Windows.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that download online content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls#policy-setting-for-connected-experiences-that-download-online-content" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value DownloadContentDisabled set to 2 (Disabled) under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether optional connected experiences are offered, Office for the web included</strong><br><small>Group</small><br><small class="controls__note">Office for the web takes this setting only through Cloud Policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Choose the scope › Configure Settings › Allow the use of additional optional connected experiences in Office <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/office-web-privacy-controls#configure-the-policy-setting-by-using-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value ControllerConnectedServicesEnabled set to 2 (Disabled) under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>The four connected-experience settings on domain-joined Windows devices</strong><br><small>User</small><br><small class="controls__note">Needs the current Administrative Template files (ADMX/ADML). Cloud Policy takes precedence over Group Policy.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry values DisconnectedState, UserContentDisabled, DownloadContentDisabled and ControllerConnectedServicesEnabled under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>The four connected-experience settings on domain-joined Windows devices</strong><br><small>User</small><br><small class="controls__note">Needs the current Administrative Template files (ADMX/ADML). Cloud Policy takes precedence over Group Policy. Select one of the four connected-experience policy settings listed above.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › policy <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry values DisconnectedState, UserContentDisabled, DownloadContentDisabled and ControllerConnectedServicesEnabled under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether connected experiences that analyse content are available in Office for Mac</strong><br><small>User</small><br><small class="controls__note">Mac keys for the other classes: OfficeExperiencesDownloadingContentPreference, OptionalConnectedExperiencesPreference, ConnectedOfficeExperiencesPreference.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences#setting-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference key OfficeExperiencesAnalyzingContentPreference set to FALSE in preference domain com.microsoft.office</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether content with a given sensitivity label is sent to connected experiences that analyse content</strong><br><small class="controls__note">Not available in the Microsoft Purview portal. Run in Security &amp; Compliance PowerShell. Support differs by client and app; check the minimum versions in the linked article.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label GUID&gt; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Preventing users from turning off optional connected experiences they have been offered</strong><br><small>User</small><br><small class="controls__note">Microsoft states that an admin cannot prevent this once the optional class is allowed.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Office Apps Administrator is Microsoft's recommended role for Cloud Policy; Security Administrator and Global Administrator also work. Cloud Policy applies only to user objects and wins over Group Policy and locally applied settings; where a user is in several groups, the policy configuration with the highest priority (0 is highest) applies. Some privacy policies take effect without an Office restart. The same Cloud Policy pages are also reachable in the Microsoft Intune admin center under Apps > Policy > Policies for Office apps. Changes to Cloud Policy configurations and settings are recorded in the Microsoft Purview audit log when auditing is on; see [Microsoft Purview Audit](/concepts/auditing/). The four settings act on whole classes; to turn off an individual connected experience, Microsoft points to existing per-feature policy settings such as PowerPoint Designer Options.
+Office Apps Administrator is Microsoft's recommended role for Cloud Policy; Security Administrator and Global Administrator also work. Cloud Policy applies only to user objects and wins over Group Policy and locally applied settings; where a user is in several groups, the policy configuration with the highest priority (0 is highest) applies. Some privacy policies take effect without an Office restart. The same Cloud Policy pages are also reachable in the Microsoft Intune admin center under Apps > Policy > Policies for Office apps. Microsoft's Intune article instead gives Apps > Policies for Microsoft 365 > Create. Changes to Cloud Policy configurations and settings are recorded in the Microsoft Purview audit log when auditing is on; see [Microsoft Purview Audit](/concepts/auditing/). The four settings act on whole classes; to turn off an individual connected experience, Microsoft points to existing per-feature policy settings such as PowerPoint Designer Options.
 
 ## What to check
 
@@ -230,10 +237,3 @@ Office Apps Administrator is Microsoft's recommended role for Cloud Policy; Secu
 - Which current features, Copilot skills included, belong to each class: does Microsoft keep the list of connected experiences complete as new features ship?
 - Is there a report that shows which privacy setting a user's Office actually applied, now that the Cloud Policy health status feature has been retired?
 - Will Microsoft offer an API for Cloud Policy configurations, so these settings can be scripted without Group Policy or registry edits?
-
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui / admin-path: Group Policy Management exposes the privacy policies under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center. | Found: If you’re using the Group Policy Management tool, all these policy settings are located under User Configuration\Policies\Administrative Templates\Microsoft Office 2016\Privacy\Trust Center. | Fix: Extend controls[4].ui.path to 'User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center > policy'. Append to its note: 'Select one of the four connected-experience policy settings listed above.' Apply the same clarification to the rendered table. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls
-- [supported, minor] Governance controls: notes, Intune navigation / admin-path: Cloud Policy is also reachable in Microsoft Intune admin center under Apps > Policy > Policies for Office apps. | Found: Cloud Policy overview: 'under Apps > Policy > Policies for Office apps.' Intune's Policies for Microsoft 365 Apps article: 'Select Apps > Policies for Microsoft 365 > Create.' | Fix: Keep the existing route and append: 'Microsoft's Intune article instead gives Apps > Policies for Microsoft 365 > Create.' Add https://learn.microsoft.com/intune/app-management/configuration/microsoft-365-policies to sources. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
--->

@@ -17,13 +17,16 @@ impact: "low"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "mixed"
-  notes: "Microsoft's overview describes a Microsoft 365 Copilot (Basic) experience without the add-on licence and a Premium experience with it. Which of the two covers Reference file in Agent Mode is not yet published; no price or meter for it is published."
+  model: "included"
+  notes: "Included with Microsoft 365 Copilot (Premium). The Microsoft Copilot service description lists Edit with Copilot in PowerPoint as requiring a Microsoft 365 Copilot licence; the July release-note workflow starts edit with Copilot. No separate price or meter for this option is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["powerpoint","m365-copilot","licensing","sensitivity-labels"]
 sources:
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
+    kind: "learn"
+  - title: "Microsoft Copilot - Service Descriptions"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
     kind: "learn"
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
@@ -41,7 +44,7 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=555889"
     kind: "roadmap"
 videos: []
-related: ["m365-copilot-reference-an-attached-powerpoint-deck-s-style-when-creating-a-new-pres-555878","m365-copilot-reference-files-saved-in-sharepoint-libraries-and-onedrive-folders-whe-555897","m365-copilot-powerpoint-agent","sensitivity-labels"]
+related: ["m365-copilot-reference-an-attached-powerpoint-deck-s-style-when-creating-a-new-pres-555878","m365-copilot-reference-files-saved-in-sharepoint-libraries-and-onedrive-folders-whe-555897","sensitivity-labels"]
 controls:
   - governs: "Which users hold the Microsoft 365 Copilot add-on licence for Copilot in PowerPoint"
     scope: "user"
@@ -53,10 +56,10 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "Existing route, not a switch for this option. The overview ties the full experience of Copilot in PowerPoint to the add-on licence; whether this option needs it is not yet published. Needs at least License or User Administrator."
+    note: "Existing route, not a switch for this option. The service description says Edit with Copilot in PowerPoint requires a Microsoft 365 Copilot licence. Needs at least License or User Administrator."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-13"
 roadmapModified: "2026-06-03T23:00:57"
 changes:
   - date: "2026-11-24"
@@ -69,19 +72,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-13"
+    note: "Corrected licensing: the Microsoft Copilot service description lists Edit with Copilot in PowerPoint as requiring a Microsoft 365 Copilot licence; removed the unresolved-entitlement statements and two checklist items."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 44
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "c1c47e28358cdb303863f4fb07d540d0"
+  contradicted: 0
+  attempts: 0
+  hash: "b454873ac484274266a2d09a35a0297c"
 ---
 
 ## What's changing
@@ -114,13 +121,12 @@ Microsoft has not stated what happens on arrival, so no source says existing beh
 
 **Change & support**
 - Expect questions from users on Windows and the web, because this item lists Mac only and those platforms are separate roadmap items (555887 and 555892), although the release-note entry lists all three.
-- Expect questions about why some users have the option and others do not, because which Copilot experience covers this option is not yet published.
 
 ## Cost and licensing
 
 Microsoft's Microsoft Copilot overview says users with the Microsoft 365 Copilot add-on licence have access to the full experience of Copilot in Word, Excel, PowerPoint and OneNote. Users without the add-on licence can still use Copilot in Word, Excel, PowerPoint and OneNote, with some features subject to fair use limits. Its Basic list of in-app PowerPoint features reads "Create presentations from prompts or existing content, summarize presentations or edit presentations", and the Premium experience includes everything in Basic.
 
-Which of the two experiences covers Reference file in Agent Mode is not yet published, and the release-note entry names no licence. A price, meter or credit rate for this option is not yet published. The indirect cost is admin time to brief users and review sharing on decks.
+The [Microsoft Copilot service description](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot) lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence. The release-note steps for Reference file start edit with Copilot. A price, meter or credit rate for this option is not yet published. The indirect cost is admin time to brief users and review sharing on decks.
 
 To see or change who holds the add-on licence, use the licence row in the controls table.
 
@@ -133,16 +139,14 @@ The feature is part of Copilot in PowerPoint. The Microsoft Copilot overview des
 ## Governance guidance
 
 ### Before rollout
-- Confirm which Mac users hold the Microsoft 365 Copilot add-on licence in the Microsoft 365 admin center (see the licence row in the controls table), because the overview ties the full Copilot in PowerPoint experience to that licence.
-- Review sharing on decks that users are likely to reference, such as shared templates and board packs, because Microsoft says the capability follows existing file permissions.
+- Confirm which Mac users hold the Microsoft 365 Copilot add-on licence in the Microsoft 365 admin center (see the licence row in the controls table), because the service description lists Edit with Copilot in PowerPoint as requiring a Microsoft 365 Copilot licence.
 - Tell PowerPoint users on Mac how to reach the option: start edit with Copilot, then select Reference file.
 
 ### At rollout
-- Test a Mac user with and without the add-on licence to see whether Reference file appears, since Microsoft has not published which experience covers it.
 - Brief Windows and web users that the release-note entry lists their platforms too, but that each has its own roadmap item.
 
 ### After rollout
-- Collect user reports of new decks that reused content from a more restricted file, and review that file's permissions and sensitivity label.
+- Collect user reports of new decks that reused content from a more restricted file.
 - Watch the Microsoft 365 Copilot release notes and the roadmap item for any setting, default or licence statement for this feature.
 
 ## Governance controls
@@ -152,7 +156,7 @@ The feature is part of Copilot in PowerPoint. The Microsoft Copilot overview des
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot add-on licence for Copilot in PowerPoint</strong><br><small>User</small><br><small class="controls__note">Existing route, not a switch for this option. The overview ties the full experience of Copilot in PowerPoint to the add-on licence; whether this option needs it is not yet published. Needs at least License or User Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot add-on licence for Copilot in PowerPoint</strong><br><small>User</small><br><small class="controls__note">Existing route, not a switch for this option. The service description says Edit with Copilot in PowerPoint requires a Microsoft 365 Copilot licence. Needs at least License or User Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -162,21 +166,11 @@ Microsoft's licence page says you must be at least a License or User Administrat
 
 ## Open questions
 
-- Which Copilot experience (Basic or the Premium add-on) includes referencing a PowerPoint file in Agent Mode? Watch the Microsoft Copilot overview and the release notes.
 - Is the Reference file option on by default for users who already have Copilot in PowerPoint on Mac, or does an administrator have to turn something on? Watch Message center and the release notes.
 - Does an admin setting exist to limit this option for some users without removing Copilot in PowerPoint entirely? Watch the Microsoft 365 Copilot release notes and the Copilot controls documentation.
 
 <!-- rationale
 risk: Low. Microsoft's release note says the capability respects existing file permissions and access controls, so Copilot reads decks the user can already open; the exposure is whatever those decks hold.
-cost: Low. The only cost the sources show is admin time; Microsoft's overview ties Copilot in PowerPoint to its Basic and Premium experiences, and no price or meter for this option is published.
+cost: Low. No separate price or meter for this option is published; it sits within Edit with Copilot, which the service description lists as requiring a Microsoft 365 Copilot licence, so for licensed users the cost is admin time.
 impact: Low. Only Mac users of Copilot in PowerPoint who build decks with Agent Mode see the new Reference file option; Windows and web are separate roadmap items.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.model / licensing: The feature's licensing model is mixed because its Basic versus Premium entitlement is unresolved. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Set licensing.model to included and name Microsoft 365 Copilot (Premium) in licensing.notes: 'Included with Microsoft 365 Copilot (Premium). The Microsoft Copilot service description lists Edit with Copilot in PowerPoint as requiring a Microsoft 365 Copilot licence; the July release-note workflow starts edit with Copilot. No separate price or meter for this option was found.' Add https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot to sources. | Source: https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [contradicted, blocker] licensing.notes; controls[0].note; Cost and licensing; Risk assessment; Governance guidance; Open questions / absence: Microsoft has not published whether Reference file in Agent Mode requires the Premium add-on or is covered by Basic. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the repeated unresolved-entitlement statements with: 'The service description lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence. The release-note steps for Reference file start edit with Copilot.' Cite https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and the July release-note entry. Remove the first Open questions bullet, the Change & support bullet attributing availability differences to unpublished entitlement, and the At rollout bullet asking readers to test Basic versus Premium because entitlement is unpublished. Keep the overview's broader Basic feature list as background, not evidence that this Edit with Copilot workflow has unpublished licensing. | Source: https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The governance checklist asks readers to review sharing permissions and sensitivity labels although the controls table represents only licence assignment. | Found: Review sharing on decks that users are likely to reference ... review that file's permissions and sensitivity label. / The only control in the table is the Copilot licence | Fix: Remove the Before rollout bullet beginning 'Review sharing on decks that users are likely to reference'. Replace the After rollout bullet beginning 'Collect user reports' with 'Collect user reports of new decks that reused content from a more restricted file.' Do not add control rows.
 -->

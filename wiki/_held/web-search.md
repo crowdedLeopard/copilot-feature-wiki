@@ -92,17 +92,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 89
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "1e9c1974fbed3a7a9b71a02beabe1dbf"
 ---
 
@@ -176,8 +178,10 @@ The controls have their own prerequisites. Cloud Policy supports most Microsoft 
 - Does the **Allow web search in Copilot** policy govern web references in other features, such as PowerPoint Agent Mode or Facilitator? Microsoft's policy page names Copilot, Copilot Chat, Researcher, Analyst and Cowork.
 - Will the Microsoft Graph copilotPolicySetting API move beyond preview? It is documented under /beta/ at the time of writing.
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Purview DLP prerequisites / licensing: The controls' Purview DLP licensing prerequisites refer readers to Microsoft 365 service descriptions without stating the tenant E5 requirement for the web-search action. | Found: If you can't select sensitivity labels in a rule or can't save a rule with the **Performing Web Searches** action, verify that your tenant has the required E5 license. | Fix: Replace 'The Purview DLP page for the Copilot location refers to the Microsoft 365 service descriptions for licensing.' with 'The Purview DLP page requires the tenant to have an E5 licence to configure the Sensitive information types condition with the Performing Web Searches action at the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: '(not Chat)' / behaviour: The explanation of document-informed queries excludes Copilot Chat. | Found: Unlike with Microsoft Copilot, users can't invoke organizational content like files, emails, or chats, when prompting in Microsoft Copilot Chat. | Fix: Remove '(not Chat)' so the sentence begins 'In Microsoft Copilot, the query can still be informed by data in a document'. Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources: it says 'Copilot Chat can use organizational content, but you must explicitly provide that content with your prompt' and describes open content in Teams and Outlook. It does not specify how that content informs Chat's web queries. | Source: https://learn.microsoft.com/copilot/plan/manage-public-web-access
+- [supported, minor] What it is: '(not Chat)' / behaviour: The document-informed-query explanation explicitly excludes Copilot Chat. | Found: Unlike with Microsoft Copilot, users can't invoke organizational content like files, emails, or chats, when prompting in Microsoft Copilot Chat. | Fix: Remove '(not Chat)' so the sentence begins 'In Microsoft Copilot, the query can still be informed by data in a document'. Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources: it says 'Copilot Chat can use organizational content, but you must explicitly provide that content with your prompt' and documents open content in Teams and Outlook. It does not specify how that content informs Chat's web queries. | Source: https://learn.microsoft.com/copilot/plan/manage-public-web-access
 -->

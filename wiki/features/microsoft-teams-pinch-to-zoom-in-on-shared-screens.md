@@ -73,15 +73,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -182,8 +184,8 @@ cost: Low. The only cost the sources show is admin time to inform users and supp
 impact: Medium. It is enabled for all meetings by default, but it applies to touchpad use on the Desktop and Mac platforms the roadmap lists and adds to the existing zoom controls.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: platforms; What's changing; Why it matters; Scope; rationale: impact / record: The roadmap lists Desktop and Mac platforms. | Found: "platforms": ["Desktop", "Mac"] | Fix: After the platform statement in Scope, add: "Microsoft Support currently says 'Mac trackpads don't support zoom in meetings,' although the roadmap lists Mac for this rollout." Add https://support.microsoft.com/en-us/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8 to sources. Its 'Zoom in to shared content' section was opened in this run and states that limitation.
+- [supported, minor] front matter: platforms; What's changing; Why it matters; Scope; rationale: impact / record: The roadmap lists Desktop and Mac platforms. | Found: "platforms": ["Desktop", "Mac"] | Fix: After the platform statement in Scope, add: "Microsoft Support currently says 'Mac trackpads don't support zoom in meetings,' although the roadmap lists Mac for this rollout." Add https://support.microsoft.com/en-us/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8 to sources. Its 'Zoom in to shared content' section was read in this run and states that limitation.
 -->

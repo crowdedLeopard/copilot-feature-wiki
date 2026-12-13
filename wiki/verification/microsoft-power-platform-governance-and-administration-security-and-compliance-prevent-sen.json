@@ -3,7 +3,7 @@
   "roadmapId": 576863,
   "title": "Power Platform: Dataverse audit events sent to Purview no longer carry before-and-after values",
   "status": "verified",
-  "date": "2026-12-07",
+  "date": "2026-12-13",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,161 +14,18 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 63,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately describes the removal of field values from Purview-bound events and the need to update affected monitoring. The documented controls, permissions and licensing statements are supported, and the different roadmap and Learn dates are reported explicitly. All eight Learn pages flagged by the pre-check were accessible during this check.",
+  "summary": "The briefing is supported by the roadmap record and current Microsoft documentation. The updated deprecation page still describes the same removal, and the briefing correctly distinguishes its May start from the roadmap's June target.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Dataverse audit events sent to Microsoft Purview no longer include before-and-after field change values.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
-      "quote": "Starting in May 2026, Dataverse will no longer include before-and-after field change values in the audit events that are sent to Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing; Risk assessment",
-      "type": "record",
-      "claim": "The before-and-after values remain in Dataverse audit logs.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "These values remain in Dataverse audit logs, but aren’t sent to Purview activity logging.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Create events with column before-and-after values are captured in Dataverse audit logs.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "In Dataverse audit logs, create and update events—including a column’s before-and-after values—are captured.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Update events with column before-and-after values are captured in Dataverse audit logs.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "In Dataverse audit logs, create and update events—including a column’s before-and-after values—are captured.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes financial information as sensitive customer data the change aims to protect.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Examples of sensitive customer data include financial information, medical and health data, and personally identifiable information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes medical and health data as sensitive customer data the change aims to protect.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Examples of sensitive customer data include financial information, medical and health data, and personally identifiable information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes personally identifiable information as sensitive customer data the change aims to protect.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Examples of sensitive customer data include financial information, medical and health data, and personally identifiable information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: status; What's changing; Why it matters; Scope",
-      "type": "record",
-      "claim": "The roadmap item is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: targetDate; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap target is June CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"June CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: products",
       "type": "record",
       "claim": "The roadmap product is Microsoft Power Platform governance and administration.",
@@ -179,32 +36,98 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: roadmapModified",
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-16T19:09:56.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-16T19:09:56\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap description uses the broader wording that all customer data is removed before events reach Purview.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "To help prevent leaking sensitive customer data from Dataverse audit logs, all customer data is removed before these audit events are sent to Purview activity logging.",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap specifies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap Enabled for line says Enabled by admins/makers/marketers for end users.",
+      "claim": "The roadmap describes preventing leaks of sensitive customer data, including financial, medical, health and personally identifiable information.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Examples of sensitive customer data include financial information, medical and health data, and personally identifiable information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap uses the broader wording that all customer data is removed before the events are sent to Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "all customer data is removed before these audit events are sent to Purview activity logging.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap's Enabled for line says Enabled by admins/makers/marketers for end users.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled for:\n\nEnabled by admins/makers/marketers for end users",
@@ -212,10 +135,43 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "The Learn notice says the removal starts in May 2026, unlike the roadmap target of June CY2026.",
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Create events including field values are captured in Dataverse audit logs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In Dataverse audit logs, create and update events—including a column’s before-and-after values—are captured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Update events including before-and-after field values are captured in Dataverse audit logs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In Dataverse audit logs, create and update events—including a column’s before-and-after values—are captured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The values remain in Dataverse audit logs rather than being sent to Purview activity logging.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "These values remain in Dataverse audit logs, but aren’t sent to Purview activity logging.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale",
+      "type": "behaviour",
+      "claim": "Dataverse omits before-and-after field change values from audit events sent to Purview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
       "quote": "Starting in May 2026, Dataverse will no longer include before-and-after field change values in the audit events that are sent to Microsoft Purview.",
@@ -223,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 15,
       "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Audit events continue to flow to Purview after the field values are removed.",
+      "claim": "Audit events continue flowing to Purview after the field values are removed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
       "quote": "Audit events will continue to flow to Purview; however, the detailed field-level value changes will be excluded.",
@@ -234,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 16,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Purview continues to receive metadata identifying who made changes.",
+      "claim": "Purview continues receiving metadata identifying who made changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
       "quote": "Purview continues receiving audit event metadata (such as who made changes, the date of the changes, and the tables affected), but field-level value changes will no longer be included.",
@@ -245,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 17,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Purview continues to receive metadata identifying the date of changes.",
+      "claim": "Purview continues receiving the date of the changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
       "quote": "Purview continues receiving audit event metadata (such as who made changes, the date of the changes, and the tables affected), but field-level value changes will no longer be included.",
@@ -256,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 18,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Purview continues to receive metadata identifying the tables affected.",
+      "claim": "Purview continues receiving metadata identifying the tables affected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
       "quote": "Purview continues receiving audit event metadata (such as who made changes, the date of the changes, and the tables affected), but field-level value changes will no longer be included.",
@@ -267,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 19,
       "where": "What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "Dataverse continues exposing before-and-after field changes through native audit APIs.",
+      "claim": "Dataverse continues exposing before-and-after field changes through its native audit APIs and tables.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
       "quote": "Dataverse continues to store and expose before-and-after field changes through its native audit APIs and tables.",
@@ -278,87 +234,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Dataverse continues storing and exposing before-and-after field changes through native audit tables.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
-      "quote": "Dataverse continues to store and expose before-and-after field changes through its native audit APIs and tables.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "Existing monitoring, alerting or reporting solutions depending on before-and-after values in Purview stop working when the removal takes effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
-      "quote": "If you have existing monitoring, alerting, or reporting solutions that depend on before-and-after field change values within Purview audit events, those solutions will stop working once this deprecation takes effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Microsoft names anomaly-detection rules comparing old and new values as an affected scenario.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
-      "quote": "Rules that compare old/new values for anomaly detection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "Microsoft names pipelines analysing field-level deltas as an affected scenario.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
-      "quote": "Data pipelines that analyze field-level deltas.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "Microsoft names custom compliance checks running in Purview as an affected scenario.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
-      "quote": "Custom compliance checks running in Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "summary; What's changing; Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "Microsoft asks administrators to update downstream monitoring to retrieve detailed field-level audit information from Dataverse instead of Purview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
-      "quote": "Update your monitoring or downstream workflows to retrieve detailed field-level audit information directly from Dataverse, not from Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Microsoft says no changes are required for solutions using Dataverse audit logs as their source of truth.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
-      "quote": "No changes are required if your solution uses Dataverse audit logs as the source of truth.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The removal is an on-arrival platform change rather than a change administrators must enable.",
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The Learn notice gives Starting in May 2026, distinct from the June roadmap target.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
       "quote": "Starting in May 2026, Dataverse will no longer include before-and-after field change values in the audit events that are sent to Microsoft Purview.",
@@ -366,107 +245,140 @@
       "fix": null
     },
     {
+      "n": 21,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The removal is on by default rather than awaiting administrator activation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
+      "quote": "Starting in May 2026, Dataverse will no longer include before-and-after field change values in the audit events that are sent to Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Monitoring, alerting or reporting solutions depending on before-and-after values in Purview stop working when the change takes effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
+      "quote": "If you have existing monitoring, alerting, or reporting solutions that depend on before-and-after field change values within Purview audit events, those solutions will stop working once this deprecation takes effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft identifies anomaly-detection rules comparing old and new values as affected solutions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
+      "quote": "Rules that compare old/new values for anomaly detection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft identifies pipelines analyzing field-level deltas as affected solutions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
+      "quote": "Data pipelines that analyze field-level deltas.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft identifies custom compliance checks running in Purview as affected solutions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
+      "quote": "Custom compliance checks running in Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft asks administrators to update downstream workflows to retrieve detailed audit information directly from Dataverse instead of Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
+      "quote": "Update your monitoring or downstream workflows to retrieve detailed field-level audit information directly from Dataverse, not from Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft says no changes are required when the solution uses Dataverse audit logs as its source of truth.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
+      "quote": "No changes are required if your solution uses Dataverse audit logs as the source of truth.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft says removing the field values reduces exposure of sensitive business or personal information through downstream systems.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
+      "quote": "Removing detailed field-level values from Purview-bound audit events reduces the risk of exposing sensitive business or personal information through downstream monitoring or analytics systems.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Environment auditing is controlled in Power Platform admin center through Manage > Environments > environment > Settings > Audit and logs > Audit settings > Global Audit Settings > Start Auditing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "Expand Audit and logs and then select Audit settings. ... Select Global Audit Settings to open the Microsoft Dynamics 365 system settings. From there, turn on Start Auditing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "PATCH [Organization URI]/api/data/v9.2/organizations([Organization ID]) updates environment auditing settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
+      "quote": "PATCH [Organization URI]/api/data/v9.2/organizations([Organization ID]) HTTP/1.1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The organization request-body property isauditenabled determines whether auditing is enabled for the environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
+      "quote": "`IsAuditEnabled``isauditenabled` ... Boolean ... Whether auditing is enabled for the environment",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 32,
       "where": "controls[0].note; Scope; Governance controls",
       "type": "role",
-      "claim": "The System Administrator role can change Dataverse audit settings.",
+      "claim": "Changing Dataverse audit settings requires the System Administrator or System Customizer role, or equivalent permissions for the admin UI.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-      "quote": "Anyone can view the configuration, but you must have the System Administrator or System Customizer role to change the settings.",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "You must have a system administrator or system customizer role or equivalent permissions to turn auditing on or off.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "The System Customizer role can change Dataverse audit settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-      "quote": "Anyone can view the configuration, but you must have the System Administrator or System Customizer role to change the settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].note; Risk assessment",
-      "type": "role",
-      "claim": "The Audit Summary view requires the View Audit Summary privilege.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "Users need the View Audit Summary privilege to see the Audit Summary view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].note; Risk assessment",
-      "type": "role",
-      "claim": "The audit detail retrieval messages require prvReadRecordAuditHistory.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-      "quote": "To use these messages, ensure you have the prvReadRecordAuditHistory and prvReadAuditSummary privileges.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].note; Risk assessment",
-      "type": "role",
-      "claim": "The audit detail retrieval messages require prvReadAuditSummary.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-      "quote": "To use these messages, ensure you have the prvReadRecordAuditHistory and prvReadAuditSummary privileges.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment; Open questions",
-      "type": "behaviour",
-      "claim": "Manage Dataverse auditing says columns with auditing turned off send before-and-after values to Purview as an asterisk.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "When you turn off auditing for a column, the before-and-after values are sent as an \"\\*\" to Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment; Open questions",
-      "type": "behaviour",
-      "claim": "The Dataverse activity-log page says column-level secured fields are sent to Purview with an asterisk.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-dataverse-model-driven-apps",
-      "quote": "Column-level secured fields are sent to Purview activity logging with an asterisk (\\*).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment; Scope",
-      "type": "role",
-      "claim": "The Audit Logs role permits viewing Power Platform activity logs in Microsoft Purview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
-      "quote": "To view Power Platform activity logs in Microsoft Purview, users need to be assigned either the Audit Logs or View-Only Audit Logs role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment; Scope",
-      "type": "role",
-      "claim": "The View-Only Audit Logs role permits viewing Power Platform activity logs in Microsoft Purview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
-      "quote": "To view Power Platform activity logs in Microsoft Purview, users need to be assigned either the Audit Logs or View-Only Audit Logs role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].note; Scope; Governance controls",
+      "where": "controls[0].note; Scope; Governance guidance",
       "type": "availability",
       "claim": "Dataverse user access or activity logging is sent to Purview for production environments only.",
       "status": "supported",
@@ -476,142 +388,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Dataverse audit logs consume log storage capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "Dataverse stores audit logs and they consume log storage capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The option to turn on audit logging is only visible when minimum Office licensing requirements are met.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
-      "quote": "The option to turn on audit logging is only visible when the minimum Office licensing requirements are met.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The included licensing model reflects Microsoft Purview Audit (Standard) being part of named existing Microsoft 365 and Office 365 plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E3/A3/A1/G3/F3/F1 | Office 365 E3/E1/A3/A1/G3/G1/F3 | Microsoft 365 Business Basic/Standard/Premium |\n| Audit (Standard) | Included | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing; front matter: licensing.notes",
-      "type": "licensing",
-      "claim": "The service description lists Audit (Standard) as included in Microsoft 365 E3/A3/A1/G3/F3/F1.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E3/A3/A1/G3/F3/F1 | Office 365 E3/E1/A3/A1/G3/G1/F3 | Microsoft 365 Business Basic/Standard/Premium |\n| Audit (Standard) | Included | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing; front matter: licensing.notes",
-      "type": "licensing",
-      "claim": "The service description lists Audit (Standard) as included in Office 365 E3/E1/A3/A1/G3/G1/F3.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E3/A3/A1/G3/F3/F1 | Office 365 E3/E1/A3/A1/G3/G1/F3 | Microsoft 365 Business Basic/Standard/Premium |\n| Audit (Standard) | Included | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description lists Audit (Standard) as included in Microsoft 365 Business Basic/Standard/Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E3/A3/A1/G3/F3/F1 | Office 365 E3/E1/A3/A1/G3/G1/F3 | Microsoft 365 Business Basic/Standard/Premium |\n| Audit (Standard) | Included | Included | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to this removal in the roadmap, feature notice or Purview service description.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse Purview before-and-after licensing pricing; read roadmap 576863, the removal notice and Purview service description; searched the description for Dataverse, removal and before-and-after. Results describe general service licensing, not a licence for this removal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to this removal in the roadmap, feature notice or Purview service description.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse removal field change values disable meter; Dataverse Purview before-and-after licensing pricing. Read roadmap 576863, removal notice and Purview service description; no removal-specific meter found, distinct from Dataverse storage and other Purview services.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The Learn removal notice describes no opt-in or opt-out.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse Purview before-and-after opt-out restore; Dataverse before-and-after Purview license opt. Read the removal notice in full and activity-logging overview; the notice describes removal and downstream remediation, not opt-in or opt-out.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Learn removal notice names no step that restores the removed field values to Purview.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse Purview before-and-after opt-out restore; Dataverse removal field change values disable meter. Read the removal notice and activity-logging overview; the notice directs retrieval from Dataverse and provides no restoration step.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[0].ui; Governance controls; Governance guidance",
-      "type": "admin-path",
-      "claim": "The environment auditing control is at Power Platform admin center > Manage > Environments > environment > Settings > Audit and logs > Audit settings > Global Audit Settings > Start Auditing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "Select Manage in the navigation pane. In the Manage pane, select Environments, and then select an environment. Select Settings. Expand Audit and logs and then select Audit settings. Select Global Audit Settings ... From there, turn on Start Auditing",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].api; controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "PATCH [Organization URI]/api/data/v9.2/organizations([Organization ID]) can enable or disable environment auditing through the isauditenabled request-body property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-      "quote": "isauditenabled ... Boolean ... Whether auditing is enabled for the environment\nChange the column values in the organization table to change how auditing works for the environment.\nPATCH [Organization URI]/api/data/v9.2/organizations([Organization ID]) HTTP/1.1",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
+      "n": 34,
       "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The Audit Summary view is reachable from the model-driven app through Settings > Advanced Settings > System > Auditing > Audit Summary view.",
+      "claim": "The model-driven app route to Audit Summary is Settings > Advanced Settings > System > Auditing > Audit Summary view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "From the app, select the Settings icon on the banner, select Advanced Settings, and then select System > Auditing > Audit Summary view.",
@@ -619,114 +399,301 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].api; controls[1].note; Governance controls; Governance guidance",
+      "n": 35,
+      "where": "controls[1].api; Governance controls; Governance guidance",
       "type": "command",
-      "claim": "GET [Organization URI]/api/data/v9.2/audits(<audit id>)/Microsoft.Dynamics.CRM.RetrieveAuditDetails reads audit details rather than sending field values to Purview.",
+      "claim": "GET [Organization URI]/api/data/v9.2/audits(<audit id>)/Microsoft.Dynamics.CRM.RetrieveAuditDetails retrieves audit details including old and new values.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-      "quote": "Use this message to retrieve the audit details for a single audit record.\nGET [Organization URI]/api/data/v9.2/audits(12869c65-d7d3-ec11-b656-281878f0eba9)/Microsoft.Dynamics.CRM.RetrieveAuditDetails",
+      "quote": "GET [Organization URI]/api/data/v9.2/audits(12869c65-d7d3-ec11-b656-281878f0eba9)/Microsoft.Dynamics.CRM.RetrieveAuditDetails",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "role",
+      "claim": "Viewing Audit Summary requires the View Audit Summary privilege.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "Users need the View Audit Summary privilege to see the Audit Summary view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "role",
+      "claim": "The audit change-history messages require prvReadRecordAuditHistory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
+      "quote": "To use these messages, ensure you have the prvReadRecordAuditHistory and prvReadAuditSummary privileges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "role",
+      "claim": "The audit change-history messages also require prvReadAuditSummary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
+      "quote": "To use these messages, ensure you have the prvReadRecordAuditHistory and prvReadAuditSummary privileges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].scope; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Audit Summary view exposes Dataverse audit logs within a single environment, including field-change history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "You can view audit logs in the Audit History tab for a single record and in the Audit Summary view for all audited operations in a single environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Audit History in a model-driven app can answer what a field's previous value was.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "Audit History helps users understand the update history of a single record. It answers questions such as ... \"Who changed a particular field and what was the previous value?\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "The Manage Dataverse auditing page says turning auditing off for a column sends its before-and-after values to Purview as an asterisk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "When you turn off auditing for a column, the before-and-after values are sent as an \"\\*\" to Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "The Dataverse activity logs page says column-level secured fields are sent to Purview activity logging with an asterisk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-dataverse-model-driven-apps",
+      "quote": "Column-level secured fields are sent to Purview activity logging with an asterisk (\\*).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "The Audit Logs role permits viewing Power Platform activity logs in Purview, separately from Dataverse privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
+      "quote": "To view Power Platform activity logs in Microsoft Purview, users need to be assigned either the Audit Logs or View-Only Audit Logs role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "The View-Only Audit Logs role is the other documented role for viewing Power Platform activity logs in Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
+      "quote": "To view Power Platform activity logs in Microsoft Purview, users need to be assigned either the Audit Logs or View-Only Audit Logs role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The included licensing model refers to Purview Audit (Standard), which is included in listed plans including Microsoft 365 E3 and Office 365 E3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E3/A3/A1/G3/F3/F1 | Office 365 E3/E1/A3/A1/G3/G1/F3 | Microsoft 365 Business Basic/Standard/Premium |\n| --- | --- | --- | --- |\n| Audit (Standard) | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description includes Audit (Standard) in Microsoft 365 E3/A3/A1/G3/F3/F1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E3/A3/A1/G3/F3/F1 | Office 365 E3/E1/A3/A1/G3/G1/F3 | Microsoft 365 Business Basic/Standard/Premium |\n| --- | --- | --- | --- |\n| Audit (Standard) | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description includes Audit (Standard) in Office 365 E3/E1/A3/A1/G3/G1/F3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E3/A3/A1/G3/F3/F1 | Office 365 E3/E1/A3/A1/G3/G1/F3 | Microsoft 365 Business Basic/Standard/Premium |\n| --- | --- | --- | --- |\n| Audit (Standard) | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description includes Audit (Standard) in Microsoft 365 Business Basic, Standard and Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E3/A3/A1/G3/F3/F1 | Office 365 E3/E1/A3/A1/G3/G1/F3 | Microsoft 365 Business Basic/Standard/Premium |\n| --- | --- | --- | --- |\n| Audit (Standard) | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to removing the before-and-after values.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse Purview \"before-and-after\" \"license\" \"removal\". Read the removal notice, roadmap record and Purview service description; none specifies a licence for this removal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to this removal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse Purview \"before-and-after\" \"license\" \"removal\"; searched the Purview service description for meter, removal and field change. Read the removal notice and roadmap; no removal-specific meter is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The audit logging option is visible only when minimum Office licensing requirements are met.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
+      "quote": "The option to turn on audit logging is only visible when the minimum Office licensing requirements are met.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Dataverse stores audit logs and they consume log storage capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "Dataverse stores audit logs and they consume log storage capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: Enable SAS Logging in Purview",
+      "type": "admin-path",
+      "claim": "Enable SAS Logging in Purview is under Power Platform admin center > Manage > Environments > environment > Settings > Product > Privacy and Security > Storage Shared Access Signature (SAS) Security Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
+      "quote": "Expand the Product list and select Privacy and Security. ... In the Storage Shared Access Signature (SAS) Security Settings section, toggle the Enable SAS Logging in Purview setting to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: Enable SAS Logging in Purview",
+      "type": "applicability",
+      "claim": "Enable SAS Logging in Purview gives Purview access to an environment's activity logs rather than restoring removed values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
+      "quote": "turn on the Enable SAS Logging in Purview setting for each Power Platform production environment so Microsoft Purview auditing solutions can access the environment's activity logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: Enable SAS Logging in Purview",
+      "type": "applicability",
+      "claim": "Enable SAS Logging in Purview is configured separately for each production environment to be monitored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
+      "quote": "turn on the Enable SAS Logging in Purview setting in the Power Platform admin center for each Power Platform production environment where you want to view audit logs in Microsoft Purview.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "Enable SAS Logging in Purview is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Privacy and Security > Storage Shared Access Signature (SAS) Security Settings > Enable SAS Logging in Purview.",
+      "where": "Scope; What's changing",
+      "type": "absence",
+      "claim": "The Learn removal notice describes no opt-in or opt-out switch for the removal.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
-      "quote": "Expand the Product list and select Privacy and Security. In the Storage Shared Access Signature (SAS) Security Settings section, toggle the Enable SAS Logging in Purview setting to On.",
+      "source": null,
+      "quote": "Searched: Dataverse Purview \"before-and-after\" \"opt\" \"enable\". Read the complete removal notice and auditing configuration references; no opt-in or opt-out for this removal is described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Enable SAS Logging in Purview gives Purview access to a production environment's activity logs.",
+      "where": "controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "The existing auditing and retrieval controls do not provide a documented step to restore removed field values to Purview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
-      "quote": "A Power Platform system admin or customizer needs to configure auditing in the Power Platform admin center and then turn on the Enable SAS Logging in Purview setting for each Power Platform production environment so Microsoft Purview auditing solutions can access the environment's activity logs.",
+      "source": null,
+      "quote": "Searched: Dataverse Purview \"before-and-after\" \"opt\" \"enable\". Read the removal notice, Configure auditing and Retrieve the history of audited data changes; none documents restoring the values to Purview.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "controls[1].governs; Risk assessment; Governance controls",
+      "where": "Open questions: Fields property",
       "type": "behaviour",
-      "claim": "Existing Dataverse Audit Summary logs allow authorised users to investigate previous field values within an environment.",
+      "claim": "The published Purview customer engagement apps schema still describes Fields as carrying created or updated values.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "You can view audit logs in the Audit History tab for a single record and in the Audit Summary view for all audited operations in a single environment.\nWhat was the previous field value before the update?",
+      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-dataverse-model-driven-apps",
+      "quote": "| `Fields` | Edm.String | No | JSON of Key Value pair reflecting the values that were created or updated |",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Risk assessment",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Dataverse Audit History allows investigation of a record's previous field values.",
+      "claim": "The notice describes removing fields from emitted events, not a new action on records or users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "Audit History helps users understand the update history of a single record. It answers questions such as \"When was this record created and by whom?\", \"Who changed a particular field and what was the previous value?\", or \"Who shared the record with another user?\"",
+      "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
+      "quote": "Audit events will continue to flow to Purview; however, the detailed field-level value changes will be excluded.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Open questions",
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The activity-log schema still describes Fields as holding created or updated values, which the briefing flags as an open question.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-dataverse-model-driven-apps",
-      "quote": "| Fields | Edm.String | No | JSON of Key Value pair reflecting the values that were created or updated |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Why it matters; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "Microsoft says removing field-level values reduces the risk of exposing sensitive business or personal information through downstream systems.",
+      "claim": "The removal preserves the who, when and affected-table metadata needed by searches limited to that information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
-      "quote": "Removing detailed field-level values from Purview-bound audit events reduces the risk of exposing sensitive business or personal information through downstream monitoring or analytics systems.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The removal notice describes no new action on records or users.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse removal field change values disable meter; Dataverse Purview before-and-after opt-out restore. Read the removal notice in full: it describes excluding field values from events and updating downstream workflows, not a new action on records or users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Equivalent permissions can also authorise turning Dataverse auditing on or off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "You must have a system administrator or system customizer role or equivalent permissions to turn auditing on or off.",
+      "quote": "Purview continues receiving audit event metadata (such as who made changes, the date of the changes, and the tables affected), but field-level value changes will no longer be included.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T10:29:51.172Z",
+    "at": "2026-12-13T23:07:07.001Z",
     "summary": {
       "links": 9,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -737,43 +704,43 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/important-changes-coming#removal-of-before-and-after-field-change-values-in-audit-events-sent-to-microsoft-purview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-dataverse-model-driven-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/admin-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -782,7 +749,7 @@
         "side": "ui",
         "governs": "Whether Dataverse auditing is on for an environment",
         "docs": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -792,31 +759,23 @@
           "Global Audit Settings",
           "Start Auditing"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Audit and logs",
-          "Audit settings",
-          "Global Audit Settings",
-          "Start Auditing"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether Dataverse auditing is on for an environment",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-        "reachable": false,
+        "reachable": true,
         "token": "PATCH [Organization",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Where before-and-after field values can still be read: Dataverse audit data",
         "docs": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Advanced Settings",
@@ -824,22 +783,16 @@
           "Auditing",
           "Audit Summary view"
         ],
-        "missing": [
-          "Settings",
-          "Advanced Settings",
-          "System",
-          "Auditing",
-          "Audit Summary view"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Where before-and-after field values can still be read: Dataverse audit data",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-        "reachable": false,
+        "reachable": true,
         "token": "GET [Organization",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -877,6 +830,12 @@
     },
     {
       "date": "2026-11-24",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

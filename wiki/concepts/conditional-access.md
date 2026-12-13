@@ -5,7 +5,7 @@ slug: "conditional-access"
 summary: "Conditional Access is the Microsoft Entra policy engine that decides, after first-factor sign-in, whether to block access or require MFA, a compliant device or another control. Needs Microsoft Entra ID P1."
 created: "2026-11-24"
 updated: "2026-12-13"
-version: 4
+version: 5
 tags: ["conditional-access","entra-id","identity","authentication","device-compliance","account-recovery"]
 covers: []
 sources:
@@ -136,18 +136,22 @@ changes:
     note: "Rewritten to the concept standard: adds Microsoft-managed policies, Entra Suite and E7 licensing, the Account onboarding and recovery global exclusion control, and a v1.0 Graph call for authentication contexts."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 116 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-13"
+    note: "Corrected: authentication contexts are no longer described as doing nothing until a policy references them; managed-policy timing now notes some can be enabled sooner; policy impact marked as preview."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 141 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 116
-  confirmed: 115
+  claims: 141
+  confirmed: 141
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "33cbac07c33ba1dc270119a1a65134bc"
+  contradicted: 0
+  attempts: 0
+  hash: "809ca7dbece57b25f509f03a7e6e6976"
 ---
 
 ## What it is
@@ -174,7 +178,7 @@ Three behaviours decide most outcomes:
 
 Conditional Access is where an identity rule becomes an enforced one: who must use MFA, which apps need a compliant device, which locations are blocked. Policies can target All resources, user actions and agents, so a policy written for one purpose can change what a newly released feature asks of users; briefings such as [Conditional Access for selected Teams meetings](/features/microsoft-teams-granular-conditional-access-for-teams-meetings/) show this at work.
 
-It is also where mistakes are costly. A badly scoped block policy can lock out administrators. Conditional Access applies to the resources a client requests, so an app can meet a policy written for Exchange or SharePoint; the Coverage tab shows which apps had policy coverage in the past seven days. Microsoft-managed policies are switched on by Microsoft no less than 30 days after they arrive if left in Report-only, so they change sign-in behaviour unless an administrator turns them off.
+It is also where mistakes are costly. A badly scoped block policy can lock out administrators. Conditional Access applies to the resources a client requests, so an app can meet a policy written for Exchange or SharePoint; the Coverage tab shows which apps had policy coverage in the past seven days. Microsoft normally enables managed policies left in Report-only no less than 30 days after introduction, but some policies can be enabled sooner, as stated in tenant notifications and policy details. Managed policies therefore change sign-in behaviour unless an administrator turns them off.
 
 ## Cost and licensing
 
@@ -194,7 +198,7 @@ When the licences expire, policies are not automatically disabled or deleted; th
 - **Client apps are all included unless configured.** New policies apply to all client app types even when the client apps condition is not set.
 - **App enforced restrictions are narrow.** The session control works only with Exchange Online and SharePoint Online.
 - **All resources reaches account recovery.** Policies targeting All resources also apply to onboarding and account recovery unless the global exclusion (preview) is enabled, and may demand credentials users cannot yet supply. See [Conditional Access for Entra ID account recovery](/features/microsoft-entra-conditional-access-support-for-entra-id-account-recovery/).
-- **Microsoft-managed policies switch on.** Left in Report-only, they are enabled no less than 30 days after introduction, sometimes sooner.
+- **Microsoft-managed policies switch on.** Microsoft normally enables managed policies left in Report-only no less than 30 days after introduction, but some policies can be enabled sooner, as stated in tenant notifications and policy details.
 - **Policy ceiling.** A tenant can hold at most 240 policies, counting report-only, on and off.
 
 ## Governance controls
@@ -212,9 +216,9 @@ When the licences expire, policies are not automatically disabled or deleted; th
 </tbody>
 </table>
 
-**Roles.** Admins with at least Security Reader can view Conditional Access and policy impact. Creating policies needs at least Conditional Access Administrator; the Graph create call supports Security Administrator or Conditional Access Administrator. Custom authentication strengths are created as at least Security Administrator in the admin centre. The settings call needs the Policy.ReadWrite.ConditionalAccess permission.
+**Roles.** Admins with at least Security Reader can view Conditional Access and policy impact (preview). Creating policies needs at least Conditional Access Administrator; the Graph create call supports Security Administrator or Conditional Access Administrator. Custom authentication strengths are created as at least Security Administrator in the admin centre. The settings call needs the Policy.ReadWrite.ConditionalAccess permission.
 
-**How the controls interact.** The policy state decides whether anything in a policy is enforced. Authentication strengths and authentication contexts do nothing until a policy references them, and a context unpublished from apps is unavailable to downstream resources. Authentication context works with users or workload identities, but not in the same policy. The global exclusion removes only the onboarding and recovery user action from All resources policies; policies that target the user action still apply. Microsoft-managed policies are opted out by setting their state to Off.
+**How the controls interact.** The policy state decides whether anything in a policy is enforced. Authentication strengths do nothing until a policy references them, and a context unpublished from apps is unavailable to downstream resources. Authentication context works with users or workload identities, but not in the same policy. The global exclusion removes only the onboarding and recovery user action from All resources policies; policies that target the user action still apply. Microsoft-managed policies are opted out by setting their state to Off.
 
 **Watching it.** Report-only and enforced results appear in the Conditional Access and Report-only tabs of sign-in log details, at Entra ID > Monitoring & health > Sign-in logs. The Conditional Access Insights and Reporting workbook needs Microsoft Entra ID P1 and a Log Analytics workspace receiving sign-in logs. For guests and agents, see [Guest access](/concepts/guest-access/) and [Agent identity](/concepts/agent-identity/).
 
@@ -232,12 +236,9 @@ When the licences expire, policies are not automatically disabled or deleted; th
 - Which apps consume authentication contexts for their own actions, and does each document how? Microsoft names SharePoint, line-of-business apps, apps protected by Defender for Cloud Apps and PIM as examples.
 - When do agent targeting, the Account onboarding and recovery exclusion and its Settings API reach general availability? Microsoft marks them as preview and gives no date.
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: How the controls interact / behaviour: Authentication contexts do nothing until a policy references them. | Found: if there are no Conditional Access policies in the tenant that target authentication context configured in PIM settings, during PIM role activation, the multifactor authentication feature in Microsoft Entra ID is required | Fix: Remove 'and authentication contexts' from 'Authentication strengths and authentication contexts do nothing until a policy references them'. Do not describe an unreferenced context as inert: the cited PIM documentation specifies backup MFA when no policy targets the configured context, and https://learn.microsoft.com/entra/identity-platform/developer-guide-conditional-access-authentication-context says an explicitly requested context claim may still be issued without an assigned policy. | Source: https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risks and limits: Microsoft-managed policies switch on / date: Managed policies left in Report-only are enabled no less than 30 days after introduction, sometimes sooner. | Found: Microsoft enables these policies no less than 30 days after they're introduced in your tenant if they're left in the Report-only state. In some cases, policies might be enabled faster than 30 days. | Fix: Replace the timing wording in both sections with: 'Microsoft normally enables managed policies left in Report-only no less than 30 days after introduction, but some policies can be enabled sooner, as stated in tenant notifications and policy details.' The source states both the normal timing and this exception. | Source: https://learn.microsoft.com/entra/identity/conditional-access/managed-policies
-- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/identity/conditionalAccess/policies creates a policy with its targeting and grant controls. | Found: POST https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies Content-type: application/json | Fix: Append to controls[0].note and the rendered row note: 'The request body sets conditions for targeting and grantControls for grant or block requirements.' Both properties appear in the cited v1.0 create example and conditionalAccessPolicy reference; leave the call unchanged. | Source: https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0
-- [supported, minor] Governance controls: Roles / role: Admins with at least Security Reader can view policy impact. | Found: The policy impact view of Conditional Access lets admins with at least the Security Reader role see a snapshot of the potential or existing impacts of policies on interactive sign-ins in your organization. | Fix: Change 'view Conditional Access and policy impact' to 'view Conditional Access and policy impact (preview)'. The cited page lists Policy impact (preview) under Reviewing results. | Source: https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-report-only
+- [supported, minor] controls[0].api / command: POST /v1.0/identity/conditionalAccess/policies creates a policy with its targeting and grant controls. | Found: POST https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies Content-type: application/json | Fix: Append 'The request body sets conditions and grantControls.' to controls[0].note and the corresponding rendered table note; the cited create reference documents both properties. | Source: https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0
+- [supported, minor] Why it matters: selected Teams meetings example / applicability: Conditional Access can protect selected Teams meetings. | Found: Granular Conditional Access for Teams meetings lets administrators apply Microsoft Entra Conditional Access policies to specific meetings, so that participants must satisfy an additional verification requirement before they can join. | Fix: Add https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings to sources; it supports the selected Teams meetings example, which currently links only to another wiki page. | Source: https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings
 -->

@@ -94,18 +94,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 86
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "7efbe037a21a6d36a67b2d4690917d3a"
 ---
 
@@ -219,9 +221,13 @@ cost: Variable. Microsoft's notice MC1560920 says each video and each refinement
 impact: Low. Per Microsoft's notice, users covered by a spending policy that includes the feature can create videos; Learn says Auto-apply new services can cover newly supported services automatically, so check which users your policies already reach.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The Anthropic path ends at Choose who can access Anthropic models for Copilot and generative AI experiences. | Found: Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Replace controls[1].ui.path and its rendered route with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. The current fetched page uses this label; search excerpts still contain the older label. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [contradicted, blocker] Risk assessment: Data exposure / behaviour: Claude models deployed in Microsoft offerings such as Microsoft Copilot are currently excluded from the EU Data Boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment. | Fix: Replace the blanket exclusion with: 'As of December 9, 2026, Learn says eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 with processing within the EU Data Boundary; other Claude models are not yet covered. For all processing to remain within the boundary, Learn says to select Models hosted within the EU and disable flex routing. The notice requires Anthropic models for video creation but does not identify which model it uses.' Keep the citation to https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: The notice directs users to Clipchamp Video Hub, Create video in the left menu, prompt, preview and refine, then Export. | Found: Open Clipchamp Video Hub - [CompanyName].sharepoint.com/_layouts/15/videohub.aspx?vhnav=video-agent-home- Go to Create video in the left menu | Fix: Add to What's changing: 'The support article linked from Learn's billing overview describes Clipchamp Home, further editing in the Clipchamp editor, conversion only from PowerPoint, and no support for protected PowerPoint labels; this briefing reports the Video Hub preview experience and limits from MC1560920.' Add https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot to sources. Its text says 'AI video creation has moved from Copilot Create Hub and the Clipchamp video editor to Clipchamp Home', 'The video editor opens in a new browser tab', 'Conversion from other document types isn't supported', and 'PowerPoint files with protected sensitivity labels aren't supported.'
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft 365 admin center spending-policy route reaches Set limits and alerts through Copilot, Cost Management, Configuration, Add spending policy and Identity scope. | Found: go to Copilot > Cost Management. ... Configuration ... + Add spending policy ... Define the policy scope ... choose Identity as the scope ... Select agents and services ... Set limits and alerts | Fix: Set controls[0].ui.path and its rendered route to 'Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Select agents and services > Set limits and alerts > Limited monthly budget'. Add to its note: 'On Set limits and alerts, select monthly budget limits for users to set the optional per-user limit.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The spending-policy path reaches Set limits and alerts through Copilot, Cost Management, Configuration, Add spending policy and Identity scope. | Found: In the Microsoft 365 admin center, go to Copilot > Cost Management. ... Configuration ... + Add spending policy ... Define the policy scope ... Identity ... Select agents and services ... Set limits and alerts | Fix: Set controls[0].ui.path and the rendered route to 'Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Select agents and services > Set limits and alerts > Limited monthly budget'. Add to its note: 'On Set limits and alerts, select monthly budget limits for users to set the optional per-user limit.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] What's changing; Scope / record: The notice directs users to Video Hub, Create video in the left menu, then prompt, preview, refine and Export. | Found: Open Clipchamp Video Hub - [CompanyName].sharepoint.com/_layouts/15/videohub.aspx?vhnav=video-agent-home- Go to Create video in the left menu | Fix: Add to What's changing: 'The support article linked from Learn's billing overview describes Clipchamp Home, further editing in the Clipchamp editor, conversion only from PowerPoint, and no support for protected PowerPoint labels; this briefing reports the Video Hub preview experience and limits from MC1560920.' Add https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot to sources. The support page says 'The video editor opens in a new browser tab', 'Conversion from other document types isn't supported', and 'PowerPoint files with protected sensitivity labels aren't supported.'
+- [supported, minor] Risk assessment: Data exposure / default: Learn says Anthropic models are disabled by default for customers within the EU Data Boundary and in the UK. | Found: the default is set to No users. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK). | Fix: Remove 'and that customers within the EU Data Boundary and in the UK have them disabled by default.' An older indexed excerpt supports the regional default, but the current fetched article replaces that section with model-specific EU processing options and no longer states that blanket regional default. Keep the separately supported statement that most commercial customers have Claude models on by default. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-regions-and-exclusions
 -->

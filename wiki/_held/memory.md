@@ -69,17 +69,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-13"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 74
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "0e9dab4e69cbf3a74eb80da6b96603df"
 ---
 
@@ -155,10 +157,12 @@ Microsoft documents an Enhanced personalization control for Copilot memory and a
 - Does Purview retention apply to memory? Learn says not.
 - Which controls will cover memory used through the Work IQ MCP path for agents? See [/features/work-iq-memory-capabilities-expand-to-agents/](/features/work-iq-memory-capabilities-expand-to-agents/).
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: Work IQ MCP memory controls / absence: Which controls govern memory used through Work IQ MCP for agents remains an open question. | Found: | Purpose | Govern consent to generate memory | Govern agent access to memory and other resources | | Controls | Data processing required for memory generation | Access through Work IQ MCP | | Fix: Replace the final Open questions bullet with: 'Enhanced personalization governs consent to generate memory, while Work IQ MCP policies govern agent access to memory and other resources.' Cite https://learn.microsoft.com/graph/control-enhanced-personalization-privacy . Do not conflate Work IQ memory access with Copilot Studio's separate agent-level Memory toggle. | Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api / command: POST /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData deletes memory items returned by an eDiscovery search. | Found: run the following POST request to delete the items returned by the search that you created in Step 2. Use the value https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData | Fix: Keep the call unchanged. Add to controls[2].note and the rendered row: 'The request body sets purgeAreas to mailboxes; purgeType selects recoverable or permanentlyDelete.' These properties and values are documented at https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0 . | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
-- [supported, minor] controls[2].note; Risks and limits: Deletion through eDiscovery / behaviour: The cited AI-data deletion workflow removes up to 10 items per mailbox at a time. | Found: You can remove up to 10 items per mailbox at one time. | Fix: Keep the cited workflow's 10-item limit, but add to the row note and deletion-risk bullet: 'Microsoft's Graph purgeData reference instead states a maximum of 100 items per location; confirm which limit applies before deletion.' Cite https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0 . | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
+- [supported, minor] controls[2].api; Governance controls / command: POST /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData deletes memory items returned by the eDiscovery search. | Found: run the following POST request to delete the items returned by the search that you created in Step 2. Use the value `https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData` | Fix: Keep the call unchanged. Add to controls[2].note and the rendered row: 'The request body sets purgeAreas to mailboxes; purgeType selects recoverable or permanentlyDelete.' These properties and values are documented at https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0 . | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
+- [supported, minor] controls[2].note; Risks and limits: Deletion through eDiscovery / behaviour: The cited AI-data deletion workflow removes up to 10 items per mailbox at a time. | Found: You can remove up to 10 items per mailbox at one time. | Fix: Keep the cited workflow's limit, but add to controls[2].note, the rendered row and the deletion-risk bullet: 'Microsoft's Graph purgeData reference instead states a maximum of 100 items per location; confirm which limit applies before deletion.' Cite https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0 . | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
 - [supported, minor] What it is: Copilot Studio agent memory / behaviour: An agent can save a memory on request. | Found: On request: A user can say, "Remember that I manage the Main Street store." The agent still evaluates whether the information is worth retaining, so a request doesn't guarantee a save. | Fix: Add the supporting pages missing from sources as one grouped citation correction: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-what-agents-remember ; https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-get?view=graph-rest-beta ; https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0 . | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-what-agents-remember
 -->

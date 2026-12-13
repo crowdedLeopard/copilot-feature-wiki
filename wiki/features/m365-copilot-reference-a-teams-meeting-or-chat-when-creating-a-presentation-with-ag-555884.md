@@ -4,7 +4,7 @@ slug: "m365-copilot-reference-a-teams-meeting-or-chat-when-creating-a-presentati
 roadmapId: 555884
 topic: "m365-copilot"
 products: ["PowerPoint","Microsoft Copilot (Microsoft 365)"]
-summary: "Agent Mode in PowerPoint on desktop can build a deck from a Teams meeting or chat named in the prompt. Launched; no admin setting or feature-specific licence is documented, so review fit and permissions."
+summary: "Agent Mode in PowerPoint on desktop can build a deck from a Teams meeting or chat named in the prompt. Launched; no admin setting for it is documented, so review fit, licensing and permissions."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -18,12 +18,15 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "The Microsoft 365 Copilot add-on licence provides the full Copilot experience in PowerPoint. Microsoft also documents an in-app experience without that add-on; the release-notes entry does not specify which experience includes Teams meeting or chat references."
+  notes: "Microsoft's service description lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature that requires a Microsoft 365 Copilot licence. The release-notes entry for this feature names no separate licence for Teams references."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["powerpoint","m365-copilot","teams","copilot"]
 sources:
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
+    kind: "learn"
+  - title: "Microsoft Copilot - Service Descriptions"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
     kind: "learn"
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
@@ -53,7 +56,7 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=555884"
     kind: "roadmap"
 videos: []
-related: ["m365-copilot-reference-a-teams-meeting-or-chat-when-creating-a-presentation-with-agent-mod","m365-copilot-powerpoint-agent","m365-copilot-reference-webpages-when-creating-a-presentation-with-agent-mode-in-pow-555896"]
+related: ["m365-copilot-reference-a-teams-meeting-or-chat-when-creating-a-presentation-with-agent-mod","m365-copilot-reference-webpages-when-creating-a-presentation-with-agent-mode-in-pow-555896"]
 controls:
   - governs: "Which users hold the Microsoft 365 Copilot add-on licence for the full experience of Copilot in PowerPoint"
     scope: "user"
@@ -73,7 +76,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-13"
 roadmapModified: "2026-06-02T23:00:40"
 changes:
   - date: "2026-11-24"
@@ -90,19 +93,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-13"
+    note: "Corrected licensing: Microsoft's service description lists Edit with Copilot in PowerPoint as requiring a Microsoft 365 Copilot licence; removed the licensing open question and an unsupported checklist step on deck protection."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-13"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 51
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "8291137b60c7b02b88453cb44fc80437"
+  contradicted: 0
+  attempts: 0
+  hash: "2fe8b5cfe80d181ff7c6109bbfd10117"
 ---
 
 ## What's changing
@@ -142,7 +149,7 @@ Users choose whether to reference a Teams meeting or chat when creating a presen
 
 The Microsoft Copilot overview says users with the Microsoft 365 Copilot add-on licence have access to the full experience of Copilot in Word, Excel, PowerPoint and OneNote, and that users without it can still use Copilot in those apps, with some features subject to fair use limits. The requirements page adds that chat experiences in Word, Excel and PowerPoint vary depending on the user's licence and tenant configuration.
 
-Neither the release notes nor those two pages state which licence this feature needs, and a licence or meter specific to this feature is not yet published. Admin time to assign licences and brief users is the only cost the sources show.
+Microsoft's service description lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Microsoft 365 Copilot (Premium) feature, and states that a Microsoft 365 Copilot licence is required to access it. Microsoft's release notes give Agent Mode as the former name of Edit with Copilot in Excel. The release-notes entry for this feature does not name a separate licence for Teams references, and a meter specific to this feature is not yet published. Beyond that licence, admin time to assign licences and brief users is the only cost the sources show.
 
 ## Scope
 
@@ -157,7 +164,7 @@ The release notes describe the user starting Copilot in PowerPoint and entering 
 - Review how your organisation handles Teams meeting and chat content that should not appear in decks, and decide whether users need guidance.
 
 ### At rollout
-- Test the feature with a pilot user: reference a meeting and a chat in a prompt, then confirm what content appears in the slides and check the generated deck's protection.
+- Test the feature with a pilot user: reference a meeting and a chat in a prompt, then confirm what content appears in the slides.
 - Tell desktop users how to reference a Teams meeting or chat and remind them that the generated deck needs the same review as any other.
 
 ### After rollout
@@ -178,25 +185,16 @@ The release notes describe the user starting Copilot in PowerPoint and entering 
 
 No admin setting that switches this feature on or off separately is documented at the time of writing (November 2026). The licence row governs access to the full Copilot experience, not this feature alone. Connected-experience privacy controls can also disable Copilot in desktop PowerPoint more broadly. Removing a licence affects the whole Copilot experience in PowerPoint, not only this feature.
 
-The licence row needs at least the License Administrator or User Administrator role, as the Learn page states. Whether a licence is required for this feature specifically is not stated.
+The licence row needs at least the License Administrator or User Administrator role, as the Learn page states. Microsoft's service description lists Edit with Copilot in PowerPoint as requiring a Microsoft 365 Copilot licence.
 
 ## Open questions
 
 - How does Teams retention apply to meeting or chat content reused in a generated deck? Watch the Microsoft 365 Copilot release notes and Microsoft Learn.
-- Which licence does this feature need, and does it differ for users without the Microsoft 365 Copilot add-on?
 - Does a meeting need a transcript, recap or recording before it can be referenced, and do Teams meeting policies affect that?
 - Will Microsoft publish an admin setting to turn this feature off separately?
 
 <!-- rationale
 risk: Medium. Teams meeting and chat content becomes source material for slides. Copilot only references content the user is already authorised to access, but labels protecting Teams meetings and chats are not currently recognised by Copilot and agents.
-cost: Low. The only cost the sources show is admin time and any Copilot licence a user already needs; Microsoft's release notes and the Copilot overview publish no licence or meter specific to this feature.
+cost: Low. The only cost the sources show is admin time and the Microsoft 365 Copilot licence that Microsoft's service description requires for Edit with Copilot in PowerPoint; no meter specific to this feature is published.
 impact: Medium. Users of Agent Mode in PowerPoint on desktop notice it, because they can now name a Teams meeting or chat in a prompt; the roadmap record gives Desktop as the platform for this item.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; Governance controls; Open questions: licensing / absence: Which licence this feature needs remains unpublished or unstated. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote; Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the statements that the required licence is unstated and the licensing open question with: 'Microsoft's service description lists Edit with Copilot in PowerPoint as requiring a Microsoft 365 Copilot licence; Microsoft's editing overview identifies Agent Mode as its former name. The release-notes entry does not name a separate licence for Teams references.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office. Keep licensing.model as included: this is an option within the licensed Copilot experience, not a documented separate add-on. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instruction to check the generated deck's protection has a corresponding controls-table row. | Found: At rollout: 'confirm what content appears in the slides and check the generated deck's protection'. The controls table lists only Copilot licence assignment and the absence of a feature-specific switch. | Fix: Remove 'and check the generated deck's protection' from the first At rollout checklist item, retaining 'then confirm what content appears in the slides'.
 -->

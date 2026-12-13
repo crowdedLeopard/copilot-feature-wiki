@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Copilot Chat (Basic) is included with eligible Microsoft 365 licenses; the full Copilot experience uses the Microsoft 365 Copilot add-on license. Feature-specific domain-exclusion licensing is not yet published."
+  notes: "Copilot Chat (Basic) is included with eligible Microsoft 365 licenses; the overview describes Microsoft 365 Copilot (Premium) as the full add-on licensed experience. Feature-specific domain-exclusion licensing is not yet published."
 audiences: ["m365-admin","security","compliance","service-owner"]
 tags: ["m365-copilot","copilot-chat","web-grounding","web-search","domain-exclusion","powershell","cloud-policy","cowork"]
 sources:
@@ -96,10 +96,10 @@ controls:
       kind: "powershell"
       call: "New-DlpComplianceRule -Policy <policy> -RestrictWebGrounding $true"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps"
-    note: "Security & Compliance PowerShell documents RestrictWebGrounding as a DLP rule action that blocks web grounding; configure the sensitive-information condition on the rule."
+    note: "Tenant must have an E5 license. Security & Compliance PowerShell documents RestrictWebGrounding as a DLP rule action that blocks web grounding; configure the sensitive-information condition on the rule."
 confidence: "high"
 created: "2026-11-13"
-updated: "2026-11-24"
+updated: "2026-12-13"
 roadmapModified: "2026-09-01T23:00:02"
 changes:
   - date: "2026-11-13"
@@ -134,19 +134,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 7
+  - date: "2026-12-13"
+    note: "Correction: the Purview DLP web search action now states that the tenant must have an E5 license, and the Premium licence wording follows the Copilot overview."
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 8
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-13"
-  version: 7
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9341e1f2765ad7b3abcdd509d724fc62"
+  contradicted: 0
+  attempts: 0
+  hash: "266ae76312215e67a170881d05ce07cc"
 ---
 
 ## What's changing
@@ -157,7 +161,7 @@ Microsoft's page says that, currently, domain exclusions support filtering on we
 
 The default settings do not include a domain exclusion configuration; the tenant opts in by running the script. Cowork uses the same exclusion policy. The roadmap shows the feature rolling out, with General Availability targeted for September CY2026.
 
-This sits alongside the existing coarse control, the **Allow web search in Copilot** policy in Cloud Policy service for Microsoft 365 (enable, disable, or disable in work mode only), and the Purview DLP action that blocks web search when a prompt contains sensitive information types.
+This sits alongside the existing coarse control, the **Allow web search in Copilot** policy in Cloud Policy service for Microsoft 365 (enable, disable, or disable in work mode only), and the Purview DLP action that blocks web search when a prompt contains sensitive information types. Your tenant must have an E5 license to configure the Performing Web Searches DLP action.
 
 ## Why it matters
 
@@ -168,7 +172,7 @@ It is also part of Microsoft's prompt-injection defence story: excluding domains
 ## Risk assessment
 
 **Data exposure**
-- Domain exclusion filters incoming web results; it does not prevent generated search queries being sent to Bing. Those queries are a few words informed by the prompt, not entire Microsoft 365 files, but they can be informed by organisational data, such as document content or a manager's name. Very short prompts can themselves form the query. Purview DLP can block external web search when prompt text matches configured sensitive information types.
+- Domain exclusion filters incoming web results; it does not prevent generated search queries being sent to Bing. Those queries are a few words informed by the prompt, not entire Microsoft 365 files, but they can be informed by organisational data, such as document content or a manager's name. Very short prompts can themselves form the query. Purview DLP can block external web search when prompt text matches configured sensitive information types. Your tenant must have an E5 license to configure the Performing Web Searches DLP action.
 
 **Security & identity**
 - The script is run by a Search Administrator or Global Administrator; store the CSV in source control so changes are reviewable.
@@ -182,7 +186,7 @@ It is also part of Microsoft's prompt-injection defence story: excluding domains
 
 ## Cost and licensing
 
-- Copilot Chat (Basic) is included with eligible Microsoft 365 licenses; the full Copilot experience uses the Microsoft 365 Copilot add-on license ([Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview)).
+- Copilot Chat (Basic) is included with eligible Microsoft 365 licenses; the overview describes Microsoft 365 Copilot (Premium) as the full add-on licensed experience ([Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview)).
 - Feature-specific licensing and pricing are not yet published; no domain-exclusion meter is documented at the time of writing (November 2026). The [Domain exclusion overview](https://learn.microsoft.com/copilot/implement/domain-exclusion) lists administrator roles, PowerShell and CSV requirements as its prerequisites and names no licence.
 - Indirect: maintaining the CSV and running the script when the list changes.
 
@@ -215,7 +219,7 @@ It is also part of Microsoft's prompt-injection defence story: excluding domains
 <tbody>
 <tr><td data-label="Control"><strong>Which domains are excluded from web grounding</strong><br><small>Tenant</small><br><small class="controls__note">Search Administrator or Global Administrator; needs the Az.Accounts module. The script also supports get, update, delete and template.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>ConfigureTenantDomainExclusions.ps1 -Create -FromFile &lt;csv&gt;</code> <a href="https://learn.microsoft.com/copilot/implement/domain-exclusion" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether web search is allowed at all</strong><br><small>Group</small><br><small class="controls__note">UI: tenant or group scope. Graph: preview, tenant-level only; fails if the setting is in a group-level policy; needs the signed-in user's AI Administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access#it-admin-control-for-both-microsoft-copilot-and-microsoft-copilot-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Sensitive content sent to web search</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell documents RestrictWebGrounding as a DLP rule action that blocks web grounding; configure the sensitive-information condition on the rule.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpComplianceRule -Policy &lt;policy&gt; -RestrictWebGrounding $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Sensitive content sent to web search</strong><br><small>Tenant</small><br><small class="controls__note">Tenant must have an E5 license. Security &amp; Compliance PowerShell documents RestrictWebGrounding as a DLP rule action that blocks web grounding; configure the sensitive-information condition on the rule.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpComplianceRule -Policy &lt;policy&gt; -RestrictWebGrounding $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -223,7 +227,7 @@ Microsoft documents domain exclusion management through the PowerShell script at
 
 The Graph call for the web search policy creates a Tenant Configuration Management monitor in `applyOnce` mode, whose baseline resource has `resourceType` `microsoft.copilot.allowwebsearch`, `resourceVersion` 1 and `properties.value` as a string: `0` enables web search, `1` disables it, `2` disables it in Microsoft 365 Copilot Work mode while enabling it in Web mode and Copilot Chat. See [Supported Copilot resources](https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type) and [Supported resources for remediation and applyOnce](https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources).
 
-The Purview rule for blocking web search uses **Content contains** > **Sensitive information types** with the action **Prevent Copilot from processing content** > **Performing Web Searches**; save and turn on the policy. The DLP action is covered in the [Purview DLP briefing](/features/purview-dlp-block-sensitive-data-in-copilot-web-search/).
+The Purview rule for blocking web search uses **Content contains** > **Sensitive information types** with the action **Prevent Copilot from processing content** > **Performing Web Searches**; save and turn on the policy. Your tenant must have an E5 license to configure the Performing Web Searches DLP action. The DLP action is covered in the [Purview DLP briefing](/features/purview-dlp-block-sensitive-data-in-copilot-web-search/).
 
 ## Open questions
 
@@ -237,12 +241,9 @@ cost: Low. Maintaining the CSV and running the script take administrator time; f
 impact: High. The tenant exclusion list changes which web page sources Copilot and Copilot Chat users may see cited once configured.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].note; What's changing; Risk assessment: Data exposure; Governance controls: final paragraph / applicability: Administrators can configure the described Purview DLP action to block external web search when prompts match sensitive information types. | Found: Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitive information types with the Prevent Copilot from processing content > Performing Web Searches action | Fix: Qualify the DLP guidance and controls[2].note (including its rendered note) with: 'Your tenant must have an E5 license to configure the Performing Web Searches DLP action.' Add the same qualification to the DLP statement in What's changing and Risk assessment, and the final DLP setup paragraph. The cited Purview page explicitly requires it and says to verify E5 if the rule cannot be saved. Keep the domain-exclusion licensing model unchanged. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview path reaches the Copilot DLP location in a Custom policy. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Complete controls[2].ui.path and the rendered path as 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitive information types > Prevent Copilot from processing content > Performing Web Searches'. The current path stops early on the correct configuration page; these remaining steps are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-web-search. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] controls[1].api; Governance controls table and Graph paragraph / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web-search policy through an applyOnce baseline. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call. Append to controls[1].note and the rendered note: 'Request body: mode=applyOnce; baseline.resources uses resourceType=microsoft.copilot.allowwebsearch, resourceVersion=1 and properties.value as a string (0 enables, 1 disables, 2 disables Work mode only).' These properties are documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The full Copilot experience uses the Microsoft 365 Copilot add-on license. | Found: Microsoft 365 Copilot (Premium) is the full add-on licensed experience | Fix: Replace the clause in licensing.notes and Cost and licensing with: 'The overview describes Microsoft 365 Copilot (Premium) as the full add-on licensed experience. Microsoft's license-options page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on, and can be purchased without a qualifying Microsoft 365 subscription; available experiences depend on users' app and service licenses.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states those alternatives. Keep the included licensing model. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] controls[1].api / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web-search setting through an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... applies a desired-state baseline once in applyOnce mode. | Fix: Append to controls[1].note: "The request body sets mode to applyOnce and supplies baseline.resources with resourceType microsoft.copilot.allowwebsearch, resourceVersion 1 and properties.value as a string (0, 1 or 2)." These details are already stated correctly in the prose and documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[2].ui / admin-path: The Purview path Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork leads to the relevant DLP policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Complete the path to the action: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Prevent Copilot from processing content > Performing Web Searches". The existing prose correctly gives the rule condition Content contains > Sensitive information types. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-web-search. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

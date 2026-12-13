@@ -85,18 +85,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-13"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-13"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 57
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "06e14ea9e38fb3335c3198557f8fa314"
 ---
 
@@ -194,8 +196,10 @@ cost: Low. Admin time is the known incremental cost for environments already ent
 impact: Medium. Desktop-flow makers see violations in the designer, and admins set rules for an environment.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls table / absence: No API or automation is documented for Flow checker rule enablement, severity and parameter configuration. | Found: Update ... PATCH /msdyn_analysisoverrides(msdyn_analysisoverrideid) ... msdyn_Severity ... The rule severity level used to override the default rule severity value. | Fix: Replace controls[0].api and its rendered gap with kind 'rest', call 'PATCH /msdyn_analysisoverrides(msdyn_analysisoverrideid)', and docs 'https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/msdyn_analysisoverride'. Extend the note to: 'Rule settings, not notifications. The Dataverse operation updates an Analysis Override record; the request body sets msdyn_severity to override rule severity. The reference does not document the portal error/warning/info mapping or parameter-value fields.' The Flow checker page explicitly names Analysis Override Write for modifying rule severity; do not claim this operation configures every part of the portal pane. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/msdyn_analysisoverride
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Solution checker enforcement and rule exclusions are reached through Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement. | Found: select Manage. ... select Environments. ... Select a managed environment. ... select Edit Managed Environments ... under Solution checker enforcement. ... Use the Excluded Rules dropdown list to select the rules to exclude from enforcement. | Fix: Extend controls[1].ui.path and the corresponding rendered table path to 'Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement > Excluded Rules' for exclusions, as documented at https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker. The existing path reaches the correct section. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Solution checker enforcement and rule exclusions are reached through Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement. | Found: select Manage. ... select Environments. ... Select a managed environment. ... select Edit Managed Environments ... under Solution checker enforcement. ... Use the Excluded Rules dropdown list to select the rules to exclude from enforcement. | Fix: For rule exclusions, extend controls[1].ui.path and the corresponding rendered path to 'Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement > Excluded Rules'. The existing path reaches the correct section but stops before its exclusions control. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker
 -->
