@@ -106,18 +106,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-14"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 52
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "ed9a894287dbee4d1be0aae76e987e10"
 ---
 
@@ -215,10 +217,13 @@ cost: Low. The only cost the sources show is admin and helpdesk time for communi
 impact: Medium. Users who save passwords in Edge get a new right-click entry without admin action; administrators get no new setting for it.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: final sentence / absence: The briefing's November-dated documentation gap says Microsoft Learn describes the option only in the cited Beta release-notes entry. | Found: Version 159.0.4402.55: December 10, 2026 (Stable) - Main Release Select Password from the context menu. Users can manually access saved credentials when password suggestions don't appear automatically. | Fix: Replace the final sentence of What's changing with: 'Microsoft now also documents Select Password in the Stable release notes for Version 159.0.4402.55, released December 10, 2026, as a controlled feature rollout; the supplied roadmap record still says In development with a December CY2026 target.' Add https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel to sources. This updates an obsolete documentation gap, not a finding that its November historical qualification was false. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel
+- [contradicted, blocker] Scope: Rollout; Open questions: version and release channel / availability: The briefing reports, with a November 2026 qualification, that Microsoft has not stated a Stable-channel version for the option. | Found: Version 159.0.4402.55: December 10, 2026 (Stable) - Main Release Select Password from the context menu. This is a controlled feature rollout. | Fix: Replace the final two sentences of Scope: Rollout with: 'The Beta notes list the feature under Version 159.0.4402.7. The Stable notes now list it under Version 159.0.4402.55, released December 10, 2026, as a controlled feature rollout, while the supplied roadmap record remains In development.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel. Replace the version-and-channel open question with: 'When will the controlled rollout reach our managed users on Stable 159.0.4402.55?' The November research gap is obsolete for this December check. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; Why it matters; rationale: impact / default: The option reaches its intended users without admin action, so its default state is on. | Found: No configuration is required, and existing password management policies continue to apply. **Note:** This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout. | Fix: Retain defaultState: on. Add after the release-notes description in What's changing: 'Microsoft notes that this is a controlled feature rollout, so the option may not appear immediately for every user on that version.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel
-- [supported, minor] controls[0].note; Governance controls table / applicability: PasswordManagerEnabled is not documented as governing this option. | Found: If you disable this policy, users can't save and add new passwords, but they can still use previously saved passwords. | Fix: Remove 'Not documented as governing this option.' from controls[0].note and the matching table note. Retain 'Existing policy. When disabled, users can still use previously saved passwords.' The Beta notes already say existing password management policies continue to apply. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerenabled
-- [supported, minor] controls[2].governs, note; Risk assessment: Security & identity; Governance controls table / behaviour: PrimaryPasswordSetting set to WithDevicePassword requires device authentication before saved-password autofill. | Found: If you set this policy to 'WithDevicePassword', users have to enter their device password (or preferred mode of authentication under Windows) to prove their identity before their password is autofilled. | Fix: Add to controls[2].note and the matching table note: 'The authentication prompt defaults to Ask permission once per browsing session; users can change it to Always ask permission.' Retain the WithDevicePassword description and pilot question. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/primarypasswordsetting
+- [supported, minor] front matter: defaultState; Why it matters; rationale: impact / default: The option reaches its intended users without admin action, represented by defaultState on. | Found: No configuration is required, and existing password management policies continue to apply. **Note:** This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout. | Fix: Retain defaultState: on. Add after the feature description in What's changing: 'Microsoft notes that this is a controlled feature rollout, so the option may not appear immediately for every user on the listed version.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel
+- [supported, minor] controls[0].note; Governance controls table / applicability: PasswordManagerEnabled is not documented as governing this option. | Found: If you disable this policy, users can't save and add new passwords, but they can still use previously saved passwords. | Fix: Remove 'Not documented as governing this option.' from controls[0].note and the matching table note. Retain 'Existing policy. When disabled, users can still use previously saved passwords.' The release notes already say existing password management policies continue to apply, and the reference states this policy's reach. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerenabled
+- [supported, minor] controls[2].governs and note; Risk assessment: Security & identity; Governance controls table / behaviour: PrimaryPasswordSetting set to WithDevicePassword requires device authentication before saved-password autofill. | Found: If you set this policy to 'WithDevicePassword', users have to enter their device password (or preferred mode of authentication under Windows) to prove their identity before their password is autofilled. | Fix: Retain the WithDevicePassword description and pilot question. Add to controls[2].note and the matching table note: 'The authentication prompt defaults to Ask permission once per browsing session; users can change it to Always ask permission.' This avoids implying a fresh prompt for every fill. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/primarypasswordsetting
 -->

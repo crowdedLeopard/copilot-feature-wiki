@@ -84,18 +84,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 53
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "48e55f46af083a5c5ddf02723563dd33"
 ---
 
@@ -183,4 +185,12 @@ Changing Anthropic availability needs the AI Administrator or Global Administrat
 risk: Low. The roadmap describes notifications only, and no new data access or action is described; the default state and any notification content are not stated, so rating rests on today's behaviour continuing.
 cost: Low. Plan for pilot checks and support communications; licensing and any charge or meter specific to notifications are not yet published.
 impact: Low. The change concerns users who run the PowerPoint agent on Windows desktop; its licensing and default are not stated, and the roadmap lists Desktop as the only platform.
+-->
+
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].ui / admin-path: The Anthropic control is at Copilot > Settings > User access > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Disable Anthropic as a Microsoft subprocessor. | Found: select **Copilot** > **Settings** > **View all**. ... select **Anthropic**. ... Under **Choose which users can access Anthropic models**, select **No users**, and then select **Save**. | Fix: Replace controls[0].ui.path and the corresponding rendered table path with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > No users', as documented at https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#disable-the-use-of-claude-models. The current fetched page supersedes older search excerpts retaining User access and Disable Anthropic as a Microsoft subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Scope / default: The AI providers page says EU/EFTA and UK customers are excluded from the general default, with Claude disabled by default there. | Found: the default is set to **No users**. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK). | Fix: Replace the Scope sentence about regional defaults with 'The AI providers page says Claude models are on by default for most commercial-cloud customers.' Older Learn search excerpts support the regional exception, but the current fetched article replaces that section with Exclusions and no longer states that blanket default; it describes EU Data Boundary model choices from December 9, 2026. Do not infer either an on or an off regional default from that change. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-regions-and-exclusions
 -->

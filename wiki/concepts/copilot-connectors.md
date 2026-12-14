@@ -4,8 +4,8 @@ title: "Copilot connectors: how does outside data reach Copilot, and who can see
 slug: "copilot-connectors"
 summary: "Copilot connectors bring data from outside Microsoft 365 into Copilot and Microsoft Search, either indexed (synced) or fetched live (federated). Administrators use them to decide which sources, users and permissions apply."
 created: "2026-11-22"
-updated: "2026-11-22"
-version: 2
+updated: "2026-12-14"
+version: 3
 tags: ["copilot-connectors","copilot-chat","m365-admin-center","admin-controls","licensing","oversharing","extensibility","write-actions","agents"]
 covers: []
 sources:
@@ -44,6 +44,9 @@ sources:
     kind: "learn"
   - title: "Microsoft 365 Copilot Connectors usage report"
     url: "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage"
+    kind: "learn"
+  - title: "Copilot connectors as plugin capabilities"
+    url: "https://learn.microsoft.com/plugins/plugin-type-connectors"
     kind: "learn"
 related: ["connectors","mcp","usage-reports","auditing","copilot-credits","m365-copilot-copilot-extensibility-admins-can-govern-and-manage-federated-copilot-connecto","m365-copilot-federated-connectors-write-update-delete","m365-copilot-copilot-people-connectors-introduces-people-data-ingestions-with-differentiat"]
 controls:
@@ -108,12 +111,12 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Reports > Usage > Microsoft Copilot > Connectors"
+      path: "Reports > Usage > Reports > Microsoft Copilot > Connectors"
       docs: "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage"
     api: null
     note: "Public preview report. Roles are those for usage reports generally."
 confidence: "medium"
-dependents: 13
+dependents: 65
 changes:
   - date: "2026-11-22"
     note: "New page explaining synced and federated Copilot connectors, their licensing and where administrators control them."
@@ -129,18 +132,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 126 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 141 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Corrected after the independent check: the usage report path now includes the Reports heading on the Usage page, the role note gives both the prerequisites and custom federated setup guidance, and the plugin capabilities page is cited for the Power Platform distinction."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 126 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
-  version: 2
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 141
-  confirmed: 141
+  claims: 126
+  confirmed: 126
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "4f5157083ced6e5612f16c3665100ef3"
+  hash: "eee36398c9b031f7d1e4510a38ccf589"
 ---
 
 ## What it is
@@ -196,11 +203,11 @@ Microsoft states that where an organisation has Microsoft 365 Copilot licences, 
 <tr><td data-label="Control"><strong>Whether a synced connection's data appears in Copilot Search and Copilot Chat</strong><br><small class="controls__note">Page describes the toggle for partner connectors. Does not affect declarative agents.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Copilot Visibility <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a connection respects source permissions or is visible to everyone</strong><br><small class="controls__note">View only after creation; the setting is chosen in the Custom setup flow.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Removing a connection and every item indexed through it</strong><br><small class="controls__note">The API manages only connections the caller created or was authorised to manage.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Delete <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>DELETE /v1.0/external/connections/{connectionsId}</code> <a href="https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Where administrators see Copilot connectors usage</strong><br><small>Tenant</small><br><small class="controls__note">Public preview report. Roles are those for usage reports generally.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Reports › Usage › Microsoft Copilot › Connectors <a href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Where administrators see Copilot connectors usage</strong><br><small>Tenant</small><br><small class="controls__note">Public preview report. Roles are those for usage reports generally.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Reports › Usage › Reports › Microsoft Copilot › Connectors <a href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Configuring and deploying connectors needs the AI administrator role; managing federated connector availability needs Global Administrator or Search Administrator. Changes can take up to 10 minutes to reach Microsoft 365 experiences.
+The prerequisites page requires AI administrator to configure and deploy connectors; the custom federated setup page instead permits Global Administrator or AI Administrator. Managing federated connector availability needs Global Administrator or Search Administrator. Changes can take up to 10 minutes to reach Microsoft 365 experiences.
 
 The controls stack for federated connectors: **User access** sets the maximum population and connector staging can narrow it but not widen it, while **Installed for** and agent sharing settings do not apply to them. **Agents** > **Tools** offers tool-level and connector-level blocking. Per-connector enable, disable and staging, **Copilot Visibility** and permissions are set in the admin centre; Microsoft Learn documents no API for them at the time of writing (November 2026).
 
@@ -222,10 +229,8 @@ The Graph connections API manages only connections you created or were authorise
 - Is an API for per-connector enable, disable and staged rollout, or for **Copilot Visibility**, planned? Not yet documented.
 - What is the item quota for a connection and for the tenant, and where is consumption shown?
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: distinction from Power Platform connectors; sources / behaviour: Synced and federated Copilot connectors are distinct from Power Platform connectors. | Found: This model is distinct from indexing content with a synced Copilot connector or retrieving it through a federated Copilot connector. | Fix: Add https://learn.microsoft.com/plugins/plugin-type-connectors to sources with the title 'Copilot connectors as plugin capabilities'; it supports the existing distinction from Power Platform connectors. | Source: https://learn.microsoft.com/plugins/plugin-type-connectors
-- [supported, minor] controls[6].ui; Governance controls table; What to check / admin-path: The usage report is at Microsoft 365 admin center > Reports > Usage > Microsoft Copilot > Connectors. | Found: On the Usage page, under Reports, select Microsoft Copilot, and then select Connectors. | Fix: Set controls[6].ui.path and the rendered path to 'Reports > Usage > Reports > Microsoft Copilot > Connectors' to include the Reports heading within Usage. The printed selectable steps are correct. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage
-- [supported, minor] Governance controls: configuring and deploying roles / role: Configuring and deploying Copilot connectors requires AI administrator. | Found: To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center. | Fix: Replace the clause with 'The prerequisites page requires AI administrator to configure and deploy connectors; the custom federated setup page instead permits Global Administrator or AI Administrator.' The differing guidance is at https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors, already cited. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
+- [supported, minor] Governance controls / role: Managing federated connector availability needs Global Administrator or Search Administrator. | Found: To manage federated connectors, you need one of the following administrator roles: Global Administrator Search Administrator | Fix: Replace this sentence with: 'The general federated availability guide lists Global Administrator or Search Administrator; the ServiceNow federated connector guide instead lists Global Administrator or AI Administrator for enabling or disabling federated connectors and managing staged rollout.' Cite and add https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-admin-published-federated-connector#prerequisites to sources; its roles table states 'Enable or disable federated connectors for the organization, and manage staged rollout | Global Administrator or AI Administrator'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
 -->

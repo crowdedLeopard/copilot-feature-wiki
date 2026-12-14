@@ -5,7 +5,7 @@ slug: "content-moderation"
 summary: "Viva Engage advanced moderation finds conversations by AI theme or keyword and lets admins and permitted corporate communicators mute, close, delete or block them. Administrators decide who holds that power, which themes block content and where user reports go."
 created: "2026-12-03"
 updated: "2026-12-14"
-version: 3
+version: 4
 tags: ["content-moderation","viva-engage","communication-compliance","ai","admin-controls","viva-feature-access-management"]
 covers: []
 sources:
@@ -147,18 +147,22 @@ changes:
     note: "Corrected: the Corporate Communicator role control now notes that the Graph request body sets user@odata.bind to the Graph URL of the user being assigned the role."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 86 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-12-14"
+    note: "Corrected: Why it matters no longer says that no keyword is watching the network until someone configures it; Microsoft documents no default keyword state."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 85
-  unconfirmed: 1
+  claims: 92
+  confirmed: 92
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "d4e31bae426b6d18ae10a38cbebb2c6c"
+  attempts: 0
+  hash: "0e13998e8d7bde28822cb40fb202c62e"
 ---
 
 ## What it is
@@ -184,7 +188,7 @@ Theme moderation is built on the Viva Engage **AI Summarization** service, which
 
 Advanced moderation lets a small group change what the whole network sees without telling the author: muting a conversation does not notify users, and a blocking theme stops posts before they publish. That makes the advanced moderation permission and the Corporate Communicator role the real decisions, because they set who can silence or delete content across the organisation.
 
-Left at Microsoft's defaults, theme moderation is disabled, the advanced moderation permission is off for corporate communicators and user reporting is off. AI Summarization, which theme moderation depends on, is enabled by default and processes threads from all users. Until someone configures it, users have no way to report Engage conversations and no theme or keyword is watching the network.
+Left at Microsoft's defaults, theme moderation is disabled, the advanced moderation permission is off for corporate communicators and user reporting is off. AI Summarization, which theme moderation depends on, is enabled by default and processes threads from all users. Until someone configures it, users have no way to report Engage conversations and no theme is watching the network.
 
 ## Cost and licensing
 
@@ -238,11 +242,3 @@ Corporate communicators are assigned by Engage admins, network admins, verified 
 - How is the 50% licence threshold for theme moderation measured, and what happens when a tenant falls below it?
 - Are theme, keyword and advanced moderation permission changes recorded in the Microsoft Purview audit log?
 - Will Microsoft publish a Graph or PowerShell surface for themes, keywords and the advanced moderation permission?
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: final sentence / default: Until someone configures keyword monitoring, no keyword is watching the network. | Found: Searched: Viva Engage keyword monitoring default keywords list empty configured no keywords default; opened Advanced moderation in Viva Engage and Advanced moderation: keyword monitoring for Viva Engage admins. Setup is documented, but no default keyword list or inactive default is stated. | Fix: Remove 'or keyword' from the final sentence of Why it matters. The resulting sentence is: 'Until someone configures it, users have no way to report Engage conversations and no theme is watching the network.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[5].ui / admin-path: Reporting is enabled in Viva Engage admin center through Setup & Configuration > Tenant settings > Conversation settings > Edit > Report conversations. | Found: In the **Setup & Configuration** tab, select **Tenant settings**. 3. In the Tenant settings page, under **Conversation settings**, select **Edit**. 4. In the Conversation settings page, enable the **Report conversations** toggle. | Fix: Keep the cited path. Add to the row note: 'Microsoft's Purview instructions instead give Viva Engage admin center > Settings > Report Conversations (https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-policy).' Both pages are already cited. | Source: https://learn.microsoft.com/viva/engage/report-conversation-overview
--->

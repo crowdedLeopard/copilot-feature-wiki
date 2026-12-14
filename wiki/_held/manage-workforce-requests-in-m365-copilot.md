@@ -96,18 +96,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 7 of 80 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-14"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 80
+  confirmed: 72
+  unconfirmed: 1
+  contradicted: 7
+  attempts: 1
   hash: "4dfc143da43a3010939312bf266d653b"
 ---
 
@@ -201,4 +203,17 @@ Service Agent supports organization- and profile-level visibility overrides for 
 risk: Medium. Supervisors with reviewer permission can approve or reject time-off requests from chat, which changes data in Dynamics 365; access follows existing Dynamics 365 and Dataverse security.
 cost: Low. The Learn pages for these tools name no licence or meter, so the only cost known is admin time to review role assignments; licensing specific to these tools is not yet published.
 impact: Medium. It affects Workforce Engagement Management supervisors, who review requests for their planning group, and customer service representatives, who see their own requests.
+-->
+
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: opening paragraph / behaviour: WEM now offers three MCP tools for workforce requests. | Found: | `list_wem_supervisor_requests` | View the supervisor review queue | Lists pending requests or decision history, with filters and counts for time-off, shift swap, and shift bid requests. | | Fix: Remove 'three' from the opening sentence. The cited overview now lists eight tools, not the three described in the briefing; no additional tool catalogue needs to be added. | Source: https://learn.microsoft.com/dynamics365/customer-service/develop/workforce-mcp-tools-overview-service-agent
+- [contradicted, blocker] What's changing: tool list / behaviour: The current decision tool is named decide_wem_time_off_request. | Found: | Internal tool name | `decide_wem_supervisor_requests` | | Fix: Replace the decision-tool identifier with `decide_wem_supervisor_requests` and use https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_supervisor_requests for its source. The formerly cited URL now serves the updated decision capability. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_time_off_request
+- [contradicted, blocker] What's changing: tool list / behaviour: The decision tool returns a text confirmation without distinguishing single and multiple requests. | Found: For a single request, this tool is text-only and renders no widget. For more than one request, it renders an interactive confirmation card summarizing the preview. | Fix: Replace 'writes data, returns a text confirmation' with 'applies a single-request decision immediately and returns text; for multiple requests it writes nothing and returns an interactive preview for confirmation', as documented at https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_supervisor_requests. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_time_off_request
+- [contradicted, blocker] What's changing: rejection reason / behaviour: A rejection needs a reason. | Found: A rejection reason is optional, but the assistant asks for one when you reject a request. | Fix: Replace 'A rejection needs a reason' with 'A rejection reason is optional, but the assistant asks for one'. Attribute this to the current Learn decision reference; the roadmap record still describes the earlier time-off workflow. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_time_off_request
+- [contradicted, blocker] What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: Shift-swap and shift-bid requests cannot be approved or rejected through these tools. | Found: Use this capability when you're a supervisor deciding one or more pending Workforce Engagement Management (WEM) requests—time-off, shift-swap, or shift-bid—and want to approve or reject them in chat. | Fix: Replace the prohibition and the claim that the tool refuses swaps and bids with: 'The roadmap record describes decisions as time-off only; current Learn documentation permits supervisors with reviewer access to approve or reject pending time-off, shift-swap and shift-bid requests.' Replace the rollout bullet with that same distinction; cite https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_supervisor_requests. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_time_off_request
+- [contradicted, blocker] Risk assessment: Data exposure / behaviour: The listing result count is capped at 200. | Found: Expanded retrieval supports up to 5,000 when enabled for this tool; otherwise the maximum is 200. A smaller page can be returned to stay within safety limits. | Fix: Replace 'The default result count is 25, capped at 200' with 'The default result limit is 25. The maximum is 200 unless expanded retrieval is enabled for this tool, when it supports up to 5,000; safety limits can return a smaller page.' Keep the existing list_wem_requests citation. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/list_wem_requests
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: When a name or agent reference matches multiple pending requests, the decision tool lists candidates rather than guessing. | Found: Searched: 'decide_wem_time_off_request matches' and 'decide_wem_supervisor_requests multiple name'; read current decision inputs and get_wem_request_details lookup behavior. Decisions require requestIds; documented name-disambiguation cards concern opening details, not the claimed decision lookup. | Fix: Remove the sentence 'When a name or agent reference matches more than one pending request, the tool lists the candidates instead of guessing.' Current decision documentation does not establish that safeguard.
+- [contradicted, blocker] Risk assessment: Autonomy & actions; Open questions: confirmation / absence: Whether chat asks for confirmation before approving or rejecting is still undocumented. | Found: A single-request decision applies immediately. For multiple requests, the assistant previews the decision and waits for confirmation before writing any changes. | Fix: Replace the confirmation test's uncertainty and remove the corresponding open question. State: 'A single-request decision applies immediately. For multiple requests, the assistant previews the decision and waits for confirmation before writing changes.' Cite the existing WEM overview. | Source: https://learn.microsoft.com/dynamics365/customer-service/develop/workforce-mcp-tools-overview-service-agent
 -->

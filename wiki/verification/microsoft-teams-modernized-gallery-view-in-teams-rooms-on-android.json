@@ -3,7 +3,7 @@
   "roadmapId": 567468,
   "title": "Microsoft Teams Rooms on Android: modernised Gallery view prioritises video on stage",
   "status": "verified",
-  "date": "2026-11-28",
+  "date": "2026-12-14",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 66,
-    "confirmed": 66,
+    "claims": 61,
+    "confirmed": 61,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its rollout dates, video-prioritised default, licensing and documented management route are supported. The pre-check's missing path words are formatting and placeholder differences, not incorrect navigation; the briefing clearly distinguishes the generic settings route from the unpublished Gallery setting label.",
+  "summary": "The briefing passes: the rollout dates, default behaviour, licensing and generic device-settings route are supported. The updated release notes still list the feature in the September Android build; the pre-check's missing path words are whitespace and placeholder differences, not incorrect navigation.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: title, roadmapId, products; What's changing",
+      "where": "front matter: title, roadmapId, products",
       "type": "record",
       "claim": "Roadmap item 567468 concerns Microsoft Teams' modernized Gallery view in Teams Rooms on Android.",
       "status": "supported",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-08-20T22:38:45.",
+      "claim": "The roadmap modification timestamp is 2026-08-20T22:38:45.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-08-20T22:38:45\"",
@@ -114,20 +114,9 @@
     },
     {
       "n": 9,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Microsoft is updating the existing Gallery view on Teams Rooms on Android with a modernised experience.",
-      "status": "supported",
-      "source": "Message Center post MC1446797",
-      "quote": "We're introducing a modernized Gallery view experience for Microsoft Teams Rooms on Android.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "The updated Gallery view prioritises video participants on the meeting stage.",
+      "claim": "The redesigned Gallery view on Teams Rooms on Android prioritises video on the meeting stage.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The updated Gallery view in Teams Rooms on Android prioritizes video on the meeting stage",
@@ -135,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "What's changing",
       "type": "record",
-      "claim": "Participant tiles use consistent aspect ratios.",
+      "claim": "The roadmap says participant tiles use consistent aspect ratios.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "arranges participants in consistent aspect ratios",
@@ -146,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "The updated Gallery view reduces participant tile movement on stage.",
+      "claim": "The roadmap says participant tiles move less on stage.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "minimizes movement of participant tiles on stage",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1446797 specifies aspect ratios including 16:9, 4:3 and 1:1.",
+      "claim": "The notice specifies aspect ratios of 16:9, 4:3 and 1:1.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "Participant tiles will be displayed using more consistent aspect ratios, including 16:9, 4:3, and 1:1 layouts.",
@@ -168,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
       "claim": "Microsoft says the update aligns the experience more closely with Teams Rooms on Windows.",
@@ -179,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "Video prioritisation is on by default, so the changed layout reaches room users without admin action.",
+      "claim": "Video prioritisation is on by default, so the layout changes without administrator action.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "Gallery view will prioritize video participants on the meeting stage by default",
@@ -190,21 +179,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "What's changing; Why it matters; Risk assessment: Change & support",
       "type": "record",
-      "claim": "Audio participants are deprioritised while video participant prioritisation is enabled.",
-      "status": "supported",
-      "source": "Message Center post MC1446797",
-      "quote": "Audio participants will be deprioritized when video participant prioritization is enabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "Deprioritising audio participants helps display more video participants on screen.",
+      "claim": "Audio participants are deprioritised while video prioritisation is enabled to fit more video participants on screen.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "Audio participants will be deprioritized when video participant prioritization is enabled, helping display more video participants on screen.",
@@ -212,8 +190,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "summary; What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 16,
+      "where": "summary; What's changing; Risk assessment: Data exposure; Governance controls",
       "type": "record",
       "claim": "Meeting participants can hide the room self-preview video for a meeting.",
       "status": "supported",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Autonomy & actions, Change & support; Governance guidance",
+      "n": 17,
+      "where": "What's changing; Risk assessment; Governance controls",
       "type": "record",
-      "claim": "Meeting participants can display audio and video participants equally instead of prioritising video.",
+      "claim": "Meeting participants can choose to display audio and video participants equally.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "Display audio and video participants equally instead of prioritizing video participants.",
@@ -234,21 +212,21 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "What's changing; Governance controls",
       "type": "record",
-      "claim": "Administrators can choose the default Gallery behaviour using local device settings.",
+      "claim": "Administrators can choose the Gallery default through local device settings.",
       "status": "supported",
-      "source": "Message Center post MC1446797",
-      "quote": "Administrators can configure the default Gallery view behavior through local device settings and the Teams Rooms Pro Management portal.",
+      "source": "roadmap record",
+      "quote": "Admins can choose the default behavior using local device settings and the Pro Management portal.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "summary; controls[0].governs; What's changing; Why it matters; Governance controls",
+      "n": 19,
+      "where": "summary; What's changing; Why it matters; controls[0]; Governance controls",
       "type": "record",
-      "claim": "Administrators can choose the device's default Gallery behaviour through the Teams Rooms Pro Management portal.",
+      "claim": "Administrators can choose the Gallery default through the Teams Rooms Pro Management portal.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "Administrators can configure the default Gallery view behavior through local device settings and the Teams Rooms Pro Management portal.",
@@ -256,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1446797 was updated on 5 October 2026.",
@@ -267,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Scope: Rollout",
+      "n": 21,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gives the Worldwide and GCC rollout start as mid-August 2026.",
+      "claim": "The notice gives mid-August 2026 as the Worldwide and GCC rollout start.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "General Availability (Worldwide, GCC): Beginning in mid-August 2026",
@@ -278,8 +256,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Scope: Rollout; Open questions",
+      "n": 22,
+      "where": "What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The notice expects Worldwide and GCC rollout completion by late October 2026.",
       "status": "supported",
@@ -289,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "What's changing",
       "type": "record",
-      "claim": "The Worldwide and GCC completion expectation was previously mid-August.",
+      "claim": "The notice says Worldwide and GCC completion was previously expected in mid-August.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "expected to complete by late October 2026 (previously mid-August)",
@@ -300,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Scope: Rollout",
+      "n": 24,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gives the GCC High and DoD rollout start as early September 2026.",
+      "claim": "The notice gives early September 2026 as the GCC High and DoD rollout start.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "General Availability (GCC High and DoD): Beginning in early September 2026",
@@ -311,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Scope: Rollout; Open questions",
+      "n": 25,
+      "where": "What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The notice expects GCC High and DoD rollout completion in late October 2026.",
+      "claim": "The notice expects GCC High and DoD completion in late October 2026.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "General Availability (GCC High and DoD): Beginning in early September 2026 and expected to complete in late October 2026",
@@ -322,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 26,
       "where": "What's changing",
       "type": "record",
-      "claim": "The GCC High and DoD completion expectation was previously late September.",
+      "claim": "The notice says GCC High and DoD completion was previously expected in late September.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "expected to complete in late October 2026 (previously late September)",
@@ -333,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 27,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "date",
-      "claim": "The release notes list modernized Gallery view under Android build 1449/1.0.96.2026249711, September 2026.",
+      "claim": "The Android release notes list modernized Gallery view under build 1449/1.0.96.2026249711, September 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "### 1449/1.0.96.2026249711 (September 2026)\n\nIntroduced in this update: ... Modernized Gallery view:",
@@ -344,21 +322,21 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Scope: Rollout",
+      "n": 28,
+      "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "A feature may reach a device make and model later than Microsoft's release, and Microsoft directs readers to their manufacturer if unavailable.",
+      "claim": "Availability on a device make and model can lag Microsoft's feature release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-      "quote": "There can be a delay between when features are released by Microsoft and when they become available on a device make and model. If an update isn't available on your device, check with your device manufacturer for information on when it might become available.",
+      "quote": "There can be a delay between when features are released by Microsoft and when they become available on a device make and model.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters; Scope: Who and what",
+      "n": 29,
+      "where": "Why it matters; Scope",
       "type": "record",
-      "claim": "Microsoft's notice identifies organisations using Teams Rooms on Android devices as affected.",
+      "claim": "The notice identifies organisations using Teams Rooms on Android devices as affected.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "Who is affected ... Organizations using Microsoft Teams Rooms on Android devices.",
@@ -366,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 30,
       "where": "summary; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "Microsoft says no action is required before the rollout.",
+      "claim": "Microsoft says no action is required before rollout.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "No action is required before the rollout.",
@@ -377,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 31,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends communicating the visual changes to users if the organisation provides end-user training or adoption materials.",
+      "claim": "Microsoft recommends communicating the visual changes if the organisation provides end-user training or adoption materials.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "Communicate these visual changes to Teams Rooms users if your organization provides end-user training or adoption materials.",
@@ -388,21 +366,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "Neither the roadmap item nor MC1446797 describes new data collection or storage.",
+      "claim": "Neither the roadmap nor the supplied notice describes new data collection or storage for this change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: read the complete roadmap description and supplied MC1446797 for collection, storage and data changes; neither describes new collection or storage.",
+      "quote": "Searched: Teams Rooms Android modernized Gallery view data collection storage identity permissions sign-in autonomous compliance; read the roadmap, MC1446797 and the Gallery release-notes entry. Neither record describes new collection or storage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 33,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The notice states that no compliance considerations were identified.",
+      "claim": "Microsoft's notice identifies no compliance considerations.",
       "status": "supported",
       "source": "Message Center post MC1446797",
       "quote": "No compliance considerations identified.",
@@ -410,21 +388,21 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 34,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "No identity, permission or sign-in change is described for the Gallery update.",
+      "claim": "No identity, permission or sign-in change is described for the Gallery redesign.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Rooms Android modernized Gallery local device settings; read roadmap, MC1446797 and rooms-release-note Gallery entry. No identity, permission or sign-in change is described for this feature.",
+      "quote": "Searched: Teams Rooms Android modernized Gallery view data collection storage identity permissions sign-in autonomous compliance; read the roadmap, MC1446797, Gallery release notes and Managing settings for Teams devices. No feature-specific identity change is described.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
       "type": "role",
-      "claim": "Changing device settings in the portal requires role-based access control permissions for Rooms Management.",
+      "claim": "Changing device settings in the Pro Management portal requires Rooms Management RBAC permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "provided you have the necessary role-based access control permissions for Rooms Management",
@@ -432,32 +410,32 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 36,
       "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
       "type": "applicability",
-      "claim": "Portal settings management is available only for signed-in devices.",
+      "claim": "Portal settings management applies only to signed-in devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "Settings management is available only for signed-in devices. Ensure that the device is signed in for settings changes from the Teams Rooms Pro management portal to be applied successfully.",
+      "quote": "Settings management is available only for signed-in devices.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "No autonomous behaviour is described for the Gallery update.",
+      "claim": "No autonomous behaviour is described for this layout change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Rooms Android modernized Gallery local device settings; read roadmap, MC1446797 and rooms-release-note Gallery entry. Descriptions cover display layout and user/admin choices, not autonomous actions.",
+      "quote": "Searched: Teams Rooms Android modernized Gallery view data collection storage identity permissions sign-in autonomous compliance; read the roadmap, MC1446797 and the Gallery release-notes entry. They describe layout and display choices, not autonomous actions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Change & support",
+      "n": 38,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Apply Now queues the settings change and restarts the device as soon as possible.",
+      "claim": "Apply Now queues the setting change and restarts the device as soon as possible.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "Apply Now - Queues a job to apply the setting and restarts the device as soon as possible to apply the setting changes.",
@@ -465,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 39,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Schedule Later applies the settings change during the nightly maintenance window to avoid disrupting business-hour meetings.",
+      "claim": "Schedule Later applies the change during the nightly maintenance window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "Schedule Later - Schedules the settings change to be applied during the nightly maintenance window to avoid disrupting scheduled meetings during business hours.",
@@ -476,18 +454,18 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Teams Rooms on Android devices require a Teams Rooms licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "A device used as a shared meeting device requires a Teams Rooms license whether it participates by signing in to a Microsoft Teams client, by anonymous join, or by authenticating a Microsoft 365 identity",
+      "quote": "A device used as a shared meeting device requires a Teams Rooms license",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 41,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Teams Rooms Basic, Pro and valid legacy Teams Rooms licences are supported.",
@@ -498,32 +476,21 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The Gallery update is included in the licence the Teams Rooms product already requires.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "The following tables compare the Teams Rooms Basic and Teams Rooms Pro licenses and show what features are available with each. ... Teams video gallery with multiple layout options",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing comparison lists Teams video gallery with multiple layout options under both Basic and Pro.",
+      "claim": "The licensing comparison includes Teams video gallery with multiple layout options in both Basic and Pro.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro | ... | Teams video gallery with multiple layout options | ✔ | ✔ |",
+      "quote": "| Teams video gallery with multiple layout options | ✔ | ✔ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 43,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Release-note features bearing the Pro icon are only available with a Teams Rooms Pro licence.",
+      "claim": "Release-notes features marked with the Pro icon require Teams Rooms Pro.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "Features with ![](../media/mtr-pro-icon.png) are only available with Teams Rooms Pro license.",
@@ -531,98 +498,76 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The modernized Gallery view entry in the Android release notes carries no Pro icon.",
+      "claim": "The modernized Gallery view release-notes entry carries no Pro icon.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-      "quote": "Modernized Gallery view: The updated Gallery view in Teams Rooms on Android prioritizes video on the meeting stage, arranges participants in consistent aspect ratios, and minimizes movement of participant tiles on stage.",
+      "quote": "**Modernized Gallery view:** The updated Gallery view in Teams Rooms on Android prioritizes video on the meeting stage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "The licensing comparison lists remote configuration as a Pro feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "| Remote configuration |  | ✔ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate feature-specific price is published for the Gallery redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android modernized Gallery view licensing price meter; opened Teams Rooms licenses and Release notes for Microsoft Teams Rooms. No separate Gallery redesign price was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No feature-specific meter is published for the Gallery redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android modernized Gallery view licensing price meter; opened Teams Rooms licenses and Release notes for Microsoft Teams Rooms. No Gallery redesign consumption meter was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance: Before rollout",
-      "type": "licensing",
-      "claim": "The licensing comparison lists Remote configuration as a Pro feature, not a Basic feature.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No licence specific to the Gallery redesign is published beyond the product licensing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro | ... | Remote configuration |  | ✔ |",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android modernized Gallery view licensing price meter; opened Teams Rooms licenses and Release notes for Microsoft Teams Rooms. Product licensing and the gallery comparison are published, but no separate redesign licence is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter specific to this Gallery update is published at the time of writing in November 2026.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The Gallery redesign is included within the licensing of the Teams Rooms product.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android modernized Gallery configuration price license; opened rooms-licensing and rooms-release-note. Neither those pages nor the search results publish a meter for this Gallery update.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "The following tables compare the Teams Rooms Basic and Teams Rooms Pro licenses and show what features are available with each. ... | Teams video gallery with multiple layout options | ✔ | ✔ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate price for the Gallery update is published at the time of writing in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android modernized Gallery configuration price license; opened rooms-licensing and rooms-release-note. No feature-specific Gallery price appears in these pages or the search results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No feature-specific licence for this Gallery update is published at the time of writing in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android modernized Gallery configuration price license; opened rooms-licensing and rooms-release-note. Product/gallery entitlement is documented, but no licence specific to this update is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The cited sources show no indirect cost for the Gallery change beyond administration and user communication.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android modernized Gallery configuration price license; read roadmap, MC1446797, rooms-release-note and rooms-licensing. No new storage, capacity or other indirect charge for this update is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The low cost rating reflects indirect administration and communication costs for an existing licensed Gallery experience.",
-      "status": "supported",
-      "source": "Message Center post MC1446797",
-      "quote": "No action is required before the rollout. ... Communicate these visual changes to Teams Rooms users if your organization provides end-user training or adoption materials.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Teams Rooms on Android devices can be enrolled in the Pro Management portal for central management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/enroll-a-device",
-      "quote": "For Teams Rooms on Android devices or Teams panels, the admin agent included on the device automatically connects to the Pro Management Portal. Devices once signed into Teams automatically enrolls and appears in the Teams Rooms Pro Management Portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].ui; Governance controls",
+      "where": "controls[0].ui; Governance controls table and prose",
       "type": "admin-path",
-      "claim": "The documented generic portal route is Rooms / Phones > device > Settings > settings category > setting; the Gallery-specific category and label are explicitly left unspecified.",
+      "claim": "The documented generic single-device route is Teams Rooms Pro Management portal > Rooms / Phones > device > Settings > settings category > setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "Go to Rooms/ Phones in the left navigation and click the device you want to configure. ... Select the Settings tab ... browse settings categories (About, Account, Meetings, Device, Network, etc.). ... Modify the desired settings using the form fields.",
@@ -630,106 +575,18 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 51,
       "where": "controls[0].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The Gallery-specific setting label and category in the Pro Management portal are not yet published.",
+      "claim": "The specific Gallery setting label and category in the Android portal settings are not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Rooms Pro Management portal device settings Gallery default local settings; opened pro-portal-settings, device-settings-available and rooms-release-note. Android list says coming soon; no Gallery-specific label or category found.",
+      "quote": "Searched: Teams Rooms Android Gallery video prioritization default device settings local Pro portal setting name; Teams Rooms Android Gallery prioritize settings. Opened pro-portal-settings, device-settings-available and rooms-release-note; none names its category or field.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Governance controls; Open questions",
-      "type": "behaviour",
-      "claim": "The remote-management settings page's Android tab says full settings-list documentation is coming soon.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
-      "quote": "# [Teams Android Devices](#tab/Android)\nThe full settings list documentation is coming soon.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The generic portal instructions identify settings categories including About, Account, Meetings, Device and Network.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "Use the left navigation in the device panels to browse settings categories (About, Account, Meetings, Device, Network, etc.).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The page documents Settings > Device Settings > Jobs for applying settings to many devices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "In the left navigation of the Microsoft Teams Rooms Pro Management portal, go to Settings > Device Settings. ... Select the Jobs tab. ... Add devices or groups of devices where the setting changes are to be applied.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "Reusable settings templates are documented under Settings > Device settings > Templates (Preview).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "Settings templates let you define a named, reusable configuration ... Navigate to: Settings > Device settings page > Templates (Preview) tab",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Settings changed directly on a device are synchronised back to the portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "Any setting changes made directly on the device are synchronized back to the Teams Rooms Pro Management portal and reflected in the Settings tab of the device panel",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document the local device path for this Gallery default at the time of writing in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android modernized Gallery local device settings prioritize video admin path; read rooms-release-note, pro-portal-settings, device-settings-available and search excerpts. Local configuration is named, but no Gallery-specific local path found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No API, Graph or PowerShell call for setting Gallery device defaults through the portal is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Pro Management device settings API Graph update; site:learn.microsoft.com/graph/api Teams Rooms device configuration; site:learn.microsoft.com/powershell/module/teams Android Gallery. Read pro-portal-settings and search results; no applicable call found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance controls",
-      "type": "record",
-      "claim": "Hide-self-preview and equal-display choices are meeting-participant choices rather than the administrator's device-default control.",
-      "status": "supported",
-      "source": "Message Center post MC1446797",
-      "quote": "Meeting participants will be able to: ... Hide the room self-preview video for a meeting. ... Display audio and video participants equally instead of prioritizing video participants. ... Administrators can configure the default Gallery view behavior",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
+      "n": 52,
       "where": "controls[0].note; Governance controls table",
       "type": "availability",
       "claim": "The Pro Management overview excludes DoD from its supported clouds.",
@@ -740,19 +597,107 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 53,
       "where": "controls[0].note; Governance controls table",
-      "type": "date",
-      "claim": "The transition page lists individual Android device settings in DoD as completed in October 2026.",
+      "type": "availability",
+      "claim": "The Android management transition page lists individual Android device settings in DoD as completed in October 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1",
       "quote": "| Area | Features | Public | GCCH | DoD | GCC | ... | Android settings management | Individual device settings for MTR-A, Panels and Phones | June 2026 (completed) | July 2026 (completed) | October 2026 (completed) | November 2026 |",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Android settings-list page says its full settings documentation is coming soon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "Teams Android Devices ... The full settings list documentation is coming soon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The generic portal settings instructions name About, Account, Meetings, Device and Network as settings categories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Use the left navigation in the device panels to browse settings categories (About, Account, Meetings, Device, Network, etc.).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The portal documents bulk device-settings jobs under Settings > Device Settings > Jobs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "In the left navigation of the Microsoft Teams Rooms Pro Management portal, go to Settings > Device Settings. ... Select the Jobs tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Reusable settings templates are under Settings > Device settings > Templates (Preview).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Settings templates let you define a named, reusable configuration ... Navigate to: Settings > Device settings page > Templates (Preview) tab",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Settings changed directly on a device are synchronised back to the portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Any setting changes made directly on the device are synchronized back to the Teams Rooms Pro Management portal and reflected in the Settings tab of the device panel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No local device navigation path for the specific Gallery default setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android Gallery video prioritization default device settings local Pro portal setting name; Teams Rooms Android Gallery prioritize settings. Read Gallery release notes and portal settings documentation; the local option is named but no specific path is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No API, Microsoft Graph operation or PowerShell call is documented for setting the Gallery default through portal device settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Pro Management device settings Gallery PowerShell Microsoft Graph API update configuration; targeted Teams PowerShell and Graph reference searches. Opened pro-portal-settings, device-settings-available and rooms-release-note; no operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Teams Rooms on Android devices enrol in the Pro Management portal for central management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/enroll-a-device",
+      "quote": "For Teams Rooms on Android devices or Teams panels, the admin agent included on the device automatically connects to the Pro Management Portal. Devices once signed into Teams automatically enrolls and appears in the Teams Rooms Pro Management Portal.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-28T09:36:14.530Z",
+    "at": "2026-12-14T04:32:49.332Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -851,6 +796,12 @@
     },
     {
       "date": "2026-11-21",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-28",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

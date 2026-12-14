@@ -115,18 +115,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 98 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
+  claims: 98
   confirmed: 97
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "2ac36f00b6a4ef09e67157a48822bcb2"
 ---
 
@@ -218,8 +220,10 @@ cost: Variable. No separate charge for the queue is published, but the Triage Ag
 impact: Medium. Insider Risk Management analysts and investigators get a new alerts page and lose Alert Spotlight and the dashboard toggle; admins decide who sees agent output.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Scope; Governance guidance: Before rollout and At rollout / admin-path: Learn directs users to the Alerts (preview) tab in the left navigation of the Insider Risk Management solution. | Found: To access the unified alert experience, select the Alerts tab in the left navigation of the Insider Risk Management solution. | Fix: Replace every occurrence of 'Alerts (preview)' with 'Alerts' in What's changing, Scope, and the Before rollout and At rollout checklist bullets. The current activities page names the tab Alerts, without the preview suffix. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: The agent runs in the security context of the last user who saved its configuration. | Found: Agents run in the security context of the last user that saved the agent configuration. | Fix: Keep the statement and add: 'The separate preview overview instead describes the identity as the administrator who turned on the agent.' Cite https://learn.microsoft.com/purview/copilot-in-purview-agents, whose Identity row says 'Runs as the administrator who turned on the agent.' | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started
+- [supported, minor] Risk assessment: Security & identity / behaviour: The agent runs in the security context of the last user who saved its configuration. | Found: Agents run in the security context of the last user that saved the agent configuration. | Fix: Keep the statement and add: 'The separate preview overview instead describes the identity as the administrator who turned on the agent.' Add https://learn.microsoft.com/purview/copilot-in-purview-agents to sources; its Identity row says 'Runs as the administrator who turned on the agent.' | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started
 -->

@@ -108,18 +108,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 63
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "30583ae83f3e11bc29e2ba44a4ca3a8c"
 ---
 
@@ -221,10 +223,9 @@ cost: Low. The only cost the sources show is admin time to review permissions an
 impact: Medium. Anyone using Copilot to create presentations in PowerPoint for the web can name a file in a prompt instead of attaching it, so the change reaches deck authors, not only admins.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Copilot creates the generated presentation in a new file from referenced content. | Found: Now, when creating a presentation using Copilot from an existing presentation, it creates the new presentation in a new file without affecting the original presentation. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-30,-2025 to sources for the new-file statement. | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-30,-2025
-- [supported, minor] controls[2].ui; controls[2].note; Governance controls table / admin-path: The Purview route through Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork selects the policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path correctly reaches the policy location but stops before the label-exclusion control. Extend the row's note to say: 'After selecting the location, add a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' Keep the existing PowerShell qualification. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist tells readers to rely on is represented in the controls table. | Found: The checklist says 'rely on permissions and DLP there'; the table contains licence assignment, Restricted Content Discovery and DLP, but no permissions row. | Fix: Replace the OneDrive checklist bullet with: 'Plan separately for OneDrive: Restricted Content Discovery is not supported for OneDrive sites; check the DLP policy described in the controls table.'
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: DLP requirements; Governance guidance: Before rollout / licensing: The DLP control's licensing is described only by referral to Enterprise Plans and service descriptions, without an E5 prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: ... Content contains > Sensitivity labels | Fix: Replace the DLP licensing sentence with: 'The Copilot DLP page states that the tenant must have an E5 licence to configure Content contains > Sensitivity labels for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' Keep the existing cited URL, https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, blocker] rationale: cost / cost: The only cost the sources show is administrative time to review permissions and DLP. | Found: Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Replace the cost rationale with: 'Low. Indirect work includes reviewing permissions and DLP; the recommended DLP label-exclusion control requires an E5 licence. The release-note entry names no licence tier, meter or charge for implicit file references.' This distinguishes the feature's unresolved entitlement from the published control prerequisite. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

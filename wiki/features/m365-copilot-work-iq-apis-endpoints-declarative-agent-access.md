@@ -130,15 +130,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 88
+  claims: 70
+  confirmed: 69
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -243,10 +245,10 @@ cost: Variable. Work IQ API use is billed through usage-based billing in Copilot
 impact: Low. Admins and developers who register apps and set billing notice it first; end users are affected only when a custom app or agent built on the endpoint reaches them.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui, note; Governance controls: spending row / admin-path: Copilot > Cost management in Microsoft 365 admin center is the entry point for spending-policy configuration. | Found: In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption and manage spending associated with the supported services | Fix: Extend controls[2].ui.path and the rendered path to 'Copilot > Cost Management > Configuration > policy'. Add https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits#edit-spending-policy to sources. Its steps select Configuration and a policy, whose details contain Billing method and Spending limits. | Source: https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits
-- [supported, minor] controls[2].api, note; Governance controls: spending row / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates limits and billing methods on an existing spending policy. | Found: The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. When billingMethods changes stored funding from non-pay-as-you-go to a value that includes payAsYouGo ... also supply a billingInstrument | Fix: Keep the call unchanged. Add to controls[2].note and its rendered counterpart: 'The request body uses periodLimit and perUserLimit for limits, and billingMethods for funding. Changing stored non-pay-as-you-go funding to include payAsYouGo also requires a complete billingInstrument with billingSubscriptionId, billingResourceGroup and billingRegion.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
-- [contradicted, minor] Governance guidance: Before rollout, At rollout; Governance controls / consistency: Every control the governance checklist asks readers to review or configure has a corresponding controls-table row. | Found: Checklist: 'whether Work IQ API is selected'; 'Assign pilot users to a spending policy that includes Work IQ API.' Table note: 'user/group assignments and service access use separate operations.' | Fix: Remove the At rollout bullet 'Assign pilot users to a spending policy that includes Work IQ API.' Replace the Before rollout spending-policy bullet with 'Review the spending policies that would cover those users, including their per-user and policy limits and billing method.' These checklist controls have no table row; do not add rows in this correction.
+- [supported, minor] controls[2].ui; controls[2].note; Governance controls: third row / admin-path: Copilot > Cost management is the Microsoft 365 admin center entry point for spending-policy configuration. | Found: In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption and manage spending associated with the supported services | Fix: Extend controls[2].ui.path and the rendered path to 'Copilot > Cost Management > Configuration > policy'. Add https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits#edit-spending-policy to sources; it documents selecting Configuration and a policy to reach Billing method and Spending limits. | Source: https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits
+- [supported, minor] controls[2].api; controls[2].note; Governance controls: third row / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates spending limits and billing methods on an existing spending policy. | Found: The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. ... PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b | Fix: Keep the call unchanged. Add to controls[2].note and the rendered note: 'The request body uses periodLimit and perUserLimit for limits, and billingMethods for funding.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: Every control the governance checklist asks readers to review or configure has a corresponding controls-table row. | Found: Checklist: 'whether Work IQ API is selected'; 'Assign pilot users to a spending policy that includes Work IQ API.' Table note: 'user/group assignments and service access use separate operations.' | Fix: Remove the At rollout bullet 'Assign pilot users to a spending policy that includes Work IQ API.' Replace the Before rollout spending-policy bullet with 'Review the spending policies that would cover those users, including their per-user and policy limits and billing method.' These checklist controls have no table row; do not add rows in this correction.
 -->

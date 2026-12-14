@@ -84,18 +84,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 80
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "1992be61fc1ad9b5ccd19e100345dfe5"
 ---
 
@@ -191,8 +193,10 @@ cost: Low. Learn's agent licensing table lists MCP Apps (interactive UI widgets)
 impact: Low. Only people who use an agent that implements widgets see them, and developers must build those agents first. The roadmap says administrators keep managing these agents in the Microsoft 365 admin center.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions / behaviour: The documented widget host is {hashed-mcp-domain}.widget-renderer.usercontent.microsoft.com. | Found: Copilot renders widget UI under an MCP server-specific host with the following URL: `{hashed-mcp-domain}.widget-renderer.usercontent.microsoft` | Fix: Replace both occurrences of '{hashed-mcp-domain}.widget-renderer.usercontent.microsoft.com' with '{hashed-mcp-domain}.widget-renderer.usercontent.microsoft'. Both the current Learn fetch and direct web fetch give that host; one duplicate indexed search excerpt still gives the older .com address. | Source: https://learn.microsoft.com/plugins/plugin-mcp-apps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / User access default / default: All users is the default for the agent and plugin User access setting. | Found: All users - This option is the default. It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments. | Fix: Replace the last sentence of the User access paragraph with: "The page names All users as the default for that setting, subject to existing app policies and user assignments." The qualification is documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings
+- [supported, minor] Governance controls: User access default / default: All users is the default for the User access setting. | Found: All users - This option is the default. It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments. | Fix: Replace 'The page names All users as the default for that setting.' with 'The page names All users as the default for that setting, subject to existing app policies and user assignments.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings
 -->

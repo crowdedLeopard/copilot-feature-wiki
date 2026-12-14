@@ -83,18 +83,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 67
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "545b0b4db25d3d5fdccd4f1751029e1c"
 ---
 
@@ -193,4 +195,11 @@ The Learn page does not name a role needed to set these controls. The recording-
 risk: Low. The Learn page says pre-meeting consent is turned off by default and set in Teams meeting policies, so nothing changes until an admin enables it. Once on, participants who decline cannot join.
 cost: Low. The only cost the sources show is admin time to write, translate and test the consent message and to brief users. Teams requires a Teams licence for each user; a licence or meter specific to this feature is not yet published.
 impact: Low. Microsoft's notice says there is no impact to users or meetings unless admins enable the feature. Where a policy enables it, everyone joining that policy's organisers' meetings notices.
+-->
+
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: final sentence / command: The Set-CsTeamsMeetingPolicy reference says EnablePreMeetingConsent has no effect because the feature is not fully released. | Found: Controls whether participants must explicitly accept a custom consent dialog before they can join any meeting hosted by the tenant. Requires at least one consent content entry configured in TeamsPreMeetingConsentConfiguration. | Fix: Remove the sentence: "The Set-CsTeamsMeetingPolicy reference also says EnablePreMeetingConsent and PreMeetingConsentContentIdentifier have no effect because the feature is not fully released, while the feature guide documents using them." The current reference documents both parameters without that warning. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
+- [contradicted, blocker] What's changing: final sentence / command: The Set-CsTeamsMeetingPolicy reference says PreMeetingConsentContentIdentifier has no effect because the feature is not fully released. | Found: A string identifier that references the Id of the PreMeetingConsentContent configuration stored as meeting settings. Used by the Teams client to determine whether its locally cached consent content is up to date. Updated automatically when consent content changes. | Fix: Remove the same final sentence in What's changing that claims both parameters have no effect. Keep the separately supported warning that the feature guide still labels the feature Public Preview. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
 -->

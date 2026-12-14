@@ -3,7 +3,7 @@
   "roadmapId": 576759,
   "title": "Dynamics 365 Contact Center: handle waiting conversations when a queue closes or has no representatives signed in",
   "status": "verified-with-gaps",
-  "date": "2026-11-27",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,40 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 76,
-    "confirmed": 74,
+    "claims": 70,
+    "confirmed": 67,
     "unconfirmed": 0,
-    "contradicted": 2,
+    "contradicted": 3,
     "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 6
   },
-  "summary": "The briefing passes: Microsoft documentation supports the routing behaviour, opt-in setup and publishing-time credit consumption. Minor corrections should identify the API request properties, finish the editor guidance and align the risk rating with the opt-in default.",
+  "summary": "The roadmap details, routing behaviour and publishing-based credit consumption are supported. Minor corrections should clarify the control table, rate information and checklist coverage, and rate the risk before an administrator opts in rather than after publication.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing",
-      "type": "record",
-      "claim": "Roadmap item 576759 concerns handling waiting conversations when queues close or become unstaffed.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Dynamics 365 Contact Center: Unified routing - Handle waiting conversations when queues close or become unstaffed",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is June CY2026.",
@@ -69,7 +58,29 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: releasePhase",
       "type": "record",
       "claim": "The roadmap lists General Availability and Preview release phases.",
@@ -80,32 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The record lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Contact Center.",
+      "claim": "The roadmap products are Microsoft Copilot (Microsoft 365) and Dynamics 365 Contact Center.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Contact Center\"]",
@@ -113,21 +102,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-06T23:04:41.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-06T23:04:41\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 8,
       "where": "Scope",
       "type": "record",
-      "claim": "The roadmap says the feature is enabled by admins, makers or marketers for end users.",
+      "claim": "The roadmap describes the feature as enabled by admins, makers or marketers for end users.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled by admins/makers/marketers for end users",
@@ -135,21 +113,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "front matter: defaultState; summary; Why it matters; Scope; rationale: impact",
       "type": "default",
-      "claim": "The fallback is admin-opt-in and a draft playbook has no effect until published.",
+      "claim": "The feature is admin-opt-in: a draft playbook has no effect until an administrator publishes it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Administrators define the logic by using natural-language playbooks, and conversation orchestration handles the execution. ... Draft | The playbook is saved but not active.",
+      "quote": "Draft | The playbook is saved but not active. You can make changes freely. ... Review your configuration for any validation warnings, and then select Publish to activate the playbook.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "Licensing is mixed, with specific Dynamics 365 licensing requirements and consumption-based billing.",
+      "claim": "Licensing is mixed, combining specific Dynamics 365 licensing requirements with consumption-based billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "Specific licensing requirements apply to configure and use conversation orchestration in Dynamics 365 Contact Center. ... Set up consumption-based billing.",
@@ -157,84 +135,40 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance",
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance: Before rollout",
       "type": "licensing",
-      "claim": "Learn refers readers to the Dynamics 365 Licensing Guide for the licensing requirements.",
+      "claim": "The conversation orchestration prerequisites refer administrators to the Dynamics 365 Licensing Guide for specific licensing requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "Specific licensing requirements apply to configure and use conversation orchestration in Dynamics 365 Contact Center. Learn more in Dynamics 365 Licensing Guide.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The conversation orchestration article does not name the required licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"conversation orchestration\" \"Licensing Guide\" licence license; read configure-conversation-orchestration in full, including prerequisites. It refers to the guide without naming a licence; the guide itself could not be fetched.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The printed Copilot Service admin center path opens the advanced-conditions overflow playbook editor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "go to Customer support > Conversation Orchestration. ... select Prompt gallery. ... Overflow handling ... Manage overflow of incoming conversations using advanced conditions",
+      "severity": "minor",
+      "fix": "Keep the printed path, which stops in the correct editor. Add to the row note: 'In the editor, select Queues > Edit, choose Channel and Apply to, and save the selection; configure the template conditions and actions.' These remaining steps are on the cited conversation orchestration page."
     },
     {
       "n": 14,
-      "where": "Cost and licensing; Open questions",
-      "type": "licensing",
-      "claim": "The conversation orchestration page does not itself name the required licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Specific licensing requirements apply to configure and use conversation orchestration in Dynamics 365 Contact Center. Learn more in Dynamics 365 Licensing Guide.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
-      "type": "cost",
-      "claim": "Consumption-based billing is a prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Set up consumption-based billing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Cost and licensing; Governance guidance: Before rollout",
-      "type": "licensing",
-      "claim": "Using the Power Platform pay-as-you-go plan requires an Azure subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "If you use the Power Platform pay-as-you-go plan, you need an Azure subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A credit rate specifically for publishing this overflow playbook is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: conversation orchestration playbook publishing Copilot credits rate licensing; \"conversation orchestration\" \"credits\" \"rate\". Opened configure-conversation-orchestration, manage-overflow, setup-pay-as-you-go and requirements-messages-management; no playbook publishing rate found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Variable cost is appropriate because publishing consumes metered Copilot credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Conversation orchestration consumes Copilot credits only when you publish a playbook, which makes the configured orchestration logic active for use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The printed Copilot Service admin center path reaches the advanced-conditions overflow playbook editor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "In Copilot Service admin center, go to Customer support > Conversation Orchestration. ... select Prompt gallery. ... Overflow handling ... Manage overflow of incoming conversations using advanced conditions",
-      "severity": "minor",
-      "fix": "Keep the path and add to the row note: 'The path opens the playbook editor. Select Queues > Edit, choose Channel and Apply to, and save the queue selection; configure conditions and actions in the editor.' These steps are documented at https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration."
-    },
-    {
-      "n": 20,
       "where": "controls[0].api; Governance controls table and prose",
       "type": "command",
       "claim": "PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) updates the playbook's CC User Prompt record.",
@@ -242,57 +176,90 @@
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt",
       "quote": "Update ... PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) ... Writable columns/attributes ... msdyn_channel ... msdyn_exclusionlist ... msdyn_inclusionlist ... msdyn_prompt",
       "severity": "minor",
-      "fix": "Keep the call and add to the row note: 'The request body sets msdyn_prompt for the prompt, msdyn_channel for the channel, and msdyn_inclusionlist or msdyn_exclusionlist for queue selection. This updates the record; publishing through this call is not documented.' Reference: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt."
+      "fix": "Keep the call and add to the row note: 'The request body sets msdyn_prompt for the prompt, msdyn_channel for the channel, and msdyn_inclusionlist or msdyn_exclusionlist for queue selection. This updates the record; publication through this call is not documented.' The cited table reference lists these writable properties."
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document that updating the CC User Prompt record publishes the playbook or converts it into runtime format.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 CC User Prompt msdyn_ccuserprompt Web API publish playbook structured runtime. Read the CC User Prompt operations and writable properties and the orchestration article; no publishing contract for PATCH was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn identifies CC User Prompt as the table to add to a solution when exporting conversation orchestration playbooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "In the source environment, ensure the conversation orchestration playbooks are published. ... Select and add CC User Prompt from other tables to the solution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The queue-out-of-operating-hours playbook condition covers a queue closing while conversations are already waiting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Queue is out of operating hours | Evaluates whether the queue is outside its configured operating hours, including when the queue transitions out of operating hours while conversations are waiting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The all-representatives-signed-out playbook condition covers that state arising while conversations are already waiting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "All representatives are signed out | Evaluates whether all representatives in the queue are signed out, including when this state occurs while conversations are already waiting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The playbook out-of-operating-hours condition is evaluated continuously, including after transfers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
+      "quote": "The playbook condition is evaluated continuously, including after transfers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The queue's existing out-of-operating-hours overflow rule is evaluated once before queue entry, not when an already-waiting conversation's queue closes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
+      "quote": "Use the queue is out of operating hours condition in the existing overflow rules on the Queue page and playbooks. The system evaluates the queue overflow rules once only before the system adds the work item to the queue.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "role",
-      "claim": "System administrator or Omnichannel administrator is the prerequisite role.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Availability-based overflow can trigger immediately rather than waiting for time or volume conditions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "System administrator or Omnichannel administrator role.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
+      "quote": "Configure overflow handling to trigger immediately when eligible service representatives aren't available for a work item or queues are out of operating hours, instead of waiting for time or volume-based conditions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "Administrators define the conditions and fallback actions using natural language playbooks in conversation orchestration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Administrators define the logic by using natural-language playbooks, and conversation orchestration handles the execution. ... A playbook consists of a trigger event and a set of conditions and actions to run when the trigger event occurs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Queue is out of operating hours covers a queue closing while conversations are already waiting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Queue is out of operating hours ... Evaluates whether the queue is outside its configured operating hours, including when the queue transitions out of operating hours while conversations are waiting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "All representatives are signed out covers that state arising while conversations are already waiting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "All representatives are signed out ... Evaluates whether all representatives in the queue are signed out, including when this state occurs while conversations are already waiting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
       "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Closing representatives' browser sessions can trigger the signed-out condition.",
+      "claim": "Representatives signing out can trigger the signed-out condition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "All representatives sign out while conversations are waiting: Evaluates waiting conversations and is triggered when representatives sign out, close their browser session, or there's a network outage.",
@@ -300,7 +267,18 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Closing browser sessions can trigger the signed-out condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
+      "quote": "All representatives are signed out: Evaluates for incoming conversations and triggers when representatives sign out, close their browser session, or there's a network outage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "A network outage can trigger the signed-out condition.",
@@ -311,46 +289,68 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing",
+      "n": 25,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Representatives signing out can trigger the signed-out condition.",
+      "claim": "A playbook can automatically transfer a waiting conversation to another queue when the configured condition is met.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "All representatives are signed out: Evaluates for incoming conversations and triggers when representatives sign out, close their browser session, or there's a network outage.",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Transfer to another queue | Transfers the conversation to another queue when the configured conditions are met.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "A playbook can automatically transfer the customer's call to an external number.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Transfer to an external number | Transfers the conversation to an external number. ... automatically runs the relevant action in accordance with your configured playbooks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Offering callback is a supported playbook overflow action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Offer callback | Offers the customer a callback as an alternative to continuing to wait in the queue.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "What's changing; Governance controls",
+      "where": "summary; What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "The playbook's out-of-operating-hours condition is evaluated continuously, including after transfers.",
+      "claim": "Offering voicemail is a supported playbook overflow action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "The playbook condition is evaluated continuously, including after transfers.",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Offer voicemail | Offers voicemail as the configured action.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing; Governance controls",
+      "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The queue's own out-of-operating-hours overflow rule is evaluated once before queue entry, not when it closes with conversations waiting.",
+      "claim": "Keeping the conversation unassigned is a supported playbook overflow action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "Use the queue is out of operating hours condition in the existing overflow rules on the Queue page and playbooks. The system evaluates the queue overflow rules once only before the system adds the work item to the queue.",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Keep the conversation unassigned | Keeps the conversation unassigned in its current queue as the configured treatment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions; rationale: risk",
       "type": "behaviour",
-      "claim": "Representative-availability overflow triggers immediately rather than waiting for time or volume conditions.",
+      "claim": "A playbook can automatically end a conversation when its configured conditions are met.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "Configure overflow handling to trigger immediately when eligible service representatives aren't available for a work item or queues are out of operating hours, instead of waiting for time or volume-based conditions.",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "End conversation | Ends the conversation when the configured conditions are met.",
       "severity": null,
       "fix": null
     },
@@ -367,75 +367,9 @@
     },
     {
       "n": 32,
-      "where": "summary; What's changing; Risk assessment; Open questions",
-      "type": "behaviour",
-      "claim": "The configured fallback can transfer the conversation to another queue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Transfer to another queue | Transfers the conversation to another queue when the configured conditions are met.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions",
-      "type": "behaviour",
-      "claim": "The fallback can transfer a call to an external number.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-      "quote": "Transfer to external number | Transfer the call to an external contact(Voice channel only)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "summary; What's changing; Open questions",
-      "type": "behaviour",
-      "claim": "The fallback can offer callback.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Offer callback | Offers the customer a callback as an alternative to continuing to wait in the queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "summary; What's changing; Risk assessment; Open questions",
-      "type": "behaviour",
-      "claim": "The fallback can offer voicemail.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Offer voicemail | Offers voicemail as the configured action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing; Open questions",
-      "type": "behaviour",
-      "claim": "The fallback can keep the conversation unassigned.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Keep the conversation unassigned | Keeps the conversation unassigned in its current queue as the configured treatment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing; Risk assessment; Open questions; rationale: risk",
-      "type": "behaviour",
-      "claim": "The fallback can end the conversation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "End conversation | Ends the conversation when the configured conditions are met.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "where": "What's changing; Risk assessment: Data exposure; Scope; Governance guidance: Before rollout",
       "type": "availability",
-      "claim": "The callback action is voice channel only.",
+      "claim": "The callback overflow action applies to the voice channel only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "Offer direct callback | Offer the customer a callback option (Voice channel only)",
@@ -443,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "n": 33,
+      "where": "What's changing; Risk assessment: Data exposure; Scope; Governance guidance: Before rollout",
       "type": "availability",
-      "claim": "The voicemail action is voice channel only.",
+      "claim": "The voicemail overflow action applies to the voice channel only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "Send to voicemail | Route to voicemail for later follow-up (Voice channel only)",
@@ -454,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 34,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Without overflow handling, a work item enters the queue and the customer waits for a representative.",
+      "claim": "Without configured overflow handling, a work item is added to the queue and the customer waits for a representative.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "If you don't set up overflow handling, then by default, the work item is added to the queue and the customer waits to be connected to a service representative.",
@@ -465,18 +399,7 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The configured external-number transfer can run without a representative intervening.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Conversation orchestration monitors each conversation as conditions evolve ... and automatically runs the relevant action in accordance with your configured playbooks. ... Transfer to an external number",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Voicemail records customer messages.",
@@ -487,43 +410,32 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Callback can collect an alternative phone number when the customer chooses to provide one.",
+      "claim": "Callback can collect an alternative telephone number when the customer chooses to provide one.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Ask for alternate number: Select to call customers at a number of their choice. ... If customer opts for providing an alternative number to be called at, the AI agent takes the number.",
+      "quote": "Copilot AI agent: If customer opts for providing an alternative number to be called at, the AI agent takes the number.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "n": 37,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance controls; rationale: risk",
       "type": "behaviour",
-      "claim": "A published playbook automatically runs the configured actions when conditions are met.",
+      "claim": "A language model converts administrator-authored natural language playbooks into a structured runtime format.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Conversation orchestration monitors each conversation as conditions evolve ... and automatically runs the relevant action in accordance with your configured playbooks.",
+      "quote": "Administrators configure natural language playbooks. The system uses a language model to convert them to a structured runtime format. The system uses the resulting runtime format to perform playbook actions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Autonomy & actions; Governance controls",
-      "type": "behaviour",
-      "claim": "A language model converts the natural language playbook into a structured runtime format.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "The system uses a language model to convert them to a structured runtime format. The system uses the resulting runtime format to perform playbook actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 38,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "The converted output might not fully capture the intended playbook logic.",
+      "claim": "The converted playbook might not fully capture the intended logic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "Because the system uses a language model to convert playbooks into a structured runtime format, the converted output might not fully capture the intended playbook logic.",
@@ -531,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 39,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Deviations from the intended logic can be identified only at runtime.",
+      "claim": "Learn says deviations from intended playbook logic can be identified only during runtime.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "Any deviations can be identified only during runtime. Administrators should test and monitor runtime behavior and revise the playbook if orchestration doesn't work as intended.",
@@ -542,8 +454,8 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "n": 40,
+      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Save & publish immediately publishes edits to an active playbook into live routing.",
       "status": "supported",
@@ -553,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 41,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Deleting an active playbook immediately stops conversation orchestration for the corresponding queue.",
+      "claim": "Deleting an active playbook stops conversation orchestration for the corresponding queue immediately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "If you delete an active playbook, conversation orchestration stops for the corresponding queue immediately.",
@@ -564,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Multiple active playbooks for the same scenario and queue conflict and prevent publishing.",
+      "claim": "A second active playbook for the same queue and scenario is prevented from publishing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "You can't have multiple active playbooks for the same scenario and the same queue. This configuration creates a conflict that prevents publishing.",
@@ -575,21 +487,21 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 43,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Learn documents viewing conversation orchestration diagnostics through a custom query.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "You can view the diagnostics information by using a custom query. Learn more in Sample queries and dashboards.",
+      "quote": "conversation orchestration provides diagnostics information for each conversation that is processed by an active playbook. You can view the diagnostics information by using a custom query.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "summary; Cost and licensing; Governance guidance; rationale: cost",
+      "n": 44,
+      "where": "front matter: cost; summary; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Conversation orchestration consumes Copilot credits at playbook publication.",
+      "claim": "Copilot credits are the consumption unit, supporting the variable cost rating.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "Conversation orchestration consumes Copilot credits only when you publish a playbook, which makes the configured orchestration logic active for use.",
@@ -597,10 +509,21 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 45,
+      "where": "summary; Cost and licensing; Governance guidance: At rollout; rationale: cost",
+      "type": "cost",
+      "claim": "Conversation orchestration consumes credits at playbook publication rather than at conversation runtime.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Conversation orchestration consumes Copilot credits only when you publish a playbook, which makes the configured orchestration logic active for use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "After publication, the playbook can process any number of conversations without extra playbook Copilot credits.",
+      "claim": "A published playbook can process any number of conversations without consuming extra Copilot credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "After you publish, the playbook can process any number of customer conversations without consuming extra Copilot credits.",
@@ -608,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Saving a draft does not consume Copilot credits.",
+      "claim": "Saving a playbook as a draft does not consume Copilot credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "When you save the playbook as a draft or enable conversation orchestration, it doesn't consume Copilot credits.",
@@ -619,7 +542,7 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 48,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Enabling conversation orchestration does not consume Copilot credits.",
@@ -630,10 +553,32 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Consumption-based billing is a prerequisite for conversation orchestration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "Set up consumption-based billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing; Scope; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Using the Power Platform pay-as-you-go plan requires an Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "If you use the Power Platform pay-as-you-go plan, you need an Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The exemption for upgraded or newly created playbooks requires one branch only, alongside its other stated conditions.",
+      "claim": "The published credit exemption for upgraded or newly created playbooks requires one branch only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "An upgraded or newly created playbook doesn't use Copilot credits if it meets all of these conditions: ... It has one branch only.",
@@ -641,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 52,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The exemption requires the branch to contain only the waiting time in queue exceeds condition.",
+      "claim": "The credit exemption requires that the branch contain only the waiting-time-in-queue-exceeds condition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "The branch contains the waiting time in queue exceeds condition only.",
@@ -652,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 53,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The exemption requires no context variables.",
+      "claim": "The credit exemption requires that the playbook use no context variables.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "The playbook doesn't use context variables.",
@@ -663,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 54,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Playbooks with conditions other than waiting time in queue exceeds use credits.",
+      "claim": "Playbooks with other conditions use Copilot credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "Playbooks use Copilot credits if they include other conditions, multiple branches, or any context variables.",
@@ -674,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 55,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Playbooks with multiple branches use credits.",
+      "claim": "Playbooks with multiple branches use Copilot credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "Playbooks use Copilot credits if they include other conditions, multiple branches, or any context variables.",
@@ -685,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 56,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Playbooks with any context variables use credits.",
+      "claim": "Playbooks with any context variables use Copilot credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "Playbooks use Copilot credits if they include other conditions, multiple branches, or any context variables.",
@@ -696,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Cost and licensing",
+      "n": 57,
+      "where": "summary; Cost and licensing; Governance guidance: Before rollout",
       "type": "cost",
-      "claim": "The out-of-operating-hours and signed-out conditions fall outside the wait-time-only credit exemption.",
+      "claim": "The out-of-operating-hours and signed-out conditions fall outside the documented waiting-time-only credit exemption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
       "quote": "The branch contains the waiting time in queue exceeds condition only. ... Playbooks use Copilot credits if they include other conditions, multiple branches, or any context variables.",
@@ -707,10 +652,21 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A credit rate for publishing this particular overflow playbook is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"conversation orchestration\" \"credits\" \"rate\" publish; \"Contact Center Intelligence\" \"Orchestration\" \"credits\" rate. Read orchestration, overflow, consumption billing and Copilot Studio billing-rate pages; no playbook-specific rate found.",
+      "severity": "minor",
+      "fix": "Narrow the statement to: 'The conversation orchestration article publishes no fixed credit count per publish; its Estimate Copilot Credits usage section now directs administrators to Copilot Credits Estimator: select Contact Center Intelligence, Service Operations Agent, then Orchestration.' Use https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration. Replace the first Open questions bullet with 'What does Copilot Credits Estimator estimate for this overflow playbook?'"
+    },
+    {
+      "n": 59,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Save & publish on an active playbook is another publication, which should be budgeted as a credit-consuming event.",
+      "claim": "Saving and publishing changes to an active playbook is another publishing event to budget for.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "Conversation orchestration consumes Copilot credits only when you publish a playbook ... For active playbooks: Select Save & publish to save and immediately publish your changes.",
@@ -718,7 +674,18 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 60,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "The documented role prerequisite is System administrator or Omnichannel administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
+      "quote": "System administrator or Omnichannel administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "Scope",
       "type": "behaviour",
       "claim": "Unified routing must be enabled for the environment.",
@@ -729,7 +696,7 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 62,
       "where": "Scope",
       "type": "behaviour",
       "claim": "At least one queue must be configured for voice or messaging.",
@@ -740,7 +707,7 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 63,
       "where": "Scope",
       "type": "behaviour",
       "claim": "At least one workstream must be configured for voice or messaging.",
@@ -751,7 +718,7 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 64,
       "where": "Scope",
       "type": "behaviour",
       "claim": "A voice or messaging channel must be configured.",
@@ -762,9 +729,9 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Scope; Governance controls",
-      "type": "behaviour",
+      "n": 65,
+      "where": "controls[0]; Scope; Governance controls",
+      "type": "applicability",
       "claim": "A playbook can apply to all queues for the selected channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
@@ -773,9 +740,9 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Scope; Governance controls",
-      "type": "behaviour",
+      "n": 66,
+      "where": "controls[0]; Scope; Governance controls",
+      "type": "applicability",
       "claim": "A playbook can apply to a selected list of queues.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
@@ -784,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Scope; Governance controls",
-      "type": "behaviour",
-      "claim": "A playbook can apply to all queues except those excluded.",
+      "n": 67,
+      "where": "controls[0]; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "A playbook can apply to all queues except specified exclusions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
       "quote": "All queues except: Applies to all queues except the ones you exclude.",
@@ -795,81 +762,48 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Learn's creation procedure saves a draft and reviews validation warnings before publishing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Select Save. The playbook is saved as a draft. ... Review your configuration for any validation warnings, and then select Publish to activate the playbook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Learn identifies CC User Prompt as the table to add to a solution for exporting playbooks between environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-      "quote": "Select and add CC User Prompt from other tables to the solution. ... Select the solution and choose Export. Save the exported solution (.zip) file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The cited documentation does not establish that writing the CC User Prompt record publishes a playbook or generates its runtime format.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: msdyn_ccuserprompt Web API publish playbook structured runtime conversation orchestration. Read configure-conversation-orchestration and searched msdyn_ccuserprompt reference for publish/runtime; stage labels exist but no write-to-publish or conversion procedure is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
+      "n": 68,
       "where": "front matter: risk; rationale: risk",
       "type": "consistency",
-      "claim": "The medium risk rationale rates a published playbook rather than the opt-in control left at its default.",
+      "claim": "The medium risk rating is based on the actions of a published playbook rather than the new control left at its opt-in default.",
       "status": "contradicted",
       "source": "page",
-      "quote": "defaultState: admin-opt-in. Rationale: Medium. A published playbook can transfer, end or redirect live customer conversations on its own. Standard: low includes 'nothing happens until an admin opts in'; a new control is rated at its default.",
+      "quote": "defaultState: admin-opt-in. Rationale: 'Medium. A published playbook can transfer, end or redirect live customer conversations on its own'. The standard rates a new control at its default and includes 'nothing happens until an admin opts in' under low.",
       "severity": "minor",
-      "fix": "Set risk to 'low' and replace the risk rationale with 'Low. No new fallback action runs until an administrator configures and publishes a playbook.' Retain the supported warnings about actions after publication."
+      "fix": "Set risk to 'low' and replace the risk rationale with 'Low. No new fallback action runs until an administrator configures and publishes a playbook.' Keep the supported warnings about behaviour after publication."
     },
     {
-      "n": 75,
+      "n": 69,
       "where": "Governance guidance: Before rollout; Governance controls table",
       "type": "consistency",
-      "claim": "The checklist asks administrators to check consumption-based billing, but the controls table has no corresponding row.",
+      "claim": "The checklist instructs readers to check consumption-based billing, but no controls-table row covers billing setup.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Before rollout: 'Confirm consumption-based billing is set up for the environment, and an Azure subscription if you use pay-as-you-go'. The sole table row governs overflow actions and covered queues.",
+      "quote": "Before rollout: 'Confirm consumption-based billing is set up for the environment, and an Azure subscription if you use pay-as-you-go'. The sole controls row covers overflow actions and queue selection.",
       "severity": "minor",
-      "fix": "The Before rollout instruction to confirm consumption-based billing and the pay-as-you-go subscription has no corresponding controls-table row. Remove this checklist bullet in a correction that must not add rows; retain the documented billing prerequisites in Cost and licensing."
+      "fix": "Remove the Before rollout bullet beginning 'Confirm consumption-based billing is set up for the environment'. Retain the verified billing prerequisites in Cost and licensing and Scope; this correction need not add a control row."
     },
     {
-      "n": 76,
-      "where": "Open questions",
-      "type": "record",
-      "claim": "The roadmap's examples name callback, voicemail and another queue rather than the longer documented action list.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Customers can be guided to leave a voicemail, request a callback, or be transferred to another available queue",
-      "severity": null,
-      "fix": null
+      "n": 70,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist instructs readers to review the diagnostics custom query, but no controls-table row covers that monitoring surface.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "After rollout: 'Review the diagnostics custom query that Learn points to and compare the fallback actions taken with the playbook you wrote.' The sole controls row covers overflow actions and queue selection.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet beginning 'Review the diagnostics custom query'. Retain the supported explanation of diagnostics under Change & support; do not add a control row as part of this correction."
     }
   ],
   "precheck": {
-    "at": "2026-11-27T08:23:10.772Z",
+    "at": "2026-12-14T04:32:52.406Z",
     "summary": {
       "links": 6,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -880,28 +814,28 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-voicemail",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -910,7 +844,7 @@
         "side": "ui",
         "governs": "Overflow actions for a queue that is closed or has no representatives signed in, and the queues covered",
         "docs": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Customer support",
           "Conversation Orchestration",
@@ -918,22 +852,16 @@
           "Overflow handling",
           "Manage overflow of incoming conversations using advanced conditions"
         ],
-        "missing": [
-          "Customer support",
-          "Conversation Orchestration",
-          "Prompt gallery",
-          "Overflow handling",
-          "Manage overflow of incoming conversations using advanced conditions"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Overflow actions for a queue that is closed or has no representatives signed in, and the queues covered",
         "docs": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt",
-        "reachable": false,
+        "reachable": true,
         "token": "PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid)",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -947,6 +875,12 @@
     },
     {
       "date": "2026-11-20",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-27",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -4,7 +4,7 @@ slug: "microsoft-purview-insider-risk-management-expanding-note-capabilities-acr
 roadmapId: 564620
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Analysts can add notes to Insider Risk Management alerts, and system-generated notes log status, assignment and closure changes on alerts and cases. The roadmap lists it as launched; Learn still labels it preview."
+summary: "Analysts can add notes to Insider Risk Management alerts, and system-generated notes log status, assignment and closure changes on alerts and cases. The roadmap lists it as Launched; Learn still labels case system-generated notes preview."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -46,6 +46,9 @@ sources:
   - title: "Investigate insider risk threats in the Microsoft Defender portal"
     url: "https://learn.microsoft.com/defender-xdr/irm-investigate-alerts-defender"
     kind: "learn"
+  - title: "Microsoft Purview service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
+    kind: "learn"
   - title: "Which users can investigate alerts and cases, where notes are added (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
     kind: "learn"
@@ -70,7 +73,7 @@ controls:
     note: "Learn describes no such setting at the time of writing (November 2026)."
 confidence: "high"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-14"
 roadmapModified: "2026-10-06T22:56:31"
 changes:
   - date: "2026-11-22"
@@ -83,30 +86,34 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-14"
+    note: "Corrected the alerts navigation label to Alerts, and the maturity note: Learn no longer labels alert notes preview, but system-generated case notes still carry a preview label."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "5f1805b6c1e24613a6df08c3603a28d6"
+  contradicted: 0
+  attempts: 0
+  hash: "fdec8c9b49926b96bf1f1e68ab70d7bf"
 ---
 
 ## What's changing
 
 Insider Risk Management now lets analysts and investigators add notes directly on alerts, and adds system-generated notes that record changes on alerts and cases. The roadmap item describes this as a collaboration capability for documenting investigation progress and keeping an auditable timeline, with the note enhancements also made available in Cases.
 
-Microsoft Learn describes the behaviour in the unified alert experience, reached from the **Alerts (preview)** tab in the left navigation of Insider Risk Management. System-generated notes are added to an alert when its status changes, when the assigned user changes, or when the alert is closed. They appear in the **Notes** tab of the alert details panel. Learn adds that some system-generated notes might not appear for activity before July 1. Analysts and investigators can also add and view their own notes on alerts.
+Microsoft Learn describes the behaviour in the unified alert experience, reached from the **Alerts** tab in the left navigation of Insider Risk Management. System-generated notes are added to an alert when its status changes, when the assigned user changes, or when the alert is closed. They appear in the **Notes** tab of the alert details panel. Learn adds that some system-generated notes might not appear for activity before July 1. Analysts and investigators can also add and view their own notes on alerts.
 
 On cases, system-generated notes are added for a change in case status, a change in the assigned user, closure of a case and a case escalation. They sit beside analyst-written notes, which are added from the **Case notes** tab with **Add case note**. Comments typed in the **Confirm alert and create insider risk case** dialog box automatically become a case note.
 
-Limits Learn states: up to 50 manual notes per alert or case (system-generated notes are not counted), notes can't be edited or deleted at this time, and there's no sync between alert notes in Insider Risk Management and Microsoft Defender. The roadmap record gives status Launched, a preview date of July CY2026 and a target date of October CY2026, with release phases General Availability and Preview. Learn's notes sections are still headed "preview", so the two sources differ on maturity. Clouds listed on the record: Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD; platform: Web.
+Limits Learn states: up to 50 manual notes per alert or case (system-generated notes are not counted), notes can't be edited or deleted at this time, and there's no sync between alert notes in Insider Risk Management and Microsoft Defender. The roadmap record gives status Launched, a preview date of July CY2026 and a target date of October CY2026, with release phases General Availability and Preview. Learn no longer labels the alert notes sections preview, but its case system-generated notes section still carries a preview label. Clouds listed on the record: Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD; platform: Web.
 
 ## Why it matters
 
@@ -132,7 +139,7 @@ Microsoft has not been found to describe an admin switch for notes, and system-g
 
 **Change & support**
 
-- Alert notes belong to the unified alert experience on the **Alerts (preview)** tab. Learn says the classic and unified experiences would both be available for at least 60 days and that after August 31 only the unified experience will be supported, so analysts still on classic dashboards should be told where notes live.
+- Alert notes belong to the unified alert experience on the **Alerts** tab. Learn says the classic and unified experiences would both be available for at least 60 days and that after August 31 only the unified experience will be supported, so analysts still on classic dashboards should be told where notes live.
 - Alert notes do not sync to Microsoft Defender, per Learn, so Defender portal users will not see them next to the alerts shared with Defender XDR.
 
 ## Cost and licensing
@@ -147,9 +154,9 @@ Learn separately says that some Insider Risk Management indicators are available
 
 **Clouds and platform.** The roadmap record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, on the Web platform.
 
-**Where it appears.** Alert notes are described in the unified alert experience under **Alerts (preview)**; case notes are in the **Case notes** tab of a case.
+**Where it appears.** Alert notes are described in the unified alert experience under **Alerts**; case notes are in the **Case notes** tab of a case.
 
-**Rollout.** The roadmap item is Launched with a target of October CY2026. Learn's notes sections still carry a preview label, and Learn does not state a rollout mechanism or a tenant switch.
+**Rollout.** The roadmap item is Launched with a target of October CY2026. Learn no longer labels the alert notes sections preview, but its case system-generated notes section still carries a preview label. Learn does not state a rollout mechanism or a tenant switch.
 
 ## Governance guidance
 
@@ -157,7 +164,7 @@ Learn separately says that some Insider Risk Management indicators are available
 
 - Write a short standard for what analysts may put in a note, because saved notes can't be edited or deleted at this time.
 - Check membership of the role groups that can investigate alerts and cases, and who holds the **Insider Risk Management** role group, using the first controls row.
-- Tell analysts that alert notes live in the unified alert experience under **Alerts (preview)** and that Learn says there's no sync to Microsoft Defender.
+- Tell analysts that alert notes live in the unified alert experience under **Alerts** and that Learn says there's no sync to Microsoft Defender.
 
 ### At rollout
 
@@ -167,7 +174,7 @@ Learn separately says that some Insider Risk Management indicators are available
 ### After rollout
 
 - Sample a few alerts and cases to confirm notes follow the agreed standard.
-- Re-check Learn's notes sections and the roadmap item for the removal of the preview label and any change to the edit and delete limitation.
+- Re-check Learn's case notes section and the roadmap item for the removal of the preview label on system-generated case notes and any change to the edit and delete limitation.
 
 ## Governance controls
 
@@ -185,7 +192,7 @@ Learn describes no tenant setting that turns alert notes or case notes on or off
 
 ## Open questions
 
-- Is the notes capability fully available, or still preview? The roadmap says Launched and lists General Availability and Preview, while Learn headings still say preview. Watch the Learn pages for Insider Risk Management alerts and cases, and Message center.
+- When will system-generated case notes leave preview? The roadmap lists the item as Launched with General Availability and Preview phases. Learn no longer labels the alert notes sections preview, but its case system-generated notes section still carries a preview label. Watch the Learn pages for Insider Risk Management alerts and cases, and Message center.
 - Do manual and system-generated notes appear in the Insider risk audit log? Learn's audit log page lists Alerts and Cases among its categories but does not name notes.
 - Will Microsoft add the ability to edit or delete notes, which Learn says isn't possible at this time, and how does that interact with your retention rules?
 - Will alert notes sync with Microsoft Defender in future? Learn currently says there's no sync.
@@ -196,11 +203,8 @@ cost: Low. Learn's notes sections name no separate licence or meter, so the know
 impact: Medium. Analysts and investigators who work alerts and cases see the Notes tab and the automatic entries; other users and admins outside those role groups are not described as affected.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Risk assessment: Change & support; Scope; Governance guidance: Before rollout / admin-path: The unified alert experience is reached through the Alerts (preview) tab in Insider Risk Management. | Found: To access the unified alert experience, select the **Alerts** tab in the left navigation of the Insider Risk Management solution. | Fix: Replace every occurrence of the navigation label 'Alerts (preview)' with 'Alerts'. The documented route is Microsoft Purview portal > Insider Risk Management > Alerts. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
-- [contradicted, blocker] summary; What's changing; Scope: Rollout; Open questions / availability: Learn's alert and case notes sections are still headed preview. | Found: ### System-generated notes for alerts In the unified alert experience, system-generated notes are automatically added to alerts | Fix: Replace the maturity comparison wherever repeated with: 'The roadmap lists the item as Launched with General Availability and Preview phases. Learn no longer labels the alert notes sections preview, but its case system-generated notes section still carries a preview label.' | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Notes are included within the licensing entitlement of Insider Risk Management. | Found: | Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | | --- | --- | | Insider Risk Management | Included | | Fix: Keep licensing.model as included. Add to licensing.notes and Cost and licensing: 'Supported subscriptions include Microsoft 365 E5/A5/G5; the Microsoft Purview service-description table lists Insider Risk Management as included.' Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description to sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: Notes are included within the supported Microsoft 365 subscriptions that provide Insider Risk Management. | Found: | Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | | --- | --- | | Insider Risk Management | Included | | Fix: Keep licensing.model as included. Add to licensing.notes and Cost and licensing: 'For example, Microsoft 365 E5 includes Insider Risk Management.' Cite the already-listed Microsoft Purview service description: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

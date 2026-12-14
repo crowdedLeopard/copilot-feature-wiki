@@ -28,7 +28,7 @@ sources:
   - title: "Claude models from Anthropic in Microsoft Online Services"
     url: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor"
     kind: "learn"
-  - title: "Enable Claude models only for Copilot experiences in Microsoft 365 apps"
+  - title: "The \"All users for Microsoft 365 apps only\" option for Claude models is now retired"
     url: "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps"
     kind: "learn"
   - title: "Assign AI provider access to users and groups"
@@ -50,7 +50,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences"
+      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models"
       docs: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor"
     api: null
     note: "AI Administrator or Global Administrator role. Applied per AI provider, not per model. Not confirmed to cover every model Agent Mode will offer."
@@ -61,7 +61,7 @@ controls:
     note: "Microsoft Learn documents no such switch at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-14"
 roadmapModified: "2026-01-13T00:00:10"
 changes:
   - date: "2026-11-22"
@@ -82,19 +82,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Correction: updated the Anthropic admin path label, replaced the blanket EU Data Boundary statement with the Opus 5.5 and Sonnet 5.5 coverage, and replaced the regional defaults with the 9 December 2026 retirement outcome."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 51
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "a69ad6e8fd8322c40f794f05a4b82a49"
+  contradicted: 0
+  attempts: 0
+  hash: "756ab2b122fd87f5f2fe3c773d8c6269"
 ---
 
 ## What's changing
@@ -117,7 +121,7 @@ Microsoft has not stated what happens on arrival, so base planning on no source 
 
 **Data exposure**
 
-- If the picker offers Anthropic's Claude models, Learn says Claude models in Copilot in Microsoft 365 apps are currently excluded from the EU Data Boundary and, where applicable, in-country processing commitments. Which models Agent Mode will offer is not stated. The Anthropic provider setting (first row of the controls table) is the documented control.
+- If the picker offers Anthropic's Claude models: as of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary; other Claude models are not yet covered. Microsoft says to select Models hosted within the EU and disable flex routing for all processing to remain within the boundary. Learn also says Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable. Which models Agent Mode will offer is not stated. The Anthropic provider setting (first row of the controls table) is the documented control.
 - Learn describes "Anthropic models with Data Retention" as off by default for all scenarios, so they need a separate opt-in by the tenant admin. The roadmap does not say whether Agent Mode would list such models.
 
 **Security & identity**
@@ -131,7 +135,7 @@ Microsoft has not stated what happens on arrival, so base planning on no source 
 **Change & support**
 
 - Expect users to compare output between models and to ask the service desk which one to use. Prepare short guidance once Microsoft names the models.
-- For tenants in the EU, EFTA and the UK, Learn says the "All users for Microsoft 365 apps only" Anthropic option is removed on 9 December 2026, and that tenants with it selected or with no selection move to "All users". Check the setting before that date.
+- Microsoft retired All users for Microsoft 365 apps only on 9 December 2026; Learn says tenants with it selected or with no selection moved to "All users". Review the tenant's current Anthropic configuration now.
 
 ## Cost and licensing
 
@@ -143,15 +147,15 @@ A licence requirement or credit rate specific to choosing a model in Agent Mode 
 
 The roadmap lists Word and Microsoft Copilot (Microsoft 365) as the products, Web as the platform, Worldwide (Standard Multi-Tenant) as the cloud and General Availability as the release phase. The users in scope, the licence they need and any prerequisites are not stated.
 
-For Anthropic models in general, Learn says Microsoft enables Claude models by default for most customers in the commercial cloud, excluding the EU, EFTA and the UK, where they are disabled by default. The separate apps-only guidance says the setting is enabled by default for EU, EFTA and UK tenants created after 25 March 2026; check the actual tenant setting. Changing the provider setting needs the AI Administrator or Global Administrator role. These statements are about Anthropic models and the provider setting, not about this feature.
+For Anthropic models in general, Learn says Microsoft enables Claude models by default for most customers in the commercial cloud. For eligible tenants affected by the 9 December 2026 retirement, a previous apps-only selection or no selection now means All users; other selections, including No users, are unchanged. Check the current tenant setting. Changing the provider setting needs the AI Administrator or Global Administrator role. These statements are about Anthropic models and the provider setting, not about this feature.
 
 ## Governance guidance
 
 ### Before rollout
 
 - Open the Anthropic provider setting in the Microsoft 365 admin center and record whether Anthropic is available to all users, specific users and groups, or no users.
-- Decide whether processing outside the EU Data Boundary is acceptable if Claude models appear in the picker, and involve your data protection lead in that decision.
-- If your tenant is in the EU, EFTA or the UK, review the Anthropic setting before 9 December 2026, when the "All users for Microsoft 365 apps only" option is removed.
+- Review the documented processing location for any Claude model offered in the picker with your data protection lead.
+- Review the tenant's current Anthropic configuration now: Microsoft retired All users for Microsoft 365 apps only on 9 December 2026.
 - Brief the service desk that the roadmap plans model choice in Agent Mode in Word on the web, and that no date or model list is confirmed.
 
 ### At rollout
@@ -172,7 +176,7 @@ For Anthropic models in general, Learn says Microsoft enables Claude models by d
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users can access Anthropic models in Copilot experiences</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator or Global Administrator role. Applied per AI provider, not per model. Not confirmed to cover every model Agent Mode will offer.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose who can access Anthropic models for Copilot and generative AI experiences <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users can access Anthropic models in Copilot experiences</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator or Global Administrator role. Applied per AI provider, not per model. Not confirmed to cover every model Agent Mode will offer.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose which users can access Anthropic models <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant or per-app switch for model choice in Agent Mode in Word</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such switch at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -190,19 +194,7 @@ Because the models Agent Mode will offer are not stated, the provider setting ma
 - Is the February CY2026 target still current, given the status is still In development?
 
 <!-- rationale
-risk: Medium. If the picker offers Anthropic models, Learn says Claude models in Copilot in Microsoft 365 apps are outside the EU Data Boundary; which models Agent Mode will offer is not stated.
+risk: Medium. If the picker offers Claude models, only Claude Opus 5.5 and Sonnet 5.5 are covered by the EU Data Boundary processing commitment for eligible customers, as of 9 December 2026; which models Agent Mode will offer is not stated.
 cost: Low. No licence or meter specific to model choice in Agent Mode is published; the known cost is the Microsoft Copilot licence users already need, plus admin time.
 impact: Medium. Users of Agent Mode in Word on the web would see a choice of models; Microsoft has not stated whether the picker is on by default.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui / admin-path: The Anthropic access path ends at 'Choose who can access Anthropic models for Copilot and generative AI experiences'. | Found: Under **Choose which users can access Anthropic models**, select **All users**, or specify users and groups, and then select **Save**. | Fix: Replace the path in front matter and the rendered table with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. The cited page now uses this label. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [contradicted, blocker] Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk / availability: Claude models used in Microsoft 365 apps are currently outside the EU Data Boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment. | Fix: Replace the blanket EU Data Boundary statements in Data exposure and the risk rationale with: 'As of 9 December 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the EU Data Boundary; other Claude models are not yet covered. Microsoft says to select Models hosted within the EU and disable flex routing for all processing to remain within the boundary.' Cite https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. Replace the related Before rollout bullet with 'Review the documented processing location for any Claude model offered in the picker with your data protection lead.' | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [contradicted, blocker] Scope / default: Claude models are disabled by default in the EU, EFTA and UK as a blanket regional exception. | Found: If you hadn't previously made any selection, the option is now set to All users. If you had selected any other option, including No users, your selection hasn't changed. | Fix: Remove 'excluding the EU, EFTA and the UK, where they are disabled by default'. Follow the supported commercial-cloud statement with: 'For eligible tenants affected by the 9 December 2026 retirement, a previous apps-only selection or no selection now means All users; other selections, including No users, are unchanged. Check the current tenant setting.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
-- [contradicted, blocker] Scope / default: The separate apps-only setting is enabled by default for EU, EFTA and UK tenants created after 25 March 2026. | Found: The All users for Microsoft 365 apps only option is no longer available. | Fix: Remove the sentence beginning 'The separate apps-only guidance says the setting is enabled by default'. The setting has been retired; use the current migration and tenant-review wording specified for the preceding regional-default claim instead. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance guidance: Before rollout / date: The apps-only Anthropic option is removed on 9 December 2026, and administrators should check before that date. | Found: On December 9, 2026, we retired the All users for Microsoft 365 apps only option that was available for eligible tenants when Anthropic is enabled as a subprocessor. | Fix: Replace the future-facing removal sentence and both 'before 9 December' instructions with: 'Microsoft retired All users for Microsoft 365 apps only on 9 December 2026. Review the tenant's current Anthropic configuration now.' Retain the separately verified descriptions of how previous selections changed. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
-- [supported, minor] Cost and licensing; Open questions / absence: The sources do not establish how choosing a different model in this particular Agent Mode picker changes consumption. | Found: Searched: site:learn.microsoft.com/copilot "Word" "model" "Credits"; Word Agent Mode model choice licensing. Read USL/UBB and billing overview: general model selection and metered Office models are documented, but no explicit mapping to this item's picker. | Fix: Replace 'the sources read do not say whether choosing a different model changes consumption' with 'Microsoft documents model selection within the user subscription licence, with fair-use or usage limits for included models. Advanced AI and frontier models can use usage-based billing and consume Copilot Credits; the billing overview now lists models with usage-based billing in Copilot Chat and Office. How those rules map to this roadmap item's picker is not stated.' Cite https://learn.microsoft.com/copilot/plan/user-subscription-license-usage-based-billing and https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits.
 -->

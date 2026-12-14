@@ -87,10 +87,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -196,8 +198,8 @@ cost: Low. The release notes name no licence or meter, so the only cost the sour
 impact: Low. Only users who receive a notification that leads to a site SmartScreen blocks as a scam, phishing or malware page see the behaviour.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The low impact rating fits this automatic change to existing notification behaviour. | Found: impact: "low"; defaultState: "on". The scale defines low as "admins only, or a small opt-in group" and high as "most users, or a change to default behaviour". | Fix: Set impact to high. Replace the impact rationale with: "High. Edge automatically changes notification behaviour when a notification leads to a SmartScreen-blocked scam, phishing or malware page; affected users do not opt in to this protection."
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: A low impact rating fits this automatic change to existing notification behaviour. | Found: impact: "low"; defaultState: "on". The assessment scale defines low as "admins only, or a small opt-in group" and high as "most users, or a change to default behaviour". | Fix: Set impact to high. Replace the impact rationale with: "High. Edge automatically changes notification behaviour when a notification leads to a SmartScreen-blocked scam, phishing or malware page; affected users do not opt in to this protection."
 -->

@@ -52,10 +52,10 @@ controls:
       kind: "powershell"
       call: "Set-HVEAccountBillingPolicy -Identity <HVE account> -BillingPolicyId <billing policy GUID>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hveaccountbillingpolicy?view=exchange-ps"
-    note: "Documented for HVE today; requires Microsoft 365 pay-as-you-go billing for the tenant. It does not limit who an account can email."
+    note: "Documented for HVE today; requires Microsoft 365 pay-as-you-go billing for the tenant. On the Billing policies tab, select a different billing policy from the drop-down menu."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-14"
 roadmapModified: "2026-11-20T23:20:27"
 changes:
   - date: "2026-11-21"
@@ -70,19 +70,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 52 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected after verification: removed an unsupported statement that the billing policy does not limit who an account can email and the claim that no person approves each message; added the Billing policies tab step to the control note."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
-  unconfirmed: 2
+  claims: 47
+  confirmed: 47
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "d2fda50b11fff9859775e71b49eaacc2"
+  attempts: 0
+  hash: "bc479e8e020cfb01b83689431f151bf4"
 ---
 
 ## What's changing
@@ -109,7 +113,7 @@ The decision for a service owner is which applications, if any, should be allowe
 - The roadmap names throttling, quotas and suppression of problem recipients to protect sending reputation. Their values and whether admins can adjust them are not yet published.
 
 **Autonomy & actions**
-- HVE mail is sent by applications and devices with no person approving each message, so a misconfigured or looping application could create external sends and charges until someone notices.
+- HVE mail is sent by applications and devices, so a misconfigured or looping application could create external sends and charges until someone notices.
 
 **Change & support**
 - Support teams will field questions about external bounces and suppressed recipients. Microsoft Learn documents no suppression-list control for external HVE mail at the time of writing (November 2026).
@@ -149,7 +153,7 @@ External sending is enabled per HVE account, according to the roadmap. Prerequis
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether an HVE account may send to external recipients</strong><br><small class="controls__note">The roadmap says admins enable it per HVE account with a cmdlet; Microsoft Learn names no such setting or cmdlet yet.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Billing policy that lets an HVE account send and be charged</strong><br><small class="controls__note">Documented for HVE today; requires Microsoft 365 pay-as-you-go billing for the tenant. It does not limit who an account can email.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Mail flow › High Volume Email › account › Billing policies <a href="https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-HVEAccountBillingPolicy -Identity &lt;HVE account&gt; -BillingPolicyId &lt;billing policy GUID&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-hveaccountbillingpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Billing policy that lets an HVE account send and be charged</strong><br><small class="controls__note">Documented for HVE today; requires Microsoft 365 pay-as-you-go billing for the tenant. On the Billing policies tab, select a different billing policy from the drop-down menu.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Mail flow › High Volume Email › account › Billing policies <a href="https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-HVEAccountBillingPolicy -Identity &lt;HVE account&gt; -BillingPolicyId &lt;billing policy GUID&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-hveaccountbillingpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -169,13 +173,4 @@ Set-HVEAccountSettings is documented with only a Reply-To parameter at the time 
 risk: Medium. Once an HVE account is enabled, an app or device can send mail outside the organisation; the roadmap names throttling and suppression as protections, but their values are not yet published.
 cost: Variable. The roadmap says billing will be per external recipient; HVE is billed through Microsoft 365 pay-as-you-go, and no external-recipient rate is yet published.
 impact: Low. Admins and the owners of the apps and devices that send through HVE accounts notice it; ordinary users see no change.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[1].note; Governance controls table / applicability: The billing policy does not limit who an HVE account can email. | Found: Searched: "High Volume Email" "billing policy" recipients restrictions; "HVE" "billing policy" "recipient" "restrict". Opened Manage High Volume Email and Set-HVEAccountBillingPolicy; they describe billing mapping, not an assurance of unrestricted recipient reach. | Fix: Delete 'It does not limit who an account can email.' from controls[1].note and the matching rendered row note. Retain the documented billing-policy function and tenant billing prerequisite.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: HVE messages are sent with no person approving each message. | Found: Searched: High Volume Email automatic sending human approval per message workflow. Opened Manage High Volume Email and read approval-workflow search excerpts; automated messaging is documented, but the absence of per-message approval is not stated. | Fix: Remove 'with no person approving each message' from the Autonomy & actions bullet. Retain application/device sending and the analysis about a misconfigured or looping application creating sends and charges.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Exchange admin center > Mail flow > High Volume Email > account > Billing policies reaches the page for billing-policy assignment. | Found: In the left navigation, select Mail flow, and then select High Volume Email. ... Select an HVE account from the list to open the account details. ... When you open an account, two tabs are available | Fix: Keep the path, which stops on the right page. Append to controls[1].note and the rendered row note: 'On the Billing policies tab, select a different billing policy from the drop-down menu.' This final selection is documented at https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365. | Source: https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365
 -->
