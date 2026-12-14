@@ -62,7 +62,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy"
     kind: "learn"
 videos: []
-related: ["viva-feature-access-management","microsoft-viva-network-analytics-enhancements"]
+related: ["viva-feature-access-management"]
 controls:
   - governs: "Whether a corporate communicator has the advanced moderation permission"
     scope: "user"
@@ -96,7 +96,7 @@ controls:
     note: "Managed by the Engage admin; supports tenant, group and user policies and user opt-out. Disabling for the tenant retroactively deletes summarisation history."
 confidence: "high"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-14"
 roadmapModified: "2025-01-31T00:15:03"
 changes:
   - date: "2026-11-25"
@@ -109,19 +109,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected: AI Summarization notes now say user and group policies take priority over a tenant-level disable policy; removed two After rollout steps that had no control row."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 73
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "c17deb6dbe0ff0584d1d2810252f75b1"
+  contradicted: 0
+  attempts: 0
+  hash: "6f2e75249bf12d148e836e6ea05ff825"
 ---
 
 ## What's changing
@@ -143,7 +147,7 @@ If nobody acts, nothing changes: the permission is off until an admin assigns it
 ## Risk assessment
 
 **Data exposure**
-- Theme moderation is built on the AI Summarization service, which Learn says controls all AI data processing for the network and is enabled by default for all users. Granting this permission adds communicators as people who can direct that processing towards chosen themes; the AI Summarization control (table row 3) governs whether processing happens at all.
+- Theme moderation is built on the AI Summarization service, which Learn says controls all AI data processing for the network and is enabled by default for all users. Granting this permission adds communicators as people who can direct that processing towards chosen themes; the AI Summarization control (table row 3) governs processing through tenant, user and group policies, with user and group policies taking priority.
 - Detected conversations stay visible in the advanced moderation pages for 30 days; after that they are found through network export, eDiscovery or Engage search. Microsoft says AI summarization and theme extraction only access content within communities and groups each user has permission to view, and do not expose private-community content to unauthorized users ([AI Summarization and theme extraction FAQ](https://learn.microsoft.com/viva/engage/lmc-ai-summ-and-theme-extraction-faq)).
 
 **Security & identity**
@@ -183,8 +187,6 @@ The Engage admin roles page says Viva Engage admin roles other than Global and E
 
 ### After rollout
 - Review the Admin Roles list each quarter and remove the permission from communicators who no longer moderate.
-- Review the theme list against the 30-theme limit and retire themes that produce noise.
-- Use network export or eDiscovery for conversations older than 30 days, which drop out of the advanced moderation pages.
 
 ## Governance controls
 
@@ -202,7 +204,7 @@ The Engage admin roles page says Viva Engage admin roles other than Global and E
 - The advanced moderation permission is set per corporate communicator in the Viva Engage admin center. The Microsoft Graph Viva Engage role API assigns roles such as Corporate Communicator, but its role member object carries only the user and assignment date, so it does not set the advanced moderation permission at the time of writing (November 2026).
 - The Graph role API is supported only for Viva Engage networks in native mode.
 - Theme actions are set by whoever creates the theme, in Communications dashboard > Advanced moderation > Add theme, through the **Auto-mute** and **Email notification** toggles; blocking new content is configured per theme.
-- AI Summarization is governed through Viva Feature Access Management by the Engage admin. Disabling it for the tenant stops all processing of Engage threads and retroactively deletes history data; Learn advises creating a user or group policy to avoid that. Changes generally take effect within 24 hours.
+- AI Summarization is governed through Viva Feature Access Management by the Engage admin. The Disabled state stops processing of Engage threads and tenant disablement retroactively deletes history data; individual user and group policies take priority over a tenant-level policy, so check those policies before relying on a tenant-wide disable policy. Learn advises creating a user or group policy to avoid the deletion. Changes generally take effect within 24 hours.
 
 ## Open questions
 
@@ -216,13 +218,4 @@ The Engage admin roles page says Viva Engage admin roles other than Global and E
 risk: Low. The advanced moderation permission is off by default, so nothing changes until an admin grants it; once granted, a communicator can monitor and mute conversations across the network, so the choice of holders matters.
 cost: Low. The permission is a role setting with no licence of its own published; theme moderation needs at least 50% of users on Viva Suite or Viva Employee Communications and Communities, and keyword monitoring is in the Microsoft 365 enterprise plan.
 impact: Low. Only Engage admins and the corporate communicators they choose see the change; employees notice only through moderation actions such as muted conversations.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: final bullet; Risk assessment: Data exposure / applicability: Disabling AI Summarization for the tenant stops all processing of Engage threads, without qualification for user or group policies. | Found: Individual user and group level policies always take priority over a tenant-level policy. | Fix: Replace 'Disabling it for the tenant stops all processing of Engage threads and retroactively deletes history data' with 'The Disabled state stops processing of Engage threads and tenant disablement retroactively deletes history data; individual user and group policies take priority over a tenant-level policy, so check those policies before relying on a tenant-wide disable policy.' In Risk assessment, qualify 'governs whether processing happens at all' as 'governs processing through tenant, user and group policies, with user and group policies taking priority'. Source: https://learn.microsoft.com/viva/engage/engage-ai-summarization. | Source: https://learn.microsoft.com/viva/engage/engage-ai-summarization
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to review and retire moderation themes is represented in the controls table. | Found: Review the theme list against the 30-theme limit and retire themes that produce noise. The table covers permission assignment, Corporate Communicator role assignment and AI Summarization, not theme management. | Fix: Remove the After rollout bullet 'Review the theme list against the 30-theme limit and retire themes that produce noise.' It has no corresponding controls-table row; do not add a row as part of this correction.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to use network export or eDiscovery is represented in the controls table. | Found: Use network export or eDiscovery for conversations older than 30 days, which drop out of the advanced moderation pages. The controls table has no network export or eDiscovery row. | Fix: Remove the After rollout bullet 'Use network export or eDiscovery for conversations older than 30 days, which drop out of the advanced moderation pages.' Keep the supported retrieval information in Risk assessment; do not add rows as part of this correction.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 570865,
   "title": "Microsoft Dataverse: run prompt columns on existing records in bulk (backfill)",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-14",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,51 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 89,
-    "confirmed": 89,
+    "claims": 93,
+    "confirmed": 93,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: Microsoft supports the backfill controls, their defaults, credit consumption and documented job limits. The admin paths and AI prompts API are valid; the job-management instructions should include selecting a job and opening its Actions menu.",
+  "summary": "The documented controls, maker opt-in, credit consumption and roadmap details are supported. The earlier fetch warnings did not reproduce; the only correction is to finish the System jobs instructions with the job selection and Actions menu.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; front matter: roadmapId",
       "type": "record",
-      "claim": "Dataverse prompt columns can generate values for existing records in bulk.",
+      "claim": "This briefing describes roadmap item 570865, Microsoft Dataverse prompt column backfill.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Prompt columns can now generate AI values for records that already exist in your table, not just new or updated ones.",
+      "quote": "\"id\": 570865, \"title\": \"Microsoft Dataverse: Prompt column values in bulk for existing records (backfill)\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; rationale: risk",
-      "type": "record",
-      "claim": "Makers choose whether to apply a prompt to existing records in bulk.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Makers can choose to apply a prompt to existing records in bulk",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing; rationale: risk",
-      "type": "record",
-      "claim": "Makers can filter bulk processing to the rows they need.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "optionally filtered to just the rows they need",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -69,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 3,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
@@ -80,18 +58,7 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap gives no preview date.",
@@ -102,7 +69,18 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: products; Scope",
       "type": "record",
       "claim": "The roadmap lists Power Apps, Microsoft Dataverse and Microsoft Power Platform governance and administration.",
@@ -113,18 +91,7 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 7,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -135,8 +102,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: clouds; Scope; Open questions",
+      "n": 8,
+      "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC.",
       "status": "supported",
@@ -146,8 +113,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: clouds; Scope; Open questions",
+      "n": 9,
+      "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC High.",
       "status": "supported",
@@ -157,10 +124,21 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 10,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-15T22:47:30.",
+      "claim": "The roadmap modification timestamp is 2026-10-15T22:47:30.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-15T22:47:30\"",
@@ -168,21 +146,208 @@
       "fix": null
     },
     {
+      "n": 12,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Makers can generate prompt column values for existing records in bulk, not just new or updated records.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Prompt columns can now generate AI values for records that already exist in your table, not just new or updated ones.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes optionally filtering the existing records to process.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Makers can choose to apply a prompt to existing records in bulk, optionally filtered to just the rows they need",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 14,
-      "where": "front matter: defaultState; summary; rationale: risk",
-      "type": "default",
-      "claim": "Backfill is user-opt-in: the gate is on by default but a maker chooses the bulk option.",
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Bulk backfill is controlled in Power Platform admin center under Manage > Environments > environment > Settings > Product > Features > Allow bulk processing of existing records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "It is on by default. ... On the column panel, check Also generate values for Existing records in bulk.",
+      "quote": "Select your environment and go to **Settings** > **Features**. ... **Allow bulk processing of existing records**: This is the main setting that controls running prompt on existing records in bulk in an environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.model; Cost and licensing",
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "An API or command for the Allow bulk processing of existing records switch is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Allow bulk processing of existing records\" API PowerShell pac admin organization; \"prompt columns\" \"bulk\" \"API\"; Power Platform programmability prompt bulk. Read prompt-column, Organization reference, Power Apps PowerShell and pac admin; no setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Imported-job review is controlled in Power Platform admin center under Manage > Environments > environment > Settings > Product > Features > Require review before processing imported prompt columns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "Select your environment and go to **Settings** > **Features**. ... **Require review before processing imported prompt columns**: This controls the job’s behavior on solution import in an environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "An API or command for the Require review before processing imported prompt columns switch is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Require review before processing imported prompt columns\" API PowerShell organization; \"prompt columns\" \"review\" \"imported\" \"API\". Read prompt-column, Organization reference, Power Apps PowerShell and pac admin; no setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The AI prompts switch is in Power Platform admin center under Manage > Environments > environment > Settings > Product > Features > AI Builder > AI prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ai-builder/administer",
+      "quote": "select **Environments** > *[select an environment]* > **Settings** > **Product** > **Features**. ... On the **Features** settings page under **AI Builder**, enable or disable the **AI prompts** toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[2].api; controls[2].note",
+      "type": "command",
+      "claim": "PATCH /organizations(<organizationid>) can set the Boolean aipromptsenabled property to enable or disable AI prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "`Update`Event: True | `PATCH` /organizations(*organizationid*) ... AiPromptsEnabled ... Indicates whether AI Prompts feature is enabled. ... LogicalName | `aipromptsenabled` ... Type | Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; summary; rationale: risk",
+      "type": "default",
+      "claim": "Backfill is user-opt-in: the environment permits it by default, but a maker chooses the bulk option and starts a run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "It is on by default. ... On the column panel, check **Also generate values for Existing records in bulk**. ... Select **Run prompt** when you're ready to queue the job.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; controls[0].note; Why it matters; Governance controls",
+      "type": "default",
+      "claim": "Allow bulk processing of existing records is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "**Allow bulk processing of existing records**: This is the main setting that controls running prompt on existing records in bulk in an environment. It is on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "default",
+      "claim": "Require review before processing imported prompt columns is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "When enabled, an imported job pauses for review in **System jobs** and can be manually started after review. This setting is on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "When imported-job review is enabled, an imported prompt column job pauses in System jobs for review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "When enabled, an imported job pauses for review in **System jobs**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "An imported job paused for review can be manually started after review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "an imported job pauses for review in **System jobs** and can be manually started after review.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0..2].scope; Scope; Why it matters",
+      "type": "applicability",
+      "claim": "The listed feature settings are configured per environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
+      "quote": "Find these settings in the Power Platform admin center for an environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Updating Features settings requires the System Administrator security role or equivalent permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
+      "quote": "Ensure you have the System Administrator security role or equivalent permissions to update the settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note",
+      "type": "default",
+      "claim": "The AI Builder administration page says AI prompts is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ai-builder/administer",
+      "quote": "By default, the AI prompts feature is enabled for makers to create and experiment with various AI-generated content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note",
+      "type": "default",
+      "claim": "The Organization reference gives AiPromptsEnabled a DefaultValue of False.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "### AiPromptsEnabled ... | LogicalName | `aipromptsenabled` | ... | DefaultValue | False |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].governs; controls[2].note",
+      "type": "applicability",
+      "claim": "The AI prompts control is broader than backfill and controls access to AI prompts in the environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ai-builder/administer",
+      "quote": "If you turn off [AI prompts](prompts-overview), you aren't be able to use custom or prebuilt prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is consumption.",
+      "claim": "Prompt column licensing is consumption-based.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "Prompt columns consume credits every time a prompt is executed. Copilot Credits are a common currency for eligible Microsoft services with usage-based billing.",
@@ -190,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 31,
       "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
       "claim": "Prompt columns use the same licensing model as AI Builder prompts.",
@@ -201,10 +366,21 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 32,
       "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The prompts overview lists Copilot Credits as a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ai-builder/prompts-overview",
+      "quote": "## Prerequisites ... You need [Copilot Credits](/en-us/ai-builder/message-management).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Prompt columns can consume AI Builder credits.",
+      "claim": "The prompt column page says prompt columns consume both AI Builder credits and Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "Prompt columns consume both AI Builder credits and Copilot Credits.",
@@ -212,18 +388,7 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "Prompt columns can consume Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Prompt columns consume both AI Builder credits and Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 34,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "The prompt column page says AI Builder credits are retiring soon.",
@@ -234,230 +399,65 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The AI Builder prompts page lists Copilot Credits as a prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/ai-builder/prompts-overview",
-      "quote": "You need Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The bulk gate is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Allow bulk processing of existing records.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Two environment settings in the Power Platform admin center control this option. Select your environment and go to Settings > Features. ... Allow bulk processing of existing records",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "Automation for the Allow bulk processing of existing records setting is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Allow bulk processing of existing records\" \"API\"; prompt column bulk backfill settings OrgDbOrgSettings Power Platform API pac admin Set-AdminPowerAppEnvironment. Read prompt-column and searched organization reference; no setting property or call found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].note; summary; Why it matters; Governance controls; rationale: risk",
-      "type": "default",
-      "claim": "Allow bulk processing of existing records is on by default in an environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Allow bulk processing of existing records: This is the main setting that controls running prompt on existing records in bulk in an environment. It is on by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The import review setting is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Require review before processing imported prompt columns.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Select your environment and go to Settings > Features. ... Require review before processing imported prompt columns: This controls the job’s behavior on solution import in an environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "Automation for Require review before processing imported prompt columns is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Require review before processing imported prompt columns\" PowerShell API; prompt column bulk backfill settings OrgDbOrgSettings Power Platform API pac admin Set-AdminPowerAppEnvironment. Read prompt-column and searched organization reference; no matching property or call found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[1].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "default",
-      "claim": "Require review before processing imported prompt columns is on by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Require review before processing imported prompt columns ... This setting is on by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[1].note; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "When the import review setting is enabled, an imported job pauses in System jobs for review.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "When enabled, an imported job pauses for review in System jobs",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].note; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "An imported job paused for review can be started manually after review.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "an imported job pauses for review in System jobs and can be manually started after review.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Specialized columns using code still says importing and exporting solutions with prompt columns is unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/specialized-columns#prompt-columns",
-      "quote": "Importing and exporting solutions with prompt columns is not supported at this time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The AI prompts toggle is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > AI Builder > AI prompts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/ai-builder/administer",
-      "quote": "select Environments > [select an environment] > Settings > Product > Features. ... under AI Builder, enable or disable the AI prompts toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /organizations(<organizationid>) with aipromptsenabled in the request body sets AI prompts availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-      "quote": "Update ... PATCH /organizations(organizationid) ... AiPromptsEnabled ... Indicates whether AI Prompts feature is enabled. ... LogicalName | aipromptsenabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "The aipromptsenabled request-body property is Boolean.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-      "quote": "AiPromptsEnabled ... LogicalName | aipromptsenabled ... Type | Boolean",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[2].note; Governance controls table",
-      "type": "default",
-      "claim": "The AI Builder administration page says AI prompts are enabled by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/ai-builder/administer",
-      "quote": "By default, the AI prompts feature is enabled for makers to create and experiment with various AI-generated content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[2].note; Governance controls table",
-      "type": "default",
-      "claim": "The Organization reference gives AiPromptsEnabled a DefaultValue of False.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-      "quote": "AiPromptsEnabled ... DefaultValue | False",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 35,
-      "where": "controls[2].governs; Scope; Governance guidance",
-      "type": "applicability",
-      "claim": "The environment AI prompts feature is a prerequisite for prompt columns, not a backfill-specific switch.",
+      "where": "summary; Why it matters; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Prompt column executions consume credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Copilot and AI Prompts features turned On in the Features area for the environment settings.",
+      "quote": "Prompt columns consume credits every time a prompt is executed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Scope: Prerequisites",
-      "type": "applicability",
-      "claim": "The prompt column page lists the environment Copilot feature turned On as a prerequisite.",
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is variable because prompt column usage is metered.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Copilot and AI Prompts features turned On in the Features area for the environment settings.",
+      "quote": "Copilot Credits are a common currency for eligible Microsoft services with usage-based billing.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "What's changing",
+      "where": "What's changing; Scope; Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft Learn names the option Apply prompt to existing records in bulk and calls it backfill.",
+      "claim": "The bulk option is available to makers in the prompt column panel in Power Apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Apply prompt to existing records in bulk ... Use this option to run the prompt for existing records in bulk (backfill).",
+      "quote": "Go to [Power Apps](https://make.powerapps.com/), select **Tables** on the left navigation pane, and open your prompt column.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "What's changing; Scope; Governance controls",
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "The bulk option is used from a prompt column panel in Power Apps.",
+      "claim": "The maker selects Also generate values for Existing records in bulk.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Go to Power Apps, select Tables on the left navigation pane, and open your prompt column. ... On the column panel, check Also generate values for Existing records in bulk.",
+      "quote": "On the column panel, check **Also generate values for Existing records in bulk**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "What's changing; Governance controls",
-      "type": "admin-path",
-      "claim": "A maker selects Also generate values for Existing records in bulk on the prompt column panel.",
+      "where": "What's changing; Risk assessment; Cost and licensing; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The maker sees the number of records to process before saving and running the bulk job.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "On the column panel, check Also generate values for Existing records in bulk.",
+      "quote": "Review the number of records to process and the estimated credit consumption for the job, and save the column configuration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
       "where": "What's changing; Risk assessment; Cost and licensing; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "The maker is shown the number of records to process before saving the bulk configuration.",
+      "type": "cost",
+      "claim": "The maker sees an estimated credit consumption figure before saving and running the bulk job.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "Review the number of records to process and the estimated credit consumption for the job, and save the column configuration.",
@@ -466,12 +466,12 @@
     },
     {
       "n": 41,
-      "where": "What's changing; Risk assessment; Cost and licensing; Governance guidance; Governance controls",
-      "type": "cost",
-      "claim": "The maker is shown an estimated credit consumption for the bulk job before saving.",
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The maker saves the column configuration before selecting Run prompt.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Review the number of records to process and the estimated credit consumption for the job, and save the column configuration.",
+      "quote": "save the column configuration. ... Select **Run prompt** when you're ready to queue the job.",
       "severity": null,
       "fix": null
     },
@@ -479,73 +479,73 @@
       "n": 42,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "The maker saves the column configuration before selecting Run prompt.",
+      "claim": "Selecting Run prompt queues the bulk job.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "3. Review the number of records to process and the estimated credit consumption for the job, and save the column configuration. 4. Select Run prompt when you're ready to queue the job.",
+      "quote": "Select **Run prompt** when you're ready to queue the job.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "What's changing; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "Run prompt queues the bulk job after the maker saves its column configuration.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Bulk backfill executes as an asynchronous background job.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Select Run prompt when you're ready to queue the job.",
+      "quote": "When you select this option, the system generates the values as an asynchronous background job managed in **System jobs**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Backfill generates values in an asynchronous background job managed in System jobs.",
+      "claim": "The bulk job is managed and recorded in System jobs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "When you select this option, the system generates the values as an asynchronous background job managed in System jobs.",
+      "quote": "the system generates the values as an asynchronous background job managed in **System jobs**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "What's changing; Risk assessment; rationale: risk; rationale: impact",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Generated results are stored persistently in the table's prompt column.",
+      "claim": "The system updates the prompt column as each bulk record completes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "The result is immediately stored in the prompt column, ready to be used in apps, workflows, or reports. ... generative AI results stored in the table persistently.",
+      "quote": "The system updates the prompt column, along with its **Status** and **Details** columns, as each record completes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "What's changing; Governance guidance",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The system updates the prompt column's Status column as each bulk record completes.",
+      "claim": "The system updates the corresponding Status column as each bulk record completes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "The system updates the prompt column, along with its Status and Details columns, as each record completes.",
+      "quote": "The system updates the prompt column, along with its **Status** and **Details** columns, as each record completes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "What's changing; Governance guidance",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The system updates the prompt column's Details column as each bulk record completes.",
+      "claim": "The system updates the corresponding Details column as each bulk record completes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "The system updates the prompt column, along with its Status and Details columns, as each record completes.",
+      "quote": "The system updates the prompt column, along with its **Status** and **Details** columns, as each record completes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "What's changing",
+      "where": "What's changing: Before this option",
       "type": "behaviour",
-      "claim": "Prompt execution on record creation predates the bulk option.",
+      "claim": "The existing prompt execution trigger includes creation of a record.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/specialized-columns#prompt-columns",
       "quote": "Prompt column values are populated when records are created and when the input column values are updated. When prompt columns are added to tables with records, the existing records' new prompt columns aren't populated automatically.",
@@ -554,9 +554,9 @@
     },
     {
       "n": 49,
-      "where": "What's changing",
+      "where": "What's changing: Before this option",
       "type": "behaviour",
-      "claim": "A prompt executes when one or more columns it references are updated.",
+      "claim": "The existing prompt execution trigger includes updating a referenced input column.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "A prompt executes when you create a record or update one or more of the columns that the prompt references.",
@@ -567,7 +567,7 @@
       "n": 50,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft's FAQ says changing the prompt definition does not recalculate existing values until a subsequent referenced-column update.",
+      "claim": "The FAQ says changing a prompt definition does not recalculate existing values until a later update to a referenced column.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "updating the prompt definition does not recalculate existing prompt values until a subsequent update occurs on one or more columns defined in the prompt.",
@@ -576,75 +576,9 @@
     },
     {
       "n": 51,
-      "where": "What's changing; Scope; Open questions",
-      "type": "availability",
-      "claim": "Learn says the bulk capability is in process of rolling out.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "This capability is in process of rolling out",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What's changing; Scope; Open questions",
-      "type": "availability",
-      "claim": "Learn warns that the bulk capability might not yet be available in the reader's region.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "This capability is in process of rolling out, and might not be available in your region yet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "summary; Why it matters; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Credits are consumed each time a prompt executes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Prompt columns consume credits every time a prompt is executed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Why it matters; Cost and licensing: Capacity",
-      "type": "cost",
-      "claim": "Microsoft advises confirming the environment's available credits before starting bulk processing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Also, confirm your environment's available credits before you start.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing: Meter; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Microsoft advises applying filters so the prompt runs only on needed records.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Apply filters so the prompt runs only on the records you need",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Cost and licensing: Meter; Governance guidance",
-      "type": "cost",
-      "claim": "Microsoft advises initially testing a few records to understand credit consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "test a few records initially to understand credit consumption for your data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "An AI model processes prompts using the values of specified input columns.",
+      "claim": "Prompt columns use values from input columns for AI model processing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "The AI model processes these prompts to generate relevant responses based on specified input columns.",
@@ -652,32 +586,43 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 52,
+      "where": "Risk assessment: Data exposure; rationale: impact",
+      "type": "behaviour",
+      "claim": "The generated result is stored persistently in the table's prompt column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "The result is immediately stored in the prompt column, ready to be used in apps, workflows, or reports. ... generative AI results stored in the table persistently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft's prompts page says prompts use models powered by Azure Foundry.",
+      "claim": "The prompts overview says prompts use models powered by Azure Foundry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/ai-builder/prompts-overview",
-      "quote": "Prompts use models powered by Azure Foundry.",
+      "quote": "Prompts use models powered by [Azure Foundry](/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Risk assessment: Data exposure; rationale: impact",
+      "n": 54,
+      "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Users with access to a prompt column can see its generated values, independently of access to secured input columns.",
+      "claim": "Access to the output column controls who can see the generated values, independently of access to secured input columns.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/field-level-security",
-      "quote": "When a calculated column or prompt column includes a column that is secured, data might be displayed in the calculated or prompt column to users that don't have permission to the secured column.",
+      "quote": "When a calculated column or prompt column includes a column that is secured, data might be displayed in the calculated or prompt column to users that don't have permission to the secured column. Both the original column and the calculated or prompt column should be secured.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 55,
       "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Insufficient user permissions on input columns can cause prompt execution to fail.",
+      "type": "behaviour",
+      "claim": "A prompt column execution can fail when the user has insufficient permissions on an input column.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "The user doesn't have sufficient permissions on one or more input columns referenced in the prompt column definition.",
@@ -685,43 +630,43 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 56,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "The read documentation does not state which identity runs a bulk backfill or establish that it uses the initiating maker's column permissions.",
+      "claim": "The cited pages do not describe the execution identity of a bulk backfill job.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Dataverse prompt columns bulk backfill execution identity user column security system job runs under. Read prompt-column, specialized-columns, field-level-security, monitor-system-jobs and AsyncOperation search excerpt; job ownership does not state execution identity.",
+      "quote": "Searched: Dataverse prompt column backfill job execution identity user permissions. Read prompt-column, specialized-columns and field-level-security; searched results include AsyncOperation ownership, but no passage specifying the backfill execution identity.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 57,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "behaviour",
-      "claim": "Prompt columns are not audited, so prompt-column value changes have no column audit trail.",
+      "claim": "Prompt columns are not audited, so prompt value changes do not have a column audit trail.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Are prompt columns audited? Prompt columns aren't audited.",
+      "quote": "**Are prompt columns audited?** Prompt columns aren't audited.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 58,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "A successful prompt column job is visible in System jobs for 30 days.",
+      "claim": "A successful prompt column job remains viewable in System jobs for 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "A successful prompt column job is available to view in System jobs for 30 days.",
+      "quote": "A successful prompt column job is available to view in **System jobs** for 30 days.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 59,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "A failed prompt column job is visible in System jobs for 60 days.",
+      "claim": "A failed prompt column job remains viewable for 60 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "A failed or canceled job is available for 60 days.",
@@ -729,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 60,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "A cancelled prompt column job is visible in System jobs for 60 days.",
+      "claim": "A cancelled prompt column job remains viewable for 60 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "A failed or canceled job is available for 60 days.",
@@ -740,32 +685,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 61,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Microsoft advises human review of generated content before it informs a business decision.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/ai-builder/prompts-overview",
-      "quote": "A human should review the content before you post it online, send it to a customer, or use it to inform a business decision.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "behaviour",
-      "claim": "Backfill generates and writes results across existing records without a per-record review step.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "When you select this option, the system generates the values as an asynchronous background job managed in System jobs. ... The system updates the prompt column, along with its Status and Details columns, as each record completes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "A prompt column bulk job expires after seven days.",
+      "claim": "The bulk job expires after seven days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "The job expires after seven days",
@@ -773,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 62,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "An expired bulk job is automatically cancelled regardless of status.",
+      "claim": "On expiry the job is automatically cancelled regardless of status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "The job expires after seven days and is automatically canceled, regardless of the status.",
@@ -784,20 +707,31 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "n": 63,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Microsoft tells makers to check the Status and Details columns for prompt execution problems.",
+      "claim": "Microsoft recommends human review of generated content before using it for a business decision.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Check Details and Status columns in the table. More information: View the prompt column status",
+      "source": "https://learn.microsoft.com/ai-builder/prompts-overview",
+      "quote": "A human should review the content before you post it online, send it to a customer, or use it to inform a business decision.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 64,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Learn tells users to check the Status and Details columns when generation fails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "Check **Details** and **Status** columns in the table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "Risk assessment: Change & support",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Creating or editing prompt columns requires Block unmanaged customizations to be disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
@@ -806,32 +740,32 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 66,
       "where": "Cost and licensing: Where it shows",
       "type": "admin-path",
-      "claim": "Prompt column consumption activity is at Power Automate > Automation center > AI Builder activity.",
+      "claim": "Prompt column consumption can be viewed in Power Automate > Automation center > AI Builder activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Sign in to Power Automate. On the left navigation pane, select Automation center, and then select AI Builder activity.",
+      "quote": "Sign in to [Power Automate](https://make.powerautomate.com/). ... On the left navigation pane, select **Automation center**, and then select **AI Builder activity**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 67,
       "where": "Cost and licensing: Where it shows",
       "type": "cost",
-      "claim": "The activity report's Estimated consumption column shows consumption for prompt executions.",
+      "claim": "The Estimated consumption column reports credits consumed per prompt execution.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Review the Estimated consumption column to see the credits consumed by each prompt execution.",
+      "quote": "Review the **Estimated consumption** column to see the credits consumed by each prompt execution.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
+      "n": 68,
       "where": "Cost and licensing: Where it shows; rationale: cost",
       "type": "cost",
-      "claim": "The activity report distinguishes executions that used AI Builder credits from those that used Copilot Credits.",
+      "claim": "The activity report shows whether an execution consumed AI Builder credits or Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "Prompt column executions appear alongside other AI Builder and Copilot Studio activity, and show whether the execution consumed AI Builder credits or Copilot Credits.",
@@ -839,29 +773,84 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 69,
       "where": "Cost and licensing: Where it shows",
       "type": "cost",
-      "claim": "Credits consumed by a bulk job can also be viewed in System jobs.",
+      "claim": "The credits consumed by a bulk job can also be viewed in System jobs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "you can monitor and manage jobs, and view credits consumed in System jobs.",
+      "quote": "you can monitor and manage jobs, and view credits consumed in [System jobs](/en-us/power-platform/admin/monitor-system-jobs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing: Capacity",
+      "type": "absence",
+      "claim": "The prompt column page does not give a per-record credit rate for backfill.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse prompt column backfill per-record credit rate environment group bulk processing. Read the entire prompt-column page, including Test and refine prompts, credit consumption and bulk processing; it gives estimates but no numeric backfill rate per record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Cost and licensing: Meter; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft advises applying filters so a bulk prompt runs only on the records needed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "Apply filters so the prompt runs only on the records you need",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Cost and licensing: Meter; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft advises testing a few records initially to understand credit consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "test a few records initially to understand credit consumption for your data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Why it matters; Cost and licensing: Capacity",
+      "type": "cost",
+      "claim": "Microsoft advises confirming the environment's available credits before starting a bulk run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "Also, confirm your environment's available credits before you start.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "Learn lists Copilot turned On in the environment's Features settings as a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "Copilot and AI Prompts features turned On in the Features area for the environment settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Learn lists AI Prompts turned On in the environment's Features settings as a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "Copilot and AI Prompts features turned On in the Features area for the environment settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "Cost and licensing: Capacity",
-      "type": "absence",
-      "claim": "The prompt column page does not publish a per-record rate for backfill.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse prompt column backfill per record credit rate estimated consumption billing. Read prompt-column in full and its consumption search excerpts; the page gives a job estimate but no numeric per-record backfill rate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
       "claim": "A table can have up to five prompt columns.",
@@ -872,13 +861,24 @@
       "fix": null
     },
     {
+      "n": 77,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Formula columns are not supported as prompt inputs and their input values are ignored if selected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "Input columns can’t be formula columns, file columns, image data type, or another prompt column. If you select these data types, their input value is ignored.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 78,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Formula, file, image and other prompt columns are unsupported input column types.",
+      "claim": "File columns are not supported as prompt inputs and their input values are ignored if selected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Input columns can’t be formula columns, file columns, image data type, or another prompt column.",
+      "quote": "Input columns can’t be formula columns, file columns, image data type, or another prompt column. If you select these data types, their input value is ignored.",
       "severity": null,
       "fix": null
     },
@@ -886,29 +886,62 @@
       "n": 79,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "If those unsupported input types are selected, their input value is ignored.",
+      "claim": "Image columns are not supported as prompt inputs and their input values are ignored if selected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "If you select these data types, their input value is ignored.",
+      "quote": "Input columns can’t be formula columns, file columns, image data type, or another prompt column. If you select these data types, their input value is ignored.",
       "severity": null,
       "fix": null
     },
     {
       "n": 80,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "Allow prompt column execution on the Edit column pane is enabled by default.",
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Other prompt columns are not supported as prompt inputs and their input values are ignored if selected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "On the Edit column pane, clear the Allow prompt column execution checkbox ... By default, the Allow prompt column execution setting is enabled.",
+      "quote": "Input columns can’t be formula columns, file columns, image data type, or another prompt column. If you select these data types, their input value is ignored.",
       "severity": null,
       "fix": null
     },
     {
       "n": 81,
-      "where": "Governance controls",
+      "where": "controls[1].note",
       "type": "behaviour",
-      "claim": "Disabling Allow prompt column execution stops AI analysis for that column.",
+      "claim": "The specialized-columns page still says importing and exporting solutions containing prompt columns is unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/specialized-columns#prompt-columns",
+      "quote": "Importing and exporting solutions with prompt columns is not supported at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls: Maker-side",
+      "type": "admin-path",
+      "claim": "The Edit column pane contains the Allow prompt column execution checkbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "On the **Edit column** pane, clear the **Allow prompt column execution** checkbox, and then select **Save**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls: Maker-side",
+      "type": "default",
+      "claim": "Allow prompt column execution is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "By default, the **Allow prompt column execution** setting is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls: Maker-side",
+      "type": "behaviour",
+      "claim": "Disabling Allow prompt column execution stops AI analysis for that prompt column.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "When disabled, AI analysis isn't performed for the prompt column.",
@@ -916,8 +949,8 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Governance controls",
+      "n": 85,
+      "where": "Governance controls: Maker-side",
       "type": "applicability",
       "claim": "Learn says both tenant-level and column-level settings must be enabled for prompts to execute.",
       "status": "supported",
@@ -927,21 +960,21 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 86,
       "where": "Governance controls: To monitor or stop a job",
       "type": "admin-path",
-      "claim": "To monitor or stop a job, go to Power Platform admin center > Manage > Environments > environment > Settings > Audit and logs > System jobs.",
+      "claim": "To monitor or stop a job, use Power Platform admin center > Manage > Environments > environment > Settings > Audit and logs > System jobs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitor-system-jobs",
-      "quote": "Select Settings > Audit and logs > System jobs to see a grid view of system jobs. ... Select a job and then select the Actions menu.",
+      "quote": "Select **Settings** > **Audit and logs** > **System jobs** to see a grid view of system jobs. ... Select a job and then select the **Actions** menu.",
       "severity": "minor",
-      "fix": "Keep the route for monitoring. Add: 'To stop or manage a job, select the job, open Actions, and choose Cancel, Postpone, Pause or Resume as appropriate.' The remaining steps are documented at https://learn.microsoft.com/power-platform/admin/monitor-system-jobs."
+      "fix": "Keep the route for monitoring. Add: 'To stop or manage a job, select the job, open Actions, and choose Cancel, Postpone, Pause or Resume as appropriate.' These remaining steps are documented at https://learn.microsoft.com/power-platform/admin/monitor-system-jobs."
     },
     {
-      "n": 84,
-      "where": "Governance controls",
+      "n": 87,
+      "where": "Governance controls: To monitor or stop a job",
       "type": "behaviour",
-      "claim": "Microsoft documents cancelling, postponing, pausing and resuming problem system jobs.",
+      "claim": "A problematic system job can be cancelled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitor-system-jobs",
       "quote": "If there's a problem with a system job, you can cancel, postpone, pause, or resume it.",
@@ -949,8 +982,41 @@
       "fix": null
     },
     {
-      "n": 85,
-      "where": "Governance controls",
+      "n": 88,
+      "where": "Governance controls: To monitor or stop a job",
+      "type": "behaviour",
+      "claim": "A problematic system job can be postponed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitor-system-jobs",
+      "quote": "If there's a problem with a system job, you can cancel, postpone, pause, or resume it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance controls: To monitor or stop a job",
+      "type": "behaviour",
+      "claim": "A problematic system job can be paused.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitor-system-jobs",
+      "quote": "If there's a problem with a system job, you can cancel, postpone, pause, or resume it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Governance controls: To monitor or stop a job",
+      "type": "behaviour",
+      "claim": "A paused system job can be resumed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitor-system-jobs",
+      "quote": "You can resume a paused system job.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Governance controls: To monitor or stop a job",
       "type": "behaviour",
       "claim": "The status of a completed system job cannot be changed.",
       "status": "supported",
@@ -960,8 +1026,8 @@
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Governance controls",
+      "n": 92,
+      "where": "Governance controls: To monitor or stop a job",
       "type": "behaviour",
       "claim": "The status of a cancelled system job cannot be changed.",
       "status": "supported",
@@ -971,46 +1037,24 @@
       "fix": null
     },
     {
-      "n": 87,
-      "where": "Open questions: environment settings",
-      "type": "absence",
-      "claim": "Whether the two backfill-specific environment settings have group rules or automation remains an open question.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Platform environment group rules Allow bulk processing existing records Require review before processing imported prompt columns; prompt column bulk backfill settings OrgDbOrgSettings Power Platform API pac admin Set-AdminPowerAppEnvironment. Read rules list and organization reference.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "controls[0].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Updating Features settings requires the System Administrator security role or equivalent permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
-      "quote": "In the navigation pane, select Manage. ... select Environments. ... select an environment. ... select Settings. ... Expand Product, and then select Features. Ensure you have the System Administrator security role or equivalent permissions to update the settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Variable cost reflects metered credit consumption.",
+      "n": 93,
+      "where": "What's changing; Scope: Rollout; Open questions",
+      "type": "availability",
+      "claim": "Learn documents backfill as rolling out and potentially unavailable in the reader's region, separately from the roadmap's In development status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Prompt columns consume credits every time a prompt is executed. Copilot Credits are a common currency for eligible Microsoft services with usage-based billing.",
+      "quote": "### Apply prompt to existing records in bulk ... This capability is in process of rolling out, and might not be available in your region yet.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T20:14:44.264Z",
+    "at": "2026-12-14T10:22:14.709Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 1,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -1023,43 +1067,43 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/settings-features",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/monitor-system-jobs",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/ai-builder/prompts-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/ai-builder/administer",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/specialized-columns#prompt-columns",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/field-level-security",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1068,7 +1112,7 @@
         "side": "ui",
         "governs": "Whether prompt columns can be run on existing records in bulk in an environment",
         "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -1078,8 +1122,12 @@
           "Allow bulk processing of existing records"
         ],
         "missing": [
+          "Manage",
           "Environments",
-          "Product"
+          "Settings",
+          "Product",
+          "Features",
+          "Allow bulk processing of existing records"
         ]
       },
       {
@@ -1087,7 +1135,7 @@
         "side": "ui",
         "governs": "Whether imported prompt column jobs pause for review before they run",
         "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -1097,8 +1145,12 @@
           "Require review before processing imported prompt columns"
         ],
         "missing": [
+          "Manage",
           "Environments",
-          "Product"
+          "Settings",
+          "Product",
+          "Features",
+          "Require review before processing imported prompt columns"
         ]
       },
       {
@@ -1106,7 +1158,7 @@
         "side": "ui",
         "governs": "Whether AI prompts, which prompt columns rely on, are available in an environment",
         "docs": "https://learn.microsoft.com/ai-builder/administer",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -1116,14 +1168,22 @@
           "AI Builder",
           "AI prompts"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Product",
+          "Features",
+          "AI Builder",
+          "AI prompts"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether AI prompts, which prompt columns rely on, are available in an environment",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-        "reachable": true,
+        "reachable": false,
         "token": "PATCH /organizations(<organizationid>)",
         "found": false
       }
@@ -1153,6 +1213,12 @@
       "date": "2026-11-26",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

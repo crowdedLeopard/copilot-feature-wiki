@@ -100,16 +100,18 @@ changes:
     note: "Corrected: default state now Not stated; cost estimator advice replaced (it does not estimate embedded images on endpoints); endpoint file-type wording narrowed to the OCR page; billing path completed; checklist steps without control rows removed."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 77 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 78 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
+  claims: 78
   confirmed: 76
-  unconfirmed: 1
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "f44cbc063e6590d8588d998c5e533b34"
@@ -207,10 +209,9 @@ cost: Variable. OCR is billed through document processing pay-as-you-go at $0.00
 impact: Medium. Users on onboarded devices in OCR scope may see new DLP matches on Office, archive and PDF files; tenants without device OCR see nothing.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The endpoint embedded-image extension makes no change to identity. | Found: Searched: Purview OCR scanning actions existing policies identity permissions embedded images endpoint. Read ocr-learn-about, syntex-azure-billing, endpoint-dlp-learn-about and roadmap description; they document current roles but do not state that this extension leaves identity unchanged. | Fix: Remove 'No change to identity:' and begin the existing sentence 'OCR settings are configured by compliance administrators'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Cost and licensing: Meter; rationale: cost / cost: Each scanned image counts as a billed transaction, and each PDF page is charged separately. | Found: Each image scanned counts as one transaction. This pricing means that stand-alone images (JPEG, JPG, PNG, BMP, or TIFF) each count as a single transaction. It also means that each page in a PDF file is charged separately. | Fix: Replace 'Each scanned image is billed' in the summary with 'OCR is metered per transaction'. Add to Meter: 'Microsoft's promotion page lists 2,500 OCR pages per tenant per month at no charge through December 2026, with excess usage billed; the pricing page still gives June 2026 as the promotion end date.' Cite https://learn.microsoft.com/microsoft-365/documentprocessing/promo-syntex?view=o365-worldwide. This reports the conflicting Microsoft pages without changing the published $0.001 transaction rate. | Source: https://learn.microsoft.com/purview/ocr-learn-about
+- [unsupported, major] Risk assessment: Security & identity / behaviour: The endpoint embedded-image extension makes no change to identity. | Found: Searched: Purview OCR identity actions; OCR endpoint embedded billing automatically. Read roadmap, ocr-learn-about, syntex-azure-billing and endpoint-dlp-learn-about; current roles are documented, but no passage confirms unchanged identity for this extension. | Fix: Remove 'No change to identity:' and retain the existing sentence beginning 'OCR settings are configured by compliance administrators'.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: OCR itself takes no action. | Found: Searched: Purview OCR identity actions; Purview optical character recognition OCR settings PowerShell Microsoft Graph API. Read ocr-learn-about and endpoint-dlp-learn-about: scanning and policy enforcement are described, but neither explicitly states this unrestricted negative. | Fix: Remove 'OCR itself takes no action.' Retain the following sentence about existing DLP policies acting on the results.
 -->

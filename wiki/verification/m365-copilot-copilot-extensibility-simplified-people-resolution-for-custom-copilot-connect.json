@@ -3,7 +3,7 @@
   "roadmapId": 498912,
   "title": "Microsoft 365 Copilot connectors: planned people resolution for custom connectors",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 69,
-    "confirmed": 67,
+    "claims": 65,
+    "confirmed": 63,
     "unconfirmed": 2,
     "contradicted": 0,
     "blocker": 0,
     "major": 2,
     "minor": 1
   },
-  "summary": "The briefing passes: its documented controls and licensing are supported, and it distinguishes the overdue roadmap target from the published Graph property types. Two descriptive statements need narrowing: the roadmap promises to avoid complex Graph lookups, not every lookup, and the documentation does not establish that the planned matching already operates in Copilot answers.",
+  "summary": "Pass with two unsupported descriptions to narrow: the roadmap promises to avoid complex Graph lookups, not every developer lookup, and the published property references do not establish that automatic people matching is already operating. The cited admin routes, deletion API and licensing are supported; the deletion route should clarify that it opens connection details rather than documenting the final deletion step.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters",
+      "where": "summary; What's changing: first paragraph",
       "type": "record",
-      "claim": "Microsoft plans to resolve external emails or user IDs from third-party sources to corresponding Microsoft Entra identities.",
+      "claim": "Microsoft plans identity resolution from external email addresses or user IDs to corresponding Microsoft Entra identities for custom Copilot connectors.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature enables connectors to resolve external identities—such as email addresses or user IDs from third-party data sources—to their corresponding Microsoft Entra ID (Azure AD) identities.",
@@ -39,18 +39,18 @@
       "n": 2,
       "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "The roadmap says developers will no longer need their own Microsoft Graph lookups.",
+      "claim": "The roadmap states that developers will no longer need their own Microsoft Graph lookups.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: custom Copilot connectors people resolution Graph API lookups. Read roadmap record, principal reference and connectors API overview. The record says 'without needing complex Graph API lookups', not without any developer lookup.",
+      "quote": "Searched: \"498912\" \"people resolution\" custom connectors; \"principal\" \"externalId\" \"connectors\" resolution. Read the roadmap record, principal reference and connectors API overview; none states that all developer Graph lookups become unnecessary.",
       "severity": "major",
-      "fix": "Replace 'developers will no longer need their own Microsoft Graph lookups' with 'developers can simplify integration workflows without needing complex Graph API lookups', as the roadmap states."
+      "fix": "Replace 'developers will no longer need their own Microsoft Graph lookups' with 'developers can simplify integration workflows without needing complex Graph API lookups', as the roadmap record states."
     },
     {
       "n": 3,
       "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "The planned change avoids a strict dependency on Entra object IDs.",
+      "claim": "The planned feature avoids strict dependency on object IDs.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Reduce setup friction by avoiding strict dependency on object IDs.",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; rationale: impact",
+      "where": "What's changing: first paragraph; rationale: impact",
       "type": "record",
-      "claim": "The roadmap's planned benefit is better people attribution and search and chat relevance across connected systems.",
+      "claim": "The roadmap's intended outcome is more accurate people attribution and improved Copilot search and chat relevance across connected systems.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Improve search and chat relevance in Copilot by ensuring accurate people attribution across connected systems.",
@@ -70,17 +70,6 @@
     },
     {
       "n": 5,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "The roadmap item belongs to Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target is September CY2025.",
+      "claim": "The roadmap target is September CY2025, a target that has passed.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"September CY2025\"",
@@ -102,18 +91,7 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "General Availability is a listed release phase.",
@@ -124,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "Targeted Release is a listed release phase.",
@@ -135,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "Developer is a listed platform.",
@@ -146,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "Web is a listed platform.",
@@ -157,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -168,8 +146,19 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: roadmapModified; What's changing",
+      "n": 12,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified; What's changing: third paragraph",
       "type": "record",
       "claim": "The supplied roadmap record was last modified in July 2025.",
       "status": "supported",
@@ -179,43 +168,32 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing: final paragraph",
-      "type": "date",
-      "claim": "The September CY2025 target has passed at the November 2026 run date.",
+      "n": 14,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "What this roadmap change does on arrival is not stated, so its default state is unknown.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"September CY2025\"",
+      "source": null,
+      "quote": "Searched: \"principalCollection\" \"default\" \"schema\". Read roadmap, principal/property references and manage-connector; none states this roadmap capability's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: second paragraph; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not identify principal and principalCollection as the implementation of this named roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"498912\" \"people resolution\" custom connectors; \"Simplified People Resolution\". Read principal, property, externalConnection and schema documentation; no explicit link to the named roadmap item was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated what this roadmap change does on arrival, so its default state is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: principalCollection default; custom Copilot connectors principal schema existing string migration automatic rollout. Read roadmap, principal/property v1.0 references, schema guide and Manage connector connections; none states this item's arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "What's changing: second paragraph",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe Simplified People Resolution by the roadmap item's name.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Simplified People Resolution\"; \"Simplified People Resolution\" custom Copilot connectors default rollout existing string properties matching externalId email audit licensing. Read principal/property references and connectors guides; no named feature page returned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Graph v1.0 principal type adds people-related properties to indexed externalConnection items.",
+      "claim": "The principal type adds people-related properties to items indexed by an externalConnection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
       "quote": "Represents a complex data type used to add people-related properties to items indexed by an externalConnection.",
@@ -223,43 +201,32 @@
       "fix": null
     },
     {
+      "n": 17,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "principalCollection represents a list of people.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
+      "quote": "principalCollection | Use this datatype when the property refers to a list of people.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "externalId can contain the person's external-source ID or an email associated with the person in that source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
+      "quote": "externalId | String | The ID associated with the person in the external data source. It could also be an email associated with the person on the external source.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 19,
-      "where": "What's changing: second and final paragraphs",
-      "type": "behaviour",
-      "claim": "The Graph v1.0 reference documents principalCollection for a list of people.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
-      "quote": "You can also use the principalCollection data type when there's list of people.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
       "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "A principal's externalId identifies the person in the external source.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
-      "quote": "externalId | String | The ID associated with the person in the external data source.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing: second paragraph",
-      "type": "behaviour",
-      "claim": "externalId can be the person's email in the external source.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
-      "quote": "It could also be an email associated with the person on the external source.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing: second paragraph",
-      "type": "behaviour",
-      "claim": "A principal has an entraId field.",
+      "claim": "principal has an entraId field for the person's Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
       "quote": "entraId | String | The ID of the person as mentioned on Microsoft Entra.",
@@ -267,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 20,
+      "where": "What's changing: second paragraph; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "A principal has an email field for the person's Microsoft Entra email.",
+      "claim": "principal can carry the person's Microsoft Entra email into an indexed item's people property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
       "quote": "email | String | The email of the person as mentioned on Microsoft Entra.",
@@ -278,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 21,
+      "where": "What's changing: second paragraph; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "A principal has a upn field for the person's user principal name.",
+      "claim": "principal can carry the person's UPN into an indexed item's people property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
       "quote": "upn | String | The User Principal Name (UPN) of the person as mentioned on Azure Active directory or Microsoft Entra.",
@@ -289,98 +256,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing: second paragraph",
-      "type": "behaviour",
-      "claim": "Microsoft says these property types can improve Copilot Search or chat relevance compared with string types.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
-      "quote": "Using principal or principalCollection type properties instead of a string or string collection for people related properties while ingesting ExternalItems can provide better and more relevant results in Copilot Search or chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Risk assessment: Change & support; controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The connector developer specifies principal or principalCollection as schema property types.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-property?view=graph-rest-1.0",
-      "quote": "type | microsoft.graph.externalConnectors.propertyType | The data type of the property. The possible values are: string, int64, double, dateTime, boolean, stringCollection, int64Collection, doubleCollection, dateTimeCollection, principal, principalCollection, unknownFutureValue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Why it matters; Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented the externalId or email matching rules for this custom-connector capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: externalConnectors principal people identity mapping email matching; principalCollection resolution. Read principal reference and people-data build guide. Results describing ACL mapping or profile-account matching concern different mechanisms.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "No source states whether existing connections with string people properties change automatically on arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: custom Copilot connectors principal schema existing string migration automatic rollout; principalCollection default. Read roadmap, principal/property references and schema update capabilities; no automatic conversion or arrival behaviour stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Why it matters: first paragraph",
-      "type": "behaviour",
-      "claim": "People attribution in Copilot answers now depends on an undocumented match performed by Microsoft.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: externalConnectors principal people identity mapping email matching; custom Copilot connectors people resolution Graph API lookups. Read roadmap and principal reference. The record describes a plan; the type reference does not establish current automatic identity matching.",
-      "severity": "major",
-      "fix": "Replace the first two sentences of Why it matters with: 'For a service owner, the roadmap's planned identity resolution could reduce brittle people-matching code in custom connectors. Microsoft has not documented its matching rules or identified the published principal property types as its implementation.'"
-    },
-    {
-      "n": 30,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
-      "claim": "An indexed connector item's access is governed by its access control list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
-      "quote": "When you ingest these items into Microsoft Graph, you need to honor these ACLs. You can use the external group API to set permissions on external items ingested into Microsoft Graph.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk",
-      "type": "behaviour",
-      "claim": "The ACL reference identifies Microsoft Entra users by object ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-acl?view=graph-rest-1.0",
-      "quote": "For Microsoft Entra identities, value is set to the object identifier of the user, group or tenant for types user, group and everyone (and everyoneExceptGuests) respectively.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "The available documentation describes no item-permission change caused by this people-attribution capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: externalConnectors principal people identity mapping email matching; custom Copilot connectors people resolution admin enable disable principal schema. Read roadmap, principal and ACL references; attribution and ACLs remain separately described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
+      "n": 22,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "A principal property can carry the person's external name.",
+      "claim": "principal can carry a person's name from the external source.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
       "quote": "externalName | String | The name associated with the person in the external data source.",
@@ -388,65 +267,131 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "No administrator-facing audit record or report of these identity matches is documented.",
+      "n": 23,
+      "where": "What's changing: third paragraph",
+      "type": "behaviour",
+      "claim": "The Graph v1.0 property reference already lists principal and principalCollection as property types.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview audit Copilot connectors people identity matches; externalConnectors principal audit; principalCollection audit. Read principal reference and connector management guidance; results concern other audit mechanisms, not this matching capability.",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-property?view=graph-rest-1.0",
+      "quote": "The possible values are: string, int64, double, dateTime, boolean, stringCollection, int64Collection, doubleCollection, dateTimeCollection, principal, principalCollection, unknownFutureValue.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 24,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft says using principal types instead of string types for people properties can improve Copilot Search or chat results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
+      "quote": "Using principal or principalCollection type properties instead of a string or string collection for people related properties while ingesting ExternalItems can provide better and more relevant results in Copilot Search or chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Change & support; controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Connector developers specify the property type in the connection schema registered before ingestion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+      "quote": "The schema is a flat list of all the properties that you plan to add to the connection along with their attributes, labels, and aliases. You must register the schema before ingesting items into Microsoft Graph.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Why it matters; Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Matching rules for resolving principal externalId or email to Entra users, including unmatched or ambiguous cases, are not documented for this capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"principal\" \"externalId\" \"connectors\" resolution. Read principal and schema references; results about prebuilt connector ACL mapping do not specify this mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing: third paragraph; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated that existing connections storing people as strings automatically change when this roadmap feature arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"principalCollection\" \"default\" \"schema\". Read roadmap, principal, property and schema-update guidance; no automatic conversion on arrival is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "People matching has moved from developer code into the platform, so attribution in Copilot answers now depends on an automatic match performed by Microsoft.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"498912\" \"people resolution\" custom connectors; \"principal\" \"externalId\" \"connectors\" resolution. Read roadmap and principal/property references; these do not establish a currently operating automatic match.",
+      "severity": "major",
+      "fix": "Replace the first two sentences of Why it matters with: 'For a service owner, the roadmap's planned identity resolution could reduce brittle people-matching code in custom connectors. Microsoft has not documented its matching rules or identified the published principal property types as its implementation.'"
+    },
+    {
+      "n": 29,
+      "where": "Why it matters: second paragraph; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "An indexed item's access control list governs access to connector content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-acl?view=graph-rest-1.0",
+      "quote": "An access control entry for an item indexed by a Microsoft Search externalConnection. ... accessType ... The access granted to the identity. The possible values are: grant, deny, unknownFutureValue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The connector ACL reference identifies Microsoft Entra users by object ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-acl?view=graph-rest-1.0",
+      "quote": "For Microsoft Entra identities, value is set to the object identifier of the user, group or tenant for types user, group and everyone (and everyoneExceptGuests) respectively.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "No change to item access permissions is documented as part of this people-attribution roadmap capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"498912\" \"people resolution\" custom connectors. Read roadmap, principal and ACL references; none describes changing item permissions for this capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no audit or administrator report of the people matches made by this capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"principalCollection\" \"audit\". Read principal, externalConnection and connection-management documentation; no match-audit operation or report was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "The roadmap describes identity resolution and attribution, not new actions.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Simplify integration workflows without needing complex Graph API lookups. Reduce setup friction by avoiding strict dependency on object IDs. Improve search and chat relevance in Copilot by ensuring accurate people attribution across connected systems.",
+      "quote": "This feature enables connectors to resolve external identities ... Improve search and chat relevance in Copilot by ensuring accurate people attribution across connected systems.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "n": 34,
+      "where": "front matter: licensing.model; rationale: cost",
       "type": "licensing",
-      "claim": "Connector grounding is included with the Microsoft 365 Copilot add-on, supporting an included licensing model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 Copilot is an add-on to Microsoft 365. If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 E7 also supports synced connectors for Copilot grounding and agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors |\n| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 alone supports synced connectors in Microsoft Search, not Copilot grounding and agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors |\n| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The prerequisites page states that connector grounding incurs no extra charges for organisations with Microsoft 365 Copilot licences.",
+      "claim": "The licensing model is included within the Microsoft 365 Copilot entitlement already needed for connector grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
@@ -454,10 +399,43 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope",
+      "type": "licensing",
+      "claim": "Synced connector grounding in Copilot is available with Microsoft 365 plus the Microsoft 365 Copilot add-on, or Microsoft 365 E7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ ... Microsoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 alone covers synced connectors in Microsoft Search, not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors ... Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "cost",
+      "claim": "The prerequisites page states that connector grounding entails no extra charges for organizations with Microsoft 365 Copilot licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Cost and licensing: Indexing",
       "type": "cost",
-      "claim": "The prerequisites page says synced connector indexing incurs no extra cost for tenants with Microsoft 365 licences.",
+      "claim": "The prerequisites page states that synced connector indexing incurs no extra cost for tenants with Microsoft 365 licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
@@ -465,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 39,
       "where": "Cost and licensing: Indexing",
       "type": "cost",
-      "claim": "The API overview says ingested items consume the tenant's item quota.",
+      "claim": "The connectors API overview says API-ingested items consume item quota and links to licensing and pricing information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
       "quote": "Items ingested through connections built with the APIs consume your item quota. For more information about how to determine how much item quota you have and purchasing additional quota, see licensing requirements and pricing.",
@@ -476,54 +454,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Cost and licensing: Indirect cost",
-      "type": "behaviour",
-      "claim": "The likely re-ingestion work is grounded in Microsoft's recommendation to reindex after a schema update.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-schema",
-      "quote": "After updating your schema, we recommend reindexing items to align them with the latest schema. Without reingestion, item behavior might be inconsistent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing: Not yet published; rationale: cost",
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no price specific to people resolution in custom connectors.",
+      "claim": "No separate price, meter or license specific to people resolution in custom connectors is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: people resolution connectors licensing price default; principalCollection license; Simplified People Resolution. Read connector prerequisites, linked microsoftsearch/licensing (redirects to prerequisites), API overview and principal reference; no feature-specific price stated.",
+      "quote": "Searched: \"people resolution\" \"license\". Read prerequisites, API overview and principal/property references; no people-resolution-specific charge or entitlement was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to people resolution in custom connectors.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: people resolution connectors licensing price default; principalCollection license. Read connector prerequisites, API overview and principal reference; no people-resolution-specific meter stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "No licence specific to people resolution is published beyond the documented connector entitlement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: people resolution connectors licensing price default; principalCollection license; Simplified People Resolution. Read connector prerequisites and principal/property references; only general connector entitlement is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 41,
       "where": "Scope: Who builds it",
       "type": "behaviour",
-      "claim": "Custom Copilot connectors can be built using the Microsoft Graph connectors API.",
+      "claim": "Developers build custom Copilot connectors using the Microsoft Graph connectors REST API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
       "quote": "You might want to build a custom connector to integrate with services that aren't available as connectors built by Microsoft. To build custom connectors, you use the Copilot connectors REST API.",
@@ -531,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope: Who manages connections; controls[0].note; Governance controls",
+      "n": 42,
+      "where": "Scope; controls[0].note; Governance controls: first paragraph",
       "type": "role",
-      "claim": "The connector-management page requires the AI administrator role to manage connectors in the Microsoft 365 admin center.",
+      "claim": "Managing Copilot connectors in the Microsoft 365 admin center requires the AI administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
@@ -542,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 43,
       "where": "Governance controls: first paragraph",
       "type": "role",
       "claim": "The Graph connection-management guide instead says a search admin can view and manage all tenant connections.",
@@ -553,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 44,
       "where": "Scope: Out of scope as documented",
-      "type": "applicability",
-      "claim": "The people-data connector build guide says principal and principalCollection schema types are not currently supported there.",
+      "type": "availability",
+      "claim": "The build guide for connectors for people data says principal and principalCollection schema property types are not currently supported there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
       "quote": "The Copilot connector principal and principalCollection schema property types aren't currently supported. Use the colleagues collection of the workPosition entity to create relationships.",
@@ -564,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "n": 45,
+      "where": "controls[0].ui; Governance guidance; Governance controls table",
       "type": "admin-path",
-      "claim": "Copilot Visibility is reached at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "claim": "The documented visibility route is Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
@@ -575,43 +520,87 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 46,
       "where": "controls[0].api; Governance controls table",
       "type": "absence",
-      "claim": "No API operation for the Copilot Visibility toggle is documented.",
+      "claim": "An API equivalent of the Copilot Visibility toggle is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Visibility API externalConnection. Read externalConnection v1.0/beta, beta Update connection, beta searchSettings and Manage connector connections; no operation for this toggle stated.",
+      "quote": "Searched: \"Copilot Visibility\" \"API\" \"external\". Read manage-connector and externalConnection v1.0/beta references; beta's search-only enabledContentExperiences does not document this Search-and-Chat toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection is the documented route presented for connection deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. ... Delete a connection | ✔️ | ✔️",
+      "severity": "minor",
+      "fix": "Keep the printed route, but replace the first sentence of controls[1].note and its rendered counterpart with: 'The UI route opens connection details; the cited page confirms Delete a connection is supported for partner connectors but does not give the final deletion step.' Keep the API permissions sentence."
+    },
+    {
+      "n": 48,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "DELETE /v1.0/external/connections/{connectionsId} deletes the specified external connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
+      "quote": "Deletes an externalConnection object. ... DELETE /external/connections/{connectionsId} ... DELETE https://graph.microsoft.com/v1.0/external/connections/contosohr",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].ui and controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or connection admin switch over people resolution or the developer's principal property-type choice is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: custom Copilot connectors simplified people resolution admin switch default enabled licensing pricing principal principalCollection. Read manage-connector, schema/property/principal and externalConnection v1.0/beta references; no such admin switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Copilot Visibility is configured for one connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The visibility toggle is expressly documented for partner data sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Manage visibility of partner data sources in Copilot ... Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[0].governs; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Turning Copilot Visibility off excludes the connection from Copilot Search.",
+      "where": "Governance controls: first paragraph; Governance guidance: At rollout",
+      "type": "absence",
+      "claim": "The cited management page does not expressly state that the Copilot Visibility toggle appears for custom connections.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "source": null,
+      "quote": "Searched: \"Copilot Visibility\" \"API\" \"external\". Read manage-connector: its toggle section names partner connectors, not custom connections; other developer visibility settings are not identified as this toggle.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[0].governs; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Turning Copilot Visibility off excludes the connection from Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "The connection can continue crawling while Copilot Visibility is off.",
+      "claim": "Turning visibility off does not stop the connection from crawling its data source.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
@@ -619,10 +608,32 @@
       "fix": null
     },
     {
+      "n": 54,
+      "where": "controls[0].governs; Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "A connection with Copilot Visibility off is excluded from Copilot Search results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 55,
+      "where": "controls[0].governs; Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "A connection with Copilot Visibility off is excluded from Copilot Chat responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "controls[0].note; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "The visibility change does not affect declarative agents and their data.",
+      "type": "behaviour",
+      "claim": "Visibility changes do not affect declarative agents and their data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
@@ -630,54 +641,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "Copilot Visibility is documented for partner connectors at individual-connection scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle. Select the connection that you want to modify.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 57,
-      "where": "Governance controls: first paragraph; Governance guidance: At rollout",
-      "type": "absence",
-      "claim": "The management page does not expressly confirm that custom-built connections offer the Copilot Visibility toggle.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Visibility API externalConnection; custom Copilot connectors people resolution admin enable disable principal schema. Read Manage connector connections: visibility is expressly for partner connectors; the operations table refers to partner or custom-built documentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The printed deletion route opens the selected connection at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Delete a connection | ✔️ | ✔️",
-      "severity": "minor",
-      "fix": "Keep the documented path, but narrow controls[1].ui's presentation by changing the row note to: 'The UI route opens connection details; the cited page confirms Delete a connection is supported for partner connectors but does not give the final deletion step. The API needs ExternalConnection.ReadWrite.OwnedBy or ExternalConnection.ReadWrite.All.' Do not invent a button label."
-    },
-    {
-      "n": 59,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "DELETE /v1.0/external/connections/{connectionsId} deletes an externalConnection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
-      "quote": "Deletes an externalConnection object. DELETE /external/connections/{connectionsId}\nDELETE https://graph.microsoft.com/v1.0/external/connections/contosohr",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
       "where": "controls[1].governs; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Deleting a connection removes all items indexed through it.",
+      "claim": "Deleting a connection removes all items indexed through that connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
       "quote": "To remove all items that were indexed via a connection, you can delete a connection.",
@@ -685,65 +652,32 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 58,
       "where": "controls[1].note; Governance controls table",
-      "type": "role",
-      "claim": "Deletion requires ExternalConnection.ReadWrite.OwnedBy or the higher-privileged ExternalConnection.ReadWrite.All permission.",
+      "type": "command",
+      "claim": "ExternalConnection.ReadWrite.OwnedBy is a permitted least-privileged permission for deleting an externalConnection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
-      "quote": "| Delegated (work or school account) | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All |\n| Application | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All |",
+      "quote": "Delegated (work or school account) | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All ... Application | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[2].ui and api; controls[2].note; Governance controls",
-      "type": "absence",
-      "claim": "No dedicated tenant or connection admin switch for people resolution or the principal property type is documented on either UI or API.",
+      "n": 59,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "ExternalConnection.ReadWrite.All is an alternative higher-privileged permission for deleting an externalConnection.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: custom Copilot connectors people resolution admin enable disable principal schema; principalCollection admin. Read Manage connector connections, schema guide, property v1.0 and externalConnection v1.0/beta; no dedicated admin switch stated.",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
+      "quote": "Permission type | Least privileged permissions | Higher privileged permissions ... Application | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls: first paragraph; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not identified principal and principalCollection as the implementation of this roadmap item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Simplified People Resolution; principalCollection resolution; externalConnectors principal people identity mapping email matching. Read roadmap, principal/property references and schema guide; the type references explain indexed people properties without connecting them to this item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Deployed connections can be listed at Microsoft 365 admin center > Copilot > Connectors > Your Connections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Go to Copilot > Connectors > Your Connections. You can view the connection state for your deployed connectors on the Your Connections tab in the admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
+      "n": 60,
       "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "A permanent crawl failure marks the connection Failed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Governance controls: final paragraph",
-      "type": "behaviour",
-      "claim": "The Your Connections tab shows each deployed connection's state.",
+      "claim": "Your Connections displays each deployed connection's state.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. The state shows in the Connection state column.",
@@ -751,21 +685,21 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 61,
       "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "Failed denotes a critical connection failure.",
+      "claim": "Failed is the displayed state after a critical connection failure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Failed - The connection had a critical failure.",
+      "quote": "Failed - The connection had a critical failure. This error requires manual intervention.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 62,
       "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "Permanent crawl failures generate notifications in the service health dashboard.",
+      "claim": "Permanent crawl failures generate service health dashboard notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
@@ -773,26 +707,48 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Cost and licensing: Indexing",
-      "type": "behaviour",
-      "claim": "The connectors API overview links to licensing and pricing for information about item quota.",
+      "n": 63,
+      "where": "controls[1].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The admin center management page lists deleting a connection as supported for partner connectors.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
-      "quote": "For more information about how to determine how much item quota you have and purchasing additional quota, see licensing requirements and pricing.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Operation | Connectors by Microsoft | Connectors by partners ... Delete a connection | ✔️ | ✔️",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The cited management page groups custom-built connector administration with partner connectors without naming a final deletion button.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Add a connection | ✔️ | ❌ (Refer to partner or custom-built connector admin documentation) ... Delete a connection | ✔️ | ✔️ ... You can permanently delete one or more connections as needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T14:10:54.179Z",
+    "at": "2026-12-14T10:22:09.461Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 11,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -803,58 +759,58 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-principal?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-property?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-acl?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/connecting-external-content-manage-schema",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -863,7 +819,7 @@
         "side": "ui",
         "governs": "Whether a connection's content is used in Copilot Search and Copilot Chat",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Connectors",
@@ -871,30 +827,41 @@
           "connection",
           "Copilot Visibility"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Copilot Visibility"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Removing a custom connection and every item it indexed",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Connectors",
           "Your Connections",
           "connection"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Removing a custom connection and every item it indexed",
         "docs": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/external/connections",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -904,6 +871,12 @@
       "date": "2026-11-26",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

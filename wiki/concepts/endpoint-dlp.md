@@ -4,8 +4,8 @@ title: "Endpoint DLP: what Microsoft Purview enforces on onboarded devices"
 slug: "endpoint-dlp"
 summary: "Endpoint DLP extends Microsoft Purview Data Loss Prevention to onboarded Windows and macOS devices. Use it to audit or restrict file activity per user and device, and to see which devices have the latest policy."
 created: "2026-11-20"
-updated: "2026-11-20"
-version: 2
+updated: "2026-12-14"
+version: 3
 tags: ["endpoint-dlp","dlp","purview","device-onboarding","just-in-time-protection","sensitivity-labels","macos"]
 covers: ["device-onboarding","just-in-time-protection"]
 sources:
@@ -51,13 +51,16 @@ sources:
   - title: "Export-ActivityExplorerData"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/export-activityexplorerdata?view=exchange-ps"
     kind: "learn"
-related: ["data-policies","sensitivity-labels","auditing","microsoft-purview-endpoint-data-loss-prevention-allow-customer-to-scope-jit-audit-to-speci","microsoft-purview-endpoint-data-loss-prevention-protect-sensitive-data-over-ftp-and-sftp-w","microsoft-purview-data-loss-prevention-reduce-policy-sync-status-sla-on-the-purview-ui-fro","microsoft-purview-endpoint-data-loss-prevention-ability-to-protect-files-stored-in-the-exc"]
+  - title: "Data policies"
+    url: "https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention"
+    kind: "learn"
+related: ["data-policies","sensitivity-labels","auditing","microsoft-purview-data-loss-prevention-reduce-policy-sync-status-sla-on-the-purview-ui-fro","microsoft-purview-endpoint-data-loss-prevention-device-health-reporting-dashboard-559267","microsoft-purview-endpoint-data-loss-prevention-mac-device-and-device-group-based-policy-s","microsoft-purview-endpoint-data-loss-prevention-add-control-to-include-or-exclude-default"]
 controls:
   - governs: "Which devices and users an Endpoint DLP policy applies to"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data loss prevention > Policies > Create policy > Enterprise applications & devices > Custom > Custom policy > Admin units > Full directory > Devices > Edit > Specific devices and device groups"
+      path: "Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > Edit > Specific devices and device groups"
       docs: "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping"
     api:
       kind: "powershell"
@@ -103,7 +106,7 @@ controls:
     api: null
     note: "Select Devices under Choose which locations to monitor. Allow at least an hour for changes to reach devices."
 confidence: "medium"
-dependents: 11
+dependents: 66
 changes:
   - date: "2026-11-20"
     note: "New concept page explaining Endpoint DLP, its onboarding, policy sync, controls and licensing."
@@ -115,23 +118,27 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Corrected after the independent check: the device-scoping policy path now includes the Categories and Regulations steps, the service description's macOS Catalina 10.15 wording is noted, and the Power Platform data policies page is cited."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
-  version: 2
+  status: "verified"
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 97
+  confirmed: 97
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "d792fae4d9b6183b6a3a4558982e565f"
+  hash: "2076dcedaf8a0c8a4ecea8fc95fe95c3"
 ---
 
 ## What it is
 
-Endpoint DLP is the part of Microsoft Purview Data Loss Prevention that monitors, and can restrict, what users do with sensitive files on onboarded Windows and macOS devices. Microsoft describes it as extending DLP's activity monitoring and protection to Windows 10/11, macOS (the three latest released major versions) and certain Windows Server versions. It is not the same mechanism as Power Platform data policies, which are covered in [Data policies](/concepts/data-policies/).
+Endpoint DLP is the part of Microsoft Purview Data Loss Prevention that monitors, and can restrict, what users do with sensitive files on onboarded Windows and macOS devices. Microsoft describes it as extending DLP's activity monitoring and protection to Windows 10/11, macOS (the three latest released major versions) and certain Windows Server versions. The Purview service description instead lists macOS Catalina 10.15 and higher. It is not the same mechanism as Power Platform data policies, which are covered in [Data policies](/concepts/data-policies/).
 
 **How it works**
 
@@ -172,7 +179,7 @@ The Activity explorer interface requires E5/A5/G5 licensing; the underlying data
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which devices and users an Endpoint DLP policy applies to</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell. Selects accounts by name, email or All; not the UI's device-group selector. Needs Compliance Administrator or Compliance Data Administrator (Entra). User and device must both be in scope.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › Create policy › Enterprise applications &amp; devices › Custom › Custom policy › Admin units › Full directory › Devices › Edit › Specific devices and device groups <a href="https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpCompliancePolicy -EndpointDlpLocation &lt;MultiValuedProperty&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which devices and users an Endpoint DLP policy applies to</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell. Selects accounts by name, email or All; not the UI's device-group selector. Needs Compliance Administrator or Compliance Data Administrator (Entra). User and device must both be in scope.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › Create policy › Enterprise applications &amp; devices › Categories › Custom › Regulations › Custom policy › Admin units › Full directory › Devices › Edit › Specific devices and device groups <a href="https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpCompliancePolicy -EndpointDlpLocation &lt;MultiValuedProperty&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Endpoint settings shared by all device policies (path exclusions, restricted apps, domains, servers)</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell only. The cmdlet modifies the endpoint restrictions configured in the organisation.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Overview › Data loss prevention settings › Endpoint settings <a href="https://learn.microsoft.com/purview/dlp-configure-endpoint-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PolicyConfig -EndpointDlpGlobalSettings &lt;PswsHashtable[]&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether devices are onboarded and can be used as DLP locations</strong><br><small>Tenant</small><br><small class="controls__note">Needs Security admin, Compliance admin or Global admin (Entra roles; Purview roles are not supported).</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Device onboarding › Devices › Turn on device onboarding <a href="https://learn.microsoft.com/purview/device-onboarding-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Per-device configuration status and policy sync status</strong><br><small class="controls__note">Read-only status. In the Defender portal, expand the DlpInfo column to see Endpoint DLP device details.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Device onboarding › Devices <a href="https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Microsoft Defender portal advanced hunting (KQL): DeviceInfo | where DlpInfo != &quot;&quot;</code> <a href="https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -200,11 +207,3 @@ The Activity explorer interface requires E5/A5/G5 licensing; the underlying data
 - How quickly does an online device receive a changed policy? The troubleshooting page gives up to 2 hours for the status to update, not for the policy itself.
 - Does Microsoft document an API or PowerShell route for turning on device onboarding or configuring JIT protection? None was found at the time of writing (November 2026).
 - Which setting names does the `-EndpointDlpGlobalSettings` parameter of `Set-PolicyConfig` accept for each Endpoint settings option?
-
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What it is / availability: The Endpoint DLP overview describes macOS support as the three latest released major versions. | Found: macOS (the three latest released major versions) | Fix: After the platform-support sentence, add: 'The Purview service description instead lists macOS Catalina 10.15 and higher.' The conflicting wording is at https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-data-loss-prevention-endpoint-data-loss-protection-dlp. | Source: https://learn.microsoft.com/purview/endpoint-dlp-learn-about
-- [supported, minor] What it is / behaviour: Endpoint DLP is a different mechanism from Power Platform data policies. | Found: Power Platform admin center data policies allow administrators to control access to these connectors in various ways to help reduce risk in your organization. | Fix: Add https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention to sources for the comparison with connector-governing Power Platform data policies. Retain the cited Endpoint DLP overview for device-file protection. | Source: https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention
-- [supported, minor] controls[0].ui; Governance controls: policy scoping row / admin-path: The printed Purview policy-creation path reaches Specific devices and device groups. | Found: Select the Custom from the Categories then Custom policy template from Regulations. ... Accept the default Full directory under Admin units. ... Select Edit on the Devices location. ... Select Specific devices and device groups | Fix: In controls[0].ui.path and the rendered table, restore the omitted headings: 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > Edit > Specific devices and device groups'. The printed choices are correct and ordered. | Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping
--->

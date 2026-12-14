@@ -3,7 +3,7 @@
   "roadmapId": 497999,
   "title": "Microsoft 365 admin center: Agents usage report",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,43 +14,54 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 99,
-    "confirmed": 98,
+    "claims": 90,
+    "confirmed": 89,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 2
   },
-  "summary": "The report description, licensing distinction and both governance controls remain supported, including by the changed Agent 365 service description. Minor corrections should acknowledge conflicting GCC documentation, complete the report navigation and address the role-assignment decision missing from the controls table.",
+  "summary": "The report's scope, licensing, privacy setting and agent-blocking controls are supported by Microsoft's documentation. Minor corrections should acknowledge differing government-cloud availability statements and avoid recommending role configuration without a corresponding controls-table row.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "front matter: title; What's changing",
       "type": "record",
-      "claim": "Microsoft is adding an Agents usage report to the Microsoft 365 admin center.",
+      "claim": "Roadmap item 497999 is Microsoft 365 admin center: Agents usage report.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "A new agents usage report will be available in the Microsoft 365 admin center.",
+      "quote": "\"id\": 497999, \"title\": \"Microsoft 365 admin center: Agents usage report\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap lists Microsoft 365 admin center and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"products\": [\"Microsoft 365 admin center\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is July CY2026.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is August CY2025.",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -102,29 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft 365 admin center and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365 admin center\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap was modified on 2026-08-11T22:53:53.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-08-11T22:53:53\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap scopes the report to agents in Microsoft 365 Copilot and Copilot Chat.",
@@ -135,18 +124,18 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap includes usage by Microsoft 365 Copilot licensed and unlicensed users.",
+      "claim": "The roadmap includes usage by licensed and unlicensed Microsoft 365 Copilot users.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "with usage by both M365 Copilot licensed and unlicensed users.",
+      "quote": "with usage by both M365 Copilot licensed and unlicensed users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap lists total active agent users.",
@@ -157,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap lists total active agents.",
@@ -168,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap lists active users segmented by licence.",
+      "claim": "The roadmap lists active users segmented by licensed and unlicensed users.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "active users segmentation by licensed and unlicensed users",
@@ -179,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap lists active users segmented by publisher type.",
+      "claim": "The roadmap lists active users and agents segmented by publisher type.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "active users and active agents segmentation by publisher type (i.e. user-created agents, agents built by your org, agents built by Microsoft, agents built by Microsoft partners)",
@@ -190,73 +179,51 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap lists active agents segmented by publisher type.",
+      "claim": "The roadmap lists usage details per user, agent and user-agent pair.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "active users and active agents segmentation by publisher type",
+      "quote": "The report will also include usage details per user, agent, and user-agent pair.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The documented report tracks agents in Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "helps you track how agents are used in Microsoft Copilot Chat",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap includes usage details per user.",
+      "where": "summary; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The documented report tracks agents in Word, Excel and PowerPoint.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "The report will also include usage details per user, agent, and user-agent pair.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "and Microsoft 365 apps - Word, Excel, and PowerPoint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap includes usage details per agent.",
+      "where": "summary; What's changing; Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "The documented report includes licensed and unlicensed Copilot users.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "The report will also include usage details per user, agent, and user-agent pair.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "You can see which agents both licensed and unlicensed Microsoft Copilot users use",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap includes usage details per user-agent pair.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The report will also include usage details per user, agent, and user-agent pair.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "summary; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Learn documents agent usage in Microsoft Copilot Chat for licensed and unlicensed users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "You can see which agents both licensed and unlicensed Microsoft Copilot users use across Declarative, SharePoint, and Custom engine agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "summary; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "The report tracks agents used in Word, Excel and PowerPoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "The Microsoft Copilot Agent usage report helps you track how agents are used in Microsoft Copilot Chat and Microsoft 365 apps - Word, Excel, and PowerPoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The report covers Declarative, SharePoint and Custom engine agents.",
@@ -267,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Why it matters; Scope",
+      "n": 20,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The report includes agents built by the organisation, Microsoft and third parties.",
+      "claim": "Agents built by the organisation, Microsoft and third parties are included.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
       "quote": "These agents include agents built by your organization, Microsoft, and Third-party.",
@@ -278,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn says usage can be viewed within an hour of interaction.",
+      "claim": "Usage can be viewed within an hour of users interacting with agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
       "quote": "You can view usage within an hour from when users interact with agents.",
@@ -289,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "What's changing; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "The report supports the last 7 days.",
+      "claim": "The available reporting periods are the last 7 or 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
       "quote": "You can view the agent report over the last 7 or 30 days.",
@@ -300,21 +267,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "The report supports the last 30 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "You can view the agent report over the last 7 or 30 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 23,
       "where": "What's changing; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "Learn says the currently absent 90-day period will be added in a future update.",
+      "claim": "Microsoft says 90-day and 180-day periods will be added in a future update.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
       "quote": "The agent report doesn't yet include the past 90 and 180 days but will add this capability in a future update.",
@@ -322,29 +278,18 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "Learn says the currently absent 180-day period will be added in a future update.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "The agent report doesn't yet include the past 90 and 180 days but will add this capability in a future update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 24,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft gives no date for adding the 90-day and 180-day periods.",
+      "claim": "The report documentation gives no date for the future 90-day and 180-day periods.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot Agents usage report disable report enabled default admin action 90 180 days Graph API agent usage report. Read the new report FAQ, the deprecated report and the usage overview; the new report gives only 'a future update'.",
+      "quote": "Searched: \"Agents usage report\" \"90\" \"180\" \"future update\". Read microsoft-365-copilot-agents-new in full, including its 90/180-day FAQ, which specifies only a future update.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "An active user asks an agent a question and receives a response.",
@@ -355,24 +300,79 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 26,
       "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Creator type segments usage into Your Users, Your org, Microsoft and Third-party.",
+      "claim": "Creator type groups agent usage by who built the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "The Creator type tells you who built the agent. ... Any | The agent is any of the listed creator types, such as Your Users, Your org, Microsoft, or Third-party.",
+      "quote": "The Creator type tells you who built the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The four named creator groups are Your Users, Your org, Microsoft and Third-party.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "The agent is any of the listed creator types, such as Your Users, Your org, Microsoft, or Third-party.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The report is reached through Microsoft 365 admin center > Reports > Usage > Microsoft Copilot > Agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "In the navigation menu, select Reports. If you don't see Reports, select Show all, and then select Reports.\nSelect Usage.\nOn the Usage page, under Reports, select Microsoft Copilot, and then select Agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Cowork usage is outside the Agents report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "Cowork usage is not included in the Copilot agent usage report",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Cowork adoption has a separate Cowork usage report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "You can track adoption of Cowork separately in the Cowork usage report in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "SharePoint agents used in Teams are not currently included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "SharePoint agents used in Teams aren't currently included in the usage metrics in the report.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Why it matters",
+      "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Your Users agents are created by individuals in the organisation.",
+      "claim": "The earlier Agent usage report is deprecated and points readers to the new report.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "Your Users | Agents created by individuals in your organization using tools like agent builder.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents",
+      "quote": "This report has been deprecated. Use the new agent report in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
@@ -391,128 +391,40 @@
       "n": 34,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Creators can use Your Users agents themselves.",
+      "claim": "Your Users agents can be used by their creator or shared by link within the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "users can use them for themselves",
+      "quote": "users can use them for themselves, or share them via a link with others in the same organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Your Users agents can be shared by link within the organisation.",
+      "where": "Why it matters; Cost and licensing",
+      "type": "licensing",
+      "claim": "For Copilot Chat (Basic) and Microsoft 365 Copilot (Basic), access to agents using shared tenant data is pay-as-you-go only.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "or share them via a link with others in the same organization.",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
+      "quote": "Agents that use public data are available for Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) licenses. Access to agents that use shared tenant data are pay-as-you-go only.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "Your org describes organisation-created agents approved by an admin for broader use.",
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the Agents report appears without admin action, so its default is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "Your org | Agents created by individuals in your organization using tools like Microsoft 365 Agents Toolkit or Microsoft Copilot Studio, and admin-approved for broader use across your organization.",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot Agents usage report automatically enabled default tenant disable report admin action; \"microsoft-365-copilot-agents-new\" \"default\" \"enable\". Read roadmap, new report and usage overview; defaults found concern names or agents, not report rollout.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "The report includes organisation-created Copilot Studio agents approved by an admin.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "Agents created in Microsoft Copilot Studio by users in your organization and approved by an admin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "The report includes organisation-created Teams Toolkit agents approved by an admin.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "Agents created in Teams Toolkit by users in your organization and approved by an admin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "The report includes agent builder agents shared with other users in the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "Agents created by users through agent builder for users that have this feature enabled and shared with other users in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The report is reached through Microsoft 365 admin center > Reports > Usage > Microsoft Copilot > Agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "In the navigation menu, select Reports. ... Select Usage. ... On the Usage page, under Reports, select Microsoft Copilot, and then select Agents.",
-      "severity": "minor",
-      "fix": "In the rollout checklist, use 'Microsoft 365 admin center > Reports > Usage > Reports > Microsoft Copilot > Agents', including the Reports heading already named in the What's changing prose."
-    },
-    {
-      "n": 41,
-      "where": "What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Cowork usage is excluded from this report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "Cowork usage is not included in the Copilot agent usage report because the report is designed to show usage and adoption of agents in Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Cowork adoption can be tracked in a separate Cowork usage report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "You can track adoption of Cowork separately in the Cowork usage report in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "SharePoint agents used in Teams are currently excluded.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "No. SharePoint agents used in Teams aren't currently included in the usage metrics in the report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Learn marks the earlier Agent usage report deprecated and directs readers to the new report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents",
-      "quote": "This report has been deprecated. Use the new agent report in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "default",
-      "claim": "Usage reports hide usernames, display names, groups and sites by default.",
+      "claim": "Usernames, display names, groups and sites are hidden in usage reports by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
       "quote": "By default, user-specific information like usernames, display names, groups, and sites is hidden in usage reports.",
@@ -520,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The user details table contains a username field.",
+      "claim": "The user details table includes username.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
       "quote": "Username | The user's principal name.",
@@ -531,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 39,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The user details table contains a display name field.",
+      "claim": "The user details table includes display name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
       "quote": "Display name | The full name of the user.",
@@ -542,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 40,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The user details table contains the number of agents used.",
+      "claim": "The user details table includes the number of agents used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
       "quote": "Number of agents used | The number of distinct agents the user used for the selected time period.",
@@ -553,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 41,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The user details table contains agent responses received.",
+      "claim": "The user details table includes agent responses received.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
       "quote": "Agent responses received | Total responses from all agents used during the selected time period.",
@@ -564,32 +476,43 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 42,
       "where": "controls[0].note; Risk assessment; Governance controls; rationale: risk",
       "type": "role",
-      "claim": "Global administrators can reveal or conceal names in usage reports.",
+      "claim": "Global administrators can reveal or conceal user names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "By default, the usage report anonymizes the username and display name. Global administrators can change settings to reveal or conceal these values.",
+      "quote": "Global administrators can change settings to reveal or conceal these values.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[0].note; Risk assessment; Governance guidance",
-      "type": "applicability",
-      "claim": "The tenant-wide conceal setting also applies to Microsoft Graph usage reports.",
+      "n": 43,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The tenant-wide name-concealing control is at Settings > Org settings > Services > Reports > Conceal user, group, and site names in all reports in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI and to the usage reports in Microsoft Teams Admin center.",
+      "quote": "Select Org Settings.\nOn the Services tab, select Reports.\nIn the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 44,
       "where": "controls[0].note; Risk assessment; Governance guidance",
       "type": "applicability",
-      "claim": "The tenant-wide conceal setting also applies to Power BI usage reports.",
+      "claim": "The name-concealing setting also applies to Microsoft Graph usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].note; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "The name-concealing setting also applies to Power BI usage reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "This setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI",
@@ -597,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 46,
       "where": "controls[0].note; Risk assessment; Governance guidance",
       "type": "applicability",
-      "claim": "The conceal setting also applies to usage reports in the Teams admin center.",
+      "claim": "The name-concealing setting also applies to usage reports in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "and to the usage reports in Microsoft Teams Admin center.",
@@ -608,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 47,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Showing identifiable user information is logged in the Microsoft Purview portal audit log.",
@@ -619,98 +542,32 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "Global Administrator is a role permitted to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "To view usage reports, you must have one of the following permissions: ... Global Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "Reports Reader is a role permitted to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "To view usage reports, you must have one of the following permissions: ... Reports Reader",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "AI Administrator is a role permitted to view usage reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "To view usage reports, you must have one of the following permissions: ... AI Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
-      "type": "role",
-      "claim": "Usage Summary Reports Reader can view reports without user details.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Usage Summary Reports Reader (with no user details).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
-      "type": "role",
-      "claim": "User Experience Success Manager can view reports without user details.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "User Experience Success Manager (with no user details)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The tenant-wide conceal control, including for the Agents report, is at Microsoft 365 admin center > Settings > Org settings > Services > Reports > Conceal user, group, and site names in all reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "select Settings. ... Select Org Settings. ... On the Services tab, select Reports. ... uncheck the checkbox next to Conceal user, group, and site names in all reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
+      "n": 48,
       "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "PATCH https://graph.microsoft.com/beta/admin/reportSettings updates the tenant-wide reporting conceal setting.",
+      "claim": "PATCH https://graph.microsoft.com/beta/admin/reportSettings updates tenant report settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-      "quote": "Update tenant-level settings for Microsoft 365 reports. ... PATCH https://graph.microsoft.com/beta/admin/reportSettings",
+      "quote": "Update tenant-level settings for Microsoft 365 reports.\nPATCH https://graph.microsoft.com/beta/admin/reportSettings",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 49,
       "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "The request body uses displayConcealedNames, with true concealing user information.",
+      "claim": "The request-body property displayConcealedNames set to true conceals user information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-      "quote": "displayConcealedNames | Boolean | If set to true, all reports conceal user information such as usernames, groups, and sites. If false, all reports show identifiable information.",
+      "quote": "displayConcealedNames | Boolean | If set to true, all reports conceal user information such as usernames, groups, and sites.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 50,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "The report-settings Graph call is beta and unsupported for production applications.",
+      "claim": "The report-settings API is beta and unsupported for production applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
       "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
@@ -718,164 +575,120 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "An agent can be blocked at Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "n": 51,
+      "where": "summary; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Global Administrator is among the roles permitted to read usage reports.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "To view usage reports, you must have one of the following permissions:\n- Global Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent use.",
+      "n": 52,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Reports Reader can read usage reports.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "Reports Reader",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[1].governs; controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking governs the selected agent's availability across the organisation, rather than the usage report.",
+      "n": 53,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "AI Administrator can read usage reports.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "These actions apply to the selected agent. ... Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "AI Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The package-blocking Graph API is beta.",
+      "n": 54,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Usage Summary Reports Reader reads reports without user details.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "Usage Summary Reports Reader (with no user details).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[1].note; Governance controls",
-      "type": "licensing",
-      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
+      "n": 55,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "User Experience Success Manager reads reports without user details.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "User Experience Success Manager (with no user details)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[1].note; Governance guidance: After rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Admin center actions fail for agents in environments with Power Platform Firewall in active enforcement mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Active enforcement mode – Admin actions that you initiate from the Microsoft 365 admin center fail and aren't applied to the agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[1].note; Governance guidance: After rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft directs administrators to run the action directly against the Power Platform API when the firewall causes failure.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "To resolve this issue, run the action directly against the Power Platform API (PPAPI).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Blocking Agent Builder or Copilot Studio agents also affects their availability in host products such as Outlook and Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Blocking or unblocking an agent that you created by using Microsoft Copilot Agent Builder and Microsoft Copilot Studio affects its availability and functionality in Microsoft Copilot. It also affects availability and functionality in other host products",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Blocking SharePoint or Microsoft Foundry agents affects their availability in Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the Agents report appears without admin action or a setting enables or disables it.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Agents usage report\" \"default\" \"enable\"; \"Agents usage report\" \"action\" disable report. Read new report, usage overview, Agent 365 service description and search results; no report availability default or enable/disable setting stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
+      "n": 56,
       "where": "summary; Risk assessment: Autonomy & actions; Governance controls; rationales",
       "type": "absence",
-      "claim": "Learn describes the report as a usage view and documents no agent-changing action taken inside it.",
+      "claim": "The report documentation describes observation of usage and documents no agent-changing action within the report.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Agents usage report\" \"action\" disable report. Read new report, deprecated report and agent-actions; the new report documents usage views and refers agent management to separate Copilot controls.",
+      "quote": "Searched: Microsoft Copilot Agents usage report take action block agents within report. Read new report in full and agent-actions blocking instructions; report directs management to Copilot controls, while blocking is performed under Agents > All agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "front matter: licensing.model; Cost and licensing",
+      "n": 57,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Licence changes during a period can make the licensed-plus-unlicensed user counts exceed the total.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "The sum of active users without a license and active users with a license might exceed the total active users if you assigned or removed licenses during the selected timeframe.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is mixed because basic 1P insights are core capability while basic 3P insights are premium only.",
+      "claim": "Licensing is mixed, with core and premium report capabilities differentiated by service category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Core capability included with Microsoft cloud subscription | Premium capability ... Basic usage insights for Microsoft Services (1P) agents ... | Yes | Yes | Yes ... Basic usage insights for Non-Microsoft Services (3P) agents ... | No | Yes | Yes",
+      "quote": "Basic usage insights for Microsoft Services (1P) agents (active users) in MAC agent usage report | Microsoft 365 admin center | Yes | Yes | Yes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
+      "n": 59,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Basic active-user insights for Microsoft Services (1P) agents in the MAC agent usage report are core capability included with a Microsoft cloud subscription.",
+      "claim": "Basic active-user insights for Microsoft Services (1P) agents in the MAC report are core capability included with a Microsoft cloud subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Core capability included with Microsoft cloud subscription | Premium capability | GCC Availability ... Basic usage insights for Microsoft Services (1P) agents (active users) in MAC agent usage report | Microsoft 365 admin center | Yes | Yes | Yes",
+      "quote": "Basic usage insights for Microsoft Services (1P) agents (active users) in MAC agent usage report | Microsoft 365 admin center | Yes | Yes | Yes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
+      "n": 60,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Basic active-user insights for Non-Microsoft Services (3P) agents in the MAC agent usage report are premium capability only.",
+      "claim": "Basic active-user insights for Non-Microsoft Services (3P) agents in the MAC report are premium capability only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Core capability included with Microsoft cloud subscription | Premium capability | GCC Availability ... Basic usage insights for Non-Microsoft Services (3P) agents (active users) in MAC agent usage report | Microsoft 365 admin center | No | Yes | Yes",
+      "quote": "Basic usage insights for Non-Microsoft Services (3P) agents (active users) in MAC agent usage report | Microsoft 365 admin center | No | Yes | Yes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Cost and licensing",
+      "n": 61,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft Agent 365 is available as a stand-alone subscription with eligible Microsoft 365 subscriptions.",
+      "claim": "Agent 365 is available as a stand-alone subscription with eligible Microsoft 365 subscriptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
       "quote": "Microsoft Agent 365 is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions",
@@ -883,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Cost and licensing",
+      "n": 62,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft Agent 365 is included with Microsoft 365 E7.",
+      "claim": "Agent 365 is included with Microsoft 365 E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
       "quote": "and is also included with Microsoft 365 E7.",
@@ -894,10 +707,21 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 63,
+      "where": "Cost and licensing: What the report segments by",
+      "type": "behaviour",
+      "claim": "The report segments users by whether they hold a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "Summary view shows how many users with a Microsoft Copilot license used agents compared with users who don't have a Microsoft Copilot license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
       "where": "Cost and licensing: What the report segments by",
       "type": "licensing",
-      "claim": "Agents using public data are available with Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) licences.",
+      "claim": "Agents using public data are available with Copilot Chat (Basic) and Microsoft 365 Copilot (Basic).",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
       "quote": "Agents that use public data are available for Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) licenses.",
@@ -905,19 +729,8 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Why it matters; Cost and licensing",
-      "type": "licensing",
-      "claim": "For Basic users, access to agents using shared tenant data is pay-as-you-go only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
-      "quote": "Access to agents that use shared tenant data are pay-as-you-go only. ... For Copilot Chat (Basic) and Microsoft 365 (Basic) licenses, agents that access shared tenant data, such as SharePoint or Graph Connector content, are billed based on metered consumption.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Cost and licensing",
+      "n": 65,
+      "where": "Cost and licensing: What the report segments by",
       "type": "default",
       "claim": "Pay-as-you-go agents are off by default for Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users.",
       "status": "supported",
@@ -927,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Cost and licensing",
+      "n": 66,
+      "where": "Cost and licensing: What the report segments by",
       "type": "licensing",
-      "claim": "Agent use comes with a Microsoft 365 Copilot (Premium) licence.",
+      "claim": "Agent use comes with the Microsoft 365 Copilot (Premium) licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
       "quote": "The use of agents comes with Microsoft 365 Copilot (Premium) license.",
@@ -938,191 +751,279 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Cost and licensing: Spend",
+      "n": 67,
+      "where": "Cost and licensing: Spend; Governance guidance",
+      "type": "cost",
+      "claim": "Copilot Credits consumption is reported separately in the Microsoft Copilot Credits report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "This report gives you visibility into credits used for your Microsoft Copilot pay-as-you-go billing policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Scope: Who and where; Open questions",
+      "type": "availability",
+      "claim": "The usage reports overview lists Agent usage as public-cloud available and GCC/GCC High as future releases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "Microsoft Copilot Agent usage | Yes | N/A^1^ | N/A^1^ | N/A^2^ | N/A^2^\nN/A^1^: The report will be released in the future.",
+      "severity": "minor",
+      "fix": "After the overview's cloud statement add: 'The Microsoft Agent 365 service description separately marks GCC availability Yes for basic active-user insights in the MAC agent usage report for both Microsoft Services (1P) and Non-Microsoft Services (3P) agents; these Microsoft pages differ.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365."
+    },
+    {
+      "n": 69,
+      "where": "Scope: Who and where",
+      "type": "availability",
+      "claim": "The overview lists DoD as N/A with note 2, meaning the service is unavailable and there is no plan for that report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "Microsoft Copilot Agent usage | Yes | N/A^1^ | N/A^1^ | N/A^2^ | N/A^2^\nN/A^2^: The service isn't available in the environment; hence, there's no plan to release the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Scope: What it counts",
       "type": "behaviour",
-      "claim": "The Agents report measures users, agents and responses.",
+      "claim": "The report includes admin-approved agents made with Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "Total active users and agents ... Agent responses received | Total responses from all agents used during the selected time period. ... Responses sent to users | The total agent responses sent to all users during the selected period.",
+      "quote": "Agents created in Microsoft Copilot Studio by users in your organization and approved by an admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Scope: What it counts",
+      "type": "behaviour",
+      "claim": "The report includes admin-approved agents made with Teams Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "Agents created in Teams Toolkit by users in your organization and approved by an admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Scope: What it counts",
+      "type": "behaviour",
+      "claim": "Agent builder agents shared with other users in the organisation are included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "Agents created by users through agent builder for users that have this feature enabled and shared with other users in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[1].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "An agent can be blocked organisation-wide through Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents.\nIn the All agents page, select an agent from the list of agents.\nIn the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block prevents a Copilot package's usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[1].note; Governance controls",
+      "type": "licensing",
+      "claim": "The beta Package Management API requires an Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change.\nAccess to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[1].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Admin center actions fail for agents behind Power Platform Firewall active enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Active enforcement mode – Admin actions that you initiate from the Microsoft 365 admin center fail and aren't applied to the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Blocking Agent Builder or Copilot Studio agents also affects other hosts such as Outlook and Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "It also affects availability and functionality in other host products, such as Microsoft Outlook, Microsoft Teams, or other Microsoft 365 applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Report-reading roles can be assigned through Microsoft Entra roles in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
+      "quote": "In the Microsoft 365 admin center, go to Roles > Role assignments.\nTo view the administrator roles available for your organization, choose the Microsoft Entra ID, Exchange, Intune, or Billing tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Open questions: Microsoft Graph report method",
+      "type": "behaviour",
+      "claim": "The cited Copilot usage report API resource lists four methods.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot",
+      "quote": "getMicrosoft365CopilotUserCountSummary; getMicrosoft365CopilotUserCountTrend; getMicrosoft365CopilotUsageUserDetail; getMicrosoft365CopilotUsageUserDetailByDate",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist recommends deciding report-reader role access, but the controls table has no role-assignment row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Decide which of the roles Learn lists for usage reports will read this report ... [The controls table contains only name concealment and agent blocking.]",
+      "severity": "minor",
+      "fix": "Remove the first Before rollout checklist bullet ('Decide which of the roles Learn lists for usage reports will read this report, and whether any reader needs user details; two of the listed roles see none.'). Keep the documented role information in Scope and Risk assessment; do not add a controls row."
+    },
+    {
+      "n": 81,
+      "where": "controls[1].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft directs administrators affected by Power Platform Firewall action failures to run the action directly against the Power Platform API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "To resolve this issue, run the action directly against the Power Platform API (PPAPI).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Blocking an agent made using SharePoint or Microsoft Foundry only affects its availability in Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Open questions: Microsoft Graph report method",
+      "type": "absence",
+      "claim": "None of the methods listed in the cited Copilot usage report API resource is an Agents report method.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph Copilot agents usage report API get agent usage reports; \"copilotReportRoot\" \"agent\" \"Methods\". Read copilotReportRoot's complete Methods table: user count summary, user count trend, usage user detail and usage user detail by date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance guidance: At rollout; Cost and licensing: Spend",
+      "type": "behaviour",
+      "claim": "The report provides a total active users metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "Total active users shows how many unique users in your organization - whether they have a Microsoft Copilot license or not - used agents in Microsoft Copilot Chat during the selected time period.",
       "severity": null,
       "fix": null
     },
     {
       "n": 85,
-      "where": "Why it matters; Cost and licensing: Spend; Governance guidance",
+      "where": "Governance guidance: At rollout; Cost and licensing: Spend",
       "type": "behaviour",
-      "claim": "The separate Microsoft Copilot Credits report shows metered consumption in credits for unlicensed users of metered agents.",
+      "claim": "The report provides a total active agents metric.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "The Credits used metric shows the total credits used from interactions by users in your organization who don't have a Microsoft Copilot license and are interacting with agents in Copilot Chat that spin the Copilot Studio meter during the selected time period.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "Total active agents shows how many unique apps with an agent element in that app with at least one active user over the selected time period.",
       "severity": null,
       "fix": null
     },
     {
       "n": 86,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not mapped the report's Creator type categories to the service description's Microsoft Services (1P) and Non-Microsoft Services (3P) categories.",
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The agent details table gives the number of unlicensed active users for each agent.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft Services (1P)\" \"Creator type\" \"agent\". Read Agent 365 service description and new report creator definitions; search results give service and creator categories separately, without a mapping.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "Active users (unlicensed) | The number of unique users in your organization without a Microsoft Copilot license who used the agent for the time period selected.",
       "severity": null,
       "fix": null
     },
     {
       "n": 87,
-      "where": "Scope: Who and where",
-      "type": "availability",
-      "claim": "The usage overview lists Microsoft Copilot Agent usage as available in the public cloud.",
+      "where": "summary; Why it matters",
+      "type": "behaviour",
+      "claim": "The report groups active users by creator type.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Report | Public | GCC | GCC-High | DoD | Microsoft 365 operated by 21Vianet ... Microsoft Copilot Agent usage | Yes | N/A^1^ | N/A^1^ | N/A^2^ | N/A^2^",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "Users by creator type\nShows how many users actively used an agent, grouped by who created the agent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 88,
-      "where": "Scope: Who and where; Open questions",
-      "type": "availability",
-      "claim": "The usage overview lists Agent usage in GCC as a future release.",
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The report groups active agents by creator type.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Microsoft Copilot Agent usage | Yes | N/A^1^ | N/A^1^ | N/A^2^ | N/A^2^ ... N/A^1^: The report will be released in the future.",
-      "severity": "minor",
-      "fix": "Add: 'The Agent 365 service description separately marks GCC availability as Yes for basic 1P and 3P active-user insights in the MAC agent usage report, while the usage reports overview still lists GCC as a future release.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365; retain the attributed roadmap and overview statements."
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "Agents by creator type\nShows how many agents users in your organization used, grouped by who created the agent.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 89,
-      "where": "Scope: Who and where; Open questions",
-      "type": "availability",
-      "claim": "The usage overview lists Agent usage in GCC High as a future release.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented report provides usage details per user, per agent and per agent-user pair.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Report | Public | GCC | GCC-High | DoD ... Microsoft Copilot Agent usage | Yes | N/A^1^ | N/A^1^ | N/A^2^ ... N/A^1^: The report will be released in the future.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
+      "quote": "Active usage per user, per agent, and per agent-user pair",
       "severity": null,
       "fix": null
     },
     {
       "n": 90,
-      "where": "Scope: Who and where",
-      "type": "availability",
-      "claim": "The usage overview lists Agent usage in DoD as N/A with note 2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Report | Public | GCC | GCC-High | DoD ... Microsoft Copilot Agent usage | Yes | N/A^1^ | N/A^1^ | N/A^2^",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "Scope: Who and where",
-      "type": "availability",
-      "claim": "The overview's N/A note 1 means the report will be released in the future.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "N/A^1^: The report will be released in the future. The Microsoft Copilot Roadmap will be updated before the release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "Scope: Who and where",
-      "type": "availability",
-      "claim": "The overview's N/A note 2 means the service is unavailable and there is no plan to release the report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "N/A^2^: The service isn't available in the environment; hence, there's no plan to release the report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 93,
-      "where": "Open questions",
+      "where": "Cost and licensing: Spend",
       "type": "behaviour",
-      "claim": "The cited Copilot usage report API reference lists four methods.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot",
-      "quote": "getMicrosoft365CopilotUserCountSummary ... getMicrosoft365CopilotUserCountTrend ... getMicrosoft365CopilotUsageUserDetail ... getMicrosoft365CopilotUsageUserDetailByDate",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 94,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "None of the methods in the cited Copilot report API reference is for the Agents report at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"agent usage\" \"Graph\" report API. Read copilotReportRoot Methods and Graph search results; its four methods cover Copilot user counts and user activity, not the Agents report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 95,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The report has medium cost because basic 3P usage insights require premium capability while 1P insights are core capability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Basic usage insights for Non-Microsoft Services (3P) agents (active users) in MAC agent usage report | Microsoft 365 admin center | No | Yes | Yes ... Microsoft Agent 365 is available as a stand-alone subscription",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 96,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Report-viewing administrator roles can be assigned through Microsoft Entra roles in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
-      "quote": "go to Roles > Role assignments. ... To view the administrator roles available for your organization, choose the Microsoft Entra ID, Exchange, Intune, or Billing tab. ... Select the administrator role that you want to assign the user to.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 97,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "consistency",
-      "claim": "Every control the governance checklist asks the reader to decide appears in the controls table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Decide which of the roles Learn lists for usage reports will read this report ... Controls rows: Whether usage reports ... conceal user, group and site names; Whether an agent listed in the report is available to anyone in the organisation.",
-      "severity": "minor",
-      "fix": "Move the first Before rollout bullet, beginning 'Decide which of the roles Learn lists for usage reports', into the Scope: Who can read it paragraph as advice rather than a checklist control. Do not add a controls row."
-    },
-    {
-      "n": 98,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The total active user count can be lower than the sum of licensed and unlicensed counts when a user's licence changes during the reporting period.",
+      "claim": "The report's metrics include responses rather than only counts of users and agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "The sum of active users without a license and active users with a license might exceed the total active users if you assigned or removed licenses during the selected timeframe.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
-      "where": "summary; Why it matters; Cost and licensing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The report segments users by whether they hold a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-      "quote": "Summary view shows how many users with a Microsoft Copilot license used agents compared with users who don't have a Microsoft Copilot license, over the selected time frame.",
+      "quote": "Responses sent to users | The total agent responses sent to all users during the selected period.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T03:50:48.284Z",
+    "at": "2026-12-14T10:22:05.848Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 9,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1133,23 +1034,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
@@ -1163,28 +1064,28 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/resources/copilotreportroot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1193,7 +1094,7 @@
         "side": "ui",
         "governs": "Whether usage reports, including the Agents report, conceal user, group and site names",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Org settings",
@@ -1201,16 +1102,22 @@
           "Reports",
           "Conceal user, group, and site names in all reports"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Org settings",
+          "Services",
+          "Reports",
+          "Conceal user, group, and site names in all reports"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether usage reports, including the Agents report, conceal user, group and site names",
         "docs": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-beta",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/admin/reportSettings",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
@@ -1246,6 +1153,12 @@
     },
     {
       "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

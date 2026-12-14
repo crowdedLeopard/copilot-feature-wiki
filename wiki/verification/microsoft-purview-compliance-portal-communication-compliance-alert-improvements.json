@@ -3,34 +3,35 @@
   "roadmapId": 181825,
   "title": "Microsoft Purview Communication Compliance: policy alert improvements",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-14",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [
-    "claim 65: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 54: severity blocker on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "the verifier wrote \"hold\" but listed no blocker and fewer than three majors; the claims decide, so the page is not held"
   ],
   "hold": null,
   "counts": {
-    "claims": 66,
-    "confirmed": 65,
+    "claims": 56,
+    "confirmed": 55,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 3
   },
-  "summary": "The dates, default availability, licensing and listed controls are supported. The risk rationale should avoid assuming who receives the new alert emails, and the explanation of email notifications needs one additional citation.",
+  "summary": "The risk explanation assumes that the new alert emails stay within Communication Compliance's users, but Microsoft has not documented that recipient restriction. The rollout dates, default state and licensing are supported; the existing alert-policy navigation also needs clarification.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes improvements to Communication Compliance alerting capabilities and customization.",
+      "claim": "The roadmap describes improvements to Communication Compliance alerting capabilities and customisation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is about improving the alerting capabilities and customization in Communication Compliance.",
@@ -39,9 +40,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters",
+      "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Admins will be able to customize alert frequency per policy.",
+      "claim": "Administrators will be able to customise alert frequency per policy.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "Admins will be able to customize the alert frequency per policy",
@@ -50,9 +51,9 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Why it matters",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Admins will be able to adjust email alert frequency.",
+      "claim": "Administrators will be able to adjust email alert frequency.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "as well as adjust the email alerts frequency and recipients",
@@ -61,9 +62,9 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Governance guidance",
+      "where": "summary; What's changing; Risk assessment",
       "type": "record",
-      "claim": "Admins will be able to adjust email alert recipients.",
+      "claim": "Administrators will be able to adjust email alert recipients.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "as well as adjust the email alerts frequency and recipients",
@@ -83,9 +84,9 @@
     },
     {
       "n": 6,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; controls[2].note",
       "type": "default",
-      "claim": "The feature is available by default without an administrator enabling it.",
+      "claim": "The feature is available by default without an administrator turning it on.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "This new feature is available by default.",
@@ -96,10 +97,10 @@
       "n": 7,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the new policy-wizard alerts page.",
+      "claim": "Microsoft Learn does not yet describe the new alerts page.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Communication Compliance\" \"alerts page\" \"frequency\"; Communication Compliance new alerts page alert frequency email recipients tenant switch disable policy wizard. Opened communication-compliance-configure and communication-compliance-policies; neither documents this new wizard page.",
+      "quote": "Searched: \"Communication Compliance\" \"new alerts page\" \"frequency\". Opened communication-compliance-policies and communication-compliance-configure; neither describes the new page.",
       "severity": null,
       "fix": null
     },
@@ -110,7 +111,7 @@
       "claim": "Communication Compliance automatically creates a corresponding alert policy after a policy is configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "After you configure a policy, Communication Compliance automatically creates a corresponding alert policy and generates alerts for messages that match conditions defined in the policy.",
+      "quote": "After you configure a policy, Communication Compliance automatically creates a corresponding alert policy",
       "severity": null,
       "fix": null
     },
@@ -118,7 +119,7 @@
       "n": 9,
       "where": "What's changing; Why it matters; Open questions",
       "type": "behaviour",
-      "claim": "The documented existing behavior sends one email notification every 24 hours for alerts regardless of the number of matching messages.",
+      "claim": "Learn documents a single email notification every 24 hours for alerts regardless of the number of matching messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "A single email notification is sent once every 24 hours for any alerts, regardless of the number of individual messages that match policy conditions.",
@@ -132,7 +133,7 @@
       "claim": "The existing alert policy defaults to simple aggregation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "For Communication Compliance policies, the system configures the following alert policy values by default: | Aggregation | Simple aggregation |",
+      "quote": "| Aggregation | Simple aggregation |",
       "severity": null,
       "fix": null
     },
@@ -140,7 +141,7 @@
       "n": 11,
       "where": "What's changing",
       "type": "default",
-      "claim": "The existing alert policy defaults to a threshold of four activities.",
+      "claim": "The existing alert policy defaults to a threshold of 4 activities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "| Threshold | Default: 4 activities  Minimum: 3 activities  Maximum: 2,147,483,647 activities |",
@@ -165,7 +166,7 @@
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
@@ -195,29 +196,40 @@
       "n": 16,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability as a release phase.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: releasePhase; What's changing",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Preview as a release phase.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied Message Center notice was last updated on 25 November 2026.",
+      "claim": "The supplied MC920304 notice was last updated on 25 November 2026.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "Updated November 25, 2026: We have updated the timeline.",
@@ -225,10 +237,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Change & support; Scope",
+      "n": 20,
+      "where": "What's changing; Risk assessment; Scope",
       "type": "record",
-      "claim": "The notice gives October 2026 as the public preview rollout start.",
+      "claim": "MC920304 gives October 2026 as the beginning of public preview rollout.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "Public Preview: We will begin rolling out October 2026",
@@ -236,21 +248,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The previous public preview rollout start was late July 2025.",
-      "status": "supported",
-      "source": "Message Center post MC920304",
-      "quote": "October 2026 (previously late July 2025)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 21,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice expects public preview rollout completion by the end of October 2026.",
+      "claim": "MC920304 expects public preview rollout to complete by the end of October 2026.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "expect to complete by end of October 2026 (previously mid-Aug 2025).",
@@ -259,20 +260,31 @@
     },
     {
       "n": 22,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment",
       "type": "record",
-      "claim": "The previous public preview completion target was mid-August 2025.",
+      "claim": "The notice previously targeted the start of public preview for late July 2025.",
       "status": "supported",
       "source": "Message Center post MC920304",
-      "quote": "expect to complete by end of October 2026 (previously mid-Aug 2025).",
+      "quote": "October 2026 (previously late July 2025)",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Risk assessment: Change & support; Scope",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The notice targets the start of General Availability rollout for late May 2027.",
+      "claim": "The notice previously targeted preview completion for mid-August 2025.",
+      "status": "supported",
+      "source": "Message Center post MC920304",
+      "quote": "end of October 2026 (previously mid-Aug 2025).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "MC920304 gives late May 2027 as the beginning of Worldwide General Availability rollout.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "General Availability (Worldwide): We will begin rolling out late May 2027",
@@ -280,10 +292,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Change & support; Scope",
+      "n": 25,
+      "where": "What's changing; Risk assessment; Scope",
       "type": "record",
-      "claim": "The notice expects General Availability rollout completion by mid-August 2027.",
+      "claim": "MC920304 expects Worldwide General Availability rollout to complete by mid-August 2027.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "expect to complete by mid-August 2027.",
@@ -291,21 +303,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice labels General Availability as Worldwide.",
-      "status": "supported",
-      "source": "Message Center post MC920304",
-      "quote": "General Availability (Worldwide)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 26,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "The supplied Message Center notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "Act by: none",
@@ -314,31 +315,9 @@
     },
     {
       "n": 27,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Alert email notifies recipients that policy matches have generated an alert.",
+      "claim": "Alert email notifies recipients when policy matches generate an alert.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-investigate-remediate",
       "quote": "After the required number of policy matches is met for a particular alert, the alert is created and email is sent to the alert recipient.",
@@ -346,10 +325,21 @@
       "fix": "Add https://learn.microsoft.com/purview/communication-compliance-investigate-remediate to sources for the explanation of alert email notifications."
     },
     {
-      "n": 30,
+      "n": 28,
       "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The roadmap and MC920304 do not state whether existing policies retain their current alert behaviour when the new page arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Communication Compliance\" \"alert improvements\" \"existing policies\". Read the supplied roadmap and MC920304; opened communication-compliance-policies and communication-compliance-configure. No migration default was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "Neither the roadmap nor the supplied notice specifies whether existing policies retain their current alert behavior.",
+      "claim": "Microsoft's description of this change identifies alert customisation rather than a new data source.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "Admins will be able to customize the alert frequency per policy as well as adjust the email alerts frequency and recipients within the policy creation wizard by navigating to the new alerts page.",
@@ -357,87 +347,65 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The supplied descriptions do not describe a new data source or new data access for this change.",
+      "n": 30,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "MC920304 does not specify what the new alert emails contain.",
       "status": "supported",
-      "source": "Message Center post MC920304",
-      "quote": "Communication Compliance is improving the capabilities and customization of policy alerts.",
+      "source": null,
+      "quote": "Searched: \"Communication Compliance\" \"email\" \"alert recipients\" \"role\". Read MC920304 and opened communication-compliance-investigate-remediate; the notice gives no email contents for the new settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "MC920304 does not state whether the new email recipients must hold a Communication Compliance role.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Communication Compliance\" \"email\" \"alert recipients\" \"role\". Read MC920304, communication-compliance-plan and communication-compliance-permissions; reviewer permissions do not establish the new email recipients' required roles.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The notice does not specify the contents of an alert email.",
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "The Communication Compliance role group can configure policies and settings, including policy-wizard settings.",
       "status": "supported",
-      "source": "Message Center post MC920304",
-      "quote": "adjust the email alerts frequency and recipients within the policy creation wizard",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | Communication Compliance Analysts | Communication Compliance Investigators | Communication Compliance Viewers |\n| Configure policies and settings | Yes | Yes | No | No | No |",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "record",
-      "claim": "The notice does not say whether alert email recipients must hold a Communication Compliance role.",
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "The Communication Compliance Admins role group can configure policies and settings, including policy-wizard settings.",
       "status": "supported",
-      "source": "Message Center post MC920304",
-      "quote": "adjust the email alerts frequency and recipients within the policy creation wizard",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | Communication Compliance Analysts | Communication Compliance Investigators | Communication Compliance Viewers |\n| Configure policies and settings | Yes | Yes | No | No | No |",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Security & identity; Scope; controls[0].note",
-      "type": "role",
-      "claim": "The Communication Compliance role group can configure policies and settings.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The alert-frequency change concerns notification, while human investigators decide on remediation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | Communication Compliance Analysts | Communication Compliance Investigators | Communication Compliance Viewers |\n| Configure policies and settings | Yes | Yes | No | No | No |",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "With role-based access controls, human investigators can take remediation actions such as removing a message from Teams or notifying senders of potentially inappropriate conduct.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Security & identity; Scope; controls[0].note",
-      "type": "role",
-      "claim": "The Communication Compliance Admins role group can configure policies and settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | Communication Compliance Analysts | Communication Compliance Investigators | Communication Compliance Viewers |\n| Configure policies and settings | Yes | Yes | No | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Security & identity; controls[0].governs; Governance guidance",
-      "type": "applicability",
-      "claim": "Policy-configuration role group permissions govern the settings in the policy wizard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Depending on how you want to manage Communication Compliance policies and alerts, assign users to specific role groups to manage different sets of Communication Compliance features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Reviewers take remediation actions rather than alert frequency itself remediating messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "Communication Compliance requires audit logs to show alerts and log remediation actions that reviewers take.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.model; rationale: cost",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The alert improvements are an included option within the licensed Communication Compliance product, with no separate entitlement identified.",
+      "claim": "Communication Compliance is included in Microsoft 365 E5/A5/G5, Office 365 E5/A5/G5, Microsoft Purview Suite and the other eligible plans listed in the service description.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "| Communication Compliance | Included | Included | Included | Included |",
@@ -445,87 +413,65 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 36,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Communication Compliance is included in Microsoft 365 E5/A5/G5.",
+      "claim": "The planning page lists Microsoft Purview Suite, formerly Microsoft 365 E5 Compliance, as one licensing route for users covered by policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
+      "quote": "Users covered by Communication Compliance policies must have either a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The planning page lists Office 365 Enterprise E3 with the Advanced Compliance add-on as an alternative licensing route for covered users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
+      "quote": "an Office 365 Enterprise E3 license with the Advanced Compliance add-on",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The planning page lists an Office 365 Enterprise E5 subscription as an alternative licensing route for covered users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
+      "quote": "or be included in an Office 365 Enterprise E5 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to the alert improvements is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Communication Compliance\" \"alert improvements\" \"license\" \"billing\". Opened the Purview service description, communication-compliance-plan, communication-compliance-configure and purview-billing-models; no alert-improvements-specific licence was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Communication Compliance is included in Office 365 E5/A5/G5.",
+      "claim": "Detecting inappropriate or risky interactions for non-Microsoft 365 AI data requires enabling pay-as-you-go billing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Office 365 E5/A5/G5 |\n| Communication Compliance | Included | Included | Included | Included |",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "to detect inappropriate or risky interactions for non-Microsoft 365 AI data, you need to enable pay-as-you-go billing in your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Communication Compliance is included in Microsoft Purview Suite and other plans listed in the service description.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The planning page requires covered users to have Purview Suite, Office 365 Enterprise E3 with Advanced Compliance, or Office 365 Enterprise E5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
-      "quote": "Users covered by Communication Compliance policies must have either a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) license, an Office 365 Enterprise E3 license with the Advanced Compliance add-on, or be included in an Office 365 Enterprise E5 subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The planning page identifies Microsoft Purview Suite as formerly Microsoft 365 E5 Compliance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
-      "quote": "Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No license specific to the alert improvements is published as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Communication Compliance alert improvements licensing price meter alerts frequency; \"Communication Compliance\" \"alert frequency\" \"licensing\". Opened communication-compliance-configure, communication-compliance-plan and the Microsoft Purview service description; no alert-specific license found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Detecting inappropriate or risky interactions for non-Microsoft 365 AI data requires enabling pay-as-you-go billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
-      "quote": "Additionally, to detect inappropriate or risky interactions for non-Microsoft 365 AI data, you need to enable pay-as-you-go billing in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "There are no pay-as-you-go requirements or charges for detecting inappropriate or risky interactions in Microsoft 365 Copilot data.",
+      "claim": "The getting-started page states that detecting inappropriate or risky interactions in Microsoft 365 Copilot data has no pay-as-you-go requirements or charges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
       "quote": "There aren't any pay-as-you-go billing requirements or charges for Microsoft 365 detecting inappropriate or risky interaction for Microsoft 365 Copilot data.",
@@ -533,76 +479,32 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing; rationale: cost",
+      "n": 42,
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No meter specific to the alert improvements is published as of November 2026.",
+      "claim": "Microsoft publishes no meter specifically for the alert improvements.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Communication Compliance alert improvements licensing price meter alerts frequency. Opened communication-compliance-configure and the Microsoft Purview service description; billing concerns data detection, with no alert-frequency or recipient-setting meter found.",
+      "quote": "Searched: \"Communication Compliance\" \"alert improvements\" \"license\" \"billing\". Opened communication-compliance-configure and purview-billing-models. The documented meter scans non-Microsoft 365 AI text records, not alert frequency or recipients.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Scope; Governance controls",
-      "type": "availability",
-      "claim": "Communication Compliance policy management is in the Microsoft Purview portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "Create Communication Compliance policies for Microsoft 365 organizations in the Microsoft Purview portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
+      "n": 43,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "Microsoft Entra Global Administrator has the same solution permissions as Communication Compliance Admins.",
+      "claim": "The listed Entra Global Administrator and Compliance Administrator roles and Purview Organization Management and Compliance Administrator groups have the same solution permissions as Communication Compliance Admins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Members of the following roles have the same solution permissions included with the Communication Compliance Admins role group:\n- Microsoft Entra ID Global Administrator",
+      "quote": "Members of the following roles have the same solution permissions included with the Communication Compliance Admins role group:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Microsoft Entra Compliance Administrator has the same solution permissions as Communication Compliance Admins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Members of the following roles have the same solution permissions included with the Communication Compliance Admins role group:\n- Microsoft Entra ID Compliance Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "The Purview Organization Management role group has the same solution permissions as Communication Compliance Admins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Members of the following roles have the same solution permissions included with the Communication Compliance Admins role group:\n- Microsoft Purview portal Organization Management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "The Purview Compliance Administrator role group has the same solution permissions as Communication Compliance Admins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Members of the following roles have the same solution permissions included with the Communication Compliance Admins role group:\n- Microsoft Purview portal Compliance Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
+      "n": 44,
       "where": "Scope: Automation",
-      "type": "behaviour",
-      "claim": "PowerShell is not supported for creating and managing Communication Compliance policies.",
+      "type": "command",
+      "claim": "Learn states that PowerShell is not supported for creating and managing Communication Compliance policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "PowerShell isn't supported for creating and managing Communication Compliance policies.",
@@ -610,76 +512,65 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].ui; Governance controls",
+      "n": 45,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Role group membership is edited in Microsoft Purview portal at Settings > Roles and groups > Role groups > Communication Compliance > Edit > Choose users.",
+      "claim": "Role group membership is configured in Microsoft Purview portal at Settings > Roles and groups > Role groups > Communication Compliance > Edit > Choose users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Role groups in the left navigation pane. Select the Communication Compliance role group, then select Edit. Select Choose users",
+      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Role groups in the left navigation pane.\nSelect the Communication Compliance role group, then select Edit.\nSelect Choose users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[0].api; Governance controls",
+      "n": 46,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"Communication Compliance\" -Member \"<user-UPN>\" adds a user to that role group in Security & Compliance PowerShell.",
+      "claim": "Add-RoleGroupMember -Identity \"Communication Compliance\" -Member \"<user-UPN>\" adds membership in Security & Compliance PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. The Identity parameter specifies the role group to add a member to. The Member parameter specifies who you want to add to the role group.",
+      "quote": "The Identity parameter specifies the role group to add a member to.\nThe Member parameter specifies who you want to add to the role group.\nUser ID or user principal name (UPN)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].ui; Governance guidance; Governance controls",
+      "n": 47,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "The Alert policies page in Microsoft Purview controls trigger activity count, period and specific users for existing Communication Compliance alert policies.",
+      "claim": "The Alert policies page in Microsoft Purview holds the existing activity-count, period and specific-user triggers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "You can change the default settings for triggers on number of activities, period for the activities, and for specific users in alert policies on the Alert policies page in Microsoft Purview.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "The cited page names the destination but not its navigation. Replace the row's UI with surface 'Microsoft Defender portal', path 'Email & collaboration > Policies & rules > Alert policy > policy > Edit > Trigger settings', and docs https://learn.microsoft.com/defender-xdr/alert-policies. Cite that page and replace the note with 'Existing control, not the new alerts page. The Communication Compliance page calls this a Microsoft Purview page; the linked alert-policy guide supplies this Microsoft Defender route and says trigger settings can be modified if applicable.'"
     },
     {
-      "n": 57,
+      "n": 48,
       "where": "controls[1].api; Governance controls",
       "type": "absence",
-      "claim": "No documented automation for changing these automatically created Communication Compliance alert policy triggers was found.",
+      "claim": "No supported automation for changing the automatically created Communication Compliance alert-policy triggers is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Communication Compliance alert policies triggers threshold PowerShell Set-ProtectionAlert API. Opened Set-ProtectionAlert and communication-compliance-policies; Set-ProtectionAlert excludes default alerts and permits only alerts created with New-ProtectionAlert. No applicable operation found.",
+      "quote": "Searched: \"Communication Compliance\" alert triggers PowerShell Set-ProtectionAlert tenant switch recipients licensing meter. Opened Set-ProtectionAlert and communication-compliance-policies: the cmdlet only modifies alerts created with New-ProtectionAlert, not default alert policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[2].ui; controls[2].api; Governance controls",
+      "n": 49,
+      "where": "controls[2].ui and controls[2].api; Governance controls table",
       "type": "absence",
-      "claim": "No tenant-wide switch for the new alert frequency and recipient settings is documented on either UI or automation surfaces.",
+      "claim": "No tenant-wide UI or API switch for the new alert-frequency and recipient settings is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Communication Compliance new alerts page alert frequency email recipients tenant switch disable policy wizard. Opened communication-compliance-configure, communication-compliance-policies and Set-ProtectionAlert; no tenant-wide feature switch found. MC920304 describes default availability.",
+      "quote": "Searched: \"Communication Compliance\" \"alert frequency\" \"disable\" and Communication Compliance alert triggers PowerShell Set-ProtectionAlert tenant switch. Read MC920304, communication-compliance-policies, communication-compliance-configure and Set-ProtectionAlert; no feature-wide switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[1].note",
-      "type": "absence",
-      "claim": "The cited Communication Compliance policies page names Alert policies but gives no navigation route to that page.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Communication Compliance Alert policies page navigation triggers. Searched the fetched communication-compliance-policies page for Alert policies; it names the page in Manage alert policies but supplies no route to it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
+      "n": 50,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The documented minimum activity threshold for Communication Compliance alert policies is three.",
+      "claim": "Communication Compliance alert policies have a minimum activity threshold of 3.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
       "quote": "The alert policy threshold trigger settings for activities support a minimum value of 3 or higher for Communication Compliance policies.",
@@ -687,29 +578,18 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 51,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Set-ProtectionAlert can modify only alerts created using New-ProtectionAlert, not default alert policies.",
+      "claim": "Set-ProtectionAlert is available in Security & Compliance PowerShell and modifies only alerts created with New-ProtectionAlert, not default alert policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-protectionalert",
-      "quote": "You can't use this cmdlet to edit default alert policies. You can only modify alerts that you created using the New-ProtectionAlert cmdlet.",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.\nYou can't use this cmdlet to edit default alert policies. You can only modify alerts that you created using the New-ProtectionAlert cmdlet.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Set-ProtectionAlert is available in Security & Compliance PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-protectionalert",
-      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
+      "n": 52,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Role group permission changes can take up to 30 minutes to apply.",
@@ -720,48 +600,59 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 53,
       "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "Learn does not state whether the new alerts page replaces the existing alert policy trigger control.",
+      "claim": "Learn does not say whether the new alerts page replaces the existing alert-policy triggers.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Communication Compliance\" \"alerts page\" \"frequency\"; Communication Compliance new alerts page alert frequency email recipients tenant switch disable policy wizard. Opened communication-compliance-configure and communication-compliance-policies; no replacement relationship found.",
+      "quote": "Searched: \"Communication Compliance\" \"new alerts page\" \"frequency\" and \"Communication Compliance\" \"alert improvements\" \"existing policies\". Opened communication-compliance-policies and communication-compliance-configure; no replacement relationship stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 54,
       "where": "rationale: risk",
-      "type": "behaviour",
-      "claim": "Following the change, alerts still go to people working inside Communication Compliance.",
+      "type": "role",
+      "claim": "After the change, alerts still go to people working inside Communication Compliance.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"Communication Compliance\" \"email\" \"alert recipients\" \"role\". Read MC920304, communication-compliance-plan, communication-compliance-permissions and communication-compliance-policies. Reviewer access is documented, but the new email recipients' relationship to reviewers is not.",
+      "quote": "Searched: \"Communication Compliance\" \"email\" \"alert recipients\" \"role\". Read MC920304, communication-compliance-plan, communication-compliance-permissions and communication-compliance-investigate-remediate; no restriction on the new email recipients to solution users was stated.",
       "severity": "minor",
-      "fix": "Remove ', and alerts still go to people working inside Communication Compliance' from the risk rationale. Keep the existing advice to confirm each recipient's entitlement; the notice does not specify who the new email recipients can be."
+      "fix": "Remove ', and alerts still go to people working inside Communication Compliance' from the risk rationale. Keep the existing advice to confirm recipient entitlement and the question about whether recipients require a Communication Compliance role."
     },
     {
-      "n": 66,
+      "n": 55,
       "where": "rationale: impact",
       "type": "record",
-      "claim": "The supplied feature descriptions identify no new experience for users whose messages are checked.",
+      "claim": "Microsoft's notice describes administrator and reviewer-facing alert changes, not a new experience for users whose messages are checked.",
       "status": "supported",
       "source": "Message Center post MC920304",
       "quote": "Admins will be able to customize the alert frequency per policy as well as adjust the email alerts frequency and recipients within the policy creation wizard by navigating to the new alerts page.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note",
+      "type": "absence",
+      "claim": "The cited Communication Compliance policies page names Alert policies but gives no navigation route to that page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched the fetched communication-compliance-policies text for 'Alert policies', 'alert', 'frequency' and 'threshold'. Its Manage alert policies section names the page and links to the Defender guide without giving the route.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T02:11:14.799Z",
+    "at": "2026-12-14T10:22:17.292Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -777,23 +668,23 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-plan",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -802,13 +693,13 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-protectionalert",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -817,7 +708,7 @@
         "side": "ui",
         "governs": "Which people can configure Communication Compliance policies and settings, including the policy wizard",
         "docs": "https://learn.microsoft.com/purview/communication-compliance-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -826,27 +717,36 @@
           "Edit",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and groups",
+          "Role groups",
+          "Communication Compliance",
+          "Edit",
+          "Choose users"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which people can configure Communication Compliance policies and settings, including the policy wizard",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Alert policy triggers for a Communication Compliance policy: number of activities, period and specific users",
         "docs": "https://learn.microsoft.com/purview/communication-compliance-policies",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Alert policies"
         ],
-        "missing": []
+        "missing": [
+          "Alert policies"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -880,6 +780,12 @@
       "date": "2026-11-25",
       "status": "verified",
       "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 5,
       "model": "gpt-6.1-sol"
     }
   ]

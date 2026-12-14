@@ -41,10 +41,10 @@ videos: []
 related: []
 controls:
   - governs: "Minimum severity threshold for security update alerts"
-    scope: "tenant"
+    scope: "other"
     ui: null
     api: null
-    note: "The Monitoring dashboard page says a threshold can be configured but gives no path or API. Requires access to the Edge management service."
+    note: "The Monitoring dashboard page says a threshold can be configured but gives no path or API. Requires access to the Edge management service. The scope of the threshold preference is not yet documented."
   - governs: "Access to the Edge management service in the admin centre"
     scope: "tenant"
     ui:
@@ -76,19 +76,23 @@ changes:
     note: "Corrected after verification: Edge management service is in public preview for GCC; removed the unsupported idle-restart content-loss remark and browser claim; narrowed the impact rationale; removed the prose-only EdgeManagementEnabled automation row."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 58 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-14"
+    note: "Corrected after verification: the severity threshold's scope is now shown as not yet documented rather than tenant-wide, and the unsupported remark about offline devices dropping out of alert counts was removed."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 56
-  unconfirmed: 2
+  claims: 60
+  confirmed: 60
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "adfe1edf817fe6f81e8361c4eb685e1e"
+  attempts: 0
+  hash: "284962fa38dca2094d109bdd7db377d8"
 ---
 
 ## What's changing
@@ -112,7 +116,7 @@ If nobody acts, MC1458480 says the existing experience of notifying admins of al
 **Data exposure**
 
 - The monitoring dashboard needs the **Enable version monitoring** toggle turned on, and Learn calls this a mandatory step so Microsoft Edge receives diagnostic data. The two options either send optional diagnostic data without URL data or with URL data, so the choice made there decides what browsing data leaves the device. The Learn page does not say that alerts specifically require this toggle, so confirm it.
-- Device update information is deleted from the Edge management service if a device has not sent data for 30 days, so devices that are offline for longer drop out of the affected-device counts.
+- Device update information is deleted from the Edge management service if a device has not sent data for 30 days.
 
 **Security & identity**
 
@@ -165,7 +169,7 @@ To use the service you need Microsoft Edge 115.0.1901.7 or greater and the Micro
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Minimum severity threshold for security update alerts</strong><br><small>Tenant</small><br><small class="controls__note">The Monitoring dashboard page says a threshold can be configured but gives no path or API. Requires access to the Edge management service.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Minimum severity threshold for security update alerts</strong><br><small class="controls__note">The Monitoring dashboard page says a threshold can be configured but gives no path or API. Requires access to the Edge management service. The scope of the threshold preference is not yet documented.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Access to the Edge management service in the admin centre</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Microsoft Edge Administrator role. GDAP roles are not fully supported. Gives access to the service, not a setting for alerts.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -185,11 +189,4 @@ The EdgeManagementEnabled policy controls whether signed-in Edge browsers check 
 risk: Low. This is a new alerting control, and Microsoft's notice MC1458480 says the existing experience that notifies admins of all new Edge updates remains by default.
 cost: Low. The only cost the sources show is admin time to choose a threshold; Microsoft Learn lists an admin role, not a licence, as the access prerequisite, and no meter is documented for this feature at the time of writing (November 2026).
 impact: Low. Microsoft describes security update alerts as an administrator capability displayed in the monitoring dashboard.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Devices offline for more than 30 days drop out of security alerts' affected-device counts. | Found: Searched: Microsoft Edge monitoring dashboard security update alert affected device counts offline 30 days deleted; opened Monitoring dashboard. Its Edge update status section documents information deletion, but does not state how security alerts recalculate affected-device counts. | Fix: Remove ', so devices that are offline for longer drop out of the affected-device counts'. Keep the documented sentence ending 'if a device has not sent data for 30 days'.
-- [unsupported, blocker] controls[0].scope; Governance controls: first row / applicability: The minimum severity threshold is a tenant-wide setting. | Found: Searched: "Edge" "security update alerts" "tenant"; Microsoft Edge security update alerts threshold setting scope all administrators tenant preferences; opened Monitoring dashboard and configuration policies. No text establishes shared tenant-wide threshold preferences. | Fix: Set controls[0].scope to 'other' and append to its note: 'The scope of the threshold preference is not yet documented.' Replace the rendered first-row scope label 'Tenant' with 'Other'. Do not imply that changing one administrator's threshold changes other administrators' preferences.
 -->

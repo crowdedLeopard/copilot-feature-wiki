@@ -15,7 +15,7 @@ risk: "low"
 cost: "medium"
 impact: "low"
 defaultState: "on"
-action: "review"
+action: "act-now"
 licensing:
   model: "included"
   notes: "Microsoft's page says the feature is included with a Microsoft Copilot licence and that administrators who hold one can use it. The page lists a Microsoft 365 subscription that includes SharePoint as a prerequisite."
@@ -56,7 +56,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/groups/{group-id}/members/$ref"
       docs: "https://learn.microsoft.com/graph/api/group-post-members"
-    note: "Group must be a custom security group named CopilotForM365AdminExclude. Group steps come from the Entra groups page; Groups Administrator or User Administrator role."
+    note: "Group must be a custom security group named CopilotForM365AdminExclude. Group steps come from the Entra groups page; Groups Administrator or User Administrator role. The request body sets @odata.id to the administrator's reference."
   - governs: "Data access governance reports used in the over-permissioned-sites guidance (today's alternative)"
     scope: "tenant"
     ui:
@@ -67,10 +67,10 @@ controls:
       kind: "powershell"
       call: "Start-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers -Workload SharePoint -ReportType Snapshot -Name <name> -CountOfUsersMoreThan <count>"
       docs: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps"
-    note: "Generates a report; it does not restrict Copilot. Needs the SharePoint administrator role and a SharePoint Advanced Management licence."
+    note: "Generates a report; it does not restrict Copilot. Needs the SharePoint administrator role. This snapshot report requires SharePoint Advanced Management; with Microsoft 365 E5 the overview documents reporting without snapshot reports."
 confidence: "high"
 created: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-12-14"
 roadmapModified: "2026-11-06T23:04:41"
 changes:
   - date: "2026-11-18"
@@ -81,19 +81,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-14"
+    note: "Corrected the Copilot prerequisite-licence statement, qualified the SharePoint Advanced Management requirement for snapshot reports, removed an audit checklist step without a control, and set the action to act now."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 41
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "2c42f6f95ad36f14b6fa9d945bcbe2ad"
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "3ab4c567a0cc807b6226a720a9fea179"
 ---
 
 ## What's changing
@@ -129,11 +133,11 @@ Microsoft's page says Copilot is automatically enabled for customers whose subsc
 
 ## Cost and licensing
 
-Microsoft's Learn page states: "This feature is included with a Microsoft Copilot license." Administrators who hold a Copilot licence can use Copilot in the SharePoint admin center once licences are purchased and assigned. The page lists a Microsoft 365 subscription that includes SharePoint, plus a Microsoft Copilot licence, as prerequisites. Microsoft's requirements page says a Microsoft Copilot licence also needs a qualifying prerequisite licence.
+Microsoft's Learn page states: "This feature is included with a Microsoft Copilot license." Administrators who hold a Copilot licence can use Copilot in the SharePoint admin center once licences are purchased and assigned. The page lists a Microsoft 365 subscription that includes SharePoint, plus a Microsoft Copilot licence, as prerequisites. Microsoft's requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.
 
 The indirect cost is licensing the administrators who will use it. A tenant with no Microsoft Copilot licences would need to buy at least those for its SharePoint administrators.
 
-The reports Copilot's guidance leads to are separate: the Start-SPODataAccessGovernanceInsight reference says a SharePoint Advanced Management licence is required to run Data access governance reports, and Microsoft's requirements page says SharePoint Advanced Management is available as part of Microsoft 365 Copilot or as an add-on.
+The reports Copilot's guidance leads to are separate: the Start-SPODataAccessGovernanceInsight reference says a SharePoint Advanced Management licence is required to run Data access governance reports, and Microsoft's requirements page says SharePoint Advanced Management is available as part of Microsoft 365 Copilot or as an add-on. The snapshot report shown in the controls table requires SharePoint Advanced Management. The Data access governance overview also documents limited activity reporting with Microsoft 365 E5, without snapshot reports or remedial actions.
 
 ## Scope
 
@@ -148,7 +152,7 @@ The reports Copilot's guidance leads to are separate: the Start-SPODataAccessGov
 ### Before rollout
 - Identify which SharePoint administrators hold a Microsoft Copilot licence, since only they can use the pane.
 - Decide who should be excluded and create the CopilotForM365AdminExclude security group if you need it (controls table, first row).
-- Confirm whether your tenant holds a SharePoint Advanced Management licence before relying on the Data access governance reports the guidance points to (controls table, second row).
+- Confirm whether your tenant holds a SharePoint Advanced Management licence before relying on the Data access governance snapshot reports the guidance points to; the overview documents limited activity reporting with Microsoft 365 E5, without snapshot reports (controls table, second row).
 
 ### At rollout
 - Add the administrators you do not want to have the experience to the CopilotForM365AdminExclude group.
@@ -156,7 +160,6 @@ The reports Copilot's guidance leads to are separate: the Start-SPODataAccessGov
 
 ### After rollout
 - Test the over-permissioned-sites guidance with a SharePoint administrator and record whether site access reviews are started by Copilot or by the administrator.
-- Check in Microsoft Purview Audit which records appear for Copilot in the SharePoint admin center and compare them with your compliance expectations.
 
 ## Governance controls
 
@@ -165,8 +168,8 @@ The reports Copilot's guidance leads to are separate: the Start-SPODataAccessGov
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which administrators can use Copilot in the SharePoint admin center</strong><br><small>User</small><br><small class="controls__note">Group must be a custom security group named CopilotForM365AdminExclude. Group steps come from the Entra groups page; Groups Administrator or User Administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Groups › All groups › group › Members › + Add <a href="https://learn.microsoft.com/entra/fundamentals/how-to-manage-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{group-id}/members/$ref</code> <a href="https://learn.microsoft.com/graph/api/group-post-members" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Data access governance reports used in the over-permissioned-sites guidance (today's alternative)</strong><br><small>Tenant</small><br><small class="controls__note">Generates a report; it does not restrict Copilot. Needs the SharePoint administrator role and a SharePoint Advanced Management licence.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Reports › Data access governance <a href="https://learn.microsoft.com/sharepoint/data-access-governance-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Start-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers -Workload SharePoint -ReportType Snapshot -Name &lt;name&gt; -CountOfUsersMoreThan &lt;count&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which administrators can use Copilot in the SharePoint admin center</strong><br><small>User</small><br><small class="controls__note">Group must be a custom security group named CopilotForM365AdminExclude. Group steps come from the Entra groups page; Groups Administrator or User Administrator role. The request body sets @odata.id to the administrator's reference.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Groups › All groups › group › Members › + Add <a href="https://learn.microsoft.com/entra/fundamentals/how-to-manage-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{group-id}/members/$ref</code> <a href="https://learn.microsoft.com/graph/api/group-post-members" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Data access governance reports used in the over-permissioned-sites guidance (today's alternative)</strong><br><small>Tenant</small><br><small class="controls__note">Generates a report; it does not restrict Copilot. Needs the SharePoint administrator role. This snapshot report requires SharePoint Advanced Management; with Microsoft 365 E5 the overview documents reporting without snapshot reports.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Reports › Data access governance <a href="https://learn.microsoft.com/sharepoint/data-access-governance-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Start-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers -Workload SharePoint -ReportType Snapshot -Name &lt;name&gt; -CountOfUsersMoreThan &lt;count&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -183,18 +186,12 @@ The Data access governance row is today's alternative, not a control over Copilo
 
 <!-- rationale
 risk: Low. Microsoft's page says Copilot makes no configuration changes on the administrator's behalf and shows only what that administrator can already access.
-cost: Medium. Microsoft's page says the feature is included with a Microsoft Copilot licence, which only a subset of administrators in most tenants will hold; no separate meter is stated on that page.
+cost: Medium. Microsoft's page says the feature is included with a Microsoft Copilot licence; no separate meter is stated on that page.
 impact: Low. Microsoft's page says the feature is available to SharePoint administrators, so only a small admin group notices it; end users see no change.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: first paragraph, final sentence / licensing: Microsoft's requirements page says a Microsoft Copilot licence also needs a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the final sentence of the first Cost and licensing paragraph with: 'Microsoft's requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the feature-specific SharePoint subscription prerequisite unchanged. Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-- [unsupported, major] rationale: cost / behaviour: Only a subset of administrators in most tenants hold a Microsoft Copilot licence. | Found: Searched: "Copilot" "SharePoint administrators" "most" "license". Read the feature FAQ and Microsoft Copilot requirements and reviewed licensing search excerpts; none states how common Copilot licensing is among administrators across tenants. | Fix: Remove 'which only a subset of administrators in most tenants will hold' from the cost rationale.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls: first row / command: POST /v1.0/groups/{group-id}/members/$ref adds an administrator to the exclusion security group. | Found: POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref | Fix: Keep the endpoint unchanged. Append to controls[0].note and the rendered note: 'The request body sets @odata.id to the reference for the administrator being added.' The cited reference documents @odata.id for this POST operation. | Source: https://learn.microsoft.com/graph/api/group-post-members
-- [supported, minor] Cost and licensing; controls[1].note; Governance guidance; Governance controls / licensing: The cmdlet reference says SharePoint Advanced Management is required to run Data access governance reports. | Found: SharePoint Advanced Management (SAM) license is required to run these reports. | Fix: Retain the cmdlet-reference attribution, but qualify the reporting requirement in the prose, checklist and row note: 'The snapshot report shown here requires SharePoint Advanced Management. The Data access governance overview also documents limited activity reporting with Microsoft 365 E5, without snapshot reports or remedial actions.' The overview is https://learn.microsoft.com/sharepoint/data-access-governance-reports. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps
-- [contradicted, minor] front matter: action / consistency: The review action rating fits a launched, automatically enabled feature with medium cost and an exclusion decision. | Found: action: "review"; status: "launched"; cost: "medium"; defaultState: "on". The body says it is enabled automatically and asks service owners to decide which administrators should be excluded. | Fix: Set action to 'act-now': the assessment scale assigns that rating to a launched change that reaches users automatically, has medium-or-higher cost and presents a control or decision. Keep the low risk and impact ratings unchanged.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's instruction to check Microsoft Purview Audit has a corresponding controls-table row. | Found: Checklist: 'Check in Microsoft Purview Audit which records appear for Copilot in the SharePoint admin center'. The table contains only the administrator exclusion group and Data access governance reports. | Fix: Remove the checklist bullet beginning 'Check in Microsoft Purview Audit'. Retain the audit-event question in Open questions; do not add a control row.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Reports > Data access governance in the SharePoint admin center reaches the reports used as the alternative to Copilot guidance. | Found: In the left pane, expand **Reports** and then select **Data access governance**. | Fix: Complete the route for generating the snapshot report: 'Reports > Data access governance > Site permissions across your organization > View reports > Create report'. The final button is 'Run reports' for subsequent runs. Add https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report to sources and use it as this UI side's docs URL. | Source: https://learn.microsoft.com/sharepoint/data-access-governance-reports
 -->

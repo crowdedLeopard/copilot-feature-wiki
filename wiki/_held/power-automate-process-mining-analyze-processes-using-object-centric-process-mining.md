@@ -78,15 +78,12 @@ related: ["power-automate-process-mining-enable-process-intelligence-studio-in-o
 controls:
   - governs: "Process mining capacity add-on allocated to an environment"
     scope: "environment"
-    ui:
-      surface: "Power Platform admin center"
-      path: "Licensing > Capacity add-ons > Summary > Add-ons > Manage"
-      docs: "https://learn.microsoft.com/power-platform/admin/capacity-add-on"
+    ui: null
     api:
       kind: "power-platform-api"
       call: "PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01"
       docs: "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons"
-    note: "The request body sets currencyAllocations; currencyType identifies ProcessMiningDataStorage and allocated specifies the allocation count."
+    note: "The request body sets currencyAllocations; currencyType identifies ProcessMiningDataStorage and allocated specifies the allocation count. A Process Mining-specific UI allocation path is not yet documented."
   - governs: "Switch to turn object-centric process mining on or off"
     scope: "other"
     ui: null
@@ -113,19 +110,23 @@ changes:
     note: "Corrected after verification: the capacity allocation API call now uses version 2024-10-01 with its request-body properties, the OneLake billing sentence notes on-demand billing (preview), and two checklist items without a matching control row were trimmed."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 76 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-14"
+    note: "Corrected after verification: the capacity add-on allocation row no longer gives a Power Platform admin center path, since Learn does not show Process Mining as allocatable in the UI; the API side is kept."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-14"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 2
-  hash: "7c8c449f2477dfb1cee64e358b84e057"
+  claims: 74
+  confirmed: 72
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 3
+  hash: "bceb425becc268f1f07beca87cc1c1a5"
 ---
 
 ## What's changing
@@ -201,7 +202,7 @@ Prerequisites on the Learn process mining overview: a Power Platform environment
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Process mining capacity add-on allocated to an environment</strong><br><small>Environment</small><br><small class="controls__note">The request body sets currencyAllocations; currencyType identifies ProcessMiningDataStorage and allocated specifies the allocation count.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Licensing › Capacity add-ons › Summary › Add-ons › Manage <a href="https://learn.microsoft.com/power-platform/admin/capacity-add-on" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Process mining capacity add-on allocated to an environment</strong><br><small>Environment</small><br><small class="controls__note">The request body sets currencyAllocations; currencyType identifies ProcessMiningDataStorage and allocated specifies the allocation count. A Process Mining-specific UI allocation path is not yet documented.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch to turn object-centric process mining on or off</strong><br><small class="controls__note">No setting specific to this feature is documented; Dataverse security roles control who can create and view processes.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -226,5 +227,7 @@ impact: Medium. Makers and analysts who build process mining models notice it; t
 <!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; Governance controls table / applicability: Licensing > Capacity add-ons > Summary > Add-ons > Manage in the Power Platform admin center provides Process Mining capacity allocation to an environment. | Found: Searched: "Process Mining" "capacity" "Manage" "add-ons"; "Process Mining" "allocate" "capacity" "environment". Read capacity-add-on and programmability-tutorial-allocate-capacity-addons. The route is generic; the tutorial warns not all add-ons are available in the UI. | Fix: Set controls[0].ui to null and render that side as Not yet documented. Add to its note: 'Process Mining allocation is documented through the Currency Allocation API; a Process Mining-specific UI allocation path is not yet documented.' Keep the API side. The generic route at https://learn.microsoft.com/power-platform/admin/capacity-add-on is correct, but https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons explicitly says 'Not all add-ons are available in the Power Platform admin center UI'; neither page identifies Process Mining as available there.
+- [contradicted, blocker] Governance controls: first paragraph / absence: Microsoft documents no setting that turns OCPM on or off through an API. | Found: Update ... PATCH /organizations(organizationid). Writable columns/attributes ... IsProcessMiningEnabled ... Indicates whether Process Mining is enabled in this organization. ... LogicalName | isprocessminingenabled | Fix: Replace the first sentence after the table with: 'No OCPM-specific on/off setting is documented as of December 2026. The Dataverse Organization reference separately documents the writable Boolean isprocessminingenabled, described as indicating whether Process Mining is enabled in the organization.' Cite https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization#isprocessminingenabled. Keep the distinction between an OCPM-specific switch and broader product enablement; do not claim that no API control exists. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instruction to review capacity usage has a corresponding governance control row. | Found: Review capacity usage in the Power Platform admin center against the licensed pool. ... Controls: Process mining capacity add-on allocated to an environment; Switch to turn object-centric process mining on or off. | Fix: Remove the After rollout bullet 'Review capacity usage in the Power Platform admin center against the licensed pool.' The table documents allocation, not the usage-reporting control; retain the supported usage-reporting information in Cost and licensing.
 -->

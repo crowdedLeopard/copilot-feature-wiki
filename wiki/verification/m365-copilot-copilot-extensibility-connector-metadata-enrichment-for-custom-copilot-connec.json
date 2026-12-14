@@ -3,7 +3,7 @@
   "roadmapId": 498918,
   "title": "Microsoft 365 Copilot connectors: descriptive metadata for custom connectors and their schema properties",
   "status": "verified",
-  "date": "2026-11-26",
+  "date": "2026-12-14",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 56,
-    "confirmed": 56,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts, Graph operations, permissions and licensing statements are supported. It distinguishes documented metadata from planned capabilities and correctly qualifies the default category as applying when no category is supplied.",
+  "summary": "The briefing passes: the roadmap facts, documented metadata fields, licensing and Graph calls are supported. Searches confirmed the narrowly stated documentation gaps; the cited control references opened successfully despite the pre-check's throttling errors.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "What's changing; title; summary",
       "type": "record",
-      "claim": "Microsoft plans descriptive metadata that gives Copilot more context about custom connections and their schema properties.",
+      "claim": "Microsoft plans descriptive metadata enrichment for custom Copilot connectors and their schema properties, for admins and developers.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We’re introducing new options that allow admins and developers to enrich their custom Copilot connectors and its schema properties with descriptive metadata.",
@@ -37,61 +37,28 @@
     },
     {
       "n": 2,
-      "where": "What's changing",
+      "where": "What's changing; summary",
       "type": "record",
-      "claim": "The roadmap includes alternate names for connectors.",
+      "claim": "The planned metadata gives Copilot's model richer context to improve relevance and search and chat quality.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Add alternate names, data source categories, common actions to your connector and description for schema properties.",
+      "quote": "Improve search and chat quality by helping Copilot better understand the semantics and purpose of your data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap includes data source categories for connectors.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Add alternate names, data source categories, common actions to your connector and description for schema properties.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap includes common actions as connector metadata.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Add alternate names, data source categories, common actions to your connector and description for schema properties.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap includes descriptions for schema properties.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Add alternate names, data source categories, common actions to your connector and description for schema properties.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is September CY2025.",
@@ -102,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap lists General Availability and Targeted Release.",
@@ -113,18 +80,7 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platforms are Developer and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Developer\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -135,7 +91,18 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Developer and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Developer\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -146,296 +113,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The externalConnection contentCategory property identifies the content domain and aids relevance and query interpretation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
-      "quote": "This property helps Microsoft Graph optimize relevance, ranking, and semantic understanding by signaling the nature of the ingested content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "contentCategory permits knowledgeBase, wikis, crm, qna and taskManagement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
-      "quote": "Possible values are: uncategorized, knowledgeBase, wikis, fileRepository, qna, crm, dashboard, people, media, email, messaging, meetingTranscripts, taskManagement, learningManagement, unknownFutureValue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Why it matters",
+      "n": 9,
+      "where": "front matter: defaultState; summary; Why it matters",
       "type": "default",
-      "claim": "contentCategory is optional.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
-      "quote": "Optional. The default value is uncategorized.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Why it matters",
-      "type": "default",
-      "claim": "When no category is supplied, contentCategory defaults to uncategorized.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
-      "quote": "Optional. The default value is uncategorized.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Why it matters",
-      "type": "default",
-      "claim": "Schema property descriptions are optional.",
+      "claim": "Metadata enrichment is an optional developer or maker choice, classified as user-opt-in, with no required metadata change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-property?view=graph-rest-1.0",
-      "quote": "Optional but we recommend that you use this property for queryable properties.",
+      "quote": "Optional but we recommend that you use this property for queryable properties. Searched: Copilot connector metadata enrichment custom connection description schema property admin center UI tenant switch alternate names common actions; opened manage-connector and both resource references.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure and Autonomy & actions",
-      "type": "behaviour",
-      "claim": "A schema property's description helps Copilot interpret queries and map them to properties.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-property?view=graph-rest-1.0",
-      "quote": "This property enhances semantic understanding by helping Copilot interpret queries and accurately map them to properties that results in more relevant and precise responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; controls[1].note; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "A schema property description supports at most 200 characters.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-property?view=graph-rest-1.0",
-      "quote": "The maximum supported length is 200 characters.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Descriptions on people-data properties with person* labels are ignored.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/build-connectors-with-people-data",
-      "quote": "When you define the schema, provide a human-readable description for each custom property. Descriptions on properties with person* labels are ignored.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no dedicated connector-level alternate-names property.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot connectors metadata enrichment alternate names common actions externalConnection properties Graph. Opened externalConnection v1.0 and beta property tables and Enhance Copilot discovery; aliases belong to schema properties, not connections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document the roadmap's connector common-actions metadata or its behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot connectors metadata enrichment alternate names common actions externalConnection properties Graph. Opened externalConnection v1.0 and beta, connectors API overview and discovery guidance; no connector common-actions metadata property is documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Microsoft recommends including alternative names in the connection description.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/enhance-copilot-discovery",
-      "quote": "Alternative names for the connection that users might be familiar with.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The Graph history lists contentCategory as added in February 2026 under New and generally available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/whats-new-earlier#february-2026-new-and-generally-available",
-      "quote": "February 2026: New and generally available\nAdded the contentCategory property to the externalConnection to specify the domain category of the content associated with the external connection for improved relevance and ranking.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "Connection descriptions help Copilot match connector content to user requests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/enhance-copilot-discovery",
-      "quote": "Choose a meaningful connection name and description to help Copilot better match the connector content to the user's request.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Connectors carrying people data must set contentCategory to people.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/build-connectors-with-people-data",
-      "quote": "Copilot connectors that contain people data must have the value people in the contentCategory property of the externalConnections API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters; summary",
-      "type": "default",
-      "claim": "Connection descriptions are optional and need not be changed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
-      "quote": "Description of the connection displayed in the Microsoft 365 admin center. Optional.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: defaultState; summary",
-      "type": "default",
-      "claim": "The metadata is an optional developer-chosen capability, classified as user-opt-in, rather than a required rollout task.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
-      "quote": "contentCategory: Optional. The default value is uncategorized. description: Optional. Searched: Copilot custom connectors metadata enrichment tenant admin enable disable switch description schema property admin center edit; no enrichment enablement switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether schema property descriptions can appear in user-facing answers or citations.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot connectors schema property description visible users answers citations. Opened property resource, people-data connector guidance and schema management guide; passages about retrieved property values do not specify exposure of schema descriptions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "Updating a connection requires ExternalConnection.ReadWrite.OwnedBy or ExternalConnection.ReadWrite.All.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All\nApplication | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "Updating a schema requires ExternalConnection.ReadWrite.OwnedBy or ExternalConnection.ReadWrite.All.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-patch-schema?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All\nApplication | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "PATCH /v1.0/external/connections/{connectionsId} updates an existing connection description through the description body property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
-      "quote": "PATCH /external/connections/{connectionsId}\nThe following properties can be updated.\ndescription | String | Description of the connection displayed in the Microsoft 365 admin center.\nPATCH https://graph.microsoft.com/v1.0/external/connections/contosohr",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].ui; Open questions",
-      "type": "absence",
-      "claim": "An admin UI for editing an existing custom Graph connection's description is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: custom Copilot connector schema property description edit Microsoft 365 admin center user interface. Opened Manage connector connections and Enhance Copilot discovery; UI editing is described for Microsoft and partner connectors, not explicitly custom Graph connections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].api; controls[1].note; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "PATCH /v1.0/external/connections/{id}/schema sets schema property descriptions in the properties collection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-patch-schema?view=graph-rest-1.0",
-      "quote": "Create a new or update an existing schema.\nPATCH /external/connections/{id}/schema\nIn the request body, supply a JSON representation of a schema object.\nPATCH https://graph.microsoft.com/v1.0/external/connections/contosohr/schema",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].ui",
-      "type": "absence",
-      "claim": "Microsoft documents no admin UI for descriptions of custom connection schema properties.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: custom Copilot connector schema property description edit Microsoft 365 admin center user interface. Opened Manage connector connections and Register and manage schema; found custom schema recommendations and Graph property definitions, not a description-editing UI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[2]; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant-wide UI or API switch specifically enabling or disabling connector metadata enrichment.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot custom connectors metadata enrichment tenant admin enable disable switch description schema property admin center edit. Opened Manage connector connections, externalConnection v1.0/beta and API overview; connection visibility is not an enrichment switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].note; controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The documented metadata is managed on individual connections by authorized developers or managing applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
-      "quote": "PATCH /external/connections/{connectionsId}\nconfiguration: Specifies additional application IDs that are allowed to manage the connection and to index content in the connection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The schema operation can take between 5 and 15 minutes for creation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-patch-schema?view=graph-rest-1.0",
-      "quote": "It can take between 5 and 15 minutes for the schema to be created.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 10,
       "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Connector grounding entitlement is included with Microsoft 365 Copilot licences.",
+      "claim": "The metadata option uses the connector product's existing entitlement, classified as included with Microsoft 365 Copilot licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
@@ -443,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 11,
       "where": "Cost and licensing: Licence",
       "type": "cost",
-      "claim": "The prerequisites page states that no extra charges apply for connector grounding with Microsoft 365 Copilot licences.",
+      "claim": "The prerequisites page says no extra charges apply to connector grounding with Microsoft 365 Copilot licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
@@ -454,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 12,
       "where": "front matter: licensing.notes; Cost and licensing: Meter",
       "type": "cost",
       "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
@@ -465,10 +157,252 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 13,
+      "where": "front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to the metadata option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: connector metadata licensing alternate names common actions; site:learn.microsoft.com/microsoft-365/copilot/connectors metadata cost. Opened prerequisites, externalConnection and property resource references; found product entitlements, not a metadata-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter or charge specific to metadata enrichment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/microsoft-365/copilot/connectors metadata cost; connector metadata licensing alternate names common actions. Opened prerequisites and the two metadata resource references; no metadata-specific charge or meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "A licence or charge specific to alternate names or common actions is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: connector metadata licensing alternate names common actions; site:learn.microsoft.com/graph externalConnection alternate names common actions. Opened prerequisites and externalConnection reference; no separate entitlement or charge for these planned fields was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The externalConnection contentCategory property is optional.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
+      "quote": "Optional. The default value is `uncategorized`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "contentCategory describes the content's domain and helps relevance, ranking and query interpretation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
+      "quote": "This property helps Microsoft Graph optimize relevance, ranking, and semantic understanding by signaling the nature of the ingested content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "contentCategory accepts knowledgeBase, wikis, crm, qna and taskManagement among its values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
+      "quote": "Possible values are: `uncategorized`, `knowledgeBase`, `wikis`, `fileRepository`, `qna`, `crm`, `dashboard`, `people`, `media`, `email`, `messaging`, `meetingTranscripts`, `taskManagement`, `learningManagement`, `unknownFutureValue`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters",
+      "type": "default",
+      "claim": "The category defaults to uncategorized when none is supplied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
+      "quote": "Optional. The default value is `uncategorized`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "A schema property can have an optional human-readable description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-property?view=graph-rest-1.0",
+      "quote": "Specifies a human-readable description that explains the purpose, usage, or guidance related to the property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; controls[1].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Schema property descriptions have a maximum length of 200 characters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-property?view=graph-rest-1.0",
+      "quote": "The maximum supported length is 200 characters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Property descriptions help Copilot interpret queries and map them to the right properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-property?view=graph-rest-1.0",
+      "quote": "This property enhances semantic understanding by helping Copilot interpret queries and accurately map them to properties that results in more relevant and precise responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Descriptions on people-data properties with person* labels are ignored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-connectors-with-people-data",
+      "quote": "When you define the schema, provide a human-readable `description` for each custom property. Descriptions on properties with `person*` labels are ignored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Learn documents no connector-level alternate-names property.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph externalConnection alternate names common actions. Opened externalConnection and property references and enhance-copilot-discovery; found schema-property aliases and connection-description guidance, not a connector-level alternate-names field.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Learn does not document the roadmap's connector common-actions metadata or its effect.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph externalConnection alternate names common actions; Copilot connector metadata enrichment custom connection description schema property admin center UI tenant switch alternate names common actions. Read externalConnection reference; no common-actions field found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends putting familiar alternative names in the connection description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/enhance-copilot-discovery",
+      "quote": "Alternative names for the connection that users might be familiar with.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Graph's change log lists contentCategory under February 2026: New and generally available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/whats-new-earlier#february-2026-new-and-generally-available",
+      "quote": "Added the **contentCategory** property to the [externalConnection](https://learn.microsoft.com/en-us/graph/api/resources/externalconnectors-externalconnection) to specify the domain category of the content associated with the external connection for improved relevance and ranking.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk; rationale: impact",
+      "type": "behaviour",
+      "claim": "Connection descriptions help Copilot match connector content to user requests and thereby affect which content it uses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/enhance-copilot-discovery",
+      "quote": "Choose a meaningful connection name and description to help Copilot better match the connector content to the user's request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Connectors containing people data must set contentCategory to people.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-connectors-with-people-data",
+      "quote": "Copilot connectors that contain people data must have the value `people` in the `contentCategory` property of the `externalConnections` API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The documented metadata describes the connection and its schema properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
+      "quote": "description | String | Description of the connection displayed in the Microsoft 365 admin center. Optional.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether schema property descriptions can appear in user answers or citations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: connector property descriptions users Copilot; site:learn.microsoft.com/graph schema description displayed Copilot. Read property reference, people-data guidance, connector experiences and schema guide; these explain interpretation and item values, not exposure of schema descriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Updating a connection through Graph requires ExternalConnection.ReadWrite.OwnedBy or ExternalConnection.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
+      "quote": "Application | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity; Scope: Roles",
+      "type": "role",
+      "claim": "Creating or updating a schema through Graph requires ExternalConnection.ReadWrite.OwnedBy or ExternalConnection.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-patch-schema?view=graph-rest-1.0",
+      "quote": "Application | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The schema create/update operation documents a creation time of between 5 and 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-patch-schema?view=graph-rest-1.0",
+      "quote": "It can take between 5 and 15 minutes for the schema to be created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced connector grounding.",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced connector grounding in Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
@@ -476,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 36,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 E7 is an alternative licence supporting synced connector grounding.",
+      "claim": "Microsoft 365 E7 also supports synced connector grounding in Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Microsoft 365 E7 | ✅ | ✅ | ✅",
@@ -487,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 37,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The Copilot Studio licensing option supports agents rather than Copilot grounding for synced connectors.",
+      "claim": "The Microsoft 365 plus Copilot Studio licence route supports agents only, not Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
@@ -498,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 38,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go supports agents rather than Copilot grounding for synced connectors.",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports agents only, not Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
@@ -509,32 +443,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to the metadata, including alternate names or common actions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot connectors metadata enrichment contentCategory description licensing pricing meter charge. Opened connector prerequisites, externalConnection and property references; product licensing is stated, but no metadata-specific entitlement is published.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate meter or charge for the metadata, including alternate names or common actions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot connectors metadata enrichment contentCategory description licensing pricing meter charge. Read connector prerequisites and search results for Copilot pay-as-you-go meters; neither states a metadata editing meter or charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
+      "n": 39,
       "where": "Scope: Who",
-      "type": "behaviour",
-      "claim": "Custom Copilot connectors are built using the Microsoft Graph connectors REST API.",
+      "type": "applicability",
+      "claim": "The briefing concerns custom connectors built using the Microsoft Graph connectors API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
       "quote": "To build custom connectors, you use the Copilot connectors REST API.",
@@ -542,43 +454,43 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 40,
       "where": "Scope: Who; Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft documents editing Microsoft-built connector names and descriptions in the admin centre.",
+      "claim": "The admin center documents editing Microsoft-built connector names and descriptions, including Edit description.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/enhance-copilot-discovery",
-      "quote": "You can modify the connection name and description for Microsoft-built connectors in the admin portal at any time to reflect updates or changes to the content.",
+      "quote": "You can **modify the connection name and description** for Microsoft-built connectors in the admin portal at any time to reflect updates or changes to the content.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 41,
       "where": "Scope: Who",
       "type": "behaviour",
-      "claim": "The admin centre's supported-operations table lists name and description editing for partner connectors.",
+      "claim": "The supported-operations table lists editing partner connector names and descriptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Edit a published connection | ✔️ Name and description ✔️ Connection settings ✔️ Property labels ✔️ Schema ✔️ Refresh schedule ✔️ Query string (ServiceNow) ✔️ Advanced criteria (ServiceNow) ✔️ User mapping (ServiceNow) | ✔️ Name ✔️ Description",
+      "quote": "Connectors by partners ... ✔️ Name ✔️ Description",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 42,
       "where": "Scope: Who",
       "type": "behaviour",
-      "claim": "That supported-operations table does not have a separate custom-connector column.",
+      "claim": "The supported-operations table has no separate custom-connector column.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Operation | Connectors by Microsoft | Connectors by partners",
+      "quote": "| Operation | Connectors by Microsoft | Connectors by partners |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 43,
       "where": "Scope: Roles; rationale: impact",
       "type": "role",
-      "claim": "Managing connectors in the Microsoft 365 admin center requires the AI administrator role.",
+      "claim": "Managing Copilot connectors in the Microsoft 365 admin center requires the AI administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
@@ -586,10 +498,21 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 44,
       "where": "Scope: Prerequisite",
       "type": "behaviour",
-      "claim": "A connection schema must be registered before items are ingested.",
+      "claim": "A registered custom item schema supports up to 128 properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-patch-schema?view=graph-rest-1.0",
+      "quote": "The **properties** object **must** contain at least one property, up to a maximum of 128.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "A custom connector registers its schema on the connection before ingesting content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
       "quote": "You must register the schema before ingesting items into Microsoft Graph.",
@@ -597,24 +520,101 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Scope: Prerequisite",
+      "n": 46,
+      "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "A custom connection schema supports up to 128 properties.",
+      "claim": "Microsoft's description guidance calls for content type, scope and keywords, as well as alternative names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/enhance-copilot-discovery",
+      "quote": "A brief overview of the content type. ... The scope of the content available within the connection. ... Keywords that users might use to find the content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends descriptions for queryable schema properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-property?view=graph-rest-1.0",
+      "quote": "Optional but we recommend that you use this property for queryable properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "PATCH /v1.0/external/connections/{connectionsId} updates an existing connection's description through the description request-body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
+      "quote": "PATCH /external/connections/{connectionsId} ... description | String | Description of the connection displayed in the Microsoft 365 admin center. ... PATCH https://graph.microsoft.com/v1.0/external/connections/contosohr",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].api; Governance controls; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "PATCH /v1.0/external/connections/{id}/schema creates or updates the schema whose property objects contain description.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-patch-schema?view=graph-rest-1.0",
-      "quote": "The properties object must contain at least one property, up to a maximum of 128.",
+      "quote": "Create a new or update an existing schema ... PATCH /external/connections/{id}/schema ... In the request body, supply a JSON representation of a schema object. ... PATCH https://graph.microsoft.com/v1.0/external/connections/contosohr/schema",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].ui; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "An admin UI for editing an existing custom Graph connection's description is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: custom connector schema description admin center; Copilot connector metadata enrichment custom connection description schema property admin center UI tenant switch alternate names common actions. Opened manage-connector, enhance-copilot-discovery and custom-connector-sdk-publish.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].ui; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "An admin UI for editing custom Graph connector schema property descriptions is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: custom connector schema description admin center. Opened manage-connector, custom-connector-sdk-publish and connecting-external-content-manage-schema; found labels, attributes and aliases, not a property-description editing UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].ui; controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant-wide UI or API switch specifically enabling or disabling metadata enrichment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot connector metadata enrichment custom connection description schema property admin center UI tenant switch alternate names common actions; Copilot connector metadata tenant enable. Opened manage-connector and both resource references; found no metadata-wide switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].note; Governance controls; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Connection metadata is configured per connection by an app or developer authorized to write to it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
+      "quote": "PATCH /external/connections/{connectionsId} ... Application | ExternalConnection.ReadWrite.OwnedBy | ExternalConnection.ReadWrite.All",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Governance guidance: Before rollout",
+      "where": "Governance controls; Open questions",
       "type": "behaviour",
-      "claim": "Microsoft's connection-description guidance recommends content type, scope and keywords.",
+      "claim": "The connection update reference lists configuration, description and name as updatable, but not contentCategory.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/enhance-copilot-discovery",
-      "quote": "A brief overview of the content type.\nThe scope of the content available within the connection.\nKeywords that users might use to find the content (for example, tickets, wiki, knowledge base, How to).",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
+      "quote": "The following properties can be updated. ... configuration ... description ... name",
       "severity": null,
       "fix": null
     },
@@ -622,34 +622,78 @@
       "n": 55,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft directs updates to on-premises connector descriptions to the connectors API.",
+      "claim": "Microsoft directs updates to on-premises connector descriptions to the Copilot connectors API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/enhance-copilot-discovery",
-      "quote": "To update descriptions for on-premises connectors, use the Copilot connectors API.",
+      "quote": "To update descriptions for on-premises connectors, use the Copilot connectors API. For more information, see Update externalConnection",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Governance controls; Open questions",
-      "type": "behaviour",
-      "claim": "The connection-update reference lists configuration, description and name as updatable, but does not list contentCategory.",
+      "where": "Open questions: contentCategory",
+      "type": "absence",
+      "claim": "Which call sets contentCategory on an existing connection remains undocumented in the references checked.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
-      "quote": "The following properties can be updated.\nconfiguration | microsoft.graph.externalConnectors.configuration\ndescription | String\nname | String",
+      "source": null,
+      "quote": "Searched: externalConnection contentCategory PATCH connection category; site:learn.microsoft.com/graph contentCategory update. Opened externalConnection and update references; the category is documented on the resource but not among the update call's supported fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap includes alternate names for connectors.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Add alternate names, data source categories, common actions to your connector and description for schema properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap includes data source categories for connectors.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Add alternate names, data source categories, common actions to your connector and description for schema properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "record",
+      "claim": "The roadmap includes common actions as connector metadata.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Add alternate names, data source categories, common actions to your connector and description for schema properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap includes descriptions for schema properties.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Add alternate names, data source categories, common actions to your connector and description for schema properties.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T14:10:49.853Z",
+    "at": "2026-12-14T10:22:09.034Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 11,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -660,58 +704,58 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-property?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/enhance-copilot-discovery",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/whats-new-earlier",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/plugins/build-connectors-with-people-data",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-patch-schema?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/plugins/build-connectors-with-people-data#recommendations-for-people-connectors",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -720,18 +764,18 @@
         "side": "api",
         "governs": "Editing an existing custom connection's description through Microsoft Graph",
         "docs": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/external/connections",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Descriptions of a custom connection's schema properties",
         "docs": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-patch-schema?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/external/connections",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -747,6 +791,12 @@
       "date": "2026-11-26",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

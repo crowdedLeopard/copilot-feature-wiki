@@ -100,15 +100,17 @@ changes:
     note: "Corrected the default: Learn says Allow bulk processing of existing records is on by default, so the default state is now user-opt-in; reworded the credit-check advice to match Learn."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -226,8 +228,8 @@ cost: Variable. Prompt columns consume credits each time a prompt executes; the 
 impact: Medium. Makers using prompt columns notice it first, and the generated values then appear for the app users who read those tables; admins decide where to allow bulk processing.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: To monitor or stop a job / admin-path: To monitor or stop a job, go to Power Platform admin center > Manage > Environments > environment > Settings > Audit and logs > System jobs. | Found: Select Settings > Audit and logs > System jobs to see a grid view of system jobs. ... Select a job and then select the Actions menu. | Fix: Keep the route for monitoring. Add: 'To stop or manage a job, select the job, open Actions, and choose Cancel, Postpone, Pause or Resume as appropriate.' The remaining steps are documented at https://learn.microsoft.com/power-platform/admin/monitor-system-jobs. | Source: https://learn.microsoft.com/power-platform/admin/monitor-system-jobs
+- [supported, minor] Governance controls: To monitor or stop a job / admin-path: To monitor or stop a job, use Power Platform admin center > Manage > Environments > environment > Settings > Audit and logs > System jobs. | Found: Select **Settings** > **Audit and logs** > **System jobs** to see a grid view of system jobs. ... Select a job and then select the **Actions** menu. | Fix: Keep the route for monitoring. Add: 'To stop or manage a job, select the job, open Actions, and choose Cancel, Postpone, Pause or Resume as appropriate.' These remaining steps are documented at https://learn.microsoft.com/power-platform/admin/monitor-system-jobs. | Source: https://learn.microsoft.com/power-platform/admin/monitor-system-jobs
 -->

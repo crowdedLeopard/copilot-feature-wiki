@@ -114,15 +114,17 @@ changes:
     note: "Correction: licensing model changed from not yet published to consumption, as the report covers the Copilot Chat pay-as-you-go scenario; no separate report price is published."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0

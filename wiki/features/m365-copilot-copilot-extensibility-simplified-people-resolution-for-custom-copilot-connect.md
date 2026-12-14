@@ -98,15 +98,17 @@ changes:
     note: "Corrected after review: title and summary now describe a plan; removed 'optional' from principal fields; narrowed the actions and property-type statements; added the search admin role note and moved connection-state monitoring to the controls notes."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 69 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 67
+  claims: 65
+  confirmed: 63
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -205,11 +207,11 @@ cost: Low. Connector grounding in Copilot is included with Microsoft 365 Copilot
 impact: Low. Connector developers and AI administrators notice it; users see only better people attribution in answers drawn from custom connectors that adopt it.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / record: The roadmap says developers will no longer need their own Microsoft Graph lookups. | Found: Searched: custom Copilot connectors people resolution Graph API lookups. Read roadmap record, principal reference and connectors API overview. The record says 'without needing complex Graph API lookups', not without any developer lookup. | Fix: Replace 'developers will no longer need their own Microsoft Graph lookups' with 'developers can simplify integration workflows without needing complex Graph API lookups', as the roadmap states.
-- [unsupported, major] Why it matters: first paragraph / behaviour: People attribution in Copilot answers now depends on an undocumented match performed by Microsoft. | Found: Searched: externalConnectors principal people identity mapping email matching; custom Copilot connectors people resolution Graph API lookups. Read roadmap and principal reference. The record describes a plan; the type reference does not establish current automatic identity matching. | Fix: Replace the first two sentences of Why it matters with: 'For a service owner, the roadmap's planned identity resolution could reduce brittle people-matching code in custom connectors. Microsoft has not documented its matching rules or identified the published principal property types as its implementation.'
+- [unsupported, major] What's changing: first paragraph / record: The roadmap states that developers will no longer need their own Microsoft Graph lookups. | Found: Searched: "498912" "people resolution" custom connectors; "principal" "externalId" "connectors" resolution. Read the roadmap record, principal reference and connectors API overview; none states that all developer Graph lookups become unnecessary. | Fix: Replace 'developers will no longer need their own Microsoft Graph lookups' with 'developers can simplify integration workflows without needing complex Graph API lookups', as the roadmap record states.
+- [unsupported, major] Why it matters: first paragraph / behaviour: People matching has moved from developer code into the platform, so attribution in Copilot answers now depends on an automatic match performed by Microsoft. | Found: Searched: "498912" "people resolution" custom connectors; "principal" "externalId" "connectors" resolution. Read roadmap and principal/property references; these do not establish a currently operating automatic match. | Fix: Replace the first two sentences of Why it matters with: 'For a service owner, the roadmap's planned identity resolution could reduce brittle people-matching code in custom connectors. Microsoft has not documented its matching rules or identified the published principal property types as its implementation.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed deletion route opens the selected connection at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection. | Found: Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Delete a connection | ✔️ | ✔️ | Fix: Keep the documented path, but narrow controls[1].ui's presentation by changing the row note to: 'The UI route opens connection details; the cited page confirms Delete a connection is supported for partner connectors but does not give the final deletion step. The API needs ExternalConnection.ReadWrite.OwnedBy or ExternalConnection.ReadWrite.All.' Do not invent a button label. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection is the documented route presented for connection deletion. | Found: Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. ... Delete a connection | ✔️ | ✔️ | Fix: Keep the printed route, but replace the first sentence of controls[1].note and its rendered counterpart with: 'The UI route opens connection details; the cited page confirms Delete a connection is supported for partner connectors but does not give the final deletion step.' Keep the API permissions sentence. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
 -->

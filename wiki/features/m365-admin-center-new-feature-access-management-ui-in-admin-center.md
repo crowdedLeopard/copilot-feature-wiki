@@ -103,16 +103,18 @@ changes:
     note: "Corrected: default state now Not stated; added PowerShell module version requirements for non-mail-enabled groups, soft disable, IsUserControlEnabled and group object IDs; qualified the opt-out reset; added the app step to two paths; trimmed checklist steps without table rows."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-26"
+  status: "verified-with-gaps"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
-  unconfirmed: 0
+  claims: 80
+  confirmed: 79
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "d21ba14cccbc7102f58eff58809284f9"
@@ -204,4 +206,10 @@ The roadmap item states that existing policies can be managed both on the page a
 risk: Low. The page is a second way to manage the same access policies, and the roadmap states existing policies persist; Microsoft has not explicitly stated the new interface's default state on arrival.
 cost: Low. The only cost the sources show is admin time; Learn names a supported version of Microsoft 365 or a Viva Suite licence as the requirement for access policies.
 impact: Low. Only administrators who manage Viva features see the new page; users notice when an admin changes a policy that applies to them.
+-->
+
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: impact / behaviour: Only administrators who manage Viva features see the new page. | Found: Searched: Viva feature access management admin center visible only administrators roles. Read control-access-admin-center, feature-access-management and manage-access-policies; they specify management permissions, not this exclusive page-visibility rule. | Fix: Replace the impact rationale with: "Low. This change adds an administrative interface; users notice when an admin changes a policy that applies to them."
 -->

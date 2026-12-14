@@ -4,10 +4,10 @@
   "title": "Power Automate Process Mining: analyse processes with object-centric process mining",
   "status": "held",
   "date": "2026-12-14",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 3,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,245 +16,36 @@
     "reason": "failed",
     "since": "2026-12-14",
     "reasons": [
-      "1 blocking finding (claim 14)"
+      "1 blocking finding (claim 72)"
     ]
   },
   "counts": {
-    "claims": 76,
-    "confirmed": 75,
-    "unconfirmed": 1,
-    "contradicted": 0,
+    "claims": 74,
+    "confirmed": 72,
+    "unconfirmed": 0,
+    "contradicted": 2,
     "blocker": 1,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing is held because the admin-center route is documented for capacity add-ons generally, but not for allocating Process Mining capacity specifically. Microsoft explicitly warns that not every add-on is available in that UI. The revised allocation API and OneLake billing statements are supported.",
+  "summary": "The statement that Microsoft documents no API setting to turn OCPM on or off is too broad: Dataverse documents an organization-level Process Mining enablement property. The capacity allocation API, its version and request properties are supported; the automatic endpoint warning was a false positive.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "OCPM follows interacting business objects and permits one event to relate to multiple objects rather than one case ID.",
+      "claim": "OCPM follows related business objects, allowing one event to relate to multiple objects rather than one case ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-overview",
-      "quote": "Object-centric process mining (OCPM) analyzes processes by following the real objects that interact—such as orders, deliveries, invoices, and payments—rather than forcing every event into a single case ID.",
+      "quote": "OCPM lets one event belong to multiple objects (and object types), keeping the full context intact.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target date is June CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"June CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is November CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"November CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: releasePhase; What's changing; Risk assessment; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists both General Availability and Preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only listed cloud, with GCC, GCC High and DoD not listed.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "title; front matter: products; Scope",
-      "type": "record",
-      "claim": "This is an object-centric process mining capability in Power Automate Process Mining.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Object-centric process mining support in Power Automate Process Mining allows you to:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Why it matters; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap says the feature is enabled automatically for admins, makers and marketers.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled for admins/makers/marketers automatically",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The feature arrives enabled without an administrator turning it on.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This premium feature is automatically enabled for all Power Automate Process Mining customers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: licensing.model and licensing.notes",
-      "type": "licensing",
-      "claim": "The mixed licensing model comprises per-user Power Automate Premium capacity and a tenant-wide Process Mining add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
-      "quote": "The Power Automate Premium license is a per-user license with the following offerings: ... The Process Mining add-on is a tenant-wide license that's available for the Power Automate Premium license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "The OCPM pages publish no separate OCPM-specific licence.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"object-centric\" \"process mining\" licensing meter price. Opened object-centric-overview, object-centric-ingest-event-log, object-centric-process-overview and object-centric-semantic-model; checked process-advisor-overview and licensing FAQ excerpts. No separate OCPM licence stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A separate OCPM-specific meter is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"object-centric\" \"process mining\" licensing meter price. Read the OCPM overview, ingest, process overview and semantic model pages, process-advisor-overview and Power Platform licensing FAQ excerpts; no separate OCPM meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "applicability",
-      "claim": "Licensing > Capacity add-ons > Summary > Add-ons > Manage in the Power Platform admin center provides Process Mining capacity allocation to an environment.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Process Mining\" \"capacity\" \"Manage\" \"add-ons\"; \"Process Mining\" \"allocate\" \"capacity\" \"environment\". Read capacity-add-on and programmability-tutorial-allocate-capacity-addons. The route is generic; the tutorial warns not all add-ons are available in the UI.",
-      "severity": "blocker",
-      "fix": "Set controls[0].ui to null and render that side as Not yet documented. Add to its note: 'Process Mining allocation is documented through the Currency Allocation API; a Process Mining-specific UI allocation path is not yet documented.' Keep the API side. The generic route at https://learn.microsoft.com/power-platform/admin/capacity-add-on is correct, but https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons explicitly says 'Not all add-ons are available in the Power Platform admin center UI'; neither page identifies Process Mining as available there."
-    },
-    {
-      "n": 15,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "The PATCH allocations endpoint with api-version=2024-10-01 allocates or deallocates environment currencies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons",
-      "quote": "Invoke-RestMethod -Method Patch -Uri \"https://api.powerplatform.com/licensing/environments/$EnvironmentId/allocations?api-version=2024-10-01\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The allocation request body uses currencyAllocations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
-      "quote": "currencyAllocations | CurrencyAllocationRequestModelV1[] | Specify the request body with environment ID and currency details.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "currencyType can identify ProcessMiningDataStorage as an allocatable environment currency.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
-      "quote": "currencyType | ExternalCurrencyType | The available currency type that can be allocated to an environment. ... ProcessMiningDataStorage",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "allocated specifies the currency allocation count.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
-      "quote": "allocated | integer (int32) | Specify the currency count.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[1]; Risk assessment; Governance controls; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft documents no OCPM-specific UI or API on/off switch.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: object-centric process mining disable setting admin API; OCPM enable disable Power Platform API pac admin settings Dataverse organization; object-centric process mining PowerShell disable. Read OCPM pages, settings-features and pac admin excerpts; no OCPM-specific switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
+      "where": "What's changing; summary; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Creating an OCPM process model starts with ingesting an object-centric event log.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
-      "quote": "To access OCPM (object-centric process mining) in Power Automate Process Mining, first create a process model by ingesting the object-centric event log (OCEL).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "The ingest page describes a CSV event log stored in Azure Data Lake Gen2 or OneLake.",
+      "claim": "The ingest page instructs makers to store the event log as CSV in Azure Data Lake Gen2 or OneLake.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
       "quote": "Then, store the resulting file in a CSV format in either Azure Data Lake Gen2 or OneLake.",
@@ -262,18 +53,18 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 3,
       "where": "What's changing",
       "type": "admin-path",
-      "claim": "The maker selects Process mining > Start here, then Object-centric process mining.",
+      "claim": "The maker starts creation through Process mining > Start here > Object-centric process mining.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
-      "quote": "On the navigation pane to the left, select Process mining > Start here. ... Select Object-centric process mining.",
+      "quote": "On the navigation pane to the left, select Process mining > Start here. 2. Select Object-centric process mining.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 4,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Mapping requires one Activity attribute.",
@@ -284,7 +75,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 5,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Mapping requires one Start event attribute.",
@@ -295,7 +86,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 6,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Mapping requires at least two Object type attributes.",
@@ -306,10 +97,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 7,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "The wizard permits optional semantic-model export to Fabric or skipping export.",
+      "claim": "The wizard offers optional semantic model export to Fabric and permits skipping export.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
       "quote": "In the Choose where to export step, select Continue to set up the export of OCPM semantic model in your Fabric workspace, or Skip export.",
@@ -317,21 +108,21 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 8,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Export setup lets the maker select a Fabric workspace and a lakehouse.",
+      "claim": "The maker selects the Fabric workspace and lakehouse for export.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
-      "quote": "Select from the list of available Fabric workspaces. ... Select a Fabric Lakehouse in the workspace.",
+      "quote": "Select from the list of available Fabric workspaces. 2. Select a Fabric Lakehouse in the workspace.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 9,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "After ingestion, the maker lands in the OCPM experience with Process overview active.",
+      "claim": "Completed ingestion takes the maker to Process overview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
       "quote": "After the ingestion finishes, you're navigated to the process intelligence experience for OCPM with the Process overview tab active.",
@@ -339,21 +130,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 10,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Process overview includes a process map across multiple objects.",
+      "claim": "Process overview includes an object-centric process map.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-process-overview",
-      "quote": "The Process Map is a central visualization showing the process flow across multiple objects:",
+      "quote": "The Process Map is a central visualization showing the process flow across multiple objects.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Process overview shows object counts.",
+      "claim": "Process overview includes object counts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-process-overview",
       "quote": "Objects Count is a donut chart that summarizes the distribution of all objects in the event log.",
@@ -361,31 +152,130 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Process overview provides process analysis and visuals that respond to filters.",
+      "claim": "Process overview includes a process analysis widget and filtering.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-process-overview",
-      "quote": "All visuals in the Process overview react to the selected filter criteria. ... Process analysis provides detailed statistical analysis based on the leading object and an optional path:",
+      "quote": "Process analysis provides detailed statistical analysis based on the leading object and an optional path: ... All visuals in the Process overview react to the selected filter criteria.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 13,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: releasePhase; What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only listed cloud; GCC, GCC High and DoD are not listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: platforms, products; What's changing; Scope",
+      "type": "record",
+      "claim": "The item is for Power Automate on the web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Power Automate\"], \"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap says the feature is automatically enabled for admins, makers and marketers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled for admins/makers/marketers automatically",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The default state is on, without an administrator having to enable the capability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This premium feature is automatically enabled for all Power Automate Process Mining customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "Learn labels Process overview Preview and says it is the only tab available in that preview.",
+      "claim": "Learn still labels Process overview Preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-process-overview",
-      "quote": "Process Overview (Preview): Denotes that the current tab is showing the overview of the process. ... In the preview of this feature, only the Process overview tab is available.",
+      "quote": "Process Overview (Preview): Denotes that the current tab is showing the overview of the process.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 22,
       "where": "What's changing",
-      "type": "availability",
+      "type": "behaviour",
+      "claim": "Only the Process overview tab is available in the documented preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/object-centric-process-overview",
+      "quote": "In the preview of this feature, only the Process overview tab is available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
       "claim": "Only the Default view is available in the documented preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-process-overview",
@@ -394,73 +284,7 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "Nothing is documented as changing for users who do not build process mining models.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: object-centric process mining disable setting admin API. Read roadmap, object-centric-overview, object-centric-ingest-event-log and object-centric-process-overview. They describe automatically available analytics and creating models, not changes to nonbuilders' existing work.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; Governance guidance",
-      "type": "behaviour",
-      "claim": "OCPM event data contains object IDs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/object-centric-overview",
-      "quote": "In OCPM, you work with object-centric event data where each row is an event (with activity and timestamp) and has one or more columns listing the object IDs per object type that the event touched",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; Governance guidance",
-      "type": "behaviour",
-      "claim": "Event- and object-level attributes, including financial attributes, are optional but highly recommended on the ingest page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
-      "quote": "Event and Object level attributes (including financial) are optional but highly recommended for more detailed analysis",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Access to the exported Fabric model is governed by Fabric permissions rather than Power Automate process permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/security/permission-model",
-      "quote": "Workspace roles define access permissions for workspaces. ... Item permissions are used to control access to individual Fabric items within a workspace. ... Semantic models allow for security to be defined using DAX.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "cost",
-      "claim": "Stored process data consumes mostly Dataverse file capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
-      "quote": "Depending on the size of the process data you import, you might run out of Dataverse storage capacity. ... The process data we store uses mostly file capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Process mining access relies on environment security and Dataverse security roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
-      "quote": "The process mining capability relies on environment security and Microsoft Dataverse security roles and privileges to grant access to its features in Power Automate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
+      "n": 24,
       "where": "Why it matters; Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
       "claim": "The Environment maker role can create, share and contribute to processes.",
@@ -471,10 +295,76 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 25,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No change is documented for users who do not build process mining models.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate object centric process mining overview; object-centric process mining enable disable tenant environment API setting. Read OCPM overview, ingest and process overview; these describe maker-created models, not changes to nonparticipants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Object-centric event logs contain object IDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/object-centric-overview",
+      "quote": "Each row is an event (with activity and timestamp) and has one or more columns listing the object IDs per object type that the event touched.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Event and object attributes, including financial attributes, are optional but highly recommended.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
+      "quote": "Event and Object level attributes (including financial) are optional but highly recommended for more detailed analysis",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Access to the model exported into a Fabric workspace is governed by Fabric permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/security/permission-model",
+      "quote": "Workspace roles are used to control access to workspaces and the content within them. ... Item permissions are used to control access to individual Fabric items within a workspace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "cost",
+      "claim": "Stored process data uses mostly Dataverse file capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
+      "quote": "Depending on the size of the process data you import, you might run out of Dataverse storage capacity. ... The process data we store uses mostly file capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Process mining access relies on Dataverse environment security roles and privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
+      "quote": "The process mining capability relies on environment security and Microsoft Dataverse security roles and privileges to grant access to its features in Power Automate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "Administrators and system customizers can access all processes created in the environment.",
+      "claim": "Administrators and system customizers can access all processes in the environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
       "quote": "Administrators and system customizers can access all processes created in the environment.",
@@ -482,10 +372,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 32,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "The Process Mining User role can only view created process reports.",
+      "claim": "The Process Mining User role can only view process reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
       "quote": "The Process Mining User security role can only view created process reports.",
@@ -493,10 +383,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 33,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "OneLake ingestion requires the Fabric workspace to be shared with the Process Insight Prod service principal as Admin.",
+      "claim": "OneLake ingestion requires sharing the Fabric workspace with the Process Insight Prod service principal as Admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-files-fabric-onelake",
       "quote": "The Fabric workspace needs to be shared to the Process Insight Prod service principal with an Admin role.",
@@ -504,10 +394,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 34,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "The user performing initial OneLake workspace setup needs the Admin role.",
+      "claim": "The user doing the initial workspace setup needs the Admin role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-files-fabric-onelake",
       "quote": "The Admin role must be attributed to the user performing the initial workspace setup for the environment for the other users in the same environment.",
@@ -515,18 +405,29 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 35,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "No autonomous business actions are described for this OCPM capability.",
+      "claim": "No autonomous business actions are described for OCPM.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"object-centric\" \"autonomous\" \"actions\". Read OCPM overview, ingest, process overview and semantic model pages. They describe analysis, ingestion, refresh and export, not autonomous execution of business transactions.",
+      "quote": "Searched: object-centric process mining autonomous actions. Read OCPM overview, ingest, process overview and semantic model export: analytics, ingestion, refresh and export are described, not autonomous execution of business actions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Export creates a semantic model and a report in Fabric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/object-centric-semantic-model",
+      "quote": "When you publish a process to Fabric workspace, it creates a new DirectLake semantic model and an empty Power BI report connected to the semantic model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Refresh Data triggers full ingestion and creation of the process model.",
@@ -537,8 +438,19 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 38,
+      "where": "controls[1].ui and controls[1].api; Risk assessment: Change & support; rationale: risk",
+      "type": "absence",
+      "claim": "No on/off setting specific to OCPM, distinct from broader Process Mining enablement, is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: object-centric process mining Dataverse table entity reference enable disable. Read OCPM overview, ingest, security and Dataverse Organization reference; found broader Process Mining enablement, no OCPM-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing; front matter: licensing.notes",
       "type": "licensing",
       "claim": "Process mining is licensed as part of Microsoft Power Automate.",
       "status": "supported",
@@ -548,10 +460,21 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing; rationale: cost",
+      "n": 40,
+      "where": "Cost and licensing; front matter: licensing.notes",
       "type": "licensing",
-      "claim": "Each Power Automate Premium licence adds 50 MB of process mining capacity.",
+      "claim": "Power Automate Premium is a per-user licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
+      "quote": "The Power Automate Premium license is a per-user license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Each Power Automate Premium licence adds 50 MB to a tenant-wide process mining pool.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
       "quote": "Each Power Automate Premium license adds 50 MB of process mining capacity to a tenant-wide capacity pool up to a total of 100 GB.",
@@ -559,10 +482,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 42,
       "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Premium process mining entitlements form a tenant-wide pool up to 100 GB.",
+      "claim": "Premium licences contribute up to 100 GB in total to that pool.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
       "quote": "Each Power Automate Premium license adds 50 MB of process mining capacity to a tenant-wide capacity pool up to a total of 100 GB.",
@@ -570,10 +493,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 43,
       "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Processing more data beyond the 100 GB Premium pool requires the Process Mining add-on.",
+      "claim": "Processing more data after reaching 100 GB requires the Process Mining add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
       "quote": "When you reach 100 GB, you need to purchase the Power Automate Process Mining add-on to process more data.",
@@ -581,8 +504,8 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 44,
+      "where": "Cost and licensing; front matter: licensing.notes",
       "type": "licensing",
       "claim": "The Process Mining add-on is a tenant-wide licence available for Power Automate Premium.",
       "status": "supported",
@@ -592,7 +515,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The add-on adds 100 GB of process mining capacity.",
@@ -603,7 +526,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The add-on adds 2 GB of Dataverse database capacity.",
@@ -614,7 +537,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The add-on adds 1 TB of Dataverse file capacity.",
@@ -625,10 +548,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 48,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The FAQ lists the Process Mining add-on at $5,000 for 100 GB of data stored per month.",
+      "claim": "The FAQ lists the add-on at $5,000 for 100 GB of data stored per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "List Price (USD): $5,000 for 100 GB of data stored/month",
@@ -636,10 +559,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 49,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Power Automate Premium is the add-on's required prerequisite.",
+      "claim": "The add-on requires Power Automate Premium as its prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "Required prerequisite: Power Automate Premium. Multiple add-ons can be applied to a single prerequisite.",
@@ -647,10 +570,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 50,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Microsoft says to buy capacity for peak utilisation over a 12-month contract period.",
+      "claim": "Microsoft says to buy capacity for peak utilisation over a 12-month contract.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "Capacity should be purchased for the peak utilization over a 12-month contract period.",
@@ -658,10 +581,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Cost and licensing; Governance guidance",
+      "n": 51,
+      "where": "Cost and licensing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Customers can assess their highest monthly Process Mining usage in the Power Platform admin center.",
+      "claim": "Customers can assess highest monthly process mining usage in the Power Platform admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "Yes, customers can assess their highest monthly Process Mining usage to understand capacity needed. Current and past usage data are available in the Power Platform admin center.",
@@ -669,7 +592,7 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 52,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Power BI licences are not included in Power Automate Process Mining.",
@@ -680,10 +603,21 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "summary; Cost and licensing; Why it matters",
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No separate OCPM-specific licence or meter is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: object-centric process mining licensing meter price. Read OCPM overview, ingest, process overview, semantic model export, process mining licensing overview and Power Platform licensing FAQ; no separate OCPM licence or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "summary; Cost and licensing",
       "type": "applicability",
-      "claim": "OCPM falls under the product's published process mining capacity licensing.",
+      "claim": "OCPM, as part of Process Mining, falls under its published capacity pool.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
       "quote": "Process mining is licensed as part of Microsoft Power Automate. ... Each Power Automate Premium license adds 50 MB of process mining capacity to a tenant-wide capacity pool up to a total of 100 GB.",
@@ -691,18 +625,18 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Risk assessment: Autonomy & actions; Cost and licensing",
+      "n": 55,
+      "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "Publishing an OCPM process to Fabric creates a DirectLake semantic model on lakehouse delta tables and an empty connected Power BI report.",
+      "claim": "The exported semantic model sits on Fabric Lakehouse delta tables.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/object-centric-semantic-model",
-      "quote": "When you publish a process to Fabric workspace, it creates a new DirectLake semantic model and an empty Power BI report connected to the semantic model. The semantic model is created on top of Fabric Lakehouse delta tables.",
+      "quote": "The semantic model is created on top of Fabric Lakehouse delta tables.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 56,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "OneLake lakehouse storage is billed pay-as-you-go per GB.",
@@ -713,7 +647,7 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 57,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "OneLake read and write requests normally consume Fabric Capacity Units.",
@@ -724,29 +658,18 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Cost and licensing",
-      "type": "availability",
-      "claim": "OneLake on-demand billing is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/onelake/onelake-consumption",
-      "quote": "On-demand billing is currently in preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
+      "n": 58,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Enabling on-demand billing for a supported category bills its operations separately instead of drawing CUs from the provisioned Fabric capacity.",
+      "claim": "With on-demand billing, currently preview, operations in an enabled supported category are separately billed instead of drawing provisioned CUs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/fabric/onelake/onelake-consumption",
-      "quote": "Enable on-demand billing for a supported billing category on an existing Fabric capacity (F2 and higher). Operations in that category no longer draw capacity units (CUs) from the capacity and are billed separately.",
+      "quote": "On-demand billing is currently in preview. ... Enable on-demand billing for a supported billing category on an existing Fabric capacity (F2 and higher). Operations in that category no longer draw capacity units (CUs) from the capacity and are billed separately.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
+      "n": 59,
       "where": "Scope",
       "type": "behaviour",
       "claim": "Process mining requires a Power Platform environment with a Dataverse database.",
@@ -757,7 +680,7 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 60,
       "where": "Scope",
       "type": "behaviour",
       "claim": "OneLake ingestion requires a Fabric workspace other than My workspace.",
@@ -768,10 +691,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 61,
       "where": "Scope",
       "type": "applicability",
-      "claim": "OneLake ingestion requires Users can access data stored in OneLake with apps external to Fabric to be switched on.",
+      "claim": "OneLake ingestion requires Users can access data stored in OneLake with apps external to Fabric to be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-files-fabric-onelake",
       "quote": "Ensure that Users can access data stored in OneLake with apps external to the Fabric option is switched on in the OneLake tenant settings.",
@@ -779,10 +702,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 62,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "OneLake source data must already be in final event-log format because post-ingestion transformation is unavailable.",
+      "claim": "OneLake data must already have final event log format because transformation is unavailable after ingestion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-files-fabric-onelake",
       "quote": "All data must be in final event log format ... Data should be ready to be mapped to the process mining schema. No data transformation is available post ingestion.",
@@ -790,10 +713,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 63,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Microsoft says not to assign the internal Process Mining Application security role to users.",
+      "claim": "Microsoft says not to assign the internal Process Mining Application role to users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
       "quote": "The Process Mining Application is an internal security role that process mining uses. ... Don't assign this security role to users.",
@@ -801,10 +724,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 64,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Microsoft says not to change privileges in the Process Mining User and Process Mining Application roles.",
+      "claim": "Microsoft says not to modify privileges in Process Mining User or Process Mining Application roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
       "quote": "Don't modify the set of privileges in the Process Mining User or Process Mining Application security roles.",
@@ -812,67 +735,122 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The generic Capacity add-ons UI page does not explicitly identify the Process Mining add-on.",
+      "n": 65,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01 allocates environment currencies.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Process Mining\" \"capacity\" \"Manage\" \"add-ons\". Read https://learn.microsoft.com/power-platform/admin/capacity-add-on in full; its examples name app passes, flow per business process and portal page views, not Process Mining.",
+      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons",
+      "quote": "$patchRequestResponse = Invoke-RestMethod -Method Patch -Uri \"https://api.powerplatform.com/licensing/environments/$EnvironmentId/allocations?api-version=2024-10-01\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Governance controls",
+      "n": 66,
+      "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "The allocation tutorial and current Currency Allocation reference both document API version 2024-10-01.",
+      "claim": "The allocation request uses the currencyAllocations body property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
-      "quote": "API Version: 2024-10-01 ... PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01",
+      "quote": "API Version: 2024-10-01 ... currencyAllocations | CurrencyAllocationRequestModelV1[] | Specify the request body with environment ID and currency details.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
+      "n": 67,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "currencyType accepts ProcessMiningDataStorage as an allocatable environment currency.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
+      "quote": "currencyType | ExternalCurrencyType | The available currency type that can be allocated to an environment. ... ProcessMiningDataStorage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "allocated specifies the currency allocation count.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment",
+      "quote": "allocated | integer (int32) | Specify the currency count.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[0].ui; controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "A Process Mining-specific UI allocation path is not documented; the generic allocation pages do not explicitly identify this add-on.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Process Mining allocate capacity admin center environment. Read Capacity add-ons and Allocate add-ons tutorial: generic UI examples name other add-ons; tutorial warns not all add-ons are in the UI. No Process Mining-specific UI allocation steps found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
       "where": "Governance controls",
       "type": "role",
       "claim": "A Fabric administrator can configure the OneLake tenant setting in Fabric.",
       "status": "supported",
       "source": "https://learn.microsoft.com/fabric/admin/roles",
-      "quote": "As a Power Platform or a Fabric admin, you have full access to all the Fabric management tasks. ... These roles provide access to the admin experience in Govern and control over organization-wide Fabric settings",
+      "quote": "Power Platform administrator or Fabric administrator ... Enable and disable Fabric features ... control over organization-wide Fabric settings, usage metrics, and admin features, except for licensing.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
+      "n": 71,
       "where": "Open questions",
       "type": "absence",
-      "claim": "Specific audit or activity-log events for OCPM process creation, ingestion and sharing are not documented.",
+      "claim": "OCPM-specific audit or activity events for creation, ingestion and sharing are not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: object-centric process mining audit activity logs creation sharing; OCPM process mining audit logs Microsoft Purview activities. Read OCPM pages and https://learn.microsoft.com/power-platform/admin/activity-logging-auditing/activity-logs-power-automate; no OCPM events stated.",
+      "quote": "Searched: object-centric process mining audit activity logs creation ingestion sharing; Process Mining audit logs; process mining audit sharing activity logging. Read OCPM pages and Power Automate activity logging reference; no OCPM-specific events found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Open questions",
-      "type": "availability",
-      "claim": "Microsoft documentation identifies OCPM semantic-model export as preview.",
+      "n": 72,
+      "where": "Governance controls: first paragraph",
+      "type": "absence",
+      "claim": "Microsoft documents no setting that turns OCPM on or off through an API.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "Update ... PATCH /organizations(organizationid). Writable columns/attributes ... IsProcessMiningEnabled ... Indicates whether Process Mining is enabled in this organization. ... LogicalName | isprocessminingenabled",
+      "severity": "blocker",
+      "fix": "Replace the first sentence after the table with: 'No OCPM-specific on/off setting is documented as of December 2026. The Dataverse Organization reference separately documents the writable Boolean isprocessminingenabled, described as indicating whether Process Mining is enabled in the organization.' Cite https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization#isprocessminingenabled. Keep the distinction between an OCPM-specific switch and broader product enablement; do not claim that no API control exists."
+    },
+    {
+      "n": 73,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, combining per-user Premium licensing and a tenant-wide capacity add-on.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/object-centric-ingest-event-log",
-      "quote": "Learn more in Export OCPM semantic model into Fabric workspace (preview).",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
+      "quote": "The Power Automate Premium license is a per-user license ... The Process Mining add-on is a tenant-wide license that's available for the Power Automate Premium license.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist instruction to review capacity usage has a corresponding governance control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review capacity usage in the Power Platform admin center against the licensed pool. ... Controls: Process mining capacity add-on allocated to an environment; Switch to turn object-centric process mining on or off.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet 'Review capacity usage in the Power Platform admin center against the licensed pool.' The table documents allocation, not the usage-reporting control; retain the supported usage-reporting information in Cost and licensing."
     }
   ],
   "precheck": {
-    "at": "2026-12-14T09:01:01.775Z",
+    "at": "2026-12-14T10:22:01.899Z",
     "summary": {
       "links": 17,
       "unreachable": 0,
-      "uiPaths": 1,
+      "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
       "apiCallsNotOnPage": 1,
@@ -968,21 +946,6 @@
     "controlChecks": [
       {
         "index": 0,
-        "side": "ui",
-        "governs": "Process mining capacity add-on allocated to an environment",
-        "docs": "https://learn.microsoft.com/power-platform/admin/capacity-add-on",
-        "reachable": true,
-        "segments": [
-          "Licensing",
-          "Capacity add-ons",
-          "Summary",
-          "Add-ons",
-          "Manage"
-        ],
-        "missing": []
-      },
-      {
-        "index": 0,
         "side": "api",
         "governs": "Process mining capacity add-on allocated to an environment",
         "docs": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons",
@@ -1016,6 +979,12 @@
       "date": "2026-12-14",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "held",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

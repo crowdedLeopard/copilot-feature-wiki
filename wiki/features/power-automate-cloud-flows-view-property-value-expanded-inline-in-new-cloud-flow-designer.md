@@ -52,7 +52,7 @@ controls:
     note: "No administrator setting is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-25"
+updated: "2026-12-14"
 roadmapModified: "2026-10-22T23:45:28"
 changes:
   - date: "2026-11-17"
@@ -77,19 +77,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-14"
+    note: "Removed the Scope sentence saying Microsoft had not stated whether the classic designer offers the view."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
+  claims: 36
   confirmed: 36
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ab84c5bcbf409f6679f475aa898c1186"
+  contradicted: 0
+  attempts: 0
+  hash: "8957a80a79e004f72d07e8481a9994ec"
 ---
 
 ## What's changing
@@ -132,7 +136,7 @@ The indirect cost is maker time to learn the view. Cost is rated low on that bas
 
 Makers and others who author flows in the new cloud flow designer on the web. The roadmap record lists Worldwide (Standard Multi-Tenant), General Availability and the Web platform, and does not list GCC, GCC High or DoD; the record does not say whether those clouds are excluded.
 
-The roadmap item refers to the new cloud flow designer and gives no prerequisite beyond that. Whether the classic designer offers the view is not stated.
+The roadmap item refers to the new cloud flow designer and gives no prerequisite beyond that.
 
 ## Governance guidance
 
@@ -174,13 +178,4 @@ Microsoft Learn documents no administrator setting or API for this view at the t
 risk: Low. It changes how makers view values they can already open in the designer; the roadmap says the side pane stays the default and makers choose when to switch.
 cost: Low. The only cost the sources show is maker time to learn the view; no licence or meter is stated for this feature, and the roadmap record states none.
 impact: Low. Only makers who author or debug cloud flows in the new designer will notice it, and only if they switch the view on.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope / absence: Whether the classic designer offers the view is not stated. | Found: All new designer features ship to the new designer only. The classic designer receives security and critical bug fixes but no new capabilities. | Fix: Remove 'Whether the classic designer offers the view is not stated.' Microsoft documents that new designer features ship only to the new designer at https://learn.microsoft.com/power-automate/classic-vs-modern-designer; retain the preceding sentence limiting the roadmap item to the new designer. | Source: https://learn.microsoft.com/power-automate/classic-vs-modern-designer
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; summary; What's changing; Why it matters; Governance guidance; rationales / default: The feature is user-opt-in: the side pane remains the default until a maker chooses the inline view. | Found: You can choose which experience you prefer. The current side pane experience remains the default. You can switch to the inline view whenever you want and switch back at any time. | Fix: Keep user-opt-in and the roadmap's side-pane default. Add: 'An older release-plan excerpt says the feature shows information inline by default, unlike the current roadmap record; its URL now redirects to an archived release-plan index.' Cite https://learn.microsoft.com/power-platform/release-plan/2025wave2/power-automate/view-property-value-expanded-inline-new-cloud-designer. The Learn search excerpt read in this check states: 'The feature shows all that information inline by default.'
-- [supported, minor] front matter: targetDate; What's changing / record: The roadmap target is June CY2026. | Found: "targetDate": "June CY2026" | Fix: Keep June CY2026 as the roadmap target. Add: 'The older release-plan search excerpt lists February 2026 for general availability, whereas the current roadmap record gives June CY2026; the release-plan URL now redirects to an archived index.' Cite https://learn.microsoft.com/power-platform/release-plan/2025wave2/power-automate/view-property-value-expanded-inline-new-cloud-designer. Its Learn search excerpt lists 'General availability' as 'Feb 2026'.
 -->

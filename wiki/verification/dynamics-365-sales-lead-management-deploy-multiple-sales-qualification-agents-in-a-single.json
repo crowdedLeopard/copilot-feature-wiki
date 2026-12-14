@@ -3,7 +3,7 @@
   "roadmapId": 578076,
   "title": "Dynamics 365 Sales: run multiple Sales Qualification Agents in one environment",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-14",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,40 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 108,
-    "confirmed": 108,
+    "claims": 118,
+    "confirmed": 118,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: the roadmap facts, admin controls and consumption-based licensing are supported. Minor corrections should explain the change from messages to Copilot Credits, qualify the regional consent prerequisite and complete the route from the dashboard to its lead views.",
+  "summary": "The roadmap facts, administrator opt-in, consumption licensing and control operations are supported. Minor corrections should acknowledge Copilot Credits terminology, qualify the regional data-movement instruction and extend the dashboard path to the lead-category selector. All seven citations flagged as inaccessible by the pre-check were readable in this run.",
   "claims": [
     {
       "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes deploying multiple Sales Qualification Agents in a single Dynamics 365 Sales environment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Dynamics 365 Sales: Lead management - Deploy multiple Sales Qualification Agents in a single environment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Agents can be aligned to distinct product lines, regions or sales teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "deploy agents aligned to distinct product lines, regions, or sales teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -36,40 +58,7 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "front matter: releasePhase; What's changing; Open questions",
-      "type": "record",
-      "claim": "The record lists General Availability and Preview without allocating individual behaviours to a phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant), not GCC, GCC High or DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The record lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is September CY2026.",
@@ -80,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is August CY2026.",
@@ -91,84 +80,106 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products",
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The products are Microsoft Copilot (Microsoft 365) and Dynamics 365 Sales.",
+      "claim": "The record lists both General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Sales\"]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: roadmapModified",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-23T22:46:11.",
+      "claim": "The listed platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-23T22:46:11\"",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "title; summary; What's changing",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap describes deploying several Sales Qualification Agents in a single Dynamics 365 Sales environment.",
+      "claim": "The products are Microsoft Copilot (Microsoft 365) and Dynamics 365 Sales.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Dynamics 365 Sales: Lead management - Deploy multiple Sales Qualification Agents in a single environment",
+      "quote": "\"products\": [\n    \"Microsoft Copilot (Microsoft 365)\",\n    \"Dynamics 365 Sales\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "summary; What's changing",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Agents can be aligned to distinct product lines.",
+      "claim": "The audience is Enabled by admins/makers/marketers for end users.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "deploy agents aligned to distinct product lines, regions, or sales teams",
+      "quote": "Enabled by admins/makers/marketers for end users",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "summary; What's changing",
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "Agents can be aligned to distinct regions.",
+      "claim": "The record does not allocate individual behaviours to General Availability or Preview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "deploy agents aligned to distinct product lines, regions, or sales teams",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "summary; What's changing",
+      "where": "Scope",
       "type": "record",
-      "claim": "Agents can be aligned to distinct sales teams.",
+      "claim": "The record gives no GCC, GCC High or DoD availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "deploy agents aligned to distinct product lines, regions, or sales teams",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing",
+      "where": "Scope",
       "type": "record",
-      "claim": "Each agent has its own ideal customer profile.",
+      "claim": "The roadmap item does not specify a gradual rollout of additional agents.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Each agent operates with its own ideal customer profile, knowledge sources, templates, and consent settings",
+      "quote": "Multi-agent configuration in Sales Qualification Agents enables sales organizations to deploy agents aligned to distinct product lines, regions, or sales teams",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Each agent has its own ideal customer profile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Each agent operates with its own ideal customer profile",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
       "claim": "Each agent has its own knowledge sources.",
@@ -179,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "Each agent has its own templates.",
@@ -190,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "Each agent has its own consent settings.",
@@ -201,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing",
       "type": "record",
-      "claim": "The system checks incoming leads against agent selection criteria.",
+      "claim": "Incoming leads are evaluated against agent selection criteria.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The system evaluates incoming leads against agent selection criteria",
@@ -212,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "The system assigns ownership by configured priority.",
+      "claim": "Lead ownership is assigned by configured priority.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "assigns ownership based on configured priority",
@@ -223,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "What's changing; Why it matters",
       "type": "record",
       "claim": "A fallback agent handles leads matching no specialised criteria.",
@@ -234,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing",
       "type": "record",
-      "claim": "Only one agent engages a lead at a time.",
+      "claim": "Only one agent engages a lead at any time.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Only one agent engages a lead at any time.",
@@ -245,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing",
       "type": "record",
-      "claim": "When interest changes product or segment, the system hands the lead to the appropriate agent with context.",
+      "claim": "The system hands a lead to another agent when its interest shifts product or segment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When a lead's interest shifts to another product or segment, the system hands off with full context to the appropriate agent.",
@@ -256,35 +267,24 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Agents can share company-level knowledge alongside specialised sources.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Agents can leverage common company-level knowledge while maintaining their own specialized sources",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 23,
       "where": "What's changing",
       "type": "record",
-      "claim": "A central dashboard lets supervisors monitor activity across agents.",
+      "claim": "The inter-agent handoff carries the lead's context.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "A centralized dashboard enables supervisors to monitor agent activity, reassign leads, and track the full qualification journey across all agents.",
+      "quote": "the system hands off with full context to the appropriate agent",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing; rationale: impact",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Supervisors can reassign leads through the planned central dashboard.",
+      "claim": "Agents can use common company-level knowledge.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "A centralized dashboard enables supervisors to monitor agent activity, reassign leads, and track the full qualification journey across all agents.",
+      "quote": "Agents can leverage common company-level knowledge",
       "severity": null,
       "fix": null
     },
@@ -292,7 +292,40 @@
       "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "Supervisors can follow the qualification journey across agents.",
+      "claim": "Agents retain specialised knowledge sources alongside shared knowledge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "while maintaining their own specialized sources",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes a central dashboard for monitoring agent activity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A centralized dashboard enables supervisors to monitor agent activity",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap dashboard lets supervisors reassign leads.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A centralized dashboard enables supervisors to monitor agent activity, reassign leads",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; rationale: impact",
+      "type": "record",
+      "claim": "Supervisors can track the qualification journey across agents.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "track the full qualification journey across all agents",
@@ -300,32 +333,21 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The record describes the audience as Enabled by admins/makers/marketers for end users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled by admins/makers/marketers for end users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Sales Qualification Agent is an AI agent that researches leads.",
+      "claim": "The Sales Qualification Agent researches leads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
-      "quote": "Sales Qualification Agent in Dynamics 365 Sales is an AI agent that automates lead qualification. ... Research-only mode: Automates the research aspect of lead qualification.",
+      "quote": "Automates the research aspect of lead qualification.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "Research and engage mode autonomously sends outreach emails.",
+      "claim": "Research and engage mode sends outreach emails autonomously.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
       "quote": "In this mode, the agent autonomously sends outreach emails to leads and engages with them based on their responses.",
@@ -333,18 +355,18 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Research and engage mode sends follow-up emails.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
-      "quote": "Send follow-up emails and clarify questions",
+      "quote": "| Send follow-up emails and clarify questions | ❌ | ✅ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Research and engage mode evaluates lead fit.",
@@ -355,7 +377,18 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The agent can disqualify leads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
+      "quote": "while those that don’t are disqualified",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "What's changing; Scope; rationale: impact",
       "type": "behaviour",
       "claim": "Promising leads are handed over to sellers.",
@@ -366,46 +399,13 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Research and engage mode can disqualify leads.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
-      "quote": "while those that don’t are disqualified",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Learn has no page documenting running several Sales Qualification Agents in one environment at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 Sales multiple Sales Qualification Agents multi-agent routing priority fallback configuration; \"Sales Qualification Agent\" \"multiple\" \"fallback\". Opened overview, setup, selection criteria, assignment rules, import and FAQ excerpts; none documents that configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing",
-      "type": "default",
-      "claim": "Learn says the agent segment priority is always low and one above the default segment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-selection-criteria",
-      "quote": "The priority of the segment created for the agent is always low and one above the default segment.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 35,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Leads overlapping seller work-assignment segments go to sellers instead of the agent.",
+      "claim": "Selection criteria group incoming leads into a segment for assignment to an agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-selection-criteria",
-      "quote": "If there's an overlap, leads are assigned to sellers instead of the agent.",
+      "quote": "The selection criteria helps you to group the incoming leads into a segment and assign them to the agent based on the defined conditions.",
       "severity": null,
       "fix": null
     },
@@ -413,7 +413,40 @@
       "n": 36,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The import page refers to agent profiles.",
+      "claim": "The agent segment's priority is always low and one above the default segment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-selection-criteria",
+      "quote": "The priority of the segment created for the agent is always low and one above the default segment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Overlapping seller work-assignment segments cause leads to be assigned to sellers instead of the agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-selection-criteria",
+      "quote": "ensure that the segment you're creating for the agent doesn't overlap with the segments used for work assignment to sellers. If there's an overlap, leads are assigned to sellers instead of the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "A newly created lead must not be owned by the app user used to create the agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-selection-criteria",
+      "quote": "When new leads are created, ensure that the lead owner is not the app user used to create the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The import documentation describes agent profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/import-export-agent-solutions",
       "quote": "When you create the agent, a corresponding agent profile is automatically created.",
@@ -421,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The import page advises one solution per agent profile.",
+      "claim": "The import documentation recommends one solution per agent profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/import-export-agent-solutions",
       "quote": "Create one solution per agent profile to ensure each profile can be packaged and deployed independently.",
@@ -432,21 +465,54 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "What's changing; Governance controls: final paragraph",
+      "n": 41,
+      "where": "What's changing; Governance controls",
       "type": "absence",
-      "claim": "Learn's selection, assignment and import pages do not document priority or fallback routing between several agents.",
+      "claim": "The cited selection, assignment and import pages do not document routing between multiple qualification agents.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Dynamics 365 Sales multiple Sales Qualification Agents multi-agent routing priority fallback configuration; \"Sales Qualification Agent\" \"multiple\" \"fallback\". Opened selection criteria, assignment rules and import-export-agent-solutions; no between-agent routing control found.",
+      "quote": "Searched: \"Sales Qualification Agent\" \"fallback\" \"priority\" multiple; opened sales-qualification-agent-selection-criteria, configure-sqa-assignment-rules and import-export-agent-solutions. These document segments, seller handoff and migration, not routing between qualification agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "n": 42,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn has no located page documenting running several Sales Qualification Agents in one environment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Sales Qualification\" \"multiple agents\" routing fallback pricing license; \"Sales Qualification Agent\" \"fallback\" \"priority\" multiple. Opened overview, setup, selection, assignment and import documentation; no multi-profile qualification deployment instructions found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No setting for inter-agent priority or fallback-agent selection was found in Learn.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Sales Qualification Agent\" \"fallback\" \"priority\" multiple. Opened selection criteria, assignment rules, setup and SalesAgentProfile reference; no documented inter-agent priority or fallback control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that existing single-agent setups change automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Sales Qualification\" \"multiple agents\" routing fallback pricing license. Read the supplied roadmap and opened setup, overview and import documentation; found no automatic conversion or change to existing single-agent setups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "The capability is admin-opt-in: an administrator must create, configure and start the agent before sellers can use it.",
+      "claim": "The capability is administrator opt-in because an administrator must configure an agent before sellers can use it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
       "quote": "As an admin, you need to set up the Sales Qualification Agent before your sellers can use it for lead research, target customer profile assessment, and initial email outreach.",
@@ -454,21 +520,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source says the multi-agent feature automatically changes existing single-agent setups.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sales Qualification Agent\" \"existing\" \"automatically\" multi-agent rollout. Read roadmap record, overview, setup, import and FAQ search results; none says existing single-agent setups change automatically.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "licensing.notes; Why it matters; Cost and licensing: Licence",
+      "n": 46,
+      "where": "summary; Why it matters; Cost and licensing: Licence",
       "type": "cost",
-      "claim": "The agent draws on capacity assigned to the tenant to process leads and generate insights.",
+      "claim": "The agent uses capacity assigned to the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
       "quote": "The Sales Qualification Agent uses the capacity assigned to your tenant to process leads and generate insights.",
@@ -476,29 +531,7 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Prepaid capacity is available for the agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
-      "quote": "You can set up either prepaid capacity or pay-as-you-go capacity for the agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Pay-as-you-go capacity is available for the agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
-      "quote": "You can set up either prepaid capacity or pay-as-you-go capacity for the agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 47,
       "where": "front matter: licensing.model",
       "type": "licensing",
       "claim": "The licensing model is consumption.",
@@ -509,65 +542,54 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Direct cost is variable because agent use is metered.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-      "quote": "The pay-as-you-go model charges for the actual number of messages consumed by agents during the month.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "licensing.notes; Cost and licensing: Licence",
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "The setup page lists a Copilot Studio license as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "You have a Copilot Studio license. Learn more in Copilot Studio licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "licensing.notes; Cost and licensing: Not yet published; Open questions",
-      "type": "absence",
-      "claim": "A license specific to multiple Sales Qualification Agents is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 Sales multiple Sales Qualification Agents licensing rate additional agents. Opened setup, Sales consumption billing and Copilot Studio billing-licensing; no license specific to additional qualification agents found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "licensing.notes; Cost and licensing: Not yet published; rationale: cost",
-      "type": "absence",
-      "claim": "A message rate specific to multiple Sales Qualification Agents is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 Sales multiple Sales Qualification Agents licensing rate additional agents. Read Sales consumption billing, Copilot Studio billing-licensing and Sales MCP rate search excerpt; none publishes a rate for running multiple qualification agents in one environment.",
+      "quote": "You have a Copilot Studio license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "summary; Cost and licensing: Meter; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The Sales billing page calls Microsoft Copilot Studio messages the billing unit.",
+      "claim": "Prepaid capacity and pay-as-you-go capacity are available for the agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-      "quote": "These capabilities use Microsoft Copilot Studio messages for AI interactions and tasks, like retrieving information and responding to prompts. Messages are the billing units that measure usage.",
-      "severity": "minor",
-      "fix": "After the Meter paragraph add: \"The Sales billing page still uses messages terminology; Copilot Studio licensing says the common currency changed from messages to Copilot Credits on September 1, 2025, with no change in the quantity per prepaid pack or pay-as-you-go rate.\" Add https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing to sources. Keep the attribution to the Sales billing page."
+      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
+      "quote": "You can set up either prepaid capacity or pay-as-you-go capacity for the agent.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 50,
-      "where": "Cost and licensing: Meter",
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "No separate rate specific to running multiple Sales Qualification Agents was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Sales Qualification Agent\" \"multiple\" \"pricing\"; \"Sales Qualification Agent\" \"multiple\" \"license\" \"rate\". Opened Sales consumption billing, agent overview, setup and Copilot Studio billing-licensing; no rate specific to multiple qualification profiles found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "No separate license specific to additional Sales Qualification Agents was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Sales Qualification Agent\" \"multiple\" \"license\" \"rate\"; \"Sales Qualification\" \"multiple agents\" routing fallback pricing license. Opened setup, overview, Sales billing and Copilot Studio billing-licensing; no separate multi-profile license found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "Selected Copilot and agent capabilities in Dynamics 365 Sales charge per use.",
+      "claim": "Variable cost correctly describes the documented consumption meter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "Selected Copilot and agent capabilities in Dynamics 365 Sales use consumption-based billing, charging per use.",
@@ -575,21 +597,54 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 53,
       "where": "Cost and licensing: Meter",
-      "type": "licensing",
-      "claim": "The Sales billing page describes prepaid capacity as Copilot Studio message pack subscriptions.",
+      "type": "cost",
+      "claim": "Selected Sales Copilot and agent capabilities charge per use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-      "quote": "The prepaid capacity model uses Copilot Studio message pack subscriptions, which are a licensing option for Microsoft Copilot Studio that you purchase in advance.",
+      "quote": "Selected Copilot and agent capabilities in Dynamics 365 Sales use consumption-based billing, charging per use.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 54,
+      "where": "summary; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "The Sales billing page describes Microsoft Copilot Studio messages as the billing unit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
+      "quote": "These capabilities use Microsoft Copilot Studio messages for AI interactions and tasks, like retrieving information and responding to prompts. Messages are the billing units that measure usage.",
+      "severity": "minor",
+      "fix": "After the Meter paragraph add: \"The Sales billing page uses messages terminology; Copilot Studio licensing says the common currency changed from messages to Copilot Credits on September 1, 2025, without changing the quantity per prepaid pack or the pay-as-you-go rate.\" Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing, which states that change. Retain the attribution to the Sales billing page."
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "The Sales billing page describes prepaid capacity as Copilot Studio message packs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
+      "quote": "The prepaid capacity model uses Copilot Studio message pack subscriptions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Both billing models require linking the Dynamics 365 Sales environment to a Power Platform environment.",
+      "claim": "Pay-as-you-go charges for actual consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
+      "quote": "The pay-as-you-go model charges for the actual number of messages consumed by agents during the month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Both billing models require linking the Sales environment to a Power Platform environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "Both models require that you link your Dynamics 365 Sales environment to a Power Platform environment.",
@@ -597,21 +652,21 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 58,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Prepaid capacity is consumed first.",
+      "claim": "Prepaid capacity is consumed first when both models are used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-      "quote": "Prepaid capacity is consumed first.",
+      "quote": "Both billing models can be used on the Dynamics 365 Sales environment. Prepaid capacity is consumed first.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risk assessment: Change & support; Why it matters",
+      "n": 59,
+      "where": "Risk assessment: Change & support",
       "type": "cost",
-      "claim": "Capacity is shared with Dynamics 365 Sales environments and other Microsoft services on the tenant.",
+      "claim": "Capacity is shared with Sales environments and other Microsoft services on the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "Message capacity on the Power Platform environment is consumed by Dynamics 365 Sales environments and other Microsoft services on the tenant.",
@@ -619,10 +674,21 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 60,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Sales billing page directs readers to the Power Platform Licensing Guide for rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
+      "quote": "Learn more about billing and rates in Power Platform Licensing Guide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "Cost and licensing: Limits",
       "type": "cost",
-      "claim": "The billing page says a depleted quota makes the AI capability unavailable until more capacity is added.",
+      "claim": "The Sales billing page says depleted quota makes the AI capability unavailable until capacity is added.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
       "quote": "When the quota is depleted, the AI capability is unavailable until more capacity is added.",
@@ -630,7 +696,7 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 62,
       "where": "Cost and licensing: Limits",
       "type": "behaviour",
       "claim": "Users receive in-app notifications when quota is low.",
@@ -641,7 +707,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 63,
       "where": "Cost and licensing: Limits",
       "type": "behaviour",
       "claim": "Users receive in-app notifications when quota is depleted.",
@@ -652,197 +718,87 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Cost and licensing: Limits",
-      "type": "admin-path",
-      "claim": "The billing page directs pay-as-you-go users to Microsoft Cost Management in the Azure portal to view usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-      "quote": "For pay-as-you-go, use Microsoft Cost Management in the Azure portal to view detailed usage and adjust spending limits (budgets) to free up more capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
+      "n": 64,
       "where": "Cost and licensing: Limits",
       "type": "cost",
-      "claim": "The billing page directs pay-as-you-go users to adjust spending limits (budgets).",
+      "claim": "The billing page directs pay-as-you-go users to Microsoft Cost Management in Azure for usage details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
-      "quote": "For pay-as-you-go, use Microsoft Cost Management in the Azure portal to view detailed usage and adjust spending limits (budgets) to free up more capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Research and engage mode needs a shared mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-requirements-for-sqa-agent",
-      "quote": "Create a shared mailbox | Research and engage | The agent mailbox that you use to send emails and follow-ups in compliance with your org’s policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Cost and licensing: Indirect costs; Scope",
-      "type": "behaviour",
-      "claim": "Research and engage mode needs server-side synchronization with Exchange.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-requirements-for-sqa-agent",
-      "quote": "Configuring server-side synchronization | Research and engage | Connect Dynamics 365 Sales and Exchange to sync emails, contacts, tasks, and calendar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Agent setup includes profile and company information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "Configure general information for agent such as profile, company info, and products.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Agent setup includes email instructions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "Configure email instructions, define custom outreach scenario, and specify custom email field for the agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Agent setup includes handoff criteria.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "Configure handoff criteria for the agent to identify leads that are a good fit for further engagement.",
+      "quote": "For pay-as-you-go, use Microsoft Cost Management in the Azure portal to view detailed usage",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "Cost and licensing: Indirect costs; Governance controls: final paragraph",
-      "type": "behaviour",
-      "claim": "Assignment rules hand qualified leads to sellers or teams.",
+      "where": "Cost and licensing: Limits",
+      "type": "cost",
+      "claim": "The Sales billing page describes adjusting spending limits as budgets.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sqa-assignment-rules",
-      "quote": "Once the leads are qualified based on the handover criteria, the agent hands them over to sellers or teams based on your selection.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
+      "quote": "adjust spending limits (budgets) to free up more capacity",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "Scope",
+      "where": "Cost and licensing: Indirect costs",
       "type": "behaviour",
-      "claim": "The setup page requires the modern UI for the Sales Hub app.",
+      "claim": "Research and engage mode requires a shared mailbox.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "You turned on the modern UI for the Sales Hub app.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-requirements-for-sqa-agent",
+      "quote": "| Create a shared mailbox | Research and engage | The agent mailbox that you use to send emails and follow-ups in compliance with your org’s policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "The setup page requires data policies allowing its listed connectors.",
+      "where": "Cost and licensing: Indirect costs; Scope",
+      "type": "behaviour",
+      "claim": "Research and engage requires server-side synchronization between Sales and Exchange.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "You modified Data policies to allow the following connectors:",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-requirements-for-sqa-agent",
+      "quote": "| Configuring server-side synchronization | Research and engage | Connect Dynamics 365 Sales and Exchange to sync emails, contacts, tasks, and calendar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The SharePoint or OneDrive knowledge-source connector is required when the agent uses those internal documents for enrichment.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The agent setup requires an Azure application.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "Knowledge source with SharePoint or OneDrive | Required only if the agent is configured to use internal documents on SharePoint or OneDrive for enrichment.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-requirements-for-sqa-agent",
+      "quote": "You need an Azure AD application to securely authenticate the agent’s Dataverse Application User, so it can act independently through app-based access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "Scope",
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Agent setup requires enabling in-app notifications.",
+      "claim": "The agent setup requires creating a Dataverse application user.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "You enabled in-app notifications to notify sellers and supervisors about lead handovers.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-requirements-for-sqa-agent",
+      "quote": "Create a Dataverse app user so the agent can act independently",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "Scope; Governance guidance: Before rollout",
+      "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "The common Sales-agent prerequisites require the Power Platform administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/prerequisites-for-all-agents",
-      "quote": "Ensure that you have the Power Platform administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Scope; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "The setup page requires admin permissions in Dynamics 365 Sales.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "You have admin permissions in Dynamics 365 Sales.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Creating the Dataverse app user requires System Administrator for the Dynamics 365 organization.",
+      "claim": "The application user is assigned the AISalesPerson role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-requirements-for-sqa-agent",
-      "quote": "Ensure that you have the System Administrator role for your Dynamics 365 organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The setup includes creating an Azure application.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "Create an app in Azure",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "The agent's Dataverse app user is assigned AISalesPerson.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
       "quote": "Create an app user in Dataverse and assign AISalesPerson role",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
+      "n": 71,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The app user allows the agent to act independently, including sending emails and owning records.",
+      "claim": "The application user enables independent actions such as sending email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-requirements-for-sqa-agent",
       "quote": "Create a Dataverse app user so the agent can act independently, like send emails, own records, and more.",
@@ -850,21 +806,98 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 72,
       "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "New leads should not be owned by the app user used to create the agent.",
+      "type": "behaviour",
+      "claim": "The application user enables the agent to own records.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-selection-criteria",
-      "quote": "When new leads are created, ensure that the lead owner is not the app user used to create the agent.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-requirements-for-sqa-agent",
+      "quote": "Create a Dataverse app user so the agent can act independently, like send emails, own records, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Creating the Dataverse app user requires the organization's System Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-requirements-for-sqa-agent",
+      "quote": "Ensure that you have the System Administrator role for your Dynamics 365 organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The common prerequisites require the Power Platform administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/prerequisites-for-all-agents",
+      "quote": "Ensure that you have the Power Platform administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The qualification-agent setup requires admin permissions in Dynamics 365 Sales.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
+      "quote": "You have admin permissions in Dynamics 365 Sales.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The setup prerequisites require the modern Sales Hub UI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
+      "quote": "You turned on the modern UI for the Sales Hub app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "The setup prerequisites require data policies allowing the listed connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
+      "quote": "You modified Data policies to allow the following connectors:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The SharePoint or OneDrive knowledge connector is required when the agent uses internal documents there for enrichment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
+      "quote": "| Knowledge source with SharePoint or OneDrive | Required only if the agent is configured to use internal documents on SharePoint or OneDrive for enrichment. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The setup prerequisites include enabling in-app notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
+      "quote": "You enabled in-app notifications to notify sellers and supervisors about lead handovers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Common Sales-agent prerequisites are a one-time setup.",
+      "claim": "The common Sales-agent prerequisites are a one-time setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/prerequisites-for-all-agents",
       "quote": "This is a one-time setup. The Create option on the AI agents page is disabled until all the common prerequisites are marked as Done.",
@@ -872,43 +905,65 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 81,
       "where": "Risk assessment: Data exposure",
       "type": "admin-path",
-      "claim": "The common prerequisites include accepting data movement under Generative AI features > Move data across regions in the Power Platform admin center.",
+      "claim": "The common prerequisites instruct administrators to accept data movement under Generative AI features > Move data across regions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/prerequisites-for-all-agents",
       "quote": "Move data across regions: Select Accept terms to open the Power Platform admin center and allow data movement under Generative AI features > Move data across regions.",
       "severity": "minor",
-      "fix": "Add to this bullet: \"The linked regional guidance says the Move data across regions checkbox is not displayed for environments in U.S. or government cloud regions.\" Cite https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot in sources. This qualifies the common-prerequisites page's unqualified instruction without claiming the multi-agent feature is available in government clouds."
+      "fix": "Add to the bullet: \"The linked regional guidance says the Move data across regions checkbox is not displayed for environments in U.S. or government cloud regions.\" Cite https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot, which states that exception. This qualifies the common-prerequisites instruction without asserting government-cloud availability for this feature."
     },
     {
-      "n": 79,
+      "n": 82,
       "where": "controls[0].ui; Governance controls: row 1",
       "type": "admin-path",
-      "claim": "The AI Agents control is at Power Platform admin center > Copilot > Settings > Dynamics 365 Sales > AI Agents > environment or environment group > Edit setting > On.",
+      "claim": "The AI Agents switch is at Power Platform admin center > Copilot > Settings > Dynamics 365 Sales > AI Agents > environment or environment group > Edit setting > On.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
-      "quote": "In the Copilot pane, select Settings. On the Settings page, under Dynamics 365 Sales, select one of the following AI capabilities ... AI Agents ... Select an environment or environment group ... Edit setting. Select On to turn on the AI capability.",
+      "quote": "In the Copilot pane, select Settings. ... under Dynamics 365 Sales ... AI Agents ... Select an environment or environment group in the corresponding tab and select Edit setting. ... Select On to turn on the AI capability.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[0].note; Governance controls: row 1 and explanatory paragraph",
+      "n": 83,
+      "where": "controls[0].api; Governance controls: row 1",
+      "type": "absence",
+      "claim": "No documented automation equivalent for the environment-level Sales AI Agents switch was located.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Dynamics 365 Sales\" \"AI Agents\" \"Set-TenantSettings\" \"pac admin\" \"API\"; \"Dynamics 365 Sales\" \"AI agents\" \"Power Platform API\" settings. Read Copilot hub and pac admin excerpts; no deciding Sales AI Agents property or operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "The Sales AI capabilities switch is documented for a tenant administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
+      "quote": "As a tenant administrator, you can turn on or off AI capabilities such as Copilot and AI agents in Dynamics 365 Sales",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[0].scope; controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "A tenant administrator can turn out-of-the-box Sales AI agents on or off per environment or environment group.",
+      "claim": "The switch can be applied by environment or environment group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
-      "quote": "As a tenant administrator, you can turn on or off AI capabilities such as Copilot and AI agents in Dynamics 365 Sales, across environments, and environment groups.",
+      "quote": "Select an environment or environment group in the corresponding tab and select Edit setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
+      "n": 86,
       "where": "Governance guidance: Before rollout",
       "type": "default",
-      "claim": "Sales AI capabilities are on by default in all environments.",
+      "claim": "The broad Sales AI capabilities switch is on by default in all environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
       "quote": "By default, the AI capabilities are turned on in all environments.",
@@ -916,32 +971,54 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "controls[0].api; Governance controls: row 1",
-      "type": "absence",
-      "claim": "No API for the environment-level Sales AI Agents switch is documented.",
+      "n": 87,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off the broad AI capability turns its features off in Dynamics 365 Sales.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Platform Dynamics 365 Sales AI Agents enable disable setting API PowerShell; \"Dynamics 365 Sales\" \"AI Agents\" \"API\" enable settings. Opened copilot-hub and prerequisites; API results concern individual agents or other products, not this environment switch.",
+      "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
+      "quote": "If you turn off the capability, the features are turned off automatically in Dynamics 365 Sales.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
+      "n": 88,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "AI Agents covers out-of-the-box agents including Sales Qualification Agent and Sales Close Agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
+      "quote": "AI Agents: Lets you turn on out-of-the-box Sales AI agents such as Sales Qualification Agent and Sales Close Agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "controls[0].note",
+      "type": "absence",
+      "claim": "The Copilot hub page does not specifically discuss multi-agent configuration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Sales Qualification\" \"multiple agents\" routing fallback pricing license. Read the complete Copilot hub page, including its Sales AI Agents setting; it covers out-of-the-box agents generally without describing multiple qualification profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
       "where": "controls[1].ui; Governance controls: row 2",
       "type": "admin-path",
       "claim": "Stop agent is reached through Sales Hub > Change area > App Settings > General settings > Dynamics 365 AI hub > Agent manager > Create and manage agent > agent > Stop agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent",
-      "quote": "Go to the agent settings page. On the agent settings page, select Stop agent.",
+      "quote": "Go to the agent settings page. ... On the agent settings page, select Stop agent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
+      "n": 91,
       "where": "controls[1].api; Governance controls: row 2",
       "type": "command",
-      "claim": "PATCH /msdyn_salesagentprofiles(<msdyn_salesagentprofileid>) sets the profile's state and status to Off.",
+      "claim": "PATCH /msdyn_salesagentprofiles(<msdyn_salesagentprofileid>) updates the agent's statecode and statuscode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentprofile",
       "quote": "SetState ... PATCH /msdyn_salesagentprofiles(msdyn_salesagentprofileid) ... Update the statecode and statuscode properties.",
@@ -949,32 +1026,32 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 92,
       "where": "controls[1].note; Governance controls: row 2",
       "type": "command",
-      "claim": "The request body uses statecode 0 for Inactive.",
+      "claim": "The request body's statecode value 0 denotes Inactive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentprofile",
-      "quote": "statecode Choices/Options ... 0 | Label: Inactive DefaultStatus: 1 InvariantName: Inactive",
+      "quote": "| 0 | Label: InactiveDefaultStatus: 1InvariantName: Inactive |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 93,
       "where": "controls[1].note; Governance controls: row 2",
       "type": "command",
-      "claim": "The request body uses statuscode 3 for Off, associated with state 0.",
+      "claim": "The request body's statuscode value 3 denotes Off and belongs to state 0.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentprofile",
-      "quote": "statuscode Choices/Options ... 3 | Label: Off State:0 TransitionData: None",
+      "quote": "| 3 | Label: OffState:0TransitionData: None |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
-      "where": "controls[1].note; Governance controls: row 2 and explanatory paragraph",
+      "n": 94,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Stopping an agent retains its configuration.",
+      "claim": "Stopping retains the agent and its configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent",
       "quote": "Stopping the agent doesn’t delete it and retains the configuration settings.",
@@ -982,10 +1059,10 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 95,
       "where": "controls[1].governs; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Stopping prevents processing new leads.",
+      "claim": "Stopping the agent prevents processing new leads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent",
       "quote": "However, new leads and leads that are in process will not be processed.",
@@ -993,10 +1070,10 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 96,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The manage page says leads in process will not be processed after Stop agent.",
+      "claim": "The manage page says stopping also prevents processing leads already in process.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent",
       "quote": "However, new leads and leads that are in process will not be processed.",
@@ -1004,10 +1081,10 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 97,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "In conflict with the manage page, the setup page says leads in orchestration continue to seller handover or supervisor review after stopping.",
+      "claim": "The setup page conflicts by saying leads already in orchestration continue until seller handover or supervisor review.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
       "quote": "Existing leads which are already in pipeline (orchestration), will continue until the lead is either handed over to a seller or added to the supervisor dashboard for next steps.",
@@ -1015,10 +1092,10 @@
       "fix": null
     },
     {
-      "n": 91,
+      "n": 98,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Previously processed leads remain available after stopping.",
+      "claim": "Previously processed leads remain available after the agent is stopped.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent",
       "quote": "Leads that are already processed will continue to be available in the application.",
@@ -1026,7 +1103,7 @@
       "fix": null
     },
     {
-      "n": 92,
+      "n": 99,
       "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Learn says a configured and started agent cannot be deleted without contacting Microsoft Support.",
@@ -1037,10 +1114,10 @@
       "fix": null
     },
     {
-      "n": 93,
+      "n": 100,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Updated agent settings apply to new leads.",
+      "claim": "Agent edits apply to new leads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent",
       "quote": "The updated agent is active, and new leads are processed based on the updated settings.",
@@ -1048,18 +1125,18 @@
       "fix": null
     },
     {
-      "n": 94,
+      "n": 101,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Leads already processed under previous settings are not reprocessed following an edit.",
+      "claim": "Previously processed leads are not reprocessed after agent configuration changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent",
-      "quote": "However, leads that are already processed based on the previous agent configurations will not be reprocessed.",
+      "quote": "leads that are already processed based on the previous agent configurations will not be reprocessed",
       "severity": null,
       "fix": null
     },
     {
-      "n": 95,
+      "n": 102,
       "where": "controls[2].ui; Governance controls: row 3",
       "type": "admin-path",
       "claim": "The supervisor dashboard is reached through Sales Hub > App settings > General settings > Dynamics 365 AI hub > AI optimization hub > See insights > Sales Qualification Agent.",
@@ -1067,126 +1144,49 @@
       "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
       "quote": "In the AI optimization hub card, select See insights. ... Select Sales Qualification Agent from the list of agents. ... To view the list of leads handled by the agent, select the View leads category drop-down",
       "severity": "minor",
-      "fix": "For the row's lead-view control, extend controls[2].ui.path to 'App settings > General settings > Dynamics 365 AI hub > AI optimization hub > See insights > Sales Qualification Agent > View leads category > lead category' and mirror it in the rendered table. The cited page offers 'Leads disqualified by AI agent', 'Leads being processed by AI agent' and 'Leads handed over by AI agent' as the category choices."
-    },
-    {
-      "n": 96,
-      "where": "controls[2].governs; Scope; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Supervisors can monitor the agent's performance and the leads it handles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
-      "quote": "As a supervisor or administrator, you can monitor the performance of the Sales Qualification Agent and the leads it handles to verify its effectiveness.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 97,
-      "where": "controls[2].note; Governance controls: row 3",
-      "type": "absence",
-      "claim": "The cited monitoring page does not describe a cross-agent Sales Qualification Agent dashboard.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Sales Qualification Agent supervisor dashboard insights API leads handled disqualified handed over; \"Sales Qualification Agent\" \"dashboard\" \"API\". Opened monitor-leads-by-sales-qualification-agent; it documents the Sales Qualification Agent dashboard, not a cross-profile view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 98,
-      "where": "controls[2].api; Governance controls: row 3",
-      "type": "absence",
-      "claim": "No API for this supervisor dashboard is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Sales Qualification Agent supervisor dashboard insights API leads handled disqualified handed over; \"Sales Qualification Agent\" \"dashboard\" \"API\". Read monitoring, usage and Sales MCP tools results; MCP tools retrieve individual research or engagement, not the supervisor dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
-      "where": "Governance controls: explanatory paragraph for rows 2 and 3",
-      "type": "default",
-      "claim": "Supervisor views are available to sellers unless EnableRoleBasedSystemViews is true.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
-      "quote": "Though these views are meant for supervisors, they are also available to sellers unless your admin has set the EnableRoleBasedSystemViews setting to true.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 100,
-      "where": "Governance controls: explanatory paragraph for rows 2 and 3",
-      "type": "applicability",
-      "claim": "Sellers see only leads accessible under their security roles and permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
-      "quote": "However, sellers can only view leads that they have access to, based on their security roles and permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 101,
-      "where": "Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Agent creation starts in Agent manager in the Dynamics 365 AI hub.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/open-sales-qualification-agent-settings",
-      "quote": "Go to General settings > Dynamics 365 AI hub. ... In the Agent manager section, select Create and manage agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 102,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The setup page recommends testing on a smaller scale before production.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-      "quote": "We recommend that you test the agent's functionality on a smaller scale before testing it for your production scenario.",
-      "severity": null,
-      "fix": null
+      "fix": "Extend controls[2].ui.path to \"App settings > General settings > Dynamics 365 AI hub > AI optimization hub > See insights > Sales Qualification Agent > View leads category > lead category\" and mirror it in the rendered table. The cited page's choices are \"Leads disqualified by AI agent\", \"Leads being processed by AI agent\" and \"Leads handed over by AI agent\". The existing path reaches the dashboard but stops before its lead-view selector."
     },
     {
       "n": 103,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The roadmap does not say whether additional agents roll out gradually.",
+      "where": "controls[2].api; Governance controls: row 3",
+      "type": "absence",
+      "claim": "No automation equivalent for the supervisor dashboard's lead-category view was located.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled by admins/makers/marketers for end users",
+      "source": null,
+      "quote": "Searched: \"Sales Qualification Agent\" \"dashboard\" \"API\"; \"Sales Qualification Agent\" \"monitor\" \"Dataverse\" \"API\". Read monitoring, MCP tool and architecture excerpts and Sales agent run reference; run retrieval is documented, but no equivalent dashboard category operation was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 104,
-      "where": "Cost and licensing: Indirect costs; Governance controls: final paragraph",
+      "where": "controls[2].governs; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Selection criteria group incoming leads into a segment and assign them to the agent.",
+      "claim": "The supervisor dashboard exposes leads disqualified by the agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-selection-criteria",
-      "quote": "The selection criteria helps you to group the incoming leads into a segment and assign them to the agent based on the defined conditions.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
+      "quote": "Leads disqualified by AI agent: Opens the Leads disqualified by AI agent view that lists leads that were disqualified by the agent during the selected time period.",
       "severity": null,
       "fix": null
     },
     {
       "n": 105,
-      "where": "Governance controls: row 1 explanatory paragraph",
+      "where": "controls[2].governs; Governance controls",
       "type": "behaviour",
-      "claim": "Turning an AI capability off in the Power Platform admin center turns the features off in Dynamics 365 Sales.",
+      "claim": "The dashboard exposes leads currently being processed by the agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
-      "quote": "If you turn off the capability, the features are turned off automatically in Dynamics 365 Sales.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
+      "quote": "Leads being processed by AI agent: Opens the Leads being processed by AI agent view that lists all leads that the agent is currently processing.",
       "severity": null,
       "fix": null
     },
     {
       "n": 106,
-      "where": "controls[0].note; Governance controls: row 1",
-      "type": "absence",
-      "claim": "The cited AI Agents switch page does not mention multi-agent specifically.",
+      "where": "controls[2].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "The dashboard exposes leads handed over to sellers by the agent.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 Sales multiple Sales Qualification Agents multi-agent routing priority fallback configuration. Read copilot-hub, including Turn on or off AI capabilities in Dynamics 365 Sales; it names out-of-the-box Sales agents, not multi-agent configuration.",
+      "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
+      "quote": "Leads handed over by AI agent: Opens the Leads handed over by AI agent view that lists all leads that were handed over to sellers for followup and qualification during the selected time period.",
       "severity": null,
       "fix": null
     },
@@ -1194,7 +1194,7 @@
       "n": 107,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Supervisors can reassign disqualified leads worth pursuing.",
+      "claim": "A supervisor can reassign a disqualified lead to a seller for follow-up.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
       "quote": "If you think the lead is worth pursuing, select Reassign to assign the lead to a seller for follow-up and qualification.",
@@ -1203,23 +1203,133 @@
     },
     {
       "n": 108,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The supervisor lead views are also available to sellers by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
+      "quote": "Though these views are meant for supervisors, they are also available to sellers unless your admin has set the EnableRoleBasedSystemViews setting to true.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "EnableRoleBasedSystemViews set to true qualifies seller access to the supervisor views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
+      "quote": "they are also available to sellers unless your admin has set the EnableRoleBasedSystemViews setting to true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 110,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Sellers can see only leads permitted by their security roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
+      "quote": "sellers can only view leads that they have access to, based on their security roles and permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 111,
+      "where": "controls[2].note",
+      "type": "absence",
+      "claim": "The monitoring page does not describe a cross-agent qualification journey view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Sales Qualification Agent\" \"dashboard\" \"API\"; \"Sales Qualification\" \"multiple agents\" routing fallback pricing license. Read monitor-leads-by-sales-qualification-agent in full; it selects an agent type and lead categories, not multiple qualification profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 112,
       "where": "Governance guidance: At rollout",
-      "type": "default",
-      "claim": "Research is selected by default during creation and Engage can be added.",
+      "type": "behaviour",
+      "claim": "Agent creation starts with Research and optionally adds Engage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/open-sales-qualification-agent-settings",
       "quote": "Research is selected by default and is non-editable. You can add engage capabilities to the agent by selecting Engage.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 113,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends testing the agent on a small scale before production testing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
+      "quote": "We recommend that you test the agent's functionality on a smaller scale before testing it for your production scenario.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 114,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Agent configuration includes its profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
+      "quote": "Configure general information for agent such as profile, company info, and products.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 115,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Agent configuration includes handoff criteria.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
+      "quote": "Configure handoff criteria for the agent to identify leads that are a good fit for further engagement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 116,
+      "where": "Cost and licensing: Indirect costs; Governance controls",
+      "type": "behaviour",
+      "claim": "Assignment rules determine which sellers or teams receive processed leads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sqa-assignment-rules",
+      "quote": "Once the leads are qualified based on the handover criteria, the agent hands them over to sellers or teams based on your selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 117,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Agent configuration includes email instructions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
+      "quote": "Configure email instructions, define custom outreach scenario, and specify custom email field for the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 118,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The setup procedure has the administrator start the agent after configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
+      "quote": "After you are satisfied with the configuration, start the agent.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T10:11:00.853Z",
+    "at": "2026-12-14T10:22:04.999Z",
     "summary": {
       "links": 14,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -1232,13 +1342,13 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/configure-sales-qualification-agent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/configure-requirements-for-sqa-agent",
@@ -1252,13 +1362,13 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/configure-sqa-assignment-rules",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/prerequisites-for-all-agents",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/open-sales-qualification-agent-settings",
@@ -1272,8 +1382,8 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing",
@@ -1282,8 +1392,8 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/import-export-agent-solutions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub",
@@ -1292,8 +1402,8 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentprofile",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1342,7 +1452,7 @@
         "side": "api",
         "governs": "Stopping an agent so it no longer processes new leads",
         "docs": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_salesagentprofile",
-        "reachable": true,
+        "reachable": false,
         "token": "PATCH /msdyn_salesagentprofiles(<msdyn_salesagentprofileid>)",
         "found": false
       },
@@ -1351,7 +1461,7 @@
         "side": "ui",
         "governs": "Supervisor view of leads handled, disqualified and handed over by the agent",
         "docs": "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "App settings",
           "General settings",
@@ -1360,7 +1470,14 @@
           "See insights",
           "Sales Qualification Agent"
         ],
-        "missing": []
+        "missing": [
+          "App settings",
+          "General settings",
+          "Dynamics 365 AI hub",
+          "AI optimization hub",
+          "See insights",
+          "Sales Qualification Agent"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -1380,6 +1497,12 @@
     },
     {
       "date": "2026-11-19",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

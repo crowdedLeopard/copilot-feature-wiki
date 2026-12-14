@@ -110,15 +110,17 @@ changes:
     note: "Corrected: qualified the Privileged Role Administrator requirement to delegated access, limited the Copilot Visibility advice to partner connectors, removed checklist steps without a control row, and replaced the AI Reader source."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-26"
+  status: "verified-with-gaps"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,4 +214,10 @@ A licence, price or meter specific to the index browser, schema and error views 
 risk: Low. The views are for administrators who already manage connectors; they show item permissions and group memberships to role holders, and no source says they change what users see in Copilot.
 cost: Low. Copilot connectors need Microsoft 365 licences in the tenant; no licence or charge specific to these views is published, so the known cost is admin troubleshooting time.
 impact: Low. Only administrators who manage Copilot connectors, and the developers they work with, will notice.
+-->
+
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / cost: The prerequisites page states that synced connector indexing incurs no extra cost for tenants with Microsoft 365 licenses. | Found: Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses. | Fix: After this sentence, add: "Microsoft's Copilot Search FAQ gives different general guidance: connectors may incur additional costs and may require Microsoft 365 E5, Microsoft Viva or additional capacity units depending on the volume and type of data indexed." Cite and add https://learn.microsoft.com/copilot/manage/copilot-search-faq#where-can-i-access-microsoft-copilot-search to sources. Keep the existing attribution to the prerequisites page; neither page specifies a charge for these diagnostic views. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
 -->
