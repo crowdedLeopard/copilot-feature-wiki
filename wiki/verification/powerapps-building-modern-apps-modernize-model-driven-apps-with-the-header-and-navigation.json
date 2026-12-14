@@ -3,7 +3,7 @@
   "roadmapId": 576781,
   "title": "Power Apps: header and navigation refresh for model-driven apps",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
+  "date": "2026-12-14",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 63,
+    "claims": 70,
+    "confirmed": 70,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing's rollout facts, opt-in behaviour, licensing and maker control are supported. The maker path should include environment selection; the cited pages opened successfully during this check.",
+  "summary": "The briefing matches the roadmap record and Microsoft's documentation on the opt-in refresh, licensing and app-level control. The maker path needs only a minor clarification to include choosing the environment before opening Solutions.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; rationale: impact",
-      "type": "behaviour",
-      "claim": "The refresh redesigns the model-driven app header.",
+      "where": "title; summary; Scope",
+      "type": "record",
+      "claim": "This refresh applies to Power Apps model-driven apps.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
-      "quote": "It builds on the New Look (wave 1) with a redesigned app header, streamlined sitemap, and reworked form layout that gives users more space to focus on their work.",
+      "source": "roadmap record",
+      "quote": "Applies to\nModel-driven apps",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,18 @@
       "n": 2,
       "where": "summary; What's changing; rationale: impact",
       "type": "behaviour",
-      "claim": "The refresh streamlines the sitemap.",
+      "claim": "The refresh introduces a redesigned app header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
+      "quote": "It builds on the New Look (wave 1) with a redesigned app header, streamlined sitemap, and reworked form layout that gives users more space to focus on their work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The refresh introduces a streamlined sitemap.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "Modern app header and streamlined sitemap: Updated styling aligned to the Fluent design system with a simplified sitemap that reduces navigation complexity.",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "summary; What's changing",
       "type": "behaviour",
       "claim": "The refresh reworks form layout.",
@@ -58,19 +69,30 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn calls the refresh wave 2, building on the New Look wave 1.",
+      "claim": "Microsoft Learn calls the header and navigation refresh wave 2 of model-driven app modernization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
-      "quote": "The header and navigation refresh (wave 2) is the next step in modernizing model-driven apps. It builds on the New Look (wave 1)",
+      "quote": "The header and navigation refresh (wave 2) is the next step in modernizing model-driven apps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 6,
+      "where": "What's changing; Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "Wave 2 builds on the New Look, which is wave 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
+      "quote": "The header and navigation refresh (wave 2) builds on the New Look (wave 1)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "The command bar is the only element fixed at the top of a form.",
       "status": "supported",
@@ -80,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The summary area scrolls off with the form.",
+      "claim": "The summary area scrolls off with the rest of the form.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "The summary area and form header scroll off with the rest of the form, giving users more room to work.",
@@ -91,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance; rationale: impact",
+      "n": 9,
+      "where": "What's changing; Risk assessment: Change & support; rationale: impact",
       "type": "behaviour",
-      "claim": "The form header scrolls out of view.",
+      "claim": "The form header scrolls off with the rest of the form.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "The summary area and form header scroll off with the rest of the form, giving users more room to work.",
@@ -102,8 +124,8 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
+      "n": 10,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "A condensed sticky header attaches below the command bar when the form header scrolls out of view.",
       "status": "supported",
@@ -113,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The form header adapts better to different window sizes.",
@@ -124,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The refresh tightens spacing and margins.",
@@ -135,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance; rationale: impact",
       "type": "behaviour",
-      "claim": "Injected system commands such as Show As and Show Chart appear in third position after New and Delete.",
+      "claim": "Injected system commands such as Show As and Show Chart now appear in third position after New and Delete.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "Injected system commands like Show As and Show Chart now appear in the third position, after New and Delete.",
@@ -146,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The form command bar is no longer embedded in the form header as it was during preview.",
@@ -157,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The record set navigator has returned to the command bar.",
@@ -168,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "n": 16,
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap describes Auto as the default setting value, off except for apps created using Plans.",
+      "claim": "The roadmap describes Auto as the default setting value, with the refresh off except for apps created using Plans.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Auto (default): The new experience is off for apps, except those apps created using Plans.",
@@ -179,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "n": 17,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The roadmap describes Yes as turning on the header and navigation refresh.",
+      "claim": "The roadmap setting value Yes turns on the new header and navigation experience.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Yes: Turns on the new header and navigation experience.",
@@ -190,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "n": 18,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The roadmap describes No as keeping the classic header and navigation experience.",
+      "claim": "The roadmap setting value No keeps the classic header and navigation experience.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "No: Keeps the classic header and navigation experience.",
@@ -201,21 +223,21 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: defaultState; summary; Why it matters; Scope; rationale: risk",
+      "n": 19,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; rationale: risk",
       "type": "default",
-      "claim": "The refresh is maker opt-in for existing apps, so user-opt-in describes the default with the stated Plan designer exception.",
+      "claim": "The refresh is maker-opt-in for existing apps, represented as user-opt-in, with Plan designer apps identified separately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
-      "quote": "The header and navigation refresh automatically applies to all apps generated by the Plan designer. For other existing apps, opt in by following these steps:",
+      "quote": "The header and navigation refresh is an opt-in capability for existing apps. Enable it through the app settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; Governance guidance",
+      "n": 20,
+      "where": "summary; What's changing; Why it matters; Scope; Governance guidance",
       "type": "default",
-      "claim": "Apps generated by the Plan designer receive the refresh automatically.",
+      "claim": "The refresh applies automatically to apps generated by the Plan designer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "The header and navigation refresh automatically applies to all apps generated by the Plan designer.",
@@ -223,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing; Risk assessment: Change & support; Scope; Governance controls",
       "type": "behaviour",
       "claim": "The New Look must be enabled to see the header and navigation refresh.",
@@ -234,18 +256,18 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\"",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "front matter: targetDate; What's changing; Governance guidance: After rollout",
       "type": "record",
       "claim": "The roadmap target date is September CY2026.",
@@ -256,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is May CY2025.",
@@ -267,43 +289,43 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), with no US Government cloud listed.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant) and does not list a US Government cloud.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform only.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform list contains Web only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview as release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The record specifies the Weekly release channel.",
+      "claim": "The roadmap description gives the Weekly release channel.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Release Channel\nWeekly",
@@ -311,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The record specifies version 2609.1.",
+      "claim": "The roadmap description gives version 2609.1.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Version\n2609.1",
@@ -322,35 +344,13 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Cost and licensing; Scope: Who turns it on",
-      "type": "record",
-      "claim": "The roadmap describes users as the feature scope, enabled by admins or makers.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Feature Scope\nUsers (enabled by admins or makers)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 30,
       "where": "What's changing; Scope: Who turns it on",
       "type": "availability",
-      "claim": "Learn describes the refresh as generally available, while the briefing also reports the roadmap's Rolling out status.",
+      "claim": "Learn describes the header and navigation refresh as generally available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "The header and navigation refresh is generally available and opt-in today.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Scope: Rollout",
-      "type": "availability",
-      "claim": "Learn says availability might vary by region as the build rolls out.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
-      "quote": "Availability might vary by region as the build rolls out.",
       "severity": null,
       "fix": null
     },
@@ -367,9 +367,86 @@
     },
     {
       "n": 32,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "where": "What's changing; Scope: Rollout",
+      "type": "availability",
+      "claim": "Availability might vary by region as the build rolls out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
+      "quote": "Availability might vary by region as the build rolls out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "The feature documentation describes no new data access for the refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"header and navigation refresh\" permissions data security mandatory'; read Modern, refreshed look for model-driven apps and the roadmap description. Neither describes new data access for the refresh.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Learn describes no new data movement for the refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"header and navigation refresh\" permissions data security mandatory'; read Modern, refreshed look for model-driven apps in full. No new data movement is described for wave 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Neither the roadmap nor the feature's Learn page describes new permissions for the refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"header and navigation refresh\" permissions data security mandatory'; read the roadmap record and Modern, refreshed look for model-driven apps. No new refresh permissions are described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Neither the roadmap nor the feature's Learn page describes new roles for the refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"header and navigation refresh\" permissions data security mandatory'; read the roadmap record and Modern, refreshed look for model-driven apps. Neither describes new roles introduced by the refresh.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Neither the roadmap nor the feature's Learn page describes new sign-in behavior for the refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"header and navigation refresh\" permissions data security mandatory'; read the roadmap record and Modern, refreshed look for model-driven apps. No new sign-in behavior is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No autonomous behavior is described for this UI refresh beyond automatic application to Plan designer apps.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Apps header navigation refresh modern fluent design' and '\"header and navigation refresh\" permissions data security mandatory'; read the feature page and roadmap. The automatic behavior described is application to Plan designer apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "The modern look no longer honours classic theme customisations.",
+      "claim": "The modern, refreshed look no longer honors classic theme customizations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "With the modern, refreshed look, Power Apps no longer honors classic theme customizations.",
@@ -377,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 40,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The modern look permits app header colour overrides.",
+      "claim": "App header colors can be overridden with the modern, refreshed look.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "You can, however, override the colors for the app header to match your organization branding with the modern, refreshed look.",
@@ -388,8 +465,8 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "n": 41,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "Custom navigation icons must use SVG.",
       "status": "supported",
@@ -399,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A default navigation icon appears when an unsupported icon format is used.",
+      "claim": "A default navigation icon appears when an unsupported image format is used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "If you use other formats such as PNG, the navigation doesn't display them and a default icon appears instead.",
@@ -410,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 43,
       "where": "Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Switching themes is not supported in the modern look.",
+      "claim": "Switching themes is not supported with the modern, refreshed look.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "Switching themes or enabling dark mode isn't supported at this time.",
@@ -421,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "n": 44,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "Dark mode is not supported in the modern look.",
+      "claim": "Dark mode is not supported with the modern, refreshed look.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "Switching themes or enabling dark mode isn't supported at this time.",
@@ -432,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 45,
       "where": "Risk assessment: Change & support",
       "type": "default",
-      "claim": "The Plan designer turns Home off by default.",
+      "claim": "The Plan designer turns Home off by default for generated apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "The designer turns off Home, Recent, Pinned, and sitemap groups by default for a simplified flat list of navigation options in the sitemap.",
@@ -443,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 46,
       "where": "Risk assessment: Change & support",
       "type": "default",
-      "claim": "The Plan designer turns Recent off by default.",
+      "claim": "The Plan designer turns Recent off by default for generated apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "The designer turns off Home, Recent, Pinned, and sitemap groups by default for a simplified flat list of navigation options in the sitemap.",
@@ -454,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 47,
       "where": "Risk assessment: Change & support",
       "type": "default",
-      "claim": "The Plan designer turns Pinned off by default.",
+      "claim": "The Plan designer turns Pinned off by default for generated apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "The designer turns off Home, Recent, Pinned, and sitemap groups by default for a simplified flat list of navigation options in the sitemap.",
@@ -465,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 48,
       "where": "Risk assessment: Change & support",
       "type": "default",
-      "claim": "The Plan designer turns sitemap groups off by default.",
+      "claim": "The Plan designer turns sitemap groups off by default for generated apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "The designer turns off Home, Recent, Pinned, and sitemap groups by default for a simplified flat list of navigation options in the sitemap.",
@@ -476,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "n": 49,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "Plan designer apps have a simplified flat sitemap.",
+      "claim": "Plan designer apps have a simplified flat list of sitemap navigation options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "Apps generated by the Plan designer have a streamlined sitemap. The designer turns off Home, Recent, Pinned, and sitemap groups by default for a simplified flat list of navigation options in the sitemap.",
@@ -487,43 +564,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "The feature documentation describes no new data access or movement for this layout and navigation refresh.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"header and navigation refresh\" mandatory permissions data access automatic admin switch. Opened modern-fluent-design in full and read the roadmap description; neither describes new data access or movement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Neither the roadmap nor the feature's Learn page describes new permissions, roles or sign-in behaviour for this refresh.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"header and navigation refresh\" mandatory permissions data access automatic admin switch. Read modern-fluent-design and the roadmap in full; neither specifies new permissions, roles or sign-in behaviour for the refresh.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No autonomous behaviour is described; the feature page's automatic refresh behaviour concerns Plan designer apps.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"header and navigation refresh\" mandatory permissions data access automatic admin switch. Read modern-fluent-design in full: it documents automatic application to Plan designer apps and no autonomous actions for the refresh.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "n": 50,
+      "where": "front matter: licensing.model and licensing.notes",
       "type": "licensing",
-      "claim": "The refresh is an included option in model-driven apps, whose users need a licence providing Power Apps premium use rights.",
+      "claim": "The refresh is included within the Power Apps premium use rights required for model-driven apps, rather than a separately documented entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
       "quote": "Every user who runs a model-driven app needs a license that provides Power Apps premium use rights.",
@@ -531,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 51,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing FAQ says model-driven apps use Dataverse and are premium apps by default.",
+      "type": "behaviour",
+      "claim": "Model-driven apps use Dataverse.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
       "quote": "Model-driven apps use Dataverse and are premium apps by default.",
@@ -542,43 +586,65 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Model-driven apps are premium apps by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
+      "quote": "Model-driven apps use Dataverse and are premium apps by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Every user running a model-driven app needs a license providing Power Apps premium use rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
+      "quote": "Every user who runs a model-driven app needs a license that provides Power Apps premium use rights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published an additional licence requirement specific to the header and navigation refresh.",
+      "claim": "Microsoft has not published an additional license requirement specific to the header and navigation refresh.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"header and navigation refresh\" license pricing meter premium. Opened modern-fluent-design and powerapps-licensing-faq; no refresh-specific additional licence requirement was stated.",
+      "quote": "Searched: '\"header and navigation refresh\" license pricing meter' and '\"header and navigation refresh\" pricing license'; opened the feature page and Power Apps licensing FAQs. No refresh-specific additional license is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 55,
       "where": "Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a meter specific to the header and navigation refresh.",
+      "claim": "Microsoft has not published a meter or charge specific to the refresh.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"header and navigation refresh\" license pricing meter premium. Read modern-fluent-design, powerapps-licensing-faq and returned pay-as-you-go-meters excerpts; no separate refresh meter was documented.",
+      "quote": "Searched: '\"header and navigation refresh\" license pricing meter'; read the feature page, Power Apps licensing FAQs and Pay-as-you-go meters search excerpts. Product-level app metering is documented, but no refresh-specific meter or charge was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The feature's Learn page lists no licence or charge for the refresh.",
+      "n": 56,
+      "where": "Cost and licensing; Scope: Who turns it on",
+      "type": "record",
+      "claim": "The roadmap gives the feature scope as users, enabled by admins or makers.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"header and navigation refresh\" license pricing meter premium. Opened modern-fluent-design in full; its wave 2 description, enablement steps and FAQ name no licence or charge for the refresh.",
+      "source": "roadmap record",
+      "quote": "Feature Scope\nUsers (enabled by admins or makers)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 57,
       "where": "Scope: Related behaviour",
       "type": "behaviour",
-      "claim": "The mail app supports the modern, refreshed look, with its own enablement details on the Learn page.",
+      "claim": "The mail app supports the modern, refreshed look, with its rollout behavior described on the feature page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "The mail app supports the modern, refreshed look. It's on by default for environments on the monthly channel as part of the February 2026 release, and will be enabled on the semi-annual channel with the October 2026 update.",
@@ -586,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 58,
       "where": "Scope: Related behaviour",
       "type": "behaviour",
-      "claim": "The mobile app supports the modern, refreshed look, with separate enablement guidance.",
+      "claim": "The mobile app supports the modern, refreshed look and its enablement is described separately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "The mobile app also supports the modern, refreshed look. Admins can enable it by adding the Mobile modern experience setting to a solution and updating the value for the environment or for individual apps (2 = on).",
@@ -597,7 +663,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 59,
       "where": "controls[0].ui; Governance guidance: At rollout; Governance controls",
       "type": "admin-path",
       "claim": "The maker path is Solutions > solution > Apps > app > Edit > Settings > Features > Header and navigation refresh.",
@@ -605,13 +671,13 @@
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "In the app designer, select Settings on the command bar. Select Features, and then enable Header and navigation refresh.",
       "severity": "minor",
-      "fix": "Use 'environment > Solutions > solution > Apps > app > Edit > Settings > Features > Header and navigation refresh' in the control and rollout instructions. The cited https://learn.microsoft.com/power-apps/maker/model-driven-apps/create-edit-app documents environment selection before Solutions and the remaining entry steps."
+      "fix": "Use 'environment > Solutions > solution > Apps > app > Edit > Settings > Features > Header and navigation refresh' in controls[0].ui and the rollout instructions. The already cited https://learn.microsoft.com/power-apps/maker/model-driven-apps/create-edit-app documents choosing the environment before Solutions and the Apps > app > Edit entry steps."
     },
     {
-      "n": 54,
-      "where": "controls[0].note; Governance guidance: At rollout",
+      "n": 60,
+      "where": "controls[0].note; Governance guidance: At rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Makers save and publish the app after changing its settings.",
+      "claim": "Makers must save and publish the app to activate app settings changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/app-properties",
       "quote": "You must select Publish to activate an app settings change. ... Save and Publish the app.",
@@ -619,21 +685,43 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "A documented automation call specifically setting the header and navigation refresh has not been established.",
+      "n": 61,
+      "where": "controls[0].scope; controls[0].note; Governance controls; rationale: impact",
+      "type": "applicability",
+      "claim": "The documented refresh control is maker-side and applies to an app rather than an individual user's preference.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"header and navigation refresh\" with SaveSettingValue, API, Power Platform CLI, PowerShell and Dataverse table entity reference. Opened SaveSettingValue, client API and feature pages; no refresh-specific call or setting name.",
+      "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
+      "quote": "The header and navigation refresh is an opt-in capability for existing apps. Enable it through the app settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 62,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented an environment-wide switch specifically for the header and navigation refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"header and navigation refresh\" \"environment\"'; read Modern, refreshed look, app properties, SaveSettingValue and the client API settings reference. No environment-wide refresh control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls; front matter: defaultState",
+      "type": "absence",
+      "claim": "Microsoft has not documented a tenant-wide switch specifically for the refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"header and navigation refresh\" environment tenant admin settings unique name'; read the feature page, app settings page, and the Tenant settings search excerpt. No tenant-wide refresh switch was found; the documented switch is in the app designer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
       "where": "Governance controls",
       "type": "command",
-      "claim": "SaveSettingValue is a generic action creating or updating an app or organisation-level setting override.",
+      "claim": "Learn documents a generic SaveSettingValue action that creates or updates an app or organization level setting override.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
       "quote": "Creates or updates app/organization level override.",
@@ -641,29 +729,29 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 65,
       "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "Learn does not state the unique name of the header and navigation refresh setting.",
+      "claim": "Microsoft has not stated the unique name of the header and navigation refresh setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"header and navigation refresh\" \"setting\" \"unique\"; also Dataverse table entity reference API. Opened modern-fluent-design, app-properties, SaveSettingValue and client API guidance; no refresh setting unique name was stated.",
+      "quote": "Searched: 'Power Apps \"header and navigation refresh\" Dataverse setting unique name Web API PowerShell pac admin'; read the feature page, SaveSettingValue, client API settings reference and app properties. No unique name for this refresh was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls; Open questions; front matter: defaultState",
+      "n": 66,
+      "where": "controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "Learn documents no environment-wide or tenant-wide admin switch specifically for this refresh.",
+      "claim": "A feature-specific API or automation call for setting the header and navigation refresh is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"header and navigation refresh\" with environment, switch, SaveSettingValue, API, tenant, Power Platform CLI and PowerShell. Read modern-fluent-design, app-properties and generic setting API pages; no refresh-wide admin switch found.",
+      "quote": "Searched: 'Power Apps \"header and navigation refresh\" Dataverse setting unique name Web API PowerShell pac admin'; read SaveSettingValue, client API settings reference and CLI/PowerShell search excerpts. No feature-specific setting name or call found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 67,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Learn documents a separate New look for model driven apps setting that can be added to a solution.",
@@ -674,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 68,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The feature page retains revert instructions saying admins can turn off the New Look, which the briefing flags as conflicting guidance.",
+      "claim": "The feature page's revert section says admins can turn off the New Look by updating that setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
       "quote": "Admins can turn off the New Look for all users by updating the New look for model driven apps app setting.",
@@ -685,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 69,
       "where": "Governance controls; Open questions",
       "type": "behaviour",
-      "claim": "The app settings page says the New Look setting is hidden and ignored from 2026 Wave 1, when the New Look becomes mandatory.",
+      "claim": "The app settings page says the New Look becomes mandatory in 2026 Wave 1, with its setting hidden and ignored.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/app-properties",
       "quote": "This setting is hidden and ignored with the 2026 Wave 1 release when the new look becomes mandatory.",
@@ -696,35 +784,24 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 70,
       "where": "Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated a date for making wave 2 mandatory; its feature page says it remains opt-in.",
+      "claim": "Microsoft has not published a date or plan making the header and navigation refresh mandatory, as distinct from the New Look.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"header and navigation refresh\" mandatory permissions data access automatic admin switch. Read modern-fluent-design: wave 2 is opt-in today, and the April 2026 New Look mandate explicitly does not include wave 2; no wave 2 mandate date is given.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Scope: Who and what",
-      "type": "record",
-      "claim": "The roadmap's Applies to field names model-driven apps.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Applies to\nModel-driven apps",
+      "quote": "Searched: '\"header and navigation refresh\" mandatory deadline'; read the feature page and app properties. The April 2026 New Look mandate explicitly excludes wave 2; wave 2 remains described as opt-in, with no mandatory date stated.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T14:00:41.341Z",
+    "at": "2026-12-14T09:01:13.038Z",
     "summary": {
       "links": 7,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -737,8 +814,8 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
@@ -747,23 +824,23 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/create-edit-app",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/app-properties",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/model-driven-apps/clientapi/get-update-setting-value-using-code",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -772,7 +849,7 @@
         "side": "ui",
         "governs": "Whether an existing model-driven app uses the header and navigation refresh",
         "docs": "https://learn.microsoft.com/power-apps/user/modern-fluent-design",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Solutions",
           "solution",
@@ -782,15 +859,7 @@
           "Features",
           "Header and navigation refresh"
         ],
-        "missing": [
-          "Solutions",
-          "solution",
-          "Apps",
-          "Edit",
-          "Settings",
-          "Features",
-          "Header and navigation refresh"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -810,6 +879,12 @@
     },
     {
       "date": "2026-11-18",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

@@ -87,15 +87,17 @@ changes:
     note: "Corrected the emergency-location control row: its PowerShell side is now Set-CsPhoneNumberAssignment with -LocationId, not Get-CsPhoneNumberAssignment, which only displays phone numbers."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-14"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0

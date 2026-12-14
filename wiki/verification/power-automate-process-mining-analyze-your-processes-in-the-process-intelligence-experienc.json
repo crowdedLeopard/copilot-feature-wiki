@@ -3,7 +3,7 @@
   "roadmapId": 576869,
   "title": "Power Automate process mining: tabs and customisable layouts in the process intelligence experience",
   "status": "verified",
-  "date": "2026-11-25",
+  "date": "2026-12-14",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,51 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 83,
-    "confirmed": 83,
+    "claims": 89,
+    "confirmed": 89,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the roadmap and the Microsoft documentation read for this check. Its licensing qualifications, record-reassignment guidance and narrowly stated documentation gaps are supported; no corrections are required.",
+  "summary": "The briefing passes: the roadmap supports automatic availability, and Microsoft Learn supports the interface, security roles and record-reassignment guidance. It reports the conflicting trial and Power BI licensing guidance explicitly and keeps the remaining sharing and feature-specific pricing questions open.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: defaultState; summary; What's changing; Scope; rationale: impact",
-      "type": "default",
-      "claim": "The experience is on automatically for admins, makers and marketers without an administrator enabling it.",
+      "where": "front matter: products; title; Scope",
+      "type": "record",
+      "claim": "This roadmap item concerns Power Automate process mining.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enabled for admins/makers/marketers automatically",
+      "quote": "\"products\": [\"Power Automate\"]; \"title\": \"Power Automate: Process mining - Analyze your processes in the process intelligence experience\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: licensing.model and notes",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects per-user Power Automate Premium licensing and a tenant-wide Process Mining capacity add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
-      "quote": "The Power Automate Premium license is a per-user license with the following offerings: ... The Process Mining add-on is a tenant-wide license that's available for the Power Automate Premium license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: products; Scope",
-      "type": "record",
-      "claim": "The roadmap product is Power Automate.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Power Automate\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -69,29 +47,29 @@
       "fix": null
     },
     {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Open questions",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Open questions",
+      "type": "record",
+      "claim": "Preview is also a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
-      "where": "front matter: releasePhase; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists General Availability as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap also lists Preview as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is June CY2026.",
@@ -102,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is March CY2026.",
@@ -113,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record, not an exclusion of other clouds.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -124,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The listed platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -135,8 +113,41 @@
       "fix": null
     },
     {
+      "n": 9,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "default",
+      "claim": "The experience is on automatically for admins, makers and marketers, supporting defaultState on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled for admins/makers/marketers automatically",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model and licensing.notes",
+      "type": "licensing",
+      "claim": "The mixed licensing description combines a per-user Power Automate Premium licence and a tenant-wide Process Mining capacity add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
+      "quote": "The Power Automate Premium license is a per-user license with the following offerings: ... The Process Mining add-on is a tenant-wide license that's available for the Power Automate Premium license.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
-      "where": "title; summary; What's changing",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No separate licence specific to the process intelligence experience is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"process intelligence\" \"pricing\" \"license\"; \"process-mining-studio\" \"license\". Opened experience overview, tabs, layouts, process mining overview, licensing FAQ and Power Automate pricing; no separate experience licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; summary",
       "type": "behaviour",
       "claim": "The process intelligence experience is the next-generation process-analysis interface in Power Automate Process Mining.",
       "status": "supported",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "summary; What's changing; Why it matters; Change & support; Governance guidance",
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Change & support; rationale: impact",
       "type": "behaviour",
-      "claim": "The experience enhances the previous single fixed process overview with configurable tabs.",
+      "claim": "The new experience enhances the previous fixed process overview with configurable analytical workspaces.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
       "quote": "The new experience enhances the previous process overview. ... Flexibility: Create multiple tabs with different card configurations instead of a single fixed view.",
@@ -157,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Each process view can have an independent set of analytical tabs.",
+      "claim": "Each process view can have its own independent set of analytical tabs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
       "quote": "You can have an independent set of analytical tabs per view.",
@@ -168,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Each tab holds its own collection of cards and visualizations.",
@@ -179,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Users can arrange cards themselves.",
@@ -190,21 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Users can resize cards themselves.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
-      "quote": "Customizable layouts where you can arrange, resize, and configure cards",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users can configure cards themselves.",
+      "claim": "Users can resize cards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
       "quote": "Customizable layouts where you can arrange, resize, and configure cards",
@@ -213,12 +213,12 @@
     },
     {
       "n": 18,
-      "where": "What's changing; Governance guidance",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The (+) button creates a new tab.",
+      "claim": "Users can configure cards.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-tab-management",
-      "quote": "At the end of the tab bar, select (+). The Add tab dialog opens.",
+      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
+      "quote": "Customizable layouts where you can arrange, resize, and configure cards",
       "severity": null,
       "fix": null
     },
@@ -226,15 +226,26 @@
       "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Edit tabs menu also offers tab creation.",
+      "claim": "The (+) button creates a new tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-tab-management",
-      "quote": "Add tab button: + Add tab option at the bottom.",
+      "quote": "At the end of the tab bar, select (+). ... To create the tab, select Add tab.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Edit tabs menu also offers Add tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-tab-management",
+      "quote": "The Edit tabs context menu displays: ... Add tab button: + Add tab option at the bottom.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "A tab can be renamed.",
@@ -245,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "A tab can be duplicated.",
@@ -256,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "A tab can be deleted.",
@@ -267,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Tabs can be moved to change their order.",
@@ -278,32 +289,32 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Data exposure; rationale: risk",
+      "n": 25,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Make public is a per-tab option that shares the tab with other users.",
+      "claim": "Make public shares a tab with other users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-tab-management",
-      "quote": "Each tab in the list has an ellipsis (...) that opens a context menu ... Make public: Share the tab with other users (indicated by person icon with lock).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Edit layout opens layout-editing mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-dynamic-layout",
-      "quote": "To begin to customize your layout, select Edit layout in the top-right corner of the interface. This action enables edit mode",
+      "quote": "Make public: Share the tab with other users (indicated by person icon with lock).",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing; Governance guidance",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Cards are added from the Add card panel in edit mode.",
+      "claim": "Edit layout enters the mode for rearranging and resizing cards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-dynamic-layout",
+      "quote": "To begin to customize your layout, select Edit layout in the top-right corner of the interface. This action enables edit mode, allowing you to rearrange and resize cards on the canvas.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Cards are added from the Add card panel in edit layout mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-dynamic-layout",
       "quote": "In edit layout mode, the Add card panel appears on the right side of the interface. ... In the Add card panel, select a card type tile.",
@@ -311,8 +322,8 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing",
+      "n": 28,
+      "where": "What's changing: card types",
       "type": "behaviour",
       "claim": "KPI is an available card type.",
       "status": "supported",
@@ -322,8 +333,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing",
+      "n": 29,
+      "where": "What's changing: card types",
       "type": "behaviour",
       "claim": "Donut chart is an available card type.",
       "status": "supported",
@@ -333,8 +344,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing",
+      "n": 30,
+      "where": "What's changing: card types",
       "type": "behaviour",
       "claim": "Process map is an available card type.",
       "status": "supported",
@@ -344,8 +355,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing",
+      "n": 31,
+      "where": "What's changing: card types",
       "type": "behaviour",
       "claim": "Vertical bar chart is an available card type.",
       "status": "supported",
@@ -355,8 +366,8 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing",
+      "n": 32,
+      "where": "What's changing: card types",
       "type": "behaviour",
       "claim": "Horizontal bar chart is an available card type.",
       "status": "supported",
@@ -366,8 +377,8 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing",
+      "n": 33,
+      "where": "What's changing: card types",
       "type": "behaviour",
       "claim": "Line chart is an available card type.",
       "status": "supported",
@@ -377,8 +388,8 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing",
+      "n": 34,
+      "where": "What's changing: card types",
       "type": "behaviour",
       "claim": "Statistical grid is an available card type.",
       "status": "supported",
@@ -388,8 +399,8 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing",
+      "n": 35,
+      "where": "What's changing: card types",
       "type": "behaviour",
       "claim": "Variant DNA is an available card type.",
       "status": "supported",
@@ -399,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Cards move on a grid-based layout.",
+      "claim": "Cards can be moved on a grid.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-dynamic-layout",
       "quote": "The layout system uses a grid-based arrangement, which allows cards to snap to alignment positions as you move them.",
@@ -410,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 37,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Filters on a tab apply to all its cards.",
+      "claim": "A tab's filters apply to all its cards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
       "quote": "Filters apply to all cards and visualizations on the current tab.",
@@ -421,19 +432,19 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "What's changing; Data exposure",
+      "n": 38,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Persistent filters are saved with the tab layout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-dynamic-layout",
-      "quote": "Add persistent filters: Button to create filters that apply across all cards. They're saved with the tab layout",
+      "quote": "Add persistent filters: Button to create filters that apply across all cards. They're saved with the tab layout and can't be removed when viewing the tab.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Data exposure; Governance guidance",
+      "n": 39,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Persistent filters cannot be removed while viewing the tab.",
       "status": "supported",
@@ -443,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 40,
       "where": "What's changing; Scope",
       "type": "behaviour",
       "claim": "Process views can be defined in the Process Mining desktop application.",
@@ -454,32 +465,32 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What's changing; Open questions",
-      "type": "behaviour",
-      "claim": "The tab-management page labels its layout-page link as preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-tab-management",
-      "quote": "Customize layouts in process intelligence studio (preview)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 41,
       "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not identify which specific cards or functions remain in preview.",
+      "type": "behaviour",
+      "claim": "The tab-management page links to the layout page with a preview label.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"process intelligence experience\" \"public\" access preview cards; read tab management, overview, dynamic layout and card overview. The preview link names no individual preview cards or functions.",
+      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-tab-management",
+      "quote": "Learn more about adding and arranging cards in Customize layouts in process intelligence studio (preview).",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Data exposure; Why it matters",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not identify which specific cards or functions remain in preview.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"process-mining-studio\" \"preview\". Opened tab management, dynamic layout and experience overview; the tab link says preview but those pages give no card-by-card or function-by-function preview breakdown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure; Why it matters",
       "type": "behaviour",
-      "claim": "The overview says specific tabs or whole dashboard configurations can be shared with team members.",
+      "claim": "The experience overview describes sharing specific tabs or entire dashboard configurations with team members.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-studio-overview",
       "quote": "Collaboration: Share specific tabs or entire dashboard configurations with team members.",
@@ -487,32 +498,21 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The public-tab audience and its interaction with underlying process access are not specified beyond sharing with other users.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"process intelligence experience\" \"public\" access preview cards; \"process intelligence\" \"sharing\" \"Dataverse\" \"API\". Read tab management, overview, process sharing and security; none defines public-tab access inheritance.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 44,
-      "where": "controls[0]; summary; Why it matters; Governance controls; Open questions",
+      "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "No admin UI switch or API for turning this experience on or off or restricting tab sharing is documented.",
+      "claim": "The documentation does not explain the audience of a public tab or whether publication grants access to the underlying process.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"process intelligence experience\" admin disable enable switch tab sharing settings Power Platform API Dataverse; \"process intelligence\" \"sharing\" \"Dataverse\" \"API\". Read overview, tabs, layouts and returned settings/sharing excerpts; no such control.",
+      "quote": "Searched: \"process intelligence\" \"tab\" \"sharing\" \"permissions\"; \"process-mining-studio\" \"public\". Opened tab management, experience overview, Security and privacy, Share process mining processes and PM Tab reference; no public-tab audience rule found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[0].note; Why it matters; Security & identity; Governance controls; rationale: risk",
+      "where": "controls[0].note; Why it matters; Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "Process mining access follows environment security and Dataverse security roles and privileges.",
+      "claim": "Access to process mining follows environment security and Dataverse security roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
       "quote": "The process mining capability relies on environment security and Microsoft Dataverse security roles and privileges to grant access to its features in Power Automate.",
@@ -521,9 +521,9 @@
     },
     {
       "n": 46,
-      "where": "Security & identity; Scope",
+      "where": "Risk assessment: Security & identity; controls[0].note; Scope",
       "type": "role",
-      "claim": "The Environment Maker role can create, share and contribute to processes.",
+      "claim": "Environment Maker can create, share and contribute to processes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
       "quote": "The Environment maker role can use the process mining capabilities to create, share, and contribute to processes.",
@@ -532,9 +532,9 @@
     },
     {
       "n": 47,
-      "where": "Security & identity; Governance guidance",
+      "where": "Risk assessment: Security & identity; controls[0].note; Governance guidance: At rollout",
       "type": "role",
-      "claim": "The Process Mining User role can only view created process reports.",
+      "claim": "Process Mining User can only view created process reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
       "quote": "The Process Mining User security role can only view created process reports.",
@@ -543,18 +543,29 @@
     },
     {
       "n": 48,
-      "where": "Security & identity",
+      "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Process Mining Application is an internal role that must not be assigned to users.",
+      "claim": "Process Mining Application is an internal security role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
-      "quote": "The Process Mining Application is an internal security role that process mining uses. ... Don't assign this security role to users.",
+      "quote": "The Process Mining Application is an internal security role that process mining uses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Security & identity",
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Microsoft says not to assign Process Mining Application to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
+      "quote": "Don't assign this security role to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "Microsoft says not to modify Process Mining User privileges.",
       "status": "supported",
@@ -564,8 +575,8 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Security & identity",
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "Microsoft says not to modify Process Mining Application privileges.",
       "status": "supported",
@@ -575,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Security & identity",
+      "n": 52,
+      "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Conditional Access restricting Power Automate must include both Power Apps and Power Automate in Cloud apps; Power Automate alone is insufficient.",
+      "claim": "Conditional Access used to limit Power Automate must include both Power Apps and Power Automate in Cloud apps; Power Automate alone is insufficient.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-security",
       "quote": "the following apps must be included in Cloud apps policy application: ... Power Apps ... Power Automate ... Currently, having conditional access to only Power Automate isn't enough.",
@@ -586,21 +597,21 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Autonomy & actions",
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The feature pages describe analysis and visualization, not autonomous actions on tenant data.",
+      "claim": "The experience pages describe analysis and visualization rather than autonomous actions on tenant data.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"process intelligence experience\" \"actions\". Read overview, tab management and dynamic layout; described operations configure dashboards, visualizations and filters, not autonomous tenant-data actions.",
+      "quote": "Searched: \"process intelligence experience\" autonomous actions data sources. Opened experience overview, tab management and dynamic layout; they describe analytical cards, filtering and saved layouts, not autonomous actions on tenant data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Change & support",
+      "n": 54,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Disabling a process owner's account does not automatically make a co-owner the owner.",
+      "claim": "A co-owner does not automatically become the owner when the process owner's account is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-mining-share",
       "quote": "When a process owner's account is disabled, the co-owner of the process doesn't automatically become a new process owner.",
@@ -608,7 +619,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 55,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Process mining is licensed as part of Microsoft Power Automate.",
@@ -619,8 +630,8 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Cost and licensing",
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Power Automate Premium is a per-user licence.",
       "status": "supported",
@@ -630,24 +641,13 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Each Premium licence adds 50 MB of process mining capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
-      "quote": "Each Power Automate Premium license adds 50 MB of process mining capacity",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 57,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Premium process mining capacity accumulates in a tenant-wide pool.",
+      "claim": "Each Power Automate Premium licence adds 50 MB of process mining capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
-      "quote": "Each Power Automate Premium license adds 50 MB of process mining capacity to a tenant-wide capacity pool",
+      "quote": "Each Power Automate Premium license adds 50 MB of process mining capacity to a tenant-wide capacity pool up to a total of 100 GB.",
       "severity": null,
       "fix": null
     },
@@ -655,18 +655,18 @@
       "n": 58,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Premium licences contribute up to 100 GB, after which an add-on is needed to process more data.",
+      "claim": "Premium process mining capacity is pooled tenant-wide up to 100 GB, after which the add-on is needed for more data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
-      "quote": "up to a total of 100 GB. When you reach 100 GB, you need to purchase the Power Automate Process Mining add-on to process more data.",
+      "quote": "to a tenant-wide capacity pool up to a total of 100 GB. When you reach 100 GB, you need to purchase the Power Automate Process Mining add-on to process more data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Process Mining add-on is tenant-wide.",
+      "claim": "The Process Mining add-on is a tenant-wide licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
       "quote": "The Process Mining add-on is a tenant-wide license that's available for the Power Automate Premium license.",
@@ -677,7 +677,7 @@
       "n": 60,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Process Mining add-on adds 100 GB to the process mining capacity pool.",
+      "claim": "The Process Mining add-on provides another 100 GB of process mining capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
       "quote": "An extra 100 GB of process mining capacity to the capacity pool, which users with the Power Automate Premium license can use.",
@@ -699,7 +699,7 @@
       "n": 62,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The overview gives trial process mining capacity as 100 MB per process.",
+      "claim": "That overview describes trial process mining capacity of 100 MB per process.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
       "quote": "The trial offers limited process mining capacity of 100 MB per process.",
@@ -721,7 +721,7 @@
       "n": 64,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The FAQ says the Process Mining trial is included in the Power Automate trial.",
+      "claim": "The FAQ says the free Process Mining trial is included in the Power Automate trial.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "The free Process Mining trial is included in the Power Automate trial.",
@@ -732,7 +732,7 @@
       "n": 65,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The overview names Power BI Premium and linking to one's own Power BI workspace for report customization.",
+      "claim": "The process mining overview says report customization requires linking the process to the user's own Power BI workspace.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
       "quote": "To customize your report, you need to link the process to your own Power BI workspace, and a Power BI Premium license.",
@@ -743,7 +743,18 @@
       "n": 66,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The FAQ instead identifies Power BI Pro, Power BI per user or Power BI premium capacity as possible licences for further customization and analysis.",
+      "claim": "The overview names a Power BI Premium licence for that report customization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
+      "quote": "To customize your report, you need to link the process to your own Power BI workspace, and a Power BI Premium license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The FAQ instead lists Power BI Pro, Power BI per user or Power BI premium capacity licences for further customization and analysis.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "In order to customize and analyze your process mining results further, you might want to acquire more Power BI Pro*, Power BI per user, or Power BI premium capacity licenses if you haven't already done so.",
@@ -751,7 +762,7 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 68,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Power BI licences are not included in Power Automate Process Mining.",
@@ -762,29 +773,40 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Cost and licensing; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "No meter or price specific to the process intelligence experience is published as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"process intelligence experience\" licensing price meter capacity storage tabs cards; \"process intelligence experience\" \"license\". Read feature pages, process mining licensing overview and licensing FAQ; product pricing exists, but no experience-specific meter or price.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 69,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The feature's tab, layout and overview pages name no licence, and no separate licence for this experience is published.",
+      "claim": "No meter specific to the process intelligence experience is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"process intelligence experience\" \"license\"; \"process intelligence experience\" licensing price meter capacity storage tabs cards. Read tab management, dynamic layout, experience overview, product licensing overview and FAQ; found product licences only.",
+      "quote": "Searched: Power Automate process intelligence experience separate price meter tab layout Dataverse capacity. Opened experience overview, tabs, layouts, process mining overview, licensing FAQ and Power Automate pricing; no experience-specific meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price for the new process intelligence experience is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"process intelligence\" \"pricing\" \"license\"; Power Automate process intelligence experience separate price meter tab layout Dataverse capacity. Opened Power Automate pricing, licensing FAQ and process mining overview; no separate experience price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The tabs, layouts and process intelligence overview pages name no licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"process-mining-studio\" \"license\". Read Manage tabs, Customize layouts and Process intelligence experience overview in full; none specifies a licence. The separate process mining overview supplies the product licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
       "where": "Cost and licensing",
       "type": "behaviour",
       "claim": "Stored process data mostly uses Dataverse file capacity.",
@@ -795,7 +817,7 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 73,
       "where": "Cost and licensing",
       "type": "behaviour",
       "claim": "Importing process data can exhaust Dataverse storage capacity.",
@@ -806,32 +828,21 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 74,
       "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "The documentation does not describe extra cards and tabs as consuming additional capacity.",
+      "claim": "The documentation does not describe the capacity consumption of adding cards and tabs.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"process intelligence experience\" \"capacity\"; \"process intelligence experience\" licensing price meter capacity storage tabs cards. Read feature pages, process mining overview and licensing FAQ; no card/tab-specific capacity statement.",
+      "quote": "Searched: \"process intelligence experience\" \"capacity\" \"storage\"; Power Automate process intelligence experience separate price meter tab layout Dataverse capacity. Opened overview, tabs, layouts, product overview and PM Tab reference; no card/tab capacity rule found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Scope",
-      "type": "licensing",
-      "claim": "Process mining prerequisites include the licences or trials required for the capabilities used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
-      "quote": "The required licenses or trials depending on the capabilities you want access to.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
+      "n": 75,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "Process mining requires a Power Platform environment with a Dataverse database.",
+      "claim": "A Power Platform environment with a Dataverse database is a process mining prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
       "quote": "A Microsoft Power Platform environment with a Microsoft Dataverse database.",
@@ -839,7 +850,18 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 76,
+      "where": "Scope",
+      "type": "licensing",
+      "claim": "Process mining prerequisites include the required licences or trials for the capabilities being used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-advisor-overview",
+      "quote": "The required licenses or trials depending on the capabilities you want access to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
       "where": "Scope",
       "type": "role",
       "claim": "Administrators and system customizers can access all processes created in the environment.",
@@ -850,7 +872,7 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 78,
       "where": "Scope",
       "type": "behaviour",
       "claim": "A default process view is provided automatically after process creation.",
@@ -861,19 +883,85 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Changes made in Edit layout can be saved to the tab.",
+      "n": 79,
+      "where": "controls[0].ui and controls[0].api; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No environment-level admin switch or API is documented to turn this experience on or off or to restrict users' ability to share tabs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-dynamic-layout",
-      "quote": "Save changes made in edit layout mode by selecting Save when exiting edit mode.",
+      "source": null,
+      "quote": "Searched: \"process intelligence\" \"disable\" \"Power Automate\"; Power Platform API PowerShell process intelligence experience enable disable tab sharing settings. Read tabs, overview, security and PM Tab reference; per-tab privacy is not an environment sharing restriction.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Governance controls",
+      "n": 80,
+      "where": "Governance controls: reassign-records path",
+      "type": "admin-path",
+      "claim": "Power Platform admin center > environment > Settings > Users + permissions > Users > user > Reassign records is the documented route for a departing owner's records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-mining-share",
+      "quote": "Sign in to Power Platform admin center. ... Select the environment where the process is located. ... select Settings. ... Under Users + permissions, select Users. ... Select the leaving user. ... select Reassign records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls: reassignment requirements",
+      "type": "role",
+      "claim": "The receiving user needs appropriate privileges on the entities associated with the transferred records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-mining-share",
+      "quote": "The target user should have the appropriate privileges on the different entities associated with the transferred records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls: reassignment requirements",
+      "type": "role",
+      "claim": "Environment Maker is sufficient for the receiving user of a process mining process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/process-mining-share",
+      "quote": "For process mining process, giving the Environment Maker role is sufficient.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls: required admin role",
+      "type": "absence",
+      "claim": "The Share process mining processes page does not specify a named administrator role for its reassignment path.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"process mining\" \"Reassign records\" \"role\". Read Share process mining processes, including Reassign a process to a different owner; it says administrator and specifies the target user's privileges, not a named admin role for these steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls: ReassignObjectsSystemUser",
+      "type": "behaviour",
+      "claim": "Microsoft documents ReassignObjectsSystemUser for reassigning all records owned by a specified user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/reassignobjectssystemuser",
+      "quote": "Reassigns all records that are owned by a specified user to another security principal (user, team, or organization).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls: ReassignObjectsSystemUser",
+      "type": "behaviour",
+      "claim": "ReassignObjectsSystemUser is a general Dataverse operation rather than a process-only transfer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/reassignobjectssystemuser",
+      "quote": "Namespace: Microsoft.Dynamics.CRM ... Reassigns all records that are owned by a specified user to another security principal (user, team, or organization).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls: built-in privileges",
       "type": "behaviour",
       "claim": "Some Dataverse privileges are set by default so built-in roles can use process mining without further administrator action.",
       "status": "supported",
@@ -883,63 +971,41 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Governance controls: reassign-records paragraph",
-      "type": "admin-path",
-      "claim": "The sharing page documents Power Platform admin center > environment > Settings > Users + permissions > Users > user > Reassign records for a departing owner's records.",
+      "n": 87,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Edit layout changes can be saved to the tab.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-mining-share",
-      "quote": "Select the environment where the process is located. ... On the command bar, select Settings. ... Under Users + permissions, select Users. ... Select the leaving user. ... On the command bar, select Reassign records.",
+      "source": "https://learn.microsoft.com/power-automate/process-mining-studio-dynamic-layout",
+      "quote": "Dynamic layout mode is the feature that enables you to customize how cards are arranged, sized, and organized within each tab ... Save changes made in edit layout mode by selecting Save when exiting edit mode.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "Governance controls: reassign-records paragraph",
-      "type": "role",
-      "claim": "The receiving user needs appropriate privileges for the transferred entities; Environment Maker is sufficient for a process mining process.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/process-mining-share",
-      "quote": "The target user should have the appropriate privileges on the different entities associated with the transferred records. For process mining process, giving the Environment Maker role is sufficient.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Governance controls: reassign-records paragraph",
-      "type": "absence",
-      "claim": "The cited sharing page does not state the administrator role required for its reassignment path.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"process mining\" \"Reassign records\" administrator role. Read Share process mining processes, including reassignment steps and limitations; it says administrator, but names no required administrator security role for that path.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Governance controls: reassign-records paragraph",
-      "type": "command",
-      "claim": "Dataverse documents ReassignObjectsSystemUser for reassigning all records owned by a specified user, a general operation rather than a process-only transfer.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/reassignobjectssystemuser",
-      "quote": "Reassigns all records that are owned by a specified user to another security principal (user, team, or organization).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
+      "n": 88,
       "where": "rationale: risk",
       "type": "absence",
-      "claim": "Microsoft documents no new data source introduced by this analysis interface.",
+      "claim": "The experience documentation does not describe a new source of organizational data.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"process intelligence experience\" \"data source\". Read experience overview, tabs and layouts plus returned card and process-ingestion excerpts; none identifies a new data source introduced by the experience.",
+      "quote": "Searched: \"process intelligence experience\" autonomous actions data sources. Opened experience overview, tabs and layouts; they describe analysis of process mining data and configuration of cards, not access to a new organizational data source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-10-16T19:10:00.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-16T19:10:00\"",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T14:00:39.398Z",
+    "at": "2026-12-14T09:01:11.613Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -1020,6 +1086,12 @@
     },
     {
       "date": "2026-11-18",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

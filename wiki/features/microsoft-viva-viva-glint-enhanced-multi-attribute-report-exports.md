@@ -64,15 +64,17 @@ changes:
     note: "Corrected the licence-count statement to Learn's wording, added the PIM assignment qualification and the full export route, removed an unsupported impact claim and a checklist step with no controls row."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 52
+  confirmed: 51
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -166,8 +168,8 @@ cost: Low. The only cost the sources show is admin time; Microsoft Learn states 
 impact: Medium. Today Learn says Viva Glint Admins use this export; the roadmap says the audience expands, so Glint administrators and whoever is newly authorised will notice.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The enhancement allows larger attribute combinations. | Found: Searched: "Viva Glint" "Multi-attribute" "enhanced" "scale" "access" "questions". Read roadmap and Learn multi-attribute-export-report; roadmap says only increased supported scale, and Learn still documents up to three attributes. | Fix: In Why it matters, replace 'and allowing larger attribute combinations' with 'and increasing the supported scale'. The roadmap does not identify which dimension of scale increases.
+- [unsupported, major] Why it matters / behaviour: The enhancement allows larger attribute combinations. | Found: Searched: Viva Glint multi-attribute export enhanced enable administrator switch questions attributes combinations 580455. Read roadmap and Use Viva Glint's Multi-attribute export; only increased supported scale is promised, without naming the dimension that grows. | Fix: In Why it matters, replace 'and allowing larger attribute combinations' with 'and increasing the supported scale'. The roadmap does not identify which dimension of scale increases.
 -->

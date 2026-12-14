@@ -2,33 +2,27 @@
   "slug": "purview-dlp-block-sensitive-data-in-copilot-web-search",
   "roadmapId": 548671,
   "title": "Microsoft Purview DLP: stop Copilot sending sensitive data to external web search",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-14",
-  "version": 4,
+  "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-14",
-    "reasons": [
-      "1 blocking finding (claim 35)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 58,
-    "confirmed": 57,
+    "claims": 62,
+    "confirmed": 62,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 1
   },
-  "summary": "Hold: Microsoft now explicitly requires an E5 license to configure the Performing Web Searches action, but the briefing still says its licensing is not published. The documented behavior and automation are supported; the control paths and Graph request need minor presentation corrections.",
+  "summary": "The briefing passes: the roadmap facts, E5 requirement, opt-in enforcement and configuration routes are supported. One minor correction should acknowledge conflicting Microsoft documentation about DLP notifications.",
   "claims": [
     {
       "n": 1,
@@ -45,7 +39,7 @@
       "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The worldwide release month is June CY2026.",
+      "claim": "The launched worldwide item has a June CY2026 target.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"targetDate\": \"June CY2026\"",
@@ -56,7 +50,7 @@
       "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The preview date is June CY2026.",
+      "claim": "The roadmap preview date is June CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"June CY2026\"",
@@ -78,7 +72,7 @@
       "n": 5,
       "where": "front matter: platforms",
       "type": "record",
-      "claim": "The listed platform is Web.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -89,7 +83,7 @@
       "n": 6,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The release phases are General Availability and Preview.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -100,7 +94,7 @@
       "n": 7,
       "where": "front matter: products",
       "type": "record",
-      "claim": "Microsoft Purview is the roadmap product.",
+      "claim": "The roadmap product is Microsoft Purview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Purview\"]",
@@ -109,9 +103,20 @@
     },
     {
       "n": 8,
-      "where": "What's changing: first sentence",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-12T22:00:47.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-12T22:00:47\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "When web search is enabled, Copilot can send a query derived from the prompt to the search provider.",
+      "claim": "When web search is enabled, Copilot can send a query derived from the prompt to the web search provider.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "Based on these terms, Copilot generates a search query that it sends to the Bing search service asking for more information.",
@@ -119,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; What's changing; Governance controls",
+      "n": 10,
+      "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The Copilot-location DLP rule detects configured sensitive information types in prompt text in real time.",
+      "claim": "The Copilot-location DLP rule evaluates sensitive information types in prompt text in real time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Detects when the text entered directly into a Copilot or Cowork prompt contains chosen sensitive information types.",
@@ -130,21 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The rule action is Prevent Copilot from processing content > Performing Web Searches.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "In the same rule, set the action to **Prevent Copilot from processing content** > **Performing Web Searches**.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
-      "where": "title; summary; What's changing; Why it matters; rationale: impact",
+      "where": "title; summary; What's changing; Why it matters; Governance controls; rationale: risk",
       "type": "behaviour",
-      "claim": "A matching web-search rule prevents sensitive prompt text matching its configured SITs from reaching external search providers for that request.",
+      "claim": "Performing Web Searches blocks external web grounding for a prompt matching the configured SITs, preventing that sensitive prompt text from reaching external search providers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "This prevents prompt text that matches the configured SITs from being sent to external search providers for that request.",
@@ -153,9 +147,9 @@
     },
     {
       "n": 12,
-      "where": "summary; What's changing; Why it matters",
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: impact",
       "type": "behaviour",
-      "claim": "Copilot can still return a response using permitted internal Microsoft 365 data after this web-search block.",
+      "claim": "The web-search block leaves Copilot able to answer using internal Microsoft 365 data that the user is allowed to access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Copilot still returns a response grounded in internal Microsoft 365 data sources where the user has access.",
@@ -166,10 +160,10 @@
       "n": 13,
       "where": "summary; What's changing; Scope",
       "type": "applicability",
-      "claim": "The web-search protection covers Microsoft 365 Copilot.",
+      "claim": "The web-search DLP control covers Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "**Restrict Microsoft 365 Copilot, Copilot Chat, and Cowork from using external web search when prompts contain sensitive data.**",
+      "quote": "Restrict Microsoft 365 Copilot, Copilot Chat, and Cowork from using external web search when prompts contain sensitive data.",
       "severity": null,
       "fix": null
     },
@@ -177,10 +171,10 @@
       "n": 14,
       "where": "summary; What's changing; Scope",
       "type": "applicability",
-      "claim": "The web-search protection covers Copilot Chat.",
+      "claim": "The web-search DLP control covers Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "**Restrict Microsoft 365 Copilot, Copilot Chat, and Cowork from using external web search when prompts contain sensitive data.**",
+      "quote": "Restrict Microsoft 365 Copilot, Copilot Chat, and Cowork from using external web search when prompts contain sensitive data.",
       "severity": null,
       "fix": null
     },
@@ -188,10 +182,10 @@
       "n": 15,
       "where": "What's changing; Scope",
       "type": "applicability",
-      "claim": "The web-search protection covers Cowork.",
+      "claim": "The web-search DLP control covers Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "When a user prompt contains the configured SITs, Copilot and Cowork block external web search as a grounding source and continue to generate the response using allowed internal Microsoft 365 data sources.",
+      "quote": "When a user prompt contains the configured SITs, Copilot and Cowork block external web search as a grounding source",
       "severity": null,
       "fix": null
     },
@@ -210,40 +204,40 @@
       "n": 17,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Separate roadmap item 565870 covers GCC, GCC High and DoD.",
+      "claim": "The separate launched roadmap item 565870 lists GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 565870, \"status\": \"Launched\", \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "565870: \"status\": \"Launched\"; \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing: second paragraph",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The government-cloud item has a July CY2026 release month.",
+      "claim": "The launched government-cloud item has a July CY2026 target.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 565870, \"status\": \"Launched\", \"targetDate\": \"July CY2026\"",
+      "quote": "565870: \"status\": \"Launched\", \"targetDate\": \"July CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing: second paragraph",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The same DLP location also supports preventing Copilot from using sensitivity-labelled files and emails in summaries.",
+      "claim": "The same DLP location also supports preventing Copilot from processing sensitivity-labelled files and emails.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "You can create a DLP policy to prevent these Copilot experiences from using files and emails that have sensitivity labels when generating responses.",
+      "quote": "create DLP policies that use the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location with the **Content contains** > **Sensitivity labels** condition to exclude items from being processed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing: second paragraph",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Blocking sensitive prompts is a separate action documented in preview.",
+      "claim": "Blocking sensitive prompts at this location is documented as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "This feature is in preview and is rolling out to all tenants with access to Microsoft 365 Copilot and Copilot Chat.",
@@ -252,9 +246,9 @@
     },
     {
       "n": 21,
-      "where": "Why it matters; controls[1].scope and note; Governance controls",
+      "where": "Why it matters; Governance guidance: Before rollout; controls[1].scope; Governance controls",
       "type": "applicability",
-      "claim": "Cloud Policy can allow or disable web search for users or groups across the tenant.",
+      "claim": "Cloud Policy controls whether web search is available to users or groups across the tenant, rather than evaluating individual prompt contents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "This policy allows IT admins to either turn on or turn off web search for users or user groups across the tenant they manage",
@@ -263,75 +257,31 @@
     },
     {
       "n": 22,
-      "where": "Why it matters: first paragraph",
-      "type": "behaviour",
-      "claim": "Cloud Policy's web-search switch decides availability rather than inspecting prompt contents.",
+      "where": "Why it matters; controls[2].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Domain exclusion is a tenant configuration filtering sites from web grounding, not a prompt-sensitive egress inspection rule.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "If the IT admin turns off web search, the **Web content** toggle is turned off and appears dimmed. Users can't turn on the toggle to use web search.",
+      "source": "https://learn.microsoft.com/copilot/implement/domain-exclusion",
+      "quote": "By using domain exclusion, you can specify up to 1,000 sites to exclude from web grounding in Microsoft Copilot and Copilot Chat through a PowerShell script.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters; Governance controls: prose",
-      "type": "behaviour",
-      "claim": "Domain exclusion filters web sources rather than inspecting or blocking outgoing sensitive prompt text.",
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The web-grounding restriction is admin-opt-in and requires configuring and enabling a DLP policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/domain-exclusion",
-      "quote": "Currently, domain exclusions support filtering on web page results only. Results from other answer verticals, such as news, might still be cited.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps",
+      "quote": "$true: Web grounding is blocked.\n- $False: Web grounding isn't blocked. This value is the default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "front matter: defaultState; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The web-grounding restriction is admin-opt-in and needs a configured DLP policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps",
-      "quote": "The RestrictWebGrounding parameter specifies an action for the DLP rule that blocks web grounding. Valid values are:\n- $true: Web grounding is blocked.\n- $False: Web grounding isn't blocked. This value is the default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Microsoft Graph enforces the security permissions on the customer's content; the web-search restriction leaves permitted internal grounding available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-servicecom#service-components",
-      "quote": "It enforces the security permissions present on a customer’s content and provides secure, compliant, auditable access to that content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Copilot prompts run in the security context of the initiating user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Security & identity",
+      "where": "controls[0].note; Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Creating or editing the Copilot DLP policy requires an authorized policy-management role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].note; Governance controls: first row",
-      "type": "role",
-      "claim": "Purview Data Security AI Admin is an eligible role for editing Copilot DLP policies.",
+      "claim": "An appropriate DLP policy management role, such as Purview Data Security AI Admin, can create or edit the policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "**Purview Data Security AI Admin** - Role for editing Data Loss Prevention policies related to Copilot and viewing AI content in Data Security Posture Management.",
@@ -339,13 +289,57 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Copilot prompts run in the security context of the user initiating the prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft describes Graph as enforcing security permissions on customer content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-servicecom",
+      "quote": "It enforces the security permissions present on a customer’s content and provides secure, compliant, auditable access to that content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "DLP alerts are supported.",
+      "claim": "The feature article states that DLP alerts are supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "DLP alerts and DLP notifications are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The feature article states that DLP notifications are supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP alerts and DLP notifications are supported.",
+      "severity": "minor",
+      "fix": "After the sentence about supported notifications, add: 'Microsoft's general DLP policy reference still lists user notifications and policy tips as not supported for Microsoft 365 Copilot (preview), in conflict with the feature article.' Link this clause to https://learn.microsoft.com/purview/dlp-policy-reference#user-notifications-and-policy-tips, whose table says 'Microsoft 365 Copilot (preview) | - Not supported'."
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Policy Tips can customize the destination of the Learn about access restrictions link.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "When the rule blocks an interaction, the **Learn about access restrictions** link opens the page that you specified. Only the link destination changes.",
       "severity": null,
       "fix": null
     },
@@ -353,29 +347,7 @@
       "n": 30,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "DLP notifications are supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "DLP alerts and DLP notifications are supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "behaviour",
-      "claim": "Policy Tips can customize the destination of the Learn about access restrictions link, not the standard block-message text.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Only the link destination changes. The standard Copilot block message, the link text, and the DLP enforcement action remain unchanged.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Customizing the Policy Tips link is not yet supported for Cowork.",
+      "claim": "Customizing this Policy Tips link is not yet supported for Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Customizing the link in Copilot policy tips isn't yet supported for Cowork.",
@@ -383,76 +355,87 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 31,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "The feature article does not specify the user message for a web-search-only restriction.",
+      "claim": "Microsoft does not describe the user message specifically for a web-search-only block or further customization of that particular message.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview DLP web search only block user notification message. Read the feature article's web-search and Policy Tips sections and dlp-policy-reference; no web-search-only message was specified.",
+      "quote": "Searched: Copilot Performing Web Searches message. Opened learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about, including web-search steps and policy tips; generic block messaging is documented, but no web-search-only message is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Sensitive information types can produce false positives, making benign prompt matches a tuning concern.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-increase-accuracy",
+      "quote": "sometimes they identify an item as being sensitive that isn't. Or, they may not identify an item as being sensitive when it actually is. These are called false positives and false negatives.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The tenant must have an E5 license to configure the Performing Web Searches action at the Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing",
+      "quote": "If you can't select sensitivity labels in a rule or can't save a rule with the **Performing Web Searches** action, verify that your tenant has the required E5 license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Sensitive information types can produce false-positive matches.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feature is included under the named E5 licensing requirement rather than having an unpublished entitlement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-classification-increase-accuracy",
-      "quote": "Like most such models, sometimes they identify an item as being sensitive that isn't. Or, they may not identify an item as being sensitive when it actually is. These are called false positives and false negatives.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/purview/data-classification-increase-accuracy to sources for the false-positive premise. The existing policy reference supports adjusting SIT confidence levels."
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing",
+      "quote": "Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location:",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 35,
-      "where": "front matter: licensing; Cost and licensing; Open questions; rationale: cost",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Licensing for Performing Web Searches is not yet published, and the feature article names no entitlement for it.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing",
-      "quote": "If you can't select sensitivity labels in a rule or can't save a rule with the **Performing Web Searches** action, verify that your tenant has the required E5 license.",
-      "severity": "blocker",
-      "fix": "Set licensing.model to 'included' and licensing.notes to 'Your tenant must have an E5 license to configure the Performing Web Searches action at the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.' Replace the first Cost and licensing bullet with that sentence and remove the licensing Open question. Replace the cost rationale with 'Low for tenants already meeting the documented E5 requirement, with admin time for policy design, testing and tuning.' Do not retain the claim that only general licensing links are published. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing."
+      "claim": "The Purview service description lists restricting Copilot processing of files and emails separately from safeguarding prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails\n*Purview Data Loss Prevention (DLP) to safeguard prompts",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Purview service description lists DLP for processing files and emails separately from DLP to safeguard prompts.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented specifically for this web-search DLP action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails\nPurview Data Loss Prevention (DLP) to safeguard prompts",
+      "source": null,
+      "quote": "Searched: Copilot Performing Web Searches meter. Opened learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about, the Purview service description and purview/purview-billing-models; no meter for this action was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Cost and licensing: third bullet",
-      "type": "absence",
-      "claim": "No meter is documented specifically for this web-search action.",
+      "where": "Scope; controls[0].scope",
+      "type": "applicability",
+      "claim": "The Copilot DLP policy can cover the tenant or be scoped to users and groups.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP web search \"meter\" billing Performing Web Searches. Read the feature Licensing section, Purview service description, and purview-billing-models; no action-specific meter was stated.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "Inclusions: Who the DLP policy applies to. For users, use the email address",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Scope: third bullet; controls[0].scope",
-      "type": "applicability",
-      "claim": "A Copilot DLP policy can cover the tenant or selected users and groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
-      "quote": "For users, use the email address in this syntax: `{Type:IndividualResource,Identity:<EmailAddress>}`. For security groups or distribution groups, use the ObjectId value of the group",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Scope: third bullet",
+      "where": "Scope",
       "type": "availability",
-      "claim": "Administrative-unit scoping is in preview and may not yet be available in the tenant.",
+      "claim": "Administrative-unit scoping is documented in preview and may not yet be available in a tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Administrative unit support for this location, including Cowork, is in preview and is rolling out. The option might not yet be available in your tenant.",
@@ -460,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 39,
       "where": "Cost and licensing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Policy simulation mode is available for testing before enforcement.",
+      "claim": "Policy simulation mode is available for this Copilot DLP configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Policy simulation mode is available for Microsoft 365 Copilot and Cowork.",
@@ -471,131 +454,175 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Governance guidance: Before rollout",
+      "n": 40,
+      "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Custom SITs can be used to identify sensitive prompt information for the web-search block.",
+      "claim": "Domain exclusions filter web page results only.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "When a prompt contains sensitive information types (SITs)—such as credit card numbers, passport numbers, Social Security numbers, or custom SITs defined by your organization—these experiences automatically block the use of external web search as a grounding source for that prompt.",
+      "source": "https://learn.microsoft.com/copilot/implement/domain-exclusion",
+      "quote": "Currently, domain exclusions support filtering on web page results only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Other answer verticals, such as news, might still be cited despite domain exclusions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/domain-exclusion",
+      "quote": "Results from other answer verticals, such as news, might still be cited.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Domain exclusions filter web-page results only; other answer verticals such as news may still be cited.",
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The printed Purview route through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and the Copilot location reaches a rule's Performing Web Searches action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/domain-exclusion",
-      "quote": "Currently, domain exclusions support filtering on web page results only. Results from other answer verticals, such as news, might still be cited.",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**.\nSelect the **Custom** template, then **Custom policy**.\nIn the same rule, set the action to **Prevent Copilot from processing content** > **Performing Web Searches**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "The Purview path through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations reaches the named Copilot location.",
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "New-DlpComplianceRule with Name, Policy, the printed Name-only ContentContainsSensitiveInformation hashtable array and RestrictWebGrounding $true creates the sensitive-information web-grounding block.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**.\nSelect the **Custom** template, then **Custom policy**.\nOn the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on.",
-      "severity": "minor",
-      "fix": "The route stops on the correct policy page before the action. Extend controls[0].ui.path and the rendered path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Prevent Copilot from processing content > Performing Web Searches'."
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps",
+      "quote": "The RestrictWebGrounding parameter specifies an action for the DLP rule that blocks web grounding. Valid values are:\n- $true: Web grounding is blocked.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 44,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "command",
-      "claim": "New-DlpComplianceRule with -Name, -Policy, the printed SIT hashtable and -RestrictWebGrounding $true creates the sensitive-information web-grounding block.",
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Apps admin center route through Customization, Policy Management, Create, basics, scope and Configure Settings reaches Allow web search in Copilot.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps",
-      "quote": "`@(@{Name=\"U.S. Social Security Number (SSN)\"; minCount=\"2\"},@{Name=\"Credit Card Number\"})`\nThe RestrictWebGrounding parameter specifies an action for the DLP rule that blocks web grounding.\n$true: Web grounding is blocked.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Under **Customization**, select **Policy Management**.\nOn the **Policy configurations** page, select **Create**.\nOn the **Configure Settings** page, select the policies that you want to include in the policy configuration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[1].ui; Governance controls: second row",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 Apps admin center path through Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings reaches policy selection.",
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch updates the web-search setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Under **Customization**, select **Policy Management**.\nOn the **Policy configurations** page, select **Create**.\nOn the **Configure Settings** page, select the policies that you want to include in the policy configuration.",
-      "severity": "minor",
-      "fix": "Append ' > Allow web search in Copilot' to controls[1].ui.path and the rendered path. The current route stops on the correct settings page; the policy name is documented in the already cited https://learn.microsoft.com/copilot/plan/manage-public-web-access."
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}\nThe friendly identifier of the Copilot setting. For the list of supported values, see Supported settings.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1].api; Governance controls: second row",
-      "type": "command",
-      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch updates the web-search setting through the string value property.",
+      "where": "controls[2].ui",
+      "type": "absence",
+      "claim": "An admin UI for configuring these tenant web-grounding domain exclusions is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}\n`value` | String | The new value to set for the setting.",
-      "severity": "minor",
-      "fix": "Replace controls[1].api.call and the rendered call with 'PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch'. Add 'The request body sets value (String).' to the row note. The body shown is correct but belongs in the note, not the call. The supported identifier is listed at the already cited copilotpolicysetting resource page."
+      "source": null,
+      "quote": "Searched: Copilot domain exclusions admin center user interface configure. Opened learn.microsoft.com/copilot/implement/domain-exclusion and copilot/implement/configure-copilot-admin-center; found the exclusion PowerShell script, not a domain-exclusion UI.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 47,
-      "where": "controls[2].ui; Governance controls: third row",
-      "type": "absence",
-      "claim": "An admin UI for the tenant domain-exclusion configuration is not documented.",
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "ConfigureTenantDomainExclusions.ps1 -Create -FromFile <csv> creates tenant domain exclusions from a CSV file.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot domain exclusion admin center UI configure domains web grounding. Read domain-exclusion and configure-copilot-admin-center; the domain-exclusion control is documented through its PowerShell script, not a UI.",
+      "source": "https://learn.microsoft.com/copilot/implement/domain-exclusion",
+      "quote": "Create your domain exclusion configuration from a CSV file:\n.\\ConfigureTenantDomainExclusions.ps1 -Create -FromFile \"input.csv\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "controls[2].api; Governance controls: third row",
-      "type": "command",
-      "claim": "ConfigureTenantDomainExclusions.ps1 -Create -FromFile <csv> creates the tenant domain-exclusion configuration.",
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Graph policy-settings API supports tenant-level policies only.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/domain-exclusion",
-      "quote": "Create your domain exclusion configuration from a CSV file:\n```powershell\n   .\\ConfigureTenantDomainExclusions.ps1 -Create -FromFile \"input.csv\"\n```",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "The API addresses settings individually by their identifier, and only tenant-level policies are supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[1].note; Governance controls: prose",
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The Graph policy-settings API supports tenant-level policies only, not group-level or user-level policies.",
+      "claim": "Group-level policy updates are unsupported by the Graph API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-      "quote": "The API addresses settings individually by their identifier, and only tenant-level policies are supported. User-level and group-level policies aren't supported.",
+      "quote": "User-level and group-level policies aren't supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "controls[1].note; Governance controls: prose",
-      "type": "role",
-      "claim": "The update API supports only delegated work-or-school CopilotPolicySettings.ReadWrite, not personal-account or application permission.",
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "User-level policy updates are unsupported by the Graph API.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-      "quote": "Delegated (work or school account) | CopilotPolicySettings.ReadWrite | Not available.\nDelegated (personal Microsoft account) | Not supported. | Not supported.\nApplication | Not supported. | Not supported.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "User-level and group-level policies aren't supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Governance controls: prose",
-      "type": "availability",
-      "claim": "The Graph update API is available in the global service only.",
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The Graph update uses the delegated work-or-school permission CopilotPolicySettings.ReadWrite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
+      "quote": "Delegated (work or school account) | CopilotPolicySettings.ReadWrite | Not available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[1].note; Governance controls: prose",
+      "where": "controls[1].note; Governance controls",
       "type": "availability",
-      "claim": "The Graph API is beta and its use in production applications is not supported.",
+      "claim": "Personal-account delegated access is unsupported for the Graph update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "Delegated (personal Microsoft account) | Not supported. | Not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].note; Governance controls",
+      "type": "availability",
+      "claim": "Application permissions are unsupported for the Graph update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "Application | Not supported. | Not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The Graph update is available in the global service, not the listed government or China deployments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet\n✅ | ❌ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note; Governance controls",
+      "type": "availability",
+      "claim": "This API is beta and production use is unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
       "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
@@ -603,10 +630,21 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls: final paragraph",
+      "n": 56,
+      "where": "controls[1].note",
       "type": "command",
-      "claim": "Security & Compliance PowerShell can create a Copilot policy using New-DlpCompliancePolicy -Name <policy> -Locations $loc -EnforcementPlanes @(\"CopilotExperiences\").",
+      "claim": "The Graph request body's value property is a String that sets the new setting value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "value | String | The new value to set for the setting. The format is setting-specific and might be a digit, URL, XML string, or JSON string. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Security & Compliance PowerShell can create a Copilot DLP policy with New-DlpCompliancePolicy -Name <policy> -Locations $loc -EnforcementPlanes @(\"CopilotExperiences\").",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
       "quote": "This cmdlet is available only in Security & Compliance PowerShell.\nNew-DLPCompliancePolicy -Name \"Copilot Policy\" -Locations $loc -EnforcementPlanes @(\"CopilotExperiences\")",
@@ -614,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls: final paragraph",
+      "n": 58,
+      "where": "Governance controls",
       "type": "command",
-      "claim": "The Copilot location value for the policy is 470f2276-e011-4e9d-a6ec-20768be3a4b0.",
+      "claim": "The Copilot location identifier is 470f2276-e011-4e9d-a6ec-20768be3a4b0.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
       "quote": "Location: Where the DLP policy applies. For Microsoft 365 Copilot, use the value `470f2276-e011-4e9d-a6ec-20768be3a4b0`.",
@@ -625,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Governance controls: final paragraph",
+      "n": 59,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "DSPM for AI can display DLP rule matches for Microsoft 365 Copilot.",
+      "claim": "DSPM for AI can display DLP matches for Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations#activity-explorer-events",
       "quote": "DLP rule match | A data loss prevention rule was matched when a user interacted with a generative AI site. Includes DLP for Microsoft 365 Copilot.",
@@ -636,48 +674,48 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Governance controls: final paragraph",
+      "n": 60,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "DSPM for AI can activate protective policies, while the DLP rule action enforces this web-search restriction.",
+      "claim": "DSPM for AI can activate protective policies, distinct from the DLP rule action enforcing this web-search restriction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dspm-for-ai",
-      "quote": "Data Security Posture Management for AI provides some recommended [preconfigured policies](dspm-for-ai-considerations#one-click-policies-from-data-security-posture-management-for-ai) that you can activate with a single click.",
+      "quote": "Data Security Posture Management for AI provides some recommended preconfigured policies that you can activate with a single click.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Open questions: trainable classifiers",
+      "n": 61,
+      "where": "Open questions",
       "type": "absence",
-      "claim": "The briefing leaves trainable-classifier support for the web-search block unconfirmed.",
+      "claim": "Support for trainable classifiers driving this web-search block remains undocumented beyond the stated SIT-based configuration.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview Copilot \"Performing Web Searches\" \"classifiers\". Read the feature's supported conditions and web-search steps and the DLP policy reference; they document SIT conditions, not a trainable-classifier web-search rule.",
+      "quote": "Searched: Copilot web search DLP trainable classifiers. Opened learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about and dlp-policy-reference; the web-search action is documented with SITs, not trainable classifiers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Open questions: Agent Builder",
+      "n": 62,
+      "where": "Open questions",
       "type": "absence",
-      "claim": "Explicit coverage of Agent Builder declarative agents using scoped web search remains unconfirmed.",
+      "claim": "Specific coverage of Agent Builder declarative agents using scoped web search is not established by the cited feature documentation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview Copilot \"web search\" \"Agent Builder\" DLP. Read feature article and Agent Builder search excerpts; Cloud Policy precedence is stated for Agent Builder, but this DLP web-search action is not explicitly mapped to it.",
+      "quote": "Searched: Copilot web search DLP Agent Builder. Read Agent Builder overview and knowledge-source search excerpts and the Copilot DLP article; found scoped website knowledge and Cloud Policy enforcement, but no explicit web-search DLP coverage statement for this case.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T07:35:26.421Z",
+    "at": "2026-12-14T09:01:03.588Z",
     "summary": {
-      "links": 15,
-      "unreachable": 10,
+      "links": 16,
+      "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 1,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -698,8 +736,8 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
@@ -713,48 +751,53 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/domain-exclusion",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dspm-for-ai",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dspm-for-ai-considerations#activity-explorer-events",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-servicecom#service-components",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-policy-reference",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-classification-increase-accuracy",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -771,7 +814,9 @@
           "Custom",
           "Custom policy",
           "Locations",
-          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork",
+          "Prevent Copilot from processing content",
+          "Performing Web Searches"
         ],
         "missing": []
       },
@@ -780,16 +825,16 @@
         "side": "api",
         "governs": "DLP policy at the Copilot location with the Performing Web Searches action",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "New-DlpComplianceRule",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether web search is allowed at all",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Customization",
           "Policy Management",
@@ -797,16 +842,11 @@
           "Create",
           "Start with the basics",
           "Choose the scope",
-          "Configure Settings"
+          "Configure Settings",
+          "Allow web search in Copilot"
         ],
         "missing": [
-          "Customization",
-          "Policy Management",
-          "Policy configurations",
-          "Create",
-          "Start with the basics",
-          "Choose the scope",
-          "Configure Settings"
+          "Allow web search in Copilot"
         ]
       },
       {
@@ -814,18 +854,18 @@
         "side": "api",
         "governs": "Whether web search is allowed at all",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/copilot/admin",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which domains are excluded from web grounding",
         "docs": "https://learn.microsoft.com/copilot/implement/domain-exclusion",
-        "reachable": false,
+        "reachable": true,
         "token": "ConfigureTenantDomainExclusions.ps1 -Create",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -858,6 +898,12 @@
     {
       "date": "2026-11-27",
       "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "held",
       "version": 4,
       "model": "gpt-6.1-sol"
     }

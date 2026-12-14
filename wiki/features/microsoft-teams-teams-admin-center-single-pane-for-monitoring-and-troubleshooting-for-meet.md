@@ -85,15 +85,17 @@ changes:
     note: "Corrected after the independent check: removed the claim that Administrative Unit scoping is unconfirmed for the new lists, the read-only and export-restriction statements, and the matching checklist item; updated the role note."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
+  status: "verified"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 87
+  confirmed: 87
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,10 +197,4 @@ The per-user route and the Graph call records API are existing surfaces. Microso
 risk: Low. The feature adds a view of meeting and call telemetry for administrators; it shows participant details such as location based on public IP, and Microsoft Learn documents no tenant-wide switch for it.
 cost: Low. The only cost the sources show is admin time. Microsoft Learn says troubleshooting data is available regardless of licence type but that telemetry depth varies by licence; no price is published.
 impact: Low. Teams administrators and support staff see a new Meetings and Calls experience; end users see no change described in the sources.
--->
-
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: For other users, real-time telemetry is retained for the duration of the meeting. | Found: For all other users, the real-time telemetry is retained for the duration of the meeting. | Fix: After this sentence add: "The older real-time telemetry article instead says that users without Teams Premium have telemetry collected when an admin opens the in-progress meeting and retained for 24 hours; this differs from the experience article's duration-of-meeting rule." Cite https://learn.microsoft.com/microsoftteams/use-real-time-telemetry-to-troubleshoot-poor-meeting-quality#where-to-find-per-user-real-time-troubleshooting-telemetry, which states that 24-hour rule. | Source: https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls
 -->

@@ -4,8 +4,8 @@ title: "Managed Environments: the Power Platform governance tier, its licensing 
 slug: "managed-environments"
 summary: "Managed Environments is the premium Power Platform governance tier that unlocks sharing limits, usage insights, maker guidance and environment-group rules. Active usage in the environment then needs a qualifying licence or meter."
 created: "2026-11-13"
-updated: "2026-11-17"
-version: 4
+updated: "2026-12-14"
+version: 5
 tags: ["managed-environments","environment-groups","sharing-limits","power-platform","copilot-studio","governance","licensing","maker-guidelines","power-platform-admin-center"]
 covers: ["environment-groups","sharing-limits"]
 sources:
@@ -87,15 +87,15 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > environment or environment group > Set up > Save"
+      path: "Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > environment or environment group > Set up > allow or block option > Save"
       docs: "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials"
     api: null
-    note: "Preview. Affects connections that use maker-provided credentials."
+    note: "Preview. Affects maker-provided credentials. Options: Don't let makers share agents with their own credentials embedded (recommended); Let makers share agents with their own credentials embedded."
   - governs: "Maker guidelines message, link and contact in the Copilot Studio Review pane"
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Copilot > Settings > Maker guidelines > Environments > environment > Edit setting"
+      path: "Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review"
       docs: "https://learn.microsoft.com/power-platform/admin/maker-guidelines"
     api: null
     note: "Preview; managed environments only. Also an environment group rule."
@@ -111,7 +111,7 @@ controls:
       docs: "https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-set-governance-config"
     note: "Needs tenant-level analytics. The CLI example excludes this environment from the weekly digest."
 confidence: "medium"
-dependents: 5
+dependents: 19
 changes:
   - date: "2026-11-16"
     note: "Taken offline until a corrected version passes its check: a failed check no longer keeps a page online with a notice."
@@ -133,18 +133,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 115 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-14"
+    note: "Corrected after the independent check: licensing now says that meeting the Managed Environments requirement does not change the licences needed to run premium apps and flows, and the embedded-credentials and maker-guidelines paths now end at their documented options."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 121 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 115
-  confirmed: 114
+  claims: 121
+  confirmed: 121
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a5112e830b3dbea957915d3b65b1c837"
+  contradicted: 0
+  attempts: 0
+  hash: "257624b824cde65520eaaa2fae2180fe"
 ---
 
 ## What it is
@@ -171,7 +175,7 @@ Sharing limits restrict prospective Editor and Viewer sharing for authenticated 
 
 Managed environments are an entitlement included in Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio, Copilot Studio for Microsoft 365 Copilot (only for features related to Copilot Studio), Power Pages, Dynamics 365 Premium, Enterprise and Team Members, and Dynamics 365 Customer Insights. Pay-as-you-go meters for Power Apps per app, Power Pages and Copilot Studio also qualify.
 
-The condition is about use, not about who made the environment. When you activate managed environments, all active usage requires one of these standalone licences or meters. Every user who runs an app in a managed environment is in scope, including users who run standard apps. Before enabling management, verify qualifying coverage for all active usage, including app runners and applicable flow usage, not just makers. The Power Apps per app meter covers Power Apps usage only. Cloud flows triggered within apps or in context of apps or agents are covered by the respective Power Apps or Microsoft Copilot Studio standalone licences.
+The condition is about use, not about who made the environment. When you activate managed environments, all active usage requires one of these standalone licences or meters. Meeting the Managed Environments licensing requirement does not change the licensing requirements for the apps and flows users run. Premium apps and flows still require the appropriate premium user licence and usage rights; for example, Power Automate Premium does not grant rights to run a premium Power Apps app. Every user who runs an app in a managed environment is in scope, including users who run standard apps. Before enabling management, verify qualifying coverage for all active usage, including app runners and applicable flow usage, not just makers. The Power Apps per app meter covers Power Apps usage only. Cloud flows triggered within apps or in context of apps or agents are covered by the respective Power Apps or Microsoft Copilot Studio standalone licences.
 
 The Developer Plan is not an entitlement for users running their assets in a managed environment. Trial licences can license users, with their own restrictions (for example 30 days). From February 2027, users without an appropriate licence are blocked from opening apps in the managed environment. Review the default environment's licensing before managing it. Credit meters are explained in [Copilot Credits](/concepts/copilot-credits/); workload coverage is on Microsoft's licensing page.
 
@@ -197,8 +201,8 @@ The Developer Plan is not an entitlement for users running their assets in a man
 <tr><td data-label="Control"><strong>Whether an environment is a Managed Environment</strong><br><small>Environment</small><br><small class="controls__note">Power Platform Administrator or Dynamics 365 Administrator role. protectionLevel &quot;Basic&quot; removes the property.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › ellipsis next to an environment › Enable Managed Environments (or Edit Managed Environments) › Enable or Save <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-enable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName &lt;EnvironmentID&gt; -UpdatedGovernanceConfiguration &lt;configuration with protectionLevel = &quot;Standard&quot;&gt;</code> <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-enable" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Sharing limits for canvas apps, solution-aware cloud flows and agents</strong><br><small>Environment</small><br><small class="controls__note">Applies to agents that require authentication. The page's agent example sets 'bot-limitSharingMode' to &quot;ExcludeSharingToSecurityGroups&quot; and 'bot-maxLimitUserSharing' to &quot;20&quot; in $governanceConfiguration first. Can also be group rules.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › managed environment › Edit Managed Environments › Manage sharing <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName &lt;EnvironmentId&gt; -UpdatedGovernanceConfiguration $governanceConfiguration</code> <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Environment-group rules and membership</strong><br><small>Environment group</small><br><small class="controls__note">Tenant administrator. The pac commands are in preview. Only published rules are enforced. The UI configures and publishes rules; the CLI example only adds an environment to the group and does not configure or publish rules.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environment groups › group › Rules › rule › Save › Publish rules <a href="https://learn.microsoft.com/power-platform/admin/environment-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform CLI</strong><br><code>pac environment-management add-environment-to-group --group-id &lt;group-id&gt; --environment &lt;environment-id&gt;</code> <a href="https://learn.microsoft.com/power-platform/developer/cli/reference/environment-management" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Sharing agents with embedded maker credentials</strong><br><small>Environment</small><br><small class="controls__note">Preview. Affects connections that use maker-provided credentials.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Threat detection › Sharing agent with embedded maker credentials › Environments or Environment groups › environment or environment group › Set up › Save <a href="https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Maker guidelines message, link and contact in the Copilot Studio Review pane</strong><br><small>Environment</small><br><small class="controls__note">Preview; managed environments only. Also an environment group rule.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Maker guidelines › Environments › environment › Edit setting <a href="https://learn.microsoft.com/power-platform/admin/maker-guidelines" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Sharing agents with embedded maker credentials</strong><br><small>Environment</small><br><small class="controls__note">Preview. Affects maker-provided credentials. Options: Don't let makers share agents with their own credentials embedded (recommended); Let makers share agents with their own credentials embedded.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Threat detection › Sharing agent with embedded maker credentials › Environments or Environment groups › environment or environment group › Set up › allow or block option › Save <a href="https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Maker guidelines message, link and contact in the Copilot Studio Review pane</strong><br><small>Environment</small><br><small class="controls__note">Preview; managed environments only. Also an environment group rule.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Maker guidelines › Environments › environment › Edit setting › Where to show the message › Maker selects Review <a href="https://learn.microsoft.com/power-platform/admin/maker-guidelines" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Weekly usage insights digest for the environment</strong><br><small>Environment</small><br><small class="controls__note">Needs tenant-level analytics. The CLI example excludes this environment from the weekly digest.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › managed environment › Edit Managed Environments › Usage insights › Include insights for this environment in the weekly email digest <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-usage-insights" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform CLI</strong><br><code>pac admin set-governance-config --environment &lt;environment-id&gt; --protection-level Standard --exclude-analysis</code> <a href="https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-set-governance-config" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -225,11 +229,9 @@ Two more surfaces have no row above. To see an environment's data policies, edit
 - Will per-environment exceptions to published group rules be supported? Microsoft says they are not currently supported.
 - Does the February 2027 block extend beyond opening apps to flows and agents? The licensing page describes apps.
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: active-usage condition / licensing: All active usage requires one of the listed standalone licences or meters, without the qualification that underlying app and flow licensing requirements still apply. | Found: Running premium apps and flows still requires the appropriate premium user license and usage rights. For example, a Power Automate Premium license doesn't grant rights to run a premium Power Apps app. | Fix: After the sentence 'When you activate managed environments, all active usage requires one of these standalone licences or meters.', add: 'Meeting the Managed Environments licensing requirement does not change the licensing requirements for the apps and flows users run. Premium apps and flows still require the appropriate premium user licence and usage rights; for example, Power Automate Premium does not grant rights to run a premium Power Apps app.' The source explicitly distinguishes governance entitlement from workload rights, so the qualifying-licence list alone is not sufficient coverage guidance. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: Embedded-credential sharing is configured through Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > target > Set up > Save. | Found: Select Set up. 6. Select the following options to allow or block sharing agents with embedded maker credentials: | Fix: Complete the path as 'Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > environment or environment group > Set up > Don't let makers share agents with their own credentials embedded (recommended) or Let makers share agents with their own credentials embedded'. Also acknowledge that https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials documents an environment route through 'Manage > Environments > environment > Settings > Features > Sharing agents with embedded maker credentials', with options 'All sharing allowed' and 'Safe sharing enforced', rather than silently treating the two pages' labels as identical. | Source: https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials
-- [supported, minor] controls[4].ui / admin-path: Maker guidelines is reached through Copilot > Settings > Maker guidelines > Environments > environment > Edit setting. | Found: Select Copilot > Settings, and then select Maker guidelines. Select the Environments tab, select the environment, and then select Edit setting. | Fix: Complete the path as 'Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review'. The current path reaches the correct setting pane but stops before its documented display option. | Source: https://learn.microsoft.com/power-platform/admin/maker-guidelines
+- [supported, minor] Governance controls: licence report / admin-path: The Users requiring licenses in Managed Environments report is reached through Licensing > Power Apps > Summary > Download report. | Found: In the Summary tab, select Download report. The Download license information pane appears. From the Usage type list, select Users requiring licenses in Managed Environments. From the Lookback window list, select the desired month. | Fix: Extend the report route to 'Power Platform admin center > Licensing > Power Apps > Summary > Download report > Usage type > Users requiring licenses in Managed Environments > Lookback window > month > Download report', as documented at https://learn.microsoft.com/power-platform/admin/managed-environment-licensing. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-licensing
+- [supported, minor] Governance controls: environment routing / admin-path: Environment routing is reached through Manage > Environment groups > Environment Routing. | Found: Select the Environment Routing button in the command bar. Under the Environment group section, choose the group you want your new developer environments to be created in. | Fix: Extend the routing path to 'Power Platform admin center > Manage > Environment groups > Environment Routing > Environment group > group', followed by Save, as documented at https://learn.microsoft.com/power-platform/admin/environment-groups. | Source: https://learn.microsoft.com/power-platform/admin/environment-groups
 -->

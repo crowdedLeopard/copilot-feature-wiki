@@ -2,21 +2,15 @@
 kind: "concept"
 title: "Microsoft Purview eDiscovery: who can search, hold and delete organisational content, and what it costs"
 slug: "ediscovery"
-summary: "Purview eDiscovery searches, holds, reviews and exports Microsoft 365 content, including Copilot interactions, inside cases. Administrators use it to decide who can reach which content, what is preserved and which data is billed."
+summary: "Purview eDiscovery searches, holds, reviews, exports and deletes Microsoft 365 content, including Copilot interactions, inside cases. Administrators use it to decide who can reach whose content, what is preserved and which data is billed."
 created: "2026-11-19"
-updated: "2026-11-20"
-version: 2
-tags: ["ediscovery","purview","retention","auditing","m365-copilot","microsoft-graph","exchange","data-governance"]
+updated: "2026-12-14"
+version: 3
+tags: ["ediscovery","purview","retention","auditing","m365-copilot","microsoft-graph","exchange","role-groups","pay-as-you-go"]
 covers: []
 sources:
   - title: "Learn about eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc"
-    kind: "learn"
-  - title: "Microsoft Purview eDiscovery legacy solutions"
-    url: "https://learn.microsoft.com/purview/ediscovery"
-    kind: "learn"
-  - title: "Get started with eDiscovery"
-    url: "https://learn.microsoft.com/purview/edisc-get-started"
     kind: "learn"
   - title: "Assign permissions in eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc-permissions"
@@ -33,11 +27,14 @@ sources:
   - title: "Search for and delete AI application data in eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc-search-copilot-data"
     kind: "learn"
-  - title: "Find and delete email messages in eDiscovery"
-    url: "https://learn.microsoft.com/purview/edisc-search-mailbox-data"
-    kind: "learn"
   - title: "Configure general settings in eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc-settings-general"
+    kind: "learn"
+  - title: "Create and manage cases in eDiscovery"
+    url: "https://learn.microsoft.com/purview/edisc-cases-manage"
+    kind: "learn"
+  - title: "Use Microsoft Purview APIs for eDiscovery"
+    url: "https://learn.microsoft.com/purview/edisc-ref-api-guide"
     kind: "learn"
   - title: "Billing in eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc-billing"
@@ -51,8 +48,8 @@ sources:
   - title: "Create ediscoveryHoldPolicy"
     url: "https://learn.microsoft.com/graph/api/security-ediscoverycase-post-legalholds?view=graph-rest-1.0"
     kind: "learn"
-  - title: "Audit log activities"
-    url: "https://learn.microsoft.com/purview/audit-log-activities"
+  - title: "Create userSource"
+    url: "https://learn.microsoft.com/graph/api/security-ediscoveryholdpolicy-post-usersources?view=graph-rest-1.0"
     kind: "learn"
   - title: "ediscoverySearch: purgeData"
     url: "https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0"
@@ -60,28 +57,22 @@ sources:
   - title: "New-ComplianceSecurityFilter"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancesecurityfilter?view=exchange-ps"
     kind: "learn"
-  - title: "Microsoft Purview pricing details"
-    url: "https://azure.microsoft.com/pricing/details/purview/"
-    kind: "docs"
-  - title: "Create ediscoveryHoldPolicy userSources"
-    url: "https://learn.microsoft.com/graph/api/security-ediscoveryholdpolicy-post-usersources?view=graph-rest-1.0"
+  - title: "Audit log activities"
+    url: "https://learn.microsoft.com/purview/audit-log-activities"
     kind: "learn"
-  - title: "Create ediscoveryHoldPolicy siteSources"
-    url: "https://learn.microsoft.com/graph/api/security-ediscoveryholdpolicy-post-sitesources?view=graph-rest-1.0"
-    kind: "learn"
-related: ["retention","auditing","microsoft-purview-ediscovery-in-product-diagnostics-to-troubleshoot-common-challenges","microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedrive-and-sharep","teams-ai-generated-meeting-memory"]
+related: ["retention","auditing","role-groups","memory","microsoft-purview-compliance-portal-ediscovery-advanced-review-set-explorer","teams-ai-generated-meeting-memory"]
 controls:
   - governs: "Who holds eDiscovery Manager and eDiscovery Administrator permissions"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Role groups > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users"
+      path: "Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users"
       docs: "https://learn.microsoft.com/purview/edisc-permissions"
     api:
       kind: "powershell"
       call: "Add-RoleGroupMember \"eDiscoveryManager\" -Member <name of security group>"
       docs: "https://learn.microsoft.com/purview/edisc-permissions"
-    note: "Needs Organization Management or Role Management. Choose groups is the alternative to Choose users. Groups use mail-enabled security groups; users are also supported. The command assigns Managers, not Administrators."
+    note: "Needs Organization Management or Role Management. The cmdlet adds a mail-enabled security group to the eDiscovery Managers subgroup only, not to eDiscovery Administrators."
   - governs: "Which users and role groups are members of an eDiscovery case"
     scope: "other"
     ui:
@@ -92,7 +83,7 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/caseMembers"
       docs: "https://learn.microsoft.com/graph/api/security-ediscoverycasemember-post?view=graph-rest-1.0"
-    note: "Only an eDiscovery Administrator can remove members. The user must already be in the eDiscovery Manager role group. The body sets recipientType (user or roleGroup) and id, or smtpAddress (user) or displayName (role group)."
+    note: "Role groups are added under Role groups > Add on the same page."
   - governs: "Which mailboxes and sites an eDiscovery manager can search (search permissions filters)"
     scope: "user"
     ui: null
@@ -100,7 +91,7 @@ controls:
       kind: "powershell"
       call: "New-ComplianceSecurityFilter -FilterName <name of filter> -Users <user or role group> -Filters <filter> -Action All"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancesecurityfilter?view=exchange-ps"
-    note: "Needs Organization Management plus the eDiscovery administrator role; connect to Exchange Online and Security & Compliance PowerShell. Action All applies the filter to all search actions."
+    note: "Needs Organization Management plus the eDiscovery administrator role. Does not cover Exchange public folders."
   - governs: "Creation of a case hold policy"
     scope: "other"
     ui:
@@ -111,7 +102,7 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/legalHolds"
       docs: "https://learn.microsoft.com/graph/api/security-ediscoverycase-post-legalholds?view=graph-rest-1.0"
-    note: "Creates the policy only; the request body requires displayName and optionally sets contentQuery. Mailboxes and sites must be added separately."
+    note: "The request body sets displayName (required) and contentQuery. Mailboxes and sites are added to the policy as separate user and site sources."
   - governs: "Deleting Copilot and AI application data returned by a search"
     scope: "other"
     ui: null
@@ -119,7 +110,7 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData"
       docs: "https://learn.microsoft.com/purview/edisc-search-copilot-data"
-    note: "Needs the Search And Purge role. Remove holds and retention policies on the mailbox first or the data is retained. The request body uses purgeAreas to select mailboxes and purgeType to select recoverable or permanentlyDelete."
+    note: "Needs the Search And Purge role. Remove holds and retention policies on the mailbox first, or the data is retained."
   - governs: "Whether new cases default to premium eDiscovery features"
     scope: "tenant"
     ui:
@@ -127,9 +118,9 @@ controls:
       path: "eDiscovery > Settings > eDiscovery > General > eDiscovery (Premium)"
       docs: "https://learn.microsoft.com/purview/edisc-settings-general"
     api: null
-    note: "eDiscovery Administrator only. Affects new cases only; not available with Microsoft 365 Enterprise E3. A case can override it."
+    note: "eDiscovery Administrators only. Affects new cases only; not available with Microsoft 365 Enterprise E3. Each case can override it."
 confidence: "high"
-dependents: 14
+dependents: 73
 changes:
   - date: "2026-11-19"
     note: "New page: explains Purview eDiscovery cases, holds, roles, search permissions filters, licensing, pay-as-you-go billing and the controls that bound them."
@@ -141,65 +132,68 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 120 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 144 statements confirmed"
+  - date: "2026-12-14"
+    note: "Re-checked against Microsoft Learn: completed the role-group path, added the 30-day delay hold, the Premium case-type caveat, app-only API licensing and Copilot memory item class; dropped the shared-mailbox hold rule and the administrator-licence conflict, which the current pages no longer state."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 121 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-11-27"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 144
-  confirmed: 144
+  claims: 121
+  confirmed: 119
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 2
   attempts: 0
-  hash: "f804e924f36a38f696a53657a20139f9"
+  hash: "f61d3668aaf808ee1e34c526883abfb6"
 ---
 
 ## What it is
 
-Microsoft Purview eDiscovery is the Microsoft 365 tool for finding, preserving, reviewing and exporting electronic content that can be used as evidence in investigations and legal cases. All of that work happens inside a **case**, which holds the searches, holds and review sets of one investigation and has its own member list.
+Microsoft Purview eDiscovery is the Microsoft 365 tool for finding and delivering electronic content that can be used as evidence in investigations and legal cases. The work happens inside a **case**, which holds the searches, holds and review sets of one investigation and has its own member list.
 
-A search can cover Exchange mailboxes, OneDrive accounts, SharePoint sites, Teams, Microsoft 365 Groups and Viva Engage in one query. Microsoft 365 Copilot interactions are stored as items in the user's Exchange Online mailbox, so they are searchable, holdable and exportable like other mailbox content. Microsoft retired the classic eDiscovery experiences on 31 August 2025; this page describes eDiscovery in the Microsoft Purview portal.
+One search can cover Exchange Online mailboxes, OneDrive, SharePoint, Microsoft Teams, Microsoft 365 Groups and Viva Engage. Content that other Microsoft 365 apps store in mailboxes and sites is included. All prompts and responses from AI applications are stored in the user's mailbox, so Copilot interactions are searched, held and exported like other mailbox items, each identified by an item class (for example `IPM.SkypeTeams.Message.Copilot.*` for Microsoft 365 Copilot; Copilot memories are `IPM.Contact`).
 
 ### The parts
 
 | Part | What it does |
 | --- | --- |
-| Search | Finds content with keyword queries and conditions; shows statistics and samples |
-| Hold | Preserves content in chosen mailboxes and sites until the hold is released |
-| Export | Copies results out of their original location into a package you download |
-| Review set (premium) | A Microsoft-provided Azure Storage copy of collected items to filter, tag and analyse |
+| Search | Keyword queries and conditions, with statistics and samples |
+| Hold | Preserves content in chosen mailboxes and sites during the investigation |
+| Export | Copies results from their original location into a package to download |
+| Review set (premium) | A Microsoft-provided Azure Storage location holding copies of collected items to filter, tag and analyse |
 | Search and delete | Removes harmful or high-risk email, Teams chat messages and Copilot and AI application data |
 
-Standard and premium differ by licence: review sets, analytics, tagging and decryption are premium features. Role groups, case membership and search permissions filters decide who can do any of this.
+Review sets, analytics, tagging, decryption and app-only Graph access are premium features. Who can do any of this is set by [Purview role groups](/concepts/role-groups/), case membership and search permissions filters.
 
 ## Why it matters
 
-eDiscovery decides who can read other people's mail, files and chats, and which of that content survives deletion while a case is open. Search reach comes from three things set separately: role-group membership, case membership and search permissions filters. Microsoft documents the filters as the way to build compliance boundaries that limit which mailboxes and sites a given manager can search.
+eDiscovery decides who can read other people's mail, files, chats and Copilot conversations, and which of that content survives deletion while a case is open. Reach is set in three separate places: role-group membership admits a person to eDiscovery, case membership admits them to a case, and search permissions filters narrow which mailboxes and sites their searches reach. Microsoft describes the eDiscovery Administrator as able to view and access all cases, and advises limiting the number of people who hold it.
 
-A hold is a preservation tool tied to a case. Microsoft points to retention policies and retention labels for long-term retention that is not part of an investigation; see [Microsoft Purview retention](/concepts/retention/). New content types matter to eDiscovery when they land in a mailbox or site. Microsoft documents Copilot data by item class, for example IPM.SkypeTeams.Message.Copilot.* for Microsoft 365 Copilot.
+A hold is an investigation tool, not a retention scheme: Microsoft points to retention policies and labels for long-term retention unrelated to investigations (see [Microsoft Purview retention](/concepts/retention/)). For new content types the question is whether they land in a mailbox or site eDiscovery can search, and under which item class.
 
 ## Cost and licensing
 
-Standard eDiscovery for sites, files and email is marked Included in every column of the Microsoft Purview service description table, including Office 365 E3 and Microsoft 365 E3. eDiscovery (premium) is marked Included for E5-level plans, the Microsoft Purview Suite and the Microsoft 365 E5 eDiscovery & Audit add-on, and Not included for Office 365 E3 and Microsoft 365 E3. Compliance boundaries carry no separate licence beyond the applicable eDiscovery licence.
+The Microsoft Purview service description marks **eDiscovery (standard)** for sites, files and email as Included in every plan column it lists, including Office 365 E3 and Microsoft 365 E3. **eDiscovery (premium)** is Included for E5-level plans, the Microsoft Purview Suite and Microsoft 365 E5 eDiscovery and Audit, and Not included for Office 365 E3/A3/G3/F3 and Microsoft 365 E3. The service description gives custodians of held or searched data, and owners of held mailboxes and sites, as examples of users benefiting from the service.
 
-- **Holds** need an eligible licence on every user whose content is preserved. Office 365 F1 and F3 do not include the rights to be the target of a hold. A shared mailbox on hold needs Exchange Online Plan 2, or Plan 1 with the Exchange Online Archiving add-on.
-- **Premium analysis:** the permissions page says the analysed user needs an E5 licence or add-on, and that administrators assigned to the case do not. The service description says both the user and the administrator need the appropriate licence. The two pages differ.
-- **Pay-as-you-go:** Microsoft 365 data and Microsoft 365 AI data storage is included in the enterprise subscription. Storage for non-Microsoft 365 AI data (for example Copilot in Fabric, Security Copilot and connected AI apps) is billed pay-as-you-go when exported directly, added to a review set or exported through Graph. Searches, holds and case management are not billed. A per-GB rate is on the Microsoft Purview pricing page, not the eDiscovery billing page.
-- **Graph APIs with E3 eDiscovery licences** need an Azure subscription for pay-as-you-go. Microsoft states that all APIs except Export APIs do not currently contribute to billing, and Export API usage is billed by volume above a monthly free amount.
+- **Holds:** every user whose content is preserved needs an eligible licence; Office 365 F1 and F3 do not include the rights to be the target of a hold.
+- **Premium analysis:** to analyse a user's data with premium features, that user needs an Office 365 E5 or Microsoft 365 E5 licence, or an E1 or E3 licence plus the Microsoft Purview Suite or eDiscovery and Audit add-on. Case members who use premium features do not need an E5 licence.
+- **Pay-as-you-go (Azure):** storage for Microsoft 365 data and Microsoft 365 AI data (such as Microsoft 365 Copilot) is included in the enterprise subscription. Non-Microsoft 365 AI data (Copilot in Fabric, Security Copilot, connected and cloud AI apps) is billed when exported directly, added to a review set or exported through Graph; search, hold and case management processes are not billed. Charges are calculated daily across active and closed cases and appear in the Azure portal.
+- **Graph APIs with E3 eDiscovery licences** need a pay-as-you-go Azure subscription. Only Export API usage is billed, by volume above a monthly free amount. The billing page refers to the Microsoft Purview pricing page for the per-GB rate.
 
 ## Risks and limits
 
-- **eDiscovery Administrators see every case.** They can open all cases and case data, and Microsoft advises limiting how many people hold the role. The permissions page says eDiscovery Managers can only access and manage the cases they create, and also that, for users who are not eDiscovery Administrators, the cases shown are those where the user is a member.
-- **A case can lock itself.** If the only member of a case leaves, nobody except an eDiscovery Administrator can open it. Only an Administrator can remove members.
-- **Role-group edits silently change case access.** Adding or removing a role on a role group that is a case member removes the role group from every case it belongs to.
-- **Group type matters.** When adding a group to the eDiscovery Managers subgroup, use a mail-enabled security group; individual users can also be assigned. Distribution groups and Microsoft 365 Groups are unsupported, and a mail-enabled security group cannot be a case member.
-- **Holds are snapshots and take time.** A group's membership is captured when the hold is created; later members are not held. A hold can take up to 24 hours to take effect. SharePoint Recycle Bin content is not indexed, and a hold on a subsite lands on the parent site.
-- **Filters have a ceiling.** A search query can have at most 100 conditions, counting the query and all search permissions filters applied to the user. Filters cannot limit searches of Exchange public folders.
-- **Deleting Copilot data needs holds removed first.** A hold or retention policy on the mailbox keeps the data. The AI-data page documents up to 10 items per mailbox at a time, and deleting a conversation does not delete the associated Copilot memory. The Graph purgeData reference instead documents a maximum of 100 items per location; the two pages differ.
-- **Search and purge is not supported on a mailbox with a litigation hold.**
-- **Required enterprise apps** must be enabled for sign-in or some view, filter and search features fail.
-- **App-only authentication for eDiscovery cmdlets in Security & Compliance PowerShell is unsupported;** Microsoft says to move automations to Graph.
+- **eDiscovery Administrators reach every case.** They can access case data for any case in the organisation. Keep the role small.
+- **A case can be orphaned.** If its only member leaves, nobody, including Organization Management, can open it except an eDiscovery Administrator, who can add a new member.
+- **Role-group edits remove case access.** Adding or removing a role on a role group that is a case member removes it from every case it belongs to.
+- **Group type matters.** The eDiscovery Managers subgroup accepts mail-enabled security groups, not distribution groups or Microsoft 365 Groups; a mail-enabled security group cannot be a case member or an eDiscovery Administrator.
+- **Holds are snapshots and are slow.** Group membership is captured when the hold policy is created; later members are not held. A hold can take up to 24 hours to take effect. A hold on a subsite lands on the parent site, and SharePoint Recycle Bin content is not indexed.
+- **Releasing a hold is delayed.** Removing a location from a hold applies a 30-day delay hold before content can be purged.
+- **Filters have a ceiling and a gap.** A search query can have at most 100 conditions, counting the query and every permissions filter applied to the user. Filters cannot limit who searches Exchange public folders.
+- **Deleting Copilot data needs holds removed first.** A hold or retention policy left on the mailbox keeps the data. The AI-data page allows up to 10 items per mailbox at a time; the purgeData reference says a maximum of 100 items per location. Deleting a conversation does not delete the associated Copilot memory.
+- **The premium toggle is not an entitlement.** All cases created in the portal are the Premium type regardless of licence, and access to premium features is not governed by the case settings toggle.
 
 ## Governance controls
 
@@ -208,32 +202,45 @@ Standard eDiscovery for sites, files and email is marked Included in every colum
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who holds eDiscovery Manager and eDiscovery Administrator permissions</strong><br><small>Tenant</small><br><small class="controls__note">Needs Organization Management or Role Management. Choose groups is the alternative to Choose users. Groups use mail-enabled security groups; users are also supported. The command assigns Managers, not Administrators.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Role groups › eDiscovery Manager › Edit › Manage eDiscovery Manager › Choose users <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember &quot;eDiscoveryManager&quot; -Member &lt;name of security group&gt;</code> <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users and role groups are members of an eDiscovery case</strong><br><small class="controls__note">Only an eDiscovery Administrator can remove members. The user must already be in the eDiscovery Manager role group. The body sets recipientType (user or roleGroup) and id, or smtpAddress (user) or displayName (role group).</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>eDiscovery › Cases › case › Case settings › Access and permissions › Users › Add <a href="https://learn.microsoft.com/purview/edisc-settings-access-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/caseMembers</code> <a href="https://learn.microsoft.com/graph/api/security-ediscoverycasemember-post?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which mailboxes and sites an eDiscovery manager can search (search permissions filters)</strong><br><small>User</small><br><small class="controls__note">Needs Organization Management plus the eDiscovery administrator role; connect to Exchange Online and Security &amp; Compliance PowerShell. Action All applies the filter to all search actions.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-ComplianceSecurityFilter -FilterName &lt;name of filter&gt; -Users &lt;user or role group&gt; -Filters &lt;filter&gt; -Action All</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancesecurityfilter?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Creation of a case hold policy</strong><br><small class="controls__note">Creates the policy only; the request body requires displayName and optionally sets contentQuery. Mailboxes and sites must be added separately.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>eDiscovery › Cases › case › Hold policies › Create policy <a href="https://learn.microsoft.com/purview/edisc-hold-create" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/legalHolds</code> <a href="https://learn.microsoft.com/graph/api/security-ediscoverycase-post-legalholds?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Deleting Copilot and AI application data returned by a search</strong><br><small class="controls__note">Needs the Search And Purge role. Remove holds and retention policies on the mailbox first or the data is retained. The request body uses purgeAreas to select mailboxes and purgeType to select recoverable or permanentlyDelete.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData</code> <a href="https://learn.microsoft.com/purview/edisc-search-copilot-data" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether new cases default to premium eDiscovery features</strong><br><small>Tenant</small><br><small class="controls__note">eDiscovery Administrator only. Affects new cases only; not available with Microsoft 365 Enterprise E3. A case can override it.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>eDiscovery › Settings › eDiscovery › General › eDiscovery (Premium) <a href="https://learn.microsoft.com/purview/edisc-settings-general" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who holds eDiscovery Manager and eDiscovery Administrator permissions</strong><br><small>Tenant</small><br><small class="controls__note">Needs Organization Management or Role Management. The cmdlet adds a mail-enabled security group to the eDiscovery Managers subgroup only, not to eDiscovery Administrators.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Role groups › Role groups for Microsoft Purview solutions › eDiscovery Manager › Edit › Manage eDiscovery Manager › Choose users <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember &quot;eDiscoveryManager&quot; -Member &lt;name of security group&gt;</code> <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users and role groups are members of an eDiscovery case</strong><br><small class="controls__note">Role groups are added under Role groups &gt; Add on the same page.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>eDiscovery › Cases › case › Case settings › Access and permissions › Users › Add <a href="https://learn.microsoft.com/purview/edisc-settings-access-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/caseMembers</code> <a href="https://learn.microsoft.com/graph/api/security-ediscoverycasemember-post?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which mailboxes and sites an eDiscovery manager can search (search permissions filters)</strong><br><small>User</small><br><small class="controls__note">Needs Organization Management plus the eDiscovery administrator role. Does not cover Exchange public folders.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-ComplianceSecurityFilter -FilterName &lt;name of filter&gt; -Users &lt;user or role group&gt; -Filters &lt;filter&gt; -Action All</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-compliancesecurityfilter?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Creation of a case hold policy</strong><br><small class="controls__note">The request body sets displayName (required) and contentQuery. Mailboxes and sites are added to the policy as separate user and site sources.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>eDiscovery › Cases › case › Hold policies › Create policy <a href="https://learn.microsoft.com/purview/edisc-hold-create" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/legalHolds</code> <a href="https://learn.microsoft.com/graph/api/security-ediscoverycase-post-legalholds?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Deleting Copilot and AI application data returned by a search</strong><br><small class="controls__note">Needs the Search And Purge role. Remove holds and retention policies on the mailbox first, or the data is retained.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData</code> <a href="https://learn.microsoft.com/purview/edisc-search-copilot-data" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether new cases default to premium eDiscovery features</strong><br><small>Tenant</small><br><small class="controls__note">eDiscovery Administrators only. Affects new cases only; not available with Microsoft 365 Enterprise E3. Each case can override it.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>eDiscovery › Settings › eDiscovery › General › eDiscovery (Premium) <a href="https://learn.microsoft.com/purview/edisc-settings-general" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-**Roles.** Assigning eDiscovery permissions needs the Organization Management role group or the Role Management role. Administrators can add themselves to any case. Deleting data needs the Search And Purge role, which Organization Management and Data Investigator hold by default. The Graph purgeData reference instead says this role is only available to Organization Management members; the references differ.
+**Roles.** Assigning eDiscovery permissions needs the Organization Management role group or the Role Management role. Creating search permissions filters needs Organization Management plus the eDiscovery administrator role. Deleting AI data needs the Search And Purge role, which Data Investigator and Organization Management hold by default.
 
-**How the controls interact.** Role-group membership gets a person into eDiscovery; case membership gets them into a case; a search permissions filter narrows what their searches, previews, exports and purges reach. Creating the filters needs Organization Management plus the eDiscovery administrator role. The premium default sets the level for new cases only, and each case can override it.
+**How the controls interact.** Role groups admit a person to eDiscovery, case membership admits them to a case, and a permissions filter narrows what their searches reach. The premium default applies to new cases only and can be overridden per case. App-only Graph authentication requires a case with premium features enabled.
 
 **Monitoring.** The audit log records eDiscovery activity, including CaseAdded, HoldCreated and PurviewSearchAdded; see [Microsoft Purview Audit](/concepts/auditing/).
 
 ## What to check
 
-- Review the members of the eDiscovery Manager role group and keep the number of eDiscovery Administrators small.
-- List cases whose only member is one person, and add a second member before that person leaves.
-- Confirm that every user you place on hold holds a licence that includes hold rights, and that groups added to holds were re-added after membership changes.
-- Check that search permissions filters exist where managers should see only part of the tenant, and count how many apply to one user.
-- Review the premium default toggle in eDiscovery settings against the licences you hold.
+- List the members of the eDiscovery Manager role group and its eDiscovery Administrators subgroup, and reduce the administrators to those who need every case.
+- Find cases with a single member and add a second member before that person leaves.
+- Confirm that users placed on hold have a licence with hold rights, and re-add groups to holds after membership changes.
+- Check whether search permissions filters exist where managers should search only part of the tenant, and count the conditions that apply to each user.
+- Confirm whether an Azure pay-as-you-go subscription is linked for eDiscovery, and exclude non-Microsoft 365 AI data from exports that should not be billed.
+- Review the eDiscovery (Premium) default toggle against the licences you hold.
 
 ## Open questions
 
-- Does the portal offer a path to create search permissions filters? The documentation describes four Security & Compliance PowerShell cmdlets and no portal path at the time of writing (November 2026).
-- Can the tenant-wide premium default be scripted? Microsoft documents it as a portal toggle.
-- Which licence statement governs administrators using premium features: the permissions page or the service description?
-- Is the item class table for Copilot and AI data updated for each new Copilot feature, such as meeting memory? Microsoft has not said.
+- Will Microsoft offer a portal path for search permissions filters? At the time of writing (December 2026) they are documented only as Security & Compliance PowerShell cmdlets.
+- Can the tenant-wide eDiscovery (Premium) default be scripted? Microsoft documents only the portal toggle.
+- Which limit applies to purging Copilot data: 10 items per mailbox or 100 items per location?
+- Will the item class table for AI data be updated as each new Copilot feature ships?
+
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risks and limits: premium toggle / behaviour: Access to premium features is not governed by the case settings toggle. | Found: Access to premium features isn't governed by the case settings toggle. | Fix: After this sentence add: "Microsoft's case-settings article nevertheless instructs users to turn on the eDiscovery (Premium) toggle to use premium features in a selected case: https://learn.microsoft.com/purview/edisc-settings-cases." This reports the conflicting guidance without treating the toggle as a licence entitlement. | Source: https://learn.microsoft.com/purview/edisc-cases-manage
+- [supported, minor] controls[1].api; Governance controls: second table row / command: POST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseId}/caseMembers adds a user or role group to a case. | Found: POST /security/cases/ediscoveryCases/{ediscoveryCaseId}/caseMembers The ediscoveryCaseMember can be one of two types: a user or a role group. | Fix: Keep the call. Add to controls[1].note and the rendered row: "The request body sets recipientType to user or roleGroup and identifies the member with id, smtpAddress for a user, or displayName for a role group." These properties are documented at https://learn.microsoft.com/graph/api/security-ediscoverycasemember-post?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/security-ediscoverycasemember-post?view=graph-rest-1.0
+- [supported, minor] controls[3].note; Governance controls: fourth table row / behaviour: Site sources are added to a hold policy separately. | Found: POST /security/cases/ediscoveryCases/{ediscoveryCaseId}/legalHolds/{ediscoveryHoldPolicyId}/siteSources | Fix: Add https://learn.microsoft.com/graph/api/security-ediscoveryholdpolicy-post-sitesources?view=graph-rest-1.0 to sources; it supports the existing statement about separate site sources. | Source: https://learn.microsoft.com/graph/api/security-ediscoveryholdpolicy-post-sitesources?view=graph-rest-1.0
+- [supported, minor] controls[4].api; Governance controls: fifth table row / command: POST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData deletes the AI data returned by the search. | Found: Use the value https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData in the address bar of the request query | Fix: Keep the call. Add to controls[4].note and its rendered row: "The request-body properties purgeAreas and purgeType select the locations and deletion mode." The v1.0 reference documents purgeAreas as mailboxes or teamsMessages and purgeType as recoverable or permanentlyDelete: https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0. | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
+- [supported, minor] Governance controls: Roles / role: Data Investigator holds Search And Purge by default. | Found: The Data Investigator and Organization Management role groups have this role by default. | Fix: After the existing default-role sentence add: "The purgeData API reference instead says Search And Purge is only available to Organization Management members: https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0." The AI-data article supports the existing sentence, but the API reference gives conflicting guidance. | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
+- [contradicted, minor] What to check: pay-as-you-go subscription / consistency: The checklist asks readers to review Azure pay-as-you-go subscription linkage without a corresponding control row. | Found: What to check: "Confirm whether an Azure pay-as-you-go subscription is linked for eDiscovery". The controls table has permissions, case membership, search permissions filters, hold creation, AI-data deletion and the premium default, but no billing-linkage row. | Fix: Remove "Confirm whether an Azure pay-as-you-go subscription is linked for eDiscovery, and" from this checklist bullet. Subscription linkage has no matching controls-table row; do not add a row as part of this correction.
+- [contradicted, minor] What to check: non-Microsoft 365 AI data exclusions / consistency: The checklist asks readers to set export-data exclusions without a corresponding control row. | Found: What to check: "exclude non-Microsoft 365 AI data from exports that should not be billed". The search permissions filtering row governs which locations a manager can search, not the query conditions for excluding AI data from an export. | Fix: Remove "exclude non-Microsoft 365 AI data from exports that should not be billed" from the checklist. Together with the subscription-linkage correction, this removes the entire fifth bullet; do not add control rows.
+-->

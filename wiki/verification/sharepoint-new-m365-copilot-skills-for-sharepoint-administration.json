@@ -2,33 +2,105 @@
   "slug": "sharepoint-new-m365-copilot-skills-for-sharepoint-administration",
   "roadmapId": 501455,
   "title": "SharePoint admin center: Copilot skills for step-by-step guidance and multi-criteria site search",
-  "status": "verified-with-gaps",
-  "date": "2026-11-25",
+  "status": "held",
+  "date": "2026-12-14",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 44,
-    "confirmed": 42,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 0,
-    "major": 1,
-    "minor": 3
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-14",
+    "reasons": [
+      "1 blocking finding (claim 39)"
+    ]
   },
-  "summary": "The briefing passes: Microsoft documentation supports the feature, licensing, automatic availability and both control rows; the earlier fetch warnings were not evidence of broken links. The assertion about how commonly administrators hold Copilot licences is unsupported, and three minor qualifications need correction. Historical correction instructions embedded in the briefing were treated as history, not followed.",
+  "counts": {
+    "claims": 45,
+    "confirmed": 41,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 1,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "Hold: the briefing says Microsoft Copilot requires a qualifying prerequisite licence, but its cited requirements page now explicitly permits purchase without one. The roadmap facts and both control rows are supported; the reporting licence qualification, unsupported administrator-licensing generalisation and several minor governance details also need correction.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary",
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap names step-by-step task guidance and multi-criteria site search as the two new skills.",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant) and no other cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing: opening paragraph; title; summary",
+      "type": "record",
+      "claim": "The roadmap names step-by-step task guidance and multi-criteria site search as the two new Copilot skills.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We’re excited to announce two new Copilot skills in the SharePoint Admin Center:\n\n- Step-by-Step Task Guidance",
@@ -36,21 +108,21 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "What's changing",
+      "n": 8,
+      "where": "What's changing: step-by-step guidance",
       "type": "behaviour",
-      "claim": "Copilot walks administrators through common tasks with sequential instructions.",
+      "claim": "Copilot walks administrators through the steps for common admin tasks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
-      "quote": "Copilot recommends clear, sequential instructions to guide you from start to finish.",
+      "quote": "Copilot can walk you through the exact steps required to complete common admin tasks.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing",
+      "n": 9,
+      "where": "What's changing: step-by-step guidance",
       "type": "behaviour",
-      "claim": "Microsoft's guidance example asks how to find potentially over-permissioned sites.",
+      "claim": "Microsoft's example asks how to find potentially over-permissioned sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "For example, you can ask questions like \"How can I find sites that are potentially over-permissioned?\"",
@@ -58,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing; Why it matters",
+      "n": 10,
+      "where": "What's changing: step-by-step guidance; Why it matters",
       "type": "behaviour",
-      "claim": "The feature page says the guidance first runs the organization's site permissions report.",
+      "claim": "Microsoft's guidance example says Copilot first runs the organization's site permissions report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "It first runs the site permissions report for your organization, then runs activity-based reports, and finally initiates site access reviews for site owners to review and remediate their sites.",
@@ -69,10 +141,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What's changing; Why it matters",
+      "n": 11,
+      "where": "What's changing: step-by-step guidance; Why it matters",
       "type": "behaviour",
-      "claim": "The feature page says the guidance next runs activity-based reports.",
+      "claim": "Microsoft's guidance example says Copilot next runs activity-based reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "It first runs the site permissions report for your organization, then runs activity-based reports, and finally initiates site access reviews for site owners to review and remediate their sites.",
@@ -80,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 12,
+      "where": "What's changing: step-by-step guidance; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The feature page says the guidance initiates site access reviews for owners to review and remediate sites.",
+      "claim": "Microsoft's guidance example says Copilot finally initiates site access reviews for site owners.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "It first runs the site permissions report for your organization, then runs activity-based reports, and finally initiates site access reviews for site owners to review and remediate their sites.",
@@ -91,10 +163,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing; summary",
+      "n": 13,
+      "where": "What's changing: multi-criteria site search; summary; Why it matters",
       "type": "behaviour",
-      "claim": "Multi-criteria site search accepts several conditions in one request.",
+      "claim": "Multi-criteria site search accepts several conditions in one natural-language request.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "Copilot can help you find sites by querying on multiple conditions at once.",
@@ -102,10 +174,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing",
+      "n": 14,
+      "where": "What's changing: multi-criteria site search",
       "type": "behaviour",
-      "claim": "Copilot returns a filtered list of sites matching the search criteria.",
+      "claim": "Multi-criteria site search returns a filtered list of sites matching the criteria.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "Copilot generates a filtered list of sites based on your criteria.",
@@ -113,10 +185,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing",
+      "n": 15,
+      "where": "What's changing: roadmap search example",
       "type": "record",
-      "claim": "The roadmap's search example is sites inactive for more than 60 days and shared externally.",
+      "claim": "The roadmap example searches for externally shared sites inactive for more than 60 days.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Example: “Find sites that have been inactive for more than 60 days and are shared externally.”",
@@ -124,10 +196,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing",
+      "n": 16,
+      "where": "What's changing: Learn search example",
       "type": "behaviour",
-      "claim": "The Learn search example is sites created in the last month and shared externally.",
+      "claim": "The Learn example searches for externally shared sites created in the last month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "For example, you can type a query like \"Find sites created in the last month that are shared externally.\"",
@@ -135,10 +207,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Scope: Where",
+      "n": 17,
+      "where": "What's changing: opening paragraph; Scope: Where",
       "type": "admin-path",
-      "claim": "Administrators open the pane with the Copilot button in the SharePoint admin center's upper right shell.",
+      "claim": "Administrators open the experience using the Copilot button in the upper right shell of the SharePoint admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "Select the Copilot button in the upper right shell to launch Copilot in the SharePoint admin center.",
@@ -146,8 +218,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 18,
+      "where": "What's changing: named site; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Copilot can return a named site's name, URL, creator, external sharing status, sensitivity labels and storage status.",
       "status": "supported",
@@ -157,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
+      "n": 19,
+      "where": "What's changing: voice input",
       "type": "behaviour",
-      "claim": "Copilot supports voice input for dictated queries.",
+      "claim": "The Learn page additionally documents dictating queries through voice input, which the roadmap description does not mention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "Voice input enables you to dictate queries into Copilot, improving accessibility and ease of use.",
@@ -168,10 +240,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Risk assessment: Security & identity",
+      "n": 20,
+      "where": "What's changing: voice input; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "First use of the microphone prompts for browser permission.",
+      "claim": "The browser prompts for microphone permission the first time voice input is used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "In the SharePoint admin center, with Copilot open, select the microphone in your chat window. The first time, you're prompted to grant permission in your browser window.",
@@ -179,21 +251,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap description does not mention named-site details or voice input.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "- Step-by-Step Task Guidance\n\nCopilot can now walk you through the exact steps required to complete common admin tasks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "n": 21,
+      "where": "What's changing: final paragraph; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Microsoft says Copilot makes no configuration changes on the administrator's behalf.",
+      "claim": "Microsoft states that Copilot does not make configuration changes on the administrator's behalf.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "To maintain your security and privacy, Copilot doesn't make any configuration changes on your behalf.",
@@ -201,87 +262,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: status; What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\",",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: clouds; What's changing; Scope: Where",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and no other cloud.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: platforms; What's changing; Scope: Where",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: targetDate; What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The roadmap target is October CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2025\",",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null,",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters; Risk assessment; Scope: Who; rationale: impact",
-      "type": "role",
-      "claim": "The feature is available to SharePoint administrators rather than end users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
-      "quote": "Which admin roles can use Copilot in the SharePoint admin center?\n\nThe feature is available to SharePoint administrators.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
       "where": "Risk assessment: Data exposure; Scope: Who; rationale: risk",
-      "type": "behaviour",
-      "claim": "Copilot respects role-based access controls and shows only information and controls accessible to the user.",
+      "type": "applicability",
+      "claim": "Copilot respects role-based access controls and shows only information and controls accessible to the administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "Copilot in the SharePoint admin center respects role-based access controls and only shows information and controls that the user has access to.",
@@ -289,43 +273,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: defaultState; summary; Why it matters; Risk assessment; Scope: Rollout",
-      "type": "default",
-      "claim": "Copilot is on automatically for customers whose subscriptions include SharePoint and Microsoft Copilot.",
+      "n": 23,
+      "where": "Risk assessment: Security & identity; Scope: Who; summary",
+      "type": "role",
+      "claim": "The feature is available to SharePoint administrators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
-      "quote": "Copilot is automatically enabled for customers whose subscriptions include SharePoint and Microsoft Copilot.",
+      "quote": "Which admin roles can use Copilot in the SharePoint admin center? The feature is available to SharePoint administrators.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The feature is included with a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
-      "quote": "This feature is included with a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "licensing.notes; Cost and licensing; Scope: Who; Governance guidance: Before rollout",
-      "type": "licensing",
-      "claim": "Administrators need an assigned Microsoft Copilot licence to use this pane.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
-      "quote": "When you purchase and assign Microsoft Copilot licenses for your tenant, admin users who have a Copilot license can use Copilot in the SharePoint admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "A Microsoft 365 subscription including SharePoint is a prerequisite.",
+      "claim": "The feature requires a Microsoft 365 subscription that includes SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "You must have a Microsoft 365 subscription that includes SharePoint and a license for Microsoft Copilot",
@@ -333,43 +295,43 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Cost and licensing",
+      "n": 25,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft Copilot also requires a qualifying prerequisite licence.",
+      "claim": "The feature is included with a Microsoft Copilot licence, supporting the included licensing model.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
+      "quote": "This feature is included with a Microsoft Copilot license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing; controls[1].note; Governance guidance; Governance controls",
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance",
       "type": "licensing",
-      "claim": "The cmdlet reference requires SharePoint Advanced Management for Data access governance reports.",
+      "claim": "Administrators using this pane need their own assigned Microsoft Copilot licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
-      "quote": "SharePoint Advanced Management (SAM) license is required to run these reports.",
-      "severity": "minor",
-      "fix": "Retain the cmdlet-reference attribution. Qualify the reporting requirement in the note, prose and checklist: 'The snapshot report shown here requires SharePoint Advanced Management. The Data access governance overview also documents limited activity reporting with Microsoft 365 E5, without snapshot reports or remedial actions.' The overview is https://learn.microsoft.com/sharepoint/data-access-governance-reports."
-    },
-    {
-      "n": 31,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The requirements page says SharePoint Advanced Management is available as part of Microsoft 365 Copilot or as an add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "SharePoint Advanced Management is available as part of Microsoft 365 Copilot or as an add-on.",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
+      "quote": "When you purchase and assign Microsoft Copilot licenses for your tenant, admin users who have a Copilot license can use Copilot in the SharePoint admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 27,
+      "where": "front matter: defaultState; summary; Why it matters; Risk assessment; Scope: Rollout",
+      "type": "default",
+      "claim": "The experience is on automatically for customers whose subscriptions include SharePoint and Microsoft Copilot, without an enablement action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
+      "quote": "Copilot is automatically enabled for customers whose subscriptions include SharePoint and Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "controls[0].note; Risk assessment; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "Adding administrators to the custom security group CopilotForM365AdminExclude disables this Copilot experience for them.",
+      "claim": "Adding administrators to a custom security group named CopilotForM365AdminExclude disables their Copilot experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
       "quote": "To disable Copilot in the SharePoint admin center, set up a custom security group called CopilotForM365AdminExclude, and then add the administrators you don't want to have the Copilot experience.",
@@ -377,29 +339,29 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "The Microsoft Entra admin center path is Entra ID > Groups > All groups > group > Members > + Add.",
+      "n": 29,
+      "where": "Governance controls: paragraph after table",
+      "type": "absence",
+      "claim": "The feature page describes only the exclusion group for disabling this experience and no tenant-wide admin-center switch.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-groups",
-      "quote": "Browse to Entra ID > Groups > All groups.\n3. Select the group you need to manage.\n4. Select either Members or Owners.",
+      "source": null,
+      "quote": "Searched: \"SharePoint admin center\" \"Copilot\" \"disable\" tenant switch. Read the feature FAQ and search results; the feature page documents the exclusion group, not a tenant-wide switch. Other SharePoint availability controls returned concern a different Copilot experience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "command",
-      "claim": "POST /v1.0/groups/{group-id}/members/$ref adds a member to the exclusion security group.",
+      "n": 30,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The Entra membership path is Entra ID > Groups > All groups > group > Members > + Add.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-post-members",
-      "quote": "POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref",
-      "severity": "minor",
-      "fix": "Keep the endpoint unchanged. Append to controls[0].note and the rendered note: 'The request body sets @odata.id to the reference for the administrator being added.'"
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-groups",
+      "quote": "Browse to Entra ID > Groups > All groups. Select the group you need to manage. Select either Members or Owners. Select + Add (members or owners).",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 35,
+      "n": 31,
       "where": "controls[0].note; Governance controls: first row",
       "type": "role",
       "claim": "The Entra group-management procedure requires Groups Administrator or User Administrator.",
@@ -410,10 +372,21 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 32,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "POST /v1.0/groups/{group-id}/members/$ref adds an administrator to the exclusion security group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-post-members",
+      "quote": "POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref",
+      "severity": "minor",
+      "fix": "Keep the endpoint unchanged. Append to controls[0].note and the rendered note: 'The request body sets @odata.id to the reference for the administrator being added.' The cited reference documents @odata.id for this POST operation."
+    },
+    {
+      "n": 33,
       "where": "controls[1].ui; Governance controls: second row",
       "type": "admin-path",
-      "claim": "Data access governance reports are reached in the SharePoint admin center through Reports > Data access governance.",
+      "claim": "Data access governance reports are reached through SharePoint admin center > Reports > Data access governance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
       "quote": "In the left pane, expand Reports and then select Data access governance.",
@@ -421,10 +394,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 34,
       "where": "controls[1].api; Governance controls: second row",
       "type": "command",
-      "claim": "Start-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers -Workload SharePoint -ReportType Snapshot -Name <name> -CountOfUsersMoreThan <count> generates the report.",
+      "claim": "Start-SPODataAccessGovernanceInsight with PermissionedUsers, SharePoint, Snapshot, Name and CountOfUsersMoreThan generates the displayed report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
       "quote": "Start-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers -Workload SharePoint -ReportType Snapshot -Name \"OversharingBaselineReport\" -CountOfUsersMoreThan 0",
@@ -432,21 +405,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[1].note; Governance controls: second row and following prose",
-      "type": "role",
-      "claim": "Accessing the Data access governance reporting experience requires SharePoint administrator credentials.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-      "quote": "Sign in to the SharePoint admin center with the SharePoint administrator credentials for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The reporting cmdlet generates a report rather than restricting Copilot.",
+      "n": 35,
+      "where": "controls[1].note; Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "The reporting operation generates an oversharing report rather than restricting Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
       "quote": "This cmdlet generates Data Access Governance (DAG) reports meant to provide insights into potential oversharing of sensitive data in SharePoint and/or OneDrive for Business.",
@@ -454,70 +416,125 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Governance controls: prose following table",
-      "type": "absence",
-      "claim": "The feature page documents the exclusion group but no tenant-wide admin-center switch to turn this experience off.",
+      "n": 36,
+      "where": "controls[1].note; Governance controls: final paragraph",
+      "type": "role",
+      "claim": "The reporting procedure uses the SharePoint administrator role.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"SharePoint admin center\" \"disable\" \"tenant\". Read the feature page's enable/disable FAQ; it gives CopilotForM365AdminExclude, not a tenant-wide UI switch. Search results about KnowledgeAgentScope concern site-level Copilot, not this admin pane.",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "Sign in to the SharePoint admin center with the SharePoint administrator credentials for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing; controls[1].note; Governance guidance; Governance controls",
+      "type": "licensing",
+      "claim": "The cmdlet reference says SharePoint Advanced Management is required to run Data access governance reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
+      "quote": "SharePoint Advanced Management (SAM) license is required to run these reports.",
+      "severity": "minor",
+      "fix": "Retain the cmdlet-reference attribution, but qualify the reporting requirement in the prose, checklist and row note: 'The snapshot report shown here requires SharePoint Advanced Management. The Data access governance overview also documents limited activity reporting with Microsoft 365 E5, without snapshot reports or remedial actions.' The overview is https://learn.microsoft.com/sharepoint/data-access-governance-reports."
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: final paragraph",
+      "type": "licensing",
+      "claim": "SharePoint Advanced Management is available as part of Microsoft 365 Copilot or as an add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "SharePoint Advanced Management is available as part of Microsoft 365 Copilot or as an add-on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: first paragraph, final sentence",
+      "type": "licensing",
+      "claim": "Microsoft's requirements page says a Microsoft Copilot licence also needs a qualifying prerequisite licence.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "severity": "blocker",
+      "fix": "Replace the final sentence of the first Cost and licensing paragraph with: 'Microsoft's requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the feature-specific SharePoint subscription prerequisite unchanged. Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements."
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: second paragraph",
+      "type": "licensing",
+      "claim": "A tenant without Microsoft Copilot licences would need to purchase licences for the SharePoint administrators who will use this experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
+      "quote": "When you purchase and assign Microsoft Copilot licenses for your tenant, admin users who have a Copilot license can use Copilot in the SharePoint admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
       "where": "rationale: cost",
-      "type": "absence",
-      "claim": "The feature page states no separate meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot skills\" \"SharePoint\" \"pricing\" \"meter\". Read the entire Copilot skills in the SharePoint admin center page, including its cost FAQ; it says included with a Microsoft Copilot license and names no separate meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "rationale: cost",
       "type": "behaviour",
       "claim": "Only a subset of administrators in most tenants hold a Microsoft Copilot licence.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"SharePoint administrators\" \"most\" \"license\". Read the feature page's licensing FAQ and Microsoft Copilot requirements; neither states the prevalence of administrator licensing across tenants.",
+      "quote": "Searched: \"Copilot\" \"SharePoint administrators\" \"most\" \"license\". Read the feature FAQ and Microsoft Copilot requirements and reviewed licensing search excerpts; none states how common Copilot licensing is among administrators across tenants.",
       "severity": "major",
       "fix": "Remove 'which only a subset of administrators in most tenants will hold' from the cost rationale."
     },
     {
+      "n": 42,
+      "where": "rationale: cost",
+      "type": "absence",
+      "claim": "The feature's Learn page states no separate usage meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot skills\" \"SharePoint\" cost meter. Read the complete feature page and Microsoft Copilot requirements; reviewed pay-as-you-go meter search excerpts. The feature page names the Copilot licence, not a separate meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 43,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The governance checklist asks readers to check Microsoft Purview Audit, but that monitoring surface has no controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: 'Check in Microsoft Purview Audit which records appear for Copilot in the SharePoint admin center'. Table: 'Which administrators can use Copilot in the SharePoint admin center'; 'Data access governance reports'.",
-      "severity": "minor",
-      "fix": "Remove the checklist bullet beginning 'Check in Microsoft Purview Audit'. Retain the audit-event question in Open questions; do not add a control row."
+      "where": "Why it matters: opening sentence; rationale: impact",
+      "type": "availability",
+      "claim": "This SharePoint admin-center feature is for administrators rather than end users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
+      "quote": "Which admin roles can use Copilot in the SharePoint admin center? The feature is available to SharePoint administrators.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 44,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-06T23:04:41.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-06T23:04:41\",",
-      "severity": null,
-      "fix": null
+      "where": "front matter: action",
+      "type": "consistency",
+      "claim": "The review action rating fits a launched, automatically enabled feature with medium cost and an exclusion decision.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"review\"; status: \"launched\"; cost: \"medium\"; defaultState: \"on\". The body says it is enabled automatically and asks service owners to decide which administrators should be excluded.",
+      "severity": "minor",
+      "fix": "Set action to 'act-now': the assessment scale assigns that rating to a launched change that reaches users automatically, has medium-or-higher cost and presents a control or decision. Keep the low risk and impact ratings unchanged."
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist's instruction to check Microsoft Purview Audit has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Check in Microsoft Purview Audit which records appear for Copilot in the SharePoint admin center'. The table contains only the administrator exclusion group and Data access governance reports.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullet beginning 'Check in Microsoft Purview Audit'. Retain the audit-event question in Open questions; do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-11-25T14:00:41.532Z",
+    "at": "2026-12-14T09:01:14.909Z",
     "summary": {
       "links": 7,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -528,8 +545,8 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/copilot-skills-sharepoint-admin-centers",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
@@ -538,23 +555,23 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-groups",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/group-post-members",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -563,7 +580,7 @@
         "side": "ui",
         "governs": "Which administrators can use Copilot in the SharePoint admin center",
         "docs": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-groups",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Entra ID",
           "Groups",
@@ -571,20 +588,14 @@
           "Members",
           "+ Add"
         ],
-        "missing": [
-          "Entra ID",
-          "Groups",
-          "All groups",
-          "Members",
-          "+ Add"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which administrators can use Copilot in the SharePoint admin center",
         "docs": "https://learn.microsoft.com/graph/api/group-post-members",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/groups/members",
         "found": false
       },
@@ -593,24 +604,21 @@
         "side": "ui",
         "governs": "Data access governance reports used in the over-permissioned-sites guidance (today's alternative)",
         "docs": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Reports",
           "Data access governance"
         ],
-        "missing": [
-          "Reports",
-          "Data access governance"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Data access governance reports used in the over-permissioned-sites guidance (today's alternative)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Start-SPODataAccessGovernanceInsight",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -618,6 +626,12 @@
   "history": [
     {
       "date": "2026-11-18",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

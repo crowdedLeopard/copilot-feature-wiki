@@ -107,18 +107,20 @@ changes:
     note: "Corrected: private-community access for theme moderation now follows Microsoft's FAQ; removed two checklist steps on theme actions; added the request-body note to the Graph role row."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 76
+  claims: 76
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 2
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "c17deb6dbe0ff0584d1d2810252f75b1"
 ---
 
@@ -216,9 +218,11 @@ cost: Low. The permission is a role setting with no licence of its own published
 impact: Low. Only Engage admins and the corporate communicators they choose see the change; employees notice only through moderation actions such as muted conversations.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: final bullet; Risk assessment: Data exposure / applicability: Disabling AI Summarization for the tenant stops all processing of Engage threads, without qualification for user or group policies. | Found: Individual user and group level policies always take priority over a tenant-level policy. | Fix: Replace 'Disabling it for the tenant stops all processing of Engage threads and retroactively deletes history data' with 'The Disabled state stops processing of Engage threads and tenant disablement retroactively deletes history data; individual user and group policies take priority over a tenant-level policy, so check those policies before relying on a tenant-wide disable policy.' In Risk assessment, qualify 'governs whether processing happens at all' as 'governs processing through tenant, user and group policies, with user and group policies taking priority'. Source: https://learn.microsoft.com/viva/engage/engage-ai-summarization. | Source: https://learn.microsoft.com/viva/engage/engage-ai-summarization
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to review and retire moderation themes is represented in the controls table. | Found: Review the theme list against the 30-theme limit and retire themes that produce noise. | Table rows cover permission assignment, Corporate Communicator role assignment and AI Summarization, not theme management. | Fix: Remove the After rollout checklist bullet beginning 'Review the theme list against the 30-theme limit'; theme management has no corresponding controls-table row. Do not add a row as part of this correction.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to use network export or eDiscovery is represented in the controls table. | Found: Use network export or eDiscovery for conversations older than 30 days, which drop out of the advanced moderation pages. | No controls-table row covers network export or eDiscovery. | Fix: Remove the After rollout checklist bullet beginning 'Use network export or eDiscovery'; neither mechanism has a controls-table row. Keep the supported retrieval information in Risk assessment and do not add rows as part of this correction.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to review and retire moderation themes is represented in the controls table. | Found: Review the theme list against the 30-theme limit and retire themes that produce noise. The table covers permission assignment, Corporate Communicator role assignment and AI Summarization, not theme management. | Fix: Remove the After rollout bullet 'Review the theme list against the 30-theme limit and retire themes that produce noise.' It has no corresponding controls-table row; do not add a row as part of this correction.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to use network export or eDiscovery is represented in the controls table. | Found: Use network export or eDiscovery for conversations older than 30 days, which drop out of the advanced moderation pages. The controls table has no network export or eDiscovery row. | Fix: Remove the After rollout bullet 'Use network export or eDiscovery for conversations older than 30 days, which drop out of the advanced moderation pages.' Keep the supported retrieval information in Risk assessment; do not add rows as part of this correction.
 -->

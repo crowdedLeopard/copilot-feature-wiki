@@ -69,18 +69,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 7 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 48
+  confirmed: 41
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 7
+  attempts: 1
   hash: "b4ab85a8d3d9412d314f8852e71c3301"
 ---
 
@@ -173,4 +175,16 @@ Safe senders are managed separately. The Learn page on junk email settings says 
 risk: Low. The roadmap says existing default behaviour is not changed, and loading all content by default is available only if the customer admin allows it; Microsoft Learn documents no admin switch for it yet.
 cost: Low. The only cost the sources show is admin and help desk time; no licence or meter for this feature is published, and the roadmap record names none.
 impact: Low. The roadmap says existing default behaviour is unchanged, so most users see no difference until a new setting is chosen; who chooses it is not stated.
+-->
+
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState; Open questions: initial settings and admin allowance / default: The initial state of the new controls and whether the admin allowance starts allowed are not stated. | Found: The default value is blank ($null). When no values are specified, users can select only Show when safe and Always block. Always allow isn't available | Fix: Set defaultState to user-opt-in and replace the initial-state question with: 'Users can select Show when safe or Always block by default. Always allow is unavailable unless the administrator includes LoadAll in ExternalContentSettingsAllowed.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-externalcontentsettingsallowed. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-externalcontentsettingsallowed
+- [contradicted, blocker] What's changing; Governance guidance: Before rollout and After rollout / absence: Microsoft Learn has no documentation for this feature. | Found: The ExternalContentSettingsAllowed parameter specifies the external content visibility options that are available to users in Outlook on the web and the new Outlook for Windows | Fix: Replace the documentation-absence sentence with: 'As of December 2026, Microsoft Learn documents these settings under the ExternalContentSettingsAllowed parameter of Set-OwaMailboxPolicy.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-externalcontentsettingsallowed. Remove the advice to wait for a Learn page to appear. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-externalcontentsettingsallowed
+- [contradicted, blocker] What's changing: where users find the settings / absence: Microsoft has not said where users find the external-content settings. | Found: at Settings > Mail > Junk email > External content visibility. | Fix: Replace this absence with: 'In Outlook on the web and new Outlook for Windows, users find these choices at Settings > Mail > Junk email > External content visibility.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-externalcontentsettingsallowed. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-externalcontentsettingsallowed
+- [contradicted, blocker] What's changing: who selects block-all; Open questions: block-all ownership; rationale: impact / absence: Microsoft has not said whether the block-all option is chosen by users or configured by administrators. | Found: BlockAll: Users can select Always block. | Fix: Replace this absence and its open question with: 'Users select Always block; administrators control which choices are available through the mailbox policy's ExternalContentSettingsAllowed parameter.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-externalcontentsettingsallowed. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-externalcontentsettingsallowed
+- [contradicted, blocker] controls[0].ui and api; What's changing; Risk assessment; Governance controls; rationale: risk / absence: Neither an admin UI nor automation is documented for allowing users to load all external content by default. | Found: Set-OwaMailboxPolicy -Identity "OwaMailboxPolicy-Default" -ExternalContentSettingsAllowed "LoadWhenSafe","BlockAll","LoadAll" | Fix: Keep controls[0].ui null: no admin UI for this allowance was found. Set controls[0].api to kind powershell, call 'Set-OwaMailboxPolicy -Identity <policy> -ExternalContentSettingsAllowed "LoadWhenSafe","BlockAll","LoadAll"', docs https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy. Replace repeated claims that no admin control exists with: 'Include LoadAll in ExternalContentSettingsAllowed to make Always allow available to users covered by the policy; this enables a user choice rather than selecting it for them.' | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy
+- [contradicted, blocker] controls[0].scope and note; Governance controls table / absence: The scope of the administrator allowance is not documented. | Found: A mailbox can only have one Outlook on the web mailbox policy applied to it. You can create different policies for different types of users in your Exchange Online organization. | Fix: Set controls[0].scope to user and replace the scope-absence note with: 'The allowance is configured in the Outlook on the web mailbox policy applied to the user's mailbox; these policies also affect new Outlook for Windows.' Cite https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web
+- [contradicted, blocker] Scope: Users and roles; Open questions: admin role / absence: The administrator role needed to configure this allowance is not stated. | Found: | Outlook on thew web mailbox policies | Organization Management <br> Recipient Management | | Fix: Replace the role absence with: 'Managing Outlook on the web mailbox policies requires Organization Management or Recipient Management, or an equivalent custom role group or management role.' Cite https://learn.microsoft.com/exchange/permissions-exo/feature-permissions. Remove the corresponding role question. | Source: https://learn.microsoft.com/exchange/permissions-exo/feature-permissions
 -->

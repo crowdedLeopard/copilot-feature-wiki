@@ -72,15 +72,17 @@ changes:
     note: "Corrected: clouds now reported as listed in the roadmap record, not as an exclusion; autonomy line narrowed to what the roadmap describes; upgrade qualified to eligible calendars; removed the MRM checklist step that had no control row."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0

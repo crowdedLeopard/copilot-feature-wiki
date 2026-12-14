@@ -1,60 +1,49 @@
 # Lint report
 
-Generated 2026-12-14T08:24:08.955Z. 1931 briefings, 108 concepts, 0 quarantined.
-Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 18 held and not published.
+Generated 2026-12-14T09:45:22.121Z. 1927 briefings, 109 concepts, 0 quarantined.
+Independent check: 686 verified, 1350 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 21 held and not published.
 
 ## Errors (0)
 
-## Warnings (47)
+## Warnings (36)
 - _held/agent-365-control-plane-for-agents.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 30, 71, 73, 75)
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
 - _held/dataverse-agent-users-entra-agent-identity.md: held (parked since 2026-11-16, 6 attempts): 2 blocking findings (claims 33, 49)
-- _held/dynamics-365-field-service-optimize-resource-scheduling-optimize-schedules-with-scheduling.md: held (failed since 2026-12-14, 1 attempt): 5 blocking findings (claims 56, 60, 68, 72, 95)
+- _held/dynamics-365-field-service-optimize-resource-scheduling-optimize-schedules-with-scheduling.md: held (failed since 2026-12-14, 2 attempts): 1 blocking finding (claim 117)
 - _held/facilitator.md: held (parked since 2026-11-22, 4 attempts): 1 blocking finding (claim 14)
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
-- _held/managed-environments.md: held (failed since 2026-12-14, 1 attempt): 1 blocking finding (claim 74)
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
-- _held/microsoft-edge-security-update-alerts-in-the-edge-management-service.md: held (failed since 2026-12-14, 1 attempt): 1 blocking finding (claim 58)
-- _held/microsoft-purview-data-loss-prevention-for-microsoft-cowork.md: held (failed since 2026-12-14, 1 attempt): 1 blocking finding (claim 41)
+- _held/microsoft-edge-security-update-alerts-in-the-edge-management-service.md: held (failed since 2026-12-14, 2 attempts): 1 blocking finding (claim 57)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
+- _held/microsoft-viva-advanced-moderation-access-control-for-corporate-communicators.md: held (failed since 2026-12-14, 1 attempt): 1 blocking finding (claim 45)
+- _held/outlook-block-external-images-settings-update.md: held (failed since 2026-12-14, 1 attempt): 7 blocking findings (claims 14, 28, 29, 30, 31, 32, 33)
+- _held/outlook-export-to-pdf-preserving-sensitivity-labels.md: held (failed since 2026-12-14, 1 attempt): 8 blocking findings (claims 18, 19, 23, 29, 30, 31, 32, 49)
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
-- _held/power-automate-process-mining-analyze-processes-using-object-centric-process-mining.md: held (failed since 2026-12-14, 1 attempt): 1 blocking finding (claim 63)
-- _held/purview-dlp-block-sensitive-data-in-copilot-web-search.md: held (failed since 2026-12-14, 1 attempt): 1 blocking finding (claim 35)
+- _held/power-automate-cloud-flows-view-property-value-expanded-inline-in-new-cloud-flow-designer.md: held (failed since 2026-12-14, 1 attempt): 1 blocking finding (claim 36)
+- _held/power-automate-process-mining-analyze-processes-using-object-centric-process-mining.md: held (failed since 2026-12-14, 2 attempts): 1 blocking finding (claim 14)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
+- _held/sharepoint-new-m365-copilot-skills-for-sharepoint-administration.md: held (failed since 2026-12-14, 1 attempt): 1 blocking finding (claim 39)
+- _held/sharepoint-organization-wide-page-templates.md: held (failed since 2026-12-14, 1 attempt): 6 blocking findings (claims 15, 24, 31, 32, 38, 40)
 - _held/table-permissions.md: held (parked since 2026-12-01, 4 attempts): 1 blocking finding (claim 90)
 - features/m365-copilot-copilot-in-sharepoint.md: status drift. Briefing says cancelled, roadmap says launched (queued for refresh)
-- features/m365-copilot-domain-exclusion-web-grounding.md: body link to missing features/purview-dlp-block-sensitive-data-in-copilot-web-search
-- features/microsoft-power-platform-governance-and-administration-operational-health-metrics-for-powe.md: body link to missing concepts/managed-environments
-- features/microsoft-power-platform-governance-and-administration-route-monitor-alert-notifications-t.md: body link to missing concepts/managed-environments
-- features/power-apps-access-updated-visuals-for-row-summaries-across-forms-and-views.md: body link to missing concepts/managed-environments
-- features/power-automate-desktop-flows-configure-notifications-for-desktop-flow-checker-in-admin-por.md: body link to missing concepts/managed-environments
+- features/sharepoint-modern-sharepoint-page-templates.md: body link to missing features/sharepoint-organization-wide-page-templates
 - concepts/app-management.md: body link to missing concepts/facilitator
 - concepts/archive-mailboxes.md: body link to missing concepts/retention
-- concepts/autonomous-agents.md: body link to missing concepts/managed-environments
 - concepts/backup-and-recovery.md: body link to missing concepts/retention
 - concepts/copilot-notebooks.md: body link to missing concepts/retention
-- concepts/data-policies.md: body link to missing concepts/managed-environments
-- concepts/data-residency.md: body link to missing concepts/managed-environments
 - concepts/data-subject-requests.md: body link to missing concepts/retention
-- concepts/dataverse-mcp.md: body link to missing concepts/managed-environments
 - concepts/ediscovery.md: body link to missing concepts/retention
 - concepts/enterprise-data-protection.md: body link to missing concepts/retention
 - concepts/file-upload.md: body link to missing concepts/retention
 - concepts/intelligent-recap.md: body link to missing concepts/retention
-- concepts/mcp.md: body link to missing concepts/managed-environments
 - concepts/meeting-transcripts.md: body link to missing concepts/retention
-- concepts/monitor-hub.md: body link to missing concepts/managed-environments
-- concepts/monitor-hub.md: body link to missing concepts/managed-environments
 - concepts/outlook-data-files.md: body link to missing concepts/retention
-- concepts/security-roles.md: body link to missing concepts/managed-environments
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
-- concepts/sharing.md: body link to missing concepts/managed-environments
 - concepts/version-history.md: body link to missing concepts/retention
-- concepts/work-iq.md: body link to missing concepts/managed-environments
 
-## Info (3010)
+## Info (2951)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -64,7 +53,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/access-zooming-for-continuous-forms-and-multiple-items-forms.md: control "Administrator switch or policy for zoom in Access continuous and pop-up forms" has neither an admin UI nor an API documented
 - features/copilot-studio-block-maker-provided-credentials.md: last checked 7 days ago (re-check due)
 - features/copilot-studio-block-maker-provided-credentials.md: roadmap record modified 2026-12-07T19:23:51, briefing based on 2026-07-02T23:12:48
-- features/copilot-studio-purview-information-protection-labelled-files.md: related "purview-dlp-block-sensitive-data-in-copilot-web-search" is held and not published (the link is dropped from the page until it returns)
 - features/copilot-studio-purview-information-protection-labelled-files.md: control "Separate tenant or agent switch for labelled-file uploads" has neither an admin UI nor an API documented
 - features/copilot-studio-require-human-approval-for-tool-calls.md: last checked 18 days ago (re-check due)
 - features/copilot-studio-require-human-approval-for-tool-calls.md: control "The per-tool, per-agent approval toggle described on the roadmap" has neither an admin UI nor an API documented
@@ -238,7 +226,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-copilot-chat-tools-control.md: control "Tenant-wide switch for the Tools menu itself" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-chats-conversations.md: last checked 16 days ago (re-check due)
 - features/m365-copilot-copilot-chats-conversations.md: control "Whether the Copilot Chats data source and chat results appear in Copilot Search" has neither an admin UI nor an API documented
-- features/m365-copilot-copilot-code.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-copilot-connector-for-datastax-now-available.md: last checked 12 days ago (re-check due)
 - features/m365-copilot-copilot-cowork-for-government-clouds.md: control "Whether Cowork can use Microsoft Edge on users' devices" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-edits-on-a-page-are-highlighted-by-default.md: last checked 15 days ago (re-check due)
@@ -350,7 +337,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-deep-citations-in-copilot.md: low confidence, roadmap text only
 - features/m365-copilot-discover-graph-connector-prompts-in-the-prompt-gallery-when-using-copilot-cha.md: control "Whether graph connector prompts appear in the Prompt Gallery" has neither an admin UI nor an API documented
 - features/m365-copilot-document-snapshot-in-word-personalizes-output.md: control "Switch for the document snapshot or its personalisation on its own" has neither an admin UI nor an API documented
-- features/m365-copilot-domain-exclusion-web-grounding.md: related "purview-dlp-block-sensitive-data-in-copilot-web-search" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-emails-and-mee.md: control "Separate switch for referencing files, emails and meetings when drafting on a selection" has neither an admin UI nor an API documented
 - features/m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-485729.md: control "Separate switch for referencing files, people, emails and meetings when drafting on a selection" has neither an admin UI nor an API documented
 - features/m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-emails.md: control "Separate switch for referencing files, people, emails and meetings when drafting on a selection" has neither an admin UI nor an API documented
@@ -648,7 +634,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-copilot-microsoft-m365-delegated-prompt-publishing-for-organization-prompts.md: control "Delegating prompt publishing to other roles or people" has neither an admin UI nor an API documented
 - features/microsoft-copilot-microsoft-m365-review-pdfs-using-copilot-context-menu-and-ai-actions.md: last checked 8 days ago (re-check due)
 - features/microsoft-copilot-microsoft-m365-review-pdfs-using-copilot-context-menu-and-ai-actions.md: control "Tenant-wide or site-level switch for Copilot actions on PDFs in OneDrive and SharePoint on the web" has neither an admin UI nor an API documented
-- features/microsoft-copilot-studio-agent-readiness-in-microsoft-copilot-studio.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-copilot-studio-agent-readiness-in-microsoft-copilot-studio.md: control "Switch to hide or turn off the Review panel" has neither an admin UI nor an API documented
 - features/microsoft-copilot-studio-agent-sharing-amongst-makers.md: control "Tenant-wide switch that turns maker-to-maker agent sharing off" has neither an admin UI nor an API documented
 - features/microsoft-copilot-studio-cost-visibility-in-preview-chat-and-history.md: last checked 7 days ago (re-check due)
@@ -668,14 +653,11 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-copilot-studio-self-learning-for-copilot-studio-agents.md: last checked 10 days ago (re-check due)
 - features/microsoft-copilot-studio-self-learning-for-copilot-studio-agents.md: control "Whether self-learning recommendations are available to makers" has neither an admin UI nor an API documented
 - features/microsoft-copilot-studio-service-principal-owner-for-workflows.md: control "Whether a service principal can be set as a workflow owner" has neither an admin UI nor an API documented
-- features/microsoft-copilot-studio-share-workflows-with-co-owners-for-collaborative-editing.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
-- features/microsoft-copilot-studio-sql-server-support-in-microsoft-copilot-studio.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-copilot-studio-sql-server-support-in-microsoft-copilot-studio.md: last checked 7 days ago (re-check due)
 - features/microsoft-copilot-studio-streamlining-experiences-from-copilot-studio-agents-in-m365-copil.md: last checked 7 days ago (re-check due)
 - features/microsoft-copilot-studio-streamlining-experiences-from-copilot-studio-agents-in-m365-copil.md: control "Tenant switch for the new agent response experience" has neither an admin UI nor an API documented
 - features/microsoft-dataverse-add-users-without-licenses-to-activity-recipient-fields.md: last checked 11 days ago (re-check due)
 - features/microsoft-dataverse-add-users-without-licenses-to-activity-recipient-fields.md: control "Tenant-wide default for the feature" has neither an admin UI nor an API documented
-- features/microsoft-dataverse-build-your-low-code-hyperscale-backend-on-dataverse-build-your-agentic.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-dataverse-build-your-low-code-hyperscale-backend-on-dataverse-build-your-agentic.md: control "A switch that allows or blocks the Dataverse SDK for Python itself" has neither an admin UI nor an API documented
 - features/microsoft-dataverse-enable-ai-powered-business-workflows-in-work-iq-with-dataverse-build-d.md: control "Who can use the Dataverse plugin from a coding agent" has neither an admin UI nor an API documented
 - features/microsoft-dataverse-m365-collaboration-discover-build-customize-and-extend-with-management.md: last checked 10 days ago (re-check due)
@@ -735,7 +717,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-edge-qualified-website-identity-information.md: low confidence, roadmap text only
 - features/microsoft-edge-review-your-pdf-notes-and-annotations-in-the-notes-pane.md: control "Policy that turns off the Notes pane or PDF annotations" has neither an admin UI nor an API documented
 - features/microsoft-edge-review-your-pdf-notes-and-annotations-in-the-notes-pane.md: low confidence, roadmap text only
-- features/microsoft-edge-rewrite-by-copilot-in-edge-is-being-upgraded-to-include-enterprise-data-pro.md: related "purview-dlp-block-sensitive-data-in-copilot-web-search" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-edge-rewrite-by-copilot-in-edge-is-being-upgraded-to-include-enterprise-data-pro.md: last checked 10 days ago (re-check due)
 - features/microsoft-edge-rewrite-by-copilot-in-edge-is-being-upgraded-to-include-enterprise-data-pro.md: control "The InlineComposeEnabled policy named in MC1146821" has neither an admin UI nor an API documented
 - features/microsoft-edge-select-password-from-the-context-menu.md: control "A setting that turns the Select Password option on or off" has neither an admin UI nor an API documented
@@ -791,12 +772,9 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-intune-windows-backup-for-organizations-in-intune.md: last checked 14 days ago (re-check due)
 - features/microsoft-intune-windows-enrollment-attestation.md: last checked 14 days ago (re-check due)
 - features/microsoft-power-platform-governance-and-administration-export-monitor-metrics-via-api-or-p.md: last checked 12 days ago (re-check due)
-- features/microsoft-power-platform-governance-and-administration-low-latency-alerts-and-metrics-in-m.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-power-platform-governance-and-administration-multi-grader-comparison.md: control "Admin switch for multi-grader comparison" has neither an admin UI nor an API documented
 - features/microsoft-power-platform-governance-and-administration-multi-grader-comparison.md: low confidence, roadmap text only
-- features/microsoft-power-platform-governance-and-administration-operational-health-metrics-for-powe.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-power-platform-governance-and-administration-operational-health-metrics-for-powe.md: last checked 12 days ago (re-check due)
-- features/microsoft-power-platform-governance-and-administration-route-monitor-alert-notifications-t.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-power-platform-governance-and-administration-secure-dataverse-record-with-column.md: control "Tenant-wide availability switch for filter-based security" has neither an admin UI nor an API documented
 - features/microsoft-purview-adaptive-scope-evaluation-control-with-recipient-and-site-owner-lifecycl.md: control "Whether a scope evaluates active, inactive and soft-deleted recipients and site owners" has neither an admin UI nor an API documented
 - features/microsoft-purview-adaptive-scope-evaluation-control-with-recipient-and-site-us-government.md: control "Whether a scope evaluates recipient and site owner lifecycle status" has neither an admin UI nor an API documented
@@ -933,8 +911,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-data-loss-prevention-actionable-email-notifications-for-enhanced-inciden.md: last checked 14 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-adaptive-scopes-for-dlp-for-sharepoint.md: control "Which SharePoint sites a DLP policy covers, by adaptive scope" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-loss-prevention-additional-diagnostics-for-data-loss-prevention-and.md: last checked 11 days ago (re-check due)
-- features/microsoft-purview-data-loss-prevention-admin-units-support-for-copilot-and-cowork-dlp.md: related "microsoft-purview-data-loss-prevention-for-microsoft-cowork" is held and not published (the link is dropped from the page until it returns)
-- features/microsoft-purview-data-loss-prevention-admin-units-support-for-copilot-and-cowork-dlp.md: related "purview-dlp-block-sensitive-data-in-copilot-web-search" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-purview-data-loss-prevention-ai-powered-data-loss-prevention-policy-optimizer.md: last checked 14 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-ai-powered-data-loss-prevention-policy-optimizer.md: low confidence, roadmap text only
 - features/microsoft-purview-data-loss-prevention-alert-classification-property-for-dlp-alerts-on-pur.md: control "Tenant-wide switch for the DLP alert classification property" has neither an admin UI nor an API documented
@@ -942,7 +918,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-data-loss-prevention-collection-and-dlp-policies-for-intune-policy-manag.md: last checked 13 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-collection-and-dlp-policies-for-intune-policy-manag.md: control "Purview DLP policy for Intune MAM-protected mobile apps" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-loss-prevention-count-of-labelled-documents-condition.md: last checked 17 days ago (re-check due)
-- features/microsoft-purview-data-loss-prevention-data-loss-prevention-to-safeguard-sensitive-informa.md: related "purview-dlp-block-sensitive-data-in-copilot-web-search" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-purview-data-loss-prevention-data-security-triage-agent-summaries-and-categoriza.md: last checked 17 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-default-protection-controls-for-exchange-online-in.md: last checked 15 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-dlp-policy-change-insights-with-security-copilot.md: last checked 15 days ago (re-check due)
@@ -969,13 +944,10 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-data-loss-prevention-new-guided-experience-to-diagnose-and-resolve-dlp-i.md: control "Availability of the guided diagnostics experience, and who can see it" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-loss-prevention-new-policy-configuration-options-available-for-inli.md: last checked 16 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-ocr-cost-estimator-support-for-mac-endpoints.md: last checked 14 days ago (re-check due)
-- features/microsoft-purview-data-loss-prevention-protect-sensitive-files-in-cowork-prompts-and-web-s.md: related "microsoft-purview-data-loss-prevention-for-microsoft-cowork" is held and not published (the link is dropped from the page until it returns)
-- features/microsoft-purview-data-loss-prevention-protect-sensitive-files-in-cowork-prompts-and-web-s.md: related "purview-dlp-block-sensitive-data-in-copilot-web-search" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-purview-data-loss-prevention-protect-sensitive-files-in-cowork-prompts-and-web-s.md: control "Separate switch for DLP checks on files in Cowork prompts" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-loss-prevention-reduce-policy-sync-status-sla-on-the-purview-ui-fro.md: last checked 18 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-reduce-policy-sync-status-sla-on-the-purview-ui-fro.md: control "Switch to opt out of the faster policy sync" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-loss-prevention-reduce-policy-sync-status-sla-on-the-us-government.md: control "Switch to turn the faster policy sync on or off" has neither an admin UI nor an API documented
-- features/microsoft-purview-data-loss-prevention-restrict-cowork-grounding-on-content-with-pre-class.md: related "microsoft-purview-data-loss-prevention-for-microsoft-cowork" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-purview-data-loss-prevention-restrict-cowork-grounding-on-content-with-pre-class.md: control "Excluding unlabelled files and emails that match chosen SITs from Cowork grounding" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-loss-prevention-reusable-global-list-for-exchange-online.md: last checked 15 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-rule-based-tagging-and-auto-resolution-of-alerts-ba.md: last checked 16 days ago (re-check due)
@@ -986,7 +958,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-data-loss-prevention-show-remote-machine-information-on-file-copy-to-rem.md: last checked 14 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-sla-based-alert-reporting-dashboard.md: last checked 17 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-sla-based-alert-reporting-dashboard.md: control "Custom SLA targets for high, medium and low severity alerts" has neither an admin UI nor an API documented
-- features/microsoft-purview-data-loss-prevention-to-restrict-processing-external-emails-in-m365-copi.md: related "purview-dlp-block-sensitive-data-in-copilot-web-search" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-purview-data-loss-prevention-upgraded-inline-protection-for-microsoft-entra-mana.md: last checked 16 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-user-based-aggregation-of-dlp-alerts-564765.md: last checked 14 days ago (re-check due)
 - features/microsoft-purview-data-loss-prevention-user-based-aggregation-of-dlp-alerts.md: last checked 15 days ago (re-check due)
@@ -1028,7 +999,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-dlp-for-copilot-studio-agents.md: control "Which Copilot Studio agents a DLP policy for the Agents location covers" has neither an admin UI nor an API documented
 - features/microsoft-purview-dlp-for-copilot-studio-agents.md: low confidence, roadmap text only
 - features/microsoft-purview-dlp-for-microsoft-foundry-agents.md: control "Which Microsoft Foundry agents a DLP policy for the Agents location covers" has neither an admin UI nor an API documented
-- features/microsoft-purview-dspm-copilot-readiness-and-data-explorer.md: related "purview-dlp-block-sensitive-data-in-copilot-web-search" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-purview-dspm-copilot-readiness-and-data-explorer.md: last checked 14 days ago (re-check due)
 - features/microsoft-purview-dspm-copilot-readiness-and-data-explorer.md: control "Tenant-wide switch for the readiness and data explorer experiences" has neither an admin UI nor an API documented
 - features/microsoft-purview-dspm-data-risk-assessments-item-level-investigation-and-remediati-523202.md: last checked 15 days ago (re-check due)
@@ -1075,8 +1045,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-endpoint-data-loss-prevention-policy-sync-and-device-healt-us-government.md: control "Tenant switch for the AI-powered policy sync and device health investigation" has neither an admin UI nor an API documented
 - features/microsoft-purview-endpoint-data-loss-prevention-policy-sync-and-device-health-ai-powered-i.md: last checked 7 days ago (re-check due)
 - features/microsoft-purview-endpoint-data-loss-prevention-policy-sync-and-device-health-ai-powered-i.md: control "Tenant switch for the AI-powered policy sync and device health skill" has neither an admin UI nor an API documented
-- features/microsoft-purview-endpoint-data-loss-prevention-protect-sensitive-data-across-agent-to-hum.md: related "microsoft-purview-data-loss-prevention-for-microsoft-cowork" is held and not published (the link is dropped from the page until it returns)
-- features/microsoft-purview-endpoint-data-loss-prevention-protect-sensitive-data-across-agent-to-hum.md: related "purview-dlp-block-sensitive-data-in-copilot-web-search" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-purview-endpoint-data-loss-prevention-protect-sensitive-data-across-agent-to-hum.md: last checked 17 days ago (re-check due)
 - features/microsoft-purview-endpoint-data-loss-prevention-protect-sensitive-data-across-agent-to-hum.md: control "Which local AI agents and interaction points an Endpoint DLP policy covers" has neither an admin UI nor an API documented
 - features/microsoft-purview-endpoint-data-loss-prevention-protect-sensitive-data-over-ftp-and-sftp-w.md: last checked 17 days ago (re-check due)
@@ -1317,7 +1285,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-external-domains-anomalies-report.md: last checked 14 days ago (re-check due)
 - features/microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs.md: last checked 11 days ago (re-check due)
 - features/microsoft-teams-external-presenter-support-for-event-group-chat.md: control "Switch for external presenters in event group chat" has neither an admin UI nor an API documented
-- features/microsoft-teams-external-presenters-can-access-production-controls-for-teams-events.md: last checked 19 days ago (re-check due)
 - features/microsoft-teams-facilitator-can-help-manage-tasks-and-create-documents.md: last checked 15 days ago (re-check due)
 - features/microsoft-teams-facilitator-can-join-channel-meetings.md: last checked 15 days ago (re-check due)
 - features/microsoft-teams-facilitator-detects-and-answers-questions.md: control "A separate switch for proactive question detection and answers" has neither an admin UI nor an API documented
@@ -1518,7 +1485,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-simplified-teams-app-bar-to-create-a-cleaner-and-more-focused-experience.md: control "Whether users can hide the Teams desktop app bar" has neither an admin UI nor an API documented
 - features/microsoft-teams-slash-commands-for-apps.md: control "Tenant or policy switch for the slash command menu and targeted messages to agents" has neither an admin UI nor an API documented
 - features/microsoft-teams-speaker-attribution-now-on-by-default-in-byod-rooms-with-enhanced-admin-co.md: last checked 10 days ago (re-check due)
-- features/microsoft-teams-specify-who-has-control-of-production-tools-in-teams-meetings-and-events.md: last checked 19 days ago (re-check due)
 - features/microsoft-teams-specify-who-has-control-of-production-tools-in-teams-meetings-and-events.md: control "Whether organisers can use the production tools option (tenant switch or default)" has neither an admin UI nor an API documented
 - features/microsoft-teams-spoken-language-detection-is-now-automatic.md: control "Whether spoken language is detected automatically or chosen by hand" has neither an admin UI nor an API documented
 - features/microsoft-teams-sql-like-commands-in-the-search-bar.md: control "Whether users can use search filter commands in Teams, for the tenant or per user" has neither an admin UI nor an API documented
@@ -1528,12 +1494,10 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-start-side-conversations-during-meetings.md: control "Tenant switch for side conversations" has neither an admin UI nor an API documented
 - features/microsoft-teams-streamlined-m365-certified-app-management-in-teams-admin-center.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-support-for-powerpoint-live-within-cloud-video-interop-cvi.md: control "Whether CVI room devices receive PowerPoint Live still images" has neither an admin UI nor an API documented
-- features/microsoft-teams-teams-admin-center-single-pane-for-monitoring-and-troubleshooting-for-meet.md: last checked 19 days ago (re-check due)
 - features/microsoft-teams-teams-admin-center-single-pane-for-monitoring-and-troubleshooting-for-meet.md: control "Tenant-wide switch to turn the organisation-wide Meetings & Calls pages on or off" has neither an admin UI nor an API documented
 - features/microsoft-teams-teams-button-support-on-multiple-connected-peripheral-devices.md: control "Whether Teams responds to the Teams button on every connected certified peripheral" has neither an admin UI nor an API documented
 - features/microsoft-teams-teams-events-attendance-and-engagement-report-policy.md: last checked 13 days ago (re-check due)
 - features/microsoft-teams-teams-phone-call-transfer-improvements.md: control "Whether the new desktop transfer workflow and transfer suggestions are available, per tenant or per user" has neither an admin UI nor an API documented
-- features/microsoft-teams-teams-phone-user-multi-line.md: last checked 19 days ago (re-check due)
 - features/microsoft-teams-teams-room-builder-in-the-pro-management-portal.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-teams-shared-display-mode-and-peripheral-detection-available-for-dod-envir.md: last checked 10 days ago (re-check due)
 - features/microsoft-teams-teams-shared-display-mode-and-peripheral-detection-available-for-dod-envir.md: control "Admin switch for shared display mode itself" has neither an admin UI nor an API documented
@@ -1582,13 +1546,13 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-ability-for-leaders-to-publish-power-bi-reports.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-access-management-for-copilot-analytics.md: last checked 8 days ago (re-check due)
 - features/microsoft-viva-access-management-for-copilot-analytics.md: control "Copilot Analytics access policies, permission sets and partitions in the new Access Management experience" has neither an admin UI nor an API documented
-- features/microsoft-viva-advanced-moderation-access-control-for-corporate-communicators.md: last checked 19 days ago (re-check due)
 - features/microsoft-viva-agent-metrics-for-custom-reporting-in-insights-analyst-workbench.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-agent-metrics-for-custom-reporting-in-insights-analyst-workbench.md: control "A switch for the agent query alone" has neither an admin UI nor an API documented
 - features/microsoft-viva-ai-audio-overview-support-for-pages-and-additional-languages.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-ai-audio-overview-support-for-pages-and-additional-languages.md: control "Tenant-wide switch for AI audio overviews in the news reader and on pages" has neither an admin UI nor an API documented
 - features/microsoft-viva-allow-disable-reactions-in-engage-events.md: control "Tenant-wide setting or default for reactions in Engage events" has neither an admin UI nor an API documented
 - features/microsoft-viva-anonymous-comments-in-engage-events.md: control "Whether anonymous comments are available in Engage events, for the tenant or for some organisers" has neither an admin UI nor an API documented
+- features/microsoft-viva-block-posts-with-theme-moderation.md: related "microsoft-viva-advanced-moderation-access-control-for-corporate-communicators" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-viva-block-posts-with-theme-moderation.md: last checked 11 days ago (re-check due)
 - features/microsoft-viva-campaigns-hub-in-engage-and-engage-in-teams-mobile.md: last checked 10 days ago (re-check due)
 - features/microsoft-viva-campaigns-hub-in-engage-and-engage-in-teams-mobile.md: control "Tenant-wide or per-user switch for the Campaigns Hub" has neither an admin UI nor an API documented
@@ -1619,6 +1583,7 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-engage-community-feed-improvements.md: control "Tenant-wide switch to keep the previous community feed default" has neither an admin UI nor an API documented
 - features/microsoft-viva-engage-community-membership-management-in-teams-for-ios-and-android.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-engage-community-membership-management-in-teams-for-ios-and-android.md: control "Separate switch for community membership management in Teams" has neither an admin UI nor an API documented
+- features/microsoft-viva-engage-detect-moderated-themes-in-images.md: related "microsoft-viva-advanced-moderation-access-control-for-corporate-communicators" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-viva-engage-detect-moderated-themes-in-images.md: control "Separate switch for matching images to themes" has neither an admin UI nor an API documented
 - features/microsoft-viva-engage-event-analytics.md: control "Whether Engage event analytics are available in the tenant" has neither an admin UI nor an API documented
 - features/microsoft-viva-engage-event-analytics.md: low confidence, roadmap text only
@@ -1633,13 +1598,16 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-expanded-agent-coverage-in-agent-dashboard.md: control "Switch for third-party platform agents in the Agent 365 Dashboard" has neither an admin UI nor an API documented
 - features/microsoft-viva-experts-and-verified-answers-in-communities-in-engage-and-teams-for-ios-and.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-experts-and-verified-answers-in-communities-in-engage-and-teams-for-ios-and.md: control "Network-wide switch for community experts and verified answers" has neither an admin UI nor an API documented
+- features/microsoft-viva-feature-conversations-to-all-network-members.md: related "microsoft-viva-advanced-moderation-access-control-for-corporate-communicators" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-viva-feature-conversations-to-all-network-members.md: control "Network-wide switch for featuring conversations to all network members" has neither an admin UI nor an API documented
 - features/microsoft-viva-fresh-copilot-metrics-in-custom-person-queries-and-reports-viva-advanced-an.md: last checked 9 days ago (re-check due)
 - features/microsoft-viva-glint-ai-generated-survey-insights-with-copilot-highlights.md: control "Separate switch for Copilot Highlights apart from the rest of Copilot in Viva Glint" has neither an admin UI nor an API documented
+- features/microsoft-viva-hide-a-user-s-messages-in-viva-engage.md: related "microsoft-viva-advanced-moderation-access-control-for-corporate-communicators" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-viva-hide-a-user-s-messages-in-viva-engage.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-hide-a-user-s-messages-in-viva-engage.md: control "Whether users in the network can hide other users' messages" has neither an admin UI nor an API documented
 - features/microsoft-viva-hide-a-user-s-messages-in-viva-engage.md: low confidence, roadmap text only
 - features/microsoft-viva-import-hris-data-in-viva-glint-from-microsoft-admin-center.md: last checked 18 days ago (re-check due)
+- features/microsoft-viva-inline-images-in-discussion-posts.md: related "microsoft-viva-advanced-moderation-access-control-for-corporate-communicators" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-viva-inline-images-in-discussion-posts.md: last checked 12 days ago (re-check due)
 - features/microsoft-viva-inline-images-in-discussion-posts.md: control "Tenant-wide switch for inline images in discussion posts" has neither an admin UI nor an API documented
 - features/microsoft-viva-inline-images-in-discussion-posts.md: low confidence, roadmap text only
@@ -1675,6 +1643,7 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-updated-regional-benchmarks-for-employee-feedback.md: last checked 11 days ago (re-check due)
 - features/microsoft-viva-viva-amplify-animated-gifs-in-email.md: control "Whether animated GIFs can be used in Viva Amplify email" has neither an admin UI nor an API documented
 - features/microsoft-viva-viva-amplify-animated-gifs-in-email.md: low confidence, roadmap text only
+- features/microsoft-viva-viva-engage-leaders-updated-via-group-sync.md: related "microsoft-viva-advanced-moderation-access-control-for-corporate-communicators" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-viva-viva-engage-leaders-updated-via-group-sync.md: control "Setting that keeps leaders in sync with a group's membership" has neither an admin UI nor an API documented
 - features/microsoft-viva-viva-engage-new-left-navigation-controls-collapse-resize-increased-favorite.md: last checked 18 days ago (re-check due)
 - features/microsoft-viva-viva-engage-new-left-navigation-controls-collapse-resize-increased-favorite.md: control "Tenant-wide switch for the Viva Engage left navigation controls" has neither an admin UI nor an API documented
@@ -1691,7 +1660,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/microsoft-viva-viva-glint-copilot-assisted-commenting-in-glint-survey-taking.md: last checked 7 days ago (re-check due)
 - features/microsoft-viva-viva-glint-copilot-assisted-commenting-in-glint-survey-taking.md: control "Whether Rewrite with Copilot can be switched on or off for individual surveys or programmes" has neither an admin UI nor an API documented
 - features/microsoft-viva-viva-glint-custom-confidentiality-statements.md: last checked 7 days ago (re-check due)
-- features/microsoft-viva-viva-glint-enhanced-multi-attribute-report-exports.md: last checked 19 days ago (re-check due)
 - features/microsoft-viva-viva-glint-enhanced-multiple-choice-questions-with-up-to-500-options.md: last checked 14 days ago (re-check due)
 - features/microsoft-viva-viva-glint-enhanced-multiple-choice-questions-with-up-to-500-options.md: control "Tenant or survey-level switch for long option lists, CSV option upload and search" has neither an admin UI nor an API documented
 - features/microsoft-viva-viva-glint-export-heat-map-report-in-viva-glint-to-editable-powerpoint-slid.md: last checked 15 days ago (re-check due)
@@ -1819,8 +1787,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/outlook-all-day-events-to-show-up-more-clearly-in-the-mail-module-calendar-preview.md: control "Whether the clearer all-day and Out of Office conflict display appears in the Mail calendar preview" has neither an admin UI nor an API documented
 - features/outlook-all-day-events-to-show-up-more-clearly-in-the-mail-module-calendar-preview.md: low confidence, roadmap text only
 - features/outlook-automatic-draft-minimize.md: control "Whether closing a draft minimises it in Outlook for iOS and Android" has neither an admin UI nor an API documented
-- features/outlook-block-external-images-settings-update.md: last checked 19 days ago (re-check due)
-- features/outlook-block-external-images-settings-update.md: control "Admin allowance for users to load all external content by default" has neither an admin UI nor an API documented
 - features/outlook-book-a-workspace-when-creating-an-event.md: control "Tenant-wide switch for workspace booking from the Outlook mobile event Location field" has neither an admin UI nor an API documented
 - features/outlook-bulk-opening-closing-calendar-groups-in-the-left-nav.md: control "Organisation or policy switch for selecting or clearing all calendars in a calendar group" has neither an admin UI nor an API documented
 - features/outlook-bulk-opening-closing-calendar-groups-in-the-left-nav.md: low confidence, roadmap text only
@@ -1878,7 +1844,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/outlook-expand-to-full-event-details-on-ipad.md: control "Whether users can expand calendar events to a full-screen view in Outlook for iOS on iPad" has neither an admin UI nor an API documented
 - features/outlook-expanded-conditions-for-conditional-formatting-in-the-new-outlook-for-web-and-wind.md: control "Tenant or mailbox-policy switch for conditional formatting in new Outlook and Outlook on the web" has neither an admin UI nor an API documented
 - features/outlook-export-support-for-data-files-in-mac-outlook.md: low confidence, roadmap text only
-- features/outlook-export-to-pdf-preserving-sensitivity-labels.md: last checked 19 days ago (re-check due)
 - features/outlook-external-tag-in-contact-suggestions.md: control "Whether the External tag appears in contact suggestions in new Outlook" has neither an admin UI nor an API documented
 - features/outlook-filter-messages-by-events.md: last checked 7 days ago (re-check due)
 - features/outlook-filter-messages-by-events.md: control "Whether the Events filter is available in Outlook for iOS and Android" has neither an admin UI nor an API documented
@@ -1896,6 +1861,7 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/outlook-ics-preview-experience.md: control "Whether users can import or preview events from .ics files" has neither an admin UI nor an API documented
 - features/outlook-immersive-search.md: control "Whether the Copilot entry point after an Outlook search is shown, as a setting of its own" has neither an admin UI nor an API documented
 - features/outlook-immersive-search.md: low confidence, roadmap text only
+- features/outlook-improved-pdf-preview-on-ios.md: related "outlook-export-to-pdf-preserving-sensitivity-labels" is held and not published (the link is dropped from the page until it returns)
 - features/outlook-improved-pdf-preview-on-ios.md: last checked 16 days ago (re-check due)
 - features/outlook-improved-pdf-preview-on-ios.md: control "Whether the Outlook for iOS PDF previewer is available to users" has neither an admin UI nor an API documented
 - features/outlook-improved-pdf-preview-on-ios.md: low confidence, roadmap text only
@@ -1907,6 +1873,7 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/outlook-improved-sharepoint-file-experience-in-file-picker-in-outlook-mobile-apps.md: control "Outlook mobile setting that turns off saving to SharePoint or SharePoint search in the file picker" has neither an admin UI nor an API documented
 - features/outlook-improvements-to-save-contacts-on-iphone-and-ipad.md: control "Separate setting for Outlook contacts in caller ID, Phone, Messages and Siri via Contact Provider" has neither an admin UI nor an API documented
 - features/outlook-inline-chat-for-email-drafting.md: control "Separate switch for the inline chat in Outlook on the web" has neither an admin UI nor an API documented
+- features/outlook-insert-graphic.md: related "outlook-block-external-images-settings-update" is held and not published (the link is dropped from the page until it returns)
 - features/outlook-insert-graphic.md: control "Whether users see the Graphics button and panel when composing mail" has neither an admin UI nor an API documented
 - features/outlook-insert-signature-image-from-onedrive.md: control "Tenant-wide switch for inserting signature images from OneDrive in Outlook mobile" has neither an admin UI nor an API documented
 - features/outlook-insert-signature-image-from-onedrive.md: low confidence, roadmap text only
@@ -2013,7 +1980,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/outlook-sort-your-subfolders-from-a-to-z.md: low confidence, roadmap text only
 - features/outlook-spell-check-before-sending-emails-in-new-outlook.md: control "Organisation-wide or policy-wide enforcement of the spelling check before sending in new Outlook" has neither an admin UI nor an API documented
 - features/outlook-support-for-auto-expanding-archives.md: last checked 7 days ago (re-check due)
-- features/outlook-support-for-enhanced-calendar-sharing-architecture-in-the-new-outlook-for-windows.md: last checked 19 days ago (re-check due)
 - features/outlook-support-for-enhanced-calendar-sharing-architecture-in-the-new-outlook-for-windows.md: control "Whether the enhanced calendar-sharing architecture is used in new Outlook and Outlook on the web" has neither an admin UI nor an API documented
 - features/outlook-support-for-storing-s-mime-certificates-in-contacts-in-new-outlook.md: control "Whether users can store S/MIME certificates on contacts, or new Outlook uses them" has neither an admin UI nor an API documented
 - features/outlook-teammates-calendars-in-left-nav-in-calendar.md: last checked 8 days ago (re-check due)
@@ -2085,31 +2051,23 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/planner-task-history.md: control "Switch that turns Task History on or off on its own, for the tenant or for users" has neither an admin UI nor an API documented
 - features/planner-track-task-progress-with-the-completion-field.md: last checked 8 days ago (re-check due)
 - features/planner-track-task-progress-with-the-completion-field.md: control "Whether the Completion (%) column is shown or editable, separately from Planner itself" has neither an admin UI nor an API documented
-- features/power-apps-access-updated-visuals-for-row-summaries-across-forms-and-views.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/power-apps-access-updated-visuals-for-row-summaries-across-forms-and-views.md: last checked 17 days ago (re-check due)
 - features/power-apps-access-updated-visuals-for-row-summaries-across-forms-and-views.md: control "Separate switch for the refreshed row summary layout" has neither an admin UI nor an API documented
-- features/power-apps-browse-data-with-automatic-loading-and-numbered-pages-in-data-grid.md: last checked 19 days ago (re-check due)
 - features/power-apps-browse-data-with-automatic-loading-and-numbered-pages-in-data-grid.md: control "Tenant or environment switch to turn Data Grid pagination off" has neither an admin UI nor an API documented
-- features/power-apps-build-model-driven-apps-with-copilot-cowork.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/power-apps-build-model-driven-apps-with-copilot-cowork.md: last checked 7 days ago (re-check due)
 - features/power-apps-build-model-driven-apps-with-copilot-cowork.md: control "Tenant-wide switch for the model-app-builder skill in Cowork" has neither an admin UI nor an API documented
-- features/power-apps-create-responsive-multi-column-forms-for-sharepoint-lists-preview.md: last checked 19 days ago (re-check due)
 - features/power-apps-expand-model-access-and-maker-studio-availability-for-generative-pages-via-gith.md: control "Switch specific to generative pages or to GitHub-hosted models" has neither an admin UI nor an API documented
-- features/power-apps-form-fill-assistance-in-apps-can-provide-suggestions-for-existing-values.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/power-apps-form-fill-assistance-in-apps-can-provide-suggestions-for-existing-values.md: last checked 18 days ago (re-check due)
-- features/power-apps-form-fill-assistance-supports-more-field-types.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/power-apps-form-fill-assistance-supports-more-field-types.md: last checked 18 days ago (re-check due)
 - features/power-apps-form-fill-assistance-using-m365-files-in-model-driven-apps.md: last checked 18 days ago (re-check due)
 - features/power-apps-form-fill-assistance-using-m365-files-in-model-driven-apps.md: control "Switch specific to Microsoft 365 files as a source" has neither an admin UI nor an API documented
 - features/power-apps-form-fill-assistance-using-speech-as-input-in-model-driven-apps.md: last checked 17 days ago (re-check due)
 - features/power-apps-form-fill-assistance-using-speech-as-input-in-model-driven-apps.md: control "Speech-specific switch" has neither an admin UI nor an API documented
 - features/power-apps-monitor-generative-pages-with-out-of-the-box-application-insights-telemetry.md: control "Telemetry switch for an individual generative page" has neither an admin UI nor an API documented
-- features/power-apps-new-canvas-controls-card-gallery-persona-avatar-group-and-metrics-card.md: last checked 19 days ago (re-check due)
 - features/power-apps-new-view-layout-in-model-driven-apps.md: last checked 18 days ago (re-check due)
 - features/power-apps-new-view-layout-in-model-driven-apps.md: control "Tenant or environment switch for the calendar and card layouts" has neither an admin UI nor an API documented
 - features/power-apps-new-view-layout-in-model-driven-apps.md: low confidence, roadmap text only
 - features/power-apps-prompt-columns-multiple-lines-of-text-output.md: last checked 18 days ago (re-check due)
-- features/power-apps-start-sharepoint-connected-canvas-apps-with-a-modern-responsive-template-previe.md: last checked 19 days ago (re-check due)
 - features/power-apps-start-sharepoint-connected-canvas-apps-with-a-modern-responsive-template-previe.md: control "Availability of the updated SharePoint list app template" has neither an admin UI nor an API documented
 - features/power-apps-use-dataverse-custom-apis-in-generative-pages.md: control "Switch specific to custom APIs in generative pages" has neither an admin UI nor an API documented
 - features/power-apps-use-power-platform-connectors-in-generative-pages.md: control "Switch specific to connectors in generative pages" has neither an admin UI nor an API documented
@@ -2123,15 +2081,11 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/power-automate-build-and-visualize-desktop-flows-using-flowchart-mode.md: control "Tenant or environment switch that allows or blocks flowchart mode" has neither an admin UI nor an API documented
 - features/power-automate-cloud-flows-share-process-license-capacity-across-workflows.md: last checked 13 days ago (re-check due)
 - features/power-automate-cloud-flows-share-process-license-capacity-across-workflows.md: control "Tenant or environment switch to turn flow groups off" has neither an admin UI nor an API documented
-- features/power-automate-cloud-flows-view-property-value-expanded-inline-in-new-cloud-flow-designer.md: last checked 19 days ago (re-check due)
-- features/power-automate-cloud-flows-view-property-value-expanded-inline-in-new-cloud-flow-designer.md: control "Tenant or environment switch for the inline property value view" has neither an admin UI nor an API documented
 - features/power-automate-credentials-integration-with-delinea-secret-server.md: last checked 14 days ago (re-check due)
 - features/power-automate-credentials-integration-with-delinea-secret-server.md: control "Setup and availability of the Delinea Secret Server credential provider" has neither an admin UI nor an API documented
-- features/power-automate-desktop-flow-libraries.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/power-automate-desktop-flow-libraries.md: last checked 18 days ago (re-check due)
 - features/power-automate-desktop-flow-libraries.md: control "Whether desktop flow libraries are available in an environment or tenant" has neither an admin UI nor an API documented
 - features/power-automate-desktop-flow-libraries.md: low confidence, roadmap text only
-- features/power-automate-desktop-flows-configure-notifications-for-desktop-flow-checker-in-admin-por.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - features/power-automate-desktop-flows-configure-notifications-for-desktop-flow-checker-in-admin-por.md: control "Flow checker notification types, thresholds, recurrence and scope" has neither an admin UI nor an API documented
 - features/power-automate-desktop-flows-debug-flows-using-variable-default-values.md: last checked 7 days ago (re-check due)
 - features/power-automate-desktop-flows-debug-flows-using-variable-default-values.md: control "Tenant or environment switch for variable default values in debug runs" has neither an admin UI nor an API documented
@@ -2151,20 +2105,14 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/power-automate-invoke-llm-with-expanded-model-and-tool-support-in-desktop-flows.md: control "Tenant or environment switch for the Invoke LLM action" has neither an admin UI nor an API documented
 - features/power-automate-invoke-llm-with-expanded-model-and-tool-support-in-desktop-flows.md: control "Which model endpoints the action may send prompts and files to" has neither an admin UI nor an API documented
 - features/power-automate-power-automate-for-desktop-invoke-computer-use-action-in-public-preview.md: low confidence, roadmap text only
-- features/power-automate-process-mining-analyze-your-processes-in-the-process-intelligence-experienc.md: last checked 19 days ago (re-check due)
 - features/power-automate-process-mining-analyze-your-processes-in-the-process-intelligence-experienc.md: control "Switch to turn the process intelligence experience on or off, or to limit tab sharing" has neither an admin UI nor an API documented
-- features/power-automate-process-mining-create-and-visualize-custom-kpis-in-the-process-intelligence.md: last checked 19 days ago (re-check due)
 - features/power-automate-process-mining-enable-process-intelligence-studio-in-object-centric-process.md: control "Switch for Process Intelligence Studio or object-centric models" has neither an admin UI nor an API documented
 - features/power-automate-process-mining-export-object-centric-process-mining-data-to-microsoft-fabri.md: last checked 7 days ago (re-check due)
 - features/power-automate-process-mining-get-support-for-normalized-schema-import-for-data-ingestion.md: last checked 7 days ago (re-check due)
 - features/power-automate-process-mining-get-support-for-normalized-schema-import-for-data-ingestion.md: control "Admin switch to turn normalized-schema import off" has neither an admin UI nor an API documented
-- features/power-automate-schedule-desktop-flows-directly-with-scheduled-triggers.md: last checked 19 days ago (re-check due)
 - features/power-automate-schedule-desktop-flows-directly-with-scheduled-triggers.md: control "Whether scheduled triggers can be used, or switched off" has neither an admin UI nor an API documented
 - features/power-automate-self-healing.md: last checked 7 days ago (re-check due)
-- features/power-pages-administration-and-governance-configure-site-analytics-and-server-logging.md: last checked 19 days ago (re-check due)
 - features/power-pages-administration-and-governance-configure-site-analytics-and-server-logging.md: control "Tenant-wide policy for analytics and server logging" has neither an admin UI nor an API documented
-- features/power-pages-administration-and-governance-enable-self-service-site-ownership-transfer.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
-- features/power-pages-administration-and-governance-enable-self-service-site-ownership-transfer.md: last checked 19 days ago (re-check due)
 - features/power-pages-administration-and-governance-manage-external-authentication-providers-with-gr.md: last checked 7 days ago (re-check due)
 - features/power-pages-create-power-pages-spa-site-from-the-power-pages-studio.md: last checked 7 days ago (re-check due)
 - features/power-pages-design-studio-configure-authentication-with-security-agent.md: last checked 14 days ago (re-check due)
@@ -2183,11 +2131,9 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/power-pages-power-pages-copilot-use-power-pages-mcp-server-capabilities.md: control "Tenant-wide switch for the Power Pages MCP server" has neither an admin UI nor an API documented
 - features/power-pages-professional-developer-experiences-control-power-pages-components-using-client.md: last checked 14 days ago (re-check due)
 - features/power-pages-professional-developer-experiences-control-power-pages-components-using-client.md: control "Tenant or site switch to turn the client API off" has neither an admin UI nor an API documented
-- features/power-pages-sdk-software-development-kit.md: last checked 19 days ago (re-check due)
 - features/power-pages-sdk-software-development-kit.md: control "Whether the SDK can be switched off for a site or tenant" has neither an admin UI nor an API documented
 - features/power-pages-sdk-software-development-kit.md: low confidence, roadmap text only
 - features/power-pages-track-power-pages-performance-and-usage-with-monitor-hub.md: control "Power Pages-specific enablement or scoping switch in Monitor" has neither an admin UI nor an API documented
-- features/powerapps-building-modern-apps-modernize-model-driven-apps-with-the-header-and-navigation.md: last checked 19 days ago (re-check due)
 - features/powerpoint-async-notifications-for-copilot-in-powerpoint.md: control "Whether Copilot notifications in PowerPoint can be turned on or off, or limited to users" has neither an admin UI nor an API documented
 - features/powerpoint-async-notifications-for-powerpoint-agent-web.md: control "Notifications from the PowerPoint agent on the web" has neither an admin UI nor an API documented
 - features/powerpoint-async-notifications-for-powerpoint-agent-windows-desktop.md: control "Whether agent notifications can be turned on or off, or limited to users or devices" has neither an admin UI nor an API documented
@@ -2231,6 +2177,7 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/sharepoint-changes-to-the-faq-web-part-authoring-experience.md: last checked 7 days ago (re-check due)
 - features/sharepoint-chat-one-on-one-with-sharepoint-agents-in-teams.md: last checked 8 days ago (re-check due)
 - features/sharepoint-content-security-policy-control-in-tenant-administration.md: last checked 11 days ago (re-check due)
+- features/sharepoint-copilot-search-in-sharepoint-and-onedrive.md: related "sharepoint-new-m365-copilot-skills-for-sharepoint-administration" is held and not published (the link is dropped from the page until it returns)
 - features/sharepoint-copilot-search-in-sharepoint-and-onedrive.md: last checked 17 days ago (re-check due)
 - features/sharepoint-copilot-search-in-sharepoint-and-onedrive.md: control "Deferring the updated search experience at tenant and site level" has neither an admin UI nor an API documented
 - features/sharepoint-create-charts-on-pages-with-ai.md: last checked 9 days ago (re-check due)
@@ -2247,7 +2194,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/sharepoint-design-ideas-suggests-images-from-org-assets.md: control "Tenant-wide or site switch for Design ideas or its organisation image suggestions" has neither an admin UI nor an API documented
 - features/sharepoint-document-libraries-a-new-forms-experience-for-streamlined-document-collection.md: control "Whether forms in document libraries are available in the tenant or on a site" has neither an admin UI nor an API documented
 - features/sharepoint-enterprise-store-plugins-in-copilot-in-sharepoint.md: control "Switch for plugins in Copilot in SharePoint only" has neither an admin UI nor an API documented
-- features/sharepoint-entra-b2b-integration-for-external-sharing-in-onedrive-and-sharepoint.md: last checked 19 days ago (re-check due)
 - features/sharepoint-esignature-for-m365-recipient-groups.md: control "A separate switch for recipient groups" has neither an admin UI nor an API documented
 - features/sharepoint-extending-ai-in-sharepoint-using-custom-skills.md: last checked 8 days ago (re-check due)
 - features/sharepoint-extending-ai-in-sharepoint-using-custom-skills.md: control "Tenant-wide switch to turn skills on or off" has neither an admin UI nor an API documented
@@ -2267,10 +2213,10 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/sharepoint-m365-archive-in-gcc-l.md: last checked 8 days ago (re-check due)
 - features/sharepoint-microsoft-designed-dark-themes-for-sharepoint-sites.md: last checked 7 days ago (re-check due)
 - features/sharepoint-microsoft-designed-dark-themes-for-sharepoint-sites.md: control "Hiding only the dark default themes while keeping the light ones" has neither an admin UI nor an API documented
+- features/sharepoint-modern-sharepoint-page-templates.md: related "sharepoint-organization-wide-page-templates" is held and not published (the link is dropped from the page until it returns)
 - features/sharepoint-modern-sharepoint-page-templates.md: control "Whether the Template Gallery or its From Microsoft templates are shown to page authors" has neither an admin UI nor an API documented
 - features/sharepoint-modifications-in-the-embedded-container-type-creation-cmdlets-in-powershell.md: last checked 18 days ago (re-check due)
 - features/sharepoint-neutral-themed-sharepoint-ui-in-page-editing-and-property-panes.md: control "Tenant or site switch to turn off or postpone neutral theming in page editing and property panes" has neither an admin UI nor an API documented
-- features/sharepoint-new-m365-copilot-skills-for-sharepoint-administration.md: last checked 19 days ago (re-check due)
 - features/sharepoint-new-mobile-experience-on-ios-and-android.md: last checked 8 days ago (re-check due)
 - features/sharepoint-new-mobile-experience-on-ios-and-android.md: control "Tenant setting to keep the previous SharePoint mobile app design or defer the redesign" has neither an admin UI nor an API documented
 - features/sharepoint-new-sharepoint-experience.md: last checked 16 days ago (re-check due)
@@ -2280,8 +2226,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/sharepoint-optimizing-version-history-for-lists-and-libraries.md: last checked 11 days ago (re-check due)
 - features/sharepoint-optimizing-version-history-for-lists-and-libraries.md: control "Whether grid view edits are consolidated into one version (opt-out switch)" has neither an admin UI nor an API documented
 - features/sharepoint-optimizing-version-history-for-lists-and-libraries.md: low confidence, roadmap text only
-- features/sharepoint-organization-wide-page-templates.md: last checked 19 days ago (re-check due)
-- features/sharepoint-organization-wide-page-templates.md: control "A separate switch or setting for organisation-wide page templates" has neither an admin UI nor an API documented
 - features/sharepoint-page-agent.md: last checked 19 days ago (re-check due)
 - features/sharepoint-page-agent.md: control "A switch specific to the SharePoint Page Agent" has neither an admin UI nor an API documented
 - features/sharepoint-page-agent.md: low confidence, roadmap text only
@@ -2910,6 +2854,7 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/outlook-ldap-directory-support-for-s-mime-in-new-outlook.md: orphan (no inbound related links)
 - features/outlook-mail-merge-advanced-on-outlook-on-the-web-and-new-outlook-for-windows.md: orphan (no inbound related links)
 - features/outlook-mark-as-read-improvements.md: orphan (no inbound related links)
+- features/outlook-microsoft-purview-label-inheritance-from-email-attachments.md: orphan (no inbound related links)
 - features/outlook-more-visibility-into-usage-for-recoverable-items-storage.md: orphan (no inbound related links)
 - features/outlook-multi-select-capability-for-calendar-categories.md: orphan (no inbound related links)
 - features/outlook-multiple-intune-account-support-for-government-accounts-on-mobile.md: orphan (no inbound related links)
@@ -2966,7 +2911,6 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/power-apps-prompt-columns-multiple-lines-of-text-output.md: orphan (no inbound related links)
 - features/power-apps-start-sharepoint-connected-canvas-apps-with-a-modern-responsive-template-previe.md: orphan (no inbound related links)
 - features/power-automate-automatically-create-and-maintain-tests-for-desktop-flows-with-ai-assisted.md: orphan (no inbound related links)
-- features/power-automate-cloud-flows-view-property-value-expanded-inline-in-new-cloud-flow-designer.md: orphan (no inbound related links)
 - features/power-automate-desktop-flows-encrypt-and-decrypt-data-with-pgp.md: orphan (no inbound related links)
 - features/power-automate-desktop-flows-measure-time-and-cost-savings-for-desktop-flows.md: orphan (no inbound related links)
 - features/power-automate-get-help-while-you-build-desktop-flows-with-ai-assisted-authoring.md: orphan (no inbound related links)
@@ -3032,36 +2976,22 @@ Independent check: 688 verified, 1351 verified with gaps, 0 awaiting correction 
 - features/work-iq-rest-endpoint-tools.md: orphan (no inbound related links)
 - features/work-iq-upload.md: orphan (no inbound related links)
 - concepts/adaptive-protection.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/agent-identity.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - concepts/app-management.md: related "facilitator" is held and not published (the link is dropped from the page until it returns)
 - concepts/archive-mailboxes.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/auditing.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/autonomous-agents.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - concepts/backup-and-recovery.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/connectors.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
-- concepts/copilot-credits.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
+- concepts/content-moderation.md: related "microsoft-viva-advanced-moderation-access-control-for-corporate-communicators" is held and not published (the link is dropped from the page until it returns)
 - concepts/copilot-notebooks.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/data-policies.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
-- concepts/data-residency.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - concepts/data-subject-requests.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/dataverse-mcp.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - concepts/ediscovery.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/enterprise-data-protection.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/file-upload.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/insider-risk-management.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/intelligent-recap.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/knowledge-grounding.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - concepts/m365-archive.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/mcp.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - concepts/meeting-transcripts.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/memory.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/monitor-hub.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - concepts/outlook-data-files.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/release-channels.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
-- concepts/security-roles.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - concepts/sensitivity-labels.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/sharing.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)
 - concepts/version-history.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/web-search.md: related "purview-dlp-block-sensitive-data-in-copilot-web-search" is held and not published (the link is dropped from the page until it returns)
 - concepts/web-search.md: related "facilitator" is held and not published (the link is dropped from the page until it returns)
-- concepts/work-iq.md: related "managed-environments" is held and not published (the link is dropped from the page until it returns)

@@ -79,18 +79,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 42
+  claims: 45
+  confirmed: 41
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "2c42f6f95ad36f14b6fa9d945bcbe2ad"
 ---
 
@@ -185,12 +187,14 @@ cost: Medium. Microsoft's page says the feature is included with a Microsoft Cop
 impact: Low. Microsoft's page says the feature is available to SharePoint administrators, so only a small admin group notices it; end users see no change.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] rationale: cost / behaviour: Only a subset of administrators in most tenants hold a Microsoft Copilot licence. | Found: Searched: "Copilot" "SharePoint administrators" "most" "license". Read the feature page's licensing FAQ and Microsoft Copilot requirements; neither states the prevalence of administrator licensing across tenants. | Fix: Remove 'which only a subset of administrators in most tenants will hold' from the cost rationale.
+- [contradicted, blocker] Cost and licensing: first paragraph, final sentence / licensing: Microsoft's requirements page says a Microsoft Copilot licence also needs a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the final sentence of the first Cost and licensing paragraph with: 'Microsoft's requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the feature-specific SharePoint subscription prerequisite unchanged. Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [unsupported, major] rationale: cost / behaviour: Only a subset of administrators in most tenants hold a Microsoft Copilot licence. | Found: Searched: "Copilot" "SharePoint administrators" "most" "license". Read the feature FAQ and Microsoft Copilot requirements and reviewed licensing search excerpts; none states how common Copilot licensing is among administrators across tenants. | Fix: Remove 'which only a subset of administrators in most tenants will hold' from the cost rationale.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing; controls[1].note; Governance guidance; Governance controls / licensing: The cmdlet reference requires SharePoint Advanced Management for Data access governance reports. | Found: SharePoint Advanced Management (SAM) license is required to run these reports. | Fix: Retain the cmdlet-reference attribution. Qualify the reporting requirement in the note, prose and checklist: 'The snapshot report shown here requires SharePoint Advanced Management. The Data access governance overview also documents limited activity reporting with Microsoft 365 E5, without snapshot reports or remedial actions.' The overview is https://learn.microsoft.com/sharepoint/data-access-governance-reports. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps
-- [supported, minor] controls[0].api; Governance controls: first row / command: POST /v1.0/groups/{group-id}/members/$ref adds a member to the exclusion security group. | Found: POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref | Fix: Keep the endpoint unchanged. Append to controls[0].note and the rendered note: 'The request body sets @odata.id to the reference for the administrator being added.' | Source: https://learn.microsoft.com/graph/api/group-post-members
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist asks readers to check Microsoft Purview Audit, but that monitoring surface has no controls-table row. | Found: Checklist: 'Check in Microsoft Purview Audit which records appear for Copilot in the SharePoint admin center'. Table: 'Which administrators can use Copilot in the SharePoint admin center'; 'Data access governance reports'. | Fix: Remove the checklist bullet beginning 'Check in Microsoft Purview Audit'. Retain the audit-event question in Open questions; do not add a control row.
+- [supported, minor] controls[0].api; Governance controls: first row / command: POST /v1.0/groups/{group-id}/members/$ref adds an administrator to the exclusion security group. | Found: POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref | Fix: Keep the endpoint unchanged. Append to controls[0].note and the rendered note: 'The request body sets @odata.id to the reference for the administrator being added.' The cited reference documents @odata.id for this POST operation. | Source: https://learn.microsoft.com/graph/api/group-post-members
+- [supported, minor] Cost and licensing; controls[1].note; Governance guidance; Governance controls / licensing: The cmdlet reference says SharePoint Advanced Management is required to run Data access governance reports. | Found: SharePoint Advanced Management (SAM) license is required to run these reports. | Fix: Retain the cmdlet-reference attribution, but qualify the reporting requirement in the prose, checklist and row note: 'The snapshot report shown here requires SharePoint Advanced Management. The Data access governance overview also documents limited activity reporting with Microsoft 365 E5, without snapshot reports or remedial actions.' The overview is https://learn.microsoft.com/sharepoint/data-access-governance-reports. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps
+- [contradicted, minor] front matter: action / consistency: The review action rating fits a launched, automatically enabled feature with medium cost and an exclusion decision. | Found: action: "review"; status: "launched"; cost: "medium"; defaultState: "on". The body says it is enabled automatically and asks service owners to decide which administrators should be excluded. | Fix: Set action to 'act-now': the assessment scale assigns that rating to a launched change that reaches users automatically, has medium-or-higher cost and presents a control or decision. Keep the low risk and impact ratings unchanged.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's instruction to check Microsoft Purview Audit has a corresponding controls-table row. | Found: Checklist: 'Check in Microsoft Purview Audit which records appear for Copilot in the SharePoint admin center'. The table contains only the administrator exclusion group and Data access governance reports. | Fix: Remove the checklist bullet beginning 'Check in Microsoft Purview Audit'. Retain the audit-event question in Open questions; do not add a control row.
 -->

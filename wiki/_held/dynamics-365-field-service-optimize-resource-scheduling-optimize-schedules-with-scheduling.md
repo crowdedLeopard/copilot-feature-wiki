@@ -43,20 +43,17 @@ sources:
   - title: "Booking-level restrictions in the Scheduling Operations Agent (preview)"
     url: "https://learn.microsoft.com/dynamics365/field-service/soa-booking-level-restrictions"
     kind: "learn"
-  - title: "Which users can run optimisations or create scopes, goals and plans (REST API)"
-    url: "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team"
-    kind: "learn"
-  - title: "Which booking statuses the agent may move, preserve or override (API)"
-    url: "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus"
-    kind: "learn"
-  - title: "Batch plans: scope, goal, schedule and whether results apply automatically (API)"
-    url: "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/msdyn_schedulingoptimizationplan"
-    kind: "learn"
   - title: "Update and delete table rows by using the Web API"
     url: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/update-delete-entities-using-web-api"
     kind: "learn"
+  - title: "Which users can run optimisations or create scopes, goals and plans (REST API)"
+    url: "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team"
+    kind: "learn"
   - title: "Which booking statuses the agent may move, preserve or override (REST API)"
     url: "https://learn.microsoft.com/dynamics365/developer/reference/entities/bookingstatus"
+    kind: "learn"
+  - title: "Batch plans: scope, goal, schedule and whether results apply automatically (REST API)"
+    url: "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/msdyn_schedulingoptimizationplan"
     kind: "learn"
 videos: []
 related: ["copilot-credits"]
@@ -65,7 +62,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Field Service app"
-      path: "Resources > Scheduling Parameters > Resource Scheduling > Agents"
+      path: "Resources > Scheduling Parameters > Resource Scheduling > Agents > Scheduling Operations Agent (Preview)"
       docs: "https://learn.microsoft.com/dynamics365/field-service/soa-setup"
     api: null
     note: "Requires an administrator role in Dynamics 365. Turning it on enables both interactive and batch optimisations."
@@ -77,9 +74,9 @@ controls:
       docs: "https://learn.microsoft.com/dynamics365/field-service/soa-setup"
     api:
       kind: "rest"
-      call: "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref with body {\"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\"}"
+      call: "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref"
       docs: "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team"
-    note: "General Dataverse role assignment; use the role ID of Scheduling Operations Agent User or Administrator."
+    note: "General Dataverse role assignment. The request body's @odata.id identifies the Scheduling Operations Agent User or Administrator role. The matching Field Service column security profile is assigned separately."
   - governs: "Which booking statuses the agent may move, preserve or override"
     scope: "environment"
     ui:
@@ -88,9 +85,9 @@ controls:
       docs: "https://learn.microsoft.com/dynamics365/field-service/soa-setup"
     api:
       kind: "rest"
-      call: "PATCH [Organization URI]/api/data/v9.2/bookingstatuses(<booking status ID>) with Content-Type: application/json, If-Match: * and body {\"msdyn_optimizationmethod\":192350000}"
+      call: "PATCH [Organization URI]/api/data/v9.2/bookingstatuses(<booking status ID>)"
       docs: "https://learn.microsoft.com/dynamics365/developer/reference/entities/bookingstatus"
-    note: "Example selects Optimize; 192350001 is Do Not Move and 192350002 is Ignore. Do Not Move applies when the property is not set."
+    note: "The request body sets msdyn_optimizationmethod; 192350000 selects Optimize, 192350001 is Do Not Move and 192350002 is Ignore. Do Not Move applies when the property is not set."
   - governs: "Batch plans: scope, goal, schedule and whether results apply automatically"
     scope: "environment"
     ui:
@@ -99,12 +96,12 @@ controls:
       docs: "https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations"
     api:
       kind: "rest"
-      call: "PATCH [Organization URI]/api/data/v9.2/msdyn_schedulingoptimizationplans(<plan ID>) with Content-Type: application/json, If-Match: * and body {\"msdyn_applymethod\":859530000}"
+      call: "PATCH [Organization URI]/api/data/v9.2/msdyn_schedulingoptimizationplans(<plan ID>)"
       docs: "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/msdyn_schedulingoptimizationplan"
-    note: "Requires the Scheduling Operations Agent Administrator role to create plans. Apply method is Review before apply or Apply automatically; the example selects Review before apply."
+    note: "Requires the Scheduling Operations Agent Administrator role to create plans. The request body sets msdyn_applymethod; 859530000 selects Review before apply. Apply method is Review before apply or Apply automatically."
 confidence: "high"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-14"
 roadmapModified: "2026-10-22T23:45:32"
 changes:
   - date: "2026-11-17"
@@ -121,19 +118,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 98 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected after verification: Field Service column security profiles added to role guidance, Equipment and multiday support updated, team configuration path fixed, toggle path completed and API calls trimmed to the request line."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 119 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 93
+  claims: 119
+  confirmed: 117
   unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "dbd00e531b9dbf4d583bd1f0f5894dac"
+  contradicted: 2
+  attempts: 2
+  hash: "34422dde3d0ff28a3e255a99beadbdcf"
 ---
 
 ## What's changing
@@ -154,12 +155,12 @@ It also introduces a spend question. Optimisations consume Copilot Studio credit
 
 **Data exposure**
 
-- The agent runs as an application user in the Scheduling Operations Agent Team. Each change uses the combined permissions of the person running the optimisation and that application user. By default the application user can read and write the standard scheduling tables, so review the roles you add to the team for custom, Field Service or Project Operations tables.
+- The agent runs as an application user in the Scheduling Operations Agent Team. Each change uses the combined permissions of the person running the optimisation and that application user. By default the application user can read and write the standard scheduling tables. Assign the Field Service - Dispatcher security role to the Scheduling Operations Agent Team and, separately, add the team to the Field Service - Dispatcher column security profile. Also assign matching security roles to the team if optimisations use custom tables, Project Operations tables or queries that reference other tables.
 - If you use column-level security on columns that scopes or queries reference, add the Scheduling Operations Agent Team to the matching field security profile. Learn says that otherwise the agent might ignore filter conditions on those columns and return incorrect results.
 
 **Security & identity**
 
-- Access is controlled by two additive security roles, Scheduling Operations Agent Administrator (creates scopes, goals and plans) and Scheduling Operations Agent User (runs optimisations). Users also need a role for the underlying scheduling tables, such as Field Service - Dispatcher.
+- Access is controlled by two additive security roles, Scheduling Operations Agent Administrator (creates scopes, goals and plans) and Scheduling Operations Agent User (runs optimisations). Assign Scheduling Operations Agent User to dispatchers alongside the Field Service - Dispatcher security role, and separately add them to the Field Service - Dispatcher column security profile. Assign Scheduling Operations Agent Administrator to administrators alongside the Field Service - Administrator security role, and separately add them to the Field Service - Administrator column security profile.
 
 **Autonomy & actions**
 
@@ -170,7 +171,7 @@ It also introduces a spend question. Optimisations consume Copilot Studio credit
 **Change & support**
 
 - Priority Value (1 to 100) drives which work the agent favours, and Learn says it ignores the Level of Importance field. Widely spaced values make the highest priority nearly always included regardless of how inefficient the placement is.
-- Learn lists unsupported cases: Equipment, Pool and Facility resources, requirement groups, multiday requirements with requirement detail records, and resources with four or more breaks per day or shift, which produce an error. Expect support questions from dispatchers who hit these.
+- Learn lists unsupported cases: Pool and Facility resources, requirement groups, multiday requirements that are part of a requirement dependency, and resources with four or more breaks per day or shift, which produce an error. Equipment resources and multiday requirements are supported with Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer. Expect support questions from dispatchers who hit these.
 
 ## Cost and licensing
 
@@ -198,7 +199,7 @@ Limits per optimisation, from the limits page: interactive runs support up to fi
 ### At rollout
 
 - Turn on Scheduling Operations Agent (Preview) in the Resource Scheduling parameters, starting in a non-production environment because Learn describes the feature as preview.
-- Assign the two security roles alongside a dispatcher role in the Power Platform admin center.
+- Assign Scheduling Operations Agent User to dispatchers alongside the Field Service - Dispatcher security role, and separately add them to the Field Service - Dispatcher column security profile. Assign Scheduling Operations Agent Administrator to administrators alongside the Field Service - Administrator security role, and separately add them to the Field Service - Administrator column security profile.
 - Create batch plans with Review before apply first, and move to Apply automatically only after the suggested schedules have been checked against dispatcher expectations.
 
 ### After rollout
@@ -212,16 +213,16 @@ Limits per optimisation, from the limits page: interactive runs support up to fi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Scheduling Operations Agent is turned on in the environment</strong><br><small>Environment</small><br><small class="controls__note">Requires an administrator role in Dynamics 365. Turning it on enables both interactive and batch optimisations.</small></td><td data-label="Admin UI"><strong>Field Service app</strong><br>Resources › Scheduling Parameters › Resource Scheduling › Agents <a href="https://learn.microsoft.com/dynamics365/field-service/soa-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users can run optimisations or create scopes, goals and plans</strong><br><small>User</small><br><small class="controls__note">General Dataverse role assignment; use the role ID of Scheduling Operations Agent User or Administrator.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>environment › Settings › Users + permissions › Users › user › Manage security roles <a href="https://learn.microsoft.com/dynamics365/field-service/soa-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=&lt;user object ID&gt;)/systemuserroles_association/$ref with body {&quot;@odata.id&quot;:&quot;[Organization URI]/api/data/v9.0/roles(&lt;role ID&gt;)&quot;}</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which booking statuses the agent may move, preserve or override</strong><br><small>Environment</small><br><small class="controls__note">Example selects Optimize; 192350001 is Do Not Move and 192350002 is Ignore. Do Not Move applies when the property is not set.</small></td><td data-label="Admin UI"><strong>Field Service app</strong><br>Resources › Booking Settings › Booking Statuses › booking status › Optimization Method <a href="https://learn.microsoft.com/dynamics365/field-service/soa-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH [Organization URI]/api/data/v9.2/bookingstatuses(&lt;booking status ID&gt;) with Content-Type: application/json, If-Match: * and body {&quot;msdyn_optimizationmethod&quot;:192350000}</code> <a href="https://learn.microsoft.com/dynamics365/developer/reference/entities/bookingstatus" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Batch plans: scope, goal, schedule and whether results apply automatically</strong><br><small>Environment</small><br><small class="controls__note">Requires the Scheduling Operations Agent Administrator role to create plans. Apply method is Review before apply or Apply automatically; the example selects Review before apply.</small></td><td data-label="Admin UI"><strong>Resource Scheduling app</strong><br>Settings › Optimization › Scheduling Plans › New › Apply method <a href="https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH [Organization URI]/api/data/v9.2/msdyn_schedulingoptimizationplans(&lt;plan ID&gt;) with Content-Type: application/json, If-Match: * and body {&quot;msdyn_applymethod&quot;:859530000}</code> <a href="https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/msdyn_schedulingoptimizationplan" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Scheduling Operations Agent is turned on in the environment</strong><br><small>Environment</small><br><small class="controls__note">Requires an administrator role in Dynamics 365. Turning it on enables both interactive and batch optimisations.</small></td><td data-label="Admin UI"><strong>Field Service app</strong><br>Resources › Scheduling Parameters › Resource Scheduling › Agents › Scheduling Operations Agent (Preview) <a href="https://learn.microsoft.com/dynamics365/field-service/soa-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users can run optimisations or create scopes, goals and plans</strong><br><small>User</small><br><small class="controls__note">General Dataverse role assignment. The request body's @odata.id identifies the Scheduling Operations Agent User or Administrator role. The matching Field Service column security profile is assigned separately.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>environment › Settings › Users + permissions › Users › user › Manage security roles <a href="https://learn.microsoft.com/dynamics365/field-service/soa-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=&lt;user object ID&gt;)/systemuserroles_association/$ref</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which booking statuses the agent may move, preserve or override</strong><br><small>Environment</small><br><small class="controls__note">The request body sets msdyn_optimizationmethod; 192350000 selects Optimize, 192350001 is Do Not Move and 192350002 is Ignore. Do Not Move applies when the property is not set.</small></td><td data-label="Admin UI"><strong>Field Service app</strong><br>Resources › Booking Settings › Booking Statuses › booking status › Optimization Method <a href="https://learn.microsoft.com/dynamics365/field-service/soa-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH [Organization URI]/api/data/v9.2/bookingstatuses(&lt;booking status ID&gt;)</code> <a href="https://learn.microsoft.com/dynamics365/developer/reference/entities/bookingstatus" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Batch plans: scope, goal, schedule and whether results apply automatically</strong><br><small>Environment</small><br><small class="controls__note">Requires the Scheduling Operations Agent Administrator role to create plans. The request body sets msdyn_applymethod; 859530000 selects Review before apply. Apply method is Review before apply or Apply automatically.</small></td><td data-label="Admin UI"><strong>Resource Scheduling app</strong><br>Settings › Optimization › Scheduling Plans › New › Apply method <a href="https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH [Organization URI]/api/data/v9.2/msdyn_schedulingoptimizationplans(&lt;plan ID&gt;)</code> <a href="https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/msdyn_schedulingoptimizationplan" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 The agent toggle is set in the Field Service app by a user with an administrator role in Dynamics 365; Microsoft Learn documents no automation for the toggle at the time of writing (November 2026). The security role and Optimization Method rows use general Dataverse mechanisms and apply to this agent because the setup page names those roles and that property.
 
-The Scheduling Operations Agent Team, which gives the agent's application user access to your data, is configured in the Power Platform admin center under the environment's Settings > Teams, per the setup page. Both the running user and the agent's application user must have access to the affected records.
+The Scheduling Operations Agent Team, which gives the agent's application user access to your data, is configured at Power Platform admin center > environment > Settings > Users + permissions > Teams > Scheduling Operations Agent Team > Manage security roles, per the setup page. Both the running user and the agent's application user must have access to the affected records.
 
 Credit capacity and usage are viewed in the Power Platform admin center (the setup page links to Manage Copilot Studio credits and capacity). Microsoft Learn describes no separate cap or switch for this agent's credit use at the time of writing.
 
@@ -241,14 +242,10 @@ impact: Medium. Dispatchers who run optimisations and the technicians whose book
 <!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure, first bullet / role: The team's access guidance leaves Field Service table permissions as extra roles to review without stating the required Field Service role and profile. | Found: Assign the Field Service - Dispatcher security role to the Scheduling Operations Agent Team, and add the team to the Field Service - Dispatcher column security profile. | Fix: Replace the final clause of the first Data exposure bullet with: 'Assign the Field Service - Dispatcher security role and the separately assigned Field Service - Dispatcher column security profile to the Scheduling Operations Agent Team. Also assign matching security roles if optimisations use custom tables, Project Operations tables or queries referencing other tables.' This is required by https://learn.microsoft.com/dynamics365/field-service/soa-setup#assign-permissions-and-roles. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
-- [contradicted, blocker] Risk assessment: Security & identity; Governance guidance: At rollout; controls[1].note / role: The user permission guidance specifies an underlying scheduling role such as Field Service - Dispatcher but omits the separately required matching column security profile. | Found: Assign each Field Service role and its matching profile separately—for example, both the Field Service - Dispatcher security role and the Field Service - Dispatcher column security profile. | Fix: Replace the underlying-role sentence and the At rollout role-assignment bullet with: 'Assign Scheduling Operations Agent User to dispatchers alongside the Field Service - Dispatcher security role, and separately add them to the Field Service - Dispatcher column security profile. Assign Scheduling Operations Agent Administrator to administrators alongside the Field Service - Administrator security role, and separately add them to the Field Service - Administrator column security profile.' Add the same qualification to controls[1].note and its rendered note. The requirements are at https://learn.microsoft.com/dynamics365/field-service/soa-setup#assign-field-service-column-security-profiles. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
-- [contradicted, blocker] Risk assessment: Change & support / behaviour: Equipment resources are unsupported. | Found: Support for Generic and Equipment resources requires Universal Resource Scheduling version 3.12.4005.55 or later. | Fix: Remove Equipment from the unsupported-resource list and state: 'Equipment resources are supported with Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer.' These version prerequisites are given at https://learn.microsoft.com/dynamics365/field-service/soa-setup#prerequisites and the support statement at https://learn.microsoft.com/dynamics365/field-service/soa-limits#known-issues-and-limitations. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-limits
-- [contradicted, blocker] Risk assessment: Change & support / behaviour: Multiday requirements with requirement detail records are unsupported. | Found: Starting with Universal Resource Scheduling version 3.12.4005.55, the agent schedules multiday requirements, which are requirements that have active requirement detail records. | Fix: Replace the multiday unsupported-case wording with: 'Multiday requirements are supported with Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer; multiday requirements that are part of a requirement dependency remain unsupported.' Sources: https://learn.microsoft.com/dynamics365/field-service/soa-setup#prerequisites and https://learn.microsoft.com/dynamics365/field-service/soa-limits#multiday-requirements. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-limits
-- [contradicted, blocker] Governance controls: team configuration paragraph / admin-path: The Scheduling Operations Agent Team is configured under the environment's Settings > Teams. | Found: In the Power Platform admin center, select your environment, and then go to Settings > Users + permissions > Teams. Select the Scheduling Operations Agent Team, and then select Manage security roles. | Fix: Replace the team route with 'Power Platform admin center > environment > Settings > Users + permissions > Teams > Scheduling Operations Agent Team > Manage security roles', as documented at https://learn.microsoft.com/dynamics365/field-service/soa-setup#assign-permissions-and-roles. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
+- [contradicted, blocker] Open questions: third bullet / absence: Microsoft's Learn guidance does not describe where this agent's data is processed. | Found: Applies to: Dynamics 365 Customer Service, Dynamics 365 Sales, Dynamics 365 Customer Insights, and Dynamics 365 Field Service ... Agent service routing can select a healthy processing deployment, and transient processing can occur outside the geography selected for Dataverse. | Fix: Replace the third Open questions bullet with 'Does the Scheduling Operations Agent require separate consent for cross-region processing? Watch the Scheduling Operations Agent setup page.' Remove the assertion that processing geography is undocumented: https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency explicitly covers Field Service and describes possible processing outside the Dataverse geography. | Source: https://learn.microsoft.com/dynamics365/developer/agent-capabilities-data-residency
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: The enablement route is Field Service app > Resources > Scheduling Parameters > Resource Scheduling > Agents. | Found: Change to the Resources area and go to Scheduling Parameters > Resource Scheduling. Go to the Agents tab and turn on Scheduling Operations Agent (Preview). | Fix: Extend controls[0].ui.path and the rendered path to 'Resources > Scheduling Parameters > Resource Scheduling > Agents > Scheduling Operations Agent (Preview)'. The current path stops on the correct tab but omits the toggle. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
-- [supported, minor] controls[1].api; Governance controls table / command: The printed v9.0 POST systemuserroles_association/$ref request with @odata.id assigns a security role to the identified user. | Found: POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref Accept: application/json { "@odata.id":"[Organization URI]/api/data/v9.0/roles(<role ID>)" } | Fix: Set controls[1].api.call and its rendered call to 'POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref'. Add to its note: 'The request body's @odata.id identifies the Scheduling Operations Agent User or Administrator role.' | Source: https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team
-- [supported, minor] controls[2].api; Governance controls table / command: The printed v9.2 PATCH bookingstatuses request sets msdyn_optimizationmethod with valid update headers and JSON. | Found: Update Event: True | PATCH /bookingstatuses(bookingstatusid) See Update | Fix: Set controls[2].api.call and its rendered call to 'PATCH [Organization URI]/api/data/v9.2/bookingstatuses(<booking status ID>)'. Add to its note: 'The request body sets msdyn_optimizationmethod; 192350000 selects Optimize.' The column is on the already cited Field Service BookingStatus reference; the already cited Web API update page supplies v9.2 syntax and headers. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/bookingstatus
-- [supported, minor] controls[3].api; Governance controls table / command: The printed v9.2 PATCH msdyn_schedulingoptimizationplans request sets msdyn_applymethod with valid update headers and JSON. | Found: Update Event: True | PATCH /msdyn_schedulingoptimizationplans(msdyn_schedulingoptimizationplanid) See Update; LogicalName | msdyn_applymethod | Fix: Set controls[3].api.call and its rendered call to 'PATCH [Organization URI]/api/data/v9.2/msdyn_schedulingoptimizationplans(<plan ID>)'. Add to its note: 'The request body sets msdyn_applymethod; 859530000 selects Review before apply.' The already cited Web API update page supplies v9.2 syntax and headers. | Source: https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/msdyn_schedulingoptimizationplan
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: User role assignment is at Power Platform admin center > environment > Settings > Users + permissions > Users > user > Manage security roles. | Found: Select a user, and then select Manage security roles. Select Scheduling Operations Agent Administrator or Scheduling Operations Agent User, along with the matching Field Service role | Fix: Complete the path as 'environment > Settings > Users + permissions > Users > user > Manage security roles > Scheduling Operations Agent Administrator or Scheduling Operations Agent User'. Retain the note that the matching Field Service role and column security profile are also required. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
+- [supported, minor] controls[2].note; Governance controls table; Governance controls prose / command: The booking-status PATCH sets msdyn_optimizationmethod to configure this agent's status behaviour. | Found: LogicalName | msdyn_optimizationmethod ... Description | Whether bookings with this status should be optimized, locked or ignored during optimization. | Fix: Add https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus to sources. The existing base-table reference documents PATCH, but this Field Service extension reference documents msdyn_optimizationmethod and its option values. | Source: https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus
+- [supported, minor] Governance controls: team configuration paragraph / admin-path: Team role configuration is at Power Platform admin center > environment > Settings > Users + permissions > Teams > Scheduling Operations Agent Team > Manage security roles. | Found: Select the Scheduling Operations Agent Team, and then select Manage security roles. Select Field Service - Dispatcher and any other security roles that grant access to the tables your optimizations use | Fix: Complete the prose path as 'Power Platform admin center > environment > Settings > Users + permissions > Teams > Scheduling Operations Agent Team > Manage security roles > Field Service - Dispatcher'. Retain the separate guidance about other required roles and column security profiles. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
+- [contradicted, minor] Governance guidance: At rollout, role and column-profile assignment bullet / consistency: The rollout checklist instructs column-security-profile assignment without a corresponding control in the table. | Found: Checklist: 'separately add them to the Field Service - Dispatcher column security profile' and 'Field Service - Administrator column security profile'. Table: the user-access row provides Manage security roles, not column security profile assignment. | Fix: The At rollout checklist's separate column-security-profile assignment step has no corresponding table control. Remove those two profile-assignment clauses from that checklist bullet; retain the verified profile requirements in Risk assessment and the existing user-access row's note.
 -->

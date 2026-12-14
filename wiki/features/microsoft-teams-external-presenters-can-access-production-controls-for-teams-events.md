@@ -101,15 +101,17 @@ changes:
     note: "Corrected the licensing model: production controls are listed under Advanced event features, which depend on the organiser's licence. Added a source for the shared-content statement."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-14"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,8 +214,8 @@ cost: Low. The only cost the sources show is admin and organiser time; licensing
 impact: Low. Only organisers who work with external producers and the presenters they pick notice it, and Microsoft's notice says existing events and configurations are not changed automatically.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP requires external presenter identity verification. | Found: To require external presenters to verify their identity before joining events created by organizers with this policy ... Set-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP | Fix: Keep the documented call. Add this sentence to the row note and cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps: 'The join-verification guide documents this parameter, but the cmdlet reference currently omits it and describes the events policy as still in preview.' | Source: https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification
+- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP requires external presenter identity verification. | Found: To require external presenters to verify their identity before joining events created by organizers with this policy ... Set-CsTeamsEventsPolicy -Identity <policy name> -ExternalPresenterJoinVerification EOTP | Fix: Keep the documented call. Add to the row note: 'The join-verification guide documents this parameter, but the cmdlet reference currently omits it and describes the events policy as still in preview.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps for that sentence. | Source: https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification
 -->

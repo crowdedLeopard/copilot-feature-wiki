@@ -101,15 +101,17 @@ changes:
     note: "Corrected after the independent check: table permissions now use the PATCH update on mspp_entitypermissions, the site-setting call no longer prints a request body, both admin paths end at the record, and the licensing model is mixed."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 72 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-14"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 65
+  confirmed: 64
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -210,12 +212,11 @@ cost: Low. The known costs are developer, maker and support time; SDK licensing 
 impact: Low. The roadmap item describes a developer capability, so makers and developers notice first; end users meet it only if a team ships a native app or kiosk built on it.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Power Pages site-level controls were designed around the browser. | Found: Searched: Power Pages SDK native mobile table permissions web roles authentication identity providers progressive web apps. Read Web API overview, table-permissions and security-best-practices results. These describe server-side authorization, not controls designed around the browser. | Fix: Remove ', outside the browser your site-level controls were designed around' from the sentence about software installed on phones or shared devices. Keep the planned native-client use and the separate advice to verify which controls the SDK uses.
+- [unsupported, major] Why it matters / behaviour: Power Pages site-level controls were designed around the browser. | Found: Searched: Power Pages site level controls designed around browser server side authorization table permissions native apps. Read security-best-practices, power-pages-security, table-permissions and web-api-overview; none states this design premise. | Fix: Remove ', outside the browser your site-level controls were designed around' from the sentence about software installed on phones or shared devices.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Portal Management app > Website > Site settings > site setting reaches the record that controls Web API table exposure. | Found: select Site settings under the Website section. To edit an existing setting, select the Site Setting listed in the grid. Specify values for the fields provided: Name; Website; Value: The setting | Fix: Extend the existing-setting path to 'Website > Site settings > site setting > Value' in both the front matter and rendered table. The cited page identifies Value as the field to change. | Source: https://learn.microsoft.com/power-pages/configure/configure-site-settings
-- [supported, minor] controls[0].note / command: mspp_websiteid@odata.bind associates the new site setting with its website. | Found: To associate new records with existing records when you create them, use the @odata.bind annotation to set the value of navigation properties. | Fix: Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-table-row to sources. Its 'Associate table rows on create' section supports @odata.bind; the already cited mspp_sitesetting reference identifies mspp_websiteid as the website navigation property. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-table-row
-- [supported, minor] controls[1].ui / admin-path: Power Pages design studio > Security > Protect > Table permissions > table permission reaches the permission editor. | Found: select Security. On the left pane in the Protect section, select Table permissions to view table permissions. Select the table permission that you want to edit | Fix: Keep the route 'Security > Protect > Table permissions > table permission' and add to the row note: 'In the permission editor, change the access type, privileges and applicable roles.' The cited edit procedure documents these final editing steps. | Source: https://learn.microsoft.com/power-pages/security/table-permissions
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Portal Management app > Website > Site settings > site setting reaches the record controlling Web API table exposure. | Found: select Site settings under the Website section. To edit an existing setting, select the Site Setting listed in the grid. Specify values for the fields provided: Name; Website; Value: The setting | Fix: Extend controls[0].ui.path and the corresponding rendered path to 'Website > Site settings > site setting > Value'. The current path reaches the correct record but stops before its Value control. | Source: https://learn.microsoft.com/power-pages/configure/configure-site-settings
+- [supported, minor] controls[0].note; Governance controls: first row / command: mspp_websiteid@odata.bind associates a new site setting with its website. | Found: To associate new records with existing records when you create them, use the @odata.bind annotation to set the value of navigation properties. | Fix: Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-table-row to sources. Its 'Associate table rows on create' section supplies the binding syntax; the cited mspp_sitesetting reference documents the mspp_websiteid navigation property. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-table-row
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 580456,
   "title": "Power Apps: Card gallery, Persona, Avatar group and Metrics card canvas controls reach general availability",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 75,
-    "confirmed": 75,
+    "claims": 71,
+    "confirmed": 71,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the roadmap facts, maker-side setting and documented control behaviour remain supported. The changed overview retains the stated settings path, and the previously rate-limited sources were readable. Minor corrections should acknowledge the published app-level licensing options and cite the source explaining whose details Persona's defaults display.",
+  "summary": "The roadmap details, maker setting and documented control behaviour are supported. Two minor corrections remain: describe licensing through the app's existing Power Apps entitlement rather than as wholly unpublished, and cite Microsoft's explanation of the signed-in user details.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap plans general availability for Card gallery, Persona, Avatar group and Metrics card canvas controls.",
+      "claim": "The roadmap plans general availability for Card gallery, Persona, Avatar group and Metrics card.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The following controls for canvas apps are reaching general availability:\n\n•\tCard gallery\n\n•\tPersona\n\n•\tAvatar group\n\n•\tMetrics card",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes reusable patterns for responsive record cards.",
+      "claim": "The planned controls provide reusable patterns for responsive record cards, individual and grouped identities, and key metrics.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These controls provide reusable patterns for responsive record cards, individual and grouped identities, and key metrics.",
@@ -48,61 +48,17 @@
     },
     {
       "n": 3,
-      "where": "What's changing",
+      "where": "What's changing; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes reusable patterns for individual and grouped identities.",
+      "claim": "Makers supply data, presence values and metric calculations through properties and Power Fx.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "These controls provide reusable patterns for responsive record cards, individual and grouped identities, and key metrics.",
+      "quote": "Makers supply data, presence values, and metric calculations through properties and Power Fx.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes reusable patterns for key metrics.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "These controls provide reusable patterns for responsive record cards, individual and grouped identities, and key metrics.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; rationale: risk",
-      "type": "record",
-      "claim": "Makers supply data through properties and Power Fx.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Makers supply data, presence values, and metric calculations through properties and Power Fx.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; rationale: risk",
-      "type": "record",
-      "claim": "Makers supply presence values through properties and Power Fx.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Makers supply data, presence values, and metric calculations through properties and Power Fx.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; rationale: risk",
-      "type": "record",
-      "claim": "Makers supply metric calculations through properties and Power Fx.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Makers supply data, presence values, and metric calculations through properties and Power Fx.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -113,8 +69,8 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; front matter: targetDate; What's changing; Governance guidance",
+      "n": 5,
+      "where": "front matter: targetDate; summary; What's changing; Governance guidance",
       "type": "record",
       "claim": "January CY2027 is the roadmap target, not a committed availability date.",
       "status": "supported",
@@ -124,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
@@ -135,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -146,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\n    \"Web\"\n  ]",
@@ -157,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 9,
       "where": "front matter: products; Scope",
       "type": "record",
       "claim": "The roadmap product is Power Apps.",
@@ -168,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -179,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 11,
       "where": "Scope",
       "type": "record",
-      "claim": "The roadmap does not list US Government clouds or say they are unavailable.",
+      "claim": "The roadmap does not list US Government clouds and does not declare them unavailable.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
@@ -190,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Card gallery shows records as responsive cards.",
+      "claim": "Card gallery displays records as responsive cards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
       "quote": "Display records as responsive cards with optional grouping and selection.",
@@ -201,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Card gallery supports optional grouping.",
@@ -212,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Card gallery supports selection.",
@@ -223,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 15,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Card gallery uses a predefined card layout instead of a template of child controls.",
+      "claim": "Card gallery uses a predefined card layout rather than a template of child controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
       "quote": "Unlike a classic gallery, Card Gallery uses a predefined card layout rather than a template of child controls. You configure its content and appearance through properties.",
@@ -234,21 +190,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Why it matters",
+      "n": 16,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Persona displays one person's avatar.",
+      "claim": "Persona displays one person's identity with an avatar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
-      "quote": "Use the Persona control to display one person or entity. The control combines an avatar with up to three text lines and an optional presence badge.",
+      "quote": "Use the **Persona** control to display one person or entity. The control combines an avatar with up to three text lines and an optional presence badge.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Persona displays up to three text lines.",
+      "claim": "Persona supports up to three text lines.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
       "quote": "The control combines an avatar with up to three text lines and an optional presence badge.",
@@ -256,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Persona has an optional presence badge.",
+      "claim": "Persona can show an optional presence badge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
       "quote": "The control combines an avatar with up to three text lines and an optional presence badge.",
@@ -267,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 19,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Avatar group displays several people as avatars.",
@@ -278,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Avatar group has an overflow list.",
+      "claim": "Avatar group provides an overflow list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-avatar-group",
       "quote": "Display several people or entities as avatars, with an overflow list for items that don't fit.",
@@ -289,65 +245,54 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Metrics card displays a formatted value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
-      "quote": "Use Metrics Card to show a formatted value, such as revenue, open requests, or a service-level percentage.",
+      "quote": "Use **Metrics Card** to show a formatted value, such as revenue, open requests, or a service-level percentage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Metrics card can display a title.",
+      "claim": "Metrics card supports a title and description.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
-      "quote": "Title | Heading that identifies the metric. A blank value hides the heading.",
+      "quote": "Display a key metric with a title, description, and optional comparison.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Metrics card can display a description.",
+      "claim": "Metrics card supports an optional comparison.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
-      "quote": "Description | Supporting text below the metric, such as a period and region. A blank value hides this section.",
+      "quote": "To show a metric without a comparison, set both **TrendValue** and **TrendText** to `Blank()`.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Metrics card can display an optional comparison.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
-      "quote": "To show a metric without a comparison, set both TrendValue and TrendText to Blank(). Setting only TrendValue to blank leaves the comparison text visible.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 24,
       "where": "What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "The Card gallery Learn page still labels the control preview in November 2026.",
+      "claim": "The Card gallery control page carries a preview notice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
-      "quote": "This is a preview feature. Preview features aren't meant for production use and might have restricted functionality.",
+      "quote": "This is a preview feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 25,
       "where": "What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "The Persona Learn page still labels the control preview in November 2026.",
+      "claim": "The Persona control page carries a preview notice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
       "quote": "The Persona modern control is a preview feature. Preview features aren't meant for production use and might have restricted functionality.",
@@ -355,68 +300,123 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 26,
       "where": "What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "The Avatar group Learn page still labels the control preview in November 2026.",
+      "claim": "The Avatar group control page carries a preview notice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-avatar-group",
-      "quote": "This is a preview feature. Preview features aren't meant for production use and might have restricted functionality.",
+      "quote": "This is a preview feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "The Metrics card control page carries a preview notice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
+      "quote": "This is a preview feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The modern controls reference marks Persona as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-controls-reference",
+      "quote": "**[Persona (preview)](modern-control-persona)** – A control that displays one person's avatar, identity details, and optional presence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The modern controls reference does not mark Card gallery as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-controls-reference",
+      "quote": "**[Card gallery](modern-control-card-gallery)** - Display records in a responsive layout of cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The modern controls reference does not mark Avatar group as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-controls-reference",
+      "quote": "**[Avatar group](modern-control-avatar-group)** - Display a group of people with avatars and overflow handling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The modern controls reference does not mark Metrics card as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-controls-reference",
+      "quote": "**[Metrics card](modern-control-metrics-card)** - Display a metric with supporting context.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
-      "type": "availability",
-      "claim": "The Metrics card Learn page still labels the control preview in November 2026.",
+      "where": "controls[0].ui; What's changing; Scope; Governance controls",
+      "type": "admin-path",
+      "claim": "In the canvas app opened for editing, the maker path is Settings > Updates > New > Modern controls and themes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
-      "quote": "This is a preview feature. Preview features aren't meant for production use and might have restricted functionality.",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls",
+      "quote": "With your [canvas app open for editing](../../edit-app):\n\n1. On the command bar, select **Settings** > **Updates**.\n2. Select the **New** tab and then turn on **Modern controls and themes**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The modern controls reference marks Persona preview but does not mark Card gallery, Avatar group or Metrics card preview.",
+      "where": "controls[0].scope; controls[0].note; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Modern controls and themes is a maker-side setting for an individual canvas app, not an administrator policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-controls-reference",
-      "quote": "Avatar group - Display a group of people with avatars and overflow handling. Card gallery - Display records in a responsive layout of cards. Metrics card - Display a metric with supporting context. Persona (preview)",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls",
+      "quote": "## Enable modern controls and themes for your app\n\nWith your [canvas app open for editing](../../edit-app):",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "summary; What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "The controls are used in Power Apps Studio.",
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "No API or automation operation is documented for setting Modern controls and themes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls",
-      "quote": "You can also provide feedback for individual controls in the Power Apps Studio from the control properties by selecting the thumbs up or down and comments option.",
+      "source": null,
+      "quote": "Searched: Power Apps Modern controls and themes setting API PowerShell pac admin canvas app toggle; modern controls pac admin Power Platform API. Opened overview-modern-controls and pac admin; searched CLI reference for modern/theme.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[0].ui; What's changing; Scope; Governance controls",
-      "type": "admin-path",
-      "claim": "With a canvas app open for editing, the Power Apps maker path is Settings > Updates > New > Modern controls and themes.",
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The capability is user-opt-in: makers choose to enable and use modern controls in their apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls",
-      "quote": "With your canvas app open for editing: 1. On the command bar, select Settings > Updates. 2. Select the New tab and then turn on Modern controls and themes.",
+      "quote": "Select the **New** tab and then turn on **Modern controls and themes**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[0].scope; controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "Modern controls and themes is a per-app authoring setting, rather than a documented administrator policy.",
+      "where": "summary; Governance controls; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no administrator-level switch or required administrator action for these four controls.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls",
-      "quote": "Enable modern controls and themes for your app. With your canvas app open for editing: 1. On the command bar, select Settings > Updates. 2. Select the New tab and then turn on Modern controls and themes.",
+      "source": null,
+      "quote": "Searched: Power Apps modern canvas controls administrator restrict tenant environment Card Gallery Persona; Persona Card gallery admin enable. Opened modern-controls-reference, overview-modern-controls and all four control pages; no administrator gate found.",
       "severity": null,
       "fix": null
     },
@@ -424,128 +424,73 @@
       "n": 37,
       "where": "controls[0].note; Governance controls",
       "type": "absence",
-      "claim": "Microsoft does not document the modern controls setting as governing these four controls individually.",
+      "claim": "Microsoft does not document individual governance switches targeting these four controls or say the app toggle governs each separately.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Apps modern controls themes enable administrator policy PowerShell Power Platform API pac canvas setting; Card gallery Persona Avatar group Metrics card rollout existing apps required role administrator. Read overview, reference and four control pages; no individual switches found.",
+      "quote": "Searched: Power Apps modern canvas controls administrator restrict tenant environment Card Gallery Persona. Opened the modern controls overview and each of the four control pages; found the general app toggle, not individual governance switches.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[0].api; Governance controls table",
+      "where": "Why it matters; Open questions",
       "type": "absence",
-      "claim": "No automation operation for the per-app Modern controls and themes toggle is documented.",
+      "claim": "Microsoft has not stated whether the controls appear automatically in existing apps on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Apps modern controls themes PowerShell API enable disable policy canvas app ModernControls; \"Modern controls and themes\" \"API\" \"Power Platform\" settings. Read overview, modern-theming excerpts, pac canvas and searched Power Apps PowerShell text; no toggle operation found.",
+      "quote": "Searched: Power Apps modern controls existing apps automatically added rollout prerequisites maker role; Persona Card gallery existing apps role rollout. Opened overview-modern-controls and all four control pages; no existing-app arrival rule found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "front matter: defaultState; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The capability is user-opt-in: makers choose to use the controls in their apps.",
+      "where": "Scope",
+      "type": "absence",
+      "claim": "No rollout mechanism specific to the four controls is stated beyond the descriptions on their Learn pages.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Apps modern controls themes enable administrator policy PowerShell Power Platform API pac canvas setting; Power Apps Card gallery Persona Avatar group Metrics card rollout existing apps required role administrator. Read overview, reference and four control pages; no admin enablement found.",
+      "quote": "Searched: Power Apps modern controls existing apps automatically added rollout prerequisites maker role; Persona Card gallery existing apps role rollout. Opened the overview and four control pages; no feature-specific rollout mechanism found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Why it matters; Open questions",
+      "where": "Scope",
       "type": "absence",
-      "claim": "Microsoft has not stated that these controls appear automatically in existing apps on arrival.",
+      "claim": "Microsoft names no additional role requirement specific to these four controls beyond their documented maker use.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Apps Card gallery Persona Avatar group Metrics card rollout existing apps required role administrator. Read roadmap, overview, modern controls reference and four control pages; no automatic insertion into existing apps stated.",
+      "quote": "Searched: Power Apps modern controls existing apps automatically added rollout prerequisites maker role; Persona Card gallery existing apps role rollout. Opened the overview and each control page; no additional control-specific role requirement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "summary; Governance controls; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "No administrator switch or required administrator action specific to these four controls is documented.",
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Card gallery displays the table the maker supplies through Items.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Apps modern controls themes enable administrator policy PowerShell Power Platform API pac canvas setting; Card gallery Persona Avatar group Metrics card rollout existing apps required role administrator. Read overview, reference, control pages and PowerShell text; no specific admin switch.",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
+      "quote": "**Items** | Table of records to display. Use a data source, collection, or inline `Table()` expression.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Risk assessment: Data exposure; Governance guidance",
-      "type": "default",
-      "claim": "Persona's Name defaults to User().FullName.",
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Avatar group displays the people or entities supplied through Items and mapped with per-item properties.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
-      "quote": "Name - The primary text line and the name used to derive avatar initials. The default is User().FullName.",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-avatar-group",
+      "quote": "Bind **Items** to a table, then map its columns with the **ItemName**, **ItemImage**, and other per-item properties.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Risk assessment: Data exposure; Governance guidance",
-      "type": "default",
-      "claim": "Persona's Caption defaults to User().Email.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
-      "quote": "Caption - The secondary text line. The default is User().Email.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Data exposure; Governance guidance",
-      "type": "default",
-      "claim": "Persona's Image defaults to User().Image.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
-      "quote": "Image - The image displayed in the avatar. The default is User().Image. When the image is blank or unavailable, the avatar displays initials derived from Name.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Data exposure; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Persona's default User() formulas refer to the name, email and image of the user signed in to the canvas app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/show-current-user",
-      "quote": "In Power Apps, show the full name, the email address, and the picture that's associated with the user who's signed in to a canvas app.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/power-apps/maker/canvas-apps/show-current-user to sources for the explanation of whose details the User() defaults display."
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "Avatar group displays the table and per-item content supplied by the maker.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-avatar-group",
-      "quote": "Bind Items to a table, then map its columns with the ItemName, ItemImage, and other per-item properties. The control doesn't look up people or presence automatically. Supply the names, images, and status values through your formulas.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
       "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "Card gallery displays records supplied through Items, including data sources or collections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
-      "quote": "Items | Table of records to display. Use a data source, collection, or inline Table() expression.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "Metrics card displays values supplied by the maker through properties such as DisplayText.",
+      "claim": "Metrics card displays maker-supplied values and relies on Power Fx formulas for metric calculations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
       "quote": "The card displays the values you provide. It doesn't calculate an aggregate, compare periods, or infer whether a change is favorable. Use Power Fx formulas to calculate your metric and set its presentation.",
@@ -553,43 +498,65 @@
       "fix": null
     },
     {
+      "n": 44,
+      "where": "Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "default",
+      "claim": "Persona's Name property defaults to User().FullName.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
+      "quote": "**Name** – The primary text line and the name used to derive avatar initials. The default is `User().FullName`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "default",
+      "claim": "Persona's Caption property defaults to User().Email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
+      "quote": "**Caption** – The secondary text line. The default is `User().Email`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "default",
+      "claim": "Persona's Image property defaults to User().Image.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
+      "quote": "**Image** – The image displayed in the avatar. The default is `User().Image`. When the image is blank or unavailable, the avatar displays initials derived from **Name**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "The User() defaults display details associated with the user signed in to the canvas app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/show-current-user",
+      "quote": "In Power Apps, show the full name, the email address, and the picture that's associated with the user who's signed in to a canvas app.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/power-apps/maker/canvas-apps/show-current-user to sources for the explanation of whose details Persona's User() defaults display."
+    },
+    {
+      "n": 48,
+      "where": "Why it matters; Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Persona presence is formula-driven and does not retrieve live presence from Teams or Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
+      "quote": "**Presence** and **OutOfOffice** are formula-driven display values. The control doesn't retrieve live presence from Microsoft Teams or Microsoft Graph.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 49,
       "where": "Why it matters; Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
-      "claim": "Persona's presence is a formula-driven display value.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
-      "quote": "Presence and OutOfOffice are formula-driven display values. The control doesn't retrieve live presence from Microsoft Teams or Microsoft Graph.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Why it matters; Risk assessment: Security & identity; Governance guidance",
-      "type": "behaviour",
-      "claim": "Persona does not retrieve live presence from Microsoft Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
-      "quote": "The control doesn't retrieve live presence from Microsoft Teams or Microsoft Graph.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Why it matters; Risk assessment: Security & identity; Governance guidance",
-      "type": "behaviour",
-      "claim": "Persona does not retrieve live presence from Microsoft Graph.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
-      "quote": "The control doesn't retrieve live presence from Microsoft Teams or Microsoft Graph.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Why it matters; Risk assessment: Security & identity; Governance guidance",
-      "type": "behaviour",
-      "claim": "Avatar group presence reflects app-supplied values and does not establish a live presence connection.",
+      "claim": "Avatar group presence reflects supplied values rather than a live presence connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-avatar-group",
       "quote": "Presence reflects the values your app supplies; the control doesn't establish a live presence connection.",
@@ -597,62 +564,62 @@
       "fix": null
     },
     {
+      "n": 50,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Persona supports maker-written OnSelect actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
+      "quote": "**OnSelect** – Actions to perform when the user selects the Persona.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Avatar group supports maker-written OnSelect actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-avatar-group",
+      "quote": "**OnSelect** | Optional actions to run when a user selects an avatar, including an item in the overflow list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Avatar group supports maker-written OnChange actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-avatar-group",
+      "quote": "**OnChange** | Actions to run when the control reports selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 53,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
       "type": "behaviour",
       "claim": "Card gallery supports maker-written OnSelect actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
-      "quote": "OnSelect - Action that runs when a user activates a selectable card.",
+      "quote": "**OnSelect** – Action that runs when a user activates a selectable card.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
       "type": "behaviour",
       "claim": "Card gallery supports maker-written OnChange actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
-      "quote": "OnChange - Action that runs when a user interaction changes the selection.",
+      "quote": "**OnChange** – Action that runs when a user interaction changes the selection.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Avatar group supports maker-written OnSelect actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-avatar-group",
-      "quote": "OnSelect | Optional actions to run when a user selects an avatar, including an item in the overflow list. Selection works in Edit mode even when this formula is blank.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Avatar group supports maker-written OnChange actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-avatar-group",
-      "quote": "OnChange | Actions to run when the control reports selection. For user activation, Selected updates first, followed by OnSelect, if configured, and then OnChange.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Persona supports maker-written OnSelect actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
-      "quote": "OnSelect - Actions to perform when the user selects the Persona. When this property contains an active formula, the control uses button semantics and responds to Enter or Space while it has keyboard focus.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The Persona Learn example uses Notify.",
@@ -663,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 56,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The Avatar group Learn example uses Notify.",
@@ -674,43 +641,43 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 57,
       "where": "Risk assessment: Change & support; Cost and licensing",
       "type": "behaviour",
-      "claim": "Card gallery uses a fixed height shared by all cards.",
+      "claim": "Card gallery cards share a fixed height rather than automatic per-record height.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
-      "quote": "All cards share CardHeight. Per-record automatic height isn't available.",
+      "quote": "All cards share **CardHeight**. Per-record automatic height isn't available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 58,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Card gallery exposes no built-in search properties.",
+      "claim": "Card gallery exposes no built-in search property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
-      "quote": "The control doesn't expose built-in search and sorting properties. Prepare the table supplied to Items with appropriate Power Fx formulas.",
+      "quote": "The control doesn't expose built-in search and sorting properties. Prepare the table supplied to **Items** with appropriate Power Fx formulas.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 59,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Card gallery exposes no built-in sorting properties.",
+      "claim": "Card gallery exposes no built-in sorting property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
-      "quote": "The control doesn't expose built-in search and sorting properties. Prepare the table supplied to Items with appropriate Power Fx formulas.",
+      "quote": "The control doesn't expose built-in search and sorting properties. Prepare the table supplied to **Items** with appropriate Power Fx formulas.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 60,
       "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "Card gallery virtualisation does not guarantee that a data-source formula delegates.",
+      "claim": "Card gallery virtualisation does not guarantee formula delegation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
       "quote": "Virtualization reduces the number of rendered cards; it doesn't guarantee that a data-source formula delegates or retrieves every record. Check the delegation behavior of your data source and formulas.",
@@ -718,7 +685,7 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 61,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Card gallery virtualisation does not guarantee retrieval of every record.",
@@ -729,24 +696,57 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Risk assessment: Change & support",
+      "n": 62,
+      "where": "Risk assessment: Change & support; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Metrics card holds its main value as text.",
+      "claim": "Metrics card's main value is text supplied through DisplayText.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
-      "quote": "The main value is text, not a numeric input. The card doesn't aggregate records or automatically format DisplayText as a currency or percentage.",
+      "quote": "**DisplayText** | Text displayed as the main metric. Format numbers or dates with Power Fx before displaying them, for example `\"$128,450\"`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Metrics card does not aggregate records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
+      "quote": "The main value is text, not a numeric input. The card doesn't aggregate records or automatically format **DisplayText** as a currency or percentage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Studio offers no upgrade action from another control to Persona, so adoption requires manual app changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
+      "quote": "Persona is a new control. Studio doesn't offer an upgrade action from another control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "The four control pages and roadmap name no control-specific licence requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Avatar group Metrics card license. Read all four control pages, the roadmap record and Power Apps licensing FAQs; no control-specific licence found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "Why it matters; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Metrics card does not aggregate records; the maker supplies the metric calculation.",
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to these four controls.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
-      "quote": "The card displays the values you provide. It doesn't calculate an aggregate, compare periods, or infer whether a change is favorable. Use Power Fx formulas to calculate your metric and set its presentation.",
+      "source": null,
+      "quote": "Searched: Avatar group Metrics card license. Opened all four control pages, Power Apps licensing FAQs and Pay-as-you-go meters; no control-specific meter found.",
       "severity": null,
       "fix": null
     },
@@ -754,51 +754,29 @@
       "n": 67,
       "where": "front matter: licensing.model; summary; Cost and licensing; Open questions; rationale: cost",
       "type": "licensing",
-      "claim": "Licensing is unknown because no licence specific to the four controls is published.",
+      "claim": "The licensing model is unknown because licensing for the controls themselves is not yet published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
       "quote": "While Power Apps Premium, Power Apps per app plans, and the Power Apps per app pay-as-you-go meter that give premium Power Apps usage rights satisfy the requirement generally, use rights differ by license and by the context the app runs in.",
       "severity": "minor",
-      "fix": "Set licensing.model to included. Replace the opening licensing gap wording with: 'The controls use the app's existing Power Apps entitlement; premium app options include Power Apps Premium, Power Apps per app plans and the Power Apps per-app pay-as-you-go meter. No licence or meter specific to these four controls is published.' Retain the existing premium-connector and pay-as-you-go explanations. Apply the same narrower gap wording in the summary, licensing notes, cost rationale and licensing open question. Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq."
+      "fix": "Set licensing.model to included. Replace the broad licensing gap in the summary, licensing notes, Cost and licensing and cost rationale with: 'The controls follow the app's existing Power Apps entitlement; no licence or meter specific to these four controls is published.' Retain the premium-connector and pay-as-you-go explanations. Narrow the licensing open question to whether Microsoft will publish a control-specific entitlement. The existing cited source is https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq."
     },
     {
       "n": 68,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The four control pages name no licence or meter specific to the controls.",
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Apps using premium connectors need an appropriate Power Apps entitlement, including when those data sources supply the new controls.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Apps Card gallery Persona Avatar group Metrics card license licensing pricing meter. Read all four modern control pages, Power Apps licensing FAQs and pay-as-you-go meter excerpts; no control-specific licence or meter found.",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
+      "quote": "Some examples of features that require premium entitlements include: [premium connectors](https://go.microsoft.com/fwlink/?linkid=2263132)",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap item names no licence for the four controls.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "These controls provide reusable patterns for responsive record cards, individual and grouped identities, and key metrics. Makers supply data, presence values, and metric calculations through properties and Power Fx.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Apps using premium connectors need an appropriate Power Apps entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
-      "quote": "End users need an entitlement to access a premium app. Some examples of features that require premium entitlements include: premium connectors, Dataverse entities, on-premises data gateways, custom APIs, etc.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Power Apps per-app pay-as-you-go meter supports app access without a standalone Power Apps licence.",
+      "claim": "The Power Apps per-app pay-as-you-go meter permits app access without a standalone Power Apps licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
       "quote": "The Power Apps per-app meter enables users to use any type of app without needing to have a Power Apps license. The Power Apps per-app meter provides access to both canvas, and model-driven apps for authenticated users.",
@@ -806,57 +784,35 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Persona has no Studio upgrade action from another control, so adoption requires manual app changes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
-      "quote": "Persona is a new control. Studio doesn't offer an upgrade action from another control. Persona has no automatic upgrade path from another control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "No required role specific to these four controls is stated beyond their Learn descriptions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Apps Card gallery Persona Avatar group Metrics card rollout existing apps required role administrator. Read roadmap, overview, reference and all four control pages; no control-specific role requirement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Microsoft has not stated a rollout mechanism specific to these four controls.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Apps Card gallery Persona Avatar group Metrics card rollout existing apps required role administrator. Read roadmap, overview, reference and all four control pages; no feature-specific rollout mechanism found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
+      "n": 70,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "Existing canvas app connection and data-sharing permissions govern access to the resources makers bind into these apps.",
+      "claim": "The app's connections and data-source access and sharing permissions govern exposure of the data bound to these controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/share-app-resources",
       "quote": "Other connections require users to create their own connections and explictly grant security privileges (such as security roles for the Dataverse, OneDrive for Business, SQL Server with Microsoft Entra authentication).",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Metrics card supports maker-written OnSelect actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
+      "quote": "**OnSelect** – Action that runs when a user activates the card. The card becomes an activation target when this property has a formula and **DisplayMode** is `DisplayMode.Edit`.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T07:21:16.260Z",
+    "at": "2026-12-14T09:01:11.035Z",
     "summary": {
       "links": 10,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -869,38 +825,38 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-controls-reference",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-card-gallery",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-persona",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-avatar-group",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-metrics-card",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
@@ -909,8 +865,8 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/share-app-resources",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -919,19 +875,14 @@
         "side": "ui",
         "governs": "Whether an app uses modern controls and themes",
         "docs": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Updates",
           "New",
           "Modern controls and themes"
         ],
-        "missing": [
-          "Settings",
-          "Updates",
-          "New",
-          "Modern controls and themes"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -945,6 +896,12 @@
     },
     {
       "date": "2026-11-18",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

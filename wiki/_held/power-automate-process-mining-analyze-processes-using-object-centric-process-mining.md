@@ -55,7 +55,7 @@ sources:
   - title: "Capacity add-ons"
     url: "https://learn.microsoft.com/power-platform/admin/capacity-add-on"
     kind: "learn"
-  - title: "Tutorial: Allocate add-ons to environments (preview)"
+  - title: "Tutorial: Allocate add-ons to environments"
     url: "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons"
     kind: "learn"
   - title: "Currency Allocation - Patch Currency Allocation By Environment"
@@ -70,6 +70,9 @@ sources:
   - title: "OneLake tenant settings"
     url: "https://learn.microsoft.com/fabric/admin/service-admin-portal-onelake"
     kind: "learn"
+  - title: "Understand Microsoft Fabric admin roles"
+    url: "https://learn.microsoft.com/fabric/admin/roles"
+    kind: "learn"
 videos: []
 related: ["power-automate-process-mining-enable-process-intelligence-studio-in-object-centric-process","power-automate-process-mining-export-object-centric-process-mining-data-to-microsoft-fabri","power-automate-process-mining-get-support-for-normalized-schema-import-for-data-ingestion"]
 controls:
@@ -81,9 +84,9 @@ controls:
       docs: "https://learn.microsoft.com/power-platform/admin/capacity-add-on"
     api:
       kind: "power-platform-api"
-      call: "PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2022-03-01-preview"
+      call: "PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01"
       docs: "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons"
-    note: "The current Currency Allocation API reference lists ProcessMiningDataStorage as an allocatable currency type; the generic UI page does not explicitly identify the Process Mining add-on."
+    note: "The request body sets currencyAllocations; currencyType identifies ProcessMiningDataStorage and allocated specifies the allocation count."
   - governs: "Switch to turn object-centric process mining on or off"
     scope: "other"
     ui: null
@@ -91,7 +94,7 @@ controls:
     note: "No setting specific to this feature is documented; Dataverse security roles control who can create and view processes."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-12-14"
 roadmapModified: "2026-10-16T19:10:01"
 changes:
   - date: "2026-11-18"
@@ -106,19 +109,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected after verification: the capacity allocation API call now uses version 2024-10-01 with its request-body properties, the OneLake billing sentence notes on-demand billing (preview), and two checklist items without a matching control row were trimmed."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 76 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 69
-  unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "e534a0c439f4973354e14f2963ca1d38"
+  claims: 76
+  confirmed: 75
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "7c8c449f2477dfb1cee64e358b84e057"
 ---
 
 ## What's changing
@@ -163,7 +170,7 @@ Process mining is licensed as part of Microsoft Power Automate, according to the
 
 The Power Platform licensing FAQ lists the add-on at $5,000 for 100 GB of data stored per month, with Power Automate Premium as the required prerequisite, and says capacity should be bought for the peak utilisation over a 12-month contract. Customers can view highest monthly process mining usage in the Power Platform admin center. The FAQ says Power BI licences are not included in Power Automate Process Mining.
 
-The pages that describe OCPM name no licence or meter of their own. OCPM is part of Power Automate Process Mining and is subject to its published process mining capacity pool; a separate OCPM-specific meter is not yet published. Fabric export creates a semantic model on Fabric Lakehouse delta tables. OneLake lakehouse storage is billed pay-as-you-go per GB, and OneLake read and write requests consume Fabric Capacity Units.
+The pages that describe OCPM name no licence or meter of their own. OCPM is part of Power Automate Process Mining and is subject to its published process mining capacity pool; a separate OCPM-specific meter is not yet published. Fabric export creates a semantic model on Fabric Lakehouse delta tables. OneLake lakehouse storage is billed pay-as-you-go per GB, and OneLake read and write requests normally consume Fabric Capacity Units; when on-demand billing (preview) is enabled for a supported billing category, operations in that category are billed separately rather than drawing CUs from the provisioned capacity.
 
 ## Scope
 
@@ -181,11 +188,10 @@ Prerequisites on the Learn process mining overview: a Power Platform environment
 ### At rollout
 
 - Tell makers that the roadmap says the feature is enabled automatically, and that the Learn Process overview is labelled Preview with a limited set of tabs.
-- Agree whether makers should use the optional **Choose where to export** step or **Skip export**, since the export places a semantic model in a Fabric workspace.
 
 ### After rollout
 
-- Review capacity usage in the Power Platform admin center against the licensed pool (first controls row).
+- Review capacity usage in the Power Platform admin center against the licensed pool.
 - Watch Message center and the OCPM Learn pages for the Preview labels to be removed.
 
 ## Governance controls
@@ -195,14 +201,14 @@ Prerequisites on the Learn process mining overview: a Power Platform environment
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Process mining capacity add-on allocated to an environment</strong><br><small>Environment</small><br><small class="controls__note">The current Currency Allocation API reference lists ProcessMiningDataStorage as an allocatable currency type; the generic UI page does not explicitly identify the Process Mining add-on.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Licensing › Capacity add-ons › Summary › Add-ons › Manage <a href="https://learn.microsoft.com/power-platform/admin/capacity-add-on" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2022-03-01-preview</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Process mining capacity add-on allocated to an environment</strong><br><small>Environment</small><br><small class="controls__note">The request body sets currencyAllocations; currencyType identifies ProcessMiningDataStorage and allocated specifies the allocation count.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Licensing › Capacity add-ons › Summary › Add-ons › Manage <a href="https://learn.microsoft.com/power-platform/admin/capacity-add-on" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch to turn object-centric process mining on or off</strong><br><small class="controls__note">No setting specific to this feature is documented; Dataverse security roles control who can create and view processes.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 Microsoft Learn documents no setting that turns OCPM on or off in the Power Platform admin center or through an API at the time of writing (November 2026), hence the empty row. Access is governed by Dataverse security roles (Environment maker, Process Mining User, and the administrator and system customizer access described on the Learn security page); Microsoft's security page says not to assign the internal Process Mining Application role or change the privileges of the Process Mining User and Process Mining Application roles.
 
-The current Currency Allocation API reference lists ProcessMiningDataStorage as an allocatable currency type; the generic UI page does not explicitly identify the Process Mining add-on. The tutorial uses API version 2022-03-01-preview; the current Currency Allocation reference documents 2024-10-01. The OneLake tenant setting is configured by a Fabric administrator in Fabric, outside Power Platform.
+The current Currency Allocation API reference lists ProcessMiningDataStorage as an allocatable currency type; the generic UI page does not explicitly identify the Process Mining add-on. The tutorial and current Currency Allocation reference both document API version 2024-10-01. The OneLake tenant setting is configured by a Fabric administrator in Fabric, outside Power Platform.
 
 ## Open questions
 
@@ -220,10 +226,5 @@ impact: Medium. Makers and analysts who build process mining models notice it; t
 <!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls: table and tutorial-version paragraph / command: The cited allocation tutorial uses PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2022-03-01-preview. | Found: Invoke-RestMethod -Method Patch -Uri "https://api.powerplatform.com/licensing/environments/$EnvironmentId/allocations?api-version=2024-10-01" | Fix: Replace controls[0].api.call and the rendered table call with 'PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01'. Replace the version-comparison prose with 'The tutorial and current Currency Allocation reference both document API version 2024-10-01.' Append to controls[0].note and its rendered counterpart: 'The request body sets currencyAllocations; currencyType identifies ProcessMiningDataStorage and allocated specifies the allocation count.' The tutorial and https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment document this version and these properties. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: OneLake requests / cost: OneLake read and write requests consume Fabric Capacity Units. | Found: Requests to OneLake, such as reading or writing data, consume Fabric Capacity Units. | Fix: Replace the sentence with: 'OneLake read and write requests normally consume Fabric Capacity Units; when on-demand billing (preview) is enabled for a supported billing category, operations in that category are billed separately rather than drawing CUs from the provisioned capacity.' The qualification is documented at https://learn.microsoft.com/fabric/onelake/onelake-consumption#on-demand-billing. | Source: https://learn.microsoft.com/fabric/onelake/onelake-consumption
-- [supported, minor] Governance controls: OneLake tenant setting paragraph / role: A Fabric administrator can configure the OneLake tenant setting in Fabric. | Found: These roles provide access to the [admin experience in Govern](admin-overview#what-is-the-admin-experience-in-govern) and control over organization-wide Fabric settings, usage metrics, and admin features, except for licensing. | Fix: Add https://learn.microsoft.com/fabric/admin/roles to sources for the Fabric administrator statement; retain the cited OneLake tenant-settings page. | Source: https://learn.microsoft.com/fabric/admin/roles
-- [contradicted, minor] Governance guidance: After rollout; controls[0] / consistency: The first controls row covers the checklist's capacity-usage monitoring instruction. | Found: Review capacity usage in the Power Platform admin center against the licensed pool (first controls row). / Process mining capacity add-on allocated to an environment | Fix: Remove '(first controls row)' from the After rollout capacity-usage bullet. The table row allocates capacity rather than displaying process mining usage; the checklist's monitoring control has no matching row. Do not add a row as part of this correction.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The controls table covers the checklist's optional Fabric export decision. | Found: Agree whether makers should use the optional **Choose where to export** step or **Skip export** / The table lists capacity allocation and an OCPM on/off switch only. | Fix: Remove the At rollout bullet beginning 'Agree whether makers should use the optional'. It names a maker-side export choice with no corresponding controls-table row. Retain the supported optional-export description in What's changing; do not add a control row.
+- [unsupported, blocker] controls[0].ui; Governance controls table / applicability: Licensing > Capacity add-ons > Summary > Add-ons > Manage in the Power Platform admin center provides Process Mining capacity allocation to an environment. | Found: Searched: "Process Mining" "capacity" "Manage" "add-ons"; "Process Mining" "allocate" "capacity" "environment". Read capacity-add-on and programmability-tutorial-allocate-capacity-addons. The route is generic; the tutorial warns not all add-ons are available in the UI. | Fix: Set controls[0].ui to null and render that side as Not yet documented. Add to its note: 'Process Mining allocation is documented through the Currency Allocation API; a Process Mining-specific UI allocation path is not yet documented.' Keep the API side. The generic route at https://learn.microsoft.com/power-platform/admin/capacity-add-on is correct, but https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons explicitly says 'Not all add-ons are available in the Power Platform admin center UI'; neither page identifies Process Mining as available there.
 -->

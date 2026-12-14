@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "admin-opt-in"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for this web-search action. The feature article's Licensing section links to general Microsoft 365 licensing pages and names no entitlement for it; the Purview service description lists DLP for files and emails and DLP for prompts separately."
+  model: "included"
+  notes: "Your tenant must have an E5 license to configure the Performing Web Searches action at the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location."
 audiences: ["security","compliance","m365-admin","service-owner"]
 tags: ["purview","dlp","m365-copilot","copilot-chat","web-search","web-grounding","sensitive-information-types","cowork","copilot-studio"]
 sources:
@@ -67,6 +67,9 @@ sources:
   - title: "Data Loss Prevention policy reference"
     url: "https://learn.microsoft.com/purview/dlp-policy-reference"
     kind: "learn"
+  - title: "Increase classifier accuracy"
+    url: "https://learn.microsoft.com/purview/data-classification-increase-accuracy"
+    kind: "learn"
 videos: []
 related: ["microsoft-purview-dspm-copilot-readiness-and-data-explorer"]
 controls:
@@ -74,7 +77,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+      path: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Prevent Copilot from processing content > Performing Web Searches"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     api:
       kind: "powershell"
@@ -85,13 +88,13 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings"
+      path: "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot"
       docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     api:
       kind: "graph"
-      call: "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch with body {\"value\": \"<value>\"}"
+      call: "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update"
-    note: "Cloud Policy can target groups; the Graph beta API is tenant-level only. Delegated CopilotPolicySettings.ReadWrite only; beta."
+    note: "Cloud Policy can target groups; the Graph beta API is tenant-level only. Delegated CopilotPolicySettings.ReadWrite only; beta. The request body sets value (String)."
   - governs: "Which domains are excluded from web grounding"
     scope: "tenant"
     ui: null
@@ -101,7 +104,7 @@ controls:
       docs: "https://learn.microsoft.com/copilot/implement/domain-exclusion"
 confidence: "high"
 created: "2026-11-13"
-updated: "2026-11-16"
+updated: "2026-12-14"
 roadmapModified: "2026-06-12T22:00:47"
 changes:
   - date: "2026-11-13"
@@ -124,19 +127,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-14"
+    note: "Corrected licensing: the feature article requires an E5 licence for the Performing Web Searches action. Extended both admin paths to the control, moved the Graph request body to the note, and cited the classifier accuracy page."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "4810d03294f8497a3f413f685f971e17"
+  contradicted: 0
+  attempts: 0
+  hash: "d18bc4e579a5adba85151ff3d0a88ccc"
 ---
 
 ## What's changing
@@ -168,8 +175,8 @@ It is opt-in and needs a DLP policy, so nothing changes until someone builds one
 
 ## Cost and licensing
 
-- Licensing for the Performing Web Searches action is Not yet published. The feature article's Licensing section points to Microsoft 365 Enterprise Plans and the Microsoft 365 security and compliance licensing guidance and names no entitlement for this action.
-- The Microsoft Purview service description lists Purview DLP to restrict Copilot from processing files and emails, and Purview DLP to safeguard prompts, as separate entitlements. Neither is assumed to cover this action; confirm the entitlement for your plan before budgeting.
+- Your tenant must have an E5 license to configure the Performing Web Searches action at the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.
+- The Microsoft Purview service description lists Purview DLP to restrict Copilot from processing files and emails, and Purview DLP to safeguard prompts, as separate entitlements.
 - No meter is documented for this web-search action at the time of writing (November 2026).
 - Indirect: policy design, testing in simulation mode, tuning.
 
@@ -200,8 +207,8 @@ It is opt-in and needs a DLP policy, so nothing changes until someone builds one
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>DLP policy at the Copilot location with the Performing Web Searches action</strong><br><small>Tenant</small><br><small class="controls__note">Needs a Purview compliance role such as Purview Data Security AI Admin.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpComplianceRule -Name &lt;rule&gt; -Policy &lt;policy&gt; -ContentContainsSensitiveInformation @(@{Name=&quot;&lt;SIT name&gt;&quot;}) -RestrictWebGrounding $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether web search is allowed at all</strong><br><small>Group</small><br><small class="controls__note">Cloud Policy can target groups; the Graph beta API is tenant-level only. Delegated CopilotPolicySettings.ReadWrite only; beta.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch with body {&quot;value&quot;: &quot;&lt;value&gt;&quot;}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>DLP policy at the Copilot location with the Performing Web Searches action</strong><br><small>Tenant</small><br><small class="controls__note">Needs a Purview compliance role such as Purview Data Security AI Admin.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › rule › Prevent Copilot from processing content › Performing Web Searches <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpComplianceRule -Name &lt;rule&gt; -Policy &lt;policy&gt; -ContentContainsSensitiveInformation @(@{Name=&quot;&lt;SIT name&gt;&quot;}) -RestrictWebGrounding $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether web search is allowed at all</strong><br><small>Group</small><br><small class="controls__note">Cloud Policy can target groups; the Graph beta API is tenant-level only. Delegated CopilotPolicySettings.ReadWrite only; beta. The request body sets value (String).</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which domains are excluded from web grounding</strong><br><small>Tenant</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>ConfigureTenantDomainExclusions.ps1 -Create -FromFile &lt;csv&gt;</code> <a href="https://learn.microsoft.com/copilot/implement/domain-exclusion" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -212,24 +219,18 @@ DLP policies can be created in Security & Compliance PowerShell as well as the p
 
 ## Open questions
 
-- Which licence entitles a tenant to the Performing Web Searches action? Watch the Purview service description and the feature article's Licensing section.
 - Whether trainable classifiers (not only SITs) can drive the web search block.
 - What users see when web grounding is suppressed by a web-search-only rule, and whether that message can be customised beyond the Policy Tips link.
 - Coverage for declarative agents built with Agent Builder that enable scoped web search.
 
 <!-- rationale
 risk: Low. A restrictive control that reduces data leaving the tenant; opt-in.
-cost: Low. The only cost the sources show is admin time to design, test and tune the policy; licensing for this web-search action is Not yet published.
+cost: Low. For tenants already meeting the documented E5 requirement, the cost is admin time for policy design, testing and tuning.
 impact: Medium. Affects which prompts get web-grounded answers for users in scope.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing; Cost and licensing; Open questions; rationale: cost / licensing: Licensing for Performing Web Searches is not yet published, and the feature article names no entitlement for it. | Found: If you can't select sensitivity labels in a rule or can't save a rule with the **Performing Web Searches** action, verify that your tenant has the required E5 license. | Fix: Set licensing.model to 'included' and licensing.notes to 'Your tenant must have an E5 license to configure the Performing Web Searches action at the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.' Replace the first Cost and licensing bullet with that sentence and remove the licensing Open question. Replace the cost rationale with 'Low for tenants already meeting the documented E5 requirement, with admin time for policy design, testing and tuning.' Do not retain the claim that only general licensing links are published. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / behaviour: Sensitive information types can produce false-positive matches. | Found: Like most such models, sometimes they identify an item as being sensitive that isn't. Or, they may not identify an item as being sensitive when it actually is. These are called false positives and false negatives. | Fix: Add https://learn.microsoft.com/purview/data-classification-increase-accuracy to sources for the false-positive premise. The existing policy reference supports adjusting SIT confidence levels. | Source: https://learn.microsoft.com/purview/data-classification-increase-accuracy
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The Purview path through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations reaches the named Copilot location. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: The route stops on the correct policy page before the action. Extend controls[0].ui.path and the rendered path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Prevent Copilot from processing content > Performing Web Searches'. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: The Microsoft 365 Apps admin center path through Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings reaches policy selection. | Found: Under **Customization**, select **Policy Management**. On the **Policy configurations** page, select **Create**. On the **Configure Settings** page, select the policies that you want to include in the policy configuration. | Fix: Append ' > Allow web search in Copilot' to controls[1].ui.path and the rendered path. The current route stops on the correct settings page; the policy name is documented in the already cited https://learn.microsoft.com/copilot/plan/manage-public-web-access. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] controls[1].api; Governance controls: second row / command: PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch updates the web-search setting through the string value property. | Found: PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id} `value` | String | The new value to set for the setting. | Fix: Replace controls[1].api.call and the rendered call with 'PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/microsoft.copilot.allowwebsearch'. Add 'The request body sets value (String).' to the row note. The body shown is correct but belongs in the note, not the call. The supported identifier is listed at the already cited copilotpolicysetting resource page. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update
+- [supported, minor] Risk assessment: Change & support / behaviour: The feature article states that DLP notifications are supported. | Found: DLP alerts and DLP notifications are supported. | Fix: After the sentence about supported notifications, add: 'Microsoft's general DLP policy reference still lists user notifications and policy tips as not supported for Microsoft 365 Copilot (preview), in conflict with the feature article.' Link this clause to https://learn.microsoft.com/purview/dlp-policy-reference#user-notifications-and-policy-tips, whose table says 'Microsoft 365 Copilot (preview) | - Not supported'. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

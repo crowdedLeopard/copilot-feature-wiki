@@ -41,7 +41,7 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=570845"
     kind: "roadmap"
 videos: []
-related: ["purview-dlp-block-sensitive-data-in-copilot-web-search","microsoft-purview-data-loss-prevention-to-restrict-processing-external-emails-in-m365-copi","microsoft-purview-dspm-copilot-readiness-and-data-explorer","auditing"]
+related: ["microsoft-purview-data-loss-prevention-to-restrict-processing-external-emails-in-m365-copi","microsoft-purview-dspm-copilot-readiness-and-data-explorer","auditing"]
 controls:
   - governs: "DLP policy at the Microsoft Copilot, Copilot Chat, and Copilot Cowork location"
     scope: "tenant"
@@ -56,7 +56,7 @@ controls:
     note: "Role such as Purview Data Security AI Admin. The PowerShell example on the reference page is for the Microsoft 365 Copilot location; it does not mention Cowork."
 confidence: "high"
 created: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-12-14"
 roadmapModified: "2026-11-06T23:04:41"
 changes:
   - date: "2026-11-18"
@@ -73,19 +73,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected the licensing paragraph: the Learn feature page requires a tenant E5 licence for the sensitivity-label and web-search DLP controls at the Copilot and Cowork location; reworded the cost rationale's plan list."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "179f216234f3f14228307a860560ab5b"
+  contradicted: 0
+  attempts: 0
+  hash: "fb40a44ce6ef0124bd4898432ea805d9"
 ---
 
 ## What's changing
@@ -123,7 +127,7 @@ The decision for a service owner is which labels and SITs the shared policy shou
 
 ## Cost and licensing
 
-The Purview service description publishes licensing for the Copilot DLP location: restricting files and emails is included in Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW, Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance, and Office 365 E5/A5. Prompt protection is available to all Microsoft Copilot and Copilot Chat users. That table does not separately name Cowork, so any Cowork-specific entitlement differences remain unconfirmed. The Learn feature page's Licensing section only links to Microsoft 365 Enterprise Plans and the Microsoft 365 security and compliance licensing guidance. The Purview billing models page describes the per-user licensing model as the one for Microsoft 365 assets.
+The Purview service description publishes licensing for the Copilot DLP location: restricting files and emails is included in Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW, Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance, and Office 365 E5/A5. Prompt protection is available to all Microsoft Copilot and Copilot Chat users. That table does not separately name Cowork, so any Cowork-specific entitlement differences remain unconfirmed. The Learn feature page requires a tenant E5 licence to configure Content contains > Sensitivity labels, or Content contains > Sensitive information types with the Prevent Copilot from processing content > Performing Web Searches action, at the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location. The Purview billing models page describes the per-user licensing model as the one for Microsoft 365 assets.
 
 MC1477182 describes no meter or charge for the Cowork extension, and no meter is documented for it at the time of writing (November 2026). The known cost is admin time: reviewing existing policies, testing in simulation mode, tuning SITs and labels, and briefing stakeholders.
 
@@ -182,14 +186,6 @@ The roles Learn lists include Microsoft Entra AI Admin, Purview Data Security AI
 
 <!-- rationale
 risk: Medium. Existing Copilot DLP policies start applying to Cowork without separate configuration, and Learn lists Cowork gaps: uploaded files are not scanned, external email blocking and the Policy Tips link are not yet supported.
-cost: Low. The only cost the sources show is admin time to review and tune policies. The Purview service description lists restricting files and emails as included only in E5-tier plans and prompt protection as available to all Copilot users.
+cost: Low. The only cost the sources show is admin time to review and tune policies. The Purview service description lists restricting files and emails as included in the plans listed in Cost and licensing and prompt protection as available to all Copilot users.
 impact: Medium. Security and compliance admins must review policies, and Cowork users whose prompts match a rule get no response or lose web search for that prompt.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: feature page Licensing section / licensing: The feature page's Licensing section only links to enterprise plans and security and compliance licensing guidance. | Found: Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location: | Fix: Replace the sentence beginning 'The Learn feature page's Licensing section only links' with: 'The Learn feature page requires a tenant E5 license to configure Content contains > Sensitivity labels, or Content contains > Sensitive information types with the Prevent Copilot from processing content > Performing Web Searches action, at the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.' Retain the service description's separate statement about prompt DLP availability. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] rationale: cost / licensing: The rationale describes the service description's eligible file and email protection plans collectively as E5-tier plans. | Found: Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance | Office 365 E5/A5 | Fix: In the cost rationale, replace 'included only in E5-tier plans' with 'included in the plans listed in Cost and licensing'. The documented list also includes suite and frontline entitlements. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

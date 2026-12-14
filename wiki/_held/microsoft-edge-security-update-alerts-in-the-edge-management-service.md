@@ -53,20 +53,9 @@ controls:
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-management-service"
     api: null
     note: "Needs the Microsoft Edge Administrator role. GDAP roles are not fully supported. Gives access to the service, not a setting for alerts."
-  - governs: "Whether browsers check in with the Edge management service"
-    scope: "tenant"
-    ui:
-      surface: "Group Policy (ADMX)"
-      path: "Administrative Templates > Microsoft Edge > Manageability > Microsoft Edge management enabled"
-      docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementenabled"
-    api:
-      kind: "other"
-      call: "Set the Edge policy EdgeManagementEnabled to 0 (disabled)"
-      docs: "https://learn.microsoft.com/deployedge/microsoft-edge-management-service"
-    note: "General control: Microsoft has not confirmed it affects security update alerts. The Group Policy path is Windows-only; the policy page lists macOS, Android and iOS as not supported."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-14"
 roadmapModified: "2026-10-13T23:01:05"
 changes:
   - date: "2026-11-17"
@@ -83,19 +72,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected after verification: Edge management service is in public preview for GCC; removed the unsupported idle-restart content-loss remark and browser claim; narrowed the impact rationale; removed the prose-only EdgeManagementEnabled automation row."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 58 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 60
+  claims: 58
+  confirmed: 56
   unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "46f548852bc074c88b6a63aa32be3b7b"
+  contradicted: 0
+  attempts: 2
+  hash: "adfe1edf817fe6f81e8361c4eb685e1e"
 ---
 
 ## What's changing
@@ -110,7 +103,7 @@ The Learn page says monitoring data is currently available only for Windows devi
 
 ## Why it matters
 
-Edge is a browser that handles untrusted content on every managed device, so the gap between a security fix shipping and devices running it is an exposure. The threshold lets a service owner tune the signal: a configured threshold limits alerts to updates containing security fixes that meet or exceed that severity level, including zero-day fixes. That is a decision about how much attention the security team gives to Edge releases, and the wiki's view is that it should be made deliberately rather than left to a default.
+Browser sessions without the latest security updates might be at risk. The threshold lets a service owner tune the signal: a configured threshold limits alerts to updates containing security fixes that meet or exceed that severity level, including zero-day fixes. That is a decision about how much attention the security team gives to Edge releases, and the wiki's view is that it should be made deliberately rather than left to a default.
 
 If nobody acts, MC1458480 says the existing experience of notifying admins of all new Edge updates remains. Nothing in the sources says devices are updated or restarted automatically because of an alert, so the alert informs the decision and the update still has to be acted on.
 
@@ -128,7 +121,7 @@ If nobody acts, MC1458480 says the existing experience of notifying admins of al
 
 **Autonomy & actions**
 
-- Learn says the alert lets an administrator take action to get devices to the latest version. The same page's update actions are **Force auto restart when device is idle** (which can cause loss of content input) and **Recommend restart**. Microsoft Learn does not say an alert triggers either action on its own.
+- Learn says the alert lets an administrator take action to get devices to the latest version. The same page's update actions are **Force auto restart when device is idle** and **Recommend restart**. Microsoft Learn does not say an alert triggers either action on its own.
 
 **Change & support**
 
@@ -143,7 +136,7 @@ No meter is documented for this feature at the time of writing (November 2026), 
 
 ## Scope
 
-The roadmap record lists the audience as Worldwide (Standard Multi-Tenant), with the platform listed as Web and the release phases as General Availability and Preview. The Learn page for the Edge management service says it is currently not available to customers with GCC plans. Microsoft's notice MC1458480 says rollout begins mid-October 2026 and is expected to complete by end of October 2026.
+The roadmap record lists the audience as Worldwide (Standard Multi-Tenant), with the platform listed as Web and the release phases as General Availability and Preview. The Learn page for the Edge management service says the service is available in public preview for Government Community Cloud (GCC) customers. Microsoft's notice MC1458480 says rollout begins mid-October 2026 and is expected to complete by end of October 2026.
 
 To use the service you need Microsoft Edge 115.0.1901.7 or greater and the Microsoft Edge Administrator role, and the browser must be on a supported operating system (Windows, macOS, iOS or Android). The monitoring dashboard states that monitoring data is currently only available for Windows devices. Microsoft Learn does not say which licences, if any, a user needs for their device to be counted.
 
@@ -174,7 +167,6 @@ To use the service you need Microsoft Edge 115.0.1901.7 or greater and the Micro
 <tbody>
 <tr><td data-label="Control"><strong>Minimum severity threshold for security update alerts</strong><br><small>Tenant</small><br><small class="controls__note">The Monitoring dashboard page says a threshold can be configured but gives no path or API. Requires access to the Edge management service.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Access to the Edge management service in the admin centre</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Microsoft Edge Administrator role. GDAP roles are not fully supported. Gives access to the service, not a setting for alerts.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether browsers check in with the Edge management service</strong><br><small>Tenant</small><br><small class="controls__note">General control: Microsoft has not confirmed it affects security update alerts. The Group Policy path is Windows-only; the policy page lists macOS, Android and iOS as not supported.</small></td><td data-label="Admin UI"><strong>Group Policy (ADMX)</strong><br>Administrative Templates › Microsoft Edge › Manageability › Microsoft Edge management enabled <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementenabled" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Set the Edge policy EdgeManagementEnabled to 0 (disabled)</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -192,16 +184,12 @@ The EdgeManagementEnabled policy controls whether signed-in Edge browsers check 
 <!-- rationale
 risk: Low. This is a new alerting control, and Microsoft's notice MC1458480 says the existing experience that notifies admins of all new Edge updates remains by default.
 cost: Low. The only cost the sources show is admin time to choose a threshold; Microsoft Learn lists an admin role, not a licence, as the access prerequisite, and no meter is documented for this feature at the time of writing (November 2026).
-impact: Low. Only administrators who use the Edge management service see the alerts; end users are not mentioned in the roadmap item, the Message Center post or the Learn page.
+impact: Low. Microsoft describes security update alerts as an administrator capability displayed in the monitoring dashboard.
 -->
 
 <!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: Edge handles untrusted content on every managed device. | Found: Searched: Microsoft Edge browser handles untrusted content every managed device restart idle loss content input. Read Microsoft Edge security for your business excerpts and Monitoring dashboard. Neither establishes that Edge handles content on every managed device. | Fix: Replace the first sentence with: 'Browser sessions without the latest security updates might be at risk.' This is stated at https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard.
-- [unsupported, major] Risk assessment: Autonomy & actions, parenthetical / behaviour: The idle restart action can cause loss of content input. | Found: Searched: "Force auto restart when device is idle" "loss". Read Monitoring dashboard and RelaunchNotification; both describe session restoration, neither states loss of content input for this action. | Fix: Delete '(which can cause loss of content input)' from the Autonomy & actions bullet. The current dashboard documentation instead says users are notified before restart and their browser session is restored.
-- [contradicted, blocker] Scope: first paragraph / availability: The Edge management service is currently not available to customers with GCC plans. | Found: The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers. It is currently not available for GCC High or Department of Defense (DoD) customers. | Fix: Replace the sentence about GCC with: 'The Learn page for the Edge management service says the service is available in public preview for Government Community Cloud (GCC) customers.' Do not change the roadmap's feature-specific cloud listing. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; rendered Governance controls table / command: Setting EdgeManagementEnabled to 0 or disabled disables checking in with the Edge management service. | Found: To disable the checking in with the Edge management service you can set the EdgeManagementEnabled policy to 0 or disabled. | Fix: Remove controls[2] and its rendered table row, retaining the supported policy explanation in Governance controls prose. The automation cell is a prose instruction, not a scriptable operation; do not replace it with a claim that policy automation is undocumented. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-- [contradicted, minor] rationale: impact / consistency: The low-impact rationale says end users are not mentioned in the Learn page, despite its discussion of user-facing restart actions. | Found: Recommend restart: Notifies users that they should restart Microsoft Edge to apply a pending update. Users can dismiss the notification and choose when to restart the browser. | Fix: Replace the impact rationale with: 'Low. Microsoft describes security update alerts as an administrator capability displayed in the monitoring dashboard.' The rating can remain low; remove the inaccurate absence claim about the whole Learn page. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Devices offline for more than 30 days drop out of security alerts' affected-device counts. | Found: Searched: Microsoft Edge monitoring dashboard security update alert affected device counts offline 30 days deleted; opened Monitoring dashboard. Its Edge update status section documents information deletion, but does not state how security alerts recalculate affected-device counts. | Fix: Remove ', so devices that are offline for longer drop out of the affected-device counts'. Keep the documented sentence ending 'if a device has not sent data for 30 days'.
+- [unsupported, blocker] controls[0].scope; Governance controls: first row / applicability: The minimum severity threshold is a tenant-wide setting. | Found: Searched: "Edge" "security update alerts" "tenant"; Microsoft Edge security update alerts threshold setting scope all administrators tenant preferences; opened Monitoring dashboard and configuration policies. No text establishes shared tenant-wide threshold preferences. | Fix: Set controls[0].scope to 'other' and append to its note: 'The scope of the threshold preference is not yet documented.' Replace the rendered first-row scope label 'Tenant' with 'Other'. Do not imply that changing one administrator's threshold changes other administrators' preferences.
 -->

@@ -97,15 +97,17 @@ changes:
     note: "First briefing. Learn says Entra B2B was enabled for commercial tenants in May to July 2026 and SPO OTP retires from October 2026, while the roadmap still shows In development."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -210,9 +212,11 @@ cost: Variable. Microsoft Entra External ID bills B2B guests by monthly active u
 impact: Medium. External collaborators and the staff who share with them notice first; Microsoft's FAQ says commercial tenants cannot opt out, scope the change to sites or get exceptions.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing; Open questions: guest MAU counting / absence: The SharePoint pages do not separately state whether sharing-created guests are counted differently from other B2B guests. | Found: Searched: SharePoint OneDrive Entra B2B integration licensing meter guest MAU billing. Read the integration page and FAQ: neither discusses MAU. The External ID billing overview expressly covers all B2B collaboration guests in workforce tenants. | Fix: Remove the final Open questions bullet beginning 'Are guests created by SharePoint sharing counted as monthly active users'. The cited https://learn.microsoft.com/entra/external-id/external-identities-pricing already says the MAU model applies to all guest users, including B2B guests in workforce tenants; retain that established rule in Cost and licensing.
-- [contradicted, minor] Governance guidance versus Governance controls table / consistency: Every control the governance checklist asks readers to review or use is represented in the controls table. | Found: Ask site admins to run the external sharing report ... Use sharing audit records ... Review guest sign-in logs ... confirm the tenant is linked to an Azure subscription. The table covers guest invite settings, guest creation and the legacy integration switch. | Fix: The checklist's external sharing report, domain restriction review, sharing audit records, guest sign-in logs and linked Azure subscription check have no corresponding controls-table rows. This is a checklist/table coverage gap, not an incorrect path or command.
+- [supported, minor] Cost and licensing: subscription path / admin-path: Linked subscriptions is under Entra ID > External Identities > Overview > Subscriptions in the Entra admin center. | Found: Go to Entra ID > External Identities > Overview. Under Subscriptions, select Linked subscriptions. In the tenant list, select the checkbox next to the tenant, and then select Link subscription. | Fix: The path stops on the right page. Extend it to 'Microsoft Entra admin center > Entra ID > External Identities > Overview > Subscriptions > Linked subscriptions > tenant > Link subscription'. | Source: https://learn.microsoft.com/entra/external-id/external-identities-pricing
+- [supported, minor] Cost and licensing: guest MAU uncertainty; Open questions: final bullet / absence: The SharePoint pages do not separately state whether sharing-created guests are counted differently for MAU billing. | Found: Searched: SharePoint B2B integration licensing MAU. Read the integration page and FAQ in full: neither discusses MAU. Read External ID pricing: its MAU model covers all guest users, expressly including B2B collaboration guests. | Fix: Remove 'Whether guests created by SharePoint sharing are counted any differently from other B2B guests is not stated on the SharePoint pages' and the final Open questions bullet. Retain the established all-guest MAU rule already stated, citing https://learn.microsoft.com/entra/external-id/external-identities-pricing.
+- [supported, minor] Why it matters: Today is November 2026 / date: The documented October 2026 retirement window is already past at the briefing's November 2026 writing date. | Found: Retirement rolls out to commercial tenants during October 2026. | Fix: Replace 'Today is November 2026, after the October 2026 window Microsoft gives, so it may already have reached yours' with 'As of the November 2026 writing date, Microsoft's documented October 2026 window had passed, so retirement may already have reached your tenant'. This avoids a stale 'Today' on the December 14 verification run. | Source: https://learn.microsoft.com/sharepoint/faqs-odspintegrationwithentrab2b
+- [contradicted, minor] Governance guidance versus Governance controls / consistency: Every control the governance checklist asks the reader to review or use is represented in the controls table. | Found: The checklist requests the external sharing report, domain restrictions review, sharing audit records, guest sign-in logs and linked Azure subscription check. The table covers guest invite settings, guest creation and the legacy integration switch. | Fix: The checklist's external sharing report, domain restriction review, sharing audit records, guest sign-in logs and linked Azure subscription check have no corresponding controls-table rows. Record this as a checklist/table coverage gap; do not add control rows as part of this correction.
 -->
