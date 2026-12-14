@@ -101,7 +101,7 @@ controls:
     note: "Existing licence assignment; the roadmap item says the agent is also available without this licence."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-12-13"
+updated: "2026-12-14"
 roadmapModified: "2026-02-20T00:00:24"
 changes:
   - date: "2026-11-25"
@@ -116,19 +116,23 @@ changes:
     note: "Corrected the Anthropic defaults to the 9 December 2026 change to All users, the EU Data Boundary status (Claude Opus 5.5 and Sonnet 5.5 for eligible customers) and the Anthropic admin paths."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Qualified the EU Data Boundary statements: all processing stays in the boundary only when eligible customers select Models hosted within the EU and disable flex routing."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-13"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 70
+  confirmed: 69
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "368fff1112f8fb49bd49c6a31a0ef9ca"
+  attempts: 0
+  hash: "06b24b7aca657fa94e4f125cd8130839"
 ---
 
 ## What's changing
@@ -143,7 +147,7 @@ The roadmap item is **Rolling out**, with a preview date of November CY2025 and 
 
 ## Why it matters
 
-If nobody acts, licensed users in most commercial tenants get an agent that pulls together organisational content and sends the relevant parts to Anthropic's models, because both the agent and Claude models are on by default there. That is the same data a user can already reach, but the processing location matters: as of 9 December 2026, Microsoft's provider page documents EU Data Boundary processing for eligible customers using Claude Opus 5.5 and Sonnet 5.5; other Claude models are not yet covered.
+If nobody acts, licensed users in most commercial tenants get an agent that pulls together organisational content and sends the relevant parts to Anthropic's models, because both the agent and Claude models are on by default there. That is the same data a user can already reach, but the processing location matters: as of 9 December 2026, Microsoft's provider page documents EU Data Boundary processing for eligible customers using Claude Opus 5.5 and Sonnet 5.5; other Claude models are not yet covered. For all processing to remain within the EU Data Boundary, eligible customers must select [**Models hosted within the EU**](https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers) and disable flex routing; with flex routing enabled, LLM inferencing may occur outside the boundary during peak demand.
 
 Check the tenant's Anthropic setting now: on 9 December 2026, eligible tenants with no previous selection, or previously set to **All users for Microsoft 365 apps only**, were changed to **All users**; other selections, including **No users**, were unchanged. Since the Word Agent needs Anthropic models enabled for the tenant, check what the current selection means for the agent's availability. Expect helpdesk questions from staff without a Copilot licence who read that the agent is for everyone.
 
@@ -155,7 +159,7 @@ Check the tenant's Anthropic setting now: on 9 December 2026, eligible tenants w
 
 **Security & identity**
 - Anthropic operates as a Microsoft subprocessor for these capabilities from 7 January 2026, under the Microsoft Product Terms and Data Protection Addendum and Enterprise Data Protection.
-- As of 9 December 2026, Microsoft's provider page documents EU Data Boundary processing for eligible customers using Claude Opus 5.5 and Sonnet 5.5; other Claude models are not yet covered. Data residency teams should check which applies to their tenant.
+- As of 9 December 2026, Microsoft's provider page documents EU Data Boundary processing for eligible customers using Claude Opus 5.5 and Sonnet 5.5; other Claude models are not yet covered. For all processing to remain within the EU Data Boundary, eligible customers must select **Models hosted within the EU** and disable flex routing; with flex routing enabled, LLM inferencing may occur outside the boundary during peak demand. Data residency teams should check which applies to their tenant.
 
 **Autonomy & actions**
 - The agent creates Word documents and saves them in OneDrive within the tenant; the user then opens them in Word to edit and share. Blocking the agent (row 3) stops its use across the organisation.
@@ -187,7 +191,7 @@ Check the tenant's Anthropic setting now: on 9 December 2026, eligible tenants w
 
 ### Before rollout
 - Check the tenant's Anthropic setting now under Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models: on 9 December 2026, eligible tenants with no previous selection, or previously set to **All users for Microsoft 365 apps only**, were changed to **All users**.
-- Decide with data protection staff whether processing by Anthropic is acceptable for long-form drafting; as of 9 December 2026, Microsoft's provider page documents EU Data Boundary processing for eligible customers using Claude Opus 5.5 and Sonnet 5.5, and other Claude models are not yet covered.
+- Decide with data protection staff whether processing by Anthropic is acceptable for long-form drafting; as of 9 December 2026, Microsoft's provider page documents EU Data Boundary processing for eligible customers using Claude Opus 5.5 and Sonnet 5.5, and other Claude models are not yet covered. For all processing to remain within the EU Data Boundary, eligible customers must select **Models hosted within the EU** and disable flex routing; with flex routing enabled, LLM inferencing may occur outside the boundary during peak demand.
 - Restrict Anthropic access to a security group under **Choose which users can access Anthropic models** if only some licensed users should get the agent.
 
 ### At rollout
@@ -197,7 +201,7 @@ Check the tenant's Anthropic setting now: on 9 December 2026, eligible tenants w
 
 ### After rollout
 - Review Microsoft 365 Copilot licence assignments under Users > Active users > user > Licenses and Apps > Licenses if demand for the agent grows among unlicensed staff.
-- Recheck the Anthropic setting if Microsoft documents EU Data Boundary processing for more Claude models; as of 9 December 2026 it covers Claude Opus 5.5 and Sonnet 5.5 for eligible customers.
+- Recheck the Anthropic setting if Microsoft documents EU Data Boundary processing for more Claude models; as of 9 December 2026 it covers Claude Opus 5.5 and Sonnet 5.5 for eligible customers, and keeps all processing in the boundary only with **Models hosted within the EU** selected and flex routing disabled.
 
 ## Governance controls
 
@@ -218,20 +222,19 @@ The Word Agent depends on Anthropic's models, so the Anthropic provider setting 
 ## Open questions
 
 - Will the Word Agent reach users without a Microsoft 365 Copilot licence, as the roadmap item says, or stay a premium capability as Microsoft Learn says? Watch the Learn page and Message center.
-- Does the EU Data Boundary processing that Microsoft documents for Claude Opus 5.5 and Sonnet 5.5 from 9 December 2026 cover the Word Agent in the Microsoft Copilot app?
+- Does the EU Data Boundary processing that Microsoft documents for Claude Opus 5.5 and Sonnet 5.5 from 9 December 2026, with **Models hosted within the EU** selected and flex routing disabled, cover the Word Agent in the Microsoft Copilot app?
 - For tenants changed to **All users** on 9 December 2026, does the Word Agent now appear for every licensed user?
 - Can the Word Agent be assigned to specific users in Agents > All agents, or only blocked for the whole organisation?
 
 <!-- rationale
-risk: Medium. The agent reads the files, mail, meetings and sites a user can already reach and sends relevant context to Anthropic's models; Microsoft documents EU Data Boundary processing for eligible customers only for Claude Opus 5.5 and Sonnet 5.5. The Anthropic provider setting and the agent block cover it.
+risk: Medium. The agent reads the files, mail, meetings and sites a user can already reach and sends relevant context to Anthropic's models; EU Data Boundary processing covers only Claude Opus 5.5 and Sonnet 5.5, with Models hosted within the EU selected and flex routing disabled. The Anthropic provider setting and the agent block cover it.
 cost: Low. Microsoft Learn ties the Word Agent to the paid Microsoft 365 Copilot licence and documents no separate meter for it; the remaining cost is admin time and support for users who expect it without that licence.
 impact: Medium. Users with a paid Microsoft 365 Copilot licence see the agent in the Microsoft Copilot app where Anthropic models are enabled; staff without that licence, and tenants with Anthropic switched off, do not.
 -->
 
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Security & identity; Governance guidance; Open questions; rationale: risk / behaviour: From 9 December 2026, eligible customers using Claude Opus 5.5 or Sonnet 5.5 have EU Data Boundary processing, without naming the required configuration or flex-routing exception. | Found: If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing. | Fix: Qualify the EU-processing statements with: 'For all processing to remain within the EU Data Boundary, eligible customers must select Models hosted within the EU and disable flex routing; with flex routing enabled, LLM inferencing may occur outside the boundary during peak demand.' Keep the date and model names. Cite https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers. The existing pre-9 December access configuration selects Models hosted within and outside the EU, so model name and eligibility alone are not sufficient. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: The agents are installed by Microsoft. | Found: in the Microsoft Copilot app are installed by Microsoft. | Fix: Keep the feature-specific statement, but add: 'The general Agent installation in Microsoft Copilot page still says only Researcher and Analyst are deployed this way.' Cite https://learn.microsoft.com/copilot/manage/copilot-agent-install for that conflicting statement. | Source: https://learn.microsoft.com/copilot/manage/wordexcelppt-agents
+- [supported, minor] What's changing: Microsoft-installed agents / behaviour: The Word, Excel and PowerPoint Agents are installed by Microsoft. | Found: Word, Excel, and PowerPoint Agents in the Microsoft Copilot app are installed by Microsoft. | Fix: After the installation statement, add: 'The feature page says these agents are installed by Microsoft, although the general installation page still says only Researcher and Analyst are deployed this way.' The differing page is https://learn.microsoft.com/copilot/manage/copilot-agent-install, which says 'Currently, only Researcher and Analyst are deployed this way.' | Source: https://learn.microsoft.com/copilot/manage/wordexcelppt-agents
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's EU-hosted-model selection and flex-routing controls are represented in the governance controls table. | Found: Checklist: 'must select Models hosted within the EU and disable flex routing'; table: Anthropic user access, tenant provider disablement, agent blocking and license assignment only. | Fix: The checklist's 'Models hosted within the EU' selection and 'disable flex routing' instruction have no corresponding control rows. Remove that instruction from the Before rollout checklist; retain the verified explanation of both prerequisites in Why it matters and Risk assessment.
 -->

@@ -66,18 +66,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 52
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a443db4ced4f7472b844910a5aa770e3"
 ---
 
@@ -180,4 +182,12 @@ Rule changes can take up to four hours to reach Copilot. The PowerShell call add
 risk: Low. This is a new control that restricts nothing until an administrator creates and turns on a DLP rule, and Microsoft documents web grounding as not enabled by default in government clouds.
 cost: Low. The only cost the sources show is admin time to build the rule; Microsoft Purview controls for Copilot need a Purview licence, and a price or meter for this action is not yet published.
 impact: Low. Administrators configure it, and only users whose typed prompts match the chosen sensitive information types lose web search for that request.
+-->
+
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing / absence: The Copilot DLP feature page's Licensing section names no entitlement itself. | Found: If you can't select sensitivity labels in a rule or can't save a rule with the **Performing Web Searches** action, verify that your tenant has the required E5 license. | Fix: Replace 'The Learn page for the Copilot DLP location has a Licensing section that links to Microsoft 365 Enterprise Plans and Microsoft 365 Service Descriptions and names no entitlement itself.' with 'The Copilot DLP feature page now states that the tenant must have an E5 licence to configure the Performing Web Searches action; if the rule cannot be saved, Microsoft says to verify that entitlement.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing / licensing: The included licensing model rests on the Purview service description listing DLP to safeguard prompts as included for all Copilot and Copilot Chat users, including the Microsoft 365 G3 and Office 365 G3 columns. | Found: | \*Purview Data Loss Prevention (DLP) to safeguard prompts | Included\* | Included\* | Included\* | Included\* | Included\* | \*Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat | Fix: Retain the service-description attribution, but append to licensing.notes and the licensing paragraph: 'However, the Copilot DLP feature page now states that the tenant must have an E5 licence to configure the Performing Web Searches action. The broader service-description table and this action-specific requirement differ.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. Do not infer a government-plan equivalent that the feature page does not name. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

@@ -66,18 +66,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "93e3424d66995d5529d3f89042ccc3db"
 ---
 
@@ -179,10 +181,12 @@ cost: Low. Microsoft's notice says a Microsoft 365 Copilot (Premium) licence is 
 impact: Medium. Users who have memory on see a new Sources and Personalization view and can open or delete cited memories; users with memory off see nothing.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: paragraph after table; Why it matters: 'one tenant-level lever' / applicability: Enhanced personalization is the only tenant control Microsoft documents for this area of memory governance. | Found: Organizations can govern memory through two complementary mechanisms: Enhanced personalization control | Work IQ MCP policies Govern consent to generate memory | Govern agent access to memory and other resources | Fix: Replace 'The only tenant control Microsoft documents for this area is the Enhanced personalization control.' with 'For Copilot Chat memory citations, notice MC1530959 identifies Enhanced personalization as the admin control.' In Why it matters, replace 'The one tenant-level lever is the existing Enhanced personalization control' with 'The notice identifies the existing Enhanced personalization control as the tenant-level lever for Copilot Chat memory citations'. Do not imply that this is the only memory-governance mechanism or add Work IQ MCP controls to the citations table. | Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is per-user. | Found: After you purchase licenses, assign the licenses to users in the Microsoft 365 admin center. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-license-options to sources to support per-user licensing. Retain the Premium requirement attributed to the notice and the separate statement about memory availability. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
-- [supported, minor] Risk assessment: Security & identity / applicability: Administrators can search users' memory with Microsoft Purview eDiscovery or Content Search. | Found: Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions. | Fix: Append to the search sentence: 'Custom instructions are not yet discoverable in these solutions.' | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
-- [supported, minor] Governance controls: Graph role sentence / role: The Graph update reference names People Administrator as the least privileged role. | Found: For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation. | Fix: Replace the role clause with 'For delegated access using work or school accounts, the Graph update reference names People Administrator as the least privileged role.' Retain the permission and beta qualification. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is per-user. | Found: The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-license-options and its linked assignment reference https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users to sources for the per-user model. Retain the Premium requirement attributed to the notice and the separately attributed statement about general memory availability. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] Risk assessment: Security & identity / applicability: Administrators can search users' memory with Microsoft Purview eDiscovery or Content Search. | Found: Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions. | Fix: Append to the memory-search sentence: 'Custom instructions are not yet discoverable in these solutions.' | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
+- [supported, minor] Governance controls: final paragraph / role: The Graph update reference names People Administrator as the least privileged role. | Found: For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation. | Fix: Replace the role clause with 'For delegated access using work or school accounts, the Graph update reference names People Administrator as the least privileged role.' Retain the permission and beta qualification. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update
 -->

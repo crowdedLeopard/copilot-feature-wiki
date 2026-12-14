@@ -4,28 +4,37 @@ title: "Agent memory: what does Copilot remember about a user, and who can switc
 slug: "memory"
 summary: "Memory lets Microsoft 365 Copilot and Copilot Studio agents keep facts about a user between conversations. Administrators use it to decide whether it is on, what survives switching it off, and how a user's memories are found and deleted."
 created: "2026-11-23"
-updated: "2026-11-24"
-version: 2
+updated: "2026-12-14"
+version: 3
 tags: ["memory","personalisation","m365-copilot","copilot-chat","copilot-studio","privacy","ediscovery"]
 covers: []
 sources:
   - title: "Manage Copilot personalization and memory"
     url: "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory"
     kind: "learn"
-  - title: "Enhanced personalization control overview"
+  - title: "Microsoft Copilot enhanced personalization control"
     url: "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy"
     kind: "learn"
   - title: "Update enhancedPersonalizationSetting"
     url: "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta"
     kind: "learn"
+  - title: "Get enhancedPersonalizationSetting"
+    url: "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-get?view=graph-rest-beta"
+    kind: "learn"
   - title: "Search for and delete AI application data in eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc-search-copilot-data"
+    kind: "learn"
+  - title: "ediscoverySearch: purgeData"
+    url: "https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0"
     kind: "learn"
   - title: "Memory management and privacy"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy"
     kind: "learn"
   - title: "Memory (Microsoft Copilot)"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-overview"
+    kind: "learn"
+  - title: "How agents determine what to remember (Microsoft Copilot)"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-what-agents-remember"
     kind: "learn"
   - title: "Harnesses in Copilot Studio"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview"
@@ -55,9 +64,9 @@ controls:
       kind: "graph"
       call: "POST /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData"
       docs: "https://learn.microsoft.com/purview/edisc-search-copilot-data"
-    note: "Needs the Search And Purge role. The search, built in eDiscovery, matches the IPM.Contact item class. Up to 10 items per mailbox at a time."
+    note: "Search And Purge role. Search matches IPM.Contact. Body: purgeAreas mailboxes; purgeType recoverable or permanentlyDelete. Up to 10 items per mailbox at a time; Graph reference states 100 per location, so confirm first."
 confidence: "medium"
-dependents: 8
+dependents: 11
 changes:
   - date: "2026-11-23"
     note: "New concept page covering Microsoft 365 Copilot memory (Enhanced personalization) and Copilot Studio agent memory."
@@ -71,18 +80,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-14"
+    note: "Corrected after the independent check: Work IQ MCP policies, not an open question, govern agent access to memory; the purge row now names its request body and the Graph reference's 100-item limit; supporting pages added to sources."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
 verification:
-  status: "held"
-  date: "2026-12-13"
-  version: 2
+  status: "verified"
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0e9dab4e69cbf3a74eb80da6b96603df"
+  contradicted: 0
+  attempts: 0
+  hash: "f16500973ac58e44c29540614c155394"
 ---
 
 ## What it is
@@ -120,7 +133,7 @@ Copilot Studio agents built on the Microsoft Copilot harness use usage-based bil
 - **You cannot restrict what goes into memory.** Learn says administrators cannot restrict what type of information is added, so sensitive details a user shares in chat can be remembered.
 - **There is no audit trail.** Memory and personalization actions do not generate Purview audit log entries, so [/concepts/auditing/](/concepts/auditing/) cannot show who changed or read a memory.
 - **Deleting a chat does not delete its saved memories.** Removing a conversation from Purview or eDiscovery does not delete the associated Copilot memory, and deleting a chat does not delete saved memories generated from it.
-- **Deletion through eDiscovery is an event tool.** It removes up to 10 items per mailbox at a time, needs any hold or retention policy on the mailbox removed first, and custom instructions are not discoverable.
+- **Deletion through eDiscovery is an event tool.** It removes up to 10 items per mailbox at a time, needs any hold or retention policy on the mailbox removed first, and custom instructions are not discoverable. Microsoft's Graph purgeData reference instead states a maximum of 100 items per location; confirm which limit applies before deletion.
 - **The Graph control is beta.** Microsoft states beta APIs are subject to change and not supported in production. The operation is documented as unavailable in US Government L4, L5 (DOD) and China operated by 21Vianet.
 - **Copilot Studio memory expires on its own clock.** Memories are deleted after 28 days of inactivity, and Microsoft says admins can submit a support ticket to view users' memories.
 
@@ -133,7 +146,7 @@ Copilot Studio agents built on the Microsoft Copilot harness use usage-based bil
 <tbody>
 <tr><td data-label="Control"><strong>Whether Copilot memory (Enhanced personalization) is on for the tenant, with an optional Entra group it is disabled for</strong><br><small>Tenant</small><br><small class="controls__note">Request body sets isEnabledInOrganization (required) and disabledForGroup (Entra group ID, optional). Least privileged role: People Administrator. Beta.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/settings/people/enhancedpersonalization</code> <a href="https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a Copilot Studio agent uses Memory</strong><br><small>Agent</small><br><small class="controls__note">Maker-side. Turning Memory off stops the agent saving or using memories but does not delete stored memories right away.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>agent › Build › components panel › Memory <a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-manage-privacy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Deleting a user's stored Copilot memory</strong><br><small>User</small><br><small class="controls__note">Needs the Search And Purge role. The search, built in eDiscovery, matches the IPM.Contact item class. Up to 10 items per mailbox at a time.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData</code> <a href="https://learn.microsoft.com/purview/edisc-search-copilot-data" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Deleting a user's stored Copilot memory</strong><br><small>User</small><br><small class="controls__note">Search And Purge role. Search matches IPM.Contact. Body: purgeAreas mailboxes; purgeType recoverable or permanentlyDelete. Up to 10 items per mailbox at a time; Graph reference states 100 per location, so confirm first.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData</code> <a href="https://learn.microsoft.com/purview/edisc-search-copilot-data" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -155,14 +168,4 @@ Microsoft documents an Enhanced personalization control for Copilot memory and a
 - Does Enhanced personalization also switch off Copilot Studio agent memory? The pages read tie it only to Copilot memory.
 - Will an admin centre setting for Enhanced personalization be published? Learn documents no admin centre path at the time of writing.
 - Does Purview retention apply to memory? Learn says not.
-- Which controls will cover memory used through the Work IQ MCP path for agents? See [/features/work-iq-memory-capabilities-expand-to-agents/](/features/work-iq-memory-capabilities-expand-to-agents/).
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: Work IQ MCP memory controls / absence: Which controls govern memory used through Work IQ MCP for agents remains an open question. | Found: | Purpose | Govern consent to generate memory | Govern agent access to memory and other resources | | Controls | Data processing required for memory generation | Access through Work IQ MCP | | Fix: Replace the final Open questions bullet with: 'Enhanced personalization governs consent to generate memory, while Work IQ MCP policies govern agent access to memory and other resources.' Cite https://learn.microsoft.com/graph/control-enhanced-personalization-privacy . Do not conflate Work IQ memory access with Copilot Studio's separate agent-level Memory toggle. | Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; Governance controls / command: POST /v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData deletes memory items returned by the eDiscovery search. | Found: run the following POST request to delete the items returned by the search that you created in Step 2. Use the value `https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{ediscoveryCaseID}/searches/{ediscoverySearchID}/purgeData` | Fix: Keep the call unchanged. Add to controls[2].note and the rendered row: 'The request body sets purgeAreas to mailboxes; purgeType selects recoverable or permanentlyDelete.' These properties and values are documented at https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0 . | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
-- [supported, minor] controls[2].note; Risks and limits: Deletion through eDiscovery / behaviour: The cited AI-data deletion workflow removes up to 10 items per mailbox at a time. | Found: You can remove up to 10 items per mailbox at one time. | Fix: Keep the cited workflow's limit, but add to controls[2].note, the rendered row and the deletion-risk bullet: 'Microsoft's Graph purgeData reference instead states a maximum of 100 items per location; confirm which limit applies before deletion.' Cite https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0 . | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
-- [supported, minor] What it is: Copilot Studio agent memory / behaviour: An agent can save a memory on request. | Found: On request: A user can say, "Remember that I manage the Main Street store." The agent still evaluates whether the information is worth retaining, so a request doesn't guarantee a save. | Fix: Add the supporting pages missing from sources as one grouped citation correction: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-what-agents-remember ; https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-get?view=graph-rest-beta ; https://learn.microsoft.com/graph/api/security-ediscoverysearch-purgedata?view=graph-rest-1.0 . | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-what-agents-remember
--->
+- Enhanced personalization governs consent to generate memory, while Work IQ MCP policies govern agent access to memory and other resources. See [/features/work-iq-memory-capabilities-expand-to-agents/](/features/work-iq-memory-capabilities-expand-to-agents/).

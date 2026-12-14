@@ -46,13 +46,16 @@ controls:
       surface: "Power Automate portal"
       path: "Desktop flows > Flow checker > Flow checker configuration > Save"
       docs: "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis"
-    api: null
-    note: "Rule settings, not notifications."
+    api:
+      kind: "rest"
+      call: "PATCH /msdyn_analysisoverrides(msdyn_analysisoverrideid)"
+      docs: "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/msdyn_analysisoverride"
+    note: "Rule settings, not notifications. Updates an Analysis Override record; the request body sets msdyn_severity. The reference documents no portal error/warning/info mapping or parameter-value fields."
   - governs: "Solution checker enforcement and rule exclusions that take precedence over Flow checker settings"
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement"
+      path: "Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement > Excluded Rules"
       docs: "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker"
     api:
       kind: "powershell"
@@ -66,7 +69,7 @@ controls:
     note: "The roadmap describes these settings. Microsoft Learn documents no notification control at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-24"
+updated: "2026-12-14"
 roadmapModified: "2026-10-16T19:09:10"
 changes:
   - date: "2026-11-17"
@@ -87,19 +90,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-14"
+    note: "Corrected after verification: the rule-configuration row now gives the Dataverse PATCH operation on Analysis Override records, and the Solution checker path now ends at Excluded Rules."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 4
 verification:
-  status: "held"
-  date: "2026-12-13"
-  version: 3
+  status: "verified"
+  date: "2026-12-14"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "06e14ea9e38fb3335c3198557f8fa314"
+  contradicted: 0
+  attempts: 0
+  hash: "c538ba355aa774164591daa7e214a8d0"
 ---
 
 ## What's changing
@@ -172,8 +179,8 @@ The cost this briefing can support is admin time: deciding which rules to enable
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Flow checker rule enablement, severity and parameter values in an environment</strong><br><small>Environment</small><br><small class="controls__note">Rule settings, not notifications.</small></td><td data-label="Admin UI"><strong>Power Automate portal</strong><br>Desktop flows › Flow checker › Flow checker configuration › Save <a href="https://learn.microsoft.com/power-automate/desktop-flows/static-analysis" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Solution checker enforcement and rule exclusions that take precedence over Flow checker settings</strong><br><small>Environment</small><br><small class="controls__note">Managed Environments only. The function comes from the PowerApps-Samples repo. Learn says these settings override the portal configuration.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Edit Managed Environments › Solution checker enforcement <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>SetManagedEnvironmentSolutionCheckerEnforcementLevel -EnvironmentId &lt;environment-id&gt; -Level warn -RuleExclusions &quot;&lt;rule-names&gt;&quot;</code> <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Flow checker rule enablement, severity and parameter values in an environment</strong><br><small>Environment</small><br><small class="controls__note">Rule settings, not notifications. Updates an Analysis Override record; the request body sets msdyn_severity. The reference documents no portal error/warning/info mapping or parameter-value fields.</small></td><td data-label="Admin UI"><strong>Power Automate portal</strong><br>Desktop flows › Flow checker › Flow checker configuration › Save <a href="https://learn.microsoft.com/power-automate/desktop-flows/static-analysis" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /msdyn_analysisoverrides(msdyn_analysisoverrideid)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/msdyn_analysisoverride" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Solution checker enforcement and rule exclusions that take precedence over Flow checker settings</strong><br><small>Environment</small><br><small class="controls__note">Managed Environments only. The function comes from the PowerApps-Samples repo. Learn says these settings override the portal configuration.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Edit Managed Environments › Solution checker enforcement › Excluded Rules <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>SetManagedEnvironmentSolutionCheckerEnforcementLevel -EnvironmentId &lt;environment-id&gt; -Level warn -RuleExclusions &quot;&lt;rule-names&gt;&quot;</code> <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Flow checker notification types, thresholds, recurrence and scope</strong><br><small>Environment</small><br><small class="controls__note">The roadmap describes these settings. Microsoft Learn documents no notification control at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -194,12 +201,4 @@ The PowerShell function is defined in the PowerApps-Samples repository and must 
 risk: Low. The Flow checker analyses desktop flows against rules and reports violations; Learn describes no step that changes a flow or its data, and the configuration is an admin choice per environment.
 cost: Low. Admin time is the known incremental cost for environments already entitled to Managed Environments; notification-specific charges are not yet published.
 impact: Medium. Desktop-flow makers see violations in the designer, and admins set rules for an environment.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table / absence: No API or automation is documented for Flow checker rule enablement, severity and parameter configuration. | Found: Update ... PATCH /msdyn_analysisoverrides(msdyn_analysisoverrideid) ... msdyn_Severity ... The rule severity level used to override the default rule severity value. | Fix: Replace controls[0].api and its rendered gap with kind 'rest', call 'PATCH /msdyn_analysisoverrides(msdyn_analysisoverrideid)', and docs 'https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/msdyn_analysisoverride'. Extend the note to: 'Rule settings, not notifications. The Dataverse operation updates an Analysis Override record; the request body sets msdyn_severity to override rule severity. The reference does not document the portal error/warning/info mapping or parameter-value fields.' The Flow checker page explicitly names Analysis Override Write for modifying rule severity; do not claim this operation configures every part of the portal pane. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/msdyn_analysisoverride
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Solution checker enforcement and rule exclusions are reached through Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement. | Found: select Manage. ... select Environments. ... Select a managed environment. ... select Edit Managed Environments ... under Solution checker enforcement. ... Use the Excluded Rules dropdown list to select the rules to exclude from enforcement. | Fix: For rule exclusions, extend controls[1].ui.path and the corresponding rendered path to 'Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement > Excluded Rules'. The existing path reaches the correct section but stops before its exclusions control. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker
 -->

@@ -2,33 +2,39 @@
   "slug": "microsoft-purview-insider-risk-management-data-security-triage-agent-in-irm-enhancements",
   "roadmapId": 557683,
   "title": "Microsoft Purview Insider Risk Management: Triage Agent user risk and activity pattern summaries",
-  "status": "verified-with-gaps",
-  "date": "2026-11-30",
+  "status": "held",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-14",
+    "reasons": [
+      "3 major findings"
+    ]
+  },
   "counts": {
-    "claims": 90,
-    "confirmed": 89,
-    "unconfirmed": 0,
+    "claims": 96,
+    "confirmed": 92,
+    "unconfirmed": 3,
     "contradicted": 1,
     "blocker": 0,
-    "major": 0,
-    "minor": 3
+    "major": 3,
+    "minor": 4
   },
-  "summary": "The briefing passes: the roadmap facts, portal controls, licensing and summary behaviour are supported by Microsoft documentation. Minor corrections should explicitly acknowledge the differing identity descriptions, name the run-mode options and remove the capacity checklist item without a matching control row.",
+  "summary": "The current Microsoft Learn activities page no longer labels risk pattern narratives, extra user details or categorisation feedback as preview, leaving three preview assertions unsupported. The documented portal controls and mixed licensing are supported, but the briefing also needs minor corrections for conflicting identity descriptions and incomplete governance guidance.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The enhancements improve user risk summaries.",
+      "claim": "The Insider Risk Management Data Security Triage Agent is getting improved user risk summaries.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Data Security Triage Agent in Insider Risk Management is deploying enhancements such as improved user risk and activity explorer pattern summaries",
@@ -37,9 +43,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The enhancements improve Activity explorer pattern summaries.",
+      "claim": "The enhancements include improved Activity explorer pattern summaries.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "improved user risk and activity explorer pattern summaries",
@@ -50,7 +56,7 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes improved investigation accuracy, context and decision quality as the aim.",
+      "claim": "The roadmap says the enhancements aim to improve investigation accuracy.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "to support improved investigation accuracy, context, and decision quality.",
@@ -59,28 +65,39 @@
     },
     {
       "n": 4,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap says the enhancements aim to improve investigation context.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "to support improved investigation accuracy, context, and decision quality.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "front matter: targetDate; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap target is June CY2026.",
+      "claim": "The roadmap says the enhancements aim to improve decision quality.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"June CY2026\"",
+      "quote": "to support improved investigation accuracy, context, and decision quality.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is March CY2026.",
@@ -91,43 +108,65 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap target date is June CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"targetDate\": \"June CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists Web.",
+      "claim": "The roadmap lists General Availability as a release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; front matter: roadmapModified",
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The record was last modified on 28 July 2026.",
+      "claim": "The roadmap also lists Preview as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The roadmap record was last modified on 28 July 2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-07-28T22:43:45\"",
@@ -135,32 +174,43 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "Scope: Rollout",
-      "type": "record",
-      "claim": "The roadmap description says the enhancements are deploying.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The Data Security Triage Agent in Insider Risk Management is deploying enhancements",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 14,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated the enhancements' default arrival behaviour for existing deployments.",
+      "claim": "Microsoft has not stated whether the summary enhancements arrive automatically in existing agent deployments.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview Insider Risk Management Triage Agent enhancements risk patterns User info automatic rollout default separate disable switch licensing; read roadmap, get-started, agents overview, activities and inclusion. No enhancement arrival default stated.",
+      "quote": "Searched: \"triage\" \"Insider\" \"summaries\" \"automatically\"; opened the roadmap record, IRM get-started, agent overview, activities and Security Copilot inclusion. None states the arrival default for these enhancements in existing deployments.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
+      "where": "summary; Why it matters",
+      "type": "default",
+      "claim": "The underlying agent requires deployment and setup before it runs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Will Microsoft Security Copilot agents be automatically enabled? No, a customer's organization is required to set up and deploy agents in the relevant standalone or embedded experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The agent consumes Security Copilot security compute units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
+      "quote": "Microsoft Purview triage agents consume security compute units (SCUs) as they perform their tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The mixed licensing model reflects both per-seat licensing and pay-as-you-go billing.",
+      "claim": "The mixed licensing model comprises standard per-seat licensing and pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
       "quote": "The Triage Agent in Insider Risk Management requires both the standard per-seat licensing model and the pay-as-you-go billing model.",
@@ -168,8 +218,8 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The organisation must be licensed for Microsoft Purview Insider Risk Management.",
       "status": "supported",
@@ -179,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 19,
       "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
       "type": "licensing",
-      "claim": "SCU capacity must be provisioned for the agent to work.",
+      "claim": "The agent needs provisioned SCU capacity, with eligible E5/E7 inclusion described separately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
       "quote": "You must have SCUs provisioned for the triage agents to work.",
@@ -190,32 +240,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 20,
       "where": "front matter: licensing.notes",
       "type": "absence",
-      "claim": "No separate licence for the improved summaries is published.",
+      "claim": "Microsoft has not published a separate licence for the new summaries.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview Insider Risk Management Triage Agent SCU consumption per alert rate summary licensing price; read get-started licensing, agents catalogue, Purview billing models and Security Copilot inclusion. No separate summary licence stated.",
+      "quote": "Searched: Insider Risk Management Triage Agent summaries license pricing new summaries; opened IRM get-started, preview agent catalogue, Purview billing models and Security Copilot inclusion. No licence specific to the summary enhancements was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; Why it matters",
-      "type": "default",
-      "claim": "The agent requires deployment and setup rather than being automatically enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
-      "quote": "Will Microsoft Security Copilot agents be automatically enabled? No, a customer's organization is required to set up and deploy agents in the relevant standalone or embedded experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Selecting a triaged alert displays its Agent summary.",
+      "claim": "Selecting an alert on the Triage Agent dashboard displays its Agent summary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "Select an alert to display the Agent summary and overview details for the alert.",
@@ -223,10 +262,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 22,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Agent categorisation uses Needs attention or Less urgent.",
+      "claim": "The agent can categorise an alert as Needs attention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "Agent categorization: Alerts are categorized as Needs attention or Less urgent.",
@@ -234,7 +273,18 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 23,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The agent can categorise an alert as Less urgent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Agent categorization: Alerts are categorized as Needs attention or Less urgent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "User info includes the user's alert history.",
@@ -245,7 +295,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
       "claim": "User info includes the user's title.",
@@ -256,7 +306,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 26,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
       "claim": "User info includes the user's organisation.",
@@ -267,7 +317,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
       "claim": "User info includes the user's last working date.",
@@ -278,57 +328,13 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "The additional details opened from User info are marked preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Select the tile to view additional details (preview).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
-      "type": "behaviour",
-      "claim": "Risk patterns provides a narrative summary of each associated risk, marked preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Risk patterns: Provides a narrative summary of each risk associated with the alert (preview).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Each risk pattern narrative details the risky activity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Each risk pattern includes a narrative summary detailing the risky activity, the sensitive data involved, and the affected files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Each risk pattern narrative details the sensitive data involved.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Each risk pattern includes a narrative summary detailing the risky activity, the sensitive data involved, and the affected files.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Each risk pattern narrative details affected files.",
+      "claim": "Risk patterns provides a narrative summary of each risk associated with the alert.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Each risk pattern includes a narrative summary detailing the risky activity, the sensitive data involved, and the affected files.",
+      "quote": "Risk patterns: Provides a narrative summary of each risk associated with the alert.",
       "severity": null,
       "fix": null
     },
@@ -336,32 +342,32 @@
       "n": 29,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Filter activity opens relevant narrative evidence in Activity explorer.",
+      "claim": "Each risk pattern narrative describes the risky activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Select Filter activity for a filtered view of the relevant information in the Activity explorer that contributed to the selected narrative.",
+      "quote": "Each risk pattern includes a narrative summary detailing the risky activity, the sensitive data involved, and the affected files.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "The agent analyses the most recent 30,000 user activity events.",
+      "claim": "Each risk pattern narrative describes the sensitive data involved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Performs an in-depth analysis of the most recent 30,000 activity events associated with the user referenced in the alert.",
+      "quote": "Each risk pattern includes a narrative summary detailing the risky activity, the sensitive data involved, and the affected files.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "What's changing",
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Analysis includes all recorded user activities, not only activities defined by the triggering policy.",
+      "claim": "Each risk pattern narrative describes the affected files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Evaluates all recorded user activities to assess risk, rather than limiting the analysis to only the activities defined in the policy that triggered the alert.",
+      "quote": "Each risk pattern includes a narrative summary detailing the risky activity, the sensitive data involved, and the affected files.",
       "severity": null,
       "fix": null
     },
@@ -369,18 +375,73 @@
       "n": 32,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Missing activity-log details are marked Not found by agent.",
+      "claim": "Filter activity opens relevant events in Activity explorer for the selected narrative.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "when specific information isn't available, it clearly indicates this by marking the detail as \"Not found by agent\".",
+      "quote": "Select Filter activity for a filtered view of the relevant information in the Activity explorer that contributed to the selected narrative.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "type": "behaviour",
+      "claim": "Learn marks the risk pattern narratives as preview.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Insider Risk\" \"Risk patterns\" \"preview\" \"User info\"; opened activities, agent overview and preview agent catalogue. The activities page's Risk patterns and narrative details have no preview label; the catalogue does not label these narratives separately.",
+      "severity": "major",
+      "fix": "Remove the assertion that Learn marks risk pattern narratives as preview from What's changing and the At rollout checklist. Remove the risk-pattern-preview premise from Open questions; do not replace it with an assertion of general availability."
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "type": "behaviour",
+      "claim": "Learn marks the extra user details as preview.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Insider Risk\" \"Risk patterns\" \"preview\" \"User info\"; opened activities, agent overview and preview agent catalogue. User info and the listed user attributes on the activities page carry no preview label.",
+      "severity": "major",
+      "fix": "Remove the assertion that Learn marks the extra user details as preview from What's changing and the At rollout checklist. Remove the user-details-preview premise from Open questions; do not infer general availability merely from the missing label."
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The agent analyses the most recent 30,000 activity events associated with the user in the alert.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Performs an in-depth analysis of the most recent 30,000 activity events associated with the user referenced in the alert.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The agent evaluates all recorded user activities rather than only the triggering policy's activities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Evaluates all recorded user activities to assess risk, rather than limiting the analysis to only the activities defined in the policy that triggered the alert.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The agent marks unavailable activity-log details as Not found by agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Relies on underlying activity log details to determine risk, and when specific information isn't available, it clearly indicates this by marking the detail as \"Not found by agent\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
       "type": "behaviour",
-      "claim": "During preview the Insider Risk Management agent analyses only SharePoint file content.",
+      "claim": "The agent overview limits Insider Risk Management content analysis to SharePoint during preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
       "quote": "During preview, the insider risk management agent analyzes only SharePoint file content. It doesn't analyze email and device activities with accompanying files.",
@@ -388,10 +449,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 39,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "An alert containing only email or device activities is not analysed.",
+      "claim": "The documented preview limitation means alerts containing only email or device activities are not analysed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
       "quote": "If an alert contains only email or device activities, the agent doesn't analyze it.",
@@ -399,40 +460,7 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; Scope",
-      "type": "role",
-      "claim": "Viewing triaged alerts requires Insider Risk Management Analysis or Investigation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "Permissions for viewing triaged Insider Risk Management alerts ... Group A ... Insider Risk Management Analysis ... Insider Risk Management Investigation",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Viewing triaged alerts also requires Purview Agent Analysis.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "Group B ... Purview Agent Analysis",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Viewing triaged alerts also requires Security Copilot Contributor or Purview Copilot Workspace Contributor access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "Group C ... Security Copilot Contributor ... Purview Copilot Workspace Contributor",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 40,
       "where": "Risk assessment: Data exposure",
       "type": "record",
       "claim": "The roadmap says Insider Risk Management users are pseudonymised by default.",
@@ -443,18 +471,51 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 41,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Prioritised Triage Agent dashboard alerts show non-anonymised usernames even when username anonymisation is enabled.",
+      "claim": "Prioritised Triage Agent alerts show usernames even when Show anonymized versions of usernames is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "user names in prioritized alerts aren't anonymized in the Triage Agent dashboard if Show anonymized versions of usernames is enabled.",
+      "quote": "If you're using the Triage Agent for Insider Risk Management, user names in prioritized alerts aren't anonymized in the Triage Agent dashboard if Show anonymized versions of usernames is enabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
+      "where": "Risk assessment: Data exposure; Scope",
+      "type": "role",
+      "claim": "Viewing triaged alerts requires Insider Risk Management Analysis or Insider Risk Management Investigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
+      "quote": "Permissions for viewing triaged Insider Risk Management alerts ... (any one from each group): Group A ... Insider Risk Management Analysis ... Insider Risk Management Investigation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Viewing triaged alerts additionally requires Purview Agent Analysis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
+      "quote": "Group B ... Purview Agent Analysis",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "The viewing requirements also include Security Copilot access through its Contributor or Purview workspace Contributor role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
+      "quote": "Group C ... Security Copilot Contributor ... Purview Copilot Workspace Contributor",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Risk assessment: Security & identity; Governance guidance; Governance controls",
       "type": "behaviour",
       "claim": "The get-started page says agents run in the security context of the last user who saved their configuration.",
@@ -465,10 +526,10 @@
       "fix": "Replace the identity statements in Security & identity and Governance controls with: 'The get-started page says agents run in the security context of the last user who saved their configuration, while the agent overview documents a choice between a Microsoft Entra agent identity and the configuring user's identity. These descriptions differ; confirm the identity used by your deployment.' Cite https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started and https://learn.microsoft.com/purview/copilot-in-purview-agents-overview. Retain the separate 90-day authentication statement."
     },
     {
-      "n": 41,
+      "n": 46,
       "where": "Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
-      "claim": "Authentication lasts 90 days.",
+      "claim": "The get-started page says the agent's authentication lasts 90 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
       "quote": "This authentication is good for 90 days.",
@@ -476,10 +537,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
-      "claim": "After authentication expires, the agent stops until the configuration is manually saved again.",
+      "claim": "After 90 days the agent stops until its configuration is manually saved again.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
       "quote": "After 90 days, the agent will stop running until the configuration is manually saved again.",
@@ -487,10 +548,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "Setup offers a recommended Microsoft Entra agent identity.",
+      "claim": "Agent setup offers a recommended Microsoft Entra agent identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
       "quote": "Create and use agent identity (recommended): Create a separate Microsoft Entra agent identity for the agent.",
@@ -498,10 +559,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 49,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "Setup alternatively offers the configuring user's own identity.",
+      "claim": "The agent overview also documents using the configuring user's identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
       "quote": "Assign and use my identity: Set up the agent by using the identity of the user or admin who sets up the agent. Associate all activities with the user's identity.",
@@ -509,54 +570,65 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 50,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Analysts confirm alerts and create cases or dismiss alerts.",
+      "claim": "Learn describes an analyst confirming an alert and creating a case.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "You can confirm the alert and create a new case, confirm the alert and add to an existing case, or dismiss the alert.",
+      "quote": "Act on the alert. You can either confirm and create a case for an alert or dismiss and resolve the alert.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "n": 51,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Is this incorrect? is a preview option for disputing categorisation.",
+      "claim": "Learn describes an analyst dismissing and resolving an alert.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "If you disagree with the Agent categorization, select Is this incorrect? (preview) to provide feedback on why the categorization is incorrect.",
+      "quote": "Act on the alert. You can either confirm and create a case for an alert or dismiss and resolve the alert.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Is this incorrect? lets an analyst dispute the agent's categorisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "If you disagree with the Agent categorization, select Is this incorrect? to provide feedback on why the categorization is incorrect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Learn describes Is this incorrect? as a preview option.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Insider\" \"Is this incorrect\" \"preview\" and \"Insider Risk\" \"Risk patterns\" \"preview\" \"User info\"; opened activities and preview agent catalogue. The activities page describes Is this incorrect? without a preview label.",
+      "severity": "major",
+      "fix": "Remove '(preview)' after 'Is this incorrect?' in Risk assessment: Autonomy & actions. Retain the documented feedback option without asserting its release phase."
+    },
+    {
+      "n": 54,
       "where": "Risk assessment: Change & support; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft documents no separate switch to hold back the improved risk narratives or User info tile.",
+      "claim": "Microsoft documents no separate switch for these summaries or control to hold back their update.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview Insider Risk Management Triage Agent enhancements risk patterns User info automatic rollout default separate disable switch licensing; read get-started, agents overview and activities. Agent controls documented; no separate summary switch found.",
+      "quote": "Searched: \"triage agent\" \"risk patterns\" \"disable\"; \"triage\" \"Insider\" \"summaries\" \"automatically\". Opened IRM get-started, agent overview, activities and preview catalogue; no separate summary switch or update-deferral control documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "summary; Why it matters; Cost and licensing; rationale: cost",
+      "n": 55,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing",
       "type": "cost",
-      "claim": "The agent consumes Security Copilot security compute units.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "Microsoft Purview triage agents consume security compute units (SCUs) as they perform their tasks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Change & support; Cost and licensing",
-      "type": "cost",
-      "claim": "SCU consumption depends on the number and type of alerts processed.",
+      "claim": "SCU consumption depends on the number and type of processed alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
       "quote": "The number of SCUs consumed depends on the number and type of alerts that are processed.",
@@ -564,10 +636,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 56,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Purchased provisioned capacity is billed per hour.",
+      "claim": "Purchased provisioned Security Copilot capacity is billed per hour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
       "quote": "Provisioned capacity is billed per hour and is best for steady, predictable usage.",
@@ -575,10 +647,21 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 57,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Optional overage capacity is billed on demand.",
+      "claim": "Overage capacity can optionally supplement purchased provisioned capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "You can add overage capacity on top of your provisioned capacity to maintain uninterrupted access when demand increases.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Overage SCUs are billed on demand.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "Overage units are billed on-demand.",
@@ -586,10 +669,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 59,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Overage capacity can be unlimited or set to a maximum.",
+      "claim": "Overage units can be unlimited or have a maximum upper amount.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "You can set limits for overage units as unlimited or set a maximum upper amount.",
@@ -597,32 +680,32 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 60,
       "where": "Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "A per-alert SCU figure for the Insider Risk Management agent or improved summaries is not published.",
+      "claim": "No per-alert SCU figure is published for this Insider Risk Management agent or its new summaries.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview Insider Risk Management Triage Agent SCU consumption per alert rate summary licensing price; read get-started, catalogue, billing models, SCU capacity and inclusion. No per-alert figure found; get-started says usage depends on alert number and type.",
+      "quote": "Searched: \"Insider Risk\" \"Triage Agent\" \"SCU\" \"per alert\"; opened IRM get-started, agent overview, Purview billing models, SCU capacity and inclusion. They describe workload-dependent consumption, not a per-alert IRM or summary figure.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 61,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "E5/E7 inclusion allocates 400 SCUs monthly per 1,000 paid user licences.",
+      "claim": "Microsoft 365 E5 and E7 inclusion provides 400 SCUs monthly per 1,000 paid user licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
-      "quote": "Customers with Microsoft 365 E5 and E7 will have 400 Security Compute Units (SCU) each month for every 1,000 paid user license, up to 10,000 SCUs each month at no additional cost.",
+      "quote": "Customers with Microsoft 365 E5 and E7 will have 400 Security Compute Units (SCU) each month for every 1,000 paid user license",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 62,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The included allocation is capped at 10,000 SCUs monthly at no additional cost.",
+      "claim": "The included allocation is limited to 10,000 SCUs each month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
       "quote": "up to 10,000 SCUs each month at no additional cost.",
@@ -630,10 +713,21 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 63,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Included SCU allocations reset monthly.",
+      "claim": "The included SCU allocation carries no additional cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "up to 10,000 SCUs each month at no additional cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The included SCU allocation resets monthly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
       "quote": "SCU allocations reset monthly and don't roll over if unused.",
@@ -641,21 +735,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The get-started page links to the Security Copilot inclusion page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "For information on Security Copilot licensing in E5 see, Learn about Security Copilot in Microsoft 365 E5",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
+      "n": 65,
       "where": "Cost and licensing",
       "type": "applicability",
-      "claim": "Inclusion covers Microsoft Purview agentic scenarios, including this Triage Agent.",
+      "claim": "The inclusion covers Microsoft Purview agentic scenarios, including this Triage Agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
       "quote": "Core Experiences: All chat, promptbook, and agentic scenarios across Microsoft Entra, Microsoft Intune, Microsoft Purview, Microsoft Defender, and the standalone Security Copilot portal.",
@@ -663,10 +746,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 66,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The agent shares the tenant-wide included capacity.",
+      "claim": "Included capacity is shared tenant-wide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
       "quote": "It represents tenant-wide Security Copilot compute ... It's shared across all users and experiences in the tenant",
@@ -674,32 +757,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Scope: Audience",
-      "type": "role",
-      "claim": "The preview catalogue lists Analysts, Investigators or the Insider Risk Management role group for viewing activity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents",
-      "quote": "View activity: Insider Risk Management Analysts, Insider Risk Management Investigators, or Insider Risk Management role group",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
+      "n": 67,
       "where": "Scope: Roles to set up",
       "type": "role",
-      "claim": "The preview catalogue additionally requires Purview Content Analyst in Purview Agent Management for management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents",
-      "quote": "Manage: All roles needed to view activity, plus the Purview Content Analyst role in the Purview Agent Management role group",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Scope: Roles to set up; Governance controls",
-      "type": "role",
-      "claim": "Admin setup requires Role Management or Insider Risk Management Admin.",
+      "claim": "Admin setup requires Role Management or Insider Risk Management Admin from the first role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
       "quote": "For admins (any one from each group): Group A ... Role Management ... Insider Risk Management Admin",
@@ -707,8 +768,8 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Scope: Roles to set up; Governance controls",
+      "n": 68,
+      "where": "Scope: Roles to set up",
       "type": "role",
       "claim": "Admin setup additionally requires Security Copilot Contributor or Purview Copilot Workspace Contributor.",
       "status": "supported",
@@ -718,18 +779,29 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Scope: Roles to set up",
+      "n": 69,
+      "where": "Scope: Audience",
       "type": "role",
-      "claim": "The get-started page separately lists analysts' deployment roles.",
+      "claim": "The separate preview catalogue lists Insider Risk Management Analysts, Investigators or Insider Risk Management for viewing activity.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "For analysts (any one from each group): ... Insider Risk Management Analysis ... Insider Risk Management Investigation ... Purview Agent Deployment ... Security Copilot Contributor ... Purview Copilot Workspace Contributor",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents",
+      "quote": "View activity: Insider Risk Management Analysts, Insider Risk Management Investigators, or Insider Risk Management role group",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 70,
+      "where": "Scope: Roles to set up",
+      "type": "role",
+      "claim": "The preview catalogue lists the viewing roles plus Purview Content Analyst in Purview Agent Management for management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents",
+      "quote": "Manage: All roles needed to view activity, plus the Purview Content Analyst role in the Purview Agent Management role group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
       "claim": "The tenant must be onboarded to Security Copilot.",
@@ -740,7 +812,7 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 72,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
       "claim": "Microsoft 365 data sharing must be enabled in Security Copilot.",
@@ -751,7 +823,7 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 73,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
       "claim": "The Microsoft Purview plug-in must be enabled in Security Copilot.",
@@ -762,10 +834,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Scope: Tenant; controls: scope",
+      "n": 74,
+      "where": "Scope: Tenant; controls scope",
       "type": "behaviour",
-      "claim": "There can be only one instance of each agent per tenant.",
+      "claim": "A tenant can have only one instance of each agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
       "quote": "There can be only one instance of each agent in a tenant.",
@@ -773,21 +845,43 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Deactivation is reached at Microsoft Purview portal > Agents > Explore agents > View agent > ellipsis next to Edit agent > Deactivate agent.",
+      "n": 75,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "The Learn pages give no rollout schedule for the enhancements in existing deployments.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "select Agents ... Select Explore agents ... Select View agent ... select the ellipses (three dots) ... next to the Edit agent button ... Select Deactivate agent.",
+      "source": null,
+      "quote": "Searched: \"triage\" \"Insider\" \"summaries\" \"automatically\"; opened IRM get-started, activities, agent overview and preview catalogue. No enhancement rollout schedule for existing deployments was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[0].note; Governance controls table and notes",
+      "n": 76,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Deactivation is at Purview portal > Agents > Explore agents > View agent > ellipsis next to Edit agent > Deactivate agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
+      "quote": "select Agents ... Select Explore agents ... Select View agent ... select the ellipses (three dots) that are located next to the Edit agent button. ... Select Deactivate agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API or automation equivalent for deactivating this agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management triage agent deactivate triggers policies usage monitoring PowerShell Microsoft Graph API Security Compliance Set agent; opened IRM get-started and Exchange PowerShell cmdlet index, searched Triage/InsiderRisk/Agent. No deactivation call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "Deactivation stops the agent triaging alerts.",
+      "claim": "Deactivating the agent stops its alert triage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
       "quote": "Deactivating the agent stops it from triaging alerts.",
@@ -795,87 +889,76 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 79,
       "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Deactivation does not remove the agent.",
+      "claim": "Deactivating the agent does not remove it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "It doesn't remove the agent",
+      "quote": "It doesn't remove the agent and it doesn't reset the Select alert timeframe reference point in time.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
+      "n": 80,
       "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
       "claim": "Remove agent deletes the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "Removing the agent deletes it from Microsoft Purview",
+      "quote": "Removing the agent deletes it from Microsoft Purview and resets the Select Alert timeframe reference point in time.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 81,
       "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Removal resets the alert timeframe reference point.",
+      "claim": "Removing the agent resets the alert timeframe reference point.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "resets the Select Alert timeframe reference point in time.",
+      "quote": "Removing the agent deletes it from Microsoft Purview and resets the Select Alert timeframe reference point in time.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation equivalent for this agent's deactivation is documented.",
+      "n": 82,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Agent configuration and deactivation require the documented Purview agent permissions.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview IRM Triage Agent deactivate configure triggers PowerShell Graph API; PowerShell Purview Triage Agent deactivate triggers; Security Copilot API manage Purview embedded agent deactivate configuration. Read get-started and search results; no matching operation.",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
+      "quote": "Assign these roles for setting up the agent using a recommended agent identity, actions like configuring or customizing, or deactivating and removing agents:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation equivalent for this agent's trigger configuration is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview IRM Triage Agent deactivate configure triggers PowerShell Graph API; PowerShell Purview Triage Agent deactivate triggers; Graph Purview IRM Triage Agent configuration usage monitoring API. Read get-started and results; Az.Purview scan triggers are not this agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation equivalent for this agent's usage-monitoring control is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Security Copilot Purview Triage Agent usage monitoring API PowerShell SCU consumption; Graph Purview Insider Risk Triage Agent configuration usage monitoring API. Read get-started, manage-usage and search results; no matching operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
+      "n": 83,
       "where": "controls[1].ui; Governance guidance; Governance controls table",
       "type": "admin-path",
-      "claim": "The run-mode settings page is reached at Microsoft Purview portal > Agents > Explore agents > View agent > Edit agent > Triggers.",
+      "claim": "The agent run-mode control is reached through Purview portal > Agents > Explore agents > View agent > Edit agent > Triggers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "select Agents ... Select Explore agents ... Select View agent ... Select Edit agent ... Select Triggers. ... Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule.",
+      "quote": "Select Triggers. ... Here you can change when the agent runs, either Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule.",
       "severity": "minor",
-      "fix": "Replace 'Run mode: Triggers.' in controls[1].note and its rendered table note with 'Under Triggers, choose Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule.' Keep the existing timeframe and policy route ending Triggers > Edit."
+      "fix": "Replace 'Run mode: Triggers.' in controls[1].note and the rendered table note with 'Under Triggers, choose Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule.' Retain the existing timeframe and policy path ending Triggers > Edit."
     },
     {
-      "n": 78,
+      "n": 84,
+      "where": "controls[1].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The agent can run manually on one alert at a time or automatically on a set schedule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
+      "quote": "Here you can change when the agent runs, either Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
       "where": "controls[1].note; Governance controls table",
       "type": "admin-path",
-      "claim": "Timeframe and policies are edited at Microsoft Purview portal > Agents > Explore agents > View agent > Edit agent > Triggers > Edit.",
+      "claim": "Alert timeframe and policy scope are edited at Agents > Explore agents > View agent > Edit agent > Triggers > Edit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
       "quote": "Select Triggers. ... Select Edit to change the Select alert timeframe value and the policies that the agent will triage alerts from.",
@@ -883,10 +966,10 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "controls[1].note; Governance controls table and notes",
-      "type": "role",
-      "claim": "Analysts can shorten the timeframe when editing the agent.",
+      "n": 86,
+      "where": "controls[1].note; Governance controls table; Governance controls",
+      "type": "behaviour",
+      "claim": "Analysts can shorten the alert timeframe when editing the agent but cannot lengthen it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
       "quote": "Analysts can shorten the timeframe when they edit the agent but not lengthen it.",
@@ -894,21 +977,10 @@
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[1].note; Governance controls table and notes",
-      "type": "role",
-      "claim": "Analysts cannot lengthen the timeframe when editing the agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "Analysts can shorten the timeframe when they edit the agent but not lengthen it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
+      "n": 87,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The automatic schedule is set by Microsoft and cannot be configured by organisations.",
+      "claim": "Microsoft sets the automatic schedule and organisations cannot configure its timing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
       "quote": "The scheduled is set by Microsoft and isn't configurable by organizations.",
@@ -916,54 +988,76 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 88,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API or automation equivalent for this agent's triggers, timeframe and policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management triage agent deactivate triggers policies usage monitoring PowerShell Microsoft Graph API Security Compliance Set agent; opened IRM get-started and searched Exchange PowerShell index for Triage/InsiderRisk/Agent. No trigger-setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
       "where": "controls[2].ui; Governance guidance; Governance controls table",
       "type": "admin-path",
-      "claim": "SCU monitoring is reached at Microsoft Purview portal > Agents > Explore agents > View agent > Edit agent > Usage monitoring.",
+      "claim": "Usage monitoring is at Purview portal > Agents > Explore agents > View agent > Edit agent > Usage monitoring.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "select Agents ... Select Explore agents ... Select View agent ... Select Edit agent ... Select Usage monitoring.",
+      "quote": "select Agents ... Select Explore agents ... Select View agent ... Select Edit agent. This opens the Edit agent page. ... Select Usage monitoring.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
+      "n": 90,
       "where": "controls[2].note; Cost and licensing; Governance controls table",
       "type": "behaviour",
-      "claim": "Usage monitoring links to the Security Copilot usage monitoring tool for consumption tracking.",
+      "claim": "Usage monitoring links to the Security Copilot usage monitoring tool to track SCU consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "You can track your SCU consumption in the Security Copilot usage monitoring tool.",
+      "quote": "Select Usage monitoring. ... You can track your SCU consumption in the Security Copilot usage monitoring tool.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
+      "n": 91,
       "where": "controls[2].note; Governance controls table",
       "type": "behaviour",
-      "claim": "The usage-monitoring control reports consumption rather than setting a spending cap.",
+      "claim": "The Usage monitoring control described in the row reports consumption rather than setting a spending cap.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-      "quote": "Use the following steps to view security compute unit (SCU) usage for an agent. ... Select Usage monitoring. ... You can track your SCU consumption in the Security Copilot usage monitoring tool.",
+      "quote": "Use the following steps to view security compute unit (SCU) usage for an agent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
+      "n": 92,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API equivalent for this agent-specific usage monitoring control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management triage agent deactivate triggers policies usage monitoring PowerShell Microsoft Graph API Security Compliance Set agent; opened IRM get-started, SCU capacity and Exchange PowerShell index. No agent-specific usage monitoring call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Learn still describes separate Triage Agent and standard dashboards.",
+      "claim": "Learn still describes separate dashboards while its unified-alert section describes their replacement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "You can investigate these types of activities ... with the Triage Agent in Insider Risk Management and Standard alert dashboards.",
-      "severity": null,
-      "fix": null
+      "quote": "You can investigate these types of activities ... with the Triage Agent in Insider Risk Management and Standard alert dashboards. ... The new unified alert experience combines the Triage Agent and classic alert dashboards into a single alerts list page.",
+      "severity": "minor",
+      "fix": "In the At rollout bullet, change 'its Alerts (preview) section' to 'its Alerts section' and change the citation anchor from #alerts-preview to #alerts. The current section heading is 'Alerts', not 'Alerts (preview)'. Retain the warning about contradictory dashboard descriptions."
     },
     {
-      "n": 86,
+      "n": 94,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The preview unified experience removes the toggle between dashboards.",
+      "claim": "The unified experience removes the toggle between classic and Triage Agent dashboards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "The ability to toggle between the Triage Agent and classic alert dashboards is no longer available. Both alert types appear in a single unified view.",
@@ -971,57 +1065,35 @@
       "fix": null
     },
     {
-      "n": 87,
+      "n": 95,
       "where": "Governance guidance: At rollout",
       "type": "date",
       "claim": "Learn says only the unified experience is supported after August 31.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "After August 31, only the unified experience will be supported.",
+      "quote": "The classic and new alert experiences will both be available for at least 60 days. After August 31, only the unified experience will be supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 88,
-      "where": "Scope: Rollout; Open questions",
-      "type": "absence",
-      "claim": "The cited Learn pages give no enhancement rollout schedule for existing deployments.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview Insider Risk Management Triage Agent enhancements risk patterns User info automatic rollout default; read get-started, overview, activities and inclusion. No enhancement rollout schedule found; roadmap gives June CY2026 and Launched.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
+      "n": 96,
       "where": "Governance guidance: Before rollout; Governance controls table",
       "type": "consistency",
-      "claim": "The capacity/inclusion check in the governance checklist has no corresponding control row.",
+      "claim": "The checklist asks readers to check capacity provisioning or active E5/E7 inclusion, but that control has no table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Check that SCU capacity is provisioned (or the Microsoft 365 E5/E7 inclusion is active). ... The table covers whether the agent is running, its triggers and SCU consumption monitoring.",
+      "quote": "Check that SCU capacity is provisioned (or the Microsoft 365 E5/E7 inclusion is active). ... Table rows: Whether the ... Triage Agent is running; When the agent runs ...; Security compute unit consumption by the agent.",
       "severity": "minor",
-      "fix": "Remove the Before rollout bullet 'Check that SCU capacity is provisioned (or the Microsoft 365 E5/E7 inclusion is active).' Retain the documented capacity prerequisite and inclusion explanation in Cost and licensing; do not add a control row."
-    },
-    {
-      "n": 90,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "A tenant that has not enabled the agent has no agent-triaged alerts on which to display these summaries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "When you enable the Triage Agent in Insider Risk Management in your organization, the agent reviews alerts and displays them on the Triage Agent dashboard.",
-      "severity": null,
-      "fix": null
+      "fix": "Remove the Before rollout bullet 'Check that SCU capacity is provisioned (or the Microsoft 365 E5/E7 inclusion is active).' Retain the capacity prerequisite and inclusion explanation in Cost and licensing; do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-11-30T06:52:39.386Z",
+    "at": "2026-12-14T01:51:54.976Z",
     "summary": {
       "links": 11,
-      "unreachable": 10,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -1034,53 +1106,53 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/copilot-in-purview-agents",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-billing-models",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/copilot-in-purview-agents#available-agents",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-activities#alerts-preview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1089,7 +1161,7 @@
         "side": "ui",
         "governs": "Whether the Insider Risk Management Triage Agent is running",
         "docs": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Explore agents",
@@ -1098,11 +1170,7 @@
           "Deactivate agent"
         ],
         "missing": [
-          "Agents",
-          "Explore agents",
-          "View agent",
-          "ellipsis menu next to Edit agent",
-          "Deactivate agent"
+          "ellipsis menu next to Edit agent"
         ]
       },
       {
@@ -1110,7 +1178,7 @@
         "side": "ui",
         "governs": "When the agent runs, the alert timeframe and which policies it triages",
         "docs": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Explore agents",
@@ -1118,20 +1186,14 @@
           "Edit agent",
           "Triggers"
         ],
-        "missing": [
-          "Agents",
-          "Explore agents",
-          "View agent",
-          "Edit agent",
-          "Triggers"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Security compute unit consumption by the agent",
         "docs": "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Explore agents",
@@ -1139,13 +1201,7 @@
           "Edit agent",
           "Usage monitoring"
         ],
-        "missing": [
-          "Agents",
-          "Explore agents",
-          "View agent",
-          "Edit agent",
-          "Usage monitoring"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -1159,6 +1215,12 @@
     },
     {
       "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

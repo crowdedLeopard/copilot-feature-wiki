@@ -4,8 +4,8 @@ title: "Web search in Microsoft Copilot: what leaves the tenant, and who can swi
 slug: "web-search"
 summary: "Web search lets Microsoft Copilot and Copilot Chat send short generated queries to Bing to ground answers. Administrators use it to decide who may use it, which sites are excluded and when sensitive prompts are blocked."
 created: "2026-11-24"
-updated: "2026-11-24"
-version: 2
+updated: "2026-12-14"
+version: 3
 tags: ["web-search","web-grounding","domain-exclusion","copilot","copilot-chat","dlp","cloud-policy","privacy","admin-controls"]
 covers: ["web-grounding","domain-exclusion"]
 sources:
@@ -35,6 +35,9 @@ sources:
     kind: "learn"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+    kind: "learn"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
   - title: "Whether Copilot and Copilot Chat can use web search (Allow web search in Copilot policy) (Microsoft 365 Apps admin center)"
     url: "https://learn.microsoft.com/copilot/plan/manage-public-web-access#it-admin-control-for-both-microsoft-copilot-and-microsoft-copilot-chat"
@@ -80,7 +83,7 @@ controls:
     api: null
     note: "User setting; Microsoft describes it as dimmed or unavailable if the admin disables web search."
 confidence: "medium"
-dependents: 10
+dependents: 37
 changes:
   - date: "2026-11-24"
     note: "New concept page: how Copilot web search works, its Bing data handling, and its policy, domain exclusion, DLP and user controls."
@@ -94,18 +97,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-14"
+    note: "Corrected the Purview DLP licensing: the Performing Web Searches action needs an E5 licence on the tenant. Removed the '(not Chat)' qualifier on document-informed queries and added the Copilot overview as a source."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 89 statements confirmed"
 verification:
-  status: "held"
-  date: "2026-12-13"
-  version: 2
+  status: "verified"
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 89
-  confirmed: 88
+  confirmed: 89
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "1e9c1974fbed3a7a9b71a02beabe1dbf"
+  contradicted: 0
+  attempts: 0
+  hash: "bb11f3c202ef99592d25bf1b48f46b57"
 ---
 
 ## What it is
@@ -114,7 +121,7 @@ Web search is an optional feature that lets Microsoft Copilot and Microsoft Copi
 
 **How a search is made.** Copilot parses the prompt, picks out terms where web information would improve the answer and generates a search query of a few words, which it sends to Bing. Microsoft lists what the query does not include: the user's entire prompt (unless it is very short), entire Microsoft 365 files, and identifying information from the user's Microsoft Entra ID such as username, domain or tenant ID. Copilot does send the user's client IP address to Bing.
 
-In Microsoft Copilot (not Chat), the query can still be informed by data in a document when the user prompts from inside a Microsoft 365 app with the document open, or names a document in the prompt.
+In Microsoft Copilot, the query can still be informed by data in a document when the user prompts from inside a Microsoft 365 app with the document open, or names a document in the prompt.
 
 **Where it applies.** Microsoft states that the same information applies to Researcher, Analyst and Cowork in Microsoft Copilot. Web search is not a prerequisite for them. Researcher has a **Web search** toggle in the input box; Analyst and Cowork have no such toggle for users.
 
@@ -130,7 +137,7 @@ In commercial tenants, an unconfigured **Allow web search in Copilot** policy le
 
 The pages that describe web search state no separate licence, meter or price for it; they say admin controls and the **Web content** toggle are available for "eligible" Microsoft Copilot and Microsoft Copilot Chat users. A web-search-specific meter or charge is not yet published. Microsoft's requirements page points to the Copilot License Details diagnostic to check whether a user's account meets the licensing requirements for a Copilot feature.
 
-The controls have their own prerequisites. Cloud Policy supports most Microsoft 365 subscription plans that include Microsoft 365 Apps; Microsoft 365 operated by 21Vianet is not supported. The Purview DLP page for the Copilot location refers to the Microsoft 365 service descriptions for licensing. See [Cloud Policy service for Microsoft 365](/concepts/cloud-policy/) for the policy service.
+The controls have their own prerequisites. Cloud Policy supports most Microsoft 365 subscription plans that include Microsoft 365 Apps; Microsoft 365 operated by 21Vianet is not supported. The Purview DLP page requires the tenant to have an E5 licence to configure the Sensitive information types condition with the Performing Web Searches action at the Microsoft Copilot, Copilot Chat, and Copilot Cowork location. See [Cloud Policy service for Microsoft 365](/concepts/cloud-policy/) for the policy service.
 
 ## Risks and limits
 
@@ -177,11 +184,3 @@ The controls have their own prerequisites. Cloud Policy supports most Microsoft 
 - Is there an admin centre setting for domain exclusion? Only the PowerShell script is documented.
 - Does the **Allow web search in Copilot** policy govern web references in other features, such as PowerPoint Agent Mode or Facilitator? Microsoft's policy page names Copilot, Copilot Chat, Researcher, Analyst and Cowork.
 - Will the Microsoft Graph copilotPolicySetting API move beyond preview? It is documented under /beta/ at the time of writing.
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Purview DLP prerequisites / licensing: The controls' Purview DLP licensing prerequisites refer readers to Microsoft 365 service descriptions without stating the tenant E5 requirement for the web-search action. | Found: If you can't select sensitivity labels in a rule or can't save a rule with the **Performing Web Searches** action, verify that your tenant has the required E5 license. | Fix: Replace 'The Purview DLP page for the Copilot location refers to the Microsoft 365 service descriptions for licensing.' with 'The Purview DLP page requires the tenant to have an E5 licence to configure the Sensitive information types condition with the Performing Web Searches action at the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: '(not Chat)' / behaviour: The document-informed-query explanation explicitly excludes Copilot Chat. | Found: Unlike with Microsoft Copilot, users can't invoke organizational content like files, emails, or chats, when prompting in Microsoft Copilot Chat. | Fix: Remove '(not Chat)' so the sentence begins 'In Microsoft Copilot, the query can still be informed by data in a document'. Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources: it says 'Copilot Chat can use organizational content, but you must explicitly provide that content with your prompt' and documents open content in Teams and Outlook. It does not specify how that content informs Chat's web queries. | Source: https://learn.microsoft.com/copilot/plan/manage-public-web-access
--->

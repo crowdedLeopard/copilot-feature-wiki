@@ -3,7 +3,7 @@
   "roadmapId": 560539,
   "title": "Microsoft 365 Copilot: search and query Dataverse business data with Business Applications in Work IQ",
   "status": "verified-with-gaps",
-  "date": "2026-12-06",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,40 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 119,
-    "confirmed": 119,
+    "claims": 114,
+    "confirmed": 114,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 5
   },
-  "summary": "The briefing passes with minor corrections. The documented controls, default and licensing are supported, including the updated spending-policy API; qualify the MCP block's governance boundary, report the conflicting Copilot Studio preview documentation, and cite the Web API actions guide.",
+  "summary": "The briefing passes: its rollout, licensing and configuration claims are supported by the roadmap, supplied notice and Microsoft documentation. Minor corrections should clarify the governed boundary of MCP blocking, acknowledge differences between Microsoft's configuration pages and add the reference explaining the Dataverse action route.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Roadmap item 560539 lets people search and query Dataverse business data from Microsoft 365 Copilot.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Let people search and query Dataverse business data from Microsoft 365 Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing: Status",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: targetDate; What's changing: Status",
       "type": "record",
       "claim": "The roadmap target is September CY2026.",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: previewDate; What's changing: Status",
       "type": "record",
       "claim": "The roadmap preview date is June CY2026.",
@@ -69,131 +58,120 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing: Status",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
-      "where": "front matter: releasePhase; What's changing: Status",
-      "type": "record",
-      "claim": "The roadmap includes General Availability as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing: Status",
-      "type": "record",
-      "claim": "The roadmap includes Preview as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: clouds; Scope: Clouds and platforms",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 6,
       "where": "front matter: platforms; Scope: Clouds and platforms",
       "type": "record",
-      "claim": "The roadmap lists Desktop.",
+      "claim": "The roadmap platforms are Desktop and Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes searching and querying Dataverse business data from Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Let people search and query Dataverse business data from Microsoft 365 Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Business Applications in Work IQ is on by default in new public production environments for new or existing tenants, subject to the stated exceptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants.",
+      "severity": "minor",
+      "fix": "Keep defaultState on and the new-environment qualification. Add: 'The general feature-settings reference still lists Off as the default for its preview Dataverse intelligence settings; the Work IQ default-settings article describes the new-public-production-environment exception.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview, whose table lists Off for both Allow data availability in Microsoft 365 Copilot and Turn on Dataverse intelligence (Work IQ) for agents and AI experiences."
+    },
+    {
+      "n": 9,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects app licence requirements alongside usage-based Copilot Credit billing for consuming experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
+      "quote": "Microsoft's usage-based billing model charges customers based on actual usage, measured in Copilot Credits. This model complements fixed subscription licensing with a flexible payment option that aligns to actual usage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "front matter: platforms; Scope: Clouds and platforms",
-      "type": "record",
-      "claim": "The roadmap lists Web.",
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Variable is the appropriate cost field because Cowork and Work IQ API consumption uses the Copilot Credits meter.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
+      "quote": "In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption and manage spending associated with the supported services such as Cowork, running apps hosted on the Copilot Managed Runtime, and Work IQ API.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-06T22:56:31.",
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The tenant audience is configured in Microsoft 365 admin center > Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot > No users / All users / Specific groups.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-06T22:56:31\"",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "In the left navigation pane, select Copilot > Settings. ... In Copilot settings, select View all > Business Applications data in Work IQ available to Copilot.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; rationale: risk",
-      "type": "default",
-      "claim": "Business Applications in Work IQ is on by default in new public production environments, subject to the stated exceptions.",
+      "where": "controls[0].api; Governance controls table and prose; Open questions",
+      "type": "absence",
+      "claim": "No API, PowerShell cmdlet or CLI command is documented for the Business Applications tenant audience setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. The following environments are exceptions:",
+      "source": null,
+      "quote": "Searched: Business Applications Work IQ tenant audience setting Graph API Dataverse Data Available Microsoft 365 Copilot PowerShell; site:learn.microsoft.com/graph Business Applications data Work IQ available Copilot tenant setting update. Opened default-settings and manage-ai-experience-access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Licensing is mixed: app-user licences and usage-based Copilot Credits for the consuming experiences.",
+      "where": "controls[0].note; Scope: Users; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The tenant audience choices are No users, All users and Specific groups.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
-      "quote": "The applicable entitlement includes business-data grounding in the licensed chat scenario. You don't pay extra for it as a Work IQ API interaction.",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "To turn off access for everyone, select No users. ... To turn on access for everyone, select All users. ... To provide access to a limited audience, select Specific groups, and then add or remove groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating reflects consumption measured in Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
-      "quote": "Microsoft's usage-based billing model charges customers based on actual usage, measured in Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The tenant audience control is at Microsoft 365 admin center > Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot > No users / All users / Specific groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "select Copilot > Settings. ... select View all > Business Applications data in Work IQ available to Copilot. ... select No users. ... select All users. ... select Specific groups",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[0].note; Scope: Users; Governance controls table",
+      "where": "controls[0].note; Scope: Users",
       "type": "default",
-      "claim": "All users is the default tenant audience.",
+      "claim": "All users is the default tenant audience option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "To turn on access for everyone, select All users. This option is the default.",
@@ -201,41 +179,19 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "controls[0].note; Scope: Users; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "No users turns off this connection for everyone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "To turn off access for everyone, select No users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].note; Scope: Users; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Specific groups limits the tenant audience to selected groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "To provide access to a limited audience, select Specific groups, and then add or remove groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 15,
       "where": "controls[0].note; Scope: Roles",
       "type": "role",
-      "claim": "The default settings page requires a tenant administrator account for the tenant setting.",
+      "claim": "The default-settings page requires a tenant administrator account for the tenant setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "You need a tenant administrator account.",
+      "quote": "Use the tenant-level setting to manage whether Power Apps and Dynamics 365 data can be used in Microsoft 365 Copilot Chat across the tenant. You need a tenant administrator account.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[0].note; Scope: Roles",
+      "n": 16,
+      "where": "controls[0].note; controls[3].note; Scope: Roles",
       "type": "role",
       "claim": "The access page names AI Administrator for Microsoft 365 admin center settings.",
       "status": "supported",
@@ -245,40 +201,40 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[0].api; Governance controls table and prose; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no API, PowerShell or CLI operation for this tenant audience setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph business applications availability Copilot Dataverse tenant setting update API; Work IQ tenant audience Graph automation. Read default-settings, manage-ai-experience-access, copilotpolicysetting-update and resources/copilotpolicysetting; supported IDs omit this setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 17,
       "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The environment control is at Power Platform admin center > Manage > environment > Settings > Product > Features > Work IQ.",
+      "claim": "The environment switch is Power Platform admin center > Manage > environment > Settings > Product > Features > Work IQ.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
-      "quote": "Select Manage, and select the environment. ... Select Settings > Product > Features. ... Locate Work IQ.",
+      "quote": "Sign in to the Power Platform admin center. ... Select Manage, and select the environment. ... Select Settings > Product > Features. ... Locate Work IQ. ... Turn on Work IQ if it's currently off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 18,
+      "where": "controls[1].api; Governance controls table and prose; Open questions",
+      "type": "absence",
+      "claim": "No documented API, PowerShell cmdlet or CLI command sets the environment-level Work IQ switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Work IQ environment setting Power Platform API pac admin PowerShell organization table enable Work IQ; organization Work IQ intelligence enable setting; powerapps-powershell Work IQ pac admin settings intelligence. Opened manage-participation/default-settings; read pac admin search excerpts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "controls[1].note; Scope: Roles",
       "type": "role",
-      "claim": "The default settings page requires an environment administrator account for the environment setting.",
+      "claim": "The default-settings page requires an environment administrator account for the environment setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "You need an environment administrator account.",
+      "quote": "Use the environment-level setting to manage business skills, semantic modeling, and access to Dataverse data through Microsoft 365 Copilot Chat, Research, and Agent Builder. You need an environment administrator account.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 20,
       "where": "controls[1].note; Scope: Roles",
       "type": "role",
       "claim": "The participation page names Power Platform Administrator for managing settings.",
@@ -289,46 +245,90 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[1].api; Governance controls table and prose; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no API, PowerShell or CLI operation for the environment-level Work IQ setting.",
+      "n": 21,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The app switch is Power Apps maker portal > Apps > app > Edit > Settings > Features > Enable Microsoft 365 Copilot in model-driven apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Platform API PowerShell Set-AdminPowerAppEnvironment Work IQ setting enable; \"Work IQ\" \"pac admin\" \"setting\"; \"Work IQ\" \"Power Platform API\" settings. Read participation/default-settings and searched the Power Apps administration PowerShell page; no matching operation found.",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "In the left navigation pane, select Apps. ... Find the app that you want to manage, and then select Edit. ... select Settings. ... Select Features. ... Set Enable Microsoft 365 Copilot in model-driven apps to On or Off.",
+      "severity": "minor",
+      "fix": "Keep the path supported by default-settings. Add to the app control note: 'The model-driven-app setup page labels the same app option Microsoft Copilot in model-driven apps.' The already-cited https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot gives that alternative label."
+    },
+    {
+      "n": 22,
+      "where": "controls[2].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "POST /api/data/v9.2/SaveSettingValue creates or updates the app-level setting override.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
+      "quote": "SaveSettingValue Action ... Creates or updates app/organization level override.",
+      "severity": "minor",
+      "fix": "Keep POST /api/data/v9.2/SaveSettingValue and add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions to sources. That page documents POST for reference-listed actions and the /api/data/v9.2/ unbound-action route; the existing action reference supplies the operation and parameters."
+    },
+    {
+      "n": 23,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The app participation setting's definition name is m365copilotmodelappenabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
+      "quote": "For the model-driven app, the Enable M365 Copilot in model-driven apps setting (m365copilotmodelappenabled) must be set to Default or On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "SaveSettingValue accepts SettingName for the setting definition and Value for the overridden value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
+      "quote": "SettingName ... Setting definition unique name (Required). ... Value ... Overridden value that needs to be set (Required).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "SaveSettingValue accepts AppUniqueName to identify the target model-driven app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
+      "quote": "AppUniqueName ... Model-driven app unique name (Optional).",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The app setting is at Power Apps maker portal > Apps > app > Edit > Settings > Features > Enable Microsoft 365 Copilot in model-driven apps.",
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The app portal instructions finish with Save and Publish.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "select Apps. ... Find the app ... select Edit. ... select Settings. ... Select Features. ... Set Enable Microsoft 365 Copilot in model-driven apps to On or Off.",
+      "quote": "Select Save. ... Select Publish.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[2].governs; Governance controls table",
-      "type": "applicability",
-      "claim": "The app setting governs whether its tables, forms and views are available in Microsoft 365 Copilot Chat.",
+      "where": "controls[2].note; Scope: Roles",
+      "type": "role",
+      "claim": "The app setting is maker-side and requires a maker account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "Use the app-level setting to manage whether a model-driven app's tables, forms, and views are available in Microsoft 365 Copilot Chat, Research in Microsoft 365 Copilot, and Agent Builder.",
+      "quote": "Use the app-level setting to manage whether a model-driven app's tables, forms, and views are available in Microsoft 365 Copilot Chat, Research in Microsoft 365 Copilot, and Agent Builder. You need a maker account.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[2].note; Scope: Roles",
+      "where": "Scope: Roles",
       "type": "role",
-      "claim": "The default settings page requires a maker account for the app setting.",
+      "claim": "Environment Maker is a documented role for application-level participation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "You need a maker account.",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
+      "quote": "Environment Maker or System Customizer role to configure application-level participation.",
       "severity": null,
       "fix": null
     },
@@ -336,7 +336,7 @@
       "n": 29,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "Environment Maker is a documented role for app-level participation.",
+      "claim": "System Customizer is a documented alternative role for application-level participation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
       "quote": "Environment Maker or System Customizer role to configure application-level participation.",
@@ -345,152 +345,86 @@
     },
     {
       "n": 30,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "System Customizer is a documented role for app-level participation.",
+      "where": "controls[3].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The server blocking path is Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Block.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
-      "quote": "Environment Maker or System Customizer role to configure application-level participation.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
+      "quote": "Sign in to the Microsoft 365 admin center. ... Select Agents > Tools. ... Select Work IQ MCP. ... To block access to the server, select Block.",
+      "severity": "minor",
+      "fix": "Keep the path supported by the cited access page. Add to the note: 'The Agent 365 MCP-management guide includes the Registry tab: Agents > Tools > Registry > Work IQ MCP > Block.' Add https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers to sources; its MCP-blocking procedure explicitly selects Registry."
     },
     {
       "n": 31,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The app portal procedure ends with Save and Publish.",
+      "where": "controls[3].api; Governance controls table and prose",
+      "type": "absence",
+      "claim": "No API, PowerShell cmdlet or CLI command is documented for the Work IQ MCP availability Block control.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "7. Select Save. 8. Select Publish.",
+      "source": null,
+      "quote": "Searched: Work IQ MCP block server Graph API admin tools availability update; site:learn.microsoft.com/graph MCP server availability block tools admin Work IQ. Opened manage-ai-experience-access and Agent 365 manage-plugins-skills-mcp-servers; no equivalent blocking operation documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[2].api; Governance controls table and prose",
-      "type": "command",
-      "claim": "POST /api/data/v9.2/SaveSettingValue creates or updates the app-level setting override.",
+      "where": "controls[3].governs and note; Risk assessment: Autonomy & actions; Governance controls table",
+      "type": "applicability",
+      "claim": "The availability control applies to the entire Work IQ MCP server.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-      "quote": "SaveSettingValue Action ... Creates or updates app/organization level override.",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
+      "quote": "This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access.",
       "severity": "minor",
-      "fix": "Keep POST /api/data/v9.2/SaveSettingValue and add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions to sources. It documents POST for actions and the /api/data/v9.2/ unbound-action route; the existing action reference documents the operation and parameters."
+      "fix": "Replace 'Whether the Work IQ MCP server is available at all' with 'Whether the Work IQ MCP server is available through governed Agent 365 and Microsoft 365 admin center pathways'. Add to its note: 'Blocking does not automatically disable the underlying API or service endpoint outside those governed pathways.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers, which explicitly gives this boundary."
     },
     {
       "n": 33,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "The SaveSettingValue request uses SettingName to identify the setting.",
+      "where": "controls[3].note; Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "The MCP availability control is separate from the Copilot audience setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-      "quote": "SettingName ... Setting definition unique name (Required).",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
+      "quote": "This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "The model-driven app Copilot setting name is m365copilotmodelappenabled.",
+      "where": "controls[3].note",
+      "type": "applicability",
+      "claim": "The MCP availability control is separate from App Access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
-      "quote": "the Enable M365 Copilot in model-driven apps setting (m365copilotmodelappenabled) must be set to Default or On.",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
+      "quote": "This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "Value carries the setting override in SaveSettingValue.",
+      "where": "controls[4].ui; Cost and licensing: Spending controls; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Copilot > Cost management is the page for monitoring consumption and managing spending for Cowork and Work IQ API.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-      "quote": "Value ... Overridden value that needs to be set (Required).",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
+      "quote": "In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption and manage spending associated with the supported services such as Cowork, running apps hosted on the Copilot Managed Runtime, and Work IQ API.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[2].note; Governance controls table",
+      "where": "controls[4].api; Governance controls table and prose",
       "type": "command",
-      "claim": "AppUniqueName identifies the target model-driven app.",
+      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates spending policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-      "quote": "AppUniqueName ... Model-driven app unique name (Optional).",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "Update a spendingPolicy object. ... PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[3].ui; Governance controls table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The Work IQ MCP block control is at Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
-      "quote": "Select Agents > Tools. ... Select Work IQ MCP. ... To block access to the server, select Block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[3].governs and note; Risk assessment: Autonomy & actions; Governance controls table",
-      "type": "applicability",
-      "claim": "The availability control applies to the entire Work IQ MCP server, separately from Copilot audience and App Access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
-      "quote": "This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access.",
-      "severity": "minor",
-      "fix": "Replace 'Whether the Work IQ MCP server is available at all' with 'Whether the Work IQ MCP server is available through governed Agent 365 and Microsoft 365 admin center pathways'. Add to its note: 'Blocking does not automatically disable the underlying API or service endpoint outside those governed pathways.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers, which states this boundary."
-    },
-    {
-      "n": 39,
-      "where": "controls[3].note; Governance controls table",
-      "type": "role",
-      "claim": "The access page names AI Administrator for managing the MCP availability control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
-      "quote": "AI Administrator role to work with settings in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[3].api; Governance controls table and prose",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no API, PowerShell or CLI operation for the Work IQ MCP availability block.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph Work IQ MCP server Block admin tools API; \"Work IQ MCP\" \"block\" \"Graph\" admin API. Read manage-ai-experience-access and manage-plugins-skills-mcp-servers; results described portal blocking or unrelated request policies, not an operation for this block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[4].ui; Governance controls table; Cost and licensing; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Copilot Credit monitoring and spending controls are at Microsoft 365 admin center > Copilot > Cost management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
-      "quote": "In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption and manage spending associated with the supported services such as Cowork ... and Work IQ API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[4].api; Governance controls table and prose",
-      "type": "command",
-      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates a spending policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[4].note; Governance controls table and prose",
-      "type": "availability",
-      "claim": "The spending-policy API is beta and subject to change.",
+      "where": "controls[4].note; Governance controls prose",
+      "type": "behaviour",
+      "claim": "The spending-policy endpoint is a beta API subject to change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
       "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
@@ -498,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[4].note; Governance controls table",
+      "n": 38,
+      "where": "controls[4].note",
       "type": "command",
-      "claim": "displayName is an updatable spending-policy property.",
+      "claim": "displayName is an updatable spending-policy body property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
       "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
@@ -509,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[4].note; Governance controls table",
+      "n": 39,
+      "where": "controls[4].note",
       "type": "command",
-      "claim": "periodLimit is an updatable spending-policy property.",
+      "claim": "periodLimit is an updatable spending-policy body property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
       "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
@@ -520,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[4].note; Governance controls table",
+      "n": 40,
+      "where": "controls[4].note",
       "type": "command",
-      "claim": "perUserLimit is an updatable spending-policy property.",
+      "claim": "perUserLimit is an updatable spending-policy body property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
       "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
@@ -531,32 +465,32 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[4].note; Governance controls table",
+      "n": 41,
+      "where": "controls[4].note",
       "type": "command",
-      "claim": "billingMethods is an updatable spending-policy property.",
+      "claim": "billingMethods is an updatable spending-policy body property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "Use this method to change updatable properties, including billingMethods. When changing stored non-pay-as-you-go funding to include pay-as-you-go, supply a complete billingInstrument; no separate billing endpoint or action is used.",
+      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 42,
       "where": "controls[4].note; Cost and licensing: Spending controls",
       "type": "applicability",
-      "claim": "The policy covers the consuming experience rather than a business applications category.",
+      "claim": "Spending policies are configured for the consuming experience rather than a business applications category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
-      "quote": "Configure the policy for the consuming experience rather than looking for a separate business applications spending policy.",
+      "quote": "For Business Applications in Work IQ, you track cost by the experiences people use rather than by a dedicated business applications category.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "What's changing",
+      "n": 43,
+      "where": "What's changing: opening paragraph",
       "type": "behaviour",
-      "claim": "Business Applications in Work IQ lets Microsoft 365 Copilot work with Power Apps and Dynamics 365 data.",
+      "claim": "Microsoft calls this capability Business Applications in Work IQ and describes support for Microsoft 365 Copilot, Copilot Chat, Cowork and MCP clients working with Power Apps and Dynamics 365 data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Business Applications in Work IQ is a set of capabilities that lets Microsoft 365 Copilot, Microsoft 365 Copilot Chat, Copilot Cowork, and Model Context Protocol (MCP) clients work with Power Apps and Dynamics 365 data.",
@@ -564,41 +498,8 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Business Applications in Work IQ lets Microsoft 365 Copilot Chat work with Power Apps and Dynamics 365 data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "lets Microsoft 365 Copilot, Microsoft 365 Copilot Chat, Copilot Cowork, and Model Context Protocol (MCP) clients work with Power Apps and Dynamics 365 data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Business Applications in Work IQ lets Copilot Cowork work with Power Apps and Dynamics 365 data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "lets Microsoft 365 Copilot, Microsoft 365 Copilot Chat, Copilot Cowork, and Model Context Protocol (MCP) clients work with Power Apps and Dynamics 365 data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Business Applications in Work IQ lets MCP clients work with Power Apps and Dynamics 365 data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "lets Microsoft 365 Copilot, Microsoft 365 Copilot Chat, Copilot Cowork, and Model Context Protocol (MCP) clients work with Power Apps and Dynamics 365 data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "What's changing",
+      "n": 44,
+      "where": "What's changing: opening paragraph",
       "type": "behaviour",
       "claim": "Work IQ enables searching Power Apps and Dynamics 365 data through Copilot Chat in-app and mainline search.",
       "status": "supported",
@@ -608,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "What's changing",
+      "n": 45,
+      "where": "What's changing: opening paragraph",
       "type": "behaviour",
-      "claim": "Semantic modelling is among the capabilities available when Work IQ is on.",
+      "claim": "Semantic modelling is among the capabilities enabled with Work IQ.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "When Work IQ is on, a new environment can use the following capabilities: ... Semantic modeling.",
@@ -619,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "What's changing",
+      "n": 46,
+      "where": "What's changing: opening paragraph",
       "type": "behaviour",
-      "claim": "Work IQ makes Power Apps and Dynamics 365 data available in Agent Builder declarative agents.",
+      "claim": "Work IQ enables Power Apps and Dynamics 365 data in Agent Builder declarative agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Power Apps and Dynamics 365 data in Agent Builder declarative agents.",
@@ -630,8 +531,8 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "What's changing",
+      "n": 47,
+      "where": "What's changing: opening paragraph",
       "type": "behaviour",
       "claim": "Work IQ enables MCP client interactions with the Work IQ MCP server.",
       "status": "supported",
@@ -641,32 +542,32 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 48,
       "where": "What's changing: Default and rollout",
       "type": "record",
       "claim": "MC1483492 was published on 2026-09-30.",
       "status": "supported",
       "source": "Message Center post MC1483492",
-      "quote": "Published 2026-09-30; last updated 2026-09-30",
+      "quote": "Published 2026-09-30; last updated 2026-09-30; Microsoft's end date 2026-12-16",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 49,
       "where": "What's changing: Default and rollout",
       "type": "record",
-      "claim": "Microsoft's end date for MC1483492 is 2026-12-16.",
+      "claim": "Microsoft's end date for MC1483492 is 2026-12-16, not an act-by deadline.",
       "status": "supported",
       "source": "Message Center post MC1483492",
-      "quote": "Microsoft's end date 2026-12-16",
+      "quote": "Microsoft's end date 2026-12-16 ... Act by: none",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 50,
       "where": "What's changing: Default and rollout",
       "type": "record",
-      "claim": "MC1483492 says the feature is enabled by default on September 30, 2026.",
+      "claim": "The notice says the feature is enabled by default on September 30, 2026.",
       "status": "supported",
       "source": "Message Center post MC1483492",
       "quote": "This feature will be enabled by default on September 30, 2026",
@@ -674,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "What's changing; Cost and licensing: Licence; Open questions",
+      "n": 51,
+      "where": "What's changing: Default and rollout; Cost and licensing: Licence; Open questions",
       "type": "record",
-      "claim": "MC1483492 conditions default enablement on Microsoft Copilot Premium and either Power Apps Premium or Dynamics 365 products being active.",
+      "claim": "The notice conditions default enablement on active Microsoft Copilot Premium and either Power Apps Premium or Dynamics 365 products.",
       "status": "supported",
       "source": "Message Center post MC1483492",
       "quote": "for environments where Microsoft Copilot Premium and either Power Apps Premium or Dynamics 365 products are active.",
@@ -685,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "What's changing; Why it matters; Scope: Environments; rationale: impact",
+      "n": 52,
+      "where": "What's changing: Default and rollout; Why it matters; Scope; Governance guidance",
       "type": "record",
-      "claim": "MC1483492 lists environments created before September 30, 2026 as not enabled.",
+      "claim": "The notice lists environments created before September 30, 2026 as not currently enabled.",
       "status": "supported",
       "source": "Message Center post MC1483492",
       "quote": "The following environments are not currently enabled: ... Environments created before September 30, 2026",
@@ -696,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 53,
       "where": "What's changing: Default and rollout",
       "type": "record",
-      "claim": "MC1483492 lists EU or EEA environments as not enabled.",
+      "claim": "The notice lists EU or EEA environments as not currently enabled.",
       "status": "supported",
       "source": "Message Center post MC1483492",
       "quote": "Environments in the EU or EEA regions",
@@ -707,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 54,
       "where": "What's changing: Default and rollout",
       "type": "record",
-      "claim": "MC1483492 lists non-Production environments, including Trial, Developer and Sandbox, as not enabled.",
+      "claim": "The notice lists non-Production environments, including Trial, Developer and Sandbox, as not currently enabled.",
       "status": "supported",
       "source": "Message Center post MC1483492",
       "quote": "Environments for types other than Production (Trial, Developer, Sandbox)",
@@ -718,32 +619,32 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 55,
       "where": "What's changing: Default and rollout",
       "type": "record",
-      "claim": "MC1483492 lists government clouds as not enabled.",
+      "claim": "The notice lists government clouds as not currently enabled.",
       "status": "supported",
       "source": "Message Center post MC1483492",
-      "quote": "Government Clouds",
+      "quote": "The following environments are not currently enabled: ... Government Clouds",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 56,
       "where": "What's changing: Default and rollout",
       "type": "record",
-      "claim": "MC1483492 lists FedRAMP environments as not enabled.",
+      "claim": "The notice lists FedRAMP environments as not currently enabled.",
       "status": "supported",
       "source": "Message Center post MC1483492",
-      "quote": "FedRAMP environments",
+      "quote": "The following environments are not currently enabled: ... FedRAMP environments",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
+      "n": 57,
       "where": "What's changing: Default and rollout",
       "type": "record",
-      "claim": "MC1483492 says enabling the feature creates additional supporting indexes.",
+      "claim": "The notice says enablement creates additional supporting indexes.",
       "status": "supported",
       "source": "Message Center post MC1483492",
       "quote": "Enabling this feature will result in the creation of additional supporting indexes",
@@ -751,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 58,
       "where": "What's changing: Default and rollout",
       "type": "record",
-      "claim": "MC1483492 says using the enabled features consumes tokens.",
+      "claim": "The notice says use of the feature involves token consumption.",
       "status": "supported",
       "source": "Message Center post MC1483492",
       "quote": "as well as token consumption while using the features.",
@@ -762,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 59,
       "where": "What's changing: Default and rollout",
       "type": "record",
-      "claim": "MC1483492 says no action is required.",
+      "claim": "The notice says no action is required.",
       "status": "supported",
       "source": "Message Center post MC1483492",
       "quote": "This message is for awareness, and no action is required.",
@@ -773,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 60,
       "where": "What's changing: Default and rollout",
       "type": "record",
-      "claim": "MC1483492 says users can opt out by disabling the feature.",
+      "claim": "The notice says users can opt out by disabling the feature.",
       "status": "supported",
       "source": "Message Center post MC1483492",
       "quote": "Users can opt out by disabling the feature. Additionally, tenants will be able to control this setting and opt-out.",
@@ -784,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "What's changing: Default and rollout; Scope: Environments",
+      "n": 61,
+      "where": "What's changing: Learn default settings; Scope: Environments",
       "type": "default",
-      "claim": "Learn excepts EU and EFTA environments from default enablement.",
+      "claim": "Learn excludes environments provisioned in the EU and EFTA macro region geography from default enablement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "European Union (EU) and European Free Trade Association (EFTA) environments: This exception applies to environments provisioned in the EU and EFTA macro region geography.",
@@ -795,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "What's changing: Default and rollout; Scope: Environments",
+      "n": 62,
+      "where": "What's changing: Learn default settings; Scope: Environments",
       "type": "default",
-      "claim": "Learn excepts government-related environments from default enablement.",
+      "claim": "Learn excludes government-related environments from default enablement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Government-related environments: This exception applies to environments provisioned by customers with current or previous government cloud deployments that are likely to depend on FedRAMP security controls.",
@@ -806,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "What's changing: Default and rollout; Scope: Environments",
+      "n": 63,
+      "where": "What's changing: Learn default settings; Scope: Environments",
       "type": "default",
-      "claim": "Learn excepts non-production environments from default enablement.",
+      "claim": "Learn excludes nonproduction trial, sandbox and developer environments from default enablement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Nonproduction environments: This exception applies to trial, sandbox, and developer environments.",
@@ -817,43 +718,32 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "What's changing: Default and rollout; Open questions",
-      "type": "licensing",
-      "claim": "The Learn default settings page does not repeat the licence condition from MC1483492.",
+      "n": 64,
+      "where": "What's changing: Learn default settings; Open questions",
+      "type": "absence",
+      "claim": "The Learn default-settings article does not repeat the notice's active-product licence condition for new-environment enablement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants.",
+      "source": null,
+      "quote": "Searched: Business Applications Work IQ tenant audience setting Graph API Dataverse Data Available Microsoft 365 Copilot PowerShell; Work IQ Business Applications Dataverse Copilot Credits rate pricing per request. Opened default-settings in full: eligibility states new public production plus exceptions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "What's changing; Why it matters; Scope; Governance guidance; Open questions",
+      "n": 65,
+      "where": "What's changing; Why it matters; Scope; Governance guidance: After rollout; Open questions",
       "type": "date",
-      "claim": "Learn says the existing-environment enablement plan has been deferred from November 2026.",
+      "claim": "The existing-environment default-on plan has been deferred from the previously documented November 2026 schedule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "The plan to turn on Business Applications in Work IQ for existing environments that aren't listed as exceptions has been deferred from the previously documented November 2026 schedule.",
+      "quote": "The plan to turn on Business Applications in Work IQ for existing environments that aren't listed as exceptions has been deferred from the previously documented November 2026 schedule. Check this article for updates.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "What's changing: Default and rollout; Open questions",
-      "type": "behaviour",
-      "claim": "Learn asks readers to check the default settings article for updates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "Check this article for updates.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
+      "n": 66,
       "where": "What's changing: Status",
       "type": "availability",
-      "claim": "The Business Applications user guide describes access through Work IQ MCP as generally available.",
+      "claim": "The user guide describes access through Work IQ MCP as generally available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
       "quote": "Access to Business Applications through Work IQ Model Context Protocol (MCP) and Microsoft Copilot Studio is generally available.",
@@ -861,21 +751,21 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 67,
       "where": "What's changing: Status",
       "type": "availability",
-      "claim": "The Business Applications user guide describes access through Microsoft Copilot Studio as generally available.",
+      "claim": "The user guide describes access through Microsoft Copilot Studio as generally available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
       "quote": "Access to Business Applications through Work IQ Model Context Protocol (MCP) and Microsoft Copilot Studio is generally available.",
-      "severity": "minor",
-      "fix": "Replace the Studio availability clause with: 'The Business Applications user guide says access through Microsoft Copilot Studio is generally available, but the Copilot Studio Work IQ page labels Business apps as preview and requires preview workloads to be enabled.' Add https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq to sources."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 78,
+      "n": 68,
       "where": "What's changing: Status",
       "type": "availability",
-      "claim": "Access through Cowork is in public preview.",
+      "claim": "Business Applications access through Cowork is in public preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
       "quote": "Access through Cowork is available in public preview.",
@@ -883,21 +773,21 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Why it matters; Risk assessment: Security & identity; Scope: Users; rationale: risk",
+      "n": 69,
+      "where": "Why it matters; Scope: Users; rationale: risk",
       "type": "behaviour",
-      "claim": "Work IQ respects the existing user, agent and application permissions for underlying business data.",
+      "claim": "Work IQ respects existing permissions when accessing business data.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/",
-      "quote": "Work IQ respects the user, agent, and application access already configured for the underlying business data.",
+      "source": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
+      "quote": "Work IQ respects your existing Power Platform security permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "Why it matters; Scope: Users",
+      "n": 70,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Enabling a Work IQ experience does not grant additional access to business data.",
+      "claim": "Enabling an experience does not grant access to business data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/",
       "quote": "Enabling an experience doesn't grant access to business data.",
@@ -905,18 +795,18 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 71,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The business data available through Work IQ is bounded by participating apps.",
+      "claim": "Natural-language access is limited to applications and data the user has permission to access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
-      "quote": "Within participating environments, makers choose which apps should send data to Work IQ and which should not.",
+      "source": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
+      "quote": "You can only select environments and applications, view data, and perform actions that your permissions allow.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
+      "n": 72,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "The selected view determines the records and fields returned.",
@@ -927,21 +817,21 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "The tenant setting allows bidirectional sharing of Dataverse and Microsoft 365 data across tenant environments.",
+      "n": 73,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The tenant setting allows environments to share Dataverse and Microsoft 365 data bidirectionally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "This Microsoft 365 admin center setting allows environments in the tenant to share Dataverse and Microsoft 365 data bidirectionally.",
+      "quote": "Dataverse Data Available in Microsoft 365 Copilot: This Microsoft 365 admin center setting allows environments in the tenant to share Dataverse and Microsoft 365 data bidirectionally.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
+      "n": 74,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Learn warns that enabling Work IQ for FedRAMP-accredited environments might send data outside the applicable FedRAMP authorization boundary.",
+      "claim": "For tenants using FedRAMP-accredited environments, enabling Work IQ might send data outside the applicable FedRAMP authorization boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Enabling Work IQ might cause data to flow from the tenant's FedRAMP-accredited environment to Microsoft 365, which is outside the applicable FedRAMP authorization boundary.",
@@ -949,10 +839,10 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 75,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "A source service's PCI DSS status does not automatically extend to the Copilot experience retrieving Dataverse data.",
+      "claim": "The source service's PCI DSS status does not automatically extend to the Copilot experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "When Microsoft 365 Copilot retrieves or presents Dataverse data, the source service's PCI DSS status doesn't automatically extend to that experience.",
@@ -960,10 +850,10 @@
       "fix": null
     },
     {
-      "n": 86,
+      "n": 76,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "A source service's HITRUST certification does not automatically extend to the receiving service or solution.",
+      "claim": "The source service's HITRUST certification does not automatically extend to the receiving service or solution.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "When Microsoft 365 Copilot retrieves or presents Dataverse data, certification of the source service doesn't automatically extend to the receiving service or customer solution.",
@@ -971,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 87,
+      "n": 77,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Learn warns that Work IQ transfers can involve different FERPA compliance commitments for student information.",
+      "claim": "FERPA commitments can differ between the services participating in Work IQ transfers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "When you enable data transfers from Microsoft 365 to Dynamics 365 and Power Platform services through Work IQ, these online services might provide different compliance commitments for handling student information.",
@@ -982,8 +872,30 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "Risk assessment: Security & identity; Open questions",
+      "n": 78,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Work IQ respects user, agent and application access configured for the underlying business data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/",
+      "quote": "Work IQ respects the user, agent, and application access already configured for the underlying business data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Dataverse security roles and record access govern which data can be returned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
+      "quote": "If the app appears but data is missing, confirm your Dataverse security roles and record access. Work IQ doesn't grant additional access to business data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Risk assessment: Security & identity",
       "type": "applicability",
       "claim": "Work IQ participation settings do not prevent agentic access to environment data.",
       "status": "supported",
@@ -993,21 +905,10 @@
       "fix": null
     },
     {
-      "n": 89,
-      "where": "Risk assessment: Security & identity",
-      "type": "admin-path",
-      "claim": "App Access is enabled at Power Platform admin center > Security > Identity & access > App Access Control > environment > Enable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
-      "quote": "Select Security > Identity & access. ... Select App Access Control. ... Select the environment in which you want to enable app access. ... Select Enable, and then select Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
+      "n": 81,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "applicability",
-      "claim": "App Access controls which applications, including agentic applications such as Cowork, may access environment data.",
+      "claim": "App Access controls application access to environment data, including agentic applications such as Copilot Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
       "quote": "App Access is the mechanism used to choose which applications, including agentic applications such as Copilot Cowork, are allowed to access data in a particular environment.",
@@ -1015,10 +916,21 @@
       "fix": null
     },
     {
-      "n": 91,
+      "n": 82,
+      "where": "Risk assessment: Security & identity",
+      "type": "admin-path",
+      "claim": "App Access is enabled through Power Platform admin center > Security > Identity & access > App Access Control > environment > Enable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
+      "quote": "Select Security > Identity & access. ... Select App Access Control. ... Select the environment in which you want to enable app access. ... Select Enable, and then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
       "where": "Risk assessment: Autonomy & actions",
       "type": "applicability",
-      "claim": "The environment Work IQ setting enables business skills and Business Applications paths in Work IQ MCP.",
+      "claim": "The environment Work IQ setting enables business skills and the Business Applications paths in Work IQ MCP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
       "quote": "Enable Work IQ features in the environments where you want to use semantic models, search indexing, business skills, and the Business Applications paths in the Work IQ MCP.",
@@ -1026,10 +938,10 @@
       "fix": null
     },
     {
-      "n": 92,
+      "n": 84,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Users can perform only actions permitted by their existing permissions.",
+      "claim": "Users can perform only actions their permissions allow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
       "quote": "You can only select environments and applications, view data, and perform actions that your permissions allow.",
@@ -1037,10 +949,10 @@
       "fix": null
     },
     {
-      "n": 93,
+      "n": 85,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "MC1483492 says business skills use Dataverse data to automate and simplify complex business scenarios.",
+      "claim": "The notice says business skills use Dataverse data to automate and simplify complex business scenarios.",
       "status": "supported",
       "source": "Message Center post MC1483492",
       "quote": "Users will also have access to Business Skills that will make use of the Dataverse data to automate and simplify complex business scenarios.",
@@ -1048,10 +960,10 @@
       "fix": null
     },
     {
-      "n": 94,
+      "n": 86,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Importing an app with its Copilot setting On or Default into a Work IQ-enabled environment makes that setting On in the destination.",
+      "claim": "An app imported in a solution with its Copilot setting On has that setting On in a destination environment where Work IQ is on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "When you import a solution that contains an app into an environment where Business Applications in Work IQ is on ... If the app's Enable Copilot in model-driven apps setting is On or Default, the setting is On in the destination environment.",
@@ -1059,10 +971,21 @@
       "fix": null
     },
     {
-      "n": 95,
+      "n": 87,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "An app imported in a solution with its Copilot setting Default has that setting On in a destination environment where Work IQ is on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "When you import a solution that contains an app into an environment where Business Applications in Work IQ is on ... If the app's Enable Copilot in model-driven apps setting is On or Default, the setting is On in the destination environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
       "where": "Risk assessment: Change & support",
       "type": "default",
-      "claim": "Microsoft 365 Copilot Chat is automatically included in every new app created in a Work IQ-enabled environment.",
+      "claim": "Copilot Chat is automatically included in every new app created in an environment where Business Applications in Work IQ is on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "When Business Applications in Work IQ is on in an environment, Microsoft 365 Copilot Chat is automatically included in every new app you create there.",
@@ -1070,10 +993,10 @@
       "fix": null
     },
     {
-      "n": 96,
+      "n": 89,
       "where": "front matter: licensing.notes; Cost and licensing: Licence; Governance guidance: At rollout",
       "type": "licensing",
-      "claim": "Users of Copilot in a Power Apps app need both Power Apps premium and Microsoft 365 Copilot licences.",
+      "claim": "The model-driven-app setup page requires both Power Apps premium and Microsoft 365 Copilot licences for the Copilot feature in a Power Apps app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
       "quote": "To use the Microsoft Copilot feature in a Power Apps app, users must have both a Power Apps premium license and a Microsoft 365 Copilot license.",
@@ -1081,10 +1004,10 @@
       "fix": null
     },
     {
-      "n": 97,
+      "n": 90,
       "where": "front matter: licensing.notes; Cost and licensing: Licence; Governance guidance: At rollout",
       "type": "licensing",
-      "claim": "Users of Copilot in a Dynamics 365 app need a Dynamics 365 Enterprise or Premium licence.",
+      "claim": "The model-driven-app setup page requires Dynamics 365 Enterprise or Premium for the Copilot feature in a Dynamics 365 app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
       "quote": "To use the Microsoft Copilot feature in a Dynamics 365 app, users must have a Dynamics 365 Enterprise or Premium license.",
@@ -1092,10 +1015,10 @@
       "fix": null
     },
     {
-      "n": 98,
+      "n": 91,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Dynamics 365 users need a Microsoft 365 Copilot licence for full Work IQ capabilities beyond Dataverse grounding.",
+      "claim": "A Microsoft 365 Copilot licence is required for full Work IQ capabilities beyond Dataverse grounding in the Dynamics 365 app scenario.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
       "quote": "However, to get the full capabilities of Work IQ, beyond Dataverse grounding, a Microsoft 365 Copilot license is required.",
@@ -1103,19 +1026,30 @@
       "fix": null
     },
     {
-      "n": 99,
-      "where": "Cost and licensing: Meters; rationale: cost",
-      "type": "cost",
-      "claim": "Copilot Chat's applicable entitlement includes business-data grounding in the licensed chat scenario with no extra Work IQ API charge.",
+      "n": 92,
+      "where": "Cost and licensing: Meters",
+      "type": "licensing",
+      "claim": "The applicable Copilot Chat entitlement includes business-data grounding in the licensed chat scenario.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
-      "quote": "The applicable entitlement includes business-data grounding in the licensed chat scenario. You don't pay extra for it as a Work IQ API interaction.",
+      "quote": "Microsoft 365 Copilot Chat: The applicable entitlement includes business-data grounding in the licensed chat scenario.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 100,
-      "where": "Why it matters; Cost and licensing: Meters; rationale: cost",
+      "n": 93,
+      "where": "Cost and licensing: Meters; rationale: cost",
+      "type": "cost",
+      "claim": "That licensed Copilot Chat grounding does not incur an extra Work IQ API interaction charge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
+      "quote": "Microsoft 365 Copilot Chat: The applicable entitlement includes business-data grounding in the licensed chat scenario. You don't pay extra for it as a Work IQ API interaction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Cost and licensing: Meters; Why it matters; rationale: cost",
       "type": "cost",
       "claim": "Work IQ consumption supporting a Cowork task is attributed to Cowork.",
       "status": "supported",
@@ -1125,10 +1059,10 @@
       "fix": null
     },
     {
-      "n": 101,
-      "where": "Cost and licensing: Meters; Governance guidance: After rollout",
+      "n": 95,
+      "where": "Cost and licensing: Meters",
       "type": "cost",
-      "claim": "Direct calls through Work IQ API appear under Work IQ API consumption.",
+      "claim": "Direct Work IQ API calls appear under Work IQ API consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
       "quote": "Direct calls through the Work IQ API are reported under Work IQ API.",
@@ -1136,9 +1070,9 @@
       "fix": null
     },
     {
-      "n": 102,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing: Meters; rationale: cost",
-      "type": "licensing",
+      "n": 96,
+      "where": "front matter: licensing.notes; Cost and licensing: Meters; Why it matters; rationale: cost",
+      "type": "cost",
       "claim": "Work IQ API use is paid through a usage-based model using Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
@@ -1147,29 +1081,51 @@
       "fix": null
     },
     {
-      "n": 103,
+      "n": 97,
       "where": "Cost and licensing: Meters; Open questions",
       "type": "cost",
-      "claim": "A task's cost varies because a request can involve several tool calls and reasoning steps.",
+      "claim": "A single request can involve multiple tool calls, so task consumption varies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
-      "quote": "One user request can involve multiple tool calls and reasoning steps. Work IQ includes deterministic operations and variable-cost contextual reasoning, so a prompt isn't necessarily a single fixed-price operation.",
+      "quote": "One user request can involve multiple tool calls and reasoning steps. ... Complexity, the context needed, and the work performed affect consumption.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 104,
+      "n": 98,
+      "where": "Cost and licensing: Meters",
+      "type": "behaviour",
+      "claim": "A single request can involve multiple reasoning steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
+      "quote": "One user request can involve multiple tool calls and reasoning steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
       "where": "Cost and licensing: Meters",
       "type": "cost",
-      "claim": "Work IQ API consumption includes Microsoft 365 and business application context rather than a business-applications-only breakdown.",
+      "claim": "Work IQ API consumption includes Microsoft 365 productivity context as well as business application context.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
-      "quote": "Work IQ API consumption can include both Microsoft 365 productivity context and business applications context. Its total is not a Business Applications-only cost breakdown.",
+      "quote": "Work IQ API consumption can include both Microsoft 365 productivity context and business applications context.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 105,
+      "n": 100,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "The Work IQ API total is not a Business Applications-only cost breakdown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
+      "quote": "Its total is not a Business Applications-only cost breakdown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 101,
       "where": "Cost and licensing: Spending controls",
       "type": "cost",
       "claim": "There is no separate business applications spending policy.",
@@ -1180,10 +1136,10 @@
       "fix": null
     },
     {
-      "n": 106,
-      "where": "Why it matters; Cost and licensing: Indirect costs; rationale: cost",
+      "n": 102,
+      "where": "Cost and licensing: Indirect costs; Why it matters; rationale: cost",
       "type": "cost",
-      "claim": "Semantic modelling and Copilot Chat access to Power Apps and Dynamics 365 data use extra storage for search indexes.",
+      "claim": "Semantic modelling uses additional storage for search indexes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Some features use extra storage for search indexes. These features include semantic modeling and access to Power Apps and Dynamics 365 data through Microsoft 365 Copilot Chat.",
@@ -1191,10 +1147,21 @@
       "fix": null
     },
     {
-      "n": 107,
+      "n": 103,
+      "where": "Cost and licensing: Indirect costs; Why it matters; rationale: cost",
+      "type": "cost",
+      "claim": "Copilot Chat access to Power Apps and Dynamics 365 data uses additional storage for search indexes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "Some features use extra storage for search indexes. These features include semantic modeling and access to Power Apps and Dynamics 365 data through Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 104,
       "where": "Cost and licensing: Indirect costs",
       "type": "cost",
-      "claim": "Enabling Copilot for model-driven apps might increase environment Dataverse capacity consumption.",
+      "claim": "Enabling Microsoft Copilot in model-driven apps might increase environment Dataverse capacity consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
       "quote": "Microsoft Copilot for model-driven apps relies on Dataverse Search indexes. Enabling this feature might increase your environment's Dataverse capacity consumption.",
@@ -1202,21 +1169,21 @@
       "fix": null
     },
     {
-      "n": 108,
+      "n": 105,
       "where": "front matter: licensing.notes; Cost and licensing: Indirect costs; Open questions",
       "type": "absence",
-      "claim": "The pages read publish no Copilot Credit rate specific to this feature.",
+      "claim": "The cited pages publish no feature-specific Copilot Credit rate for a business-data request.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Work IQ API business applications Copilot Credits rate pricing; \"Work IQ\" \"rate\" \"business\" credits pricing. Read understand-costs, API overview, Work IQ overview/access-and-pricing and usage-based-billing overview; no feature-specific fixed rate found.",
+      "quote": "Searched: Work IQ Business Applications Dataverse Copilot Credits rate pricing per request. Opened understand-costs, Work IQ api-overview and usage-based-billing-overview-copilot-credits; read Work IQ access-and-pricing search excerpt. No feature-specific fixed request rate stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 109,
+      "n": 106,
       "where": "Scope: Environments",
-      "type": "applicability",
-      "claim": "Environments not enabled by default can be enabled using the tenant-level and environment-level settings.",
+      "type": "behaviour",
+      "claim": "An administrator can enable an eligible environment not enabled by default using the tenant-level and environment-level settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "If Business Applications in Work IQ isn't on by default in your environment, you can turn it on. Turn on the tenant-level setting in the Microsoft 365 admin center and the environment-level setting in the Power Platform admin center.",
@@ -1224,10 +1191,32 @@
       "fix": null
     },
     {
-      "n": 110,
+      "n": 107,
+      "where": "Scope: Clouds and platforms",
+      "type": "availability",
+      "claim": "Learn says the capability is not currently available in sovereign or government clouds, including DoD, GCC and GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "Business Applications in Work IQ isn't currently available in sovereign or government cloud environments, including Department of Defense (DoD), Government Community Cloud (GCC), and GCC High.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 108,
       "where": "Scope: Prerequisites",
       "type": "applicability",
-      "claim": "The model-driven app Copilot page lists Dataverse Search set to Default or On as a prerequisite.",
+      "claim": "The tenant setting must be on for environments to use Work IQ capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "Dataverse Data Available in Microsoft 365 Copilot ... It must be on for environments to use Work IQ capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The model-driven-app Copilot setup page requires Dataverse Search set to Default or On for the environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
       "quote": "Dataverse Search must be set to Default or On for the environment.",
@@ -1235,10 +1224,10 @@
       "fix": null
     },
     {
-      "n": 111,
-      "where": "Scope: Prerequisites; Governance controls",
+      "n": 110,
+      "where": "Governance controls: cascade",
       "type": "applicability",
-      "claim": "Turning off the tenant setting prevents sharing between Microsoft 365 Copilot Chat and Dataverse even if the app is configured to share.",
+      "claim": "Turning off the tenant setting prevents sharing between Microsoft 365 Copilot Chat and Dataverse even when an app is configured to share.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "If you turn off this setting, data isn't shared between Microsoft 365 Copilot Chat and Dataverse, even if an app is configured to share data.",
@@ -1246,10 +1235,10 @@
       "fix": null
     },
     {
-      "n": 112,
-      "where": "Governance controls",
+      "n": 111,
+      "where": "Governance controls: cascade",
       "type": "applicability",
-      "claim": "Turning off the environment Work IQ setting makes business skills, semantic modelling and Dataverse access through Copilot Chat, Research and Agent Builder unavailable there.",
+      "claim": "Turning off the environment Work IQ setting removes business skills, semantic modelling and Dataverse access through Copilot Chat, Research and Agent Builder in that environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "The Work IQ setting turns on business skills, semantic modeling, and access to Dataverse data through Microsoft 365 Copilot Chat, Research, and Agent Builder. If you turn off this setting, these features aren't available in the environment.",
@@ -1257,90 +1246,46 @@
       "fix": null
     },
     {
-      "n": 113,
-      "where": "Governance controls",
+      "n": 112,
+      "where": "Governance controls: cascade; controls[2].governs",
       "type": "applicability",
-      "claim": "Only apps with their app-level setting on share their data.",
+      "claim": "Only apps with the app-level setting on share their data through this participation mechanism.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "Only apps where the setting is on share their data.",
+      "quote": "The app-level setting determines which apps share data bidirectionally between Microsoft 365 Copilot Chat and Dataverse and use semantic modeling. Only apps where the setting is on share their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 113,
+      "where": "Governance controls: cascade",
+      "type": "behaviour",
+      "claim": "A table shared by several apps remains available until the other apps sharing it are also turned off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "Tables can appear in multiple apps. If you turn off an app that includes a table shared through other apps, the data remains available until you turn off the other apps that use the table.",
       "severity": null,
       "fix": null
     },
     {
       "n": 114,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Data in a table shared by several apps remains available until the other apps sharing that table are also turned off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "If you turn off an app that includes a table shared through other apps, the data remains available until you turn off the other apps that use the table.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 115,
       "where": "Governance controls: tenant setting names",
       "type": "behaviour",
-      "claim": "The default settings page uses different names for the tenant setting in its steps, defaults list and cascade description.",
+      "claim": "Learn uses Business Applications data in Work IQ available to Copilot, Dataverse Data Available in Microsoft 365 Copilot and Enable Microsoft 365 Copilot Chat and Dataverse for the tenant setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "Business Applications data in Work IQ available to Copilot ... Dataverse Data Available in Microsoft 365 Copilot ... Enable Microsoft 365 Copilot Chat and Dataverse",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 116,
-      "where": "Scope: Clouds and platforms",
-      "type": "availability",
-      "claim": "Business Applications in Work IQ is not currently available in sovereign or government cloud environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "Business Applications in Work IQ isn't currently available in sovereign or government cloud environments",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 117,
-      "where": "Scope: Clouds and platforms",
-      "type": "availability",
-      "claim": "DoD is among the government cloud environments where the capability is unavailable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "including Department of Defense (DoD), Government Community Cloud (GCC), and GCC High.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 118,
-      "where": "Scope: Clouds and platforms",
-      "type": "availability",
-      "claim": "GCC is among the government cloud environments where the capability is unavailable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "including Department of Defense (DoD), Government Community Cloud (GCC), and GCC High.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 119,
-      "where": "Scope: Clouds and platforms",
-      "type": "availability",
-      "claim": "GCC High is among the government cloud environments where the capability is unavailable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "including Department of Defense (DoD), Government Community Cloud (GCC), and GCC High.",
+      "quote": "Dataverse Data Available in Microsoft 365 Copilot ... The Enable Microsoft 365 Copilot Chat and Dataverse setting ... select View all > Business Applications data in Work IQ available to Copilot.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T07:04:47.988Z",
+    "at": "2026-12-14T01:51:51.357Z",
     "summary": {
       "links": 14,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -1363,8 +1308,8 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
@@ -1378,8 +1323,8 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
@@ -1393,8 +1338,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
@@ -1403,8 +1348,8 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/model-driven-apps/clientapi/get-update-setting-value-using-code",
@@ -1470,7 +1415,7 @@
         "side": "api",
         "governs": "Whether a model-driven app's tables, forms and views are available to Microsoft 365 Copilot Chat",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-        "reachable": false,
+        "reachable": true,
         "token": "POST /api/data/v9.2/SaveSettingValue",
         "found": false
       },
@@ -1479,34 +1424,26 @@
         "side": "ui",
         "governs": "Whether the Work IQ MCP server is available at all",
         "docs": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Tools",
           "Work IQ MCP",
           "Block"
         ],
-        "missing": [
-          "Agents",
-          "Tools",
-          "Work IQ MCP",
-          "Block"
-        ]
+        "missing": []
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Copilot Credit spending for Cowork and Work IQ API use of business data",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Cost management"
         ],
-        "missing": [
-          "Copilot",
-          "Cost management"
-        ]
+        "missing": []
       },
       {
         "index": 4,
@@ -1541,6 +1478,12 @@
     },
     {
       "date": "2026-12-04",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

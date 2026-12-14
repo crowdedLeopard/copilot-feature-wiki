@@ -155,18 +155,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 107 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-14"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 105
-  confirmed: 105
+  claims: 107
+  confirmed: 106
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "84fed600d2371c0881a1a275165bc32d"
 ---
 
@@ -276,9 +278,11 @@ cost: Low. Learn lists the Microsoft 365 Copilot add-on licence (or Microsoft 36
 impact: Medium. Users with a Microsoft 365 Copilot licence see the connectors in Copilot Chat, Researcher and other Copilot experiences once the controls allow it, and for sources that require authentication each user connects with their own sign-in.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: second paragraph / availability: The connector submission guidance still describes Word as coming soon. | Found: Approved connectors surface content in Microsoft 365 Copilot Chat, Copilot in Excel, Copilot in Word, Cowork, and the Researcher agent, with PowerPoint coming soon. | Fix: Replace 'The connector submission guidance still describes Word and PowerPoint as coming soon.' with 'The connector submission guidance lists Word as supported but still describes PowerPoint as coming soon.' | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/submit-federated-connector
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Open questions / availability: Microsoft Learn marks the Salesforce federated connector as preview. | Found: The Salesforce federated connector is in public preview and uses the Salesforce beta MCP server. | Fix: Replace the gallery sentence with 'Learn's gallery lists Microsoft-published and partner-submitted connectors; the Salesforce-specific guidance marks that connector as public preview.' Add https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector to sources and cite it for the Salesforce preview statement in Open questions. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector
-- [supported, minor] front matter: defaultState; Why it matters; Scope; Open questions; rationale: risk / default: Current documentation leaves initial publisher-type selections in a new tenant unstated, so the arrival default is unknown. | Found: Searched: federated Copilot connectors initial new tenant Agent and plugin access default selected. Read overview, manage, custom setup and agent settings: initial selections unstated. Indexed early-access excerpt says 'Federated connectors are enabled by default for a tenant.' | Fix: Keep defaultState unknown. Add after the default discussion: 'An indexed early-access preview version of the federated overview described connectors as enabled by default for a tenant; the current overview makes availability conditional on publisher-type selections and User access, without stating initial publisher-type selections.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview#admin-experience-and-controls. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview#admin-experience-and-controls
+- [supported, minor] front matter: defaultState; Why it matters; Scope; Open questions; rationale: risk / default: Current documentation leaves a new tenant's initial publisher-type selections unstated, so the arrival default is unknown. | Found: Searched: "federated connectors" "enabled by default". Read overview, manage, custom setup and agent settings: initial publisher selections unstated. Indexed early-access overview instead says 'Federated connectors are enabled by default for a tenant.' | Fix: Keep defaultState unknown. Add after the default discussion: 'An indexed early-access preview version of the federated overview described connectors as enabled by default for a tenant; the current overview makes availability conditional on publisher-type selections and User access, without stating initial publisher-type selections.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview#admin-experience-and-controls.
 -->

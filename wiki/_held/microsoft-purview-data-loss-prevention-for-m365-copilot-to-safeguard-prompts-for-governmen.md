@@ -66,18 +66,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 63
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "d0c94f5574a44e2e061a70ebf8ab1c9a"
 ---
 
@@ -182,4 +184,12 @@ Rule changes can take up to four hours to reach Copilot. Learn also documents a 
 risk: Low. Blocking requires administrator-enabled enforcement; Microsoft's documented default policy detects sensitive prompts in simulation mode but does not block them.
 cost: Low. The Microsoft Purview service description lists DLP to safeguard prompts as included, so the cost Microsoft's pages show is administrator time to build and test the rule.
 impact: Low. Administrators set it up, and only users whose typed prompts match the chosen sensitive information types are told the request cannot be completed.
+-->
+
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls; Open questions / absence: Microsoft has not documented PowerShell or API automation for the Processing prompts action. | Found: `@{setting="UploadText"; value="Block"}`: Copilot doesn't process prompts that contain the sensitive information types that are specified by the ContentContainsSensitiveInformation parameter. | Fix: Replace controls[0].api and its rendered gap with kind powershell, call New-DlpComplianceRule -Policy <policy> -RestrictAccess @(@{setting="UploadText"; value="Block"}), and docs https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps. In the existing note, state that ContentContainsSensitiveInformation selects the SITs and this action requires a Copilot-location policy with EnforcementPlanes CopilotExperiences. Replace the prose absence with 'Security & Compliance PowerShell documents New-DlpComplianceRule -RestrictAccess @(@{setting="UploadText"; value="Block"}) for blocking prompts containing the configured sensitive information types.' Remove the open question asking whether automation exists. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps
+- [contradicted, blocker] Cost and licensing / licensing: The Copilot DLP location page's Licensing section only links to guidance and names no entitlement itself. | Found: Your tenant must have an E5 license to configure the following DLP controls | Fix: Replace that sentence with: 'The Copilot DLP location page requires an E5 license for sensitivity-label restrictions and the Performing Web Searches action; its Licensing section does not state an entitlement for the Processing prompts action.' Keep the existing citation to https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing
+- [contradicted, blocker] Governance controls / absence: The New-DlpComplianceRule reference gives RestrictAccess no description. | Found: The RestrictAccess parameter specifies an action for the DLP rule that restricts an activity on content that matches the rule. | Fix: Replace 'and gives -RestrictAccess no description' with 'and documents -RestrictAccess @(@{setting="UploadText"; value="Block"}) for blocking prompts containing the sensitive information types specified by ContentContainsSensitiveInformation'. Update the surrounding documentation-check date to December 2026. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps
 -->

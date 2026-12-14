@@ -61,10 +61,10 @@ controls:
       kind: "powershell"
       call: "Set-SPOTenant -CoreOrganizationSharingLinkMaxExpirationInDays <7-720> -OneDriveOrganizationSharingLinkMaxExpirationInDays <7-720>"
       docs: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
-    note: "General control: Learn does not confirm it governs main-link expiry. SharePoint Online administrator role. Admin centre setting not yet documented."
+    note: "Learn states these policies apply only to links under Other links, not to the main or hero link. SharePoint Online administrator role. Admin centre setting not yet documented."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-24"
+updated: "2026-12-14"
 roadmapModified: "2026-11-04T23:59:50"
 changes:
   - date: "2026-11-17"
@@ -81,26 +81,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected after verification: Learn states that the existing People in your organization link expiration policies apply only to links under Other links, not to the main (hero) link; updated What's changing, the controls notes and the first open question."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-13"
-  version: 2
+  status: "verified"
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 57
-  confirmed: 56
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "caa111f7a8c8a38e7712119a7a92cc8c"
+  contradicted: 0
+  attempts: 0
+  hash: "3756cd5e930e9120f8beefa7b422e4a9"
 ---
 
 ## What's changing
 
 Microsoft plans to let people set an expiration date on "Anyone" and "People in your organization" access through the main link to a file or folder in OneDrive and SharePoint. The roadmap item also says administrators will be able to set policies that require expiration and enforce a maximum access duration, with separate settings for OneDrive and SharePoint. Microsoft Learn calls the main link the *hero link*: each item has one, and users change who it works for and what they can do with it without creating a new URL.
 
-The roadmap item says that when access expires, the main link remains and permissions granted directly to individuals are preserved. Microsoft Learn does not describe this feature yet, so what follows about how it behaves is the roadmap's description. Learn already documents a related control: an admin centre setting that requires **Anyone** links to expire after a maximum number of days. At the time of writing (November 2026), the Set-SPOTenant reference also lists maximum-expiration parameters for Anyone links and for organisation links, split between SharePoint sites and OneDrive. Learn does not say that these are the policies the roadmap item refers to.
+The roadmap item says that when access expires, the main link remains and permissions granted directly to individuals are preserved. Microsoft Learn does not describe this feature yet, so what follows about how it behaves is the roadmap's description. Learn already documents a related control: an admin centre setting that requires **Anyone** links to expire after a maximum number of days. At the time of writing (November 2026), the Set-SPOTenant reference also lists maximum-expiration parameters for Anyone links and for organisation links, split between SharePoint sites and OneDrive. Learn does not say that the Anyone-link settings are the policies the roadmap item refers to. Learn states that the existing People in your organization link expiration policies apply only to additional sharing links under Other links, not to the main or hero link.
 
 The roadmap lists the item as In development, with a target of February CY2027, no preview date and General Availability as the release phase. It lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, and Android, Desktop, iOS, Mac, Mobile and Web. The date is Microsoft's target, not a commitment.
 
@@ -160,11 +164,11 @@ The roadmap says the user-facing expiry applies to **Anyone** and **People in yo
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Maximum lifetime of Anyone links, for SharePoint sites and OneDrive</strong><br><small>Tenant</small><br><small class="controls__note">General control: Learn does not confirm it governs main-link expiry. The admin centre page documents a Link expiration setting under advanced settings for Anyone links. SharePoint admin role.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Sharing › Advanced settings for &quot;Anyone&quot; links › Link expiration <a href="https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -CoreAnyoneSharingLinkMaxExpirationInDays &lt;1-730&gt; -OneDriveAnyoneSharingLinkMaxExpirationInDays &lt;1-730&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Maximum lifetime of organisation sharing links, for SharePoint sites and OneDrive</strong><br><small>Tenant</small><br><small class="controls__note">General control: Learn does not confirm it governs main-link expiry. SharePoint Online administrator role. Admin centre setting not yet documented.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -CoreOrganizationSharingLinkMaxExpirationInDays &lt;7-720&gt; -OneDriveOrganizationSharingLinkMaxExpirationInDays &lt;7-720&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Maximum lifetime of organisation sharing links, for SharePoint sites and OneDrive</strong><br><small>Tenant</small><br><small class="controls__note">Learn states these policies apply only to links under Other links, not to the main or hero link. SharePoint Online administrator role. Admin centre setting not yet documented.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -CoreOrganizationSharingLinkMaxExpirationInDays &lt;7-720&gt; -OneDriveOrganizationSharingLinkMaxExpirationInDays &lt;7-720&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Both rows are general sharing controls. At the time of writing (November 2026) Microsoft Learn does not say that they govern expiry on the main link, so confirm that before relying on them for this feature.
+Both rows are general sharing controls. At the time of writing (November 2026) Microsoft Learn does not say that the Anyone-link settings in the first row govern expiry on the main link, so confirm that before relying on them for this feature. Learn states that the existing People in your organization link expiration policies apply only to additional sharing links under Other links, not to the main or hero link ([How shareable links work](https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization)).
 
 The Set-SPOTenant reference states that the cmdlet requires the SharePoint Online administrator role. For each parameter it gives the value range and says that setting 0 removes the expiration requirement. The reference also lists matching recommended-expiration parameters, which are not covered by the table.
 
@@ -172,7 +176,7 @@ The admin centre page documents an expiry setting for **Anyone** links only. Mic
 
 ## Open questions
 
-- Do the existing Set-SPOTenant maximum-expiration parameters for Anyone and organisation links govern the main link, or will Microsoft add new settings? Watch the roadmap item and the Set-SPOTenant reference.
+- Do the existing Set-SPOTenant maximum-expiration parameters for Anyone links govern the main link, or will Microsoft add new settings? Learn states that the existing People in your organization link expiration policies apply only to additional sharing links under Other links, not to the main or hero link. Watch the roadmap item and the Set-SPOTenant reference.
 - What is the default on arrival: is expiry off until an administrator sets a policy, or is a duration applied automatically? Watch Message center for a post on this item.
 - Will a policy change shorten the expiry of existing main links, as the current **Anyone** link setting does when a new maximum is shorter?
 - Will owners be notified before access expires and be able to renew it, and what do recipients see when a link has expired but remains?
@@ -182,10 +186,4 @@ The admin centre page documents an expiry setting for **Anyone** links only. Mic
 risk: Low. This is a new control, and no source says existing links or sharing behaviour change until an administrator sets a policy; the default is not stated.
 cost: Low. The only cost the sources show is admin time to set and communicate a policy; the roadmap item and the Learn sharing settings page name no licence or meter.
 impact: Medium. People who share files in OneDrive and SharePoint would see an expiry option, and access granted through the main link expires when an enforced maximum duration passes; directly granted permissions are preserved.
--->
-
-<!-- verifier-findings (2026-12-13, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Governance controls; controls[1].note; Open questions / absence: Whether the existing organisation-link expiration policies govern the main link remains unconfirmed in Learn. | Found: Expiration of People in your organization links ... These expiration policies apply only to additional sharing links listed under Other links. They don't apply to the hero link. | Fix: Replace the uncertainty about the existing organisation-link policies in What's changing, Governance controls, controls[1].note and the first Open question with: 'Learn states that the existing People in your organization link expiration policies apply only to additional sharing links under Other links, not to the main or hero link.' Cite https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization. Keep the uncertainty about the planned feature's final settings and the existing Anyone-link controls. | Source: https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization
 -->

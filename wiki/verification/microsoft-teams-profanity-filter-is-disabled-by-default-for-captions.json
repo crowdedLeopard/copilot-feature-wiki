@@ -3,7 +3,7 @@
   "roadmapId": 560323,
   "title": "Microsoft Teams: live captions profanity filter now off by default",
   "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,30 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 39,
-    "confirmed": 39,
+    "claims": 41,
+    "confirmed": 41,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The roadmap facts, licensing comparison and live-caption policy instructions are supported. The changed Government Channel release notes still list the change for GCC under June 17. Minor corrections should acknowledge conflicting Microsoft documentation and clarify that a usable central captions-filter setting remains unresolved.",
+  "summary": "The default change, affected users, licensing description and documented caption controls are supported. Minor corrections should acknowledge conflicting Microsoft Support and PowerShell documentation and clarify the remaining gap around profanity-specific settings.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The default change reaches affected users without administrator action, represented by defaultState on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This change will only affect users who have never configured their live captions profanity filter preference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "Microsoft is changing the live captions profanity filter default from On to Off.",
       "status": "supported",
@@ -36,10 +47,10 @@
       "fix": "Keep the roadmap statement. Add: 'The Microsoft Support captions article still says \"Obscenities are obscured by asterisks\", which differs from the roadmap and June 2026 release notes.' Cite https://support.microsoft.com/en-us/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260."
     },
     {
-      "n": 2,
-      "where": "What's changing; Scope; Risk assessment; rationale: impact",
+      "n": 3,
+      "where": "What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The default change covers Teams meetings, calls, events and Microsoft Teams Rooms devices.",
+      "claim": "The change covers Teams meetings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "across Teams meetings, calls, events, and Microsoft Teams Rooms (MTR) devices",
@@ -47,30 +58,63 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap gives improving accessibility as a reason for the change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "to improve accessibility and align with EU requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
-      "where": "What's changing",
+      "where": "What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap gives alignment with EU requirements as a reason for the change.",
+      "claim": "The change covers Teams calls.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "to improve accessibility and align with EU requirements.",
+      "quote": "across Teams meetings, calls, events, and Microsoft Teams Rooms (MTR) devices",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The change covers Teams events.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "across Teams meetings, calls, events, and Microsoft Teams Rooms (MTR) devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Risk assessment / Change & support; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft Teams Rooms devices are in scope.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "across Teams meetings, calls, events, and Microsoft Teams Rooms (MTR) devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap gives improving accessibility as a reason for the change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to improve accessibility and align with EU requirements",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap gives alignment with EU requirements as a reason for the change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to improve accessibility and align with EU requirements",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; Scope; Governance guidance; rationale: risk",
       "type": "record",
       "claim": "The change affects only users who have never configured their live captions profanity filter preference.",
       "status": "supported",
@@ -80,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 10,
       "where": "What's changing; Risk assessment / Change & support; Scope",
       "type": "record",
-      "claim": "Users who have already set a preference keep their current setting.",
+      "claim": "Users who have already configured their preference keep their existing setting.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users who have already set their preference will keep their current setting.",
@@ -91,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 11,
       "where": "What's changing; Why it matters; Governance guidance / Before rollout",
       "type": "record",
-      "claim": "Users can change the profanity filter preference in settings at any time.",
+      "claim": "Users can change their profanity filter preference in settings at any time.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can update this preference in settings at any time.",
@@ -102,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 12,
       "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
       "claim": "Some users may begin seeing unfiltered profanity in live captions by default after rollout.",
@@ -113,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 13,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -124,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 14,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -135,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 15,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -146,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 16,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac, Teams and Surface Devices, and Web.",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac, Teams and Surface Devices, and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Teams and Surface Devices\", \"Web\"]",
@@ -157,7 +201,7 @@
       "fix": "Keep the attributed roadmap scope. Add in Scope: 'The Microsoft Support captions article separately says captions are not yet available in government clouds on the Teams mobile app; this differs from the roadmap scope.' Cite https://support.microsoft.com/en-us/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260."
     },
     {
-      "n": 13,
+      "n": 17,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
       "claim": "The roadmap release phases are General Availability and Targeted Release.",
@@ -168,21 +212,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 18,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modified timestamp is 2026-09-02T22:56:59.",
+      "claim": "The roadmap modification timestamp is 2026-09-02T22:56:59.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-09-02T22:56:59\"",
@@ -190,51 +223,62 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What's changing",
       "type": "date",
-      "claim": "The Teams admin release notes list the default change under June 17, 2026.",
+      "claim": "The Teams admin release notes list the change under June 17, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/teams-admin",
-      "quote": "## June 17, 2026\n- **Profanity filter is disabled by default for captions:** We are updating the default profanity filter setting for live captions from On to Off",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Message Center post or act-by date was supplied with this item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: supplied pre-check and roadmap record for a Message Center post or act-by date; neither supplies one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no dedicated page for this default change beyond the roadmap and release-note descriptions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams live captions profanity filter user settings admin policy PowerShell default disabled 560323. Read Teams admin/Government/Rooms release notes and meeting/call captions documentation; no dedicated default-change article found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The change reaches affected users without administrator action, represented by defaultState on.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This change will only affect users who have never configured their live captions profanity filter preference. Users who have already set their preference will keep their current setting.",
+      "quote": "## June 17, 2026 ... **Profanity filter is disabled by default for captions:** We are updating the default profanity filter setting for live captions from On to Off",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No Message Center post was supplied with this item, so no act-by date is known from the supplied material.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: supplied task, pre-check and roadmap record for a Message Center post or act-by date; none was supplied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated page for this default change beyond the roadmap and release-note descriptions found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams live captions profanity filter disabled default 560323 user settings admin policy licensing. Read Teams admin/Government/Rooms release notes and meeting/call captions documentation; found release descriptions, not a dedicated default-change article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The pages read give no explicit settings menu path for the user's captions profanity preference.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: live captions profanity settings admin; captions profanity settings filter. Read meeting/call captions, Support captions, Rooms/Copilot overview and release notes; general caption settings are documented, but no explicit profanity-preference route was found.",
+      "severity": "minor",
+      "fix": "Replace 'Which settings menu holds the preference, and whether an admin can set it centrally, is not documented in the pages read, so confirm both before telling users where to click.' with 'The pages read give no explicit menu path for the user profanity preference or usable admin setting for the captions profanity filter; release notes disagree about administrator control, so confirm both before telling users where to click.'"
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Governance controls; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "A usable central administrator setting for the captions profanity filter remains unresolved in the documentation read.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: live captions profanity settings admin; PowerShell captions profanity. Read Set-CsTeamsMeetingPolicy, meeting/call captions and Rooms/admin release notes; no captions-filter admin path or parameter resolved the differing release-note descriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "Risk assessment / Data exposure",
       "type": "behaviour",
       "claim": "Teams does not save live captions.",
@@ -245,109 +289,76 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
       "where": "front matter: licensing.model and notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Live meeting captions and transcript are listed as included with Microsoft Teams in the feature-versus-licence table.",
+      "claim": "Live meeting captions are included under Microsoft Teams in the cited comparison, not shown as requiring Teams Premium or Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
-      "quote": "| Feature | Microsoft Teams | Microsoft Teams Premium | Copilot for M365 |\n| Live meeting captions and transcript | Yes |  |  |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "That table does not show ordinary live meeting captions as requiring Teams Premium or Microsoft 365 Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
-      "quote": "| Feature | Microsoft Teams | Microsoft Teams Premium | Copilot for M365 |\n| Live meeting captions and transcript | Yes |  |  |\n| Real-time translation of meeting captions and transcripts |  | Yes |  |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to the profanity-filter default change is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams live captions profanity filter default change licensing price meter prerequisites role. Read Rooms/Copilot licence comparison, meeting/call captions and admin/Government/Rooms release notes; no licence specific to this default change found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The roadmap and researched pages attach no price, meter or credit rate to this default change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams live captions profanity filter default change licensing price meter prerequisites role. Read roadmap, Rooms/Copilot comparison and meeting/call captions and admin/Government/Rooms release notes; no price, meter or credit rate for the default change found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "A low cost rating reflects admin time and communications rather than a documented new paid entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
-      "quote": "| Feature | Microsoft Teams | Microsoft Teams Premium | Copilot for M365 |\n| Live meeting captions and transcript | Yes |  |  |",
+      "quote": "| Feature | Microsoft Teams | Microsoft Teams Premium | Copilot for M365 | ... | Live meeting captions and transcript | Yes |  |  |",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Scope",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No prerequisite or role requirement is stated for receiving the default change.",
+      "claim": "No licence or price specific to this default change is published in the sources read.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams live captions profanity filter default change licensing price meter prerequisites role. Read roadmap and admin/Government release-note entries; they identify affected users but state no prerequisite or administrator role for receiving this change.",
+      "quote": "Searched: 560323 price license profanity captions; Teams captions profanity filter license. Read roadmap, Teams admin/Government/Rooms release notes, meeting/call captions and Rooms/Copilot licence comparison; no default-change-specific licence or price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Live captions policy control is at Teams admin center > Meetings > Meeting policies > policy > Live captions.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The roadmap and pages read attach no meter or credit rate to this default change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "go to **Meetings** > **Meeting policies**.\n2. Select the policy that you want to edit or create a new one.\n3. From the drop-down for **Live captions**, select **Not enabled, but users can enable**(default value) or **Off**.",
+      "source": null,
+      "quote": "Searched: 560323 price license profanity captions. Read roadmap, Teams admin/Government/Rooms release descriptions, meeting/call captions and Rooms/Copilot comparison; no meter, credit rate or consumption charge for the default change found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled turns off live captions for users with that policy.",
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The live captions policy control is in Teams admin center at Meetings > Meeting policies > policy > Live captions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To turn off live captions for users with this policy, run the following script:\nSet-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled",
+      "quote": "go to **Meetings** > **Meeting policies**. ... Select the policy that you want to edit or create a new one. ... From the drop-down for **Live captions**, select **Not enabled, but users can enable**(default value) or **Off**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[0].scope; Governance controls",
-      "type": "applicability",
-      "claim": "The meeting Live captions setting is a per-user policy controlling whether users can turn captions on.",
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled turns off live captions for users assigned the policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "This setting is a per-user policy and applies during a meeting. This setting controls whether the **Turn on live captions** option is available for the user",
+      "quote": "To turn off live captions for users with this policy, run the following script:\n\n```powershell\nSet-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled\n```",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "controls[0].scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Live captions is a per-user policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "This setting is a per-user policy and applies during a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "controls[0].governs and note; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "Off prevents users assigned the policy from using live captions in meetings or events.",
+      "claim": "Turning the Live captions policy Off prevents assigned users from using live captions in meetings and events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "| Off | Disabled | Users with this assigned policy can't use live captions in meetings or events. |",
@@ -355,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "controls[0].governs and note; Governance controls",
       "type": "applicability",
-      "claim": "The Live captions availability policy is not a profanity-filter setting.",
+      "claim": "The Live captions policy governs caption availability rather than setting the profanity filter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "This setting controls whether the **Turn on live captions** option is available for the user to turn automatically generated live captions on or off in meetings that the user attends.",
@@ -366,43 +377,54 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 33,
       "where": "controls[0].note; Governance controls table",
       "type": "applicability",
       "claim": "Call captions use a separate calling policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "In the Microsoft Teams admin center, select **Voice** > **Calling policies**.\n2. Select the policy you want to modify.\n3. Turn **Real-time captions in Teams calls** to **On**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "The pages read do not give an explicit user menu path to the live captions profanity preference.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams profanity Settings Captions; Teams live captions profanity filter user settings admin policy PowerShell. Read Support live captions, Rooms/Copilot overview and captions/release-note pages; no explicit profanity-preference path found.",
+      "quote": "To enable real-time captions for calls:\n\n1. In the Microsoft Teams admin center, select **Voice** > **Calling policies**.\n2. Select the policy you want to modify.\n3. Turn **Real-time captions in Teams calls** to **On**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Why it matters; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "A usable central administrator setting for the captions profanity filter remains unresolved in the documentation read.",
+      "where": "Scope; Open questions",
+      "type": "availability",
+      "claim": "The Government Channel release notes list this default change for GCC customers under Teams admin: June 17.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams live captions profanity filter user settings admin policy PowerShell default disabled 560323. Read meeting/call captions, Set-CsTeamsMeetingPolicy and Rooms/admin release notes; no explicit captions-filter admin path or parameter resolved the differing descriptions.",
-      "severity": "minor",
-      "fix": "Replace 'Which settings menu holds the preference, and whether an admin can set it centrally, is not documented in the pages read, so confirm both before telling users where to click.' with 'The pages read give no explicit menu path for the user profanity preference or usable admin setting for the captions profanity filter; release notes disagree about administrator control, so confirm both before telling users where to click.'"
+      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
+      "quote": "## Teams admin: June 17\n\n### GCC Customers\n\n- **Profanity filter is disabled by default for captions:**",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 35,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "No prerequisite specific to the default change is stated in the roadmap or release descriptions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: profanity filter is disabled by default for captions prerequisites role price. Read roadmap description and Teams admin/Government/Rooms release notes; no prerequisite for this default change was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "No role requirement specific to receiving this default change is stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams captions profanity filter preference room device prerequisite role default; profanity filter is disabled by default for captions prerequisites role price. Read roadmap and Teams admin/Government release descriptions; no role requirement stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Governance controls; Open questions; rationale: risk",
       "type": "behaviour",
-      "claim": "The Teams Rooms translated-captions release note says IT admins can turn off profanity filtering in captions and links to the meeting and call captions pages.",
+      "claim": "The Teams Rooms translated-captions release note says IT administrators can turn off profanity filtering in captions and links to the meeting and call caption pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "IT admins can turn on captions by default for all calls and meetings, as well as turn off the filtering of any profanity in captions as necessary.",
@@ -410,52 +432,52 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "The November 04, 2026 Teams admin release note says a meeting policy controls profanity masking in live transcription and saved meeting transcripts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/teams-admin",
-      "quote": "## November 04, 2026\nTeams admins can use a meeting policy to control whether profane words are masked in live transcription and saved meeting transcripts.",
+      "quote": "Teams admins can use a meeting policy to control whether profane words are masked in live transcription and saved meeting transcripts.",
       "severity": "minor",
       "fix": "Keep the attributed release-note statement. Add: 'The Set-CsTeamsMeetingPolicy reference, however, still says of FilterProfanityInTranscript: \"This feature has not been fully released yet, so the setting will have no effect.\"' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps."
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The November Teams admin release note says live captions continue to follow each participant's profanity setting.",
+      "claim": "The November 2026 release note distinguishes transcript filtering from live captions, which follow each participant's profanity setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/teams-admin",
-      "quote": "Live captions continue to follow each participant's profanity setting.",
+      "quote": "Live captions continue to follow each participant’s profanity setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Governance controls; rationale: risk",
+      "n": 40,
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "The linked captions-policy documentation does not give a captions profanity-filter setting.",
+      "claim": "The live captions section of the transcription and captions page documents caption availability policy values, not a profanity-filter option.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams live captions profanity filter user settings admin policy PowerShell; read and checked the Live captions section of meeting-transcription-captions and Enable call captions in call-recording-transcription-captions; neither documents a profanity-filter option.",
+      "quote": "Searched: live captions profanity settings admin. Read the full meeting-transcription-captions article, including Live captions, its UI steps and PowerShell examples; it documents DisabledUserOverride and Disabled, with no profanity-filter option.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Scope; Open questions",
-      "type": "availability",
-      "claim": "The Government Channel release notes list the default change for GCC customers under Teams admin: June 17.",
+      "n": 41,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
-      "quote": "## Teams admin: June 17\n### GCC Customers\n- **Profanity filter is disabled by default for captions:** We are updating the default profanity filter setting for live captions from On to Off",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T07:57:18.455Z",
+    "at": "2026-12-14T01:51:57.493Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -543,6 +565,12 @@
     },
     {
       "date": "2026-11-30",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

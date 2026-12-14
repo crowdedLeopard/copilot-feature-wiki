@@ -91,18 +91,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 96 statements contradicted, 3 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 89
-  unconfirmed: 0
+  claims: 96
+  confirmed: 92
+  unconfirmed: 3
   contradicted: 1
-  attempts: 0
+  attempts: 1
   hash: "c9e04b665938992365a01cf0a64ac7f9"
 ---
 
@@ -202,10 +204,15 @@ cost: Variable. The agent consumes Security Copilot security compute units (SCUs
 impact: Low. Only Insider Risk Management admins and analysts who use the Triage Agent notice the change; other users see nothing.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing; Governance guidance: At rollout; Open questions / behaviour: Learn marks the risk pattern narratives as preview. | Found: Searched: "Insider Risk" "Risk patterns" "preview" "User info"; opened activities, agent overview and preview agent catalogue. The activities page's Risk patterns and narrative details have no preview label; the catalogue does not label these narratives separately. | Fix: Remove the assertion that Learn marks risk pattern narratives as preview from What's changing and the At rollout checklist. Remove the risk-pattern-preview premise from Open questions; do not replace it with an assertion of general availability.
+- [unsupported, major] What's changing; Governance guidance: At rollout; Open questions / behaviour: Learn marks the extra user details as preview. | Found: Searched: "Insider Risk" "Risk patterns" "preview" "User info"; opened activities, agent overview and preview agent catalogue. User info and the listed user attributes on the activities page carry no preview label. | Fix: Remove the assertion that Learn marks the extra user details as preview from What's changing and the At rollout checklist. Remove the user-details-preview premise from Open questions; do not infer general availability merely from the missing label.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Learn describes Is this incorrect? as a preview option. | Found: Searched: "Insider" "Is this incorrect" "preview" and "Insider Risk" "Risk patterns" "preview" "User info"; opened activities and preview agent catalogue. The activities page describes Is this incorrect? without a preview label. | Fix: Remove '(preview)' after 'Is this incorrect?' in Risk assessment: Autonomy & actions. Retain the documented feedback option without asserting its release phase.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Risk assessment: Security & identity; Governance guidance; Governance controls / behaviour: The get-started page says agents run in the security context of the last user who saved their configuration. | Found: Agents run in the security context of the last user that saved the agent configuration. | Fix: Replace the identity statements in Security & identity and Governance controls with: 'The get-started page says agents run in the security context of the last user who saved their configuration, while the agent overview documents a choice between a Microsoft Entra agent identity and the configuring user's identity. These descriptions differ; confirm the identity used by your deployment.' Cite https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started and https://learn.microsoft.com/purview/copilot-in-purview-agents-overview. Retain the separate 90-day authentication statement. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started
-- [supported, minor] controls[1].ui; Governance guidance; Governance controls table / admin-path: The run-mode settings page is reached at Microsoft Purview portal > Agents > Explore agents > View agent > Edit agent > Triggers. | Found: select Agents ... Select Explore agents ... Select View agent ... Select Edit agent ... Select Triggers. ... Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule. | Fix: Replace 'Run mode: Triggers.' in controls[1].note and its rendered table note with 'Under Triggers, choose Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule.' Keep the existing timeframe and policy route ending Triggers > Edit. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The capacity/inclusion check in the governance checklist has no corresponding control row. | Found: Check that SCU capacity is provisioned (or the Microsoft 365 E5/E7 inclusion is active). ... The table covers whether the agent is running, its triggers and SCU consumption monitoring. | Fix: Remove the Before rollout bullet 'Check that SCU capacity is provisioned (or the Microsoft 365 E5/E7 inclusion is active).' Retain the documented capacity prerequisite and inclusion explanation in Cost and licensing; do not add a control row.
+- [supported, minor] controls[1].ui; Governance guidance; Governance controls table / admin-path: The agent run-mode control is reached through Purview portal > Agents > Explore agents > View agent > Edit agent > Triggers. | Found: Select Triggers. ... Here you can change when the agent runs, either Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule. | Fix: Replace 'Run mode: Triggers.' in controls[1].note and the rendered table note with 'Under Triggers, choose Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule.' Retain the existing timeframe and policy path ending Triggers > Edit. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started
+- [supported, minor] Governance guidance: At rollout / behaviour: Learn still describes separate dashboards while its unified-alert section describes their replacement. | Found: You can investigate these types of activities ... with the Triage Agent in Insider Risk Management and Standard alert dashboards. ... The new unified alert experience combines the Triage Agent and classic alert dashboards into a single alerts list page. | Fix: In the At rollout bullet, change 'its Alerts (preview) section' to 'its Alerts section' and change the citation anchor from #alerts-preview to #alerts. The current section heading is 'Alerts', not 'Alerts (preview)'. Retain the warning about contradictory dashboard descriptions. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks readers to check capacity provisioning or active E5/E7 inclusion, but that control has no table row. | Found: Check that SCU capacity is provisioned (or the Microsoft 365 E5/E7 inclusion is active). ... Table rows: Whether the ... Triage Agent is running; When the agent runs ...; Security compute unit consumption by the agent. | Fix: Remove the Before rollout bullet 'Check that SCU capacity is provisioned (or the Microsoft 365 E5/E7 inclusion is active).' Retain the capacity prerequisite and inclusion explanation in Cost and licensing; do not add a control row.
 -->

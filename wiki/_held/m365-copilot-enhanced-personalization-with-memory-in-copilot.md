@@ -75,18 +75,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 66
+  confirmed: 64
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
   hash: "61b61bd536d1953ffc69cf57bd9b4b81"
 ---
 
@@ -196,9 +198,11 @@ cost: Low. Indirect cost only: admin time to decide the setting and brief users.
 impact: High. The notice says the feature is on by default for Copilot-licensed users, so most Copilot users in a tenant will have memories built from their communications unless an administrator acts.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: The control's data processing description lists Microsoft 365 usage data as an input. | Found: Searched: '"enhanced personalization" "usage data"'; opened learn.microsoft.com/graph/control-enhanced-personalization-privacy. The current input list does not name Microsoft 365 usage data; the relevant search results do not establish that input. | Fix: Remove 'Microsoft 365 usage data' from the input list in the first Data exposure bullet. The current cited page does not list it; leave the other verified inputs unchanged.
+- [contradicted, blocker] Governance controls: There is one control; Why it matters: single tenant setting / applicability: Enhanced personalization is the only control governing this memory feature. | Found: The enhanced personalization control governs consent to this data processing. It does not, by itself, determine which agents can access memory through Work IQ MCP. Such access can be subject to additional organizational policies. | Fix: Replace 'There is one control for this feature at the time of writing (November 2026): the Enhanced personalization setting, documented as a Microsoft Graph beta API.' with 'The Enhanced personalization setting, documented as a Microsoft Graph beta API, governs consent to generate memory; it does not, by itself, determine which agents can access memory through Work IQ MCP, which can be governed by additional organizational policies.' Retain https://learn.microsoft.com/graph/control-enhanced-personalization-privacy. In Why it matters, replace 'The control to decide on is a single tenant setting' with 'The memory-generation control to decide on is a tenant setting'. Do not add a control row. | Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Cost and licensing: Indirect cost / availability: The deletion guide says US Government clouds must use PowerShell because Graph Explorer is unavailable. | Found: Step 5: "isn't available in some US Government clouds (GCC High and DOD)". PowerShell section: "isn't available in the US Government cloud (GCC, GCC High, and DOD), you must use PowerShell". | Fix: Replace the US Government sentence with: 'The deletion guide gives inconsistent cloud guidance: Step 5 names GCC High and DOD as requiring PowerShell because Graph Explorer is unavailable, while its PowerShell section also lists GCC.' Retain https://learn.microsoft.com/purview/edisc-search-copilot-data. | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
-- [supported, minor] Governance controls: There is one control / behaviour: There is one control for this feature, the Enhanced personalization administrator setting. | Found: Enhanced personalization is the control that allows Copilot memory to be used by end-users. ... user-level controls for Custom instructions, Saved memories, and Chat history in Settings > Personalization | Fix: Replace 'There is one control for this feature at the time of writing (November 2026): the Enhanced personalization setting, documented as a Microsoft Graph beta API.' with 'The documented administrator control for this feature at the time of writing (November 2026) is the Enhanced personalization setting, documented as a Microsoft Graph beta API.' | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
 -->

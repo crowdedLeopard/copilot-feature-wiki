@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -194,10 +196,10 @@ cost: Variable. Users without a Microsoft 365 Copilot licence are billed pay-as-
 impact: Low. The roadmap item is aimed at developers building agents in Foundry, a small group, plus whoever uses the agents they build.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Foundry User assignments are managed in Azure portal at Foundry resource > Access control (IAM). | Found: In the Azure portal, open your Foundry resource and go to Access control (IAM). Create a role assignment for Foundry User, set Members to User, group, or service principal, select your user principal, and then select Review + assign. | Fix: The route stops on the correct page. Extend controls[0].ui.path and the rendered route to 'Foundry resource > Access control (IAM) > role assignment > Foundry User > Members > User, group, or service principal > user principal', following https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry. | Source: https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Retrieval API pay-as-you-go is enabled or disabled under Microsoft 365 admin center > Copilot > Billing & usage > Pay-as-you-go > Microsoft 365 Copilot Retrieval API. | Found: To enable and disable the pay-as-you-go consumption service, in the Microsoft 365 admin center, go to Copilot > Billing & usage > Pay-as-you-go > Microsoft 365 Copilot Retrieval API. | Fix: Keep the feature-specific path. Append to controls[1].note and the rendered note: 'The general setup page instead routes through Copilot > Cost management > Classic Billing & usage > Pay-as-you-go > service > Manage billing policy connections > Connection status (Connected).' Add https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot to sources; its Connect a pay-as-you-go service to a billing policy section gives that alternative route. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control the governance checklist asks readers to review or configure is represented in the controls table. | Found: Checklist: 'Review sharing and permissions', 'Keep each connection pointed', 'Review Retrieval API meter events'. Table: 'Who holds the Foundry User role', 'Whether users without a Microsoft 365 Copilot licence can use Retrieval API pay-as-you-go'. | Fix: Remove the three checklist bullets beginning 'Review sharing and permissions', 'Keep each connection pointed', and 'Review Retrieval API meter events', which name controls missing from the table. Preserve their documented facts in Risk assessment, Scope, and Cost and licensing; do not add control rows.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Foundry User assignments are managed in Azure portal at Foundry resource > Access control (IAM). | Found: In the Azure portal, open your Foundry resource and go to Access control (IAM). Create a role assignment for Foundry User, set Members to User, group, or service principal, select your user principal, and then select Review + assign. | Fix: The path reaches the correct page but stops early. Extend controls[0].ui.path and the rendered route to 'Foundry resource > Access control (IAM) > role assignment > Foundry User > Members > User, group, or service principal > user principal', following https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry. | Source: https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Retrieval API pay-as-you-go is enabled or disabled under Microsoft 365 admin center > Copilot > Billing & usage > Pay-as-you-go > Microsoft 365 Copilot Retrieval API. | Found: To enable and disable the pay-as-you-go consumption service, in the Microsoft 365 admin center, go to Copilot > Billing & usage > Pay-as-you-go > Microsoft 365 Copilot Retrieval API. | Fix: Keep the feature-specific path. Append to controls[1].note and the rendered note: 'The general setup page instead routes through Copilot > Cost management > Classic Billing & usage > Pay-as-you-go > service > Manage billing policy connections > Connection status (Connected).' Cite https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot, whose Connect a pay-as-you-go service to a billing policy section gives that alternative route. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: Every control the governance checklist asks readers to review or configure has a controls-table row. | Found: Checklist: 'Review sharing and permissions', 'Keep each connection pointed', 'Review Retrieval API meter events'. Table: 'Who holds the Foundry User role', 'Whether users without a Microsoft 365 Copilot licence can use Retrieval API pay-as-you-go'. | Fix: Remove the three checklist bullets beginning 'Review sharing and permissions', 'Keep each connection pointed', and 'Review Retrieval API meter events', which name controls missing from the table. Preserve their documented facts in Risk assessment, Scope, and Cost and licensing; do not add control rows.
 -->
