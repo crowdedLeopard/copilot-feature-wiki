@@ -61,15 +61,17 @@ changes:
     note: "Removed the unsupported statement that nothing has to be configured before January; the page now says only that no source says existing behaviour changes."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 42 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
+  claims: 42
+  confirmed: 41
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -165,8 +167,8 @@ cost: Low. The feature sits inside Outlook, which the user's Microsoft 365 plan 
 impact: Medium. People who arrange meetings by email in Outlook on the web and on the desktop will see a new option, and the people they email will see the inserted times.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Inserting the selected availability takes one click. | Found: Searched: Outlook share proposed meeting times insert email forwarded message one click insert availability 580444. Read roadmap and returned calendar API and calendar-sharing excerpts; the roadmap promises one-click booking, not one-click insertion. | Fix: Replace 'but a one-click insert makes it more common' with 'but inserting selected slots without typing dates and times could make it more common'.
+- [unsupported, major] Why it matters / behaviour: Inserting selected availability takes one click. | Found: Searched: "Outlook" "Share Availability" "insert"; Outlook insert proposed meeting times email one click availability recipients external sign in sender confirms booking. Read roadmap and returned excerpts; only booking, not insertion, is described as one click. | Fix: Replace 'but a one-click insert makes it more common' with 'but inserting selected slots without typing dates and times could make it more common'.
 -->

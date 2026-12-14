@@ -4,8 +4,8 @@ title: "Guest access: who can your tenant invite, and what can guests reach?"
 slug: "guest-access"
 summary: "Guest access is Microsoft Entra B2B collaboration: external people invited into your tenant as guest users. Use it to decide who may invite, which organisations may be invited, what guests can see and how they sign in."
 created: "2026-11-24"
-updated: "2026-11-24"
-version: 2
+updated: "2026-12-14"
+version: 3
 tags: ["guest-access","entra-id","identity","cross-tenant","conditional-access","governance"]
 covers: []
 sources:
@@ -131,7 +131,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "Entra ID > Users > New user > Invite external user"
+      path: "Entra ID > Users > New user > Invite external user > Basics > Identity > Review + invite"
       docs: "https://learn.microsoft.com/entra/external-id/b2b-tutorial-require-mfa"
     api:
       kind: "graph"
@@ -161,7 +161,7 @@ controls:
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration"
     note: "Teams guest features such as Meet now in channels and Screen sharing are set on the same page."
 confidence: "medium"
-dependents: 8
+dependents: 30
 changes:
   - date: "2026-11-24"
     note: "New concept page on guest access (Microsoft Entra B2B collaboration): invitation settings, domain and cross-tenant controls, billing and Teams guest access."
@@ -173,18 +173,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Corrected after the independent check: the guest invitation path now runs to Review + invite, and the checklist no longer asks for a cross-tenant device trust review the controls table does not cover."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
-  version: 2
+  status: "verified"
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 95
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "bc267ddb9bf28940dce9245ce47a6874"
+  hash: "0c450682da05e9343315d5eacd2f76b3"
 ---
 
 ## What it is
@@ -243,7 +247,7 @@ Conditional Access needs Microsoft Entra ID P1 or P2. Rates for the Teams, Share
 <tr><td data-label="Control"><strong>How much of the directory guests can see</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets guestUserRoleId: User, Guest User or Restricted Guest User.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › External Identities › External collaboration settings › Guest user access <a href="https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/authorizationPolicy</code> <a href="https://learn.microsoft.com/graph/api/authorizationpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which domains can receive guest invitations (allow or block list)</strong><br><small>Tenant</small><br><small class="controls__note">Allow list or block list, not both; the allow-list option is Allow invitations only to the specified domains. The request body updates definition. Beta, not supported for production applications; global service only.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › External Identities › External collaboration settings › Collaboration restrictions › Deny invitations to the specified domains › Target domains <a href="https://learn.microsoft.com/entra/external-id/allow-deny-list" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/policies/b2bManagementPolicies/{b2bManagementPolicyId}</code> <a href="https://learn.microsoft.com/graph/api/b2bmanagementpolicy-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Inbound and outbound B2B access with other Microsoft Entra tenants (defaults)</strong><br><small>Tenant</small><br><small class="controls__note">At least Security Administrator. Organisation-specific settings are set under Organizational settings. The request body sets b2bCollaborationInbound and b2bCollaborationOutbound.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › External Identities › Cross-tenant access settings › Cross-tenant access settings › Default settings › Inbound access settings › Edit inbound defaults › B2B collaboration › External users and groups › Access status <a href="https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/crossTenantAccessPolicy/default</code> <a href="https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Inviting an individual guest</strong><br><small>Tenant</small><br><small class="controls__note">The same call can reset the redemption status of a guest who already redeemed. The request body names the guest through invitedUserEmailAddress.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Users › New user › Invite external user <a href="https://learn.microsoft.com/entra/external-id/b2b-tutorial-require-mfa" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/invitations</code> <a href="https://learn.microsoft.com/graph/api/invitation-post" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Inviting an individual guest</strong><br><small>Tenant</small><br><small class="controls__note">The same call can reset the redemption status of a guest who already redeemed. The request body names the guest through invitedUserEmailAddress.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Users › New user › Invite external user › Basics › Identity › Review + invite <a href="https://learn.microsoft.com/entra/external-id/b2b-tutorial-require-mfa" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/invitations</code> <a href="https://learn.microsoft.com/graph/api/invitation-post" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Conditional Access policy for guest or external users</strong><br><small>Tenant</small><br><small class="controls__note">Needs Microsoft Entra ID P1 or P2 and at least Conditional Access Administrator. The request body targets guests through conditions.users.includeGuestsOrExternalUsers.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Conditional Access › Policies › New policy › Assignments › Users or workload identities › Include › Select users and groups › Guest or external users <a href="https://learn.microsoft.com/entra/external-id/b2b-tutorial-require-mfa" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/identity/conditionalAccess/policies</code> <a href="https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether guests can use Teams, and which Teams features they get</strong><br><small>Tenant</small><br><small class="controls__note">Teams guest features such as Meet now in channels and Screen sharing are set on the same page.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › Guest access › Guest access <a href="https://learn.microsoft.com/microsoftteams/set-up-guests" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsClientConfiguration -AllowGuestUser $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -262,17 +266,10 @@ Conditional Access needs Microsoft Entra ID P1 or P2. Rates for the Teams, Share
 - Review Guest invite settings and Guest user access in External collaboration settings, and compare them with who should be inviting.
 - Check whether Collaboration restrictions hold an allow or block list, and which type.
 - Open the Default settings tab of Cross-tenant access settings and read the inbound defaults before changing them.
-- Confirm a Conditional Access policy targets Guest or external users, and check guest exclusions or cross-tenant device trust for device-compliance policies.
+- Confirm a Conditional Access policy targets Guest or external users, and check guest exclusions for device-compliance policies.
 - Check that Guest access in the Teams admin center matches your intent for Teams.
 
 ## Open questions
 
 - Is there a supported v1.0 Microsoft Graph call for the allow or block list? The allow or block page documents the portal, and the b2bManagementPolicy resource that describes domain restriction is a beta type.
 - What is the per-MAU rate for guests beyond the free tier, and for the ID Governance and GSA for Guests add-ons? The rates sit on the External ID pricing page that Learn links to.
-
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui / admin-path: An individual guest invitation starts at Microsoft Entra admin center > Entra ID > Users > New user > Invite external user. | Found: Browse to Entra ID > Users. Select New user and then Invite external user. Under Identity on the Basics tab, enter the email address of the external user. Select Review + invite to automatically send the invitation to the guest user. | Fix: The printed route is correct but stops on the invitation form. Extend controls[4].ui.path and the rendered route to 'Entra ID > Users > New user > Invite external user > Basics > Identity > Review + invite'. | Source: https://learn.microsoft.com/entra/external-id/b2b-tutorial-require-mfa
-- [contradicted, minor] What to check: Conditional Access / consistency: The checklist requests review of cross-tenant device trust, but no controls-table row documents device trust. | Found: check guest exclusions or cross-tenant device trust for device-compliance policies. The request body sets b2bCollaborationInbound and b2bCollaborationOutbound. | Fix: Replace the checklist bullet with 'Confirm a Conditional Access policy targets Guest or external users, and check guest exclusions for device-compliance policies.' No new control row is requested.
--->

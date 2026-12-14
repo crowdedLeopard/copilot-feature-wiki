@@ -93,14 +93,16 @@ changes:
     note: "Corrected: intelligent recap also accepts a Microsoft Copilot licence; discovery trial limits; AOBO partner role; feature configuration wording; self-service trial check; removed town hall licensing implication and two answered open questions."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 105 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 105
-  confirmed: 105
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0

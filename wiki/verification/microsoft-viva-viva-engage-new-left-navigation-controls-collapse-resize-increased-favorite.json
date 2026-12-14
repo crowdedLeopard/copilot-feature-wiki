@@ -3,7 +3,7 @@
   "roadmapId": 568763,
   "title": "Viva Engage: collapse and resize the left navigation, and favourite and reorder more communities",
   "status": "verified",
-  "date": "2026-11-26",
+  "date": "2026-12-14",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,18 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 58,
-    "confirmed": 58,
+    "claims": 54,
+    "confirmed": 54,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the user-initiated navigation controls and the revised rollout window, while preserving the disagreement between Microsoft's three favourites limits. The updated setup requirements still support its licensing wording; all five Learn pages flagged as unavailable were readable in this check.",
+  "summary": "The briefing accurately reports the planned navigation controls, user-initiated default and updated rollout window. It preserves the conflicting published favourites limits, states the product's licensing requirements correctly and makes no unsupported claim about an admin switch or separate charge.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap item belongs to Microsoft Viva.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing; Governance guidance; Open questions",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -47,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is August CY2026.",
+      "claim": "The roadmap target is August CY2026, not a confirmed completion date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"August CY2026\"",
@@ -58,21 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
+      "n": 3,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -80,54 +58,54 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The only cloud listed in the roadmap record is Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as a platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as a platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "Desktop is a listed platform.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "title; summary; What's changing; Risk assessment",
       "type": "record",
-      "claim": "Web is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap record does not list GCC, GCC High or DoD or state whether they receive this change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "Users can collapse the Engage left navigation pane.",
+      "claim": "Users can collapse the left navigation pane.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "users can collapse the left nav",
@@ -135,8 +113,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
+      "n": 9,
+      "where": "title; summary; What's changing; Risk assessment",
       "type": "record",
       "claim": "Users can resize the width of the left navigation pane.",
       "status": "supported",
@@ -146,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "title; What's changing; Risk assessment; Governance guidance; Open questions",
+      "n": 10,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The roadmap item says users can favourite up to 50 communities.",
+      "claim": "The roadmap says users can favourite up to 50 communities.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "favorite up to 50 communities",
@@ -157,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
+      "n": 11,
+      "where": "title; summary; What's changing; Risk assessment",
       "type": "record",
-      "claim": "Users can drag to reorder their favourited communities.",
+      "claim": "Users can drag to reorder their favourite communities.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "drag to reorder their favorited communities",
@@ -168,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap and notice say navigation destinations are unchanged.",
+      "claim": "The navigation changes do not alter which destinations appear.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "None of these changes alter which destinations appear in the navigation.",
@@ -179,10 +157,32 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "summary; What's changing; Scope; Cost and licensing; rationale: impact",
+      "n": 13,
+      "where": "summary; What's changing; Scope; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "These enhancements apply to Viva Engage on the web.",
+      "claim": "The controls apply to Viva Engage on the web.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "All Viva Engage users who access Viva Engage on the web, including Viva Engage experiences within Microsoft Teams and Microsoft Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The controls apply to the Engage app in Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "These enhancements are applicable to all surfaces that have the Engage left navigation menu - Web, and the Engage app in Teams and Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The controls apply to the Engage app in Microsoft Outlook.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These enhancements are applicable to all surfaces that have the Engage left navigation menu - Web, and the Engage app in Teams and Outlook.",
@@ -191,31 +191,9 @@
     },
     {
       "n": 16,
-      "where": "summary; What's changing; Scope; Cost and licensing; rationale: impact",
-      "type": "record",
-      "claim": "These enhancements apply to the Engage app in Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "These enhancements are applicable to all surfaces that have the Engage left navigation menu - Web, and the Engage app in Teams and Outlook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "summary; What's changing; Scope; Cost and licensing; rationale: impact",
-      "type": "record",
-      "claim": "These enhancements apply to the Engage app in Outlook.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "These enhancements are applicable to all surfaces that have the Engage left navigation menu - Web, and the Engage app in Teams and Outlook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The notice says navigation preferences persist across browsers and devices.",
+      "claim": "Navigation preferences, including collapsed state, width and favourites order, persist across browsers and devices.",
       "status": "supported",
       "source": "Message Center post MC1470424",
       "quote": "Preferences persist across browsers and devices.",
@@ -223,41 +201,30 @@
       "fix": null
     },
     {
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Keyboard support is included.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "Keyboard and screen reader support are included.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Screen reader support is included.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "Keyboard and screen reader support are included.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 19,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice says keyboard support is included.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "Keyboard and screen reader support are included.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice says screen reader support is included.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "Keyboard and screen reader support are included.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no page for these left navigation controls at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage left navigation collapse resize favorites; opened setup, eac-overview and configure-viva-engage. Results concerned other navigation, Teams chat communities or unrelated Engage Center; none documented these controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
+      "where": "summary; What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "record",
       "claim": "MC1470424 says users can favourite an unlimited number of communities.",
       "status": "supported",
@@ -267,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Why it matters",
+      "n": 20,
+      "where": "What's changing",
       "type": "record",
-      "claim": "MC1470424 says the previous favourites limit was 10.",
+      "claim": "MC1470424 describes the previous favourites limit as 10.",
       "status": "supported",
       "source": "Message Center post MC1470424",
       "quote": "Favorite an unlimited number of communities, increased from the previous limit of 10.",
@@ -278,10 +245,21 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment; Open questions",
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied update to MC1470424 is dated 24 November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "Updated November 24, 2026: We have updated the timeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "The Microsoft 365 limits page still lists the number of favourite communities as 10.",
+      "claim": "The Microsoft 365 limits page still lists 10 favourite communities, conflicting with the roadmap and notice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/limits-viva-engage",
       "quote": "| Number of favorites communities | 10 |",
@@ -289,21 +267,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; changes: 2026-11-24",
-      "type": "record",
-      "claim": "MC1470424 was last updated on 24 November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "Published 2026-09-10; last updated 2026-11-24; Microsoft's end date 2027-02-15",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 23,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Microsoft says rollout has started.",
+      "claim": "MC1470424 says rollout has started.",
       "status": "supported",
       "source": "Message Center post MC1470424",
       "quote": "General Availability (Worldwide): We have started rolling out",
@@ -311,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "What's changing; Why it matters; Scope; Governance guidance; Open questions",
       "type": "record",
-      "claim": "Microsoft expects rollout to complete by early January 2027.",
+      "claim": "MC1470424 expects rollout completion by early January 2027.",
       "status": "supported",
       "source": "Message Center post MC1470424",
       "quote": "expect to complete by early January 2027 (previously end of October 2026).",
@@ -322,21 +289,21 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; changes: 2026-11-24",
-      "type": "record",
-      "claim": "The previous expected rollout completion was the end of October 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "expect to complete by early January 2027 (previously end of October 2026).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice sets no act-by date.",
+      "claim": "The notice previously expected rollout completion at the end of October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "expect to complete by early January 2027 (previously end of October 2026).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1470424",
       "quote": "Act by: none",
@@ -344,153 +311,98 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "summary; Why it matters; Scope; Governance controls; rationale: risk",
+      "n": 27,
+      "where": "Scope",
       "type": "record",
-      "claim": "MC1470424 says no admin configuration or action is required.",
+      "claim": "The notice's end date is 15 February 2027.",
       "status": "supported",
       "source": "Message Center post MC1470424",
-      "quote": "No admin configuration is required. These capabilities are user initiated and no visible changes occur unless users choose to use them.",
+      "quote": "Microsoft's end date 2027-02-15",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Why it matters; Scope; Governance controls; rationale: risk",
+      "type": "record",
+      "claim": "No admin configuration is required.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "No admin configuration is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "summary; Why it matters",
+      "type": "record",
+      "claim": "Microsoft says no admin action is required.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "No admin action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: defaultState; Why it matters; Governance controls; rationale: impact",
+      "type": "default",
+      "claim": "The default is user-opt-in: these additive controls produce no visible change unless a user chooses to use them.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "These capabilities are user initiated and no visible changes occur unless users choose to use them.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "front matter: defaultState; Why it matters; Risk assessment; Governance controls",
-      "type": "default",
-      "claim": "The controls are user-opt-in, with each user choosing whether to use them.",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Community membership is unchanged.",
       "status": "supported",
       "source": "Message Center post MC1470424",
-      "quote": "These capabilities are user initiated and no visible changes occur unless users choose to use them.",
+      "quote": "No changes are being made to navigation destinations or community membership.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Why it matters; rationale: impact",
-      "type": "record",
-      "claim": "Microsoft says no visible changes occur unless users choose to use the controls.",
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Neither the roadmap nor MC1470424 describes new data access.",
       "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "no visible changes occur unless users choose to use them.",
+      "source": null,
+      "quote": "Searched: read the supplied roadmap description and full MC1470424 for new data access; neither describes it, and the notice explicitly leaves community membership unchanged.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The notice says community membership is unchanged.",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "MC1470424 lists no new permission, role or sign-in behaviour.",
       "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "No changes are being made to navigation destinations or community membership.",
+      "source": null,
+      "quote": "Searched: read full supplied MC1470424 for permissions, roles and sign-in changes; none are listed. The notice states no admin configuration is required.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "Neither the roadmap description nor MC1470424 describes new data access.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No agent or automated action is described for this change.",
       "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "No changes are being made to navigation destinations or community membership.",
+      "source": null,
+      "quote": "Searched: supplied roadmap description and full MC1470424 for agents or automated actions; both describe user-driven navigation changes, with no autonomous operation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The notice lists no new permission for this change.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "No admin configuration is required. These capabilities are user initiated and no visible changes occur unless users choose to use them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The notice lists no new role for this change.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "All Viva Engage users who access Viva Engage on the web, including Viva Engage experiences within Microsoft Teams and Microsoft Outlook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The notice lists no new sign-in behaviour for this change.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "Preferences persist across browsers and devices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "No agent or automated action is described for these user-initiated controls.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "These capabilities are user initiated and no visible changes occur unless users choose to use them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "MC1470424 recommends informing support and helpdesk teams about the updated navigation.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "Inform support and helpdesk teams about the updated navigation experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "MC1470424 recommends notifying community managers and power users with many communities about the favourites change.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "Notify community managers and power users who work with large numbers of communities that the favorites limit has been removed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance: After rollout",
-      "type": "record",
-      "claim": "MC1470424 recommends reviewing and updating training materials or documentation about the left navigation.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "Review and update internal training materials or documentation that reference the Viva Engage left navigation experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Governance guidance: At rollout",
-      "type": "record",
-      "claim": "MC1470424 suggests considering communication of the new capabilities to users.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "Consider communicating the new capabilities to users so they can take advantage of the improved navigation controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The service description says users in the same network may have varying experiences due to testing.",
+      "claim": "Users in the same Viva Engage network may have varying experiences due to testing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
       "quote": "Users within the same network may have varying experiences due to testing.",
@@ -498,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 36,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Customers cannot opt out of Viva Engage A/B testing.",
@@ -509,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 37,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The navigation option uses the included Viva Engage Core entitlement rather than a separately published feature licence.",
+      "claim": "The licensing model is included under the existing Viva Engage Core product entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
       "quote": "| Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365 |",
@@ -520,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 38,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Viva Engage Core or Yammer enterprise comes with Microsoft 365.",
@@ -531,32 +443,32 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "If Viva Engage licensing is enforced, each user needs a Microsoft 365 license.",
+      "claim": "Where Viva Engage licensing is enforced, each user needs a Microsoft 365 license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following: a Microsoft 365 license.",
+      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following: - a Microsoft 365 license. - a Viva Engage Core Service Plan.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "If Viva Engage licensing is enforced, each user needs a Viva Engage Core Service Plan.",
+      "claim": "Where Viva Engage licensing is enforced, each user needs a Viva Engage Core Service Plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
-      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following: a Microsoft 365 license. a Viva Engage Core Service Plan.",
+      "quote": "If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following: - a Microsoft 365 license. - a Viva Engage Core Service Plan.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 41,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "If Viva Engage licensing is not enforced, users can still access the Core experience.",
+      "claim": "Users can still access the Core experience if Viva Engage licensing is not enforced.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
       "quote": "If you don't enforce Viva Engage licensing, users can still access the Viva Engage Core experience.",
@@ -564,40 +476,29 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
       "claim": "Microsoft has not published a licence requirement specific to these navigation controls.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage collapse license pricing meter navigation; Viva Engage left navigation collapse resize favorites admin controls license. Opened setup and Viva Engage service description; general Core licensing is stated, but no navigation-specific licence was found.",
+      "quote": "Searched: Viva Engage navigation collapse resize favorites license pricing meter. Opened learn.microsoft.com/viva/engage/setup and the cited Viva Engage service description; neither names a navigation-specific licence, and search found none.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 43,
       "where": "Cost and licensing",
-      "type": "record",
-      "claim": "MC1470424 names no licence for these controls.",
+      "type": "absence",
+      "claim": "MC1470424 names no licence or charge for the controls.",
       "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "Who is affected - All Viva Engage users who access Viva Engage on the web, including Viva Engage experiences within Microsoft Teams and Microsoft Outlook.",
+      "source": null,
+      "quote": "Searched: read full supplied MC1470424 for licences, pricing and charges; none are named. Its affected audience is all Viva Engage users accessing the listed web experiences.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "MC1470424 names no charge for these controls.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "No admin action is required. Recommended actions: - Inform support and helpdesk teams about the updated navigation experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The Viva Engage service description refers readers to Microsoft 365 plan comparison pages for enabling subscriptions.",
@@ -608,66 +509,121 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The Viva Engage service description names nothing specific to these navigation controls.",
+      "claim": "The Viva Engage service description names no licensing specific to these controls.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage collapse license pricing meter navigation; read the entire cited Viva Engage service description, including Available plans and Feature availability. It names no collapse, resize or favourites-reordering entitlement.",
+      "quote": "Searched: read the cited Viva Engage service description in full for navigation controls, collapse, resize, favourites and licensing; it gives general plan comparison links but no licensing specific to these controls.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 46,
       "where": "Scope",
-      "type": "record",
-      "claim": "MC1470424 states no prerequisite for these controls.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "All Viva Engage users who access Viva Engage on the web, including Viva Engage experiences within Microsoft Teams and Microsoft Outlook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Scope; changes: 2026-11-24",
-      "type": "record",
-      "claim": "The notice gives an end date of 15 February 2027.",
-      "status": "supported",
-      "source": "Message Center post MC1470424",
-      "quote": "Microsoft's end date 2027-02-15",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[0].ui and api; Governance controls",
       "type": "absence",
-      "claim": "Microsoft Learn documents no tenant-wide admin switch or API for these left navigation controls.",
+      "claim": "MC1470424 states no prerequisite for this navigation update.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage navigation favorites tenant admin disable settings; Viva Engage navigation Graph preferences favorites beta PowerShell. Opened eac-overview, configure-viva-engage and engagement-api-overview; no navigation-preference switch or API found.",
+      "quote": "Searched: read full supplied MC1470424 for prerequisites and required configuration; none are specified, and the notice explicitly states no admin configuration is required.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 47,
+      "where": "Risk assessment; Cost and licensing; Governance guidance: Before rollout; rationale: cost",
+      "type": "record",
+      "claim": "MC1470424 recommends informing support and helpdesk teams.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "Inform support and helpdesk teams about the updated navigation experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "MC1470424 recommends notifying community managers and power users who work with many communities.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "Notify community managers and power users who work with large numbers of communities that the favorites limit has been removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment; Cost and licensing; Governance guidance: After rollout; rationale: cost",
+      "type": "record",
+      "claim": "MC1470424 recommends reviewing and updating internal training materials or documentation about the left navigation.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "Review and update internal training materials or documentation that reference the Viva Engage left navigation experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: At rollout",
+      "type": "record",
+      "claim": "MC1470424 suggests communicating the capabilities to users.",
+      "status": "supported",
+      "source": "Message Center post MC1470424",
+      "quote": "Consider communicating the new capabilities to users so they can take advantage of the improved navigation controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].ui and controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant-wide UI switch or API for these left navigation controls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage left navigation collapse resize reorder favorites tenant admin disable setting; Viva Engage left navigation favorites settings Microsoft Graph API PowerShell collapse resize. Opened tenant settings, admin overview and Graph Engage overview v1.0/beta; no switch/API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated page for these navigation controls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"collapse\" \"navigation\"; Viva Engage left navigation collapse resize reorder favorites tenant admin disable setting. Results covered other Engage features, tenant administration and unrelated SharePoint navigation; no page for these controls was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Open questions; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a meter for these navigation controls.",
+      "claim": "Microsoft has not published a meter specific to these navigation controls.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage collapse license pricing meter navigation. Opened setup and Viva Engage service description; read Microsoft Viva and Viva Engage Features service-description search excerpts. None published a navigation-controls meter.",
+      "quote": "Searched: Viva Engage navigation collapse resize favorites license pricing meter; \"Viva Engage\" \"navigation\" \"meter\". Read setup requirements, service description and supplied MC1470424; none names a meter for these controls, and search found none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not list GCC, GCC High or DoD and does not state that they are excluded.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T06:54:02.388Z",
+    "at": "2026-12-14T15:56:14.509Z",
     "summary": {
       "links": 7,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -687,28 +643,28 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/setup",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/limits-viva-engage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/eac-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [],
@@ -735,6 +691,12 @@
     },
     {
       "date": "2026-11-25",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

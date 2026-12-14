@@ -69,15 +69,17 @@ changes:
     note: "Corrected: the Release preferences path now notes it needs the unified release preferences experience (rolling out from mid-November 2026) and gives the Copilot settings route until then; added the SharePoint Framework customisations source."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -173,9 +175,9 @@ cost: Low. Lists is a SharePoint feature available in plans that include SharePo
 impact: High. The roadmap describes a redesign of the screen every SharePoint Lists user on the web works in; Microsoft has not stated whether it arrives on by default.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance guidance: Before rollout / admin-path: Before the unified experience arrives, release preferences are under Copilot > Settings > View all > Copilot Release Preferences: General Availability. | Found: go to Copilot > Settings. ... Under the View all tab, select Copilot Release Preferences: General Availability. ... Choose either Standard release or Deferred release. | Fix: In controls[1].note and its rendered table note, replace the fallback route with 'Copilot > Settings > View all > Copilot Release Preferences: General Availability > Deferred release', matching the complete route already given in Governance guidance. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
-- [supported, minor] Why it matters / behaviour: Lists underpin information-tracking and request processes. | Found: Issue tracker ... Asset manager ... Recruitment tracker ... Travel requests ... Work progress tracker | Fix: Add 'Control settings for Microsoft Lists' at https://learn.microsoft.com/sharepoint/control-lists to sources to support the background statement about trackers and request processes. | Source: https://learn.microsoft.com/sharepoint/control-lists
+- [supported, minor] Why it matters / behaviour: Lists support tracking and request-process scenarios. | Found: Issue tracker: 'C147E310-FFB3-0CDF-B9A3-F427EE0FF1CE' ... Travel requests: 'C51CF376-87CF-0E8F-97FF-546BC60FF1CE' ... Work progress tracker: 'B117A022-9F8B-002D-BDA8-FA266F0FF1CE' | Fix: Add 'Control settings for Microsoft Lists' at https://learn.microsoft.com/sharepoint/control-lists to sources for the background statement about tracking and request processes. | Source: https://learn.microsoft.com/sharepoint/control-lists
+- [supported, minor] controls[1].note; Governance guidance: Before rollout; Governance controls table / admin-path: Before the unified experience arrives, release preferences are under Copilot > Settings > View all > Copilot Release Preferences: General Availability. | Found: go to Copilot > Settings. ... Under the View all tab, select Copilot Release Preferences: General Availability. ... Choose either Standard release or Deferred release. | Fix: In controls[1].note and the rendered table note, replace the fallback route with 'Copilot > Settings > View all > Copilot Release Preferences: General Availability > Deferred release', matching the complete fallback route already printed in Governance guidance. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
 -->

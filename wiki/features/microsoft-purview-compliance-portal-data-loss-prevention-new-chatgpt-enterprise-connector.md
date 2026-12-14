@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "admin-opt-in"
 action: "review"
 licensing:
-  model: "consumption"
-  notes: "Microsoft Learn says managing ChatGPT Enterprise interactions in Purview requires pay-as-you-go billing, charged to a linked Azure subscription. A ChatGPT Enterprise plan is also a prerequisite. Learn gives no rate specific to this connector."
+  model: "mixed"
+  notes: "Microsoft Learn says managing ChatGPT Enterprise interactions in Purview requires pay-as-you-go billing on a linked Azure subscription, with a ChatGPT Enterprise plan as a prerequisite. Collection policies, which this connector requires, also require Purview E5 (or equivalent) per-seat licences. Learn gives no rate specific to this connector."
 audiences: ["compliance","security","finops"]
 tags: ["purview","collection-policies","dspm","third-party-apps","pay-as-you-go","ediscovery","data-lifecycle-management","communication-compliance","insider-risk-management","auditing"]
 sources:
@@ -82,7 +82,7 @@ controls:
       kind: "powershell"
       call: "New-FeatureConfiguration -Name \"<policy name>\" -FeatureScenario KnowYourData -Mode Enable -ScenarioConfig '<JSON>'"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration"
-    note: "Choose the Enterprise AI data source in the wizard. Cmdlet is in Public Preview; IsIngestionEnabled in -ScenarioConfig governs content capture. Enterprise AI is a pay-as-you-go data source."
+    note: "Choose the Enterprise AI data source in the wizard. Cmdlet is available only in Security & Compliance PowerShell, is in Public Preview and isn't available in all organisations. IsIngestionEnabled in -ScenarioConfig governs content capture."
   - governs: "Whether pay-as-you-go billing, required by the connector, is linked to an Azure subscription"
     scope: "tenant"
     ui:
@@ -93,7 +93,7 @@ controls:
     note: "Route for new customers; starts linking the tenant to an Azure subscription and resource group. Existing classic Azure Purview customers use Settings > Account overview > Review Consent. Global Administrator only."
 confidence: "high"
 created: "2026-11-25"
-updated: "2026-11-26"
+updated: "2026-12-14"
 roadmapModified: "2025-01-29T00:15:46"
 changes:
   - date: "2026-11-25"
@@ -106,19 +106,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Licensing corrected to mixed: collection policies also need Purview E5 (or equivalent) per-seat licences. Clarified the cmdlet's availability and removed the API-key scope checklist step."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 87
-  confirmed: 85
+  confirmed: 87
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "3fe1f8a80a2ed98e90dc1614d6ffcd87"
+  contradicted: 0
+  attempts: 0
+  hash: "ceae4d67345000767d8c4c4b55cb0741"
 ---
 
 ## What's changing
@@ -157,7 +161,7 @@ If nobody acts, nothing is collected: Learn states the connector scan must run b
 
 ## Cost and licensing
 
-**Licence.** Learn lists a ChatGPT Enterprise plan, an Azure subscription and an active Enterprise Microsoft Purview account as prerequisites ([Connect to and manage ChatGPT Enterprise AI interactions](https://learn.microsoft.com/purview/archive-chatgpt-interactions)).
+**Licence.** Learn lists a ChatGPT Enterprise plan, an Azure subscription and an active Enterprise Microsoft Purview account as prerequisites ([Connect to and manage ChatGPT Enterprise AI interactions](https://learn.microsoft.com/purview/archive-chatgpt-interactions)). Collection policies, which this connector requires, also require Purview E5 (or equivalent) per-seat licences; without them the collection policies feature is unavailable in the Purview portal ([Create and deploy a collection policy](https://learn.microsoft.com/purview/collection-policies-create-deploy-policy)).
 
 **Meters.** Learn says managing these interactions requires pay-as-you-go billing, and that any scans run are subject to the Purview billing model. The [billing models page](https://learn.microsoft.com/purview/purview-billing-models) lists these pay-as-you-go meters for non-Microsoft AI apps:
 - Audit: number of audit records processed.
@@ -185,7 +189,6 @@ Charges appear on a monthly Azure bill, and the Usage center in the Purview port
 ### Before rollout
 - Confirm the tenant has an active Enterprise Microsoft Purview account, given that new data governance accounts can no longer be created.
 - Enable pay-as-you-go billing with a Global Administrator account: new customers use Settings > Account details, while existing classic Azure Purview customers use Settings > Account overview > Review Consent. Agree a budget owner for the Azure charges.
-- Request only the read scope for the OpenAI API key from OpenAI support.
 - Decide whether the collection policy captures full prompt and response text or only sensitive information matches.
 
 ### At rollout
@@ -206,7 +209,7 @@ Charges appear on a monthly Azure bill, and the Usage center in the Purview port
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a ChatGPT Enterprise workspace is connected to Purview as a data source</strong><br><small>App</small><br><small class="controls__note">Preview. Needs Data Source Administrator and Data Reader classic permissions. Scans are then created from Sources &gt; workspace &gt; New scan. The general Data Map guide labels the classic route Data Map &gt; Sources &gt; Register.</small></td><td data-label="Admin UI"><strong>Microsoft Purview governance portal</strong><br>Data Map › Data source › Register data source › ChatGPT Enterprise <a href="https://learn.microsoft.com/purview/archive-chatgpt-interactions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users' enterprise AI prompts and responses are collected, and whether full text is captured</strong><br><small>Tenant</small><br><small class="controls__note">Choose the Enterprise AI data source in the wizard. Cmdlet is in Public Preview; IsIngestionEnabled in -ScenarioConfig governs content capture. Enterprise AI is a pay-as-you-go data source.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Classifiers › Collection policies › + Create policy <a href="https://learn.microsoft.com/purview/collection-policies-create-deploy-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-FeatureConfiguration -Name &quot;&lt;policy name&gt;&quot; -FeatureScenario KnowYourData -Mode Enable -ScenarioConfig '&lt;JSON&gt;'</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users' enterprise AI prompts and responses are collected, and whether full text is captured</strong><br><small>Tenant</small><br><small class="controls__note">Choose the Enterprise AI data source in the wizard. Cmdlet is available only in Security &amp; Compliance PowerShell, is in Public Preview and isn't available in all organisations. IsIngestionEnabled in -ScenarioConfig governs content capture.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Classifiers › Collection policies › + Create policy <a href="https://learn.microsoft.com/purview/collection-policies-create-deploy-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-FeatureConfiguration -Name &quot;&lt;policy name&gt;&quot; -FeatureScenario KnowYourData -Mode Enable -ScenarioConfig '&lt;JSON&gt;'</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether pay-as-you-go billing, required by the connector, is linked to an Azure subscription</strong><br><small>Tenant</small><br><small class="controls__note">Route for new customers; starts linking the tenant to an Azure subscription and resource group. Existing classic Azure Purview customers use Settings &gt; Account overview &gt; Review Consent. Global Administrator only.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Account details <a href="https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -230,12 +233,10 @@ cost: Variable. Microsoft requires pay-as-you-go billing on an Azure subscriptio
 impact: Low. Compliance and security administrators set it up and work with the data.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.model and licensing.notes; Cost and licensing / licensing: The licensing model is consumption, with pay-as-you-go and a ChatGPT Enterprise plan as the stated licensing requirements. | Found: Collection policies require Purview E5 (or equivalent) per-seat licenses. Without the required licenses, the collection policies feature isn't available in the Purview portal. Additionally, some collection policies capabilities require the pay-as-you-go billing model. | Fix: Set licensing.model to 'mixed'. Add to licensing.notes and the Licence paragraph: 'Collection policies, which this connector requires, also require Purview E5 (or equivalent) per-seat licences; without them the collection policies feature is unavailable in the Purview portal.' Cite https://learn.microsoft.com/purview/collection-policies-create-deploy-policy. Retain the documented ChatGPT Enterprise, Enterprise Purview account and pay-as-you-go prerequisites. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The collection-policy creation wizard is reached through Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy. | Found: Open the Data loss prevention solution and navigate to Classifiers > Collection policies. Select + Create policy. | Fix: Keep the documented route into the wizard. Append to controls[1].note: 'Configure user/group scope and content capture in the wizard; content capture requires Content contains classifiers set to All.' The path reaches the correct wizard but stops before the settings named by the row. The latter condition is documented at https://learn.microsoft.com/purview/collection-policies-policy-reference. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
-- [supported, minor] controls[1].note; Governance controls table / availability: New-FeatureConfiguration is in Public Preview. | Found: This cmdlet is available only in Security & Compliance PowerShell. This cmdlet is currently available in Public Preview, isn't available in all organizations, and is subject to change. | Fix: Replace 'Cmdlet is in Public Preview' in controls[1].note with 'Cmdlet is available only in Security & Compliance PowerShell, is in Public Preview, and is not available in all organizations.' | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to configure the OpenAI API key scope, but no controls row represents that scope control. | Found: Request only the read scope for the OpenAI API key from OpenAI support. | The three controls rows govern workspace connection, collection policy capture/scope, and Azure billing linkage. | Fix: Remove the checklist bullet 'Request only the read scope for the OpenAI API key from OpenAI support.' Keep the supported API-key scope explanation in Risk assessment and the prerequisite in Scope; do not add a controls row.
+- [supported, minor] Cost and licensing: Usage center / behaviour: The Usage center in the Purview portal shows pay-as-you-go usage. | Found: The **Usage center** in the Microsoft Purview portal helps you understand and manage your usage for both billing models. You can view your pay-as-you-go billing usage and your per-user licensing usage for Microsoft Purview capabilities. | Fix: Cite https://learn.microsoft.com/purview/purview-billing-usage for this sentence and add it to sources; that page marks Usage center as preview. | Source: https://learn.microsoft.com/purview/purview-billing-usage
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The collection-policy creation entry point is Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy. | Found: Open the **Data loss prevention** solution and navigate to **Classifiers** > **Collection policies**. 3. Select **+ Create policy**. | Fix: Keep the documented entry path, but extend the row's note beyond entering the wizard: 'Select the Enterprise AI data source and its user/group scope. To capture full prompts and responses, enable Content capture for AI interactions and set Content contains classifiers to All.' These settings are documented at https://learn.microsoft.com/purview/collection-policies-policy-reference, already cited. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
+- [supported, minor] controls[2].ui; Governance guidance; Governance controls table / admin-path: New customers start pay-as-you-go enablement in the Purview portal at Settings > Account details. | Found: This can also be done from **Settings** > **Account details**. 3. Select your active Azure subscription from the list. | Fix: Retain the new-customer path and extend its note with the documented remaining selections: 'From Settings > Account details, select the active Azure subscription and then the resource group to complete billing association.' See https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
 -->

@@ -4,8 +4,8 @@ title: "Microsoft Purview Information Barriers: who in your organisation is kept
 slug: "information-barriers"
 summary: "Information Barriers are Purview policies that stop defined segments of users from finding, chatting, calling and sharing with each other in Teams, SharePoint and OneDrive. Administrators use them to build ethical walls inside one tenant."
 created: "2026-12-02"
-updated: "2026-12-02"
-version: 2
+updated: "2026-12-14"
+version: 3
 tags: ["information-barriers","purview","teams","sharepoint","onedrive","exchange","powershell"]
 covers: []
 sources:
@@ -51,12 +51,12 @@ controls:
       kind: "powershell"
       call: "New-OrganizationSegment -Name <segment name> -UserGroupFilter <attribute filter>"
       docs: "https://learn.microsoft.com/purview/information-barriers-policies"
-    note: "Security & Compliance PowerShell. A segment can't be renamed after it is created."
+    note: "Security & Compliance PowerShell. Get started says a segment cannot be renamed after creation; Manage Information Barriers policies instead describes editing a segment name."
   - governs: "Which segments a segment is blocked from, or limited to, communicating with"
     scope: "group"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Information Barriers > Policies > Create policy > Communication and collaboration > Blocked > Choose segment"
+      path: "Information Barriers > Policies > Create policy > Assigned segment > Choose segment > segment > Add > Communication and collaboration > Blocked > Choose segment"
       docs: "https://learn.microsoft.com/purview/information-barriers-policies"
     api:
       kind: "powershell"
@@ -137,7 +137,7 @@ controls:
       docs: "https://learn.microsoft.com/purview/information-barriers-sharepoint"
     note: "Opt-in. Lets app-only apps past the barrier on IB sites."
 confidence: "high"
-dependents: 5
+dependents: 15
 changes:
   - date: "2026-12-02"
     note: "New concept page: how Information Barriers segments, policies and modes work, the licence statement, and the Purview, SharePoint and PowerShell controls."
@@ -147,18 +147,22 @@ changes:
     note: "Corrected: Planner honours IB only for basic plans in named apps; stopping a policy application does not undo applied policies. Policy wizard path extended, moderated meetings path noted, and a duplicate status check removed."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 130 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Corrected: search and Copilot visibility now says access is denied on opening content only where a user does not comply with the site's IB policy; segment rename note reflects both Learn pages; policy wizard path includes the assigned-segment step."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 128 statements confirmed"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
-  version: 2
+  status: "verified"
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 130
-  confirmed: 130
+  claims: 128
+  confirmed: 128
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "c9fcf8284bc39e6180f5460afca0bdbc"
+  hash: "f864fbaecd369af3e185482cc4dc6595"
 ---
 
 ## What it is
@@ -189,7 +193,7 @@ Legacy mode relies on Exchange Online address book policies (ABPs); SingleSegmen
 
 IB is how an organisation enforces an ethical wall inside one tenant: research kept apart from sales, one client team from another, one school from another. Segments are built from directory attributes, so the barrier is only as accurate as the Department or group data behind each segment; a user with a wrong or empty attribute lands in the wrong segment or in none.
 
-IB also bears on what search and Copilot surface, but not completely. Microsoft's SharePoint page says that on Implicit and Owner Moderated sites a user who had access before the policy was applied continues to see the site and its contents in search and Copilot results, and is denied only on opening the content. A tenant relying on IB to keep segments apart should review existing site permissions as well as the policies; see [Oversharing](/concepts/oversharing/).
+IB also bears on what search and Copilot surface, but not completely. Microsoft's SharePoint page says that on Implicit and Owner Moderated sites a user who had access before the policy was applied continues to see the site and its contents in search and Copilot results, and is denied access on opening the content if they do not comply with the site's IB policy. A tenant relying on IB to keep segments apart should review existing site permissions as well as the policies; see [Oversharing](/concepts/oversharing/).
 
 ## Cost and licensing
 
@@ -216,8 +220,8 @@ The service description names no meter for Information Barriers. The indirect co
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users belong to each segment</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell. A segment can't be renamed after it is created.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Barriers › Segments › New segment › User group filter › Add <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-OrganizationSegment -Name &lt;segment name&gt; -UserGroupFilter &lt;attribute filter&gt;</code> <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which segments a segment is blocked from, or limited to, communicating with</strong><br><small>Group</small><br><small class="controls__note">For an Allow policy, select Allowed instead of Blocked, or use -SegmentsAllowed. The Block or Allow type can't be changed after creation. One policy per segment, one direction per policy.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Barriers › Policies › Create policy › Communication and collaboration › Blocked › Choose segment <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-InformationBarrierPolicy -Name &lt;policy name&gt; -AssignedSegment &lt;segment name&gt; -SegmentsBlocked &lt;segment names&gt;</code> <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users belong to each segment</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell. Get started says a segment cannot be renamed after creation; Manage Information Barriers policies instead describes editing a segment name.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Barriers › Segments › New segment › User group filter › Add <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-OrganizationSegment -Name &lt;segment name&gt; -UserGroupFilter &lt;attribute filter&gt;</code> <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which segments a segment is blocked from, or limited to, communicating with</strong><br><small>Group</small><br><small class="controls__note">For an Allow policy, select Allowed instead of Blocked, or use -SegmentsAllowed. The Block or Allow type can't be changed after creation. One policy per segment, one direction per policy.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Barriers › Policies › Create policy › Assigned segment › Choose segment › segment › Add › Communication and collaboration › Blocked › Choose segment <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-InformationBarrierPolicy -Name &lt;policy name&gt; -AssignedSegment &lt;segment name&gt; -SegmentsBlocked &lt;segment names&gt;</code> <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether active policies are put into effect for users</strong><br><small>Tenant</small><br><small class="controls__note">Applies policies set to active. Starts after about 30 minutes; about 5,000 user accounts per hour. The moderated meetings guide instead gives Information Barriers &gt; Policies &gt; Policy applications &gt; Apply all policies.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Barriers › Policy application › Apply all policies <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Start-InformationBarrierPoliciesApplication</code> <a href="https://learn.microsoft.com/purview/information-barriers-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Teams scopes directory search, a prerequisite before the first IB policy</strong><br><small>Tenant</small><br><small class="controls__note">The reference describes the parameter as using the Exchange address book policy for each user's view of the address book. The change may take a few hours.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams settings › Search by name › Scope directory search using an Exchange address book policy <a href="https://learn.microsoft.com/microsoftteams/teams-scoped-directory-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsClientConfiguration -Identity Global -AllowScopedPeopleSearchandAccess $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Organisation IB mode: one segment or up to 10 segments per user</strong><br><small>Tenant</small><br><small class="controls__note">Only from SingleSegment mode with no segments or policies defined. Not supported in Legacy mode. Do not revert once IB is configured.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PolicyConfig -InformationBarrierMode MultiSegment</code> <a href="https://learn.microsoft.com/purview/information-barriers-multi-segment" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -250,11 +254,3 @@ The controls run in sequence: segments, then policies (kept inactive until ready
 - Is scoped directory search in Teams still required in SingleSegment and MultiSegment modes? The Get started page requires it before the first policy, while the Teams page says IB V1 is respected in people search without the setting.
 - When and how will Legacy-mode tenants move to the current version, and what happens to the ABPs IB created? Watch the IB roadmap entries and Message center.
 - Will the organisation mode and people picker restriction get a setting in the Microsoft Purview portal, or stay PowerShell only?
-
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: search and Copilot / behaviour: The IB denial for previously accessible Implicit and Owner Moderated content occurs when opening it rather than by hiding the search or Copilot result. | Found: However, when attempting to open the content, they're denied access if they don't comply with the site's IB policy. | Fix: Replace 'and is denied only on opening the content' with 'and is denied access on opening the content if they do not comply with the site's IB policy'. This preserves the supported warning about search visibility while making the access condition explicit. | Source: https://learn.microsoft.com/purview/information-barriers-sharepoint
-- [supported, minor] controls[0].note / behaviour: A segment cannot be renamed after it is created. | Found: You can't rename a segment after you create it. | Fix: Replace the rename sentence with: 'Get started says a segment cannot be renamed after creation; Manage Information Barriers policies instead describes editing a segment name.' The latter page, https://learn.microsoft.com/purview/information-barriers-edit-segments-policies, says: 'you might change the name of a segment or the filter that determines who is included in the segment'. Both pages are already cited. | Source: https://learn.microsoft.com/purview/information-barriers-policies
-- [supported, minor] controls[1].ui / admin-path: The policy wizard route is Information Barriers > Policies > Create policy > Communication and collaboration > Blocked > Choose segment. | Found: On Assigned segment, select Choose segment. ... On Communication and collaboration, select the policy type in the Communication and collaboration field. ... select Blocked for the first policy. ... Select Choose segment | Fix: Include the omitted assignment step: 'Information Barriers > Policies > Create policy > Assigned segment > Choose segment > segment > Add > Communication and collaboration > Blocked > Choose segment'. The existing printed steps are supported; selecting the assigned segment is an allowed minor omission under the path-checking standard. | Source: https://learn.microsoft.com/purview/information-barriers-policies
--->

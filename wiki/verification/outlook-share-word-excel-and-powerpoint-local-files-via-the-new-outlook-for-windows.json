@@ -3,7 +3,7 @@
   "roadmapId": 557675,
   "title": "Outlook: send local Word, Excel and PowerPoint files by email from the new Outlook for Windows",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 55,
-    "confirmed": 55,
+    "claims": 51,
+    "confirmed": 51,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing's rollout windows, default state and mailbox-access command are supported by Microsoft's notice and documentation. Its statement about unpublished prerequisites should explicitly refer to requirements specific to sharing local Office files, rather than the documented requirements of the new Outlook itself.",
+  "summary": "The rollout windows, default-on behaviour, product licensing and mailbox-access commands are supported. One prerequisite sentence should be narrowed to this sharing feature, because the general prerequisites for new Outlook are already documented.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Risk assessment; Scope; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans to let users email a copy of a locally stored Word, Excel or PowerPoint file through the new Outlook for Windows while the file is open.",
+      "claim": "Microsoft plans to let users email a copy of an open, locally stored Word, Excel or PowerPoint file through new Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When working in an open Word, Excel, or PowerPoint file, users will now be able to send a copy of the locally stored file by email through the new Outlook for Windows.",
@@ -37,20 +37,9 @@
     },
     {
       "n": 2,
-      "where": "front matter: roadmapId; sources",
-      "type": "record",
-      "claim": "The feature is Microsoft 365 Roadmap item 557675.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 557675",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap identifies Outlook as the product.",
+      "claim": "The roadmap product is Outlook.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Outlook\"]",
@@ -58,21 +47,21 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap gives a single target date of January CY2027.",
+      "claim": "The roadmap gives a single January CY2027 target rather than separate GCC dates.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -80,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -91,18 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: releasePhase; Scope",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -113,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC.",
@@ -124,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Desktop.",
@@ -135,10 +113,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-11-05T00:00:11.",
+      "claim": "The roadmap modification timestamp is 2026-11-05T00:00:11.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-11-05T00:00:11\"",
@@ -146,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment; rationale: impact",
       "type": "default",
-      "claim": "The feature is on by default and arrives without an administrator enabling it.",
+      "claim": "The sharing feature is on by default.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "This feature is ON by default.",
@@ -157,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "summary; What's changing; Why it matters; Governance guidance",
       "type": "record",
       "claim": "Microsoft says no admin action is required.",
@@ -168,10 +157,21 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing; Why it matters; controls[1].note; Governance controls; rationale: risk",
       "type": "record",
-      "claim": "Microsoft's notice says the feature changes no existing admin controls or policies.",
+      "claim": "The notice says the feature makes no change to existing admin controls or policies.",
+      "status": "supported",
+      "source": "Message Center post MC1245222",
+      "quote": "There is no change to existing admin controls or policies, and all existing Outlook/Exchange policies continue to apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "Existing Outlook and Exchange policies continue to apply to email sent through this feature.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "There is no change to existing admin controls or policies, and all existing Outlook/Exchange policies continue to apply.",
@@ -180,12 +180,12 @@
     },
     {
       "n": 15,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
-      "claim": "Existing Outlook and Exchange policies continue to apply to this feature's email.",
+      "where": "What's changing; Scope: Who; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "The notice identifies organisations adopting or transitioning to new Outlook and links the change to classic/new Outlook feature parity.",
       "status": "supported",
       "source": "Message Center post MC1245222",
-      "quote": "There is no change to existing admin controls or policies, and all existing Outlook/Exchange policies continue to apply.",
+      "quote": "This update streamlines the sharing experience and aligns with ongoing efforts to bring feature parity between classic Outlook for Windows and the new Outlook.",
       "severity": null,
       "fix": null
     },
@@ -193,7 +193,7 @@
       "n": 16,
       "where": "What's changing; Scope: Who",
       "type": "record",
-      "claim": "The notice identifies users working with locally stored Word, Excel or PowerPoint files as affected.",
+      "claim": "The notice's local-file scope excludes files stored in OneDrive.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "Users working with locally stored Word, Excel, or PowerPoint files (not stored in OneDrive).",
@@ -202,31 +202,9 @@
     },
     {
       "n": 17,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "The notice identifies organisations adopting or transitioning to the new Outlook for Windows as affected.",
-      "status": "supported",
-      "source": "Message Center post MC1245222",
-      "quote": "Organizations adopting or transitioning to the new Outlook for Windows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Scope: Who",
-      "type": "record",
-      "claim": "Files stored in OneDrive are outside the notice's description of this change.",
-      "status": "supported",
-      "source": "Message Center post MC1245222",
-      "quote": "Users working with locally stored Word, Excel, or PowerPoint files (not stored in OneDrive).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "record",
-      "claim": "Microsoft updated the notice's timeline on 4 November 2026.",
+      "claim": "The notice was updated on 4 November 2026 to change the timeline.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "Updated November 4, 2026: We have updated the timeline. Thank you for your patience.",
@@ -234,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "summary; What's changing; Scope; Governance guidance: At rollout",
-      "type": "date",
-      "claim": "The notice gives mid-January 2027 as the planned beginning of Worldwide General Availability rollout.",
+      "type": "record",
+      "claim": "Worldwide rollout is scheduled to begin in mid-January 2027.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "General Availability (Worldwide): We will begin rolling out in mid-January 2027 (previously early November 2026)",
@@ -245,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 19,
       "where": "What's changing; Scope; Governance guidance: At rollout",
-      "type": "date",
-      "claim": "The notice gives mid-February 2027 as the expected completion of Worldwide rollout.",
+      "type": "record",
+      "claim": "Worldwide rollout is expected to finish in mid-February 2027.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "expect to complete by mid-February 2027 (previously early December 2026).",
@@ -256,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
       "where": "What's changing; Scope; Governance guidance: At rollout",
-      "type": "date",
-      "claim": "The notice gives late February 2027 as the planned beginning of GCC General Availability rollout.",
+      "type": "record",
+      "claim": "GCC rollout is scheduled to begin in late February 2027.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "General Availability (GCC): We will begin rolling out in late February 2027 (previously mid-January)",
@@ -267,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "What's changing; Scope; Governance guidance: At rollout; Open questions",
-      "type": "date",
-      "claim": "The notice gives late March 2027 as the expected completion of GCC rollout.",
+      "type": "record",
+      "claim": "GCC rollout is expected to finish in late March 2027.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "expect to complete by late March 2027 (previously mid-February).",
@@ -278,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "What's changing",
-      "type": "date",
-      "claim": "The previous Worldwide rollout start in the notice was early November 2026.",
+      "type": "record",
+      "claim": "The previous Worldwide rollout start was early November 2026.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "mid-January 2027 (previously early November 2026)",
@@ -289,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "What's changing",
-      "type": "date",
-      "claim": "The previous Worldwide rollout completion in the notice was early December 2026.",
+      "type": "record",
+      "claim": "The previous Worldwide completion window was early December 2026.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "mid-February 2027 (previously early December 2026)",
@@ -300,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 24,
       "where": "What's changing",
-      "type": "date",
-      "claim": "The previous GCC rollout start is quoted in the notice as mid-January.",
+      "type": "record",
+      "claim": "The notice describes the previous GCC start as mid-January without repeating a year.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "late February 2027 (previously mid-January)",
@@ -311,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "What's changing",
-      "type": "date",
-      "claim": "The previous GCC rollout completion is quoted in the notice as mid-February.",
+      "type": "record",
+      "claim": "The notice describes the previous GCC completion window as mid-February without repeating a year.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "late March 2027 (previously mid-February)",
@@ -322,29 +300,7 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no feature documentation describing this planned local Office-file sharing change at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook send Word Excel PowerPoint local files feature documentation licensing. Opened overview-new-outlook-windows, manage-updates-new-outlook-windows, licensing-options, control-install and policy-management; no feature guidance found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Why it matters; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The notice relates the change to bringing feature parity between classic and new Outlook for Windows.",
-      "status": "supported",
-      "source": "Message Center post MC1245222",
-      "quote": "This update streamlines the sharing experience and aligns with ongoing efforts to bring feature parity between classic Outlook for Windows and the new Outlook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
+      "n": 26,
       "where": "Why it matters; Cost and licensing; Governance guidance: Before rollout; rationale: cost",
       "type": "record",
       "claim": "Microsoft suggests informing help desk staff about the update.",
@@ -355,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 27,
       "where": "Why it matters; Cost and licensing; Governance guidance: Before rollout; rationale: cost",
       "type": "record",
-      "claim": "Microsoft suggests updating internal documentation if it references classic Outlook workflows.",
+      "claim": "Microsoft suggests updating internal documentation that references classic Outlook workflows.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "Update your internal documentation if it references classic Outlook workflows.",
@@ -366,10 +322,21 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 28,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "The supplied notice describes no new data access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read all of supplied MC1245222 for new data-access permissions or expansion; it describes sending local files and continued existing policies, not new data access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The notice identifies no compliance considerations.",
+      "claim": "Microsoft's notice identifies no compliance considerations.",
       "status": "supported",
       "source": "Message Center post MC1245222",
       "quote": "No compliance considerations identified. Review as appropriate for your organization.",
@@ -377,76 +344,43 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "The notice describes no new data access beyond users sending copies of local files.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Read MC1245222 in full for data-access changes. It describes sending locally stored files as email attachments, says existing Outlook/Exchange policies continue to apply, and identifies no compliance considerations; it states no additional data-access mechanism.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 30,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The roadmap item and notice describe no identity or sign-in change.",
+      "claim": "Neither the supplied roadmap nor notice describes a change to identity or sign-in.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Read roadmap 557675 and supplied MC1245222 in full for identity and sign-in changes. Neither describes such a change; both describe user-initiated sharing of local Office files through new Outlook.",
+      "quote": "Searched: read the complete supplied roadmap description and MC1245222 for identity and sign-in changes; neither describes one.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 31,
       "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes users sending files they are working in, rather than autonomous action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When working in an open Word, Excel, or PowerPoint file, users will now be able to send a copy of the locally stored file by email through the new Outlook for Windows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1]; Risk assessment; Governance guidance; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No admin UI or automation switch specific to sending local Office files through new Outlook is documented.",
+      "claim": "No autonomous behaviour is described in the supplied feature description.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook local Office files sharing disable admin policy PowerShell; new Outlook local files sharing policy. Opened policy-management, control-install, mailbox-access guidance and Set-OwaMailboxPolicy reference. No setting for this sharing route was documented.",
+      "quote": "Searched: full roadmap description and MC1245222 for autonomous or automatic sending; the described action is users sending a copy of an open local file.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "n": 32,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "No licence, price or meter specific to this local Office-file sharing feature is published.",
+      "claim": "Microsoft Learn has no feature documentation describing this planned sharing capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook send local Word Excel PowerPoint files 557675 licensing prerequisites price meter. Read licensing-options, roadmap 557675 and MC1245222; no feature-specific licence, price or meter was stated.",
+      "quote": "Searched: new Outlook Windows send local Word Excel PowerPoint files 557675 sharing policy disable licensing prerequisites; \"new Outlook\" \"local\" \"Word\" \"send\". Read overview, deployment and policy-management; results otherwise discuss legacy MAPI issues.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The roadmap record and Message Center notice mention no licence, meter or price for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Read the supplied roadmap record and MC1245222 in full for licence, meter and price statements. Neither contains one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Prerequisites",
+      "n": 33,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "Using Outlook for Windows with a Microsoft 365 organisational email address requires a plan that includes desktop Microsoft 365 apps.",
+      "claim": "The included licensing model uses the existing new Outlook desktop-app entitlement, with no published feature-specific licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -454,21 +388,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.model",
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Prerequisites",
       "type": "licensing",
-      "claim": "The licensing model is included in the licence the new Outlook product already requires.",
+      "claim": "Using new Outlook with a Microsoft 365 organisational email address requires a plan that includes desktop Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 35,
       "where": "Risk assessment: Change & support; Cost and licensing",
       "type": "licensing",
-      "claim": "The licensing page says Microsoft 365 Frontline-licensed accounts cannot be added to new Outlook.",
+      "claim": "The licensing page says Microsoft 365 accounts with a Frontline licence cannot be added to new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No.",
@@ -476,21 +410,43 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Low is the supported cost rating because the identified work is help desk briefing and documentation updates, with feature-specific pricing unpublished.",
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to this local Office-file sharing feature is published.",
       "status": "supported",
-      "source": "Message Center post MC1245222",
-      "quote": "Inform help desk staff about this update to reduce support inquiries. Update your internal documentation if it references classic Outlook workflows.",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"local files\" license price prerequisites Set-OwaMailboxPolicy. Read licensing-options and deployment-new-outlook, plus the supplied roadmap and MC1245222; no feature-specific licence was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to this sharing feature is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook Windows send local Word Excel PowerPoint files 557675 sharing policy disable licensing prerequisites; \"new Outlook\" \"local files\" license price prerequisites Set-OwaMailboxPolicy. Read licensing-options, roadmap and MC1245222; no feature meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to this sharing feature is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"local files\" license price prerequisites Set-OwaMailboxPolicy. Read licensing-options, the roadmap and MC1245222; these give no feature-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Scope: Rollout",
       "type": "behaviour",
-      "claim": "Microsoft documents the general new Outlook feature sequence as Targeted Release for 30 days, then Standard Release (General Availability).",
+      "claim": "Microsoft documents new Outlook's general feature sequence as Targeted Release for 30 days followed by Standard Release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-updates-new-outlook-windows",
       "quote": "In new Outlook, new features become available first in Targeted Release for 30 days and then are rolled out to Standard Release (General Availability).",
@@ -498,87 +454,76 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 40,
       "where": "Scope: Rollout; Open questions",
       "type": "absence",
-      "claim": "MC1245222 gives General Availability windows but no feature-specific Targeted Release dates.",
+      "claim": "MC1245222 supplies General Availability windows but no feature-specific Targeted Release dates.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Read MC1245222 in full for Targeted Release dates. Its rollout section lists only General Availability (Worldwide) and General Availability (GCC). Read manage-updates-new-outlook-windows, which gives a general sequence rather than dates for this feature.",
+      "quote": "Searched: read the complete supplied MC1245222 rollout section for Targeted Release dates; its two dated entries are General Availability (Worldwide) and General Availability (GCC).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Scope: Prerequisites",
-      "type": "record",
-      "claim": "The planned sharing feature requires the new Outlook for Windows.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "users will now be able to send a copy of the locally stored file by email through the new Outlook for Windows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 41,
       "where": "Scope: Prerequisites; Open questions",
       "type": "absence",
       "claim": "Other prerequisites are not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook local files prerequisites. Read deployment-new-outlook and licensing-options: product requirements are published, but no additional prerequisite for this sharing feature was found.",
+      "quote": "Searched: \"new Outlook\" \"local files\" license price prerequisites Set-OwaMailboxPolicy. Read deployment-new-outlook and licensing-options; general app prerequisites are documented, but no additional prerequisite for this sharing feature was found.",
       "severity": "minor",
-      "fix": "Replace 'Other prerequisites are not yet published.' in Scope with 'Prerequisites specific to sending local Office files are not yet published.' The new Outlook's general deployment prerequisites are documented at https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/deployment-new-outlook."
+      "fix": "Replace 'Other prerequisites are not yet published.' with 'Prerequisites specific to sending local Office files are not yet published.' General new Outlook deployment prerequisites are documented at https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/deployment-new-outlook."
     },
     {
-      "n": 47,
+      "n": 42,
       "where": "controls[0].ui; Governance controls: first row",
       "type": "absence",
-      "claim": "No admin UI path is documented for the OneWinNativeOutlookEnabled mailbox-access setting.",
+      "claim": "No admin UI is documented for the OneWinNativeOutlookEnabled mailbox-access control.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneWinNativeOutlookEnabled admin center. Read enable-disable-employee-access-new-outlook, control-install and policy-management: this setting is documented through PowerShell, not an admin UI.",
+      "quote": "Searched: new Outlook OneWinNativeOutlookEnabled Exchange admin center user interface disable mailbox access. Read enable-disable-employee-access-new-outlook and control-install; OneWinNativeOutlookEnabled is PowerShell-only in these procedures.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 43,
       "where": "controls[0].api; Governance controls: first row",
       "type": "command",
-      "claim": "Set-CASMailbox -Identity <MailboxIdentity> -OneWinNativeOutlookEnabled $false disables new Outlook access to the specified mailbox through Exchange Online PowerShell.",
+      "claim": "Exchange Online PowerShell supports Set-CASMailbox -Identity <MailboxIdentity> -OneWinNativeOutlookEnabled $false to disable that mailbox's new Outlook access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "Set-CASMailbox -Identity <MailboxIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>\nThis example disables Outlook for Windows for the specified user.",
+      "quote": "Set-CASMailbox -Identity <MailboxIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 44,
       "where": "controls[0].governs; controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "The existing mailbox-access control prevents use of new Outlook for that account, and therefore prevents using this feature through that account rather than switching off only this feature.",
+      "claim": "This existing control blocks new Outlook access for the specified work or school mailbox, and consequently this feature for that account, rather than switching only the feature off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "their account is disabled in Outlook for Windows and they can no longer use Outlook for Windows with that account. The user can delete the account from Outlook for Windows and then use Outlook for Windows with another account.",
+      "quote": "their account is disabled in Outlook for Windows and they can no longer use Outlook for Windows with that account.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 45,
       "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false makes the same access decision at mailbox-policy level.",
+      "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false implements the same access decision through a mailbox policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "To enable or disable access to mailboxes in Outlook for Windows in Outlook on the web mailbox policies, use the following syntax:\nSet-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>",
+      "quote": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 46,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "The mailbox-policy setting affects all current and future mailboxes that have that policy applied.",
+      "claim": "The mailbox-policy setting affects all current and future mailboxes with that policy applied.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "The value you specify in the Outlook on the web mailbox policy affects all current and future mailboxes that have the policy applied to them.",
@@ -586,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 47,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Microsoft directs administrators to the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online for the permissions needed for this procedure.",
+      "claim": "Microsoft directs administrators to the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online for the required permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "To see what permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
@@ -597,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 48,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The OneWinNativeOutlookEnabled cmdlets do not affect the availability of the Try the new Outlook toggle in classic Outlook.",
+      "claim": "The access cmdlets do not affect availability of the Try the new Outlook toggle in classic Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "The OneWinNativeOutlookEnabled parameter on the Set-CASMailbox or Set-OwaMailboxPolicy cmdlets doesn't affect the availability of the Try the new Outlook toggle in classic Outlook.",
@@ -608,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 49,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Microsoft describes True or blank for the mailbox's OneWinNativeOutlookEnabled property as access enabled.",
+      "claim": "Microsoft describes True or blank on the mailbox's OneWinNativeOutlookEnabled property as access enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "The value True or blank for the OneWinNativeOutlookEnabled property means access is enabled.",
@@ -619,19 +564,30 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 50,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "OneWinNativeOutlookEnabled describes access permission, not actual usage.",
+      "claim": "OneWinNativeOutlookEnabled describes permission to access the mailbox, not actual app usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "The cmdlets determine whether users can open their work or school mailboxes in Outlook for Windows.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].ui and controls[1].api; Risk assessment; Governance guidance; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No dedicated UI setting or automation command is documented to disable only sending local Office files through new Outlook.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook Windows send local Word Excel PowerPoint files 557675 sharing policy disable licensing prerequisites; \"new Outlook\" \"local files\" license price prerequisites Set-OwaMailboxPolicy. Read policy-management, control-install and mailbox-access guidance; no dedicated switch found.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T20:14:57.463Z",
+    "at": "2026-12-14T15:56:16.022Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -701,6 +657,12 @@
     {
       "date": "2026-11-19",
       "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

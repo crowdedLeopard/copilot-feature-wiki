@@ -54,15 +54,17 @@ changes:
     note: "New briefing: custom follow-up flag descriptions planned for February CY2027, with no admin control documented."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 40 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 42 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 38
+  claims: 42
+  confirmed: 40
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -154,10 +156,10 @@ cost: Low. It sits inside Outlook, which users already need a licence for; the o
 impact: Low. Only users who flag messages and choose to add a description notice it; no source says existing flags or follow-up behaviour change.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / behaviour: TasksEnabled governs access to the Tasks folder, rather than custom flag descriptions. | Found: This parameter is functional only in on-premises Exchange. The TasksEnabled parameter specifies whether Tasks folder is available in Outlook Web App. | Fix: Replace the TasksEnabled clause with 'its -TasksEnabled parameter governs access to the Tasks folder in Outlook Web App and is functional only in on-premises Exchange, not a control for custom flag descriptions.' | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy
-- [unsupported, minor] rationale: risk / behaviour: The custom flag description feature moves no data. | Found: Searched: "new Outlook" "custom flag" descriptions data automatic actions; Outlook custom flag descriptions storage. Read roadmap, Supported accounts and returned release-note/reference excerpts; none states that this feature moves no data. | Fix: Replace 'it moves no data' with 'the roadmap describes no new data movement'.
-- [unsupported, minor] rationale: risk / behaviour: The custom flag description feature acts on nothing by itself. | Found: Searched: "new Outlook" "custom flag" descriptions data automatic actions. Read roadmap and returned Outlook actions and follow-up excerpts; none establishes the absence of automatic actions for this planned feature. | Fix: Replace 'acts on nothing by itself' with 'describes no automatic action'. With the preceding correction, the clause reads 'the roadmap describes no new data movement and describes no automatic action'.
+- [supported, minor] Governance controls: TasksEnabled / behaviour: TasksEnabled governs access to the Tasks folder rather than custom flag descriptions. | Found: This parameter is functional only in on-premises Exchange. The TasksEnabled parameter specifies whether Tasks folder is available in Outlook Web App. | Fix: Replace the TasksEnabled clause with 'its -TasksEnabled parameter governs access to the Tasks folder in Outlook Web App and is functional only in on-premises Exchange, not a control for custom flag descriptions.' | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy
+- [unsupported, minor] rationale: risk / behaviour: The custom flag description feature moves no data. | Found: Searched: "new Outlook" "custom flag" descriptions data automatic actions; Outlook "follow-up" "descriptions" storage delegates shared mailbox clear flags new Outlook. Read roadmap, supported accounts and release notes; no no-data-movement guarantee found. | Fix: Replace 'it moves no data' with 'the roadmap describes no new data movement'.
+- [unsupported, minor] rationale: risk / behaviour: The custom flag description feature acts on nothing by itself. | Found: Searched: "new Outlook" "custom flag" descriptions data automatic actions. Read roadmap and release notes; returned Outlook actions and flagging excerpts do not establish the absence of automatic actions for this planned feature. | Fix: Replace 'acts on nothing by itself' with 'describes no automatic action'. Together with the preceding fix, the clause becomes 'the roadmap describes no new data movement and describes no automatic action'.
 -->

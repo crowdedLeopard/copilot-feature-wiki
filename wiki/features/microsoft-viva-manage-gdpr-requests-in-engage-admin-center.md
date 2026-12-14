@@ -122,17 +122,19 @@ changes:
     note: "Corrected: Verified and Network admin rows now give the Microsoft Graph role assignment call; default state set to Not stated; cost rated low; REST caller role qualified; removed the export checklist step."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "verified"
+  date: "2026-12-14"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 91
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
   hash: "32a0578d7e9965cd3cf429e32d26f35d"
 ---
@@ -226,10 +228,4 @@ Removing a user and their messages cannot be reversed, and Erase this user canno
 risk: Low. The module does nothing until an Engage, Verified or Network admin selects a removal option, but removing a user and their messages cannot be reversed, and Erase this user cannot be undone after 14 days, so the exposure is who holds those roles.
 cost: Low. The known indirect cost is administrator time to update DSR runbooks and perform exports. Microsoft's roles page says Global and Engage administrators need no Viva Engage Core or premium licence to access the Engage admin center.
 impact: Low. The change is to an admin centre module used by Viva Engage administrators who handle data subject requests.
--->
-
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the governance checklist instructs the reader to operate is represented in the controls table. | Found: Delete files stored in SharePoint from Viva Engage itself ... Delete the user's Microsoft Entra account as a separate step ... [The table covers only Engage user deletion and three administrator-role assignments.] | Fix: The two At rollout checklist steps, deleting SharePoint-stored files from Viva Engage and deleting the Microsoft Entra account, have no corresponding controls-table row. This is a checklist/table coverage finding, not a request to add rows during correction.
 -->
