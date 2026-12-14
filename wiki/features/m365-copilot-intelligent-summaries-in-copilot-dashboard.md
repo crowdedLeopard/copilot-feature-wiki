@@ -59,7 +59,7 @@ controls:
     note: "Choose the Viva Insights web app as the feature. Turning it off disables the whole app, not only intelligent summaries. The dashboard settings page permits the AI Administrator; the feature access overview lists Global admin."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-25"
+updated: "2026-12-14"
 roadmapModified: "2026-08-26T22:50:58"
 changes:
   - date: "2026-11-23"
@@ -80,19 +80,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
-version: 3
+  - date: "2026-12-14"
+    note: "Reworded the individual user and group access note: it manages access to the Viva Insights web app, and Learn says the dashboard-only controls are gone. Rollout end updated to mid-February 2027 per MC1266912's 14 December update."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
-  version: 3
+  date: "2026-12-14"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "d3fe9de6eb753134e4b0ed2c01c56423"
+  hash: "1f26d1cf52ae8e1593afb1aa59d0b3bf"
 ---
 
 ## What's changing
@@ -101,7 +105,7 @@ Microsoft is adding intelligent summaries to the Microsoft Copilot Dashboard. Th
 
 Microsoft's notice says the summaries appear automatically, that no configuration change is required and that the feature is on by default for eligible tenants. It also says existing admin controls and permissions remain unchanged and that there is no user workflow impact.
 
-The roadmap record gives status Rolling out and a target of August CY2026, for Worldwide (Standard Multi-Tenant) on the web, at General Availability. MC1266912, updated on 20 October 2026, moves the timeline: rollout begins in November 2026 (previously mid-August) and is expected to finish by the end of November 2026 (previously late September). Where the two differ, the notice is the later statement. Microsoft Learn names intelligent summaries in its introductory eligibility note and feature-availability table, but has no section describing how they are produced; the behavioural description here comes from the roadmap and the notice.
+The roadmap record gives status Rolling out and a target of August CY2026, for Worldwide (Standard Multi-Tenant) on the web, at General Availability. MC1266912, updated on 14 December 2026, moves the timeline: rollout begins in November 2026 (previously mid-August) and is expected to complete by mid-February 2027 (previously end of November 2026). Where the two differ, the notice is the later statement. Microsoft Learn names intelligent summaries in its introductory eligibility note and feature-availability table, but has no section describing how they are produced; the behavioural description here comes from the roadmap and the notice.
 
 ## Why it matters
 
@@ -134,7 +138,7 @@ The page publishes no separate price or meter for intelligent summaries, and Mic
 
 Microsoft's notice says admins using the Microsoft 365 Copilot Dashboard in Microsoft Viva and Microsoft 365 are affected, and that the feature is on by default for eligible tenants. Learn describes eligibility by licence count: at least 50 Copilot licences or at least 50 Viva Insights licences.
 
-The roadmap record lists Worldwide (Standard Multi-Tenant) only, with the Web platform and General Availability. Microsoft's notice gives a Worldwide rollout from November 2026 to the end of November 2026. Learn says that user-level access to the dashboard is determined automatically from organisational data and can be modified by a Microsoft 365 admin.
+The roadmap record lists Worldwide (Standard Multi-Tenant) only, with the Web platform and General Availability. Microsoft's notice gives a Worldwide rollout from November 2026 to mid-February 2027. Learn says that user-level access to the dashboard is determined automatically from organisational data and can be modified by a Microsoft 365 admin.
 
 ## Governance guidance
 
@@ -165,7 +169,7 @@ The roadmap record lists Worldwide (Standard Multi-Tenant) only, with the Web pl
 
 Microsoft Learn documents the Viva Insights web app as on by default, and says an AI Administrator can turn it on or off at tenant, group or user level; Global Administrators can also manage all of these settings. Turning the control off disables the entire app, including the Microsoft Copilot Dashboard, Copilot Analytics reports and advanced analysis and admin tools, so it is not a way to turn off intelligent summaries alone. Policy changes take effect within 24 hours unless a feature says otherwise.
 
-Microsoft's notice refers to disabling intelligent summaries using available admin controls without naming one, and the feature table on Learn's feature access management page lists no entry named intelligent summaries at the time of writing (November 2026). Learn also describes a separate way to manage which individual users and groups can open the Copilot Dashboard, in the Microsoft 365 admin center under Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users or Groups, on the [manage settings page](https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard). It controls access to the dashboard, not the summaries themselves.
+Microsoft's notice refers to disabling intelligent summaries using available admin controls without naming one, and the feature table on Learn's feature access management page lists no entry named intelligent summaries at the time of writing (November 2026). Learn also describes a way to manage individual users and groups who can access the Viva Insights web app, in the Microsoft 365 admin center under Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users or Groups, on the [manage settings page](https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard). This route manages access to the Viva Insights web app, not intelligent summaries alone; Learn says the previous dashboard-only controls are no longer available.
 
 ## Open questions
 
@@ -180,8 +184,8 @@ cost: Low. Learn ties intelligent summaries to tenants with 50 or more Copilot o
 impact: Low. Microsoft's notice names admins who use the Copilot Dashboard as the people affected and says there is no user workflow impact.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: individual user/group access paragraph / admin-path: Learn documents Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users or Groups as a separate dashboard access route. | Found: Manage access to the Viva Insights web app for individual users and groups ... You can turn access to the Viva Insights web app on or off for individual users or groups using Microsoft Entra ID. | Fix: Keep the printed route, but replace its introduction with 'Learn also describes a way to manage individual users and groups who can access the Viva Insights web app'. Replace 'It controls access to the dashboard, not the summaries themselves' with 'This route manages access to the Viva Insights web app, not intelligent summaries alone; Learn says the previous dashboard-only controls are no longer available.' Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] Governance controls: individual user and group access path / admin-path: Individual access is managed through Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users or Groups. | Found: Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... At the top, select Users. ... At the bottom, select Add. ... Select Remove selected users or Remove selected groups. | Fix: Keep the route and append: 'To grant access, select the users or groups and choose Add. To revoke access, select existing users or groups and choose Remove selected users or Remove selected groups.' This completes the route that currently stops at the list of access entries. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

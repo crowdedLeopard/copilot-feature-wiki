@@ -103,18 +103,20 @@ changes:
     note: "Corrected the Graph permissions note: ProvisioningLog.Read.All (or AuditLog.Read.All) for delegated and application access, plus a supported role for delegated access; removed an access review step with no control row."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 81
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "0171f0adb4ce2de1ecb1d16277835814"
 ---
 
@@ -215,8 +217,10 @@ cost: Medium. Account discovery requires the Microsoft Entra ID Governance add-o
 impact: Low. Application and identity administrators see the report; end users notice only if their unmanaged app accounts are later removed or brought under assignment.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Change & support; Scope: Not supported / availability: Snowflake does not support account discovery. | Found: In the selected Snowflake enterprise application, open Provisioning > Discover identities. 5. On the discovery page, select Discover identities to start the process. | Fix: Remove Snowflake from the unsupported-connector lists in Risk assessment and Scope. Microsoft's current instructions at https://learn.microsoft.com/entra/id-governance/entitlement-management-snowflake-configure document running discovery for Snowflake; the account-discovery page no longer lists it as unsupported. | Source: https://learn.microsoft.com/entra/id-governance/entitlement-management-snowflake-configure
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The matching setting is reached through Entra ID > Enterprise apps > app > Provisioning > Manage > Attribute Mapping > mapping > Match objects using this attribute. | Found: Under Manage, select Attribute Mapping. ... To edit an existing mapping, select the pencil icon to the right of the mapping row. The Edit Attribute screen opens ... Match objects using this attribute | Fix: Set controls[2].ui.path and its rendered table path to 'Entra ID > Enterprise apps > app > Provisioning > Manage > Attribute Mapping > mapping > Edit Attribute > Match objects using this attribute', adding the screen heading documented at https://learn.microsoft.com/entra/identity/app-provisioning/customize-application-attributes. | Source: https://learn.microsoft.com/entra/identity/app-provisioning/customize-application-attributes
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The matching setting is at Entra ID > Enterprise apps > app > Provisioning > Manage > Attribute Mapping > mapping > Match objects using this attribute. | Found: To edit an existing mapping, select the pencil icon to the right of the mapping row. The Edit Attribute screen opens, where you can modify the user attributes that flow between Microsoft Entra ID and the target application. | Fix: Set controls[2].ui.path and the corresponding rendered path to 'Entra ID > Enterprise apps > app > Provisioning > Manage > Attribute Mapping > mapping > Edit Attribute > Match objects using this attribute', including the screen heading documented at https://learn.microsoft.com/entra/identity/app-provisioning/customize-application-attributes. | Source: https://learn.microsoft.com/entra/identity/app-provisioning/customize-application-attributes
 -->

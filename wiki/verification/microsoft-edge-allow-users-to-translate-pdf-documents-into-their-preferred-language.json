@@ -3,7 +3,7 @@
   "roadmapId": 577180,
   "title": "Microsoft Edge: translate whole PDF documents in the built-in PDF viewer",
   "status": "verified-with-gaps",
-  "date": "2026-11-27",
+  "date": "2026-12-14",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 53,
-    "confirmed": 52,
+    "claims": 49,
+    "confirmed": 48,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 2
   },
-  "summary": "The roadmap details and the documented TranslateEnabled controls are supported. The statement that the original PDF stays in its tab is not documented, and the mobile policy versions need a qualification because two Microsoft references disagree.",
+  "summary": "The briefing passes: its roadmap facts and documented translation controls are supported. Microsoft has not confirmed that the original PDF stays open after translation, and the mobile policy documentation gives different minimum versions from the cited policy page.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans whole-PDF translation within Edge's native PDF viewer.",
+      "claim": "Microsoft plans whole-PDF translation directly within Edge's native PDF viewer.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to translate full PDF documents directly within the native PDF viewer in Microsoft Edge.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The planned translation lets users access the PDF in their preferred language.",
+      "claim": "The planned PDF translation lets users access content in their preferred language.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The translated document opens in a new tab, making it easier to access content in their preferred language.",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "summary; What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The translated document is planned to open in a new tab.",
+      "claim": "The translated PDF opens in a new tab.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The translated document opens in a new tab",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; controls[0].governs; Governance controls; rationale: risk",
+      "where": "summary; What's changing; controls[0].governs; Governance controls",
       "type": "record",
-      "claim": "The roadmap names TranslateEnabled as the administrator control over PDF translation availability.",
+      "claim": "The roadmap names TranslateEnabled as the administrative control for whole-PDF translation availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can control availability to this feature using the TranslateEnabled policy.",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: targetDate; summary; What's changing; changes",
       "type": "record",
-      "claim": "The roadmap targets January CY2027 rather than committing to that release date.",
+      "claim": "The roadmap target is January CY2027, presented as a target rather than a commitment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -114,12 +114,12 @@
     },
     {
       "n": 9,
-      "where": "front matter: products and clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Microsoft Edge in Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Edge\"], \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
@@ -127,7 +127,7 @@
       "n": 10,
       "where": "Scope",
       "type": "record",
-      "claim": "The roadmap record does not list a US Government cloud.",
+      "claim": "No US Government cloud is listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap specifies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -147,28 +147,17 @@
     },
     {
       "n": 12,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-27T23:05:02.",
+      "where": "What's changing; Scope",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the planned whole-document PDF translation feature.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-27T23:05:02\"",
+      "source": null,
+      "quote": "Searched: Microsoft Edge full PDF document translation license pricing default TranslateEnabled protected PDF file size processing. Read PDF reader in Microsoft Edge and TranslateEnabled; they describe the reader and selected-text translation, not whole-PDF translation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Scope",
-      "type": "absence",
-      "claim": "Learn does not yet describe the planned whole-document PDF translation feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge full PDF document translation default enabled TranslateEnabled release version channel prerequisites; opened TranslateEnabled and PDF reader; results describe selected-text PDF translation, not whole-PDF translation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Learn documents translating selected PDF text through the PDF toolbar under TranslateEnabled.",
@@ -179,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn documents translating selected PDF text through the right-click context menu.",
+      "claim": "Learn also documents translating selected PDF text through the right-click context menu.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
       "quote": "Users can also translate selected text on a webpage via the right-click context menu, or on a PDF via the PDF toolbar and the right-click context menu.",
@@ -190,21 +179,76 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "front matter: defaultState; What's changing; Why it matters; Open questions; rationale: impact",
       "type": "absence",
-      "claim": "The arrival default of the new whole-PDF capability is not stated.",
+      "claim": "The arrival default for the new whole-PDF feature is not stated, distinct from the existing translation policy's default.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge full PDF document translation default enabled TranslateEnabled release version channel prerequisites; read roadmap, TranslateEnabled and translation troubleshooting. The policy default is stated, but the new whole-PDF capability's arrival default is not.",
+      "quote": "Searched: Microsoft Edge full PDF document translation license pricing default TranslateEnabled protected PDF file size processing. Read roadmap, TranslateEnabled and translation troubleshooting: existing translation is enabled when unconfigured, but whole-PDF arrival behaviour is not stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap record names no licence for this feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to translate full PDF documents directly within the native PDF viewer in Microsoft Edge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The PDF reader and TranslateEnabled Learn pages name no licence specifically for whole-PDF translation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF translation licensing price subscription meter requirements. Read PDF reader in Microsoft Edge and TranslateEnabled. The reader names a MIP licence for protected files, not a licence for PDF translation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.model; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "A licensing model for Edge whole-PDF translation has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF translation licensing price subscription meter requirements; Microsoft Edge for Business license free download PDF translation. Read PDF reader, TranslateEnabled and returned Install Microsoft Edge text; no entitlement for this feature was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter for Edge whole-PDF translation is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF translation licensing price subscription meter requirements. Read PDF reader and TranslateEnabled and returned document-processing pricing text; its document-translation meter was not identified as covering Edge's feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No price specifically for Edge whole-PDF translation is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF translation licensing price subscription meter requirements. Read PDF reader and TranslateEnabled; returned document-processing pricing text concerns a separate service, not a published Edge PDF translation price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "For webpage translation, Edge sends the webpage text to Microsoft Translator.",
+      "claim": "For webpage translation Edge sends the page text to Microsoft Translator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/legal/microsoft-edge/privacy",
       "quote": "If you do decide to translate a webpage, Microsoft Edge sends the following data to Microsoft Translator, over a secure HTTPS connection:\n- The text of the webpage that you want to translate.",
@@ -212,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 22,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The webpage translation data sent includes the source and destination languages.",
+      "claim": "Webpage translation also sends the source and target languages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/legal/microsoft-edge/privacy",
       "quote": "The to and from language.",
@@ -223,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 23,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The webpage translation data sent includes a service token.",
+      "claim": "Webpage translation also sends a service token.",
       "status": "supported",
       "source": "https://learn.microsoft.com/legal/microsoft-edge/privacy",
       "quote": "A service token, which doesn't contain any user identifiable information.",
@@ -234,19 +278,19 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 24,
       "where": "Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not documented how whole-PDF translation processes or transmits PDF content.",
+      "claim": "Microsoft has not documented how whole-PDF content is processed or whether the webpage translation data-flow description applies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge PDF translation privacy Microsoft Translator protected encrypted MIP IRM documents; opened Edge privacy, PDF reader and TranslateEnabled. Privacy's Translate section describes webpages, not whole-PDF processing.",
+      "quote": "Searched: Microsoft Edge translate entire PDF document translation processing protected encrypted default file size limit. Read privacy Translate section, PDF reader and TranslateEnabled; the data-flow passage covers webpages, not whole PDFs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Edge's PDF reader supports opening Microsoft Purview Information Protection protected PDFs.",
       "status": "supported",
@@ -256,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 26,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Edge's PDF reader supports opening IRM-protected PDF files.",
@@ -267,19 +311,30 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Risk assessment: Data exposure; Open questions",
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; Open questions",
       "type": "absence",
       "claim": "Whether whole-PDF translation is offered for protected PDFs is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge PDF translation privacy Microsoft Translator protected encrypted MIP IRM documents; opened PDF reader, TranslateEnabled and Edge privacy. None states whole-PDF translation availability for protected PDFs.",
+      "quote": "Searched: Microsoft Edge translate entire PDF document translation processing protected encrypted default file size limit. Read PDF reader and TranslateEnabled; search results on encrypted-file translation concerned OneDrive, SharePoint or Azure, not this Edge feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[0].scope and note; Governance controls",
+      "n": 28,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "TranslateEnabled does not apply to a profile signed in with a Microsoft account, including such profiles on managed devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].scope; controls[0].note; Governance controls",
       "type": "applicability",
       "claim": "TranslateEnabled is a per-profile policy.",
       "status": "supported",
@@ -289,43 +344,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "TranslateEnabled does not apply to a profile signed in with a Microsoft account, including such personal profiles on managed devices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
-      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Why it matters; Governance guidance: At rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling TranslateEnabled disables all built-in translate features rather than just PDF translation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
-      "quote": "You can disable this policy to disable all built-in translate features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters; Governance controls",
-      "type": "availability",
-      "claim": "TranslateEnabled is an existing control that administrators can configure before this planned feature arrives.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
-      "quote": "Windows: ≥ 77\nmacOS: ≥ 77\nGP unique name: TranslateEnabled\nGP name: Enable Translate",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
+      "n": 30,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes a translation action users can initiate.",
+      "claim": "The roadmap describes a user translation action, not an autonomous document action.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to translate full PDF documents directly within the native PDF viewer in Microsoft Edge.",
@@ -333,32 +355,21 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The supplied description does not describe a change to autonomous Edge actions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge full PDF document translation default enabled TranslateEnabled release version channel prerequisites; read roadmap, TranslateEnabled and PDF reader. No autonomous whole-PDF translation action is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The documented webpage translation service requires network reachability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/edge-translate-not-working",
-      "quote": "Microsoft Edge shows the automatic translate panel only when all of the following conditions are true:\n... Edge can reach the Microsoft translation service.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The webpage translation troubleshooting reference says policy or network blocking can disable translation.",
+      "claim": "The documented Edge webpage translation feature requires connectivity to the Microsoft translation service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/edge-translate-not-working",
+      "quote": "Microsoft Edge shows the automatic translate panel only when all of the following conditions are true: ... Edge can reach the Microsoft translation service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The translation troubleshooting page says managed policy or a blocked network path can disable translation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/edge-translate-not-working",
       "quote": "A third-party extension, a managed policy, or a blocked network path can disable translation for every site.",
@@ -366,54 +377,21 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "The entitlement or licence for planned whole-PDF translation is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF translate full document licensing price quota file size limits; Microsoft Edge browser licensing requirements free PDF translation; opened PDF reader, TranslateEnabled, Edge enterprise FAQ and Edge for Business. No whole-PDF translation licence is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 33,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is published for this Edge PDF translation feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF translate full document licensing price quota file size limits; opened PDF reader and TranslateEnabled; reviewed document-processing and Azure Translator pricing excerpts, which do not identify this Edge feature as metered.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "A price for this Edge whole-PDF translation feature is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF translate full document licensing price quota file size limits; read PDF reader, TranslateEnabled, Edge enterprise FAQ and Edge for Business. Pricing results concern other document translation products, not this Edge capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
       "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
       "claim": "The mandatory Group Policy route is Administrative Templates > Microsoft Edge > Enable Translate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
-      "quote": "GP name: Enable Translate\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "quote": "Group Policy (ADMX) info\nGP unique name: TranslateEnabled\nGP name: Enable Translate\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 34,
       "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "The control is represented by registry path SOFTWARE\\Policies\\Microsoft\\Edge, REG_DWORD value TranslateEnabled, or macOS preference key TranslateEnabled.",
+      "claim": "The policy reference documents SOFTWARE\\Policies\\Microsoft\\Edge with TranslateEnabled as REG_DWORD and the macOS preference key TranslateEnabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
       "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: TranslateEnabled\nValue type: REG_DWORD\nMac information and settings\nPreference Key name: TranslateEnabled",
@@ -421,7 +399,51 @@
       "fix": null
     },
     {
+      "n": 35,
+      "where": "controls[0].note; Why it matters; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling TranslateEnabled disables all built-in translate features rather than only PDF translation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
+      "quote": "You can disable this policy to disable all built-in translate features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "TranslateEnabled can be configured as a mandatory policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
+      "quote": "Can be mandatory: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 37,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "TranslateEnabled can be configured as a recommended policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
+      "quote": "Can be recommended: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Users can override recommended TranslateEnabled values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
+      "quote": "GP path (Recommended): Administrative Templates/Microsoft Edge - Default Settings (users can override)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Scope",
       "type": "availability",
       "claim": "The TranslateEnabled reference lists Windows support from version 77.",
@@ -432,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 40,
       "where": "Scope",
       "type": "availability",
       "claim": "The TranslateEnabled reference lists macOS support from version 77.",
@@ -443,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 41,
       "where": "Scope",
       "type": "availability",
       "claim": "The TranslateEnabled reference lists Android support from version 30.",
@@ -454,7 +476,7 @@
       "fix": "Remove the Android version clause, or add: 'The separate mobile policy reference instead lists TranslateEnabled support on Android since version 109 (https://learn.microsoft.com/deployedge/microsoft-edge-mobile-policies#additional-policies).'"
     },
     {
-      "n": 40,
+      "n": 42,
       "where": "Scope",
       "type": "availability",
       "claim": "The TranslateEnabled reference lists iOS support from version 84.",
@@ -465,32 +487,10 @@
       "fix": "Remove the iOS version clause, or add: 'The separate mobile policy reference instead lists TranslateEnabled support on iOS and iPadOS since version 109 (https://learn.microsoft.com/deployedge/microsoft-edge-mobile-policies#additional-policies).'"
     },
     {
-      "n": 41,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "An Edge version carrying whole-PDF translation is not specified.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge full PDF document translation default enabled TranslateEnabled release version channel prerequisites; read roadmap, TranslateEnabled, PDF reader and returned release-note excerpts. No whole-PDF translation version is specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "The release channel for whole-PDF translation is not specified.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge full PDF document translation default enabled TranslateEnabled release version channel prerequisites; read roadmap, TranslateEnabled, PDF reader and returned release-note excerpts. No release channel is named for whole-PDF translation.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 43,
       "where": "Scope",
       "type": "availability",
-      "claim": "The built-in Edge PDF reader works on Windows desktop.",
+      "claim": "The built-in Edge PDF reader is documented for Windows and macOS desktop platforms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
       "quote": "The Microsoft Edge PDF reader is a secure and reliable application that works across the Windows and macOS desktop platforms.",
@@ -499,12 +499,12 @@
     },
     {
       "n": 44,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "The built-in Edge PDF reader works on macOS desktop.",
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "The Edge version and release channel carrying whole-PDF translation are not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "The Microsoft Edge PDF reader is a secure and reliable application that works across the Windows and macOS desktop platforms.",
+      "source": null,
+      "quote": "Searched: Microsoft Edge full PDF document translation license pricing default TranslateEnabled protected PDF file size processing. Read roadmap, PDF reader and TranslateEnabled: none specifies a version or channel for whole-PDF translation.",
       "severity": null,
       "fix": null
     },
@@ -512,40 +512,29 @@
       "n": 45,
       "where": "Scope",
       "type": "absence",
-      "claim": "Rollout mechanics specific to whole-PDF translation are not published.",
+      "claim": "Detailed rollout mechanics and prerequisites for whole-PDF translation are not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge full PDF document translation default enabled TranslateEnabled release version channel prerequisites; read roadmap, PDF reader, TranslateEnabled and returned release-note excerpts. No whole-PDF translation rollout mechanism is described.",
+      "quote": "Searched: Microsoft Edge PDF translation licensing price subscription meter requirements; Microsoft Edge translate entire PDF document translation processing protected encrypted default file size limit. Read roadmap, PDF reader and TranslateEnabled; no feature-specific prerequisites or rollout steps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Prerequisites specific to whole-PDF translation are not published.",
+      "where": "Governance guidance: Before rollout; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Administrators can inspect TranslateEnabled on edge://policy.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge full PDF document translation default enabled TranslateEnabled release version channel prerequisites; read PDF reader prerequisites, TranslateEnabled and roadmap. None states prerequisites for whole-PDF translation.",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/edge-translate-not-working",
+      "quote": "Go to edge://policy, and check the TranslateEnabled policy",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Governance guidance: Before rollout and After rollout",
-      "type": "admin-path",
-      "claim": "Administrators can inspect TranslateEnabled on edge://policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/edge-translate-not-working",
-      "quote": "Go to edge://policy, and check the TranslateEnabled policy:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
       "where": "Governance guidance: Before rollout",
       "type": "default",
-      "claim": "The troubleshooting reference says an unlisted TranslateEnabled policy is unconfigured and translate features are enabled by default.",
+      "claim": "The troubleshooting page says existing translate features are enabled by default if TranslateEnabled is not listed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/edge-translate-not-working",
       "quote": "If the policy isn't listed, it isn't configured, and the translate features are enabled by default.",
@@ -553,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 48,
       "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "The edge://policy page offers a Reload policies action.",
+      "claim": "The edge://policy page provides a Reload policies action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/edge-translate-not-working",
       "quote": "Select Reload policies on the edge://policy page, and then restart Microsoft Edge so that any policy change takes effect.",
@@ -564,52 +553,19 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 49,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "The roadmap describes the original document staying in its own tab after translation.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Microsoft Edge PDF translation original document stays open new tab; read roadmap record, PDF reader and TranslateEnabled. The roadmap states that the translated document opens in a new tab, not what happens to the original document.",
+      "quote": "Searched: Microsoft Edge whole PDF translation original document stays open new tab. Read roadmap, PDF reader and TranslateEnabled; the roadmap states that the translated document opens in a new tab, not what happens to the original document.",
       "severity": "major",
       "fix": "Replace the bullet with: 'Brief users that the translated PDF opens in a new tab, as the roadmap item describes.'"
-    },
-    {
-      "n": 51,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "TranslateEnabled supports mandatory configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
-      "quote": "Can be mandatory: Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "TranslateEnabled supports recommended configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
-      "quote": "Can be recommended: Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Users can override recommended TranslateEnabled values.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled",
-      "quote": "GP path (Recommended): Administrative Templates/Microsoft Edge - Default Settings (users can override)",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-27T10:11:13.390Z",
+    "at": "2026-12-14T19:48:42.504Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -675,6 +631,12 @@
   "history": [
     {
       "date": "2026-11-20",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-27",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

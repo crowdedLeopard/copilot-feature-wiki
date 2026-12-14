@@ -141,15 +141,17 @@ changes:
     note: "Corrected the inbound admin paths (Inherited from default step), added the Graph PowerShell cmdlet for role-enabled group sync, narrowed the External ID billing note and removed checklist steps with no control row."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 82
+  confirmed: 81
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -253,10 +255,10 @@ cost: Medium. Synchronising a group and its members needs a Microsoft Entra ID G
 impact: Low. Identity administrators in the paired tenants configure it; users notice only through the access the synchronised groups grant in the target tenant.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls table; Governance guidance / admin-path: Entra ID > Cross-tenant synchronization > Configurations > configuration > Users and groups > Add user/group reaches the group assignment interface. | Found: On the configuration page, select Users and groups. ... Select Add user/group. On the Add Assignment page, under Users and groups, select None Selected. | Fix: Complete controls[3].ui.path as 'Entra ID > Cross-tenant synchronization > Configurations > configuration > Users and groups > Add user/group > Add Assignment > Users and groups > None Selected > Users and groups > group > Select > Assign', following https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure step 7. The existing path stops early at the correct assignment interface. | Source: https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure
-- [supported, minor] controls[4].ui; Governance controls table; Governance guidance / admin-path: Entra ID > Cross-tenant synchronization > Configurations > configuration > Provisioning logs reaches the configuration's monitoring logs. | Found: In the source tenant, on the Overview page ... Select Provisioning logs to determine which objects have been provisioned successfully or unsuccessfully. By default, the logs are filtered by the service principal ID of the configuration. | Fix: Set controls[4].ui.path to 'Entra ID > Cross-tenant synchronization > Configurations > configuration > Overview > Provisioning logs' to include the page heading named in step 13 of https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure. | Source: https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist tells administrators to confirm the synchronization Scope setting, but the controls table contains no row for changing that setting. | Found: after confirming the scope is Sync only assigned users and groups; controls table: inbound group permission, role-enabled group permission, group mapping Enabled, group assignments, provisioning logs. | Fix: Remove ', after confirming the scope is **Sync only assigned users and groups**' from the At rollout assignment bullet. Keep the documented scope prerequisite in Scope and the restriction in Risk assessment; do not add a control row.
+- [supported, minor] controls[3].ui; Governance controls table; Governance guidance: At rollout / admin-path: Entra ID > Cross-tenant synchronization > Configurations > configuration > Users and groups > Add user/group reaches the assignment interface. | Found: On the configuration page, select Users and groups. ... Select Add user/group. ... On the Add Assignment page, under Users and groups, select None Selected. | Fix: Complete controls[3].ui.path and the rendered table path as 'Entra ID > Cross-tenant synchronization > Configurations > configuration > Users and groups > Add user/group > Add Assignment > Users and groups > None Selected > Users and groups > group > Select > Assign', following step 7 of https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure. The present path stops early on the correct assignment page. | Source: https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure
+- [supported, minor] controls[4].ui; Governance controls table; Governance guidance: After rollout / admin-path: Entra ID > Cross-tenant synchronization > Configurations > configuration > Provisioning logs reaches configuration monitoring logs. | Found: In the source tenant, on the Overview page ... Select Provisioning logs to determine which objects have been provisioned successfully or unsuccessfully. By default, the logs are filtered by the service principal ID of the configuration. | Fix: Set controls[4].ui.path and the rendered table path to 'Entra ID > Cross-tenant synchronization > Configurations > configuration > Overview > Provisioning logs' to include the Overview page heading named in step 13 of https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure. | Source: https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist asks administrators to confirm the synchronization Scope setting, but the controls table has no row for that setting. | Found: Checklist: 'after confirming the scope is Sync only assigned users and groups'. Controls table: inbound group permission, inbound role-enabled group permission, group mapping Enabled, group assignments and provisioning logs; no Scope setting row. | Fix: Remove ', after confirming the scope is **Sync only assigned users and groups**' from the At rollout assignment bullet. Retain the documented scope prerequisite and restriction elsewhere; do not add a control row.
 -->

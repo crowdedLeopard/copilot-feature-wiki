@@ -120,18 +120,20 @@ changes:
     note: "Corrected: data security policies apply to Entra ID user-context calls or calls that include user context; Foundry apps are in Audit Standard, so Audit is no longer listed as a Foundry meter; removed unsupported end-user and actions statements."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 83
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ea8a6b2788202d66bf9810cf0e39accc"
 ---
 
@@ -233,9 +235,11 @@ cost: Variable. Managing policies for Foundry interactions requires Purview pay-
 impact: Low. Compliance and Foundry administrators notice it; developers may need to pass user context for policies to apply.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Prerequisites / licensing: The licensing prerequisites for the described policy workflow are given as a Microsoft Purview licence and pay-as-you-go billing, without the collection-policy E5 qualification. | Found: Collection policies require Purview E5 (or equivalent) per-seat licenses. Without the required licenses, the collection policies feature isn't available in the Purview portal. | Fix: Add the qualification 'Collection policies require Purview E5 (or equivalent) per-seat licences' to licensing.notes, Cost and licensing: Licence, and Scope: Prerequisites. Retain the existing Audit-versus-pay-as-you-go distinction. The already cited https://learn.microsoft.com/purview/collection-policies-policy-reference states this requirement. | Source: https://learn.microsoft.com/purview/collection-policies-policy-reference
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: same controls as Microsoft 365 Copilot / applicability: Audit, retention, eDiscovery, Insider Risk Management and DSPM for AI are also Purview controls used for Microsoft 365 Copilot. | Found: | DSPM and DSPM for AI (classic) | **✓** | | Auditing | **✓** | ... | Insider Risk Management | **✓** | ... | eDiscovery | **✓** | | Data Lifecycle Management | **✓** | | Fix: Add https://learn.microsoft.com/purview/ai-m365-copilot to sources for the comparison with Microsoft 365 Copilot. Its capabilities sections cover these controls; audit is also supported by the already cited audit-copilot page. | Source: https://learn.microsoft.com/purview/ai-m365-copilot
-- [supported, minor] Why it matters: until enabled; Governance controls: at all; rationale: risk / applicability: Until an administrator enables one of these switches, Foundry interactions stay outside Purview. | Found: Before Microsoft Purview can manage these AI interactions, ensure you perform either of the following configuration steps: | Fix: Narrow this to the native integration. Replace the Why it matters sentence with 'The native subscription integration requires administrator enablement.' Replace 'decide whether a subscription's interactions reach Purview at all' with 'enable the native subscription-level integration' and the rationale clause 'left off, Foundry interactions stay outside Purview' with 'left off, this native integration does not send Foundry interactions to Purview'. The cited page supports the enablement requirement, but https://learn.microsoft.com/purview/developer/secure-ai-with-purview also documents Microsoft Graph APIs and Agent Framework as alternative integration routes. | Source: https://learn.microsoft.com/purview/ai-azure-foundry
+- [supported, minor] Why it matters: comparison with Microsoft 365 Copilot / applicability: DSPM for AI is also a Purview capability used for Microsoft 365 Copilot. | Found: | DSPM and DSPM for AI (classic) | **✓** | | Fix: Add https://learn.microsoft.com/purview/ai-m365-copilot to sources for the comparison with Microsoft 365 Copilot; its capabilities table also supports the same paragraph's retention, eDiscovery and Insider Risk Management comparison. | Source: https://learn.microsoft.com/purview/ai-m365-copilot
+- [supported, minor] Why it matters: Until enabled; Governance controls: at all; rationale: risk / applicability: The enabling switches determine whether subscription interactions reach Purview at all. | Found: Before Microsoft Purview can manage these AI interactions, ensure you perform either of the following configuration steps: | Fix: Narrow the claim to the native integration. In Why it matters, replace the sentence beginning 'Until an administrator enables it' with 'The native subscription integration requires administrator enablement.' In Governance controls replace 'decide whether a subscription's interactions reach Purview at all' with 'enable the native subscription-level integration'. In the risk rationale replace 'left off, Foundry interactions stay outside Purview' with 'left off, this native integration does not send Foundry interactions to Purview'. Add https://learn.microsoft.com/purview/developer/secure-ai-with-purview to sources: it separately documents Microsoft Graph and Agent Framework integration routes. | Source: https://learn.microsoft.com/purview/ai-azure-foundry
 -->

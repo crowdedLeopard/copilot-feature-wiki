@@ -50,26 +50,30 @@ controls:
     note: "Not in Teams messaging policies at the time of writing (November 2026). Graph POST /chats/{chat-Id}/pinnedMessages pins a chat message; it does not switch the experience."
 confidence: "low"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-14"
 roadmapModified: "2026-10-22T22:58:40"
 changes:
   - date: "2026-11-27"
     note: "New briefing: pinned resources and folders in Teams chats and channels, replacing the In this chat and In this channel panes, with the MC1473153 rollout schedule."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 46 statements not yet confirmed"
-version: 1
+  - date: "2026-12-14"
+    note: "Corrected the Data exposure and Autonomy statements and the risk rationale to what MC1473153 says; updated the schedule to MC1473153's 14 December revision: General Availability now January 2027."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
-  version: 1
+  status: "verified"
+  date: "2026-12-14"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 44
-  unconfirmed: 2
+  claims: 56
+  confirmed: 56
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "e2128c9d1ab218955ecb46f0377d79fa"
+  hash: "56046056c7f3a9a066c05fe3fb145dec"
 ---
 
 ## What's changing
@@ -78,7 +82,7 @@ Microsoft Teams is replacing the way users find important content in a conversat
 
 According to MC1473153, users can pin several messages alongside other resources, and on Teams mobile they reach shared resources and folders by tapping the chat or channel header. The **In this chat** and **In this channel** panes are removed, and the resources in them are reached and managed through the new experience. The roadmap item states that existing pinned messages remain available in the new experience, alongside other shared resources, on Teams desktop and web. The notice states that no administrative action is required.
 
-The roadmap item is **Rolling out**, with a target of October CY2026, for General Availability and Targeted Release. MC1473153 (last updated 19 October 2026) gives a later schedule: Targeted Release (Worldwide) from late September 2026, expected to complete by early October 2026; General Availability (Worldwide, GCC, GCC High and DoD) from early November 2026 (previously early October), expected to complete by mid-November 2026 (previously mid-October). The notice sets no act-by date.
+The roadmap item is **Rolling out**, with a target of October CY2026, for General Availability and Targeted Release. MC1473153 (last updated 14 December 2026) gives a later schedule: Public Preview (Worldwide) from late September 2026, expected to complete by early October 2026; General Availability (Worldwide, GCC, GCC High and DoD) from January 2027 (previously early November 2026), expected to complete by end of January 2027 (previously mid-November 2026). The notice sets no act-by date.
 
 ## Why it matters
 
@@ -89,13 +93,13 @@ If nobody acts, the experience arrives anyway: MC1473153 asks for no admin actio
 ## Risk assessment
 
 **Data exposure**
-- Pinned items are links, files and messages from the conversation itself, so the feature surfaces existing content rather than reaching new data. Microsoft has not said whether pinning a file changes who can open it; confirm in a test chat before advising users who pin files in chats with external participants.
+- MC1473153 says existing resources from the removed panes remain accessible through the updated experience. Microsoft has not said whether pinning a file changes who can open it; confirm in a test chat before advising users who pin files in chats with external participants.
 
 **Security & identity**
 - No change: the roadmap and MC1473153 describe no new sign-in, permission or app.
 
 **Autonomy & actions**
-- No change: pinning and creating folders are actions users take themselves; nothing acts on its own.
+- The roadmap and MC1473153 describe users pinning resources and organising them into folders; they describe no autonomous actions.
 
 **Change & support**
 - The removal of the **In this chat** and **In this channel** panes changes where users look for shared resources on every platform, and Microsoft documents no setting to defer it. MC1473153 recommends informing users and updating internal training or support documentation that references those panes.
@@ -109,9 +113,9 @@ The indirect cost is admin and adoption time: rewriting guidance that refers to 
 ## Scope
 
 - **Users:** MC1473153 names users who access or manage resources in Teams chats and channels.
-- **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD; MC1473153 gives Targeted Release for Worldwide and General Availability for Worldwide, GCC, GCC High and DoD.
+- **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD; MC1473153 gives Public Preview for Worldwide and General Availability for Worldwide, GCC, GCC High and DoD.
 - **Platforms:** the roadmap item lists Android, Desktop, iOS, Mac and Web. MC1473153 describes the mobile way in (tapping the chat or channel header); the roadmap says existing pinned messages remain available on Teams desktop and web.
-- **Rollout:** Targeted Release first, then General Availability, on the schedule in What's changing.
+- **Rollout:** Public Preview first, then General Availability, on the schedule in What's changing.
 - **Prerequisites and admin roles:** none stated; MC1473153 says no administrative action is required.
 
 ## Governance guidance
@@ -122,7 +126,7 @@ The indirect cost is admin and adoption time: rewriting guidance that refers to 
 - Brief the helpdesk that content from the removed panes is reached through the new resources experience, not lost.
 
 ### At rollout
-- Check in a Targeted Release chat and channel that existing pinned messages appear in the new experience, as the roadmap item states.
+- Check, in a chat and channel that has the new experience, that existing pinned messages appear in it, as the roadmap item states.
 - Pin a test file in a chat that includes an external participant and confirm whether its sharing permissions change, before giving users guidance on pinning files.
 
 ### After rollout
@@ -150,14 +154,7 @@ Microsoft documents no admin control for this experience at the time of writing 
 - Will Microsoft add a messaging policy setting to restrict pinning or folders, and will Microsoft Graph cover pinned links, files and folders as well as messages?
 
 <!-- rationale
-risk: Low. Users pin links, files and messages already shared in the conversation, and Microsoft's notice MC1473153 identifies no compliance considerations and asks for no admin action.
+risk: Low. MC1473153 describes a resource-management redesign, identifies no compliance considerations and asks for no admin action.
 cost: Low. Microsoft publishes no licence specific to this feature; Chat and Channels are listed across Teams plans, and the known cost is updating training and support material.
 impact: High. Every Teams user who works in chats and channels sees the change, because the In this chat and In this channel panes are removed and their resources move to the new experience.
--->
-
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: Pinned resources are necessarily content already shared in the conversation, so the feature reaches no new data. | Found: Searched: Teams pinned resources data; Teams pin file permissions header. Read roadmap, MC1473153, Graph pin-message reference and SharePoint/Teams integration excerpts; none restricts every new resource pin to previously shared content or establishes unchanged data access. | Fix: Replace the first Data exposure sentence with 'MC1473153 says existing resources from the removed panes remain accessible through the updated experience.' Replace the risk rationale with 'Low. MC1473153 describes a resource-management redesign, identifies no compliance considerations and asks for no admin action.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing in the feature acts on its own. | Found: Searched: Teams pin folders automatically; Teams pinned resources data. Read roadmap, MC1473153 and Graph pin-message reference. They describe user pinning and organisation but do not establish the blanket absence of autonomous actions. | Fix: Replace the Autonomy & actions bullet with 'The roadmap and MC1473153 describe users pinning resources and organising them into folders; they describe no autonomous actions.'
 -->

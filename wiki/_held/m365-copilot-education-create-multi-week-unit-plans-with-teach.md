@@ -70,18 +70,20 @@ changes:
     note: "New briefing: Teach unit plans, Teach licensing and default, and the Copilot app controls used to restrict Teach."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 51
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "8d58c83665f56d4ea46d854a554d1172"
 ---
 
@@ -174,8 +176,13 @@ cost: None. Microsoft's education guide lists Teach as available to users with M
 impact: Medium. Educators with eligible faculty and staff licences notice it; Teach is not available to students.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Governance guidance: After rollout / absence: Microsoft Learn describes Teach but does not yet describe unit plans. | Found: The unit plan tool in Teach helps educators create a comprehensive, multi-lesson unit aligned to standards and assessments. | Fix: Replace the sentence beginning 'Microsoft Learn describes Teach itself but not unit plans yet' with 'Microsoft Learn documents creating unit plans in Teach.' Cite https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-unit-plan-teach. In After rollout, replace 'or unit-plan documentation' with 'or changes to unit-plan documentation'. | Source: https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-unit-plan-teach
+- [contradicted, blocker] Risk assessment: Change & support; Open questions: quiz distribution / absence: Microsoft has not documented how quizzes created through unit plans reach students. | Found: Collect responses by updating respondent options, copying the link, or posting to a Microsoft class teams channel. Find quizzes under History, the Forms library, or in Assignments. | Fix: Replace 'Microsoft has not documented either for unit plans' with 'Microsoft has not documented the underlying unit-plan storage location.' Replace the quiz-distribution open question with 'Teach generates quizzes in Microsoft Forms; educators can collect responses using respondent options, a copied link or a Microsoft class teams channel.' Cite https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-quizzes-teach. | Source: https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-quizzes-teach
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions: unit-plan inputs; rationale: risk / absence: Which sources a unit plan can draw on, including whether it can use the educator's files, remains undocumented. | Found: Select Add content to attach supporting curriculum files from OneDrive, SharePoint, or Teams if available. | Fix: Replace 'Which sources a unit plan draws on is an open question' with 'Educators can attach supporting curriculum files from OneDrive, SharePoint or Teams using Add content.' Replace the input-source open question with 'Does a unit plan also use the web?' In the risk rationale replace 'nothing described reads new data or acts on its own' with 'the documented workflow lets educators attach curriculum files and review generated plans'. Cite https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-unit-plan-teach. | Source: https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-unit-plan-teach
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Integrated Apps changes and Teams / applicability: Integrated Apps changes apply to the Copilot app and Outlook, while Copilot Chat in Teams is managed in the Teams admin center. | Found: Any changes made on the integrated apps portal on the Microsoft 365 admin center only impact whether and how a cross application app is surfaced on Outlook and the Microsoft Copilot application. To manage how these apps show up on Teams, use the Teams admin center. | Fix: Add: 'Microsoft documentation differs on Teams: the Integrated Apps article says its changes affect only Outlook and the Copilot app, but Manage Copilot Chat says blocking through Integrated Apps also blocks Teams.' Both cited URLs already appear in sources. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
+- [supported, minor] Governance controls: Integrated Apps changes / applicability: Integrated Apps changes apply to the Microsoft Copilot app and Outlook, with Teams managed separately. | Found: Any changes made on the integrated apps portal on the Microsoft 365 admin center only impact whether and how a cross application app is surfaced on Outlook and the Microsoft Copilot application. | Fix: Add: 'Microsoft documentation differs on Teams: the Integrated Apps article says its changes affect only Outlook and the Copilot app, but Manage Copilot Chat says blocking through Integrated Apps also blocks Teams.' Both pages are already cited. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The feature produces plan drafts that an educator can review and edit. | Found: From within the unit plan, educators can generate full individual lesson plans and quizzes for each lesson, export the complete plan to Word, and refine any part of the unit as their course evolves. | Fix: Cite https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-unit-plan-teach for the statement that educators can review and edit generated plans. | Source: https://learn.microsoft.com/training/modules/create-instructional-materials-teach-microsoft-365-copilot/create-unit-plan-teach
 -->

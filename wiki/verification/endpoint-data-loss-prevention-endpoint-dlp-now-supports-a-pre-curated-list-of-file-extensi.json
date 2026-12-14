@@ -3,7 +3,7 @@
   "roadmapId": 562993,
   "title": "Microsoft Purview Endpoint DLP: choose file extensions from a curated list",
   "status": "verified-with-gaps",
-  "date": "2026-11-27",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,150 +14,51 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 53,
-    "confirmed": 52,
+    "claims": 54,
+    "confirmed": 53,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing accurately reports Microsoft's planned rollout, the effect on edited policies and the alternative for unsupported files. Minor corrections should complete the documented control route and remove a checklist instruction whose control is missing from the table.",
+  "summary": "The briefing accurately reports the planned December rollout, the save-time restriction on unsupported extensions, and the alternative control's limitations. Minor corrections should complete the portal route, acknowledge conflicting Microsoft navigation instructions, and remove a checklist instruction without a corresponding control row.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Microsoft plans a pre-curated file extension picker for the Endpoint DLP file extension condition.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Endpoint DLP now includes a pre curated list of file extensions for the file extension condition.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Previously, free-form entry could allow unsupported or non-scannable extensions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Previously, file extensions were entered as free form text, which could result in unsupported or non-scannable extensions being used.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says unsupported or non-scannable extensions could leave gaps in protection.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This could lead to gaps in protection and increase processing overhead on endpoints.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing; Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap describes reduced unnecessary endpoint processing without quantifying the improvement.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This helps improve policy reliability and reduces unnecessary processing on endpoints.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Only supported, scannable file types will appear in the picker.",
-      "status": "supported",
-      "source": "Message Center post MC1384415",
-      "quote": "Only file types that are supported and can be scanned appear in the picker.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; controls[0].note",
-      "type": "record",
-      "claim": "Free-form file extension entry will no longer be available.",
-      "status": "supported",
-      "source": "Message Center post MC1384415",
-      "quote": "Free-form text entry for file extensions is no longer available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "summary; What's changing; Why it matters; Scope; rationale: risk",
-      "type": "record",
-      "claim": "Existing policies keep enforcing as today unless edited.",
-      "status": "supported",
-      "source": "Message Center post MC1384415",
-      "quote": "Existing policies continue to enforce as they do today unless edited.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "summary; What's changing; Why it matters; Risk assessment",
-      "type": "record",
-      "claim": "Unsupported extensions must be removed from an edited policy before it can be saved.",
-      "status": "supported",
-      "source": "Message Center post MC1384415",
-      "quote": "If an edited policy contains unsupported file extensions, those entries must be removed before the policy can be saved.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Governance controls",
-      "type": "record",
-      "claim": "Microsoft names Apply restrictions to only unsupported file extensions as the alternative for maintaining coverage.",
-      "status": "supported",
-      "source": "Message Center post MC1384415",
-      "quote": "To maintain coverage for unsupported or non-scannable file types, use the Apply restrictions to only unsupported file extensions feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice says the overall protection posture does not change.",
-      "status": "supported",
-      "source": "Message Center post MC1384415",
-      "quote": "Your overall protection posture does not change with this update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 2,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target is December CY2026.",
+      "claim": "The roadmap targets December CY2026 rather than reporting a completed release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2026\"",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"December CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -168,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -179,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -190,18 +91,139 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: previewDate",
+      "n": 7,
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The change belongs to Microsoft Purview Endpoint Data Loss Prevention.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"products\": [\"Microsoft Purview\"]; \"title\": \"Endpoint Data Loss Prevention — Endpoint DLP now supports a pre curated list of file extensions for the file extension condition\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 18 September 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-18T22:00:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans a curated file-extension picker in place of free-text entry.",
+      "status": "supported",
+      "source": "Message Center post MC1384415",
+      "quote": "Endpoint DLP now includes a pre‑curated list of supported file extensions for the File extension condition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Previously, free-form entry could allow unsupported or non-scannable extensions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Previously, file extensions were entered as free form text, which could result in unsupported or non-scannable extensions being used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says those entries could lead to protection gaps.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This could lead to gaps in protection and increase processing overhead on endpoints.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap says the curated list reduces unnecessary endpoint processing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This helps improve policy reliability and reduces unnecessary processing on endpoints.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Only supported, scannable file types appear in the picker.",
+      "status": "supported",
+      "source": "Message Center post MC1384415",
+      "quote": "Only file types that are supported and can be scanned appear in the picker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; controls[0].note",
+      "type": "record",
+      "claim": "Free-form extension entry is no longer available after the change rolls out.",
+      "status": "supported",
+      "source": "Message Center post MC1384415",
+      "quote": "Free‑form text entry for file extensions is no longer available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Why it matters; Scope; rationale: risk",
+      "type": "record",
+      "claim": "Existing policies keep enforcing as they do today unless edited.",
+      "status": "supported",
+      "source": "Message Center post MC1384415",
+      "quote": "Existing policies continue to enforce as they do today unless edited.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Unsupported extensions must be removed from an edited policy before it can be saved.",
+      "status": "supported",
+      "source": "Message Center post MC1384415",
+      "quote": "If an edited policy contains unsupported file extensions, those entries must be removed before the policy can be saved.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
+      "where": "What's changing; controls[1].governs; Governance controls",
+      "type": "record",
+      "claim": "Microsoft names Apply restrictions to only unsupported file extensions as the alternative coverage mechanism.",
+      "status": "supported",
+      "source": "Message Center post MC1384415",
+      "quote": "To maintain coverage for unsupported or non‑scannable file types, use the Apply restrictions to only unsupported file extensions feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice says the overall protection posture does not change.",
+      "status": "supported",
+      "source": "Message Center post MC1384415",
+      "quote": "Your overall protection posture does not change with this update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1384415 was updated on 18 September 2026.",
@@ -212,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "summary; What's changing; Scope",
+      "n": 20,
+      "where": "summary; What's changing; Scope; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The notice targets rollout beginning in mid-December 2026, previously mid-September.",
+      "claim": "Rollout is targeted to begin in mid-December 2026, previously mid-September.",
       "status": "supported",
       "source": "Message Center post MC1384415",
       "quote": "We will begin rolling out in mid-December 2026 (previously mid-September)",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice expects rollout completion by the end of December 2026.",
+      "claim": "Rollout is expected to complete by the end of December 2026.",
       "status": "supported",
       "source": "Message Center post MC1384415",
       "quote": "expect to complete by end of December 2026 (previously end of September).",
@@ -234,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "What's changing",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn currently describes adding comma-separated extensions to the File extension is condition.",
+      "claim": "Learn currently describes File extension is as accepting comma-separated extensions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "To do so, add the necessary file extensions, separated by commas to a rule in your policy.",
@@ -256,8 +278,8 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Open questions",
+      "n": 24,
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
       "type": "record",
       "claim": "The notice says the Endpoint DLP and conditions documentation will be updated before rollout.",
       "status": "supported",
@@ -267,32 +289,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Learn has not yet published the contents of the new curated picker.",
+      "claim": "Learn does not yet publish the curated picker's precise contents.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Endpoint DLP pre curated file extension list tenant disable opt out PowerShell; Endpoint DLP curated file extension list licensing pricing meter prerequisites. Opened Learn about Endpoint data loss prevention and Data Loss Prevention policy reference; neither specifies the picker list.",
+      "quote": "Searched: \"Endpoint DLP\" \"curated\" \"file\". Opened https://learn.microsoft.com/purview/endpoint-dlp-learn-about and https://learn.microsoft.com/purview/dlp-policy-reference; found monitored-file lists but no picker-specific list.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The picker replaces free-form entry during rollout without a tenant enabling it, supporting defaultState on.",
-      "status": "supported",
-      "source": "Message Center post MC1384415",
-      "quote": "We will begin rolling out in mid-December 2026 ... Free-form text entry for file extensions is no longer available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
+      "n": 26,
       "where": "Why it matters",
       "type": "record",
-      "claim": "The notice requires no action from administrators who are not modifying existing policies.",
+      "claim": "The notice requires no action from administrators who are not modifying policies.",
       "status": "supported",
       "source": "Message Center post MC1384415",
       "quote": "No action required if you are not modifying existing policies.",
@@ -300,10 +311,21 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "File extension is triggers content scanning and allows Sensitive info type values in events or alerts.",
+      "claim": "The File extension is condition scans file content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Endpoint DLP scans content for the File extension is condition",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Content scanning with File extension is allows Sensitive info type values in events or alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
       "quote": "Endpoint DLP scans content for the File extension is condition, allowing you to see Sensitive info type values in events or alerts.",
@@ -311,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters; Risk assessment",
+      "n": 29,
+      "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Apply restrictions to only unsupported file extensions does not scan file content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "In contrast, the Apply restrictions to only unsupported file extensions feature does not scan file content.",
+      "quote": "the Apply restrictions to only unsupported file extensions feature does not scan file content.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment; Governance guidance: After rollout",
+      "n": 30,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Events and alerts generated by the unsupported-files configuration do not show Sensitive info type values.",
+      "claim": "Policy matches using the unsupported-file mechanism do not supply Sensitive info type values in events or alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-policy-sharing-set-unsupported-files",
       "quote": "you don't see values for Sensitive info type in events or alerts that are generated by policy matches.",
@@ -333,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; controls[1].note; Governance guidance",
+      "n": 31,
+      "where": "Why it matters; controls[1].note; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "The unsupported-file restriction option does not support Device and device groups scoping in policy location settings.",
+      "claim": "The alternative does not support Device and device groups scoping in the policy location setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan",
       "quote": "Apply restrictions to only unsupported file extensions configuration option DOES NOT support scoping by Device and device groups in the policy location setting.",
@@ -344,21 +366,32 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Why it matters; controls[1].note; Open questions",
       "type": "availability",
-      "claim": "The Learn scenarios for protecting unsupported file types are in preview.",
+      "claim": "The unsupported-file scenarios are documented as preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-sharing-set-unsupported-files",
-      "quote": "Apply controls to some file types is in preview.",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan",
+      "quote": "Apply controls to all unsupported files, is in preview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The picker arrives without an administrator enabling it, so defaultState is on.",
+      "status": "supported",
+      "source": "Message Center post MC1384415",
+      "quote": "Free‑form text entry for file extensions is no longer available. Existing policies continue to enforce as they do today unless edited.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "Neither the roadmap record nor the notice describes a change to roles, identities or permissions.",
+      "claim": "The roadmap and supplied notice describe no roles, identities or permissions change.",
       "status": "supported",
       "source": "Message Center post MC1384415",
       "quote": "Microsoft Purview Endpoint Data Loss Prevention (DLP) is improving how file extension conditions are configured",
@@ -366,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The notice describes a configuration change rather than a change to existing rule actions.",
+      "claim": "The notice does not describe existing rules' block, warn or audit actions as changing.",
       "status": "supported",
       "source": "Message Center post MC1384415",
       "quote": "Existing policies continue to enforce as they do today unless edited.",
@@ -377,57 +410,24 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "n": 36,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Learn warns that blocking extensions such as .dll, .json and .tmp can disrupt an unallowed application that needs those files.",
+      "claim": "Blocking extensions such as .dll, .json and .tmp can disrupt an unallowed application that normally accesses them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-configure-endpoint-settings",
-      "quote": "certain apps might read or temporarily open files, like .dll, .json, .tmp during routine processes such as rendering, caching, or validating content. If you block these extensions, the app might fail to function properly",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Scope; rationale: impact",
-      "type": "record",
-      "claim": "The notice identifies Microsoft 365 administrators managing Endpoint DLP device policies as affected.",
-      "status": "supported",
-      "source": "Message Center post MC1384415",
-      "quote": "Microsoft 365 administrators managing Microsoft Purview Endpoint DLP device policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The notice lists Microsoft Purview, Endpoint Data Loss Prevention and supported Windows endpoints as its platforms and services.",
-      "status": "supported",
-      "source": "Message Center post MC1384415",
-      "quote": "Platforms/Services: - Microsoft Purview - Endpoint Data Loss Prevention - Supported Windows endpoints",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Endpoint DLP is included within the qualifying plans, supporting the included licensing model for this configuration change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Endpoint Data Loss Prevention (DLP) | Included |",
+      "quote": "certain apps might read or temporarily open files, like `.dll`, `.json`, `.tmp` during routine processes such as rendering, caching, or validating content. If you block these extensions, the app might fail to function properly",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/G5 are among the plans that include Endpoint DLP.",
+      "claim": "Endpoint DLP is included in Microsoft 365 E5/A5/G5, Purview Suite/EDU/GOV/FLW, Defender + Purview Suite FLW, and E5/A5/F5/G5 Information Protection & Governance; included is the appropriate model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5 ... | Endpoint Data Loss Prevention (DLP) | Included |",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| --- | --- |\n| Endpoint Data Loss Prevention (DLP) | Included |",
       "severity": null,
       "fix": null
     },
@@ -435,139 +435,117 @@
       "n": 38,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW include Endpoint DLP.",
+      "claim": "The Endpoint DLP getting-started page directs readers to Microsoft 365 licensing information.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW ... | Endpoint Data Loss Prevention (DLP) | Included |",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
+      "quote": "SKU/subscriptions licensing\nFor information on licensing, see\n- Microsoft 365 Enterprise Plans\n- Microsoft 365 Service Descriptions",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/F5/G5 Information Protection & Governance includes Endpoint DLP.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence specific to the curated picker is published at the time of writing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/F5/G5 Information Protection & Governance ... | Endpoint Data Loss Prevention (DLP) | Included |",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"curated\" licensing price meter disable opt out. Opened Microsoft Purview service description, Endpoint DLP getting-started, endpoint-dlp-learn-about and dlp-policy-reference; no picker-specific entitlement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No separate licence specific to the curated picker has been published.",
+      "claim": "No meter specific to this picker change is published at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Endpoint DLP curated file extension list licensing pricing meter prerequisites. Opened Microsoft Purview service description, Get started with endpoint data loss prevention, Learn about Endpoint data loss prevention; read roadmap and MC1384415. No picker-specific licence stated.",
+      "quote": "Searched: \"Endpoint DLP\" \"curated\" licensing price meter disable opt out. Opened Microsoft Purview service description, endpoint-dlp-getting-started, endpoint-dlp-learn-about and dlp-policy-reference; no picker-specific meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to this change is published as of November 2026.",
+      "where": "Cost and licensing: Licence",
+      "type": "record",
+      "claim": "Neither the roadmap record nor MC1384415 specifies a picker licence or meter.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP curated file extension list licensing pricing meter prerequisites. Opened Microsoft Purview service description, Get started with endpoint data loss prevention and Learn about Endpoint data loss prevention; read roadmap and MC1384415. No picker meter stated.",
+      "source": "Message Center post MC1384415",
+      "quote": "This change aligns Endpoint DLP configuration with supported enforcement capabilities and helps admins create policies that behave as expected.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The getting-started page directs readers to Microsoft 365 licensing guidance.",
+      "where": "Cost and licensing: Indirect cost",
+      "type": "record",
+      "claim": "The roadmap supplies no numerical performance improvement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
-      "quote": "SKU/subscriptions licensing ... For information on licensing, see ... Microsoft 365 Enterprise Plans ... Microsoft 365 Service Descriptions",
+      "source": "roadmap record",
+      "quote": "This helps improve policy reliability and reduces unnecessary processing on endpoints.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "No additional prerequisites specific to the picker are stated.",
+      "where": "Scope: Who is affected; rationale: impact",
+      "type": "record",
+      "claim": "The notice identifies Microsoft 365 administrators managing Endpoint DLP device policies as affected.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP curated file extension list licensing pricing meter prerequisites. Read roadmap, MC1384415, Get started with endpoint data loss prevention, Learn about Endpoint data loss prevention and Data Loss Prevention policy reference; no additional picker prerequisites stated.",
+      "source": "Message Center post MC1384415",
+      "quote": "Who is affected:\n  - Microsoft 365 administrators managing Microsoft Purview Endpoint DLP device policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "controls[0].ui; controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No tenant UI or automation switch to retain free-form entry or disable the picker is documented.",
+      "where": "Scope: Who is affected; Open questions",
+      "type": "record",
+      "claim": "The notice names Microsoft Purview, Endpoint DLP and supported Windows endpoints as its platforms and services.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP pre curated file extension list tenant disable opt out PowerShell. Opened Configure endpoint data loss prevention settings, New-DlpComplianceRule, Set-DlpComplianceRule and Set-PolicyConfig; no documented picker opt-out.",
+      "source": "Message Center post MC1384415",
+      "quote": "Platforms/Services:\n  - Microsoft Purview\n  - Endpoint Data Loss Prevention\n  - Supported Windows endpoints",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The cited portal route starts Data Loss Prevention > Policies > Enterprise applications & devices > Create policy > Custom > Custom policy.",
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "No additional picker-specific prerequisites are stated beyond the underlying Endpoint DLP requirements.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan",
-      "quote": "Open Data Loss Prevention > Policies. ... Select Enterprise applications & devices. ... Select Create policy and select the Custom from the Categories then Custom policy template from Regulations.",
-      "severity": "minor",
-      "fix": "Complete the path as 'Data Loss Prevention > Policies > Enterprise applications & devices > Create policy > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Apply restrictions to only unsupported file extensions'. Keep the Document could not be scanned condition in the note. The cited https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan supports this route; note that the also-cited https://learn.microsoft.com/purview/dlp-create-policy-sharing-set-unsupported-files instead puts Create policy before Enterprise applications & devices."
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"curated\" \"file\". Read MC1384415, https://learn.microsoft.com/purview/endpoint-dlp-getting-started and https://learn.microsoft.com/purview/dlp-policy-reference; no additional picker prerequisites.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1].note",
-      "type": "admin-path",
-      "claim": "The continuation uses Full directory, Devices and a rule with Document could not be scanned and the unsupported-file action.",
+      "where": "Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Microsoft recommends reviewing current file-extension lists before editing or creating policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan",
-      "quote": "Select Full directory under Admin units. ... Scope the location to Devices only. ... Select Document could not be scanned. ... Select Audit or restrict activities on devices. ... Select Apply restrictions to only unsupported file extensions.",
+      "source": "Message Center post MC1384415",
+      "quote": "If you plan to edit or create a policy:\n      - Review your current file extension list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[1].api",
-      "type": "absence",
-      "claim": "No equivalent automation operation for the Apply restrictions to only unsupported file extensions option is documented.",
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Learn about Endpoint data loss prevention contains monitored-file and unsupported-file lists.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP \"Apply restrictions to only unsupported file extensions\" \"PowerShell\"; EndpointDlpRestrictions unsupported file extensions setting PowerShell Set-DlpComplianceRule. Read New-/Set-DlpComplianceRule and Set-PolicyConfig; no documented setting for this option.",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Monitored files\nFiles monitored via policy\nEndpoint DLP monitors these file types policy in Windows 10, 11:\nUnsupported File types\nEndpoint DLP does not support monitoring for the following file types:",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Unsupported file extension exclusions is a separate Endpoint DLP setting that excludes extensions from unsupported-file policy coverage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-configure-endpoint-settings#unsupported-file-extension-exclusions",
-      "quote": "Because this condition can potentially include many unsupported file extensions, refine detection by adding unsupported extensions to exclude.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Learn about Endpoint data loss prevention publishes monitored-extension and unsupported-file lists.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "Files monitored via policy ... Unsupported File types ... Endpoint DLP does not support monitoring for the following file types:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Learn advises testing unsupported-file policies outside production.",
+      "claim": "Microsoft cautions administrators to test unsupported-file policies outside production.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan",
       "quote": "Test this policy in a nonproduction environment before deploying it to your production environment.",
@@ -575,46 +553,79 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "The notice recommends reviewing current file extension lists before editing or creating policies.",
+      "n": 49,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises checking which applications interact with file types before restricting their extensions.",
       "status": "supported",
-      "source": "Message Center post MC1384415",
-      "quote": "If you plan to edit or create a policy: ... Review your current file extension list. ... Keep supported file extensions. ... Remove unsupported file extensions",
+      "source": "https://learn.microsoft.com/purview/dlp-configure-endpoint-settings",
+      "quote": "Before implementing extension-based restrictions, make sure you know which apps interact with these file types during standard operations",
       "severity": null,
       "fix": null
     },
     {
+      "n": 50,
+      "where": "controls[0].ui and controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant UI or automation switch to retain free-form entry or disable this picker.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Endpoint DLP\" \"file extension\" \"picker\" \"disable\". Read MC1384415, dlp-configure-endpoint-settings, New-DlpComplianceRule and Set-PolicyConfig references; no picker opt-out setting or parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].ui; controls[1].note; Governance controls",
+      "type": "admin-path",
+      "claim": "The cited Microsoft Purview route starts Data Loss Prevention > Policies > Enterprise applications & devices > Create policy > Custom > Custom policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan",
+      "quote": "Open Data Loss Prevention > Policies. ... Select Enterprise applications & devices. ... Select Create policy and select the Custom from the Categories then Custom policy template from Regulations.",
+      "severity": "minor",
+      "fix": "Complete controls[1].ui.path as 'Data Loss Prevention > Policies > Enterprise applications & devices > Create policy > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Apply restrictions to only unsupported file extensions'. Keep 'Conditions > Document could not be scanned' in the note. The cited https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan gives this route; acknowledge that the also-cited https://learn.microsoft.com/purview/dlp-create-policy-sharing-set-unsupported-files instead puts Create policy before Enterprise applications & devices."
+    },
+    {
       "n": 52,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented automation operation sets Apply restrictions to only unsupported file extensions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"DlpComplianceRule\" \"unsupported\" \"extensions\"; \"Apply restrictions to only unsupported file extensions\" \"PowerShell\". Read New-DlpComplianceRule and Set-PolicyConfig: unscannable predicates exist, but no documented selector for this action option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: Unsupported file extension exclusions",
+      "type": "applicability",
+      "claim": "Unsupported file extension exclusions is a separate Endpoint DLP setting that narrows unsupported-file coverage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-configure-endpoint-settings",
+      "quote": "Because this condition can potentially include many unsupported file extensions, refine detection by adding unsupported extensions to exclude.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist's instruction to inventory rules using File extension is has a corresponding control row.",
+      "claim": "The checklist instruction to inventory rules using File extension is has a corresponding controls-table row.",
       "status": "contradicted",
       "source": "page",
       "quote": "Inventory every Endpoint DLP rule that uses File extension is ... Table rows: Tenant switch to keep free-form file extension entry; Coverage for file extensions Endpoint DLP does not scan.",
       "severity": "minor",
       "fix": "Remove the checklist bullet 'Inventory every Endpoint DLP rule that uses File extension is and list the extensions each holds, as the notice recommends.' The controls table has no row for that condition. Do not add a row; retain the supported discussion of reviewing extension lists."
-    },
-    {
-      "n": 53,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 18 September 2026 at 22:00:04.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-18T22:00:04\"",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-27T08:23:11.435Z",
+    "at": "2026-12-14T19:48:26.893Z",
     "summary": {
       "links": 11,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -632,33 +643,33 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-policy-reference",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-configure-endpoint-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-create-policy-sharing-set-unsupported-files",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -667,13 +678,13 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-configure-endpoint-settings#unsupported-file-extension-exclusions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -682,7 +693,7 @@
         "side": "ui",
         "governs": "Coverage for file extensions Endpoint DLP does not scan (the alternative Microsoft names)",
         "docs": "https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data Loss Prevention",
           "Policies",
@@ -691,14 +702,7 @@
           "Custom",
           "Custom policy"
         ],
-        "missing": [
-          "Data Loss Prevention",
-          "Policies",
-          "Enterprise applications & devices",
-          "Create policy",
-          "Custom",
-          "Custom policy"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -718,6 +722,12 @@
     },
     {
       "date": "2026-11-20",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-27",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

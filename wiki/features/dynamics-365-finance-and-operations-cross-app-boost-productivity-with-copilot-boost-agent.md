@@ -72,15 +72,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -182,8 +184,9 @@ cost: Variable. Tool calls from agents on clients other than Copilot Studio are 
 impact: Medium. The roadmap says it is enabled automatically, so makers and anyone running ERP agents may see different tool sequences; end users of finance and operations apps outside agents are not named.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's automatic December rollout and metered-cost assessment on the November 27 run. | Found: action: "prepare"; targetDate: "December CY2026"; cost: "variable"; "the change is enabled automatically"; "run your key ERP agent scenarios before and after it reaches your environment" | Fix: Change action from prepare to act-now: the December CY2026 target is within 60 days of November 27, the change is automatic, and the briefing identifies metered spend and pre-rollout scenario testing.
+- [supported, minor] front matter: licensing.model and notes / licensing: Mixed describes the published combination of metered usage and licence-based exemptions, but the notes omit a newly announced change to those exemptions. | Found: The following premium licenses are exempt from the tool execution billing for agents built on clients other than Copilot Studio. Agents built on Copilot Studio continue to bill at the fixed rate per tool call for users with these premium licenses. | Fix: Keep the current mixed model, but add to Cost and licensing: 'Microsoft's December 10, 2026 announcement schedules ERP MCP tools for January 4 through January 31, 2027: each MCP tool call uses 0.1 Copilot Credits, including usage previously included with Dynamics 365 Premium or other qualifying licences.' Cite https://learn.microsoft.com/partner-center/announcements/2026-december#copilot-credit-billing-for-dynamics-365-agents-and-tools. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits an automatic December 2026 change with metered spend and a pre-rollout testing decision on the December 14 run. | Found: action: "prepare"; targetDate: "December CY2026"; cost: "variable"; "the change is enabled automatically"; "run your key ERP agent scenarios before and after it reaches your environment" | Fix: Change action from prepare to act-now: the December CY2026 target is within about 60 days of December 14, the change arrives automatically, and the briefing identifies metered spend and a decision to test ERP scenarios before rollout.
 -->

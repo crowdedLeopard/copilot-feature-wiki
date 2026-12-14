@@ -67,15 +67,17 @@ changes:
     note: "Corrected the alert-access statements: viewing and acting on alerts needs the Analysts or Investigators role group and reviewer assignment in the policy; removed the claim that role-group membership is the only control."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -163,8 +165,8 @@ cost: None. The item is being withdrawn; the Policies page counts that exist tod
 impact: Low. Only compliance administrators, analysts and investigators who track the roadmap or use the Communication Compliance Policies page would notice.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / role: The investigation page requires the Communication Compliance Analysts or Communication Compliance Investigators role group to view and act on alerts. | Found: To view and act on alerts, assign users the following permissions: ... The Communication Compliance Analysts or the Communication Compliance Investigators role group | Fix: After the alert-access sentence, add: "The permissions page also lists the combined Communication Compliance role group as able to access and investigate alerts, although the investigation page names only Analysts and Investigators." Cite https://learn.microsoft.com/purview/communication-compliance-permissions, whose table gives Yes for Communication Compliance under Access and investigate alerts. | Source: https://learn.microsoft.com/purview/communication-compliance-investigate-remediate
+- [supported, minor] Governance controls / alert-access role / role: The investigation page requires the Communication Compliance Analysts or Communication Compliance Investigators role group to view and act on alerts. | Found: To view and act on alerts, assign users the following permissions: ... The Communication Compliance Analysts or the Communication Compliance Investigators role group | Fix: After the alert-access sentence, add: "The permissions page also lists the combined Communication Compliance role group as able to access and investigate alerts, although the investigation page names only Analysts and Investigators." Cite https://learn.microsoft.com/purview/communication-compliance-permissions, whose Access and investigate alerts row says Yes for Communication Compliance. | Source: https://learn.microsoft.com/purview/communication-compliance-investigate-remediate
 -->

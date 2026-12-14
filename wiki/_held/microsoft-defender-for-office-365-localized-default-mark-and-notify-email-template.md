@@ -78,18 +78,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 57
+  confirmed: 55
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "1048d19bdd747844115821eed6386153"
 ---
 
@@ -187,8 +189,11 @@ cost: Low. The only cost the sources show is admin time to brief users and the h
 impact: Medium. People who report messages and receive the default result email notice the change, and the helpdesk may see questions; administrators who use the default template also see it.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The change makes no change in data access. | Found: Searched: Defender localized default mark notify email template data access; read Admin review for user reported messages, User reported settings, AIR automatic feedback and What's new excerpts. None establishes that data access is unchanged. | Fix: Remove 'No change in data access:' and retain the documented statement that localised templates do not change message verdicts, classification logic or automated investigation behaviour.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The localisation change makes no change in data access. | Found: Searched: Defender localized default mark notify email template data access; Defender localized templates data access. Read admin review, user reported settings, AIR automatic feedback and What's new. They establish unchanged verdicts and investigations, not unchanged data access. | Fix: Remove 'No change in data access:' and retain the documented statement about unchanged verdicts, classification logic and automated investigation behaviour.
+- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: Notification emails go out without further admin action when automatic notifications are turned on. | Found: After the message has been remediated, the investigation is closed as **Remediated** or **Partially remediated**. Only when the investigation status is one of those values is the email notification sent to the user who reported the message. | Fix: Replace the first sentence of Autonomy & actions with: 'Automatic feedback emails depend on the AIR verdict and selected notification options. For high confidence phishing or malware, the message must be remediated and the investigation closed as Remediated or Partially remediated before a notification is sent.' The cited AIR page documents this qualification. | Source: https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].api; Governance controls: closing paragraph / absence: No supported PowerShell operation is documented for configuring automatic AIR result emails. | Found: Searched: Set-ReportSubmissionPolicy automatically email users results investigation automatic feedback response parameter; NotificationsForSubmissionAirInvestigationsEnabled. Read AIR and Set-ReportSubmissionPolicy: the AIR notification parameters are reserved for internal Microsoft use. | Fix: Keep controls[1].api null. Replace 'has no documented PowerShell parameter in the pages read' with 'has no documented supported PowerShell operation; the AIR notification parameters in Set-ReportSubmissionPolicy are reserved for internal Microsoft use' and retain the existing cmdlet reference link.
 -->

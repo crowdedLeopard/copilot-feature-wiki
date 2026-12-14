@@ -4,8 +4,8 @@ title: "Intune role-based access control: which administrators can change what, 
 slug: "intune-rbac"
 summary: "Intune RBAC is the permission model of the Intune admin center. Roles say what an administrator may do, scope groups say whose users and devices they may manage, and scope tags say which policies, apps and devices they can see."
 created: "2026-12-01"
-updated: "2026-12-01"
-version: 2
+updated: "2026-12-14"
+version: 3
 tags: ["intune-rbac","intune","least-privilege","endpoint-security","endpoint-privilege-management","microsoft-graph","delegation"]
 covers: ["scope-tags"]
 sources:
@@ -30,9 +30,6 @@ sources:
   - title: "Microsoft Intune licensing"
     url: "https://learn.microsoft.com/intune/fundamentals/licensing"
     kind: "learn"
-  - title: "Unlicensed admins"
-    url: "https://learn.microsoft.com/intune/fundamentals/licensing/unlicensed-admins"
-    kind: "learn"
   - title: "Use audit logs to track and monitor events in Microsoft Intune"
     url: "https://learn.microsoft.com/intune/governance/monitor-audit-logs"
     kind: "learn"
@@ -54,6 +51,21 @@ sources:
   - title: "enableUnlicensedAdminstrators action"
     url: "https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enableunlicensedadminstrators?view=graph-rest-beta"
     kind: "docs"
+  - title: "Windows enrollment attestation"
+    url: "https://learn.microsoft.com/intune/device-enrollment/windows/attestation"
+    kind: "learn"
+  - title: "Manage endpoint security policies in Microsoft Intune"
+    url: "https://learn.microsoft.com/intune/device-configuration/endpoint-security/manage-policies"
+    kind: "learn"
+  - title: "Use EPM support approvals for file elevation requests with Intune"
+    url: "https://learn.microsoft.com/intune/epm/manage-support-approvals"
+    kind: "learn"
+  - title: "Permissions in the Microsoft Purview portal"
+    url: "https://learn.microsoft.com/purview/purview-permissions"
+    kind: "learn"
+  - title: "Security roles and privileges for Dataverse"
+    url: "https://learn.microsoft.com/power-platform/admin/security-roles-privileges"
+    kind: "learn"
 related: ["microsoft-intune-additional-granular-rbac-controls-to-manage-antivirus-firewall-bitlocker","microsoft-intune-windows-enrollment-attestation","microsoft-intune-intune-suite-endpoint-privilege-management-virtual-account-support","microsoft-intune-enrollment-time-grouping-for-ios-ipados-automated-device-enrollment","role-groups","security-roles"]
 controls:
   - governs: "Which permissions a custom Intune role grants"
@@ -123,7 +135,7 @@ controls:
       docs: "https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enableunlicensedadminstrators?view=graph-rest-beta"
     note: "Only needed in tenants created before July 2021. Cannot be undone. Needs the Entra Intune Administrator role. Beta API; requires DeviceManagementServiceConfig.ReadWrite.All."
 confidence: "high"
-dependents: 9
+dependents: 18
 changes:
   - date: "2026-12-01"
     note: "New page: how Intune roles, role assignments and scope tags work, the Scoped permissions preview, and where each control sits."
@@ -135,18 +147,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 116 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Corrected: the 350 unlicensed-admin limit is now attributed to the Graph action reference; two checklist items narrowed to the controls in the table; supporting sources added for attestation, endpoint security, EPM, Purview and Dataverse."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
-  version: 2
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 116
-  confirmed: 115
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "387d0c8be74c3908f9c4e484d3aa5d11"
+  hash: "04dff9505709d74b8e7a4af146cfbdf5"
 ---
 
 ## What it is
@@ -187,7 +203,7 @@ Permissions from several groups add up and there is no deny permission. By defau
 - **Scoped permissions is a preview and one-way.** Microsoft states that enabling it cannot be undone; run the Permissions Assessment Report first.
 - **No scope tag means every tag.** An assignment with no scope tag lets the administrator see all objects their permissions allow.
 - **Entra roles bypass scope.** Intune Administrator and Global Administrator are not limited by scope tags or scope groups.
-- **Nested groups.** With unlicensed admins, role assignments reach only direct members of the admin group; nested members without an Intune licence get no role. Intune supports up to 1,000 unlicensed admins per security group on the licensing page and 350 on the Unlicensed admins page.
+- **Nested groups.** With unlicensed admins, role assignments reach only direct members of the admin group; nested members without an Intune licence get no role. Intune supports up to 1,000 unlicensed admins per security group on the licensing page and 350 in the enableUnlicensedAdminstrators Graph action reference.
 - **All users and All devices are virtual groups.** They cannot parent Entra groups in Scope (Groups); add specific groups separately or scoped admins lose access to them.
 - **Exclude groups.** An exclude group in a policy or app assignment must be inside, or listed as, a scope group of the admin's role assignment.
 - **Objects without scope tags.** Corp device identifiers, Windows Autopilot devices, device compliance locations and Jamf devices do not support scope tags.
@@ -217,24 +233,23 @@ Permissions from several groups add up and there is no deny permission. By defau
 
 ## What to check
 
-- List who holds Intune Administrator or Global Administrator and move routine work to Intune roles.
+- Move routine work to Intune roles.
 - Review each custom role's permissions after Intune adds new permissions.
 - Check every role assignment's Scope (Groups) for All users or All devices.
 - Find role assignments with no scope tag, which see every object.
 - Run the Permissions Assessment Report before deciding on Scoped permissions.
-- Decide whether role changes should need Multi Admin Approval, and review its app exclusions.
+- Decide whether role changes should need Multi Admin Approval.
 - Confirm nested admin groups in tenants using unlicensed admin access.
 
 ## Open questions
 
-- Which is the current limit of unlicensed admins per security group: 1,000 or 350? Microsoft's two pages differ.
+- Which is the current limit of unlicensed admins per security group: 1,000 or 350? The licensing page and the Graph action reference differ.
 - The custom role page asks for the Entra Intune Service Administrator role to create or assign roles, while the assignment page names Intune Role Administrator. Which applies to custom role creation?
 - When will Scoped permissions become the default?
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: Nested groups; Open questions: unlicensed-admin limit / licensing: The Unlicensed admins page states a different limit of 350 unlicensed administrators per security group. | Found: Intune supports up to 350 unlicensed admins per security group, and only applies to direct members. Admins above this limit experience unpredictable behavior. | Fix: The Learn search excerpt still states 350, but opening this URL now returns the consolidated licensing page stating 1,000. Replace '350 on the Unlicensed admins page' with '350 in the enableUnlicensedAdminstrators Graph action reference'. In Open questions replace 'Microsoft's two pages differ' with 'The licensing page and the Graph action reference differ'. The cited Graph reference is https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enableunlicensedadminstrators?view=graph-rest-beta. | Source: https://learn.microsoft.com/intune/fundamentals/licensing/unlicensed-admins
-- [supported, minor] Why it matters; Governance controls: Watching it / behaviour: The attestation, granular endpoint-security, file-elevation, Purview and Dataverse facts have Microsoft support not listed in sources. | Found: Managing endpoint security policies requires appropriate Intune Role-based access control (RBAC) permissions. | Fix: Add these supporting URLs to sources: https://learn.microsoft.com/intune/device-enrollment/windows/attestation ; https://learn.microsoft.com/intune/device-configuration/endpoint-security/manage-policies ; https://learn.microsoft.com/intune/epm/manage-support-approvals ; https://learn.microsoft.com/purview/purview-permissions ; https://learn.microsoft.com/power-platform/admin/security-roles-privileges . | Source: https://learn.microsoft.com/intune/device-configuration/endpoint-security/manage-policies#role-based-access-control-for-endpoint-security
-- [contradicted, minor] What to check: Entra role holders and Multi Admin Approval app exclusions / consistency: Every control the checklist asks readers to review has a corresponding controls-table row. | Found: List who holds Intune Administrator or Global Administrator ... review its app exclusions. The table covers Intune role definitions and assignments and approval policies, not Entra role membership or application exclusions. | Fix: The first checklist bullet's Entra role-membership review and the sixth bullet's app-exclusions review have no matching control rows. Replace the first bullet with 'Move routine work to Intune roles.' Replace the sixth bullet with 'Decide whether role changes should need Multi Admin Approval.'
+- [supported, minor] Risks and limits: No scope tag means every tag; What to check / behaviour: An assignment with no scope tag exposes all objects allowed by the administrator's permissions. | Found: If a role assignment has no scope tag, that IT admin can see all objects based on the IT admins permissions. Admins that have no scope tags essentially have all scope tags. | Fix: Keep the supported statement, but append: 'The RBAC overview separately says that users without scope tags, or with tags from different assignments, can see only devices that are part of some scope tags and cannot see all devices.' Cite https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview#multiple-role-assignments for this differing device-visibility guidance. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags
+- [supported, minor] controls[2].api / command: POST /beta/deviceManagement/roleScopeTags creates a scope-tag definition. | Found: POST https://graph.microsoft.com/beta/deviceManagement/roleScopeTags; displayName | String | The display or friendly name of the Role Scope Tag.; description | String | Description of the Role Scope Tag. | Fix: Keep the call unchanged and append to controls[2].note: 'The request body sets displayName and description.' | Source: https://learn.microsoft.com/graph/api/intune-rbac-rolescopetag-create?view=graph-rest-beta
 -->

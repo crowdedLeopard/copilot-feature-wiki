@@ -2,8 +2,8 @@
   "slug": "m365-admin-center-optional-public-cdn-support-in-brand-center-setup",
   "roadmapId": 571391,
   "title": "Microsoft 365 admin center: set up Brand Center without enabling Public CDN",
-  "status": "verified",
-  "date": "2026-11-27",
+  "status": "verified-with-gaps",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,54 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 45,
+    "claims": 53,
+    "confirmed": 53,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The setup choice, permissions, licensing and tenant CDN command are supported by Microsoft documentation. The briefing correctly reports that Learn documents the choice while the roadmap still lists it as In development with an October 2026 target. The embedded instruction to report both sources was treated as page content, not as verification guidance.",
+  "summary": "The setup path, PowerShell command, administrator roles and licensing statements are supported by Microsoft documentation. The briefing correctly distinguishes the roadmap's development status from the setup choice already documented on Learn. One wording clarification should distinguish enabling the public hosting prerequisite from publishing font files.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "Microsoft plans to let administrators set up Brand Center without enabling Public CDN.",
+      "claim": "The roadmap item concerns Microsoft 365 admin center and SharePoint.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "We are updating the Brand Center setup experience so that administrators can set up Brand Center without enabling Public CDN.",
+      "quote": "\"products\": [\"Microsoft 365 admin center\", \"SharePoint\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes Public CDN as previously enabled during setup even for branding governance capabilities that do not need it.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Today, Public CDN is enabled as part of Brand Center setup, even when an organization only wants to use branding governance capabilities that do not require it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing; rationale: risk",
-      "type": "record",
-      "claim": "The planned change allows organisations to defer Public CDN until they need dependent capabilities such as organisational fonts.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "With this update, organizations can begin using Brand Center while deferring Public CDN until they need capabilities that depend on it, such as organizational fonts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The supplied roadmap record lists the item as In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -69,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 3,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is October CY2026, a month already past on the November 2026 run date.",
+      "claim": "The roadmap target is October CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"October CY2026\"",
@@ -80,10 +58,21 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and does not list GCC, GCC High or DoD.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -91,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -102,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -113,32 +102,54 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: previewDate",
+      "n": 8,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The supplied roadmap modification timestamp is 2026-09-17T23:00:45.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"modified\": \"2026-09-17T23:00:45\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans to let administrators set up Brand Center without enabling Public CDN.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are updating the Brand Center setup experience so that administrators can set up Brand Center without enabling Public CDN.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "front matter: products",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap associates this change with Microsoft 365 admin center and SharePoint.",
+      "claim": "The roadmap describes Public CDN being enabled during the previous setup experience even for organisations needing only capabilities that do not require it.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365 admin center\", \"SharePoint\"]",
+      "quote": "Today, Public CDN is enabled as part of Brand Center setup, even when an organization only wants to use branding governance capabilities that do not require it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; Why it matters",
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap says organisations can defer Public CDN until they need dependent capabilities such as organisational fonts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this update, organizations can begin using Brand Center while deferring Public CDN until they need capabilities that depend on it, such as organizational fonts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Open questions",
       "type": "behaviour",
-      "claim": "Learn already describes choosing whether to enable Public CDN during Brand Center setup.",
+      "claim": "Learn already documents Public CDN as an optional choice during Brand Center setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
       "quote": "During setup, you can choose whether to enable the Office 365 Content Delivery Network (CDN), a public content delivery network (public CDN).",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "summary; What's changing; Risk assessment: Change & support",
+      "n": 13,
+      "where": "summary; What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Brand fonts require Public CDN because it hosts their font files.",
+      "claim": "Brand fonts require Public CDN because it hosts the font files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
       "quote": "This public CDN is required for brand fonts because it hosts the font files.",
@@ -157,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Why it matters",
+      "n": 14,
+      "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Brand colours and other Brand Center capabilities do not require Public CDN.",
       "status": "supported",
@@ -168,41 +179,8 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Learn gives different setup scenarios for tenants without organisation assets, with private CDN assets and with public CDN assets.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "Scenario 1: Your tenant doesn't currently use the SharePoint organization assets feature.\n- Scenario 2: Your tenant uses the SharePoint organization assets feature with a private CDN.\n- Scenario 3: Your tenant uses the SharePoint organization assets feature with a public CDN.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "What's changing; Governance guidance: Before rollout",
-      "type": "default",
-      "claim": "For tenants without organisation assets or using a private CDN, Public CDN (optional) is turned off by default at setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "Under Public CDN (optional), choose whether to enable the public CDN now. Enable Public CDN (optional) if you plan to use brand fonts. The option is turned off by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "default",
-      "claim": "For tenants already using organisation assets with a public CDN, Public CDN is already enabled and no additional CDN action is required.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "For this scenario, the public CDN is already enabled, so no additional CDN action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Scope; controls[0].note; Governance guidance: Before rollout",
+      "where": "controls[0].note; What's changing; Scope; Governance guidance",
       "type": "role",
       "claim": "A Global Administrator sets up Brand Center in the Microsoft 365 admin center.",
       "status": "supported",
@@ -212,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "front matter: defaultState; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "Brand Center requires administrator setup before use, supporting admin-opt-in for this setup capability.",
+      "claim": "Brand Center requires administrator setup before use, supporting admin-opt-in for the setup choice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
       "quote": "To enable the brand center, a Global Administrator completes a few steps in the Microsoft 365 admin center to create or activate the brand center app.",
@@ -223,32 +201,32 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The setup option is at Microsoft 365 admin center > Settings > Org settings > Brand center > Public CDN (optional).",
+      "claim": "The setup control is at Microsoft 365 admin center > Settings > Org settings > Brand center > Public CDN (optional).",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-center-overview#setting-up-the-brand-center",
-      "quote": "In the admin center, go to Settings > Org settings.\n2. Select Brand center.\n3. Enter a name for the brand center site, such as Brand Guide.\n4. Under Public CDN (optional), choose whether to enable the public CDN now.",
+      "quote": "In the admin center, go to Settings > Org settings. ... Select Brand center. ... Under Public CDN (optional), choose whether to enable the public CDN now.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[0].api; Governance controls table",
+      "n": 18,
+      "where": "controls[0].api; Governance controls table and prose",
       "type": "command",
-      "claim": "Set-SPOTenantCdnEnabled -CdnType Public -Enable $true enables the tenant's Public CDN using Microsoft.Online.SharePoint.PowerShell.",
+      "claim": "Set-SPOTenantCdnEnabled -CdnType Public -Enable $true enables the tenant's Public CDN.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenantcdnenabled",
-      "quote": "Module: Microsoft.Online.SharePoint.PowerShell Module\nEnables or disables Public content delivery network (CDN) or Private CDN on the tenant level.\nSet-SPOTenantCdnEnabled -CdnType public -Enable $true",
+      "quote": "Set-SPOTenantCdnEnabled -CdnType public -Enable $true\nThe example enables a CDN.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 19,
       "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "The CDN cmdlet requires Tenant administrator permissions.",
+      "claim": "Set-SPOTenantCdnEnabled requires Tenant administrator permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenantcdnenabled",
       "quote": "Requires Tenant administrator permissions.",
@@ -256,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The cmdlet enables or disables Public CDN at tenant level.",
+      "n": 20,
+      "where": "controls[0].scope and note; Governance controls",
+      "type": "applicability",
+      "claim": "The PowerShell operation enables or disables Public CDN at tenant scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenantcdnenabled",
       "quote": "Enables or disables Public content delivery network (CDN) or Private CDN on the tenant level.",
@@ -267,10 +245,65 @@
       "fix": null
     },
     {
+      "n": 21,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The cited pages do not explicitly say the Brand Center setup option calls Set-SPOTenantCdnEnabled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"brand center\" \"Public CDN\" \"settings\" \"Set-SPOTenantCdnEnabled\"; opened Brand Center overview, Set-SPOTenantCdnEnabled, CDN guide and CDN Quickstart. They document the UI and tenant CDN command, not the setup implementation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Learn provides a setup scenario for tenants not using SharePoint organisation assets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "Scenario 1: Your tenant doesn't currently use the SharePoint organization assets feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 23,
-      "where": "What's changing; Governance controls; Governance guidance: After rollout",
-      "type": "role",
-      "claim": "A Global Administrator can enable deferred Public CDN later from Brand Center settings in the Microsoft 365 admin center.",
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Learn provides a setup scenario for tenants using organisation assets with a private CDN.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "Scenario 2: Your tenant uses the SharePoint organization assets feature with a private CDN.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "Public CDN (optional) is off by default in the no-organisation-assets and private-CDN setup scenarios.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "Under Public CDN (optional), choose whether to enable the public CDN now. Enable Public CDN (optional) if you plan to use brand fonts. The option is turned off by default. You can enable Public CDN (optional) later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "In the third scenario, tenants already using organisation assets with Public CDN require no additional CDN action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "Scenario 3: Your tenant uses SharePoint Organization Assets with Public CDN\nFor this scenario, the public CDN is already enabled, so no additional CDN action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "After deferring Public CDN, a Global Administrator can enable it from brand center settings in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
       "quote": "If you defer Public CDN during setup and later want to use brand fonts, a Global Administrator can enable Public CDN from the brand center settings in the Microsoft 365 admin center.",
@@ -278,109 +311,21 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment: Change & support; rationale: impact",
-      "type": "behaviour",
-      "claim": "Brand managers cannot add fonts until Public CDN is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "If Public CDN isn't enabled, a Global Administrator must enable it before brand managers can add fonts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Brand Center site permissions control access to the Brand Center app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "After you finish setting up your SharePoint brand center, you can control who can access the brand center app by customizing the site permissions of the brand center site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Site owners of the Brand Center site can use the app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "Site owners of the brand center site will be able to use the brand center app.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 27,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Brand managers with app access can upload and manage brand assets.",
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Brand Center page does not give a more detailed navigation path for enabling Public CDN after setup.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "Within the app itself, the brand managers are able to upload and manage their organization’s brand assets.",
+      "source": null,
+      "quote": "Searched: SharePoint brand center enable Public CDN after setup exact path Microsoft 365 admin center settings; opened Brand Center overview and CDN Quickstart. The overview says only brand center settings for the later enablement step.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The Brand Center management table places site permission management in the SharePoint admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "| - Global administrator- Site administrator- Site owner | SharePoint Admin Center | Update permissions |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Only one Brand Center is allowed per organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "The SharePoint brand center currently only allows one brand center for your organization, and the Global Administrator sets it up.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "The Brand Center app is created in the tenant's primary geography.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "The SharePoint brand center currently only creates a single brand center app in the primary geo of a tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Each additional geography needing custom fonts requires an organisation asset library in a site using Public CDN.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "Each additional geography where custom fonts are wanted must have an organization asset library set up in a site that uses the Public CDN.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "The Public CDN setup choice does not change existing organisation assets library or template library configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-      "quote": "this choice doesn't change how your existing SharePoint organization assets library and template libraries are configured.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Public CDN hosts brand fonts publicly, and publishing font files creates publicly stored catalog files alongside them.",
+      "claim": "Publishing fonts creates font catalog files stored publicly in the cloud along with the fonts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-font-licensing",
       "quote": "By using this feature and publishing font files, a font catalog is created. The newly created font catalog files are publicly stored, along with the fonts, in the cloud",
@@ -388,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 29,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Anyone with the font catalog file URLs, including people outside the organisation, can access the files.",
+      "claim": "Font catalog files are accessible to anyone, including people outside the organisation, who obtains their URLs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-font-licensing",
       "quote": "The files are accessible to anyone, even people outside of your organization, who can get the URLs that link to them.",
@@ -399,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft advises against using the font feature for fonts containing proprietary information.",
+      "claim": "Microsoft warns against using the font feature for fonts containing proprietary information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-font-licensing",
       "quote": "Don't use this feature if your fonts contain proprietary information",
@@ -410,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
       "type": "licensing",
-      "claim": "Microsoft warns against using fonts with licence usage restrictions such as cloud-hosting restrictions.",
+      "claim": "Microsoft warns against using fonts whose licence restrictions prohibit cloud hosting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-font-licensing",
       "quote": "Don't use this feature if your fonts contain proprietary information, or if they have license usage restrictions, such as restrictions on cloud hosting",
@@ -421,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft advises against using the font feature if the organisation is uncomfortable making its fonts publicly available.",
+      "claim": "Microsoft advises against the font feature if the organisation is uncomfortable making fonts publicly available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-font-licensing",
       "quote": "or your organization isn't comfortable making the fonts publicly available.",
@@ -432,10 +377,65 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Site owners of the Brand Center site can use the Brand Center app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "Site owners of the brand center site will be able to use the brand center app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Access to the Brand Center app is controlled through Brand Center site permissions, which the management table places in the SharePoint admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "From the Brand center associated site, SharePoint site owners and above can update the site permissions in the SharePoint Admin Center such as adding more brand managers to the experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Brand managers cannot add fonts until a Global Administrator enables Public CDN.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "If Public CDN isn't enabled, a Global Administrator must enable it before brand managers can add fonts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Each additional geography requiring custom fonts needs an organisation asset library in a site using Public CDN.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "Each additional geography where custom fonts are wanted must have an organization asset library set up in a site that uses the Public CDN.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The setup option sits within licensed SharePoint access, which requires an assigned licence that includes SharePoint.",
+      "claim": "SharePoint access requires assignment of a licence that includes SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The setup option uses the existing SharePoint entitlement, supporting the included licensing model under the standard's product-level licensing rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
       "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
@@ -444,6 +444,17 @@
     },
     {
       "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "The Brand Center overview does not publish a Brand Center-specific licence requirement for the setup option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"brand center\" setup licensing license Public CDN optional enable later admin center; opened Brand Center overview, Font Licensing for the brand center and SharePoint service description. The overview's licence statement concerns E3/E5 PowerPoint font support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Customers with E3 or E5 licences can use Organization Font Support in PowerPoint for the web.",
@@ -454,21 +465,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "The Brand Center overview names no licence specific to Brand Center or its optional Public CDN setup choice.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint brand center licensing license requirements optional Public CDN. Read brand-center-overview in full and SharePoint service description licensing passages; the overview's licence statement concerns E3/E5 PowerPoint font support, not a separate Brand Center entitlement.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 41,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The Office 365 CDN service is included as part of a SharePoint Online subscription.",
+      "claim": "The Office 365 CDN service is included in the SharePoint Online subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/use-microsoft-365-cdn-with-spo?view=o365-worldwide",
       "quote": "The Office 365 CDN service is included as part of your SharePoint Online subscription.",
@@ -477,58 +477,146 @@
     },
     {
       "n": 42,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The Brand Center overview discusses Public CDN hosting and enablement rather than publishing its cost.",
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Only one Brand Center is currently allowed per organisation.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint brand center licensing license requirements optional Public CDN. Read brand-center-overview in full, CDN Quickstart and the CDN subscription passage; the overview gives no CDN price, while the CDN pages state subscription inclusion.",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "The SharePoint brand center currently only allows one brand center for your organization",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Learn does not state that the Brand Center setup choice calls Set-SPOTenantCdnEnabled.",
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The Brand Center app is created in the tenant's primary geography.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint brand center enable Public CDN after setup settings Set-SPOTenantCdnEnabled. Read brand-center-overview, Set-SPOTenantCdnEnabled, CDN Quickstart and CDN command passages; they describe the choice and tenant command but not that implementation relationship.",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "The SharePoint brand center currently only creates a single brand center app in the primary geo of a tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The Brand Center overview gives no more detailed later-enablement path than brand center settings in the Microsoft 365 admin center.",
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The Public CDN setup choice does not change existing SharePoint organisation assets and template library configurations.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint brand center enable Public CDN after setup settings Set-SPOTenantCdnEnabled. Read brand-center-overview in full and the returned setup excerpts; later enablement is described only as from brand center settings in the Microsoft 365 admin center.",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "this choice doesn't change how your existing SharePoint organization assets library and template libraries are configured.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "where": "Scope",
       "type": "record",
-      "claim": "The roadmap describes a setup choice, not an agent, an automated action or a required action for tenants that already set up Brand Center.",
+      "claim": "The roadmap record does not list GCC, GCC High or DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The roadmap describes a setup change without specifying an action for tenants that already set up Brand Center.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are updating the Brand Center setup experience so that administrators can set up Brand Center without enabling Public CDN.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a setup choice, not an agent or an automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this update, organizations can begin using Brand Center while deferring Public CDN until they need capabilities that depend on it, such as organizational fonts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The advice to check CDN against compliance, security and privacy policies matches Microsoft's CDN guidance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/office-365-cdn-quickstart?view=o365-worldwide",
+      "quote": "Before you make changes to the tenant CDN settings, you should verify that it meets compliance, security, and privacy policies of your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Custom font licence agreements need review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-font-licensing",
+      "quote": "For fonts obtained elsewhere or supplied with other apps, you'll need to review the license agreements that accompany those applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The October CY2026 target had passed by the stated November 2026 writing date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Brand managers can upload and manage brand assets within the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "Within the app itself, the brand managers are able to upload and manage their organization's brand assets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Data exposure, first bullet",
+      "type": "behaviour",
+      "claim": "Enabling Public CDN is described as the step that makes brand font files public.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-font-licensing",
+      "quote": "By using this feature and publishing font files, a font catalog is created. The newly created font catalog files are publicly stored, along with the fonts, in the cloud",
+      "severity": "minor",
+      "fix": "Clarify the prerequisite versus publication distinction by replacing the first sentence with: 'Public CDN is required to host brand fonts; publishing the fonts stores them and their font catalog files publicly in the cloud.' The surrounding text already warns about public access and checking licences before upload."
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Font use requires a licence covering the intended product and usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-font-licensing",
+      "quote": "Any font used in Microsoft 365 applications requires a font license that covers the conditions of font usage for the intended product.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-27T08:23:11.597Z",
+    "at": "2026-12-14T19:48:28.491Z",
     "summary": {
       "links": 8,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -539,38 +627,38 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/brand-center-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/brand-font-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/use-microsoft-365-cdn-with-spo?view=o365-worldwide",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenantcdnenabled",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/office-365-cdn-quickstart?view=o365-worldwide",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/brand-center-overview#setting-up-the-brand-center",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -579,28 +667,23 @@
         "side": "ui",
         "governs": "Whether Public CDN is enabled when Brand Center is set up",
         "docs": "https://learn.microsoft.com/sharepoint/brand-center-overview#setting-up-the-brand-center",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Org settings",
           "Brand center",
           "Public CDN"
         ],
-        "missing": [
-          "Settings",
-          "Org settings",
-          "Brand center",
-          "Public CDN"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether Public CDN is enabled when Brand Center is set up",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenantcdnenabled",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOTenantCdnEnabled",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -614,6 +697,12 @@
     },
     {
       "date": "2026-11-20",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-27",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

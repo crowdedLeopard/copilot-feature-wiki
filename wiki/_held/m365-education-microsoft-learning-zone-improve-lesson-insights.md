@@ -53,18 +53,20 @@ changes:
     note: "New briefing on the planned Learning Zone lesson insights improvement, with licensing and the organisation-wide access setting from Microsoft Learn."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ed6480598bba6589fe73d785490fb179"
 ---
 
@@ -154,4 +156,12 @@ The Learning Zone admin page (https://aka.ms/LearningZoneAdmin) holds the organi
 risk: Low. The roadmap describes educators seeing their own students' lesson answers inside Learning Zone, an app that already has reports; nothing suggests data leaves the app or that it acts on its own.
 cost: None. Microsoft Learn says there is no additional cost for Learning Zone with an eligible education licence (Microsoft 365 Education A1, A3 or A5); no separate charge for lesson insights is published.
 impact: Medium. Educators who assign Learning Zone lessons notice a changed reports experience; students do not see a change described by the roadmap.
+-->
+
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions: first bullet / absence: Microsoft has not described who besides the assigning educator can see these student results. | Found: Student activity data is shared solely with the educator who assigned the lessons and with individual students regarding their own activity. | Fix: Replace the sentence claiming that the audience is undocumented with 'Microsoft says Learning Zone student activity data is shared solely with the educator who assigned the lessons and with individual students regarding their own activity.' Cite https://support.microsoft.com/topic/data-collection-in-microsoft-learning-zone-c948c900-6c84-4649-a18f-e937909cd890 in sources. Remove the first Open questions bullet asking who else can see results; Microsoft already publishes the student activity sharing boundary. | Source: https://support.microsoft.com/topic/data-collection-in-microsoft-learning-zone-c948c900-6c84-4649-a18f-e937909cd890
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: second paragraph / absence: Microsoft Learn does not yet describe the improved lesson insights as a complete feature including opening each student's answers. | Found: Searched: "Learning Zone" "lesson insights" reports default rollout co-teachers. Read Deploy Microsoft Learning Zone and View insights for teachers; the latter documents aggregate answer breakdowns, but not opening each student's answers. | Fix: Narrow 'Microsoft Learn does not describe the improved lesson insights yet' to 'Microsoft Learn describes lesson reports and aggregated answer breakdowns; the planned option to open each student's answers is described by the roadmap.' Cite https://learn.microsoft.com/training/modules/design-deliver-interactive-lessons-microsoft-learning-zone/view-insights-teachers in sources.
 -->

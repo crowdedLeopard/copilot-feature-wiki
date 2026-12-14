@@ -133,15 +133,17 @@ changes:
     note: "Corrected SCU provisioning to cover Microsoft 365 E5 and E7 inclusion, noted that Security Copilot roles go to role-assignable groups, completed the plugin settings path and noted the two documented routes to Usage monitoring."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -244,9 +246,9 @@ cost: Variable. DSPM needs Microsoft 365 E5 or Microsoft Purview Suite, and ever
 impact: Low. Only data security staff who hold a DSPM role and Security Copilot access see the gallery; end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: Every prompt and promptbook run is billed in SCUs / cost: Every prompt and promptbook run is billed in SCUs. | Found: Provisioned capacity is billed by the hour while the overage capacity is billed on usage. ... Runs a prompt | 3.0 SCUs ... Runs a promptbook | 3.7 SCUs | Fix: Replace with 'Every prompt and promptbook run consumes SCUs.' Add 'For enabled Microsoft 365 E5 and E7 inclusion tenants, usage deducts from included monthly capacity rather than generating hourly capacity charges.' Cite https://learn.microsoft.com/copilot/security/security-copilot-inclusion, which says the default capacity 'isn't billed hourly' and its UI cost values are 'informational only, not charges'. | Source: https://learn.microsoft.com/copilot/security/security-compute-units-capacity
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Security Copilot role assignment is reached through Home menu > Owner > Role assignment > Add members. | Found: Select the home menu. Select Role assignment > Add members. ... Select the person or group. Select the Security Copilot role to assign (Copilot owner or Copilot contributor). | Fix: Extend the path to 'Home menu > Owner > Role assignment > Add members > Copilot owner or Copilot contributor'. The current route reaches the correct dialog but stops before choosing the role; the cited Navigate Security Copilot page supplies the Owner menu step. | Source: https://learn.microsoft.com/copilot/security/authentication
+- [supported, minor] Why it matters; summary; Cost and licensing: Meter; rationale: cost / cost: Every prompt and promptbook run is billed in SCUs. | Found: Provisioned capacity is billed by the hour while the overage capacity is billed on usage. ... Runs a prompt | 3.0 SCUs ... Runs a promptbook | 3.7 SCUs | Fix: Replace 'Every prompt and promptbook run is billed in SCUs' with 'Every prompt and promptbook run consumes SCUs.' Add to the Meter paragraph: 'For enabled Microsoft 365 E5 and E7 inclusion tenants, usage deducts from included monthly capacity rather than generating hourly capacity charges.' Cite https://learn.microsoft.com/copilot/security/security-copilot-inclusion, which states that default capacity 'isn't billed hourly' and its UI cost values are 'informational only, not charges'. | Source: https://learn.microsoft.com/copilot/security/security-compute-units-capacity
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Security Copilot role assignment is reached through Home menu > Owner > Role assignment > Add members. | Found: Select the ... home menu. ... Select Role assignment > Add members. ... Select the Security Copilot role to assign (Copilot owner or Copilot contributor). | Fix: Extend the path to 'Home menu > Owner > Role assignment > Add members > Copilot owner or Copilot contributor'. The existing path reaches the correct dialog but stops before choosing the role; the cited https://learn.microsoft.com/copilot/security/navigating-security-copilot supplies the Owner menu step. | Source: https://learn.microsoft.com/copilot/security/authentication
 -->
