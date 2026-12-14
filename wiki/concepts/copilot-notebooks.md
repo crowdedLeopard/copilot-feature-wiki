@@ -4,8 +4,8 @@ title: "Copilot Notebooks: where does the content live, and who can switch it of
 slug: "copilot-notebooks"
 summary: "Copilot Notebooks is a persistent workspace that grounds Copilot on a user's chats, references and files. Administrators can allow or block creation through Cloud Policy; storage, licensing and compliance have separate requirements."
 created: "2026-11-24"
-updated: "2026-11-24"
-version: 2
+updated: "2026-12-14"
+version: 3
 tags: ["copilot-notebooks","copilot-pages","cloud-policy","m365-copilot","ediscovery","data-governance","admin-controls","licensing"]
 covers: []
 sources:
@@ -36,7 +36,10 @@ sources:
   - title: "Plan security, compliance, and governance"
     url: "https://learn.microsoft.com/sharepoint/dev/embedded/compliance/security-and-compliance"
     kind: "learn"
-related: ["cloud-policy","ediscovery","retention","sensitivity-labels","auditing","teams-meetings-in-copilot-notebooks","onenote-multimodal-capture-in-copilot-notebooks-android","m365-copilot-copilot-workspaces-updates"]
+  - title: "Learn about retention for SharePoint and OneDrive"
+    url: "https://learn.microsoft.com/purview/retention-policies-sharepoint"
+    kind: "learn"
+related: ["cloud-policy","ediscovery","retention","sensitivity-labels","auditing","onenote-multimodal-capture-in-copilot-notebooks-android","m365-copilot-copilot-workspaces-updates","m365-app-new-copilot-notebooks-design-in-the-m365-copilot-app"]
 controls:
   - governs: "Whether users can create and view Copilot Pages and Copilot Notebooks"
     scope: "tenant"
@@ -50,7 +53,7 @@ controls:
       docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
     note: "Preview Graph beta. resourceType microsoft.copilot.copilotpagesnotebooks; properties.value as the string \"0\" (disabled) or \"1\" (enabled). Mode applyOnce applies it; default monitorOnly only detects drift. Tenant-level only."
 confidence: "medium"
-dependents: 9
+dependents: 44
 changes:
   - date: "2026-11-24"
     note: "New concept page: where Copilot Notebooks content is stored, the Cloud Policy setting that controls creation, licensing and compliance limits."
@@ -62,18 +65,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Corrected after the independent check: Conditional Access and container sensitivity label statements now note the differing SharePoint Embedded guidance for legacy storage; two checklist items without control rows removed; retention source added."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
-  version: 2
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "819b9abd6946eac0d3f98c7752b2314c"
+  hash: "86a0004e720b85e6946b1024d75fc11a"
 ---
 
 ## What it is
@@ -109,7 +116,7 @@ Content in OneDrive for Business counts against the user's OneDrive storage limi
 - **Disabling creation hides existing Notebooks.** The Notebooks module is hidden in the Microsoft Copilot app and sharing links to Notebooks stop working. Existing items are not deleted, and the files stay in OneDrive and SharePoint.
 - **One container, two policies (legacy content).** The legacy container is created when either the Copilot policy or the Loop *Create Loop workspaces in Loop* policy allows it. Disabling only one still lets the other app create it; disable both for the same user.
 - **Recovery differs by storage.** For legacy Notebooks there is no end-user recycle bin, and neither administrators nor users can recover an individually deleted notebook. The storage page says deleted pages and notebooks can be found in the OneDrive recycle bin for the OneDrive-stored items.
-- **Compliance gaps.** The Copilot compliance summary says Information Barriers are unsupported for Notebooks; the SharePoint Embedded security page separately documents a beta informationBarrier property, leaving its applicability to Notebooks unresolved. Conditional Access applies only to the whole Microsoft Copilot app. Notebooks have no container sensitivity label, because they share a container with Copilot Pages.
+- **Compliance gaps.** The Copilot compliance summary says Information Barriers are unsupported for Notebooks; the SharePoint Embedded security page separately documents a beta informationBarrier property, leaving its applicability to Notebooks unresolved. The Copilot compliance summary describes Conditional Access as app-level only; the SharePoint Embedded security page separately documents container-level ConditionalAccessPolicy, so the guidance differs for legacy storage. The Copilot compliance summary says Notebooks have no container sensitivity labels because they share a container with Copilot Pages; the SharePoint Embedded security page separately documents setting container sensitivity labels, so the guidance differs for legacy storage.
 - **No per-container quota.** Microsoft states there is no admin control to set quota limits on individual containers.
 - **Delayed effect.** A policy change can take up to 90 minutes to show, or up to 24 hours if no policy configuration existed before.
 - **Blocked WebSockets.** Real-time collaboration needs WebSocket traffic to `*.svc.ms` and `*.office.com`.
@@ -141,8 +148,6 @@ The setting does not delete content, and it does not set sensitivity labels, ret
 - Confirm which users hold the Microsoft Copilot or Copilot Chat licence the requirements page names.
 - Identify legacy Notebooks created before November 2025 and the user-owned containers that hold them.
 - Test that WebSocket traffic to the endpoints Microsoft lists reaches users.
-- Search the Purview audit log for the `.pod` file extension to see Notebooks activity.
-- Confirm that your eDiscovery managers know to add the user-owned container as a data source.
 
 ## Open questions
 
@@ -151,11 +156,10 @@ The setting does not delete content, and it does not set sensitivity labels, ret
 - Does Microsoft intend to add settings for individual notebook features, such as audio overview or new reference types, beyond the creation policy?
 - How will future changes to Copilot Notebooks affect its policy and storage?
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / applicability: Notebook content stored in OneDrive follows OneDrive retention rules rather than constituting a separate retention store. | Found: When a user changes an item that's subject to retention from a retention policy or a retention label that marks items as a record, or deletes any item subject to retention, the original content is copied to the Preservation Hold library. | Fix: Add https://learn.microsoft.com/purview/retention-policies-sharepoint to sources for the statement that OneDrive-stored content follows OneDrive retention rules. | Source: https://learn.microsoft.com/purview/retention-policies-sharepoint
-- [supported, minor] Risks and limits: Compliance gaps / applicability: Conditional Access applies only to the whole Microsoft Copilot app. | Found: Only applies at the app level. Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app, [Conditional Access](/en-us/sharepoint/control-access-from-unmanaged-devices) applies to the entire app at m365.cloud.microsoft. | Fix: Replace the sentence with: 'The Copilot compliance summary describes Conditional Access as app-level only; the SharePoint Embedded security page separately documents container-level ConditionalAccessPolicy, so the guidance differs for legacy storage.' The second page is https://learn.microsoft.com/sharepoint/dev/embedded/compliance/security-and-compliance and documents Set-SPOContainer -Identity <ContainerSiteURL> -ConditionalAccessPolicy <SPOConditionalAccessPolicyType>. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
-- [supported, minor] Risks and limits: Compliance gaps / applicability: Notebooks have no container sensitivity label because they share a container with Copilot Pages. | Found: Copilot Notebooks don't have container sensitivity labels because they share a container with all Copilot Pages. | Fix: Replace the sentence with: 'The Copilot compliance summary says Notebooks have no container sensitivity labels because they share a container with Copilot Pages; the SharePoint Embedded security page separately documents setting container sensitivity labels, so the guidance differs for legacy storage.' The second page is https://learn.microsoft.com/sharepoint/dev/embedded/compliance/security-and-compliance and states that administrators can set and remove container sensitivity labels using SharePoint PowerShell. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
-- [contradicted, minor] What to check; Governance controls table / consistency: The checklist names audit searching and eDiscovery data-source configuration, but neither control has a row in the controls table. | Found: Search the Purview audit log for the `.pod` file extension ... Confirm that your eDiscovery managers know to add the user-owned container as a data source. Table: Whether users can create and view Copilot Pages and Copilot Notebooks. | Fix: Remove the two checklist bullets beginning 'Search the Purview audit log' and 'Confirm that your eDiscovery managers' because their controls have no table rows. Keep the supported Watching prose; do not add control rows.
+- [supported, minor] What it is > Where the content lives, first paragraph / behaviour: Microsoft's storage page places current Pages and Notebooks in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: Replace the sentence about the admin policies and requirements pages with: 'The admin policies, requirements and compliance summary pages still describe SharePoint Embedded storage; the compliance summary also lists no end-user recycle bin, while the storage page documents OneDrive storage and recycling for newer items.' The differing page is https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary, whose storage and recycle-bin statements are not qualified as legacy-only. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
+- [supported, minor] Why it matters, first paragraph / applicability: Content stored in OneDrive or SharePoint Embedded is governed through those stores' sharing mechanisms. | Found: SharePoint and OneDrive provide a rich collaboration environment where people inside and outside your organization can work together, coauthoring documents. | Fix: Add https://learn.microsoft.com/sharepoint/introduction to sources for the general OneDrive sharing premise. Also add https://learn.microsoft.com/purview/create-retention-policies for the distinction between SharePoint and OneDrive retention locations described in the retention correction. The already-cited SharePoint Embedded security page supports its consuming-tenant governance and guest-sharing mechanisms. | Source: https://learn.microsoft.com/sharepoint/introduction
+- [supported, minor] Governance controls: Watching / applicability: Retention policies configured for all SharePoint sites are enforced for Notebooks. | Found: Retention policies from Microsoft Purview Data Lifecycle Management configured for all SharePoint sites are enforced for all Copilot Pages and Copilot Notebooks. | Fix: Replace the retention sentence with: 'The Copilot compliance summary says retention policies configured for all SharePoint sites are enforced for all Notebooks. Microsoft's retention-policy setup documentation lists SharePoint sites and OneDrive accounts as separate locations, so check the location appropriate to the notebook's storage.' Cite https://learn.microsoft.com/purview/create-retention-policies alongside the existing compliance summary to make that difference explicit. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
 -->

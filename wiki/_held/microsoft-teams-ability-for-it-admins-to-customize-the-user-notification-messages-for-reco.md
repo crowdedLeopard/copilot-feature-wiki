@@ -97,18 +97,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 54
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "892e995a5e903e8fe468061037c6611c"
 ---
 
@@ -215,9 +217,13 @@ cost: Low. The only cost the sources show is admin time to write, translate and 
 impact: Low. Admins configure it, and users notice only where a policy carries custom text; the page says all participants in a meeting follow the organiser's settings.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: Calls; controls[2].note; Governance controls; Open questions / absence: How the calling-policy custom-message parameters apply is not documented, and their effect is merely unconfirmed. | Found: This feature has not been fully released yet, so the setting will have no effect. This policy controls whether custom strings can be shown for recording and transcription in user's Teams Calls. It need to work with RecordingAndTranscriptionCustomMessageIdentifier. | Fix: Replace 'how they apply is not documented' in Scope, the unconfirmed-effect wording in controls[2].note and the equivalent governance/open-question wording with: 'The Set-CsTeamsCallingPolicy reference describes the custom-message parameters but explicitly warns that the feature has not been fully released and the settings will have no effect. Its enable parameter also requires RecordingAndTranscriptionCustomMessageIdentifier. This conflicts with the roadmap status of Launched; do not rely on this route for call notifications.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps. Leave the separate question about its undocumented admin UI intact. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout; Governance controls / applicability: Meeting policies can be assigned to pilot users or groups and use normal meeting-policy assignment rules. | Found: You can assign a policy directly to users, either individually or at scale through a batch assignment (if supported for the policy type), or to a group that the users are members of (if supported for the policy type). | Fix: Add https://learn.microsoft.com/microsoftteams/meeting-policies-overview to sources for the meeting-policy assignment guidance. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-overview
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; controls / consistency: The checklist's policy-assignment checks and assignment actions have a corresponding control row. | Found: Check which meeting policies your users hold ... Assign the test policy to a pilot group ... Assign the policy more widely ... Controls cover enabling custom messages, selecting message text and the calling-policy parameter, not policy assignments. | Fix: The checklist's 'Check which meeting policies your users hold', 'Assign the test policy to a pilot group' and 'Assign the policy more widely' steps have no policy-assignment row. Remove those three bullets to resolve the mismatch without adding a control row.
+- [supported, minor] summary; What's changing; Risk assessment; Scope: Calls; controls[2].note; Open questions / availability: The feature's Learn page says custom messages are not supported in 1:1 calls. | Found: Custom messages are not supported in 1:1 calls. | Fix: Keep the feature-page qualification. Add to the scope discussion: 'Microsoft's November 17, 2026 Copilot release notes also describe custom recording and transcription messages during calls, without resolving which call types are supported.' Cite https://learn.microsoft.com/copilot/improve/release-notes#november-17,-2026, whose text says Teams now allows admins to customise notifications during calls. | Source: https://learn.microsoft.com/microsoftteams/recording-transcription-custom-message
+- [supported, minor] controls[0].api; rendered Governance controls table / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -EnableRecordingAndTranscriptionCustomMessage $true is the documented Boolean setting for custom messages. | Found: This feature has not been fully released yet, so the setting will have no effect. This policy controls whether custom strings can be shown for recording and transcription in user's Teams meetings. | Fix: Add to the existing PowerShell caveat: 'The Set-CsTeamsMeetingPolicy reference also warns that both custom-message settings have no effect because the feature has not been fully released, despite the feature guide documenting the UI and the roadmap reporting Launched.' Keep the correctly named call and cite its existing reference. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
+- [supported, minor] Governance guidance: Before rollout and At rollout; Governance controls / applicability: Custom meeting policies can be assigned to pilot users or groups using meeting-policy assignment rules. | Found: You can assign a policy directly to users, either individually or at scale through a batch assignment (if supported for the policy type), or to a group that the users are members of (if supported for the policy type). | Fix: Cite https://learn.microsoft.com/microsoftteams/meeting-policies-overview for the existing meeting-policy assignment statements; it is missing from sources. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-overview
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: The checklist's policy-assignment checks and actions have a corresponding control row. | Found: 'Check which meeting policies your users hold'; 'Assign the test policy to a pilot group'; 'Assign the policy more widely'. The table covers enabling messages, selecting message text and the calling-policy parameter, not policy assignments. | Fix: Remove the three bullets beginning 'Check which meeting policies your users hold', 'Assign the test policy to a pilot group' and 'Assign the policy more widely'; these assignment controls have no table row. Do not add a control row as part of this correction.
 -->

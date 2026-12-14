@@ -156,18 +156,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 95 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-14"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
-  unconfirmed: 0
+  claims: 95
+  confirmed: 94
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "8f05fd53e7ed1b2c7bcd42ba40ddb2fe"
 ---
 
@@ -276,8 +278,10 @@ cost: Low. The SDK is open source and its Learn pages name no SDK-specific Micro
 impact: Low. Developers, data scientists and makers who choose to install the package notice it; most users and administrators see no change unless a script runs against their environment.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Cost and licensing / licensing: The licence requirements for tables page says users can create custom tables with a Dynamics 365, Power Apps or Power Automate licence. | Found: Searched: '"create custom tables" "Power Automate" "license"' and '"create custom tables" "Dynamics 365" "Power Apps"'; opened data-platform-entity-licenses (redirects to Dynamics-365 licensing guidance) and training/modules/create-manage-entities/4-licensing; no matching creation entitlement. | Fix: Remove the sentence 'The licence requirements for tables page says users can create custom tables with a Dynamics 365, Power Apps or Power Automate licence.' The cited URL now redirects to https://www.microsoft.com/licensing/guidance/Dynamics-365; the training page discusses table-use licensing, not this three-product creation entitlement. Retain the separately supported OAuth licensing statements.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Application users and roles are configured through Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app. | Found: Select + New app user ... Select + Add an app ... Under Business Unit, select a business unit ... Select the edit icon to select security roles for the new application user. | Fix: Extend controls[1].ui.path and the rendered route to 'Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app > security roles edit icon'. Retain the note about choosing the app and business unit. The selector is documented at https://learn.microsoft.com/power-platform/admin/manage-application-users. | Source: https://learn.microsoft.com/power-platform/admin/manage-application-users
+- [supported, minor] controls[1].ui; Governance controls / admin-path: Application-user creation and roles are reached through Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app. | Found: Select + New app user to open the Create a new app user pane. 7. Select + Add an app ... 9. Under Business Unit, select a business unit ... 11. Select the edit icon to select security roles for the new application user. | Fix: Extend controls[1].ui.path and the rendered route to 'Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app > security roles edit icon'. Keep the note about choosing the application and business unit. The remaining selector is documented at https://learn.microsoft.com/power-platform/admin/manage-application-users. | Source: https://learn.microsoft.com/power-platform/admin/manage-application-users
 -->

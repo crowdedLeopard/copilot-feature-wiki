@@ -111,15 +111,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 112 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 124 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 112
-  confirmed: 111
+  claims: 124
+  confirmed: 123
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -231,11 +233,11 @@ cost: Variable. Sales Order Agent is billed in Copilot Credits per email, attach
 impact: Medium. Business Central administrators and the sales teams who review agent tasks notice it; the roadmap item says it is enabled for end users automatically.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[5].ui; Governance controls table; Governance guidance: After rollout / admin-path: Agents > Sales Order Agent account > View tasks leads to inspection of tasks, steps and log entries. | Found: On the **Agent Tasks** page, use one of the following options: | Fix: Keep the path and add to controls[5].note: 'On Agent Tasks, select Task ID for an active task, drill into Steps Done for execution steps, or choose View log entries > entry > View details for detailed logs.' Apply the same note in the rendered table. | Source: https://learn.microsoft.com/dynamics365/business-central/sales-order-agent-setup
-- [supported, minor] Scope; Governance guidance: Before rollout / role: Creating an instance requires Configure All Agents, system permission ID 9665. | Found: To create a Sales Order Agent instance, you need the **Configure All Agents** system permission (ID 9665). | Fix: Retain the setup-page requirement but add: 'The separate preview Agent permissions page also describes Create Extension Agent permission through D365 Agent, subject to Agent Configuration Rights, for creating extension-agent instances from the role center.' Cite https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-permissions in sources. | Source: https://learn.microsoft.com/dynamics365/business-central/sales-order-agent-setup
-- [supported, minor] Open questions / behaviour: Learn says the agent runs as its own user without inheriting the task reviewer's permissions. | Found: Sales Order Agent runs under its own user account and doesn't inherit permissions from the person reviewing the task. | Fix: Add to the existing identity question: 'Learn's separate Agent permissions (preview) page describes task permissions as the intersection of the scheduling user's and agent's permissions, changing to the responding user's permissions after intervention.' Cite https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-permissions in sources. | Source: https://learn.microsoft.com/dynamics365/business-central/sales-order-agent-setup
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instruction to inspect Attachments and adjust limits is represented in the controls table. | Found: Read the **Attachments** page for skipped files and the stated reasons, and adjust limits, formats or the **Analyze attachments** setting accordingly. / The table has no Attachments inspection or attachment-limit control row. | Fix: Remove the After rollout checklist bullet beginning 'Read the Attachments page for skipped files'. Keep the diagnostic description elsewhere; do not add a control row or imply that the fixed PDF page limit is configurable.
+- [supported, minor] Scope; Governance guidance: Before rollout / role: The setup page requires Configure All Agents, system permission ID 9665, to create an instance. | Found: To create a Sales Order Agent instance, you need the **Configure All Agents** system permission (ID 9665). | Fix: Retain the setup-page requirement but add: 'The separate preview Agent permissions page also says D365 Agent grants Create Extension Agent for creating extension-agent instances from the role center, subject to Agent Configuration Rights.' Add https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-permissions to sources. | Source: https://learn.microsoft.com/dynamics365/business-central/sales-order-agent-setup
+- [supported, minor] controls[5].ui; Governance controls table; Governance guidance: After rollout / admin-path: Agents > Sales Order Agent account > View tasks leads to inspection of tasks, execution steps and log entries. | Found: Select the Sales Order Agent account you want to inspect, and then choose **View tasks**. | Fix: Keep the path and add to controls[5].note: 'On Agent Tasks, select Task ID to open an active task, drill into Steps Done to inspect execution steps, or choose View log entries > entry > View details for detailed logs.' Apply the same note in the rendered table. | Source: https://learn.microsoft.com/dynamics365/business-central/sales-order-agent-setup
+- [supported, minor] Open questions / behaviour: The setup page says the agent does not inherit the task reviewer's permissions. | Found: Sales Order Agent runs under its own user account and doesn't inherit permissions from the person reviewing the task. | Fix: Add to the existing identity question: 'The separate Agent permissions (preview) page describes task permissions as the intersection of the scheduling user's and agent's permissions, changing to the responding user's permissions after intervention.' Add https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/ai-development-toolkit-permissions to sources. | Source: https://learn.microsoft.com/dynamics365/business-central/sales-order-agent-setup
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instruction to inspect Attachments and adjust limits is represented in the controls table. | Found: Read the **Attachments** page for skipped files and the stated reasons, and adjust limits, formats or the **Analyze attachments** setting accordingly. / The controls table has no Attachments inspection or attachment-limit control row. | Fix: Remove the After rollout checklist bullet beginning 'Read the Attachments page for skipped files'. Keep the diagnostic description elsewhere; do not add a control row or imply that the fixed PDF page limit is configurable.
 -->

@@ -28,8 +28,8 @@ sources:
   - title: "Overview of Dynamics 365 Workforce Engagement Management MCP tools"
     url: "https://learn.microsoft.com/dynamics365/customer-service/develop/workforce-mcp-tools-overview-service-agent"
     kind: "learn"
-  - title: "Approve or reject time-off requests"
-    url: "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_time_off_request"
+  - title: "Approve or reject WEM requests"
+    url: "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_supervisor_requests"
     kind: "learn"
   - title: "View Workforce Engagement Management requests"
     url: "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/list_wem_requests"
@@ -77,7 +77,7 @@ controls:
     note: "Dataverse Web API call; the request body sets @odata.id to the role. The WEM roles page is a preview and says its roles apply only within the WEM app."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-14"
 roadmapModified: "2026-11-21T02:55:45"
 changes:
   - date: "2026-11-21"
@@ -98,28 +98,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 7 of 80 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-14"
+    note: "Corrected against current Learn: the decision tool is now decide_wem_supervisor_requests and covers shift-swap and shift-bid, bulk decisions need confirmation, a rejection reason is optional, and the list limit is updated."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 91 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-14"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 72
-  unconfirmed: 1
-  contradicted: 7
-  attempts: 1
-  hash: "4dfc143da43a3010939312bf266d653b"
+  claims: 91
+  confirmed: 90
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "568702385e1f563a8c0017a41ba88c39"
 ---
 
 ## What's changing
 
-Dynamics 365 Workforce Engagement Management (WEM) now offers three Model Context Protocol (MCP) tools that let people work with workforce requests in a chat conversation: list requests, open one request, and approve or reject a time-off request. Representatives and supervisors do not typically use the tools directly. The Learn overview says they interact with a conversational experience, and that Service Agent "determines which tool to use, invokes it in the background, and presents the result in the conversation".
+Dynamics 365 Workforce Engagement Management (WEM) now offers Model Context Protocol (MCP) tools that let people work with workforce requests in a chat conversation: list requests, open one request, and approve or reject a request. Representatives and supervisors do not typically use the tools directly. The Learn overview says they interact with a conversational experience, and that Service Agent "determines which tool to use, invokes it in the background, and presents the result in the conversation".
 
 The roadmap item describes the integration as Microsoft 365 Copilot, while the Learn overview names Service Agent as its example experience. This briefing reports both and does not equate them.
 
-The tools are `list_wem_requests` (read-only, shown as an interactive list), `get_wem_request_details` (read-only, shown as an interactive card) and `decide_wem_time_off_request` (writes data, returns a text confirmation). Supervisors can review requests for their planning group and, with the required reviewer permission, approve or reject pending time-off requests. A rejection needs a reason, which is saved as the reviewer note. The decision tool does not overwrite a decision another reviewer already made. Representatives can list their own requests, check status and open the details. Shift-swap and shift-bid requests can be listed and opened but not decided through these tools.
+The tools include `list_wem_requests` (read-only, shown as an interactive list), `get_wem_request_details` (read-only, shown as an interactive card) and `decide_wem_supervisor_requests` (applies a single-request decision immediately and returns text; for multiple requests it writes nothing and returns an interactive preview for confirmation). Supervisors can review requests for their planning group and, with the required reviewer permission, approve or reject pending requests. A rejection reason is optional, but the assistant asks for one; it is saved as the reviewer note. The decision tool does not overwrite a decision another reviewer already made. Representatives can list their own requests, check status and open the details. The roadmap record describes decisions as time-off only; current Learn documentation permits supervisors with reviewer access to approve or reject pending time-off, shift-swap and shift-bid requests.
 
 The roadmap record gives the status as Launched, with a preview date of June CY2026, a target date of July CY2026 and release phases General Availability and Preview. The Learn tool pages say tool names, parameters and response formats can change over time.
 
@@ -132,7 +136,7 @@ Microsoft has not stated the arrival default for these WEM tools. Service Agent 
 ## Risk assessment
 
 **Data exposure**
-- `list_wem_requests` defaults to team scope and, with no filters, returns all requests the caller can access, of every type, across all dates and statuses. The default result count is 25, capped at 200. For team scope it relies on Dataverse and WEM security. The control is the security roles row below.
+- `list_wem_requests` defaults to team scope and, with no filters, returns all requests the caller can access, of every type, across all dates and statuses. The default result limit is 25. The maximum is 200 unless expanded retrieval is enabled for this tool, when it supports up to 5,000; safety limits can return a smaller page. For team scope it relies on Dataverse and WEM security. The control is the security roles row below.
 - Request details can include notes, review information and, for time-off, the time-off window. They appear in chat to whoever the roles allow.
 
 **Security & identity**
@@ -140,8 +144,8 @@ Microsoft has not stated the arrival default for these WEM tools. Service Agent 
 - The tool pages name "reviewer permission" without naming a role. The preview WEM roles page shows WFM Administrator and WFM Scheduler holding "Approve or decline a time-off request"; confirm that this is the permission the tools check.
 
 **Autonomy & actions**
-- The decision tool changes data: it sets the request to approved or rejected and records the reviewer. It refuses shift-swap and shift-bid records and does not overwrite an existing decision.
-- When a name or agent reference matches more than one pending request, the tool lists the candidates instead of guessing. Test whether the chat experience also asks for confirmation before it approves or rejects.
+- The decision tool changes data: it sets the request to approved or rejected and records the reviewer. It does not overwrite an existing decision. The roadmap record describes decisions as time-off only; current Learn documentation permits supervisors with reviewer access to approve or reject pending time-off, shift-swap and shift-bid requests.
+- A single-request decision applies immediately. For multiple requests, the assistant previews the decision and waits for confirmation before writing changes.
 
 **Change & support**
 - Learn warns that tool names, parameters and response formats can change, so anything built on them needs retesting after service updates.
@@ -168,7 +172,7 @@ Supervisors see requests within their authorised planning group, and customer se
 ### At rollout
 - Pilot with a small group of supervisors and representatives, and check that a representative sees only their own requests and a supervisor only their planning group.
 - Approve and reject a test time-off request, and check that the reviewer is recorded and a rejection saves its reason as the reviewer note.
-- Tell supervisors that shift-swap and shift-bid requests can be listed and opened in chat but not decided there.
+- Tell supervisors that the roadmap record describes decisions as time-off only, while current Learn documentation permits supervisors with reviewer access to approve or reject pending time-off, shift-swap and shift-bid requests.
 
 ### After rollout
 - Re-check role assignments after reorganisations or planning group changes, since scope follows them.
@@ -196,7 +200,6 @@ Service Agent supports organization- and profile-level visibility overrides for 
 - Which licence covers these tools for Microsoft 365 Copilot or Service Agent users, and is any meter involved? Watch the Learn overview and the Dynamics 365 licensing guide.
 - What happens on arrival: is the experience on for every WEM user, or does an administrator switch it on? Watch Message center and the Learn overview.
 - Which security role or privilege is the "reviewer permission" that the decision tool checks?
-- Does the chat experience ask the supervisor to confirm before it approves or rejects a time-off request?
 - Are the Microsoft 365 Copilot experience in the roadmap and the Service Agent experience in the Learn overview the same surface?
 
 <!-- rationale
@@ -208,12 +211,5 @@ impact: Medium. It affects Workforce Engagement Management supervisors, who revi
 <!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: opening paragraph / behaviour: WEM now offers three MCP tools for workforce requests. | Found: | `list_wem_supervisor_requests` | View the supervisor review queue | Lists pending requests or decision history, with filters and counts for time-off, shift swap, and shift bid requests. | | Fix: Remove 'three' from the opening sentence. The cited overview now lists eight tools, not the three described in the briefing; no additional tool catalogue needs to be added. | Source: https://learn.microsoft.com/dynamics365/customer-service/develop/workforce-mcp-tools-overview-service-agent
-- [contradicted, blocker] What's changing: tool list / behaviour: The current decision tool is named decide_wem_time_off_request. | Found: | Internal tool name | `decide_wem_supervisor_requests` | | Fix: Replace the decision-tool identifier with `decide_wem_supervisor_requests` and use https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_supervisor_requests for its source. The formerly cited URL now serves the updated decision capability. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_time_off_request
-- [contradicted, blocker] What's changing: tool list / behaviour: The decision tool returns a text confirmation without distinguishing single and multiple requests. | Found: For a single request, this tool is text-only and renders no widget. For more than one request, it renders an interactive confirmation card summarizing the preview. | Fix: Replace 'writes data, returns a text confirmation' with 'applies a single-request decision immediately and returns text; for multiple requests it writes nothing and returns an interactive preview for confirmation', as documented at https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_supervisor_requests. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_time_off_request
-- [contradicted, blocker] What's changing: rejection reason / behaviour: A rejection needs a reason. | Found: A rejection reason is optional, but the assistant asks for one when you reject a request. | Fix: Replace 'A rejection needs a reason' with 'A rejection reason is optional, but the assistant asks for one'. Attribute this to the current Learn decision reference; the roadmap record still describes the earlier time-off workflow. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_time_off_request
-- [contradicted, blocker] What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: Shift-swap and shift-bid requests cannot be approved or rejected through these tools. | Found: Use this capability when you're a supervisor deciding one or more pending Workforce Engagement Management (WEM) requests—time-off, shift-swap, or shift-bid—and want to approve or reject them in chat. | Fix: Replace the prohibition and the claim that the tool refuses swaps and bids with: 'The roadmap record describes decisions as time-off only; current Learn documentation permits supervisors with reviewer access to approve or reject pending time-off, shift-swap and shift-bid requests.' Replace the rollout bullet with that same distinction; cite https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_supervisor_requests. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_time_off_request
-- [contradicted, blocker] Risk assessment: Data exposure / behaviour: The listing result count is capped at 200. | Found: Expanded retrieval supports up to 5,000 when enabled for this tool; otherwise the maximum is 200. A smaller page can be returned to stay within safety limits. | Fix: Replace 'The default result count is 25, capped at 200' with 'The default result limit is 25. The maximum is 200 unless expanded retrieval is enabled for this tool, when it supports up to 5,000; safety limits can return a smaller page.' Keep the existing list_wem_requests citation. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/list_wem_requests
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: When a name or agent reference matches multiple pending requests, the decision tool lists candidates rather than guessing. | Found: Searched: 'decide_wem_time_off_request matches' and 'decide_wem_supervisor_requests multiple name'; read current decision inputs and get_wem_request_details lookup behavior. Decisions require requestIds; documented name-disambiguation cards concern opening details, not the claimed decision lookup. | Fix: Remove the sentence 'When a name or agent reference matches more than one pending request, the tool lists the candidates instead of guessing.' Current decision documentation does not establish that safeguard.
-- [contradicted, blocker] Risk assessment: Autonomy & actions; Open questions: confirmation / absence: Whether chat asks for confirmation before approving or rejecting is still undocumented. | Found: A single-request decision applies immediately. For multiple requests, the assistant previews the decision and waits for confirmation before writing any changes. | Fix: Replace the confirmation test's uncertainty and remove the corresponding open question. State: 'A single-request decision applies immediately. For multiple requests, the assistant previews the decision and waits for confirmation before writing changes.' Cite the existing WEM overview. | Source: https://learn.microsoft.com/dynamics365/customer-service/develop/workforce-mcp-tools-overview-service-agent
+- [contradicted, blocker] Scope: second paragraph / role: The decision tool requires supervisor or reviewer access specifically to time-off requests. | Found: Supervisor or reviewer access to Workforce Engagement Management requests. Use this capability when you're a supervisor deciding one or more pending Workforce Engagement Management (WEM) requests—time-off, shift-swap, or shift-bid | Fix: In Scope, replace 'supervisor or reviewer access to time-off requests for deciding' with 'supervisor or reviewer access to Workforce Engagement Management requests for deciding', as stated at https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_supervisor_requests. Access must concern the requests being decided, not a time-off-specific prerequisite. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_supervisor_requests
 -->

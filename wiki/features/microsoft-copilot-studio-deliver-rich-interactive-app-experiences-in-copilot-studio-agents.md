@@ -145,15 +145,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 110 statements confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 108 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-07"
+  status: "verified-with-gaps"
+  date: "2026-12-14"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 108
+  claims: 99
+  confirmed: 99
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -258,4 +260,11 @@ The package reject call rejects a pending package title submission; it does not 
 risk: Medium. An MCP server supplies HTML that the host renders in the conversation, and the app can call that server's tools. Microsoft documents sandboxing and server-level controls, but none specific to MCP apps.
 cost: Variable. Microsoft Copilot harness experiences consume Copilot Credits for LLM tokens, MCP tools and the harness; a separate MCP app-rendering rate is not documented.
 impact: Low. Makers who connect a UI-enabled MCP server and the users of those agents notice it; nothing in the sources says existing agents change.
+-->
+
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Scope; Open questions / availability: The briefing calls the supported Copilot surface Microsoft 365 Copilot. | Found: MCP apps are supported in Microsoft Copilot and Copilot Studio preview chat. | Fix: When attributing the supported-surface list to the MCP apps page in What's changing, Scope and Open questions, replace 'Microsoft 365 Copilot' with the page's current name, 'Microsoft Copilot'. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/mcp-apps
+- [supported, minor] controls[3].note; Governance controls / applicability: The data-policy row says the source does not mention MCP apps, although its documented reach includes Copilot Studio agents. | Found: These data policies apply to Copilot Studio agents in the environments included in the policy's scope. | Fix: Replace 'General control: the page does not mention MCP apps.' in controls[3].note and the rendered row with 'Applies to Copilot Studio agents in the environments included in the policy scope; blocking Power Platform connectors also blocks access to tools in connected MCP servers.' Keep the existing cmdlet notes. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
 -->

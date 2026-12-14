@@ -56,7 +56,7 @@ sources:
     url: "https://learn.microsoft.com/graph/api/user-assignlicense"
     kind: "learn"
 videos: []
-related: ["m365-copilot-reference-files-saved-in-sharepoint-libraries-and-onedrive-folders-when-creat","sensitivity-labels"]
+related: ["m365-copilot-reference-files-saved-in-sharepoint-libraries-and-onedrive-folders-when-creat"]
 controls:
   - governs: "Which users hold the Microsoft 365 Copilot add-on licence"
     scope: "user"
@@ -93,7 +93,7 @@ controls:
     note: "The route selects the policy location. Rule condition is Content contains > Sensitivity labels. The API call is the reference's Copilot example, after New-DlpCompliancePolicy -EnforcementPlanes @(\"CopilotExperiences\") creates the policy."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-20"
+updated: "2026-12-14"
 roadmapModified: "2026-10-20T23:00:34"
 changes:
   - date: "2026-11-19"
@@ -110,19 +110,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected the DLP licensing: the Copilot DLP page requires an E5 licence to configure the sensitivity-label condition, now stated in Cost and licensing, the checklist and the cost rationale."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 61
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "30583ae83f3e11bc29e2ba44a4ca3a8c"
+  contradicted: 0
+  attempts: 0
+  hash: "34bd82a199e199fea9f7786fd1e2769f"
 ---
 
 ## What's changing
@@ -160,7 +164,7 @@ The release note describes an available capability invoked by naming a file in a
 
 The release note and roadmap item name no licence tier, meter or charge for this feature. Learn's Copilot overview describes users who hold the Microsoft 365 Copilot add-on licence as having the full experience of Copilot in Word, Excel, PowerPoint and OneNote. Users with Microsoft 365 Copilot (Basic), unlike Copilot Chat (Basic), can use Copilot in those apps without the add-on; some features are subject to fair use limits. Learn documents Basic and Premium experiences for Copilot in PowerPoint; the release-note entry does not distinguish entitlement specifically for implicit SharePoint and OneDrive file references.
 
-The controls that limit this feature carry their own requirements. Restricted Content Discovery can be configured if the organisation is licensed for Copilot and has SharePoint Advanced Management available. The DLP page for Copilot refers licensing to Microsoft 365 Enterprise Plans and the Microsoft 365 service descriptions. Indirect cost is admin time to review site permissions, build DLP policies and brief users.
+The controls that limit this feature carry their own requirements. Restricted Content Discovery can be configured if the organisation is licensed for Copilot and has SharePoint Advanced Management available. The Copilot DLP page states that the tenant must have an E5 licence to configure Content contains > Sensitivity labels for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location. Indirect cost is admin time to review site permissions, build DLP policies and brief users.
 
 ## Scope
 
@@ -179,7 +183,7 @@ The controls that limit this feature carry their own requirements. Restricted Co
 ### Before rollout
 - Review which SharePoint sites hold overshared content and apply Restricted Content Discovery to those that need review before Copilot can discover them (SharePoint admin center, see the controls table).
 - Plan separately for OneDrive: Restricted Content Discovery is not supported for OneDrive sites, so rely on permissions and DLP there.
-- Create or check a DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location that excludes files with your highest-sensitivity labels, and run it in simulation mode first.
+- Create or check a DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location that excludes files with your highest-sensitivity labels, and run it in simulation mode first. The Copilot DLP page states that the tenant must have an E5 licence to configure Content contains > Sensitivity labels for that location.
 
 ### At rollout
 - Confirm which users hold the Microsoft 365 Copilot add-on licence in the Microsoft 365 admin center, since the release-note entry does not distinguish entitlement for this feature.
@@ -219,13 +223,12 @@ These rows are general Copilot controls. The release note describes no setting s
 
 <!-- rationale
 risk: Low. Learn says Copilot respects existing SharePoint and OneDrive permissions, so the feature works within current access; files that are already overshared can still be surfaced to anyone who has access.
-cost: Low. The only cost the sources show is admin time to review permissions and DLP; the release note names no licence tier, meter or charge for this feature, and its entry does not distinguish entitlement for it.
+cost: Low. Indirect work includes reviewing permissions and DLP; the recommended DLP label-exclusion control requires an E5 licence. The release-note entry names no licence tier, meter or charge for implicit file references.
 impact: Medium. Anyone using Copilot to create presentations in PowerPoint for the web can name a file in a prompt instead of attaching it, so the change reaches deck authors, not only admins.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: DLP requirements; Governance guidance: Before rollout / licensing: The DLP control's licensing is described only by referral to Enterprise Plans and service descriptions, without an E5 prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: ... Content contains > Sensitivity labels | Fix: Replace the DLP licensing sentence with: 'The Copilot DLP page states that the tenant must have an E5 licence to configure Content contains > Sensitivity labels for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' Keep the existing cited URL, https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, blocker] rationale: cost / cost: The only cost the sources show is administrative time to review permissions and DLP. | Found: Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Replace the cost rationale with: 'Low. Indirect work includes reviewing permissions and DLP; the recommended DLP label-exclusion control requires an E5 licence. The release-note entry names no licence tier, meter or charge for implicit file references.' This distinguishes the feature's unresolved entitlement from the published control prerequisite. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview route through Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations reaches the Copilot policy location. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. 3. Select the **Custom** template, then **Custom policy**. 4. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: Extend controls[2].ui.path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Add condition > Content contains > Add > Sensitivity labels'. The wizard steps after selecting locations are documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external; cite that page alongside the existing Copilot-specific source. Keep the note identifying the sensitivity-label condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

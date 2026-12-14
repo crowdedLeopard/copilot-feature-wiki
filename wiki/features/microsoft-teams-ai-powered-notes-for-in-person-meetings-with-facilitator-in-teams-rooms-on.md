@@ -89,7 +89,7 @@ controls:
     note: "MC1307888 asks admins to verify this property. Learn says it applies to the entire tenant and cannot be set per user."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-21"
+updated: "2026-12-14"
 roadmapModified: "2026-11-20T23:20:27"
 changes:
   - date: "2026-11-18"
@@ -164,19 +164,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 18
+  - date: "2026-12-14"
+    note: "Corrected Android availability: the Facilitator in Teams Rooms FAQ now says Facilitator is available on Teams Rooms on Android; removed the licence-assignment checklist step that had no controls row."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
+version: 19
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 18
+  version: 19
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 79
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "c4353397ee6614be07935fa078702aab"
+  contradicted: 0
+  attempts: 0
+  hash: "9a685f01abf9156fbc6553c67fed8dd2"
 ---
 
 ## What's changing
@@ -187,7 +191,7 @@ Message Center post MC1307888 gives more detail. It says notes are stored in ten
 
 The roadmap item is Rolling out, General Availability, with a target of November CY2026, for Worldwide (Standard Multi-Tenant) and GCC. MC1307888 (published 11 May 2026, updated 24 September 2026) says rollout begins in early November 2026 (previously late October) and is expected to complete by early December 2026 (previously mid-November), and sets no act-by date. Microsoft lists the same feature for Teams Rooms on Windows under a separate roadmap item, 560318, which has its own page.
 
-Learn's pages differ from this. The Facilitator in Teams Rooms FAQ says Facilitator is available on Teams Rooms on Windows and is projected to release on Teams Rooms on Android in a future release, and the Teams device feature comparison lists Take notes with Facilitator as Available on Windows and Not available on Android in its Commercial tab, and Not available on both in its GCC tab. The Android release notes, however, list a preview of Facilitator agent note-taking in Rooms for offline and ad hoc discussions in app version 1449/1.0.96.2025126202 (May 2025). Learn also marks in-person note-taking as preview, where the roadmap says General Availability.
+Learn's pages differ from this in places. The Facilitator in Teams Rooms FAQ says Facilitator is available on Teams Rooms on Windows and Teams Rooms on Android, but the Teams device feature comparison lists Take notes with Facilitator as Available on Windows and Not available on Android in its Commercial tab, and Not available on both in its GCC tab. The Android release notes list a preview of Facilitator agent note-taking in Rooms for offline and ad hoc discussions in app version 1449/1.0.96.2025126202 (May 2025). Learn also marks in-person note-taking as preview, where the roadmap says General Availability.
 
 ## Why it matters
 
@@ -214,7 +218,7 @@ The decisions are about whether you want it: whether the Loop and transcription 
 
 **Change & support**
 
-- Learn's pages disagree on Android: the FAQ projects Android for a future release and the feature comparison shows Not available for Android, while MC1307888 gives a November 2026 rollout. Behaviour and licensing described on Learn may differ from what reaches your rooms.
+- The Facilitator in Teams Rooms FAQ confirms Android availability, but the device feature comparison still shows Not available for Android. Behaviour and licensing described on Learn may differ from what reaches your rooms.
 - Learn names the save step Save notes and MC1307888 names it Access notes; brief helpdesk on both.
 - Learn says the Pro Management portal setting **Show Take notes button on the home screen** is enabled by default, so rooms that meet the prerequisites can show the button without anyone choosing it.
 
@@ -228,7 +232,7 @@ Indirect costs: admin time to confirm the prerequisites on room accounts, a Team
 
 ## Scope
 
-Who: Teams Rooms on Android rooms whose resource accounts hold a Teams Rooms Pro licence (MC1307888). Learn's FAQ says Facilitator is projected to release on Teams Rooms on Android in a future release.
+Who: Teams Rooms on Android rooms whose resource accounts hold a Teams Rooms Pro licence (MC1307888). The Facilitator in Teams Rooms FAQ says Facilitator is available on Teams Rooms on Windows and Teams Rooms on Android.
 
 Clouds and rollout: the roadmap lists Worldwide (Standard Multi-Tenant) and GCC, platform Teams and Surface Devices. MC1307888 gives a Worldwide and GCC rollout beginning in early November 2026, expected to complete by early December 2026, and sets no act-by date. Learn's device feature comparison shows Take notes with Facilitator as Not available on Android and Windows in its GCC tab.
 
@@ -238,7 +242,6 @@ Prerequisites: MC1307888 asks administrators to confirm Teams Rooms Pro licences
 
 ### Before rollout
 
-- Confirm Teams Rooms Pro licences are assigned to the resource accounts of the Android rooms you want covered.
 - Check meeting transcription is on in the meeting policy that applies to the room accounts, using the transcription row below.
 - Check IsLoopEnabled and IsCollabMeetingNotesFluidEnabled, using the two Loop rows below.
 - Decide in the Pro Management portal whether **Show Take notes button on the home screen** stays on for each room, using the first row below.
@@ -280,7 +283,7 @@ The transcription row is the general meeting policy. Learn's setup step points t
 
 ## Open questions
 
-- Will Microsoft Learn's Android statements (the FAQ's future release and the Not available entries in the device feature comparison) be updated to match the November 2026 rollout in MC1307888? Watch the Learn Facilitator in Teams Rooms page and MC1307888.
+- Will the device feature comparison be updated to match the Android availability stated in the Facilitator in Teams Rooms FAQ and the November 2026 rollout in MC1307888? Watch the Teams device feature comparison page and MC1307888.
 - Which meeting policy and which account (the room resource account or the person who adds their name) does transcription for in-person notes depend on? Watch the Learn Facilitator in Teams Rooms page.
 - Will Learn's preview label and its "licensing model may change" warning change now that the roadmap shows General Availability? Watch the Learn page and MC1307888.
 - Does the meeting-specific eDiscovery cloud-attachment collection limitation apply to notes taken in person? Watch the Set up Facilitator in Microsoft Teams page.
@@ -290,14 +293,4 @@ The transcription row is the general meeting policy. Learn's setup step points t
 risk: Medium. Room audio is transcribed and summarised into notes stored in tenant-owned SharePoint Embedded storage, and Microsoft's notice says the feature is available automatically once licensing and prerequisites are met.
 cost: Low. Learn says in-person note-taking is currently included with Teams Rooms Pro, so the known cost is admin time plus a Teams Rooms Pro licence for any room without one; Learn warns the licensing model may change.
 impact: Medium. People in Teams Rooms on Android rooms licensed with Teams Rooms Pro can start notes from the console, and the notes appear on the front-of-room display or touch board.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: Learn differences; Risk assessment: Change & support; Scope; Open questions / availability: The Teams Rooms FAQ says Android support is projected for a future release. | Found: Facilitator is available on Teams Rooms on Windows and Teams Rooms on Android. | Fix: Replace the FAQ future-release statement in What's changing and Scope with 'The Teams Rooms FAQ now says Facilitator is available on Teams Rooms on Windows and Teams Rooms on Android.' In Change & support, replace the first sentence with 'The Teams Rooms FAQ confirms Android availability, but the device feature comparison still shows Not available for Android.' Replace the first Open questions bullet with 'Will the device feature comparison be updated to match the Android availability stated in the Teams Rooms FAQ and the November 2026 rollout in MC1307888?' | Source: https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Android release notes / availability: The Android release notes list a Facilitator offline/ad hoc note-taking preview in version 1449/1.0.96.2025126202 from May 2025. | Found: 1449/1.0.96.2025126202 (May 2025) Introduced in this update: Preview of Facilitator agent note taking in Rooms for offline/ad hoc discussions. | Fix: After the May 2025 preview sentence, add: 'The Android release notes also list AI-powered notes for in-person meetings with Facilitator in version 1449/1.0.96.2026344105 (November 2026), describing tap-to-start notes, display on the front-of-room screen or touch board, and entering your name to save notes for meeting recap.' Keep the existing release-notes source. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note
-- [supported, minor] Cost and licensing: first paragraph / licensing: The Rooms page says only the meeting organiser needs a Copilot licence for scheduled meetings. | Found: Only the meeting organizer requires a Copilot license. | Fix: Replace that sentence with 'For scheduled meetings, the Rooms page says only the meeting organiser requires a Copilot licence; the Set up Facilitator page separately says only licensed users can initiate Facilitator and unlicensed users cannot prompt it (https://learn.microsoft.com/microsoftteams/facilitator-teams).' Both pages are already cited. | Source: https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms
-- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist's licence-assignment check has a matching governance-controls row. | Found: Checklist: 'Confirm Teams Rooms Pro licences are assigned to the resource accounts of the Android rooms you want covered.' Table: Take notes button; Meeting transcription; IsLoopEnabled; IsCollabMeetingNotesFluidEnabled. | Fix: Remove the first Before rollout checklist bullet, 'Confirm Teams Rooms Pro licences are assigned to the resource accounts of the Android rooms you want covered.' Keep the licensing prerequisite in Cost and licensing and Scope; do not add a control row.
 -->

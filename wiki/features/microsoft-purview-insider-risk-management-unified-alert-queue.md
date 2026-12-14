@@ -34,6 +34,9 @@ sources:
   - title: "Get started with the Microsoft Purview Triage Agent in Insider Risk Management"
     url: "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started"
     kind: "learn"
+  - title: "Microsoft Security Copilot agents in Purview (preview)"
+    url: "https://learn.microsoft.com/purview/copilot-in-purview-agents"
+    kind: "learn"
   - title: "Manage username privacy in Insider Risk Management"
     url: "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy"
     kind: "learn"
@@ -100,7 +103,7 @@ controls:
     note: "Usage monitoring links to the Security Copilot usage monitoring tool, which shows use."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-21"
+updated: "2026-12-14"
 roadmapModified: "2026-05-27T23:15:50"
 changes:
   - date: "2026-11-20"
@@ -117,24 +120,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 98 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected the tab name to Alerts (Learn no longer labels it Alerts (preview)) and noted that the Purview agents overview describes the agent's identity as the administrator who turned it on."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 97
+  claims: 100
+  confirmed: 100
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2ac36f00b6a4ef09e67157a48822bcb2"
+  contradicted: 0
+  attempts: 0
+  hash: "0e8984b88be89f26bfbf0f992270b3f1"
 ---
 
 ## What's changing
 
-Microsoft is merging two Insider Risk Management alert views into one. The roadmap item describes a unified alert triage experience that shows Data Security Triage Agent categorisations beside the usual alert filters and columns in the standard Alerts queue. Learn documents it as the **Alerts (preview)** tab in the left navigation of the Insider Risk Management solution, and says it "combines the Triage Agent and classic alert dashboards into a single alerts list page".
+Microsoft is merging two Insider Risk Management alert views into one. The roadmap item describes a unified alert triage experience that shows Data Security Triage Agent categorisations beside the usual alert filters and columns in the standard Alerts queue. Learn documents it as the **Alerts** tab in the left navigation of the Insider Risk Management solution, and says it "combines the Triage Agent and classic alert dashboards into a single alerts list page".
 
 From the alerts list, analysts can preview agent summaries, alert details and user details without opening each alert, filter on classic and agent attributes (including a new Agent Categorization column and a filter for agent-triaged alerts that need attention), and manage the Triage Agent. Two things go: Alert Spotlight is not available in the unified experience (Learn points analysts to the **Needs Attention** filter instead), and the toggle between the Triage Agent and classic dashboards is removed. Microsoft's notice MC1430536 says existing policies, privacy controls, pseudonymization settings, role-based permissions and audit capabilities remain unchanged, and that no separate enablement control is described.
 
@@ -153,7 +160,7 @@ The wiki's view is that the real decision is about privacy and agent use, not na
 - Learn says the expanded user profile details are not visible when pseudo-anonymization is enabled.
 
 **Security & identity**
-- Learn says agents run in the security context of the last user who saved the agent configuration, that this authentication is good for 90 days, and that the agent then stops running until the configuration is saved again. The categorisations the queue shows depend on someone keeping that configuration current.
+- Learn says agents run in the security context of the last user who saved the agent configuration, that this authentication is good for 90 days, and that the agent then stops running until the configuration is saved again. The separate preview overview instead describes the identity as the administrator who turned on the agent. The categorisations the queue shows depend on someone keeping that configuration current.
 - For viewing triaged alert activity, Learn requires Insider Risk Management Analysis or Investigation, Purview Agent Analysis, and either Security Copilot Contributor or Purview Copilot Workspace Contributor. The listed Insider Risk Management role groups already include Purview Agent Analysis and Purview Copilot Workspace Contributor. Check analyst accounts against them.
 
 **Autonomy & actions**
@@ -172,20 +179,20 @@ The agent whose output the queue shows is metered. Learn says the Triage Agent i
 
 Microsoft's notice names Insider Risk Management administrators, analysts and investigators, and the compliance and security teams that triage insider risk alerts. The roadmap record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, and the web platform.
 
-Per Learn, Alerts (preview) sits in the left navigation of the Insider Risk Management solution in the Microsoft Purview portal. Insider Risk Management, Insider Risk Management Analysts and Insider Risk Management Investigators can access and investigate alerts, and Learn's permissions table marks the Insider Risk Management Admins role group No for that action. Agent categorisations depend on the Triage Agent: Learn says the tenant must be onboarded to Microsoft Security Copilot and Microsoft 365 data sharing must be enabled in Security Copilot. Rollout is by Microsoft, and the notice says no immediate action is required.
+Per Learn, Alerts sits in the left navigation of the Insider Risk Management solution in the Microsoft Purview portal. Insider Risk Management, Insider Risk Management Analysts and Insider Risk Management Investigators can access and investigate alerts, and Learn's permissions table marks the Insider Risk Management Admins role group No for that action. Agent categorisations depend on the Triage Agent: Learn says the tenant must be onboarded to Microsoft Security Copilot and Microsoft 365 data sharing must be enabled in Security Copilot. Rollout is by Microsoft, and the notice says no immediate action is required.
 
 ## Governance guidance
 
 ### Before rollout
 - Confirm which role groups hold your analysts and investigators (Insider Risk Management, Analysts or Investigators) and whether they meet the roles Learn lists for viewing triaged alert activity.
 - Decide who deploys, owns and re-saves the Triage Agent, and who watches SCU consumption.
-- Check the **Privacy** setting and open Alerts (preview) with a test alert to see how usernames display while anonymisation is on.
+- Check the **Privacy** setting and open Alerts with a test alert to see how usernames display while anonymisation is on.
 - Update runbooks and training that mention Alert Spotlight, separate Triage Agent dashboards or the dashboard toggle.
 
 ### At rollout
 - Brief analysts on the Agent Categorization column, agent summaries and the Needs Attention filter.
 - Keep the classic tab for side-by-side comparison while it is still available, and confirm its retirement date for your cloud.
-- Confirm analysts see the Alerts (preview) tab after the rollout window MC1430536 gives.
+- Confirm analysts see the Alerts tab after the rollout window MC1430536 gives.
 
 ### After rollout
 - Review SCU use for the agent in usage monitoring and compare it with provisioned SCUs.
@@ -220,10 +227,9 @@ cost: Variable. No separate charge for the queue is published, but the Triage Ag
 impact: Medium. Insider Risk Management analysts and investigators get a new alerts page and lose Alert Spotlight and the dashboard toggle; admins decide who sees agent output.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Scope; Governance guidance: Before rollout and At rollout / admin-path: Learn directs users to the Alerts (preview) tab in the left navigation of the Insider Risk Management solution. | Found: To access the unified alert experience, select the Alerts tab in the left navigation of the Insider Risk Management solution. | Fix: Replace every occurrence of 'Alerts (preview)' with 'Alerts' in What's changing, Scope, and the Before rollout and At rollout checklist bullets. The current activities page names the tab Alerts, without the preview suffix. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: The agent runs in the security context of the last user who saved its configuration. | Found: Agents run in the security context of the last user that saved the agent configuration. | Fix: Keep the statement and add: 'The separate preview overview instead describes the identity as the administrator who turned on the agent.' Add https://learn.microsoft.com/purview/copilot-in-purview-agents to sources; its Identity row says 'Runs as the administrator who turned on the agent.' | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started
+- [supported, minor] What's changing; Scope; Governance guidance: At rollout / admin-path: The unified experience is on the Alerts tab in the left navigation of the Insider Risk Management solution. | Found: To access the unified alert experience, select the **Alerts** tab in the left navigation of the Insider Risk Management solution. | Fix: Keep 'Alerts', as the cited activities page gives it. Add: 'The user-details page still calls this Alerts (preview), unlike the activities page.' Cite https://learn.microsoft.com/purview/insider-risk-management-users#view-user-details, which says 'select an alert on the Alerts (preview) tab'. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
+- [supported, minor] What's changing; Risk assessment: Change & support; rationale: impact / behaviour: The toggle between Triage Agent and classic alert dashboards is removed in the unified experience. | Found: The ability to toggle between the Triage Agent and classic alert dashboards is no longer available. Both alert types appear in a single unified view. | Fix: Add: 'The agent setup page still describes a Standard/Triage Agent dashboard toggle, unlike the activities page and MC1430536.' The conflicting text is under Alerts page overview at https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started: 'a new toggle that lets you choose between the Standard view ... and a Triage Agent view'. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
 -->

@@ -44,7 +44,7 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=561914"
     kind: "roadmap"
 videos: []
-related: ["meeting-policy","auditing","microsoft-teams-audio-announcement-for-recording-and-transcription","microsoft-teams-ability-for-it-admins-to-customize-the-user-notification-messages-for-reco","microsoft-teams-explicit-consent-for-recording-and-transcription-in-one-to-one-pstn-calls"]
+related: ["meeting-policy","auditing","microsoft-teams-explicit-consent-for-recording-and-transcription-in-one-to-one-pstn-calls"]
 controls:
   - governs: "Whether pre-meeting consent is required for meetings organised by users with a policy"
     scope: "user"
@@ -70,7 +70,7 @@ controls:
     note: "Up to five languages, one default. Assign the returned identifier with -PreMeetingConsentContentIdentifier on Set-CsTeamsMeetingPolicy. Turn the consent toggle On before selecting Customize message."
 confidence: "high"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-14"
 roadmapModified: "2026-09-01T23:00:02"
 changes:
   - date: "2026-11-21"
@@ -85,19 +85,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Removed an incorrect sentence saying the Set-CsTeamsMeetingPolicy reference marks EnablePreMeetingConsent and PreMeetingConsentContentIdentifier as having no effect; the reference documents both."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 65
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "545b0b4db25d3d5fdccd4f1751029e1c"
+  contradicted: 0
+  attempts: 0
+  hash: "361ae4cffd234168ef9996817959db36"
 ---
 
 ## What's changing
@@ -108,7 +112,7 @@ The feature is controlled through Teams meeting policies and is turned off by de
 
 The roadmap item is **Rolling out**, with a target of September CY2026, for General Availability and Targeted Release on Android, Desktop, iOS and Mac. Microsoft's notice MC1454114 (published 2026-08-13) gives these rollout windows: Targeted Release beginning in September 2026; Worldwide and GCC beginning mid-October 2026 and expected to complete by mid-November 2026; GCC High and DoD beginning mid-November 2026 and expected to complete by mid-December 2026. The notice sets no act-by date.
 
-The sources differ on maturity. The roadmap record and MC1454114 describe General Availability, while the Learn page carries the note "This feature is currently in Public Preview." Treat the Learn page's behaviour as the documented description and check it again before relying on it. The Set-CsTeamsMeetingPolicy reference also says EnablePreMeetingConsent and PreMeetingConsentContentIdentifier have no effect because the feature is not fully released, while the feature guide documents using them.
+The sources differ on maturity. The roadmap record and MC1454114 describe General Availability, while the Learn page carries the note "This feature is currently in Public Preview." Treat the Learn page's behaviour as the documented description and check it again before relying on it.
 
 ## Why it matters
 
@@ -195,11 +199,4 @@ The Learn page does not name a role needed to set these controls. The recording-
 risk: Low. The Learn page says pre-meeting consent is turned off by default and set in Teams meeting policies, so nothing changes until an admin enables it. Once on, participants who decline cannot join.
 cost: Low. The only cost the sources show is admin time to write, translate and test the consent message and to brief users. Teams requires a Teams licence for each user; a licence or meter specific to this feature is not yet published.
 impact: Low. Microsoft's notice says there is no impact to users or meetings unless admins enable the feature. Where a policy enables it, everyone joining that policy's organisers' meetings notices.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: final sentence / command: The Set-CsTeamsMeetingPolicy reference says EnablePreMeetingConsent has no effect because the feature is not fully released. | Found: Controls whether participants must explicitly accept a custom consent dialog before they can join any meeting hosted by the tenant. Requires at least one consent content entry configured in TeamsPreMeetingConsentConfiguration. | Fix: Remove the sentence: "The Set-CsTeamsMeetingPolicy reference also says EnablePreMeetingConsent and PreMeetingConsentContentIdentifier have no effect because the feature is not fully released, while the feature guide documents using them." The current reference documents both parameters without that warning. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
-- [contradicted, blocker] What's changing: final sentence / command: The Set-CsTeamsMeetingPolicy reference says PreMeetingConsentContentIdentifier has no effect because the feature is not fully released. | Found: A string identifier that references the Id of the PreMeetingConsentContent configuration stored as meeting settings. Used by the Teams client to determine whether its locally cached consent content is up to date. Updated automatically when consent content changes. | Fix: Remove the same final sentence in What's changing that claims both parameters have no effect. Keep the separately supported warning that the feature guide still labels the feature Public Preview. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
 -->

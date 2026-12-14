@@ -47,7 +47,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > User access > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Disable Anthropic as a Microsoft subprocessor"
+      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > No users"
       docs: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor"
     api: null
     note: "Role: AI Administrator or Global Administrator. Applies to the PowerPoint Agents page; whether it governs this item's agent is not stated. Disabling affects all Claude use."
@@ -69,7 +69,7 @@ controls:
     note: "No tenant, user or API setting for this feature is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-14"
 roadmapModified: "2026-09-15T23:00:36"
 changes:
   - date: "2026-11-21"
@@ -86,19 +86,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected the Anthropic admin path to Copilot > Settings > View all > ... > No users, and narrowed the Scope sentence on Claude's default to what the AI providers page now states."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "48e55f46af083a5c5ddf02723563dd33"
+  contradicted: 0
+  attempts: 0
+  hash: "3431f4bb6c216432a914aa6d3bbab23a"
 ---
 
 ## What's changing
@@ -139,7 +143,7 @@ A charge or meter specific to notifications is not yet published. The roadmap it
 
 The roadmap lists the Worldwide (Standard Multi-Tenant) cloud, the Desktop platform and the General Availability phase. Microsoft has not said which Windows builds, update channels or app versions will carry it.
 
-For the related PowerPoint Agents page, Anthropic models must be enabled for the agents to work. The AI providers page says Claude models are on by default for most commercial-cloud customers, excluding EU/EFTA and the UK, where they are disabled by default. Whether this item depends on those models is not stated.
+For the related PowerPoint Agents page, Anthropic models must be enabled for the agents to work. The AI providers page says Claude models are on by default for most commercial-cloud customers. Whether this item depends on those models is not stated.
 
 ## Governance guidance
 
@@ -163,7 +167,7 @@ For the related PowerPoint Agents page, Anthropic models must be enabled for the
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Anthropic models, which the PowerPoint Agents page says those agents need, are available</strong><br><small>Tenant</small><br><small class="controls__note">Role: AI Administrator or Global Administrator. Applies to the PowerPoint Agents page; whether it governs this item's agent is not stated. Disabling affects all Claude use.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › User access › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Disable Anthropic as a Microsoft subprocessor <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Anthropic models, which the PowerPoint Agents page says those agents need, are available</strong><br><small>Tenant</small><br><small class="controls__note">Role: AI Administrator or Global Administrator. Applies to the PowerPoint Agents page; whether it governs this item's agent is not stated. Disabling affects all Claude use.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose which users can access Anthropic models › No users <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence the PowerPoint Agents page requires</strong><br><small>User</small><br><small class="controls__note">Role: at least License Administrator or User Administrator. Assigns any licence; the SkuId is the Copilot add-on's.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether agent notifications can be turned on or off, or limited to users or devices</strong><br><small>Tenant</small><br><small class="controls__note">No tenant, user or API setting for this feature is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -185,12 +189,4 @@ Changing Anthropic availability needs the AI Administrator or Global Administrat
 risk: Low. The roadmap describes notifications only, and no new data access or action is described; the default state and any notification content are not stated, so rating rests on today's behaviour continuing.
 cost: Low. Plan for pilot checks and support communications; licensing and any charge or meter specific to notifications are not yet published.
 impact: Low. The change concerns users who run the PowerPoint agent on Windows desktop; its licensing and default are not stated, and the roadmap lists Desktop as the only platform.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui / admin-path: The Anthropic control is at Copilot > Settings > User access > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Disable Anthropic as a Microsoft subprocessor. | Found: select **Copilot** > **Settings** > **View all**. ... select **Anthropic**. ... Under **Choose which users can access Anthropic models**, select **No users**, and then select **Save**. | Fix: Replace controls[0].ui.path and the corresponding rendered table path with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > No users', as documented at https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#disable-the-use-of-claude-models. The current fetched page supersedes older search excerpts retaining User access and Disable Anthropic as a Microsoft subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope / default: The AI providers page says EU/EFTA and UK customers are excluded from the general default, with Claude disabled by default there. | Found: the default is set to **No users**. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK). | Fix: Replace the Scope sentence about regional defaults with 'The AI providers page says Claude models are on by default for most commercial-cloud customers.' Older Learn search excerpts support the regional exception, but the current fetched article replaces that section with Exclusions and no longer states that blanket default; it describes EU Data Boundary model choices from December 9, 2026. Do not infer either an on or an off regional default from that change. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-regions-and-exclusions
 -->

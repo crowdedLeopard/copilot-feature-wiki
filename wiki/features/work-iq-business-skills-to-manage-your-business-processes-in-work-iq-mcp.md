@@ -128,15 +128,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-14"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -227,10 +229,11 @@ cost: Variable. The meter is Copilot Credits for Work IQ API and Cowork use; lic
 impact: Medium. Affects makers, process owners and users of agents that discover skills.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: Tenant business-data availability is managed at Microsoft 365 admin center > Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot. | Found: select Copilot > Settings. ... select View all > Business Applications data in Work IQ available to Copilot. ... To turn off access for everyone, select No users. | Fix: The path stops on the correct settings pane. To show the tenant-wide off control, replace controls[1].ui.path and the rendered path with 'Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot > No users', as documented at https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings#cascading-control-settings. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings#cascading-control-settings
-- [supported, minor] controls[2].ui; Governance controls: third row / admin-path: Allowed MCP Clients is reached through Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Advanced Settings > Allowed MCP Clients. | Found: Go to Manage > Environments ... select Settings. ... Expand Product ... Features. ... select Go to Advanced Settings. ... In Advanced Settings > Allowed MCP Clients, open Enterprise Copilot Platform, set Is Enabled to No | Fix: The path reaches the client list but stops before the client setting. Replace controls[2].ui.path and the rendered path with 'Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Go to Advanced Settings > Allowed MCP Clients > client > Is Enabled', as documented at https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse#enable-business-skills-in-dataverse. | Source: https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse#enable-business-skills-in-dataverse
+- [supported, minor] What's changing; licensing.notes; Cost and licensing; sources: preview titles / availability: Microsoft Learn describes the feature and its integrations as preview. | Found: Enable business skills in Dataverse for Sales agent (preview) [This article is prerelease documentation and is subject to change.] | Fix: Qualify the blanket preview wording. Replace the last sentence of What's changing with 'The roadmap target is November CY2026, status In development. Learn describes Business Applications access through Work IQ MCP and Copilot Studio as generally available, while Cowork and the Sales agent integration are documented as preview.' Cite https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq alongside the existing Sales agent source. Remove the standalone 'Preview.' from licensing.notes and 'preview' before 'cost page'. Update the two main business-skills source titles to 'Business skills overview' and 'Create and use business skills'; those pages no longer carry a blanket preview label. | Source: https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse
+- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: The tenant control is in Microsoft 365 admin center under Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot. | Found: select Copilot > Settings. ... select View all > Business Applications data in Work IQ available to Copilot. ... To turn off access for everyone, select No users. | Fix: Complete the path, which already reaches the correct pane: set controls[1].ui.path and the corresponding rendered path to 'Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot > No users'. Keep the existing documentation link. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings#cascading-control-settings
+- [supported, minor] controls[2].ui; Governance controls: third row / admin-path: Allowed MCP Clients is reached in Power Platform admin center through Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Advanced Settings > Allowed MCP Clients. | Found: In the Dataverse Model Context Protocol section, select Go to Advanced Settings. ... In Advanced Settings > Allowed MCP Clients, open Enterprise Copilot Platform, set Is Enabled to No | Fix: Complete the path from the client list to the setting: set controls[2].ui.path and the rendered path to 'Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Go to Advanced Settings > Allowed MCP Clients > client > Is Enabled'. Keep the existing documentation link. | Source: https://learn.microsoft.com/microsoft-sales-copilot/business-skills-dataverse#enable-business-skills-in-dataverse
 - [supported, minor] rationale: cost / cost: Cowork use consumes Copilot Credits. | Found: Copilot Cowork, Copilot Studio agents, and Work IQ API can consume Copilot credits from a shared tenant pool. | Fix: Add https://learn.microsoft.com/plugins/cost-considerations#manage-shared-copilot-credits to sources with title 'Plan licensing and cost' and kind 'learn' to support the existing Cowork Copilot Credits statement. | Source: https://learn.microsoft.com/plugins/cost-considerations#manage-shared-copilot-credits
 -->

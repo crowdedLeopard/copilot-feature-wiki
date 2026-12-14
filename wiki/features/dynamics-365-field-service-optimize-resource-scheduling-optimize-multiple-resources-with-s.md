@@ -52,6 +52,9 @@ sources:
   - title: "Govern Copilot Credit consumption for agents powered by the Microsoft Copilot harness"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/guidance/govern-credit-consumption"
     kind: "learn"
+  - title: "Booking Status (BookingStatus) table/entity reference (Microsoft Dynamics 365 Field Service)"
+    url: "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus"
+    kind: "learn"
   - title: "Who can run optimisations and who can create scopes, goals and plans (Power Platform CLI)"
     url: "https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-assign-user"
     kind: "learn"
@@ -82,7 +85,7 @@ controls:
       kind: "pac-cli"
       call: "pac admin assign-user --environment <environment id> --user <user principal name> --role <role name>"
       docs: "https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-assign-user"
-    note: "Roles are Scheduling Operations Agent User and Scheduling Operations Agent Administrator. Assign them alongside a dispatcher role."
+    note: "Pair Administrator with the Field Service - Administrator security role and column security profile, and User with Field Service - Dispatcher; assign each profile separately."
   - governs: "Which bookings the agent may move, delete or ignore, by booking status"
     scope: "environment"
     ui:
@@ -107,7 +110,7 @@ controls:
     note: "The request body sets msdyn_applymethod. Administrators create plans; the User role can run existing ones."
 confidence: "high"
 created: "2026-11-19"
-updated: "2026-11-20"
+updated: "2026-12-14"
 roadmapModified: "2026-10-16T19:10:11"
 changes:
   - date: "2026-11-19"
@@ -128,19 +131,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 6 of 97 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-14"
+    note: "Correction: role pairings now name the Field Service security roles and separately assigned column security profiles; agent team path corrected; Equipment and multiday support narrowed to version and dependency limits; one checklist step removed."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 91
+  claims: 101
+  confirmed: 100
   unconfirmed: 0
-  contradicted: 6
-  attempts: 1
-  hash: "cc70e59f759f901cca28240603fa6386"
+  contradicted: 1
+  attempts: 0
+  hash: "a7b36d03d441053b234de597fd3f6b92"
 ---
 
 ## What's changing
@@ -176,7 +183,7 @@ The agent itself starts off: Learn says an administrator must set it up and turn
 
 **Change & support**
 - The roadmap's 30-resource batch figure and Learn's 50-resource figure differ, and Learn's limits are preview values. Dispatchers who hit a limit see records dropped or, where existing bookings alone exceed the job limit, a failed run.
-- Learn lists unsupported cases: Equipment, Pool and Facility resource types, requirement groups and multiday requirements, and resources with four or more breaks in a work day or shift.
+- Learn lists unsupported cases: Pool and Facility resource types, requirement groups, and resources with four or more breaks in a work day or shift. Equipment resources are supported with Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer. Multiday requirements are supported with Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer, but multiday requirements that are part of a requirement dependency are not scheduled.
 
 ## Cost and licensing
 
@@ -190,7 +197,7 @@ The agent itself starts off: Learn says an administrator must set it up and turn
 
 ## Scope
 
-**Who.** Dispatchers who run optimisations need the Scheduling Operations Agent User role, plus a role that grants access to bookable resources, bookings and requirements (Learn gives Field Service - Dispatcher as an example). Admins who create scopes, goals and plans need the Scheduling Operations Agent Administrator role.
+**Who.** Dispatchers need Scheduling Operations Agent User, the Field Service - Dispatcher security role, and the separately assigned Field Service - Dispatcher column security profile. Admins who create scopes, goals and plans need the Scheduling Operations Agent Administrator role, with the Field Service - Administrator security role and matching column security profile.
 
 **Where.** The roadmap lists Worldwide (Standard Multi-Tenant) and the Web platform. Learn says the agent is available in the same Azure regions as Dynamics 365 Field Service, except Azure Government and China,.
 
@@ -203,7 +210,7 @@ The agent itself starts off: Learn says an administrator must set it up and turn
 ### Before rollout
 - Check each environment against the setup prerequisites (Field Service and Universal Resource Scheduling versions, location and map settings) before deciding whether to turn the agent on.
 - Set the Optimization Method on every booking status (Optimize, Do Not Move or Ignore), leaving statuses for work in progress or committed to customers as Do Not Move.
-- Assign the Scheduling Operations Agent User and Administrator roles to the right people, alongside a dispatcher role.
+- Assign Scheduling Operations Agent Administrator with the Field Service - Administrator security role and matching column security profile; assign Scheduling Operations Agent User with the Field Service - Dispatcher security role and matching column security profile.
 
 ### At rollout
 - Turn on Scheduling Operations Agent (Preview) only in environments where roles, billing and booking statuses are ready; the one toggle enables interactive and batch optimisations together.
@@ -211,7 +218,6 @@ The agent itself starts off: Learn says an administrator must set it up and turn
 - Tell dispatchers the limits you are working to: five resources per interactive run (a resource with capacity greater than 1 counts once per capacity point), and Learn's current batch limit of 50 resources, which differs from the roadmap's 30.
 
 ### After rollout
-- Review credit consumption in the Power Platform admin center, and Azure Cost Management for pay-as-you-go, after the first week of multi-resource runs.
 - Check recurring plans' Apply method, and switch any that should not apply unattended back to Review before apply.
 - Re-read the Learn limits pages when the roadmap status changes from In development, as the figures may change.
 
@@ -223,13 +229,13 @@ The agent itself starts off: Learn says an administrator must set it up and turn
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Scheduling Operations Agent is turned on in the environment</strong><br><small>Environment</small><br><small class="controls__note">Turning it on enables both interactive and batch optimisations. Requires an administrator role in Dynamics 365.</small></td><td data-label="Admin UI"><strong>Field Service app</strong><br>Resources › Scheduling Parameters › Resource Scheduling › Agents › Scheduling Operations Agent (Preview) <a href="https://learn.microsoft.com/dynamics365/field-service/soa-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who can run optimisations and who can create scopes, goals and plans</strong><br><small>User</small><br><small class="controls__note">Roles are Scheduling Operations Agent User and Scheduling Operations Agent Administrator. Assign them alongside a dispatcher role.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>environment › Settings › Users + permissions › Users › user › Manage security roles › Scheduling Operations Agent Administrator or Scheduling Operations Agent User <a href="https://learn.microsoft.com/dynamics365/field-service/soa-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform CLI</strong><br><code>pac admin assign-user --environment &lt;environment id&gt; --user &lt;user principal name&gt; --role &lt;role name&gt;</code> <a href="https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-assign-user" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can run optimisations and who can create scopes, goals and plans</strong><br><small>User</small><br><small class="controls__note">Pair Administrator with the Field Service - Administrator security role and column security profile, and User with Field Service - Dispatcher; assign each profile separately.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>environment › Settings › Users + permissions › Users › user › Manage security roles › Scheduling Operations Agent Administrator or Scheduling Operations Agent User <a href="https://learn.microsoft.com/dynamics365/field-service/soa-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform CLI</strong><br><code>pac admin assign-user --environment &lt;environment id&gt; --user &lt;user principal name&gt; --role &lt;role name&gt;</code> <a href="https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-assign-user" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which bookings the agent may move, delete or ignore, by booking status</strong><br><small>Environment</small><br><small class="controls__note">Unset statuses are treated as Do Not Move. The request body sets msdyn_optimizationmethod: 192350000 (Optimize), 192350001 (Do Not Move), or 192350002 (Ignore).</small></td><td data-label="Admin UI"><strong>Field Service app</strong><br>Resources › Booking Settings › Booking Statuses › booking status › Optimization Method <a href="https://learn.microsoft.com/dynamics365/field-service/soa-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /bookingstatuses(bookingstatusid)</code> <a href="https://learn.microsoft.com/dynamics365/developer/reference/entities/bookingstatus" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a batch plan applies its results automatically or holds them for review</strong><br><small>Environment</small><br><small class="controls__note">The request body sets msdyn_applymethod. Administrators create plans; the User role can run existing ones.</small></td><td data-label="Admin UI"><strong>Resource Scheduling app</strong><br>Settings › Optimization › Scheduling Plans › plan › Apply method <a href="https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /msdyn_schedulingoptimizationplans(msdyn_schedulingoptimizationplanid)</code> <a href="https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/msdyn_schedulingoptimizationplan" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The agent toggle has no documented API, so it is a manual step in each environment. Roles are assigned per environment, and the agent's own access is granted separately: in the Power Platform admin center, select the environment, then Settings > Teams, and assign security roles to the Scheduling Operations Agent Team (Learn's setup page gives this path).
+The agent toggle has no documented API, so it is a manual step in each environment. Roles are assigned per environment, and the agent's own access is granted separately. In the Power Platform admin center, select the environment, then Settings > Users + permissions > Teams > Scheduling Operations Agent Team > Manage security roles. Assign the Field Service - Dispatcher security role and matching column security profile separately to the Scheduling Operations Agent Team.
 
 The booking status and plan rows are the two controls on what the agent may change and whether results apply unattended. The booking status update operation is documented in the base BookingStatus reference; the Field Service extension documents its writable msdyn_optimizationmethod column. Credit capacity is managed in the Power Platform admin center and, for pay-as-you-go, Azure Cost Management, as the setup page describes.
 
@@ -245,16 +251,8 @@ cost: Variable. Learn says the agent bills in Copilot Studio credits (prepaid ca
 impact: Medium. Dispatchers and the admins who build goals, scopes and plans notice it. It does not change anything for tenants that have not turned the agent on.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Governance controls table; Governance guidance: Before rollout; Scope: Who / role: The User and Administrator agent roles should both be assigned alongside a dispatcher role. | Found: Administrators who have the Scheduling Operations Agent Administrator role | Field Service - Administrator | Field Service - Administrator ... Dispatchers who have the Scheduling Operations Agent User role | Field Service - Dispatcher | Field Service - Dispatcher | Fix: Replace the companion-role advice in controls[1].note, its rendered table note, Scope and Before rollout with: 'Assign Scheduling Operations Agent Administrator with the Field Service - Administrator security role and matching column security profile; assign Scheduling Operations Agent User with the Field Service - Dispatcher security role and matching column security profile.' The setup page requires assigning each profile separately from its security role. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
-- [contradicted, blocker] Scope: Who; controls[1].note; Governance guidance: Before rollout / role: Dispatcher setup is described as the agent User role plus a scheduling-data role, without requiring the matching Field Service column security profile. | Found: Assign each Field Service role and its matching profile separately ... Without the profile, the agent can't update secured Field Service columns, such as the work order's Substatus, and applying a suggested schedule fails for the affected bookings. | Fix: Replace the dispatcher prerequisite in Scope: Who with: 'Dispatchers need Scheduling Operations Agent User, the Field Service - Dispatcher security role, and the separately assigned Field Service - Dispatcher column security profile.' Keep the role note and checklist consistent. In the existing agent-access prose, add: 'Assign the Field Service - Dispatcher security role and matching column security profile separately to the Scheduling Operations Agent Team.' Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup#assign-permissions-and-roles. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
-- [contradicted, blocker] Risk assessment: Change & support / behaviour: Equipment resources are unsupported. | Found: Support for Generic and Equipment resources requires Universal Resource Scheduling version 3.12.4005.55 or later. | Fix: Remove Equipment from the unsupported-resource list and add: 'Equipment resources are supported with Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer.' These version prerequisites are stated at https://learn.microsoft.com/dynamics365/field-service/soa-setup and the support change at https://learn.microsoft.com/dynamics365/field-service/soa-limits. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-limits
-- [contradicted, blocker] Risk assessment: Change & support / behaviour: Multiday requirements are unsupported. | Found: Starting with Universal Resource Scheduling version 3.12.4005.55, the agent schedules multiday requirements ... It also doesn't schedule multiday requirements that are part of a requirement dependency | Fix: Replace the blanket multiday exclusion with: 'Multiday requirements are supported with Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer, but multiday requirements that are part of a requirement dependency are not scheduled.' Sources: https://learn.microsoft.com/dynamics365/field-service/soa-setup and https://learn.microsoft.com/dynamics365/field-service/soa-limits. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-limits
-- [contradicted, blocker] Governance controls prose: agent team access / admin-path: The agent team can be reached through Power Platform admin center > environment > Settings > Teams. | Found: In the Power Platform admin center, select your environment, and then go to Settings > Users + permissions > Teams. ... Select the Scheduling Operations Agent Team, and then select Manage security roles. | Fix: Replace the team navigation sentence with: 'In the Power Platform admin center, select the environment, then Settings > Users + permissions > Teams > Scheduling Operations Agent Team > Manage security roles.' Retain the separately required Field Service role and column security profile qualification from the setup page. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Governance controls table and prose / command: The Field Service booking-status extension documents writable msdyn_optimizationmethod for selecting how bookings are optimized. | Found: Writable columns/attributes ... msdyn_OptimizationMethod ... Whether bookings with this status should be optimized, locked or ignored during optimization. ... LogicalName | msdyn_optimizationmethod | Fix: Add https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus to sources. The existing base reference supports PATCH; this extension supports the property and its values. | Source: https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus
-- [supported, minor] Cost and licensing: Limits on spend / cost: The agent setup page says AI capabilities are unavailable after quota depletion until capacity is added. | Found: When the quota is depleted, AI capabilities are unavailable until more capacity is added. | Fix: Replace the final sentence with: 'The agent setup page says depleted quota makes AI capabilities unavailable until more capacity is added. Copilot Studio billing guidance differs: if an environment bills overage to a pay-as-you-go plan, running out of prepaid Copilot Credits does not block its agents, and usage not covered by prepaid capacity is billed to the plan.' Cite https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management alongside the setup page. | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist instructs credit-consumption review, but the controls table has no corresponding monitoring row. | Found: Review credit consumption in the Power Platform admin center, and Azure Cost Management for pay-as-you-go ... Controls cover agent activation, user roles, booking statuses and plan Apply method, not credit monitoring. | Fix: Remove the After rollout bullet 'Review credit consumption in the Power Platform admin center, and Azure Cost Management for pay-as-you-go, after the first week of multi-resource runs.' The monitoring locations remain in Cost and licensing; do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout, first bullet; Governance controls / consistency: The checklist's location and map settings check has a matching controls-table row. | Found: Check each environment against the setup prerequisites (Field Service and Universal Resource Scheduling versions, location and map settings) before deciding whether to turn the agent on. | Fix: Remove the first Before rollout checklist bullet, which asks readers to check location and map settings without a matching controls-table row. Keep the documented prerequisites in Scope unchanged; do not add a control row.
 -->

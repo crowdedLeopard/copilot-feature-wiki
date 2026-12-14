@@ -66,15 +66,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "verified-with-gaps"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -165,4 +167,10 @@ Microsoft Learn documents no Writing blocks-specific setting at the time of writ
 risk: Low. The roadmap describes inline editing of text within Chat and names no new data source or autonomous action, but Microsoft Learn documents no Writing blocks setting at the time of writing (November 2026).
 cost: Low. The only cost the sources show is admin and support time; no meter or licence specific to Writing blocks is published, and Copilot Chat (Basic) is described as included with eligible Microsoft 365 licenses.
 impact: Medium. The roadmap item targets Microsoft Copilot (Microsoft 365) on Desktop and Mobile, so people who write drafts, memos and emails in Chat may notice it; Microsoft has not said who gets it first.
+-->
+
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] title / behaviour: The title calls the experience Microsoft 365 Copilot Chat. | Found: Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat. | Fix: Replace the title with 'Microsoft Copilot Chat: Writing blocks edit drafts, memos and emails inline'. Retain the roadmap's original product name when reporting the record. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

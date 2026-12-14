@@ -71,7 +71,7 @@ controls:
     note: "Acts on the selected agent, not necessarily its plugin, shared MCP servers or connections. API is preview, needs an Agent 365 licence and is listed as unavailable in US Government L4 and L5 (DOD)."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-14"
 roadmapModified: "2026-08-18T23:05:00"
 changes:
   - date: "2026-11-21"
@@ -86,19 +86,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Correction: the widget host is now given as {hashed-mcp-domain}.widget-renderer.usercontent.microsoft, as the MCP apps page states, and the User access default carries its qualification."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "1992be61fc1ad9b5ccd19e100345dfe5"
+  contradicted: 0
+  attempts: 0
+  hash: "fbc902e6637cd46ef784345de40f63a5"
 ---
 
 ## What's changing
@@ -120,7 +124,7 @@ The differences between the roadmap, the service description and Learn's known-i
 ## Risk assessment
 
 **Data exposure**
-- Learn says Copilot renders widget UI under an MCP server-specific host of the form `{hashed-mcp-domain}.widget-renderer.usercontent.microsoft.com`, and that both the MCP server and its identity provider must allow it. Learn does not say how that host relates to the government cloud boundary, so ask developers where each server is hosted.
+- Learn says Copilot renders widget UI under an MCP server-specific host of the form `{hashed-mcp-domain}.widget-renderer.usercontent.microsoft`, and that both the MCP server and its identity provider must allow it. Learn does not say how that host relates to the government cloud boundary, so ask developers where each server is hosted.
 - Learn says agents grounded in shared tenant work data are not currently available in GCC, GCC High or DoD, which limits what a widget agent in those clouds can read from Microsoft 365.
 
 **Security & identity**
@@ -176,7 +180,7 @@ Users: anyone who can use an agent that implements widgets. Learn's user access 
 
 The controls act on the agent, not on the widget. Learn says the block and unblock actions apply to the selected agent, and that if the agent is included in a plugin, the action does not necessarily apply to the whole plugin package, its skills, shared MCP servers or connections. Learn points to Agents > Tools for managing plugins, skills and MCP servers.
 
-The Agents > Settings > User access page in the Microsoft 365 admin center controls which users or groups can access agents and plugins, and Learn describes plugins there as including MCP servers. The page names All users as the default for that setting.
+The Agents > Settings > User access page in the Microsoft 365 admin center controls which users or groups can access agents and plugins, and Learn describes plugins there as including MCP servers. The page names All users as the default for that setting, subject to existing app policies and user assignments.
 
 The Graph call is a preview API under /beta, needs a Microsoft Agent 365 licence, and Learn lists it as unavailable in US Government L4 and L5 (DOD).
 
@@ -185,18 +189,10 @@ The Graph call is a preview API under /beta, needs a Microsoft Agent 365 licence
 - Does the roadmap's DoD listing mean declarative agents with widgets run in DoD, given that the service description lists declarative agents as not currently available there? Watch the service description and Message center.
 - Which publishing route works in government clouds for a widget agent, given that publishing through the Agents Toolkit is listed as not supported there?
 - Is there a setting that turns widgets off separately from the agent, or is blocking the agent the only route? Watch the agent settings page.
-- Is the widget host `{hashed-mcp-domain}.widget-renderer.usercontent.microsoft.com` the same in each government cloud? Confirm with the MCP apps page before changing firewall or identity provider rules.
+- Is the widget host `{hashed-mcp-domain}.widget-renderer.usercontent.microsoft` the same in each government cloud? Confirm with the MCP apps page before changing firewall or identity provider rules.
 
 <!-- rationale
 risk: Medium. Widgets are delivered by an MCP server that runs outside Microsoft 365, and Learn's government-cloud limits on agents differ by cloud. Agent-level controls exist, but none is documented for widgets alone.
 cost: Low. Learn's agent licensing table lists MCP Apps (interactive UI widgets) as included in all three columns, so the cost known is admin and developer time. A government-specific licence statement for widgets is not yet published.
 impact: Low. Only people who use an agent that implements widgets see them, and developers must build those agents first. The roadmap says administrators keep managing these agents in the Microsoft 365 admin center.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions / behaviour: The documented widget host is {hashed-mcp-domain}.widget-renderer.usercontent.microsoft.com. | Found: Copilot renders widget UI under an MCP server-specific host with the following URL: `{hashed-mcp-domain}.widget-renderer.usercontent.microsoft` | Fix: Replace both occurrences of '{hashed-mcp-domain}.widget-renderer.usercontent.microsoft.com' with '{hashed-mcp-domain}.widget-renderer.usercontent.microsoft'. Both the current Learn fetch and direct web fetch give that host; one duplicate indexed search excerpt still gives the older .com address. | Source: https://learn.microsoft.com/plugins/plugin-mcp-apps
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: User access default / default: All users is the default for the User access setting. | Found: All users - This option is the default. It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments. | Fix: Replace 'The page names All users as the default for that setting.' with 'The page names All users as the default for that setting, subject to existing app policies and user assignments.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings
 -->

@@ -107,18 +107,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-14"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 54
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "de88c2c186e9e6321ca54f870681ef65"
 ---
 
@@ -195,4 +197,13 @@ The Copilot memory control is a Graph setting with no admin centre page document
 risk: High. Exposes personal memory derived from chat history and work account data to agents, with no memory-specific switch documented.
 cost: Variable. Work IQ API uses Copilot Credits consumption billing; a rate specific to the memory path is not yet published.
 impact: Medium. Affects users whose memory is read by agents and admins who authorise agents.
+-->
+
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: final sentence / absence: How the memory profile path interacts with either enhanced personalization or agent Memory controls is not yet documented. | Found: When disabled, memory generation stops and dependent features, including Memory in Work IQ and recommendations in Copilot, are disabled. Access to memory for agents through Work IQ MCP can be governed by additional organizational policies. | Fix: Replace the final sentence with: 'Enhanced personalization governs consent to generate memory: disabling it stops memory generation and disables dependent features, including Memory in Work IQ. Work IQ MCP policies govern agent access to memory; enhanced personalization does not by itself determine which agents can access it.' Cite https://learn.microsoft.com/graph/control-enhanced-personalization-privacy. Retain uncertainty only about the separate Copilot Studio agent Memory toggle's interaction with this path. | Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; What's changing; Scope; rationale: risk / record: A new Work IQ MCP path, /memory/me/coreMemories, gives authorised agents access to a user's memory profile. | Found: A new Work IQ MCP path, /memory/me/coreMemories, gives authorized agents access to a user’s memory profile. | Fix: Attribute the planned capability explicitly: begin the summary 'Microsoft plans a Work IQ MCP path giving authorised agents access to a user’s memory profile.' Begin What's changing 'The roadmap describes a planned Work IQ MCP path, /memory/me/coreMemories, giving authorised agents access to a user’s memory profile.'
+- [contradicted, minor] rationale: risk / absence: No memory-specific switch is documented. | Found: Organizations can govern memory through two complementary mechanisms: ... Enhanced personalization control ... Govern consent to generate memory ... Work IQ MCP policies ... Govern agent access to memory and other resources | Fix: Replace the risk rationale with: 'High. The planned path exposes personal memory derived from chat history and work account data to agents. Enhanced personalization governs memory generation, while Work IQ MCP policies govern agent access.' Replace the first Open questions bullet with: 'How does the new memory path interact with the separate Copilot Studio agent Memory toggle?' | Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy
 -->

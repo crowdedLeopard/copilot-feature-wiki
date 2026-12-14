@@ -95,18 +95,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-14"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 60
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "61c6a5c6cd748461f90dfd11e64681fd"
 ---
 
@@ -202,8 +204,11 @@ cost: Variable. Learn says Work IQ usage is billed through usage-based billing a
 impact: Low. The roadmap lists the Developer platform, so builders of agents and the admins who govern Work IQ notice first; no user-facing rollout is stated.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: final sentence / default: All available Work IQ workloads are selected by default in Copilot Studio. | Found: The **Teams**, **OneDrive**, **SharePoint**, **People**, **Calendar**, and **Outlook mail** workloads are selected by default. **Business Apps** isn't selected by default. | Fix: Replace 'with all available workloads selected' with 'with Teams, OneDrive, SharePoint, People, Calendar and Outlook mail selected by default; the page specifically says Business Apps is not selected by default, despite its broader introductory wording'. Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq#work-iq-key-features. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: Every control the governance checklist asks administrators to review has a corresponding controls-table row. | Found: Checklist: Review who can reach sensitive SharePoint and OneDrive content. Table: Whether Work IQ MCP tools may create, update or delete data (tenant policy); Which Microsoft 365 workloads a Copilot Studio agent's Work IQ tool can use. | Fix: Remove the first Before rollout checklist bullet beginning 'Review who can reach sensitive SharePoint and OneDrive content'. It asks for a permissions review without a corresponding controls-table row.
+- [supported, minor] Governance controls: final paragraph / behaviour: The Microsoft 365 admin center Tools page offers a Block action preventing use of the selected tool by agents or workflows. | Found: The available actions depend on the tool type. For supported items, you can take the following actions: | Action | Description | | --- | --- | | Block | Prevents the selected tool from being used by agents or workflows. | | Fix: Narrow the sentence to 'For supported tool types, the Tools page in the Microsoft 365 admin center lists a Block action that prevents the selected tool from being used by agents or workflows.' This preserves the qualification at https://learn.microsoft.com/microsoft-agent-365/admin/agent-tools-overview#actions. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-tools-overview
+- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: Every control the governance checklist asks administrators to review has a corresponding controls-table row. | Found: Checklist: 'Review who can reach sensitive SharePoint and OneDrive content'. Controls table: tenant Work IQ MCP mutation policy; agent Work IQ workload Sources. Neither row covers SharePoint or OneDrive permissions. | Fix: Remove the Before rollout bullet beginning 'Review who can reach sensitive SharePoint and OneDrive content'. It asks for a permissions review without a corresponding controls-table row.
 -->

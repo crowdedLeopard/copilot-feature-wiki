@@ -72,15 +72,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-14"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 47
+  confirmed: 46
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -183,9 +185,9 @@ cost: Medium. The pane requires the Microsoft 365 Copilot (Premium) add-on licen
 impact: Medium. Only users with a Microsoft 365 Copilot (Premium) licence who use OneNote on Android will see the pane; Microsoft's notice says users without the licence are not impacted.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The listed Microsoft 365 Apps admin center route reaches Configure Settings while creating a Cloud Policy configuration. | Found: On the Configure Settings page, select the policies that you want to include in the policy configuration. You can search for the policy by name, or you can create a custom filter. | Fix: Set controls[0].ui.path and the rendered route to 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The current route stops on the right page; the final setting name is documented at https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [unsupported, minor] rationale: risk / default: Generative AI will read note content on Android phones for licensed users by default. | Found: Searched: "OneNote" "Android" "Copilot" automatic summary default. Read MC1309746, roadmap record, Copilot privacy and release-note search excerpts. Automatic pane availability is stated; automatic note analysis without a user request is not. | Fix: Replace the first clause of the risk rationale with 'Medium. The Copilot pane will appear for licensed Android users without admin action and lets them request summaries and answers about accessible note content'. Retain the existing clause about changed customer-data processing and existing Copilot permissions and policies. Keep defaultState as 'on': MC1309746 supports automatic pane availability, not automatic reading of notes.
+- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The listed Microsoft 365 Apps admin center route reaches Configure Settings while creating a Cloud Policy configuration. | Found: On the Configure Settings page, select the policies that you want to include in the policy configuration. You can search for the policy by name, or you can create a custom filter. | Fix: Set controls[0].ui.path and the rendered route to 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The current route stops on the right page; the setting name is documented at https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [unsupported, minor] rationale: risk / default: Generative AI will read note content on Android phones for licensed users by default. | Found: Searched: "OneNote" "Android" "Copilot" "automatically" summary default fair use price. Read MC1309746, roadmap description, Copilot privacy and returned release-note excerpts. They establish pane availability, not automatic reading of notes without a user request. | Fix: Replace the risk rationale with 'Medium. The Copilot pane appears for licensed Android users without admin action and lets them request summaries and answers about accessible note content. Microsoft says this changes customer-data processing while existing Copilot permissions and policies continue to apply.' Keep defaultState as 'on': the notice supports automatic pane availability, not automatic note analysis.
 -->

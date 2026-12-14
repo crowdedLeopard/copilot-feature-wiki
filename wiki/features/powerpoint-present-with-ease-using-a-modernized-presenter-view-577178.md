@@ -55,15 +55,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 44
+  confirmed: 43
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -162,10 +164,10 @@ cost: Low. The only cost the sources show is admin and communication time; no li
 impact: Medium. People who present from PowerPoint for Windows with Presenter View will see a changed layout; the audience and other users do not.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] summary / behaviour: The redesign changes the presenter's screen, not data. | Found: Searched: PowerPoint "modernized Presenter View" data access sharing storage security. Read roadmap, About Microsoft 365 Apps, Current Channel and Presenter View support. They describe layout or existing functionality, not a guarantee of unchanged data handling. | Fix: Replace 'It changes the presenter's screen, not data.' with 'The roadmap describes layout changes and mentions no new data source, sharing or connection.'
+- [unsupported, major] summary / behaviour: The redesign changes the presenter's screen, not data. | Found: Searched: "PowerPoint" "Presenter View" license pricing data security redesign; PowerPoint "modernized Presenter View". Read roadmap, Current Channel, About Microsoft 365 Apps and Presenter View support; none guarantees unchanged data handling for this redesign. | Fix: Replace 'It changes the presenter's screen, not data.' with 'The roadmap describes layout changes and mentions no new data source, sharing or connection.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Scope; Open questions / record: The corresponding Mac redesign is tracked separately as roadmap item 577179. | Found: "id": 577179; "description": "When you present with Presenter View, the controls you need should be easy to find at a glance. Presenter View in PowerPoint for Mac has a refreshed design | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=577179 to sources for the Mac comparison.
 - [supported, minor] Why it matters; rationale: impact / behaviour: Presenter View is the presenter's working screen, distinct from the slides shown to the audience. | Found: Using Presenter view is a great way to view your presentation with speaker notes on one computer (your laptop, for example), while only the slides themselves appear on the screen that your audience sees | Fix: Add https://support.microsoft.com/en-us/office/start-the-presentation-and-see-your-notes-in-presenter-view-4de90e28-487e-435c-9401-eb49a3801257 to sources for the presenter-versus-audience distinction and the notes and next-slide pane background. | Source: https://support.microsoft.com/en-us/office/start-the-presentation-and-see-your-notes-in-presenter-view-4de90e28-487e-435c-9401-eb49a3801257
