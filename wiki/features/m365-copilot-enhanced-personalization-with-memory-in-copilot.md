@@ -50,7 +50,7 @@ sources:
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
 videos: []
-related: ["microsoft-purview-data-lifecycle-management-retention-for-copilot-memory","m365-copilot-copilot-response-personalization-memory-citations","ediscovery","auditing"]
+related: ["microsoft-purview-data-lifecycle-management-retention-for-copilot-memory","ediscovery","auditing"]
 controls:
   - governs: "Whether Enhanced personalization (and so Copilot memory) is on for the organisation or off for one Entra group"
     scope: "tenant"
@@ -62,7 +62,7 @@ controls:
     note: "Beta API. Body: isEnabledInOrganization (required), disabledForGroup (optional Entra group ID). Needs PeopleSettings.ReadWrite.All; People Administrator is the least privileged delegated role."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-14"
 roadmapModified: "2026-09-09T19:34:47"
 changes:
   - date: "2026-11-23"
@@ -77,19 +77,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected after the independent check: removed usage data from the memory input list, described Enhanced personalization as the memory-generation consent control separate from Work IQ MCP agent access, and reworded the US Government deletion guidance."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 64
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "61b61bd536d1953ffc69cf57bd9b4b81"
+  claims: 68
+  confirmed: 68
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "3843208fa629e8b95a06909cf12744e7"
 ---
 
 ## What's changing
@@ -106,13 +110,13 @@ The Learn page for Copilot memory carries a banner saying Copilot personalizatio
 
 This feature creates a new store of AI-written summaries of what people said to each other, and Microsoft's notice says it is on by default for Copilot-licensed users. If nobody acts, those users get memories built from their communications; the notice says disabling Enhanced personalization turns off all Copilot memory and personalisation features, so the decision is all or nothing for a given scope.
 
-The control to decide on is a single tenant setting that is documented only as a Microsoft Graph beta API at the time of writing (November 2026). Rollout is expected to finish by the end of December 2026, so decide before then who should be excluded, and what you will tell users and your compliance team.
+The memory-generation control to decide on is a tenant setting that is documented only as a Microsoft Graph beta API at the time of writing (November 2026). Rollout is expected to finish by the end of December 2026, so decide before then who should be excluded, and what you will tell users and your compliance team.
 
 ## Risk assessment
 
 **Data exposure**
 
-- Memories are summaries of private communications. Microsoft's data processing description for the control lists Teams chats, Outlook emails, meeting transcripts, Microsoft 365 usage data, profile information and connector data as inputs, and says the data is not shared with other users.
+- Memories are summaries of private communications. Microsoft's data processing description for the control lists Teams chats, Outlook emails, meeting transcripts, profile information and connector data as inputs, and says the data is not shared with other users.
 - Memories are stored in a hidden folder in the user's Exchange mailbox and follow the same security and compliance policies as other mailbox data. Retention policies and labels set in Purview do not apply to Copilot memory, and the page says there are no admin controls to enforce retention rules specifically for it.
 - The Learn page says admins cannot restrict what type of information is added to Copilot memory. The control decides whether memory is used for a user, not what it holds.
 
@@ -137,7 +141,7 @@ The control to decide on is a single tenant setting that is documented only as a
 
 **Meter.** No price, credit rate or separate meter for this feature is published on the pages read at the time of writing (November 2026).
 
-**Indirect cost.** Admin time to set the control through Microsoft Graph, user communication about what memory stores, and eDiscovery work if you answer data subject requests that involve memory. The Learn page documents eDiscovery and Microsoft Graph Explorer as the route to search, export and delete users' memory data. For US Government clouds, the deletion guide says to use PowerShell because Microsoft Graph Explorer is unavailable.
+**Indirect cost.** Admin time to set the control through Microsoft Graph, user communication about what memory stores, and eDiscovery work if you answer data subject requests that involve memory. The Learn page documents eDiscovery and Microsoft Graph Explorer as the route to search, export and delete users' memory data. The deletion guide gives inconsistent cloud guidance: Step 5 names GCC High and DOD as requiring PowerShell because Graph Explorer is unavailable, while its PowerShell section also lists GCC.
 
 ## Scope
 
@@ -178,7 +182,7 @@ The control to decide on is a single tenant setting that is documented only as a
 </tbody>
 </table>
 
-There is one control for this feature at the time of writing (November 2026): the Enhanced personalization setting, documented as a Microsoft Graph beta API. The Learn page for Copilot memory says that if the control is turned off, Copilot stops applying saved memories and custom instructions but does not remove them, and that chat history details are deleted after 30 days.
+The Enhanced personalization setting, documented as a Microsoft Graph beta API, governs consent to generate memory; it does not, by itself, determine which agents can access memory through Work IQ MCP, which can be governed by additional organizational policies. The Learn page for Copilot memory says that if the control is turned off, Copilot stops applying saved memories and custom instructions but does not remove them, and that chat history details are deleted after 30 days.
 
 Microsoft Learn documents no admin centre setting for it, so the ui side is shown as not yet documented. Graph beta APIs are subject to change and Microsoft says they are not supported in production applications. Group exclusion is the disabledForGroup property of the same call, which takes the ID of one Microsoft Entra group.
 
@@ -196,13 +200,4 @@ Purview retention policies and labels do not apply to Copilot memory, and eDisco
 risk: High. Microsoft's notice says the feature is on by default and processes users' emails, chats and meeting transcripts, while the Learn page says retention policies do not apply to memories and admins cannot restrict what is stored.
 cost: Low. Indirect cost only: admin time to decide the setting and brief users. The notice limits the feature to Copilot-licensed users, and no separate price or meter is published.
 impact: High. The notice says the feature is on by default for Copilot-licensed users, so most Copilot users in a tenant will have memories built from their communications unless an administrator acts.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: The control's data processing description lists Microsoft 365 usage data as an input. | Found: Searched: '"enhanced personalization" "usage data"'; opened learn.microsoft.com/graph/control-enhanced-personalization-privacy. The current input list does not name Microsoft 365 usage data; the relevant search results do not establish that input. | Fix: Remove 'Microsoft 365 usage data' from the input list in the first Data exposure bullet. The current cited page does not list it; leave the other verified inputs unchanged.
-- [contradicted, blocker] Governance controls: There is one control; Why it matters: single tenant setting / applicability: Enhanced personalization is the only control governing this memory feature. | Found: The enhanced personalization control governs consent to this data processing. It does not, by itself, determine which agents can access memory through Work IQ MCP. Such access can be subject to additional organizational policies. | Fix: Replace 'There is one control for this feature at the time of writing (November 2026): the Enhanced personalization setting, documented as a Microsoft Graph beta API.' with 'The Enhanced personalization setting, documented as a Microsoft Graph beta API, governs consent to generate memory; it does not, by itself, determine which agents can access memory through Work IQ MCP, which can be governed by additional organizational policies.' Retain https://learn.microsoft.com/graph/control-enhanced-personalization-privacy. In Why it matters, replace 'The control to decide on is a single tenant setting' with 'The memory-generation control to decide on is a tenant setting'. Do not add a control row. | Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Indirect cost / availability: The deletion guide says US Government clouds must use PowerShell because Graph Explorer is unavailable. | Found: Step 5: "isn't available in some US Government clouds (GCC High and DOD)". PowerShell section: "isn't available in the US Government cloud (GCC, GCC High, and DOD), you must use PowerShell". | Fix: Replace the US Government sentence with: 'The deletion guide gives inconsistent cloud guidance: Step 5 names GCC High and DOD as requiring PowerShell because Graph Explorer is unavailable, while its PowerShell section also lists GCC.' Retain https://learn.microsoft.com/purview/edisc-search-copilot-data. | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
 -->

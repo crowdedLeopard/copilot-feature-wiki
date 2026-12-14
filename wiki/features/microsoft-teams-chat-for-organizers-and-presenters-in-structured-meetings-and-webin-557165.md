@@ -68,15 +68,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 49
+  claims: 52
+  confirmed: 50
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -180,10 +182,10 @@ cost: Low. The roadmap says the feature is available in Teams Rooms Pro-licensed
 impact: Low. Only organisers, co-organisers and presenters using a Pro-licensed Teams Rooms on Windows device in a webinar or structured meeting would notice the Event Group chat.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Android roadmap comparison / record: Microsoft lists the equivalent Android capability under roadmap item 574107. | Found: "id": 574107, "title": "Microsoft Teams: Chat for organizers and presenters in structured meetings and webinars on Teams Rooms on Android" | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=574107 for the Android comparison and add that URL to sources.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist instructs organisers to set Who can present, but the controls table has no corresponding row. | Found: Checklist: Who can present must be Organizer or co-organizer only or Specific people. Table: only the Meeting chat policy appears. | Fix: Remove the Who can present setting instruction from Governance guidance: Before rollout. Retain the documented prerequisite in Scope; do not add a controls row.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks administrators to take stock of Pro licence assignments, but the controls table has no corresponding inventory or licensing row. | Found: Checklist: Identify which Teams Rooms on Windows devices hold a Teams Rooms Pro licence. Table: only the Meeting chat policy appears. | Fix: Remove the licence-inventory instruction from Governance guidance: Before rollout. Retain the Pro prerequisite in Scope and Cost and licensing; do not add a controls row.
+- [supported, minor] What's changing: Android roadmap comparison / record: Roadmap item 574107 describes the equivalent capability for Teams Rooms on Android. | Found: "id": 574107, "title": "Microsoft Teams: Chat for organizers and presenters in structured meetings and webinars on Teams Rooms on Android" | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=574107 for the Android comparison and add that URL to sources.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist instructs organisers to set Who can present, but the controls table has no corresponding row. | Found: Checklist: Who can present must be Organizer or co-organizer only or Specific people. Controls table: only the Meeting chat policy appears. | Fix: Remove the Who can present setting instruction from Governance guidance: Before rollout. Retain the documented prerequisite in Scope; do not add a controls row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks administrators to take stock of Pro licence assignments, but the controls table has no corresponding inventory or licensing row. | Found: Checklist: Identify which Teams Rooms on Windows devices hold a Teams Rooms Pro licence. Controls table: only the Meeting chat policy appears. | Fix: Remove the licence-inventory instruction from Governance guidance: Before rollout. Retain the Pro prerequisite in Scope and Cost and licensing; do not add a controls row.
 -->

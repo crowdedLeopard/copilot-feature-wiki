@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "The Microsoft Purview service description lists DLP to safeguard prompts as included and available to all users of Microsoft Copilot and Copilot Chat, including the Microsoft 365 G3 and Office 365 G3 plan columns. A separate price or meter for Performing Web Searches is not yet published."
+  notes: "The Microsoft Purview service description lists DLP to safeguard prompts as included for all users of Microsoft Copilot and Copilot Chat. However, the Copilot DLP feature page states that the tenant must have an E5 licence to configure the Performing Web Searches action; the two differ. A separate price or meter for this action is not yet published."
 audiences: ["security","compliance","m365-admin","service-owner"]
 tags: ["purview","dlp","m365-copilot","copilot-chat","web-search","web-grounding","sensitive-information-types","gcc","gcc-high","dod"]
 sources:
@@ -53,7 +53,7 @@ controls:
     note: "Needs a role such as Purview Data Security AI Admin. Security & Compliance PowerShell only. Policy changes can take up to four hours to reach Copilot."
 confidence: "high"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-14"
 roadmapModified: "2026-08-20T22:38:45"
 changes:
   - date: "2026-11-23"
@@ -68,19 +68,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected licensing: the Copilot DLP feature page states the tenant needs an E5 licence to configure the Performing Web Searches action, which differs from the service-description table."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "a443db4ced4f7472b844910a5aa770e3"
+  attempts: 0
+  hash: "110eac7c0303279b46d71724e9df2cb1"
 ---
 
 ## What's changing
@@ -124,7 +128,7 @@ Microsoft's Copilot service description says web grounding isn't enabled by defa
 
 ## Cost and licensing
 
-The Microsoft 365 Copilot service description states for Microsoft Purview controls: "Requires license for Microsoft Purview, available as part of Microsoft 365 G3/G5 or as a standalone." The more specific [Microsoft Purview service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description) lists DLP to safeguard prompts as included and available to all users of Microsoft Copilot and Copilot Chat. The Learn page for the Copilot DLP location has a Licensing section that links to Microsoft 365 Enterprise Plans and Microsoft 365 Service Descriptions and names no entitlement itself.
+The Microsoft 365 Copilot service description states for Microsoft Purview controls: "Requires license for Microsoft Purview, available as part of Microsoft 365 G3/G5 or as a standalone." The more specific [Microsoft Purview service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description) lists DLP to safeguard prompts as included and available to all users of Microsoft Copilot and Copilot Chat. However, the [Copilot DLP feature page](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing) states that the tenant must have an E5 licence to configure the Performing Web Searches action; if the rule cannot be saved, Microsoft says to verify that entitlement. The broader service-description table and this action-specific requirement differ.
 
 A separate price or meter for the Performing Web Searches action is not yet published.
 
@@ -184,10 +188,11 @@ cost: Low. The only cost the sources show is admin time to build the rule; Micro
 impact: Low. Administrators configure it, and only users whose typed prompts match the chosen sensitive information types lose web search for that request.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing / absence: The Copilot DLP feature page's Licensing section names no entitlement itself. | Found: If you can't select sensitivity labels in a rule or can't save a rule with the **Performing Web Searches** action, verify that your tenant has the required E5 license. | Fix: Replace 'The Learn page for the Copilot DLP location has a Licensing section that links to Microsoft 365 Enterprise Plans and Microsoft 365 Service Descriptions and names no entitlement itself.' with 'The Copilot DLP feature page now states that the tenant must have an E5 licence to configure the Performing Web Searches action; if the rule cannot be saved, Microsoft says to verify that entitlement.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing / licensing: The included licensing model rests on the Purview service description listing DLP to safeguard prompts as included for all Copilot and Copilot Chat users, including the Microsoft 365 G3 and Office 365 G3 columns. | Found: | \*Purview Data Loss Prevention (DLP) to safeguard prompts | Included\* | Included\* | Included\* | Included\* | Included\* | \*Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat | Fix: Retain the service-description attribution, but append to licensing.notes and the licensing paragraph: 'However, the Copilot DLP feature page now states that the tenant must have an E5 licence to configure the Performing Web Searches action. The broader service-description table and this action-specific requirement differ.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. Do not infer a government-plan equivalent that the feature page does not name. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview portal route leads through the Custom policy and Copilot location to the Performing Web Searches action. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Insert the rule being configured before the action: 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Prevent Copilot from processing content > Performing Web Searches'. The cited procedure adds a rule after selecting the location; retain the existing prose specifying its Content contains > Sensitive information types condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] front matter: defaultState; summary; Why it matters; rationale: risk / default: The web-search restriction is admin-opt-in and does not enforce a block until the administrator configures and enables it. | Found: $true: Web grounding is blocked. $False: Web grounding isn't blocked. This value is the default. | Fix: Keep defaultState as admin-opt-in, but replace 'If nobody acts, no rule exists and no source says existing behaviour changes' with 'The Performing Web Searches action must be configured and the policy turned on to enforce this restriction.' Avoid the broader claim that no rule exists: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-default-policy documents a default Copilot DLP policy in simulation mode, for prompt-processing protection rather than this web-search action. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule?view=exchange-ps
+- [supported, minor] rationale: cost; Cost and licensing / cost: Low cost reflects administrator time to configure and test the rule, with licensing prerequisites discussed separately. | Found: Your tenant must have an E5 license to configure the following DLP controls ... Add a rule with the Content contains > Sensitive information types condition and choose the SITs you want to detect. | Fix: Replace the cost rationale with 'Low. The known indirect cost is administrator time to build and test the rule. The feature page requires an E5 licence in the tenant, while the service-description table lists prompt protection as included; check existing entitlement before budgeting.' This removes the misleading 'only cost the sources show' wording without assuming that every tenant needs an upgrade. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist tells administrators to assign a policy-author role, but the controls table has no role-assignment row. | Found: Assign the policy author a role from the list on the Learn page, such as Purview Data Security AI Admin, rather than Global Administrator. The only controls row governs whether Copilot may use external web search when a prompt contains chosen sensitive information types. | Fix: Remove the Before rollout bullet beginning 'Assign the policy author a role'. Keep the documented permissions in Scope and the existing control note; do not add a new row.
 -->

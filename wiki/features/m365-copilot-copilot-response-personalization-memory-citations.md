@@ -37,6 +37,12 @@ sources:
   - title: "MC1530959: Microsoft 365 Copilot Chat: View memory sources used to personalize responses"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1530959"
     kind: "message-center"
+  - title: "What you need to use Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+    kind: "learn"
+  - title: "Assign or unassign licenses for users in the Microsoft 365 admin center"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
+    kind: "learn"
 videos: []
 related: ["microsoft-purview-data-lifecycle-management-retention-for-copilot-memory","m365-copilot-copilot-workspaces-updated-workspace-memory","ediscovery","planner-planner-agent-in-copilot-v2-improvements"]
 controls:
@@ -55,7 +61,7 @@ controls:
     note: "Notice MC1530959 says there is no separate setting for citations; they do not appear for users with memory off."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-14"
 roadmapModified: "2026-10-14T23:01:02"
 changes:
   - date: "2026-11-23"
@@ -68,19 +74,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-14"
+    note: "Corrected: Enhanced personalization is now described as the admin control the notice names for memory citations, not the only memory control; added the custom-instructions eDiscovery caveat and the delegated-access qualifier on the Graph role."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "93e3424d66995d5529d3f89042ccc3db"
+  contradicted: 0
+  attempts: 0
+  hash: "97c2c1346ffdb7cb454c068a3de8ff9c"
 ---
 
 ## What's changing
@@ -97,7 +107,7 @@ A Learn page on Copilot personalization and memory is marked as preview and does
 
 The change makes memory visible to the people it affects. Users can see which saved memories, learned memories and past chats shaped an answer and delete a saved memory from the citation, so expect questions to the service desk about what Copilot has remembered and why.
 
-If nobody acts, the notice says citations roll out automatically for users who have memory on. The one tenant-level lever is the existing Enhanced personalization control: turning it off for the tenant or an Entra group means those users no longer see memory-based personalisation, and so no citations. Decide whether the current memory setting is what you want before users start looking at it.
+If nobody acts, the notice says citations roll out automatically for users who have memory on. The notice identifies the existing Enhanced personalization control as the tenant-level lever for Copilot Chat memory citations: turning it off for the tenant or an Entra group means those users no longer see memory-based personalisation, and so no citations. Decide whether the current memory setting is what you want before users start looking at it.
 
 ## Risk assessment
 
@@ -109,7 +119,7 @@ If nobody acts, the notice says citations roll out automatically for users who h
 **Security & identity**
 
 - Citations respect each user's memory settings, per the notice. Users with saved memories or chat history turned off do not see those sources.
-- Learn says admins can search users' memory with Microsoft Purview eDiscovery or Content Search, and that Purview retention policies and labels do not apply to Copilot memory. This is existing behaviour, not a change from this feature.
+- Learn says admins can search users' memory with Microsoft Purview eDiscovery or Content Search, and that Purview retention policies and labels do not apply to Copilot memory. Custom instructions are not yet discoverable in these solutions. This is existing behaviour, not a change from this feature.
 
 **Autonomy & actions**
 
@@ -164,9 +174,9 @@ No meter, credit rate or separate price for citations is published at the time o
 </tbody>
 </table>
 
-The only tenant control Microsoft documents for this area is the Enhanced personalization control. Per Learn, turning it off means Copilot stops applying saved memories and custom instructions without removing them, and chat history details are deleted after 30 days. Users with the control off see the Custom instructions, Saved memories and Chat history controls in Settings > Personalization as off and cannot turn them on.
+For Copilot Chat memory citations, notice MC1530959 identifies Enhanced personalization as the admin control. Per Learn, turning it off means Copilot stops applying saved memories and custom instructions without removing them, and chat history details are deleted after 30 days. Users with the control off see the Custom instructions, Saved memories and Chat history controls in Settings > Personalization as off and cannot turn them on.
 
-The notice says Global Administrators and People Administrators can manage the control. The Graph update reference names People Administrator as the least privileged role and PeopleSettings.ReadWrite.All as the permission, and marks the API as beta. Users also have their own Settings > Personalization controls; the Learn page describes them as end-user controls.
+The notice says Global Administrators and People Administrators can manage the control. For delegated access using work or school accounts, the Graph update reference names People Administrator as the least privileged role. It names PeopleSettings.ReadWrite.All as the permission, and marks the API as beta. Users also have their own Settings > Personalization controls; the Learn page describes them as end-user controls.
 
 ## Open questions
 
@@ -179,14 +189,4 @@ The notice says Global Administrators and People Administrators can manage the c
 risk: Low. The change only shows users which existing memories were used; Microsoft's notice says it does not change what Copilot remembers, how memory is stored or existing admin controls.
 cost: Low. Microsoft's notice says a Microsoft 365 Copilot (Premium) licence is required; no separate meter or charge for citations is published, so the known cost is admin and communication time.
 impact: Medium. Users who have memory on see a new Sources and Personalization view and can open or delete cited memories; users with memory off see nothing.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: paragraph after table; Why it matters: 'one tenant-level lever' / applicability: Enhanced personalization is the only tenant control Microsoft documents for this area of memory governance. | Found: Organizations can govern memory through two complementary mechanisms: Enhanced personalization control | Work IQ MCP policies Govern consent to generate memory | Govern agent access to memory and other resources | Fix: Replace 'The only tenant control Microsoft documents for this area is the Enhanced personalization control.' with 'For Copilot Chat memory citations, notice MC1530959 identifies Enhanced personalization as the admin control.' In Why it matters, replace 'The one tenant-level lever is the existing Enhanced personalization control' with 'The notice identifies the existing Enhanced personalization control as the tenant-level lever for Copilot Chat memory citations'. Do not imply that this is the only memory-governance mechanism or add Work IQ MCP controls to the citations table. | Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is per-user. | Found: The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-license-options and its linked assignment reference https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users to sources for the per-user model. Retain the Premium requirement attributed to the notice and the separately attributed statement about general memory availability. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
-- [supported, minor] Risk assessment: Security & identity / applicability: Administrators can search users' memory with Microsoft Purview eDiscovery or Content Search. | Found: Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions. | Fix: Append to the memory-search sentence: 'Custom instructions are not yet discoverable in these solutions.' | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
-- [supported, minor] Governance controls: final paragraph / role: The Graph update reference names People Administrator as the least privileged role. | Found: For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation. | Fix: Replace the role clause with 'For delegated access using work or school accounts, the Graph update reference names People Administrator as the least privileged role.' Retain the permission and beta qualification. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update
 -->

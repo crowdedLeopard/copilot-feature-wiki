@@ -63,15 +63,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 74
+  confirmed: 73
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -173,8 +175,8 @@ cost: Low. The Learn preview page lists Microsoft 365 E5 (preferred) or E3 licen
 impact: Low. Only users in the groups an admin assigns the setting to will see the watermark, on content that a policy restricts; the default at general availability is not stated.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, After rollout; Governance controls table / consistency: Every control the governance checklist asks readers to check or inventory has a controls-table row. | Found: Checklist: 'Inventory which Purview label, session and eDLP policies and which Intune app protection policies carry a block action'; 'Targeted Release is enabled'; 'Open edge://policy'. The controls table contains only the Watermarking toggle. | Fix: Remove the first Before rollout bullet about inventorying Purview and Intune policies. In the second Before rollout bullet, remove ', and that Targeted Release is enabled for the tenant'. Remove the first After rollout bullet about edge://policy. These checklist controls have no table rows; do not add rows.
+- [contradicted, minor] Governance guidance: Before rollout, After rollout; Governance controls table / consistency: The governance checklist names controls to inventory or check that do not appear in the controls table. | Found: Checklist: 'Inventory which Purview label, session and eDLP policies and which Intune app protection policies carry a block action'; 'Targeted Release is enabled'; 'Open edge://policy'. Table: only 'Whether Watermarking is turned on for a group of users'. | Fix: Remove the first Before rollout bullet about inventorying Purview and Intune policies. In its second bullet, remove ', and that Targeted Release is enabled for the tenant'. Remove the first After rollout bullet about edge://policy. Do not add controls-table rows.
 -->

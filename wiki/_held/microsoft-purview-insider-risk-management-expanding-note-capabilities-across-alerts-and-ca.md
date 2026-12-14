@@ -81,18 +81,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 52
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "5f1805b6c1e24613a6df08c3603a28d6"
 ---
 
@@ -194,8 +196,11 @@ cost: Low. Learn's notes sections name no separate licence or meter, so the know
 impact: Medium. Analysts and investigators who work alerts and cases see the Notes tab and the automatic entries; other users and admins outside those role groups are not described as affected.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Risk assessment: Change & support; Scope; Governance guidance: Before rollout / admin-path: The unified alert experience is reached through the Alerts (preview) tab in Insider Risk Management. | Found: To access the unified alert experience, select the **Alerts** tab in the left navigation of the Insider Risk Management solution. | Fix: Replace every occurrence of the navigation label 'Alerts (preview)' with 'Alerts'. The documented route is Microsoft Purview portal > Insider Risk Management > Alerts. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
+- [contradicted, blocker] summary; What's changing; Scope: Rollout; Open questions / availability: Learn's alert and case notes sections are still headed preview. | Found: ### System-generated notes for alerts In the unified alert experience, system-generated notes are automatically added to alerts | Fix: Replace the maturity comparison wherever repeated with: 'The roadmap lists the item as Launched with General Availability and Preview phases. Learn no longer labels the alert notes sections preview, but its case system-generated notes section still carries a preview label.' | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Notes are included within the licensing entitlement of Insider Risk Management. | Found: | Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | | --- | --- | | Insider Risk Management | Included | | Fix: Keep licensing.model as included. Add to licensing.notes and Cost and licensing: 'Supported subscriptions include Microsoft 365 E5/A5/G5; the Microsoft Purview service-description table lists Insider Risk Management as included.' Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description to sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

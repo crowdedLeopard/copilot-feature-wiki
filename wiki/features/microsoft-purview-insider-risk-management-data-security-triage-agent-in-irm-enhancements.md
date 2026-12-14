@@ -67,7 +67,7 @@ controls:
       path: "Agents > Explore agents > View agent > Edit agent > Triggers"
       docs: "https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started"
     api: null
-    note: "Run mode: Triggers. Timeframe and policies: Agents > Explore agents > View agent > Edit agent > Triggers > Edit. Analysts can shorten the timeframe but not lengthen it."
+    note: "Under Triggers, choose Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule. Timeframe and policies: Agents > Explore agents > View agent > Edit agent > Triggers > Edit."
   - governs: "Security compute unit consumption by the agent"
     scope: "tenant"
     ui:
@@ -78,7 +78,7 @@ controls:
     note: "Usage monitoring links to the Security Copilot usage monitoring tool, where consumption is tracked. It reports consumption; it is not a spending cap."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-14"
 roadmapModified: "2026-07-28T22:43:45"
 changes:
   - date: "2026-11-23"
@@ -93,26 +93,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 96 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected: removed unsupported preview labels on risk pattern narratives, user details and Is this incorrect?; noted the differing identity descriptions; fixed the Triggers note and Alerts link; dropped a checklist item without a control."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 92
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "c9e04b665938992365a01cf0a64ac7f9"
+  claims: 90
+  confirmed: 90
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "b16d1320ffe85fdc95f2983f51b966fe"
 ---
 
 ## What's changing
 
 The Data Security Triage Agent in Microsoft Purview Insider Risk Management is getting improved user risk and Activity explorer pattern summaries. The roadmap item says the aim is better investigation accuracy, context and decision quality for analysts working through insider risk alerts.
 
-On Microsoft Learn, the Triage Agent dashboard shows an **Agent summary** for each alert. It lists the agent's categorisation (**Needs attention** or **Less urgent**), a **User info** tile with the user's alert history, title, organisation and last working date, and **Risk patterns**, a narrative summary of each risk linked to the alert. Each narrative covers the risky activity, the sensitive data involved and the affected files, and **Filter activity** opens the matching events in Activity explorer. Learn marks the risk pattern narratives and the extra user details as preview.
+On Microsoft Learn, the Triage Agent dashboard shows an **Agent summary** for each alert. It lists the agent's categorisation (**Needs attention** or **Less urgent**), a **User info** tile with the user's alert history, title, organisation and last working date, and **Risk patterns**, a narrative summary of each risk linked to the alert. Each narrative covers the risky activity, the sensitive data involved and the affected files, and **Filter activity** opens the matching events in Activity explorer.
 
 Learn also says the agent analyses the most recent 30,000 activity events for the user in the alert, and evaluates all recorded user activities rather than only those defined in the policy that raised the alert. Where the activity log lacks a detail, the agent marks it "Not found by agent". The agent overview page adds that during preview it analyses only SharePoint file content, so an alert containing only email or device activities is not analysed.
 
@@ -131,11 +135,11 @@ Microsoft has not stated what happens to existing Triage Agent deployments when 
 - The roadmap says users are pseudonymised by default in Insider Risk Management. Microsoft documents that user names in prioritised alerts in the Triage Agent dashboard are not anonymised even when **Show anonymized versions of usernames** is enabled ([Manage username privacy in Insider Risk Management](https://learn.microsoft.com/purview/insider-risk-management-settings-privacy)).
 
 **Security & identity**
-- Learn says agents run in the security context of the last user who saved the agent configuration, and that authentication lasts 90 days, after which the agent stops until the configuration is saved again. A departing admin who last saved it is a continuity risk.
-- Setup offers a Microsoft Entra agent identity (recommended) or your own identity for the agent.
+- The [get-started page](https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started) says agents run in the security context of the last user who saved their configuration, while the [agent overview](https://learn.microsoft.com/purview/copilot-in-purview-agents-overview) documents a choice between a Microsoft Entra agent identity and the configuring user's identity. These descriptions differ; confirm the identity used by your deployment.
+- Learn says that authentication lasts 90 days, after which the agent stops until the configuration is saved again. A departing admin who last saved it is a continuity risk.
 
 **Autonomy & actions**
-- The agent categorises and summarises alerts. Learn describes analysts confirming and creating a case, or dismissing, so a person still decides. Learn describes an **Is this incorrect?** (preview) option for disputing a categorisation.
+- The agent categorises and summarises alerts. Learn describes analysts confirming and creating a case, or dismissing, so a person still decides. Learn describes an **Is this incorrect?** option for disputing a categorisation.
 - Learn gives a 30,000-event analysis window and, during preview, SharePoint file content only, so an alert may be only partly analysed; treat a **Less urgent** label as a prompt for review, not a verdict.
 
 **Change & support**
@@ -162,13 +166,12 @@ Microsoft 365 E5 and E7 inclusion provides 400 SCUs each month per 1,000 paid us
 ## Governance guidance
 
 ### Before rollout
-- Check that SCU capacity is provisioned (or the Microsoft 365 E5/E7 inclusion is active).
 - Record which account last saved the agent configuration, because the agent stops after 90 days unless the configuration is saved again.
 
 ### At rollout
 - Open the agent's Edit agent page and review the triggers: schedule, alert timeframe and the policies whose alerts are triaged.
-- Compare a sample of Agent summary and Risk patterns output against the underlying alert activities. Learn still describes separate dashboards, but its Alerts (preview) section says the unified experience removes the toggle between the Triage Agent and classic alert dashboards and that only the unified experience is supported after August 31 ([Investigate Insider Risk Management activities](https://learn.microsoft.com/purview/insider-risk-management-activities#alerts-preview)).
-- Tell analysts that risk pattern narratives and the extra user details are marked preview on Learn, and how to use **Is this incorrect?**.
+- Compare a sample of Agent summary and Risk patterns output against the underlying alert activities. Learn still describes separate dashboards, but its Alerts section says the unified experience removes the toggle between the Triage Agent and classic alert dashboards and that only the unified experience is supported after August 31 ([Investigate Insider Risk Management activities](https://learn.microsoft.com/purview/insider-risk-management-activities#alerts)).
+- Tell analysts how to use **Is this incorrect?**.
 
 ### After rollout
 - Review SCU consumption on the agent's Usage monitoring page each month and review the policies in scope.
@@ -183,36 +186,23 @@ Microsoft 365 E5 and E7 inclusion provides 400 SCUs each month per 1,000 paid us
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Insider Risk Management Triage Agent is running</strong><br><small>Tenant</small><br><small class="controls__note">Deactivating stops triage but does not remove the agent. Remove agent deletes it and resets the alert timeframe reference point. Needs the required Purview agent permissions.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Agents › Explore agents › View agent › ellipsis menu next to Edit agent › Deactivate agent <a href="https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>When the agent runs, the alert timeframe and which policies it triages</strong><br><small>Tenant</small><br><small class="controls__note">Run mode: Triggers. Timeframe and policies: Agents &gt; Explore agents &gt; View agent &gt; Edit agent &gt; Triggers &gt; Edit. Analysts can shorten the timeframe but not lengthen it.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Agents › Explore agents › View agent › Edit agent › Triggers <a href="https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>When the agent runs, the alert timeframe and which policies it triages</strong><br><small>Tenant</small><br><small class="controls__note">Under Triggers, choose Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule. Timeframe and policies: Agents &gt; Explore agents &gt; View agent &gt; Edit agent &gt; Triggers &gt; Edit.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Agents › Explore agents › View agent › Edit agent › Triggers <a href="https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Security compute unit consumption by the agent</strong><br><small>Tenant</small><br><small class="controls__note">Usage monitoring links to the Security Copilot usage monitoring tool, where consumption is tracked. It reports consumption; it is not a spending cap.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Agents › Explore agents › View agent › Edit agent › Usage monitoring <a href="https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 Learn documents deployment, deactivation, triggers and usage monitoring as steps in the Microsoft Purview portal, and the roles named in Scope apply. The table lists no switch for the risk pattern narratives or the User info tile alone; the controls shown govern the agent as a whole, so deactivating it also stops triage of every alert.
 
-The agent runs as the identity chosen at setup (a Microsoft Entra agent identity or the configuring user). Analysts can shorten the alert timeframe when they edit the agent but not lengthen it, and the schedule is set by Microsoft and is not configurable by organisations.
+The [get-started page](https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started) says agents run in the security context of the last user who saved their configuration, while the [agent overview](https://learn.microsoft.com/purview/copilot-in-purview-agents-overview) documents a choice between a Microsoft Entra agent identity and the configuring user's identity. These descriptions differ; confirm the identity used by your deployment. Analysts can shorten the alert timeframe when they edit the agent but not lengthen it, and the schedule is set by Microsoft and is not configurable by organisations.
 
 ## Open questions
 
 - Do the improved summaries reach tenants that already run the Triage Agent automatically, or does an admin have to change a setting? Watch the get-started page and Message center.
-- Will the preview labels on risk pattern narratives and user details be removed, and will the SharePoint-only content limit from the agent overview page still apply after general availability?
+- Will the SharePoint-only content limit from the agent overview page still apply after general availability?
 - How many SCUs does an Insider Risk Management alert consume? Watch the Security Copilot SCU page.
 
 <!-- rationale
 risk: Medium. The summaries put user details (title, organisation, last working date) and narratives about sensitive files in front of analysts, and Microsoft's pages describe no switch for them apart from deactivating the whole agent.
 cost: Variable. The agent consumes Security Copilot security compute units (SCUs). For customers using purchased capacity, these are billed through provisioned and overage capacity, on top of the Insider Risk Management licence; a per-alert SCU figure is not yet published.
 impact: Low. Only Insider Risk Management admins and analysts who use the Triage Agent notice the change; other users see nothing.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing; Governance guidance: At rollout; Open questions / behaviour: Learn marks the risk pattern narratives as preview. | Found: Searched: "Insider Risk" "Risk patterns" "preview" "User info"; opened activities, agent overview and preview agent catalogue. The activities page's Risk patterns and narrative details have no preview label; the catalogue does not label these narratives separately. | Fix: Remove the assertion that Learn marks risk pattern narratives as preview from What's changing and the At rollout checklist. Remove the risk-pattern-preview premise from Open questions; do not replace it with an assertion of general availability.
-- [unsupported, major] What's changing; Governance guidance: At rollout; Open questions / behaviour: Learn marks the extra user details as preview. | Found: Searched: "Insider Risk" "Risk patterns" "preview" "User info"; opened activities, agent overview and preview agent catalogue. User info and the listed user attributes on the activities page carry no preview label. | Fix: Remove the assertion that Learn marks the extra user details as preview from What's changing and the At rollout checklist. Remove the user-details-preview premise from Open questions; do not infer general availability merely from the missing label.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Learn describes Is this incorrect? as a preview option. | Found: Searched: "Insider" "Is this incorrect" "preview" and "Insider Risk" "Risk patterns" "preview" "User info"; opened activities and preview agent catalogue. The activities page describes Is this incorrect? without a preview label. | Fix: Remove '(preview)' after 'Is this incorrect?' in Risk assessment: Autonomy & actions. Retain the documented feedback option without asserting its release phase.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Governance guidance; Governance controls / behaviour: The get-started page says agents run in the security context of the last user who saved their configuration. | Found: Agents run in the security context of the last user that saved the agent configuration. | Fix: Replace the identity statements in Security & identity and Governance controls with: 'The get-started page says agents run in the security context of the last user who saved their configuration, while the agent overview documents a choice between a Microsoft Entra agent identity and the configuring user's identity. These descriptions differ; confirm the identity used by your deployment.' Cite https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started and https://learn.microsoft.com/purview/copilot-in-purview-agents-overview. Retain the separate 90-day authentication statement. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started
-- [supported, minor] controls[1].ui; Governance guidance; Governance controls table / admin-path: The agent run-mode control is reached through Purview portal > Agents > Explore agents > View agent > Edit agent > Triggers. | Found: Select Triggers. ... Here you can change when the agent runs, either Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule. | Fix: Replace 'Run mode: Triggers.' in controls[1].note and the rendered table note with 'Under Triggers, choose Agent will run manually on one alert at a time or Agent will run automatically based on a set schedule.' Retain the existing timeframe and policy path ending Triggers > Edit. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started
-- [supported, minor] Governance guidance: At rollout / behaviour: Learn still describes separate dashboards while its unified-alert section describes their replacement. | Found: You can investigate these types of activities ... with the Triage Agent in Insider Risk Management and Standard alert dashboards. ... The new unified alert experience combines the Triage Agent and classic alert dashboards into a single alerts list page. | Fix: In the At rollout bullet, change 'its Alerts (preview) section' to 'its Alerts section' and change the citation anchor from #alerts-preview to #alerts. The current section heading is 'Alerts', not 'Alerts (preview)'. Retain the warning about contradictory dashboard descriptions. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks readers to check capacity provisioning or active E5/E7 inclusion, but that control has no table row. | Found: Check that SCU capacity is provisioned (or the Microsoft 365 E5/E7 inclusion is active). ... Table rows: Whether the ... Triage Agent is running; When the agent runs ...; Security compute unit consumption by the agent. | Fix: Remove the Before rollout bullet 'Check that SCU capacity is provisioned (or the Microsoft 365 E5/E7 inclusion is active).' Retain the capacity prerequisite and inclusion explanation in Cost and licensing; do not add a control row.
 -->

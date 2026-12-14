@@ -4,8 +4,8 @@ title: "Content moderation in Viva Engage: who can find, mute and block posts, a
 slug: "content-moderation"
 summary: "Viva Engage advanced moderation finds conversations by AI theme or keyword and lets admins and permitted corporate communicators mute, close, delete or block them. Administrators decide who holds that power, which themes block content and where user reports go."
 created: "2026-12-03"
-updated: "2026-12-03"
-version: 2
+updated: "2026-12-14"
+version: 3
 tags: ["content-moderation","viva-engage","communication-compliance","ai","admin-controls","viva-feature-access-management"]
 covers: []
 sources:
@@ -77,7 +77,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/employeeExperience/roles/{engagementRoleId}/members"
       docs: "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0"
-    note: "Graph permission EngagementRole.ReadWrite.All. Assigns the role, not the advanced moderation permission."
+    note: "Graph permission EngagementRole.ReadWrite.All. Assigns the role, not the advanced moderation permission. The request body sets user@odata.bind to the Microsoft Graph URL of the user being assigned the role."
   - governs: "Whether a moderation theme blocks matching new posts, comments and replies"
     scope: "tenant"
     ui:
@@ -133,7 +133,7 @@ controls:
       docs: "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0"
     note: "Anyone who creates a community becomes its community admin automatically. For a Microsoft 365-connected community, use its associated group ID. The request body sets @odata.id to the user to add as owner."
 confidence: "medium"
-dependents: 5
+dependents: 14
 changes:
   - date: "2026-12-03"
     note: "New page explaining Viva Engage content moderation: themes, keywords, reporting, roles, licensing and controls."
@@ -143,18 +143,22 @@ changes:
     note: "Corrected: Mute user now notes that followers still see the muted user's posts; added the Graph group-owner call for community admins; named the documented audit events for mutes and deletions; noted that Purview routing of Engage reports is in preview."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Corrected: the Corporate Communicator role control now notes that the Graph request body sets user@odata.bind to the Graph URL of the user being assigned the role."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 86 statements contradicted, 1 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
-  version: 2
+  status: "held"
+  date: "2026-12-14"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 86
-  confirmed: 86
-  unconfirmed: 0
+  confirmed: 85
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
-  hash: "07f444e13394ebc175b94a800df8edad"
+  attempts: 1
+  hash: "d4e31bae426b6d18ae10a38cbebb2c6c"
 ---
 
 ## What it is
@@ -207,7 +211,7 @@ Routing reported conversations to Microsoft Purview Communication Compliance dep
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a corporate communicator has the advanced moderation permission</strong><br><small>User</small><br><small class="controls__note">Off by default. Granted to a user who already holds the Corporate Communicator role.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Setup &amp; Configuration › Admin Roles <a href="https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who holds the Corporate Communicator role in Viva Engage</strong><br><small>User</small><br><small class="controls__note">Graph permission EngagementRole.ReadWrite.All. Assigns the role, not the advanced moderation permission.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Setup and configuration › Admin roles › Corporate communicator › Add user <a href="https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/employeeExperience/roles/{engagementRoleId}/members</code> <a href="https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who holds the Corporate Communicator role in Viva Engage</strong><br><small>User</small><br><small class="controls__note">Graph permission EngagementRole.ReadWrite.All. Assigns the role, not the advanced moderation permission. The request body sets user@odata.bind to the Microsoft Graph URL of the user being assigned the role.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Setup and configuration › Admin roles › Corporate communicator › Add user <a href="https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/employeeExperience/roles/{engagementRoleId}/members</code> <a href="https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a moderation theme blocks matching new posts, comments and replies</strong><br><small>Tenant</small><br><small class="controls__note">Can apply across the network or to storylines or specific communities. Does not apply to network admins, corporate communicators or designated leaders.</small></td><td data-label="Admin UI"><strong>Viva Engage</strong><br>Communications dashboard › Advanced moderation › Add theme › Block new content <a href="https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a moderation theme auto-mutes matching conversations and who is emailed</strong><br><small>Tenant</small><br><small class="controls__note">The Email notification toggle and recipients are set on the same theme. Up to 30 themes at a time.</small></td><td data-label="Admin UI"><strong>Viva Engage</strong><br>Communications dashboard › Advanced moderation › Add theme › Auto-mute <a href="https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which keywords are monitored and which address receives match alerts</strong><br><small>Tenant</small><br><small class="controls__note">One email address or alias receives all keyword monitoring notifications.</small></td><td data-label="Admin UI"><strong>Viva Engage</strong><br>Communications dashboard › Advanced moderation › Keywords › Add keyword <a href="https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -235,8 +239,10 @@ Corporate communicators are assigned by Engage admins, network admins, verified 
 - Are theme, keyword and advanced moderation permission changes recorded in the Microsoft Purview audit log?
 - Will Microsoft publish a Graph or PowerShell surface for themes, keywords and the advanced moderation permission?
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Why it matters: final sentence / default: Until someone configures keyword monitoring, no keyword is watching the network. | Found: Searched: Viva Engage keyword monitoring default keywords list empty configured no keywords default; opened Advanced moderation in Viva Engage and Advanced moderation: keyword monitoring for Viva Engage admins. Setup is documented, but no default keyword list or inactive default is stated. | Fix: Remove 'or keyword' from the final sentence of Why it matters. The resulting sentence is: 'Until someone configures it, users have no way to report Engage conversations and no theme is watching the network.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members Content-Type: application/json { "user@odata.bind": "https://graph.microsoft.com/v1.0/users('e8d9f6a2-1c34-4b7a-9f11-2a4d8b7c9e01')" } | Fix: Append to controls[1].note: "The request body sets user@odata.bind to the Microsoft Graph URL of the user being assigned the role." The cited v1.0 reference documents this binding; keep the call as method and path only. | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
+- [supported, minor] controls[5].ui / admin-path: Reporting is enabled in Viva Engage admin center through Setup & Configuration > Tenant settings > Conversation settings > Edit > Report conversations. | Found: In the **Setup & Configuration** tab, select **Tenant settings**. 3. In the Tenant settings page, under **Conversation settings**, select **Edit**. 4. In the Conversation settings page, enable the **Report conversations** toggle. | Fix: Keep the cited path. Add to the row note: 'Microsoft's Purview instructions instead give Viva Engage admin center > Settings > Report Conversations (https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-policy).' Both pages are already cited. | Source: https://learn.microsoft.com/viva/engage/report-conversation-overview
 -->

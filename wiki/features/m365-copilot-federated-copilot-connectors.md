@@ -43,6 +43,9 @@ sources:
   - title: "Submit a federated Microsoft 365 Copilot connector"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/submit-federated-connector"
     kind: "learn"
+  - title: "Salesforce connector (preview) - Copilotforce"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector"
+    kind: "learn"
   - title: "Copilot connectors overview"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview"
     kind: "learn"
@@ -130,7 +133,7 @@ controls:
     note: "Beta package-level blocking requires a Microsoft Agent 365 licence; it blocks the selected package, not individual tools or a shared remote connector used by other packages."
 confidence: "high"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-14"
 roadmapModified: "2026-09-02T22:56:59"
 changes:
   - date: "2026-11-23"
@@ -157,28 +160,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 107 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-14"
+    note: "Corrected after verification: the submission guidance lists Word as supported, with only PowerPoint coming soon; the Salesforce preview statement now cites its own Learn page."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 114 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 107
-  confirmed: 106
+  claims: 114
+  confirmed: 114
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "84fed600d2371c0881a1a275165bc32d"
+  contradicted: 0
+  attempts: 0
+  hash: "af9b98bafbdf86696acbd481a20b9cb4"
 ---
 
 ## What's changing
 
 Federated Copilot connectors let Microsoft 365 Copilot retrieve data from third-party sources at the moment a user asks, by using the Model Context Protocol (MCP, the open standard Copilot uses to call external tools). Microsoft Learn says they access data in real time with the user's identity and permissions and do not index external data into Microsoft 365.
 
-The roadmap item says federated connectors are supported in the Researcher agent, Microsoft 365 Chat and Agent Mode in Excel. Learn's federated connectors overview lists a wider set of experiences: Microsoft 365 Copilot Chat, Agents, Cowork, Copilot in Word, Excel, PowerPoint and Outlook, and Researcher. The connector submission guidance still describes Word and PowerPoint as coming soon. Learn also says that where a connector provides the tools, Copilot can create, update or delete data in the connected system on the user's behalf. The roadmap description does not mention this. The general Copilot connectors overview still calls federated connectors read-only, alongside a note targeting write actions for early October 2026; the federated overview documents write-capable tools. Researcher is read-only: Learn says it does not support write, update or delete actions.
+The roadmap item says federated connectors are supported in the Researcher agent, Microsoft 365 Chat and Agent Mode in Excel. Learn's federated connectors overview lists a wider set of experiences: Microsoft 365 Copilot Chat, Agents, Cowork, Copilot in Word, Excel, PowerPoint and Outlook, and Researcher. The connector submission guidance lists Word as supported but still describes PowerPoint as coming soon. Learn also says that where a connector provides the tools, Copilot can create, update or delete data in the connected system on the user's behalf. The roadmap description does not mention this. The general Copilot connectors overview still calls federated connectors read-only, alongside a note targeting write actions for early October 2026; the federated overview documents write-capable tools. Researcher is read-only: Learn says it does not support write, update or delete actions.
 
-Administrators manage the connectors in the Microsoft 365 admin center, through Agent and plugin access (by publisher type), User access (who may use any agent or plugin), and per-connector enable, disable and staged rollout settings. Learn's gallery lists Microsoft-published and partner-submitted connectors, and marks at least one, Salesforce, as preview.
+Administrators manage the connectors in the Microsoft 365 admin center, through Agent and plugin access (by publisher type), User access (who may use any agent or plugin), and per-connector enable, disable and staged rollout settings. Learn's gallery lists Microsoft-published and partner-submitted connectors; the Salesforce-specific guidance marks that connector as public preview.
 
 The roadmap record gives the status as Launched, with a target date of April CY2026 and a preview date of December CY2025. Its release phases are General Availability and Preview, the cloud is Worldwide (Standard Multi-Tenant), and the platform is Web.
 
@@ -270,19 +277,10 @@ Separate from the table, a few checks sit outside it. Sign in as a test user and
 - Does a new tenant start with all three Agent and plugin access options selected, and are Microsoft-built connectors available to users before an admin acts? Watch the Learn pages Manage federated connectors and Federated connectors overview.
 - Which Microsoft Purview audit events record connector reads and write actions? Learn says admins can audit activity in Microsoft Purview but the overview names no events.
 - Is there automation (Microsoft Graph or PowerShell) for connector enablement? Learn documents none at the time of writing. Graph beta Tenant Configuration Management applyOnce documents automation for publisher-type access, and all-users or no-users access; specific-user/group targeting is not documented in that schema. Graph beta documents package user availability for connectors distributed as plugins; a direct connector Staged Rollout operation is not documented.
-- Which connectors and experiences remain in preview? The roadmap lists both General Availability and Preview, and Learn marks the Salesforce connector as preview.
+- Which connectors and experiences remain in preview? The roadmap lists both General Availability and Preview, and the [Salesforce connector guidance](https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector) marks that connector as public preview.
 
 <!-- rationale
 risk: Medium. Copilot sends connectors the information needed to complete write actions, and where a connector provides write tools Copilot can change data there with the user's approval. Existing admin settings cover availability, but the default state is not stated.
 cost: Low. Learn lists the Microsoft 365 Copilot add-on licence (or Microsoft 365 E7) as required and says connector grounding in Copilot is included with it; the remaining cost is admin time. No separate meter is published for this feature.
 impact: Medium. Users with a Microsoft 365 Copilot licence see the connectors in Copilot Chat, Researcher and other Copilot experiences once the controls allow it, and for sources that require authentication each user connects with their own sign-in.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / availability: The connector submission guidance still describes Word as coming soon. | Found: Approved connectors surface content in Microsoft 365 Copilot Chat, Copilot in Excel, Copilot in Word, Cowork, and the Researcher agent, with PowerPoint coming soon. | Fix: Replace 'The connector submission guidance still describes Word and PowerPoint as coming soon.' with 'The connector submission guidance lists Word as supported but still describes PowerPoint as coming soon.' | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/submit-federated-connector
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Open questions / availability: Microsoft Learn marks the Salesforce federated connector as preview. | Found: The Salesforce federated connector is in public preview and uses the Salesforce beta MCP server. | Fix: Replace the gallery sentence with 'Learn's gallery lists Microsoft-published and partner-submitted connectors; the Salesforce-specific guidance marks that connector as public preview.' Add https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector to sources and cite it for the Salesforce preview statement in Open questions. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector
-- [supported, minor] front matter: defaultState; Why it matters; Scope; Open questions; rationale: risk / default: Current documentation leaves a new tenant's initial publisher-type selections unstated, so the arrival default is unknown. | Found: Searched: "federated connectors" "enabled by default". Read overview, manage, custom setup and agent settings: initial publisher selections unstated. Indexed early-access overview instead says 'Federated connectors are enabled by default for a tenant.' | Fix: Keep defaultState unknown. Add after the default discussion: 'An indexed early-access preview version of the federated overview described connectors as enabled by default for a tenant; the current overview makes availability conditional on publisher-type selections and User access, without stating initial publisher-type selections.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview#admin-experience-and-controls.
 -->
