@@ -86,15 +86,17 @@ changes:
     note: "Status now Rolling out; licensing set to included, citing the Microsoft Purview service description for Endpoint DLP; added sources for roadmap item 562994, Endpoint DLP getting started and DLP policy testing."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 58
+  confirmed: 57
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -192,9 +194,9 @@ cost: Low. The only cost the sources show is admin time to brief teams; no meter
 impact: Low. Administrators who watch DLP sync status notice it first; Microsoft's notice says existing admin workflows do not change, though enforcement across supported services is planned to happen sooner.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instructs the reader to change an Endpoint DLP policy in a pilot scope, but the controls table has no policy-editing control. | Found: Change one Endpoint DLP policy in a pilot scope and note how long Policy sync status takes to show Updated for a test device. Table rows: Per-device policy sync status for Endpoint DLP; Switch to opt out of the faster policy sync. | Fix: Replace the At rollout policy-change bullet with 'Observe Policy sync status for an onboarded test device after a planned policy change and note how long it takes to show Updated.' This keeps the instruction on the documented status row without adding a control.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Endpoint DLP supports audit-only testing of policy behaviour. | Found: This scenario shows how to create a Microsoft Purview DLP policy using the U.S. PII Data Enhanced template to monitor sensitive data on endpoint devices. The policy runs in audit-only (simulation) mode | Fix: Add https://learn.microsoft.com/purview/endpoint-dlp-create-policy-audit-activities to sources for the audit-mode advice. | Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-audit-activities
+- [supported, minor] Risk assessment: Data exposure / behaviour: Endpoint DLP supports audit-only testing of policy behaviour. | Found: This scenario shows how to create a Microsoft Purview DLP policy using the U.S. PII Data Enhanced template to monitor sensitive data on endpoint devices. The policy runs in audit-only (simulation) mode | Fix: Add https://learn.microsoft.com/purview/endpoint-dlp-create-policy-audit-activities to sources to support the Endpoint DLP audit-mode advice. | Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-audit-activities
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells administrators to change an Endpoint DLP policy, but the controls table does not include a policy-editing control. | Found: Change one Endpoint DLP policy in a pilot scope and note how long Policy sync status takes to show Updated for a test device. ... Per-device policy sync status for Endpoint DLP ... Switch to opt out of the faster policy sync | Fix: Replace the At rollout policy-change bullet with 'Observe Policy sync status for an onboarded test device after a planned policy change and note how long it takes to show Updated.' This aligns the checklist with the existing status row without adding a control.
 -->

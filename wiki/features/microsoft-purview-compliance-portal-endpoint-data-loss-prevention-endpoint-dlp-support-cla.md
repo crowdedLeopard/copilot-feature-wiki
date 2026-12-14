@@ -90,15 +90,17 @@ changes:
     note: "New briefing: Endpoint DLP classification of Azure RMS protected Office files on Windows for GCC, GCC High and DoD, with the just-in-time protection and path exclusion controls."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 53
+  confirmed: 52
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. Endpoint DLP is listed as included in Microsoft 365 E5/A5/G5 and the 
 impact: Medium. Users who open, copy or print Azure RMS protected Office files on onboarded Windows devices are the ones who may see new policy tips or blocks.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: With JIT on, Endpoint DLP blocks egress activities on monitored files until policy evaluation completes. | Found: Just-in-time protection blocks egress activities on these monitored files until policy evaluation completes successfully: Items that have never been evaluated. Items on which the evaluation has gone stale. | Fix: Replace that clause with 'Just-in-time protection can block egress activities while policy evaluation completes; the detailed JIT guide qualifies blocking by user scope, applicable Block or Block with override rules, allowed destinations, resume support and evaluation time.' The overview gives the broad statement, but acknowledge the more specific account at https://learn.microsoft.com/purview/endpoint-dlp-learn-about-jit#how-jit-protection-works, already cited in sources. | Source: https://learn.microsoft.com/purview/endpoint-dlp-learn-about
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; controls / consistency: The governance checklist names device DLP rules and activity explorer, but neither has a controls-table row. | Found: List the device DLP rules that use Block or Block with override... Watch activity explorer for new rule matches... The table contains only JIT monitoring, JIT fallback, Windows path exclusions and the absent RMS-specific switch. | Fix: Remove the checklist bullets beginning 'List the device DLP rules', 'Watch activity explorer' and 'Compare blocks on protected Office files'; these steps ask readers to review or adjust controls without table rows. Do not add rows as part of this correction.
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: With JIT on, Endpoint DLP blocks egress activities on monitored files until policy evaluation completes. | Found: Just-in-time protection blocks egress activities on these monitored files until policy evaluation completes successfully: | Fix: Replace the clause beginning 'With just-in-time protection on' with 'Just-in-time protection can block egress activities while policy evaluation completes; the detailed JIT guide qualifies blocking by user scope, applicable Block or Block with override rules, allowed destinations, resume support and evaluation time.' The more specific account is at https://learn.microsoft.com/purview/endpoint-dlp-learn-about-jit#how-jit-protection-works, already listed in sources. | Source: https://learn.microsoft.com/purview/endpoint-dlp-learn-about
+- [contradicted, minor] Governance guidance; Governance controls / consistency: The governance checklist names reviewing and adjusting device DLP rules and monitoring activity explorer without corresponding controls-table rows. | Found: Checklist: 'List the device DLP rules', 'Watch activity explorer', 'Compare blocks on protected Office files'. Table: JIT monitoring, JIT fallback, Windows path exclusions and the undocumented RMS-specific switch. | Fix: Remove the checklist bullets beginning 'List the device DLP rules', 'Watch activity explorer' and 'Compare blocks on protected Office files'. Those checklist controls have no table rows; do not add rows as part of this correction.
 -->

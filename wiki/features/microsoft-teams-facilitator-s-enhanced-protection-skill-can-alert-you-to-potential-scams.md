@@ -69,17 +69,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-26"
+  status: "verified-with-gaps"
+  date: "2026-12-14"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "fd259138ec33311963e242c7c74b4bf3"
 ---
@@ -182,4 +184,10 @@ Learn also describes app permission policies and app-centric management for allo
 risk: Medium. An AI skill reads meeting transcripts and is invoked automatically in meetings with external participants, and Microsoft's notice names no admin setting for the skill itself.
 cost: Low. The only cost the sources show is admin time and user communication; Facilitator is included with a Microsoft Copilot licence, and no separate charge for the Protection skill is published.
 impact: Medium. Users in Facilitator meetings with outside participants may see a warning if a suspected attempt is detected, with options to end the meeting or temporarily restrict information sharing.
+-->
+
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating still fits the automatic rollout on the December 14, 2026 run date. | Found: action: "prepare"; risk: "medium"; "the Protection skill is invoked automatically"; "General Availability (Worldwide) beginning in late January 2027" | Fix: Set action to "act-now": on December 14, 2026 the notice's late-January rollout is within about 60 days, the skill arrives automatically in eligible meetings, risk is medium, and the briefing asks administrators to make a pre-rollout decision.
 -->

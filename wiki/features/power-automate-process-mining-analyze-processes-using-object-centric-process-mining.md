@@ -73,6 +73,9 @@ sources:
   - title: "Understand Microsoft Fabric admin roles"
     url: "https://learn.microsoft.com/fabric/admin/roles"
     kind: "learn"
+  - title: "Organization table/entity reference (Microsoft Dataverse)"
+    url: "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization"
+    kind: "learn"
 videos: []
 related: ["power-automate-process-mining-enable-process-intelligence-studio-in-object-centric-process","power-automate-process-mining-export-object-centric-process-mining-data-to-microsoft-fabri","power-automate-process-mining-get-support-for-normalized-schema-import-for-data-ingestion"]
 controls:
@@ -114,19 +117,23 @@ changes:
     note: "Corrected after verification: the capacity add-on allocation row no longer gives a Power Platform admin center path, since Learn does not show Process Mining as allocatable in the UI; the API side is kept."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-14"
+    note: "Corrected after verification: the controls notes now cite the Dataverse Organization column isprocessminingenabled for Process Mining as a whole, and an after-rollout checklist item without a matching control row was removed."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 72
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 2
-  attempts: 3
-  hash: "bceb425becc268f1f07beca87cc1c1a5"
+  contradicted: 0
+  attempts: 0
+  hash: "45e659ba7be75cc4591d37e1e0b67dd4"
 ---
 
 ## What's changing
@@ -192,7 +199,6 @@ Prerequisites on the Learn process mining overview: a Power Platform environment
 
 ### After rollout
 
-- Review capacity usage in the Power Platform admin center against the licensed pool.
 - Watch Message center and the OCPM Learn pages for the Preview labels to be removed.
 
 ## Governance controls
@@ -207,7 +213,7 @@ Prerequisites on the Learn process mining overview: a Power Platform environment
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns OCPM on or off in the Power Platform admin center or through an API at the time of writing (November 2026), hence the empty row. Access is governed by Dataverse security roles (Environment maker, Process Mining User, and the administrator and system customizer access described on the Learn security page); Microsoft's security page says not to assign the internal Process Mining Application role or change the privileges of the Process Mining User and Process Mining Application roles.
+No OCPM-specific on/off setting is documented as of December 2026. The [Dataverse Organization reference](https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization#isprocessminingenabled) separately documents the writable Boolean isprocessminingenabled, described as indicating whether Process Mining is enabled in the organization. Access is governed by Dataverse security roles (Environment maker, Process Mining User, and the administrator and system customizer access described on the Learn security page); Microsoft's security page says not to assign the internal Process Mining Application role or change the privileges of the Process Mining User and Process Mining Application roles.
 
 The current Currency Allocation API reference lists ProcessMiningDataStorage as an allocatable currency type; the generic UI page does not explicitly identify the Process Mining add-on. The tutorial and current Currency Allocation reference both document API version 2024-10-01. The OneLake tenant setting is configured by a Fabric administrator in Fabric, outside Power Platform.
 
@@ -222,12 +228,4 @@ The current Currency Allocation API reference lists ProcessMiningDataStorage as 
 risk: Medium. Makers load event logs from Azure Data Lake or OneLake into process mining, and an optional step exports the model to a Fabric workspace; Microsoft Learn documents no switch specific to this feature at the time of writing (November 2026).
 cost: Medium. Process mining capacity comes from Power Automate Premium licences (50 MB each, up to 100 GB per tenant); beyond that the Process Mining add-on lists at $5,000 for 100 GB of data stored a month. OCPM-specific metering is not yet published.
 impact: Medium. Makers and analysts who build process mining models notice it; the roadmap says it is enabled automatically.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: first paragraph / absence: Microsoft documents no setting that turns OCPM on or off through an API. | Found: Update ... PATCH /organizations(organizationid). Writable columns/attributes ... IsProcessMiningEnabled ... Indicates whether Process Mining is enabled in this organization. ... LogicalName | isprocessminingenabled | Fix: Replace the first sentence after the table with: 'No OCPM-specific on/off setting is documented as of December 2026. The Dataverse Organization reference separately documents the writable Boolean isprocessminingenabled, described as indicating whether Process Mining is enabled in the organization.' Cite https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization#isprocessminingenabled. Keep the distinction between an OCPM-specific switch and broader product enablement; do not claim that no API control exists. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instruction to review capacity usage has a corresponding governance control row. | Found: Review capacity usage in the Power Platform admin center against the licensed pool. ... Controls: Process mining capacity add-on allocated to an environment; Switch to turn object-centric process mining on or off. | Fix: Remove the After rollout bullet 'Review capacity usage in the Power Platform admin center against the licensed pool.' The table documents allocation, not the usage-reporting control; retain the supported usage-reporting information in Cost and licensing.
 -->

@@ -103,15 +103,17 @@ changes:
     note: "Corrected: policy order decides which settings win when assigned policies conflict; dynamic membership groups need Entra ID P1 or Intune for Education; admin-unit path completed; two checklist steps without controls removed."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,11 +208,9 @@ cost: Low. Manual sensitivity labelling is included in the plans the Microsoft P
 impact: Low. Purview administrators notice it when editing label policies. Users may notice changes to available labels or policy settings when an admin retargets a policy or a targeted group membership changes.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: These publishing exclusions and non-email-enabled group scopes do not change who has access to encrypted content. | Found: If the label applies protection, these publishing settings don't change who is granted access to the protected content. | Fix: Add https://learn.microsoft.com/purview/encryption-sensitivity-labels to sources and cite its 'Assign permissions now' section for the statement that these publishing settings do not change access to protected content. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
-- [supported, minor] controls[0].ui / admin-path: Policy targeting is reached through Microsoft Purview portal > Solutions > Information Protection > Publishing policies > policy > Edit Policy. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Publishing policies. ... To edit an existing label policy, select it, and then select the Edit Policy button from the flyout pane: | Fix: Keep the documented path. Extend controls[0].note to: 'Edit Policy opens the Create policy configuration; continue through the wizard to choose the users and groups. Learn does not name that wizard page. The cmdlet reference covers mailboxes, distribution groups and mail-enabled security groups.' | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [supported, minor] controls[1].ui / admin-path: Microsoft 365 group exclusion is reached through Microsoft Purview portal > Solutions > Information Protection > Publishing policies > policy > Edit Policy. | Found: To edit an existing label policy, select it, and then select the Edit Policy button from the flyout pane: ... This action starts the Create policy configuration | Fix: Keep the documented path and append to controls[1].note: 'Edit Policy opens the Create policy configuration; continue through the wizard to choose group exclusions. Learn does not name that wizard page.' The cited sensitivity-labels overview confirms group exclusions. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [supported, minor] controls[2].ui / admin-path: Policy reordering is reached through Microsoft Purview portal > Solutions > Information Protection > Publishing policies > policy > Actions. | Found: To change the order of a label policy, select ... for Actions, and then select one of the reordering options. | Fix: Replace controls[2].ui.path and the matching table path with 'Solutions > Information Protection > Publishing policies > policy > Actions > Move up or Move down'. The existing sensitivity-labels source names those two options. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[2].ui; Governance controls / admin-path: The policy-order path is Microsoft Purview portal > Solutions > Information Protection > Publishing policies > policy > Actions. | Found: To change the order of a label policy, select ... for Actions, and then select one of the reordering options. | Fix: Complete controls[2].ui.path and the matching rendered path as 'Solutions > Information Protection > Publishing policies > policy > Actions > Move up or Move down'. https://learn.microsoft.com/purview/sensitivity-labels#label-policy-priority-order-matters names these options. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Publishing exclusions and non-email-enabled group scopes do not change who is granted access to encrypted content. | Found: If the label applies protection, these publishing settings don't change who is granted access to the protected content. | Fix: Add https://learn.microsoft.com/purview/encryption-sensitivity-labels to sources and cite its 'Assign permissions now' section for the statement that publishing exclusions and non-email-enabled group scopes do not change access to protected content. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

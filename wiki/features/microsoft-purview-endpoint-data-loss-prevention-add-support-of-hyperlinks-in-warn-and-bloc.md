@@ -94,15 +94,17 @@ changes:
     note: "Corrected after review: the notification title, content and hyperlink options are now tied to policies scoped to Devices only, and the PowerShell absence is narrowed to the hyperlink, noting the documented policy-tip localisation parameter."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0

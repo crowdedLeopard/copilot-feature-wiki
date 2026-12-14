@@ -83,15 +83,17 @@ changes:
     note: "Corrected the media-path description (Omnissa screen sharing is sent from the virtual machine), removed the unsupported no-new-data-store and calls-only statements, and trimmed checklist items without a control row."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 54
+  confirmed: 53
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -191,8 +193,8 @@ cost: Low. The Teams desktop client is available under all supported Teams subsc
 impact: Medium. Only people who run Teams in Omnissa Horizon virtual desktops from a Mac notice it: call and meeting quality and features change for them.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Missing network rules surface as failed screen sharing. | Found: Searched: Teams SlimCore Omnissa screen sharing fails virtual machine firewall ID 11 12. Opened vdi-2 networking and screen sharing, and vdi-2-troubleshooting. The VM network requirement is stated, but this specific failure symptom is not. | Fix: Remove 'Missing rules surface as failed screen sharing.' Keep the preceding documented requirement to allow IDs 11 and 12 on the virtual machine's network.
+- [unsupported, major] Risk assessment: Change & support / behaviour: Missing network rules surface as failed screen sharing. | Found: Searched: Teams SlimCore Omnissa screen sharing fails virtual machine firewall ID 11 12. Opened learn.microsoft.com/microsoftteams/vdi-2 networking and screen-sharing sections and vdi-2-troubleshooting; the requirement is stated, but this symptom is not. | Fix: Remove 'Missing rules surface as failed screen sharing.' Retain the preceding documented requirement to allow IDs 11 and 12 on the virtual machine's network.
 -->

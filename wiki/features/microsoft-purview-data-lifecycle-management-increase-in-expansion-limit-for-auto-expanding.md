@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-11-26"
+  status: "verified-with-gaps"
+  date: "2026-12-14"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -178,4 +180,10 @@ Neither control selects the 1.5 TB or 3 TB ceiling: Microsoft's notice ties the 
 risk: Low. Microsoft says existing archive content, retention policies and holds are unchanged; the change raises a storage ceiling for mailboxes that already have auto-expanding archiving, which an administrator turned on.
 cost: Low. Microsoft's notice MC1472592 says no per-GB consumption charge is introduced; the cost is admin time and a licence check, because mailboxes without an eligible licence stay at 1.5 TB.
 impact: Low. Administrators and the users with the largest archives notice it; no new workflow or user interface is introduced, and mailboxes without an eligible licence are unaffected.
+-->
+
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Open questions: inoperative mailbox versus archive storage stopping / behaviour: The roadmap describes mailboxes becoming inoperative, whereas Learn describes storage stopping at the archive limit. | Found: Should the main archive also reaches its quota, no more data will be stored there, which can result in the primary mailbox also reaching its quota. Then, processing can stop for sending or receiving email and other items. | Fix: Remove the final Open questions bullet. Learn now explains the sequence linking the two descriptions: archive storage stops, the main archive and primary mailbox can also reach their quotas, and sending or receiving can stop. The cited https://learn.microsoft.com/purview/autoexpanding-archiving answers the question. | Source: https://learn.microsoft.com/purview/autoexpanding-archiving
 -->

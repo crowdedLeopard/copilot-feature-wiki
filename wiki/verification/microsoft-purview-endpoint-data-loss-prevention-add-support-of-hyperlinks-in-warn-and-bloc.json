@@ -3,7 +3,7 @@
   "roadmapId": 560398,
   "title": "Microsoft Purview Endpoint DLP: hyperlinks in Edge warn and block notifications (GCC, GCC High, DoD)",
   "status": "verified",
-  "date": "2026-11-26",
+  "date": "2026-12-14",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 41,
-    "confirmed": 41,
+    "claims": 43,
+    "confirmed": 43,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the roadmap and the documented notification options, policy controls and licensing statements. It correctly distinguishes Windows notification documentation from the roadmap's Edge-specific change and reports the conflicting licensing sources. No blocking factual errors were found.",
+  "summary": "The briefing matches the roadmap and the documented Endpoint DLP controls. It reports the conflicting licensing descriptions explicitly and appropriately leaves the rollout default and Edge-specific hyperlink presentation unstated.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
-      "type": "record",
-      "claim": "This is a Microsoft Purview Endpoint Data Loss Prevention change.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Endpoint DLP is part of Microsoft Purview Data Loss Prevention.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Purview: Endpoint Data Loss Prevention - Add support of hyperlinks in warn & block toast messages for Edge browser",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
+      "quote": "Endpoint data loss prevention (Endpoint DLP) is part of the Microsoft Purview Data Loss Prevention (DLP) suite of features",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Scope; rationale: impact",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Edge warn and block notifications can contain a hyperlink when the Endpoint DLP rule is triggered.",
+      "claim": "The feature adds hyperlinks to Endpoint DLP warn and block notifications in Microsoft Edge when a rule is triggered.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Add support of hyperlinks in warn & block toast messages for Edge browser",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The triggered notification has a customised title.",
+      "claim": "The roadmap describes a customised notification title.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When this rule is triggered, the end user will see a toast with a customized title and message with a hyperlink.",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The triggered notification has a customised message.",
+      "claim": "The roadmap describes a customised notification message.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When this rule is triggered, the end user will see a toast with a customized title and message with a hyperlink.",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap gives an internal policy SharePoint site as an example hyperlink destination.",
+      "claim": "Microsoft gives an internal policy SharePoint site as an example hyperlink destination.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is useful when organizations need to direct users to a specific resource or a repository for more specific instruction (e.g. internal policy SharePoint site).",
@@ -81,9 +81,9 @@
     },
     {
       "n": 6,
-      "where": "title; front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; title; What's changing; Scope",
       "type": "record",
-      "claim": "The item lists GCC, GCC High and DoD.",
+      "claim": "Roadmap item 560398 covers GCC.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
@@ -92,17 +92,39 @@
     },
     {
       "n": 7,
-      "where": "front matter: status; What's changing",
+      "where": "front matter: clouds; title; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "Roadmap item 560398 covers GCC High.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
+      "where": "front matter: clouds; title; What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 560398 covers DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -113,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is May CY2026.",
@@ -124,21 +146,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record publishes no preview date for this item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 12,
       "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "The record lists Web as the platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -146,10 +157,21 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date for this item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Roadmap item 558688 lists the same Edge notification hyperlink feature for Worldwide.",
+      "claim": "Roadmap item 558688 lists the same feature for Worldwide.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "558688: \"title\": \"Microsoft Purview: Endpoint Data Loss Prevention - Add support of hyperlinks in warn & block toast messages for Edge browser\"; \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -157,65 +179,32 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Scope: Users and Prerequisites",
-      "type": "behaviour",
-      "claim": "Endpoint DLP detects sensitive-item activity and enforces protection on onboarded devices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
-      "quote": "Once a device is onboarded, DLP detects when sensitive items are used and shared. This gives you the visibility and control you need to ensure that they're used and protected properly",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated the hyperlink feature's arrival default or what happens to existing notifications.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP notification hyperlink default existing notifications automatically; \"Endpoint DLP\" \"hyperlink\" \"default\". Read roadmap, DLP policy reference, Endpoint DLP getting started and Edge DLP documentation; no arrival default stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
       "where": "What's changing; controls[1].note; Scope: Prerequisites",
-      "type": "applicability",
-      "claim": "The documented custom notification options are offered when Devices only is selected.",
+      "type": "behaviour",
+      "claim": "For policies with Devices only selected, the DLP reference documents custom notification titles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
-      "quote": "If you selected Devices only, you get all the same options that are available for Exchange, SharePoint, OneDrive, Teams Chat and Channel, and Instances, plus the option to customize the notification title, content, and add a hyperlink",
+      "quote": "If you selected Devices only, you get all the same options that are available for Exchange, SharePoint, OneDrive, Teams Chat and Channel, and Instances, plus the option to customize the notification title, content",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; controls[1].note",
+      "where": "What's changing; controls[1].note; Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "The DLP policy reference documents custom notification titles.",
+      "claim": "For policies with Devices only selected, the DLP reference documents custom notification content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
-      "quote": "plus the option to customize the notification title, content, and add a hyperlink",
+      "quote": "If you selected Devices only, you get all the same options that are available for Exchange, SharePoint, OneDrive, Teams Chat and Channel, and Instances, plus the option to customize the notification title, content",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; controls[1].note",
+      "where": "What's changing; Risk assessment; controls[1].note; Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "The DLP policy reference documents custom notification content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
-      "quote": "plus the option to customize the notification title, content, and add a hyperlink",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Risk assessment; controls[1].note",
-      "type": "behaviour",
-      "claim": "The documented hyperlink appears as a Get Support button on Windows 10/11 devices.",
+      "claim": "For Devices-only policies, the reference describes the hyperlink as a Get Support button on Windows 10/11 devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "add a hyperlink in the form of a Get Support button that appears on the Windows 10/11 device.",
@@ -223,29 +212,29 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The hyperlink must be a resolvable URL.",
+      "claim": "The notification hyperlink must be a resolvable URL.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
-      "quote": "The hyperlink must be a resolvable URL, and it's abstracted behind a selectable control.",
+      "quote": "The hyperlink must be a resolvable URL",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The notification hyperlink is abstracted behind a selectable control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "it's abstracted behind a selectable control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The hyperlink is abstracted behind a selectable control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
-      "quote": "The hyperlink must be a resolvable URL, and it's abstracted behind a selectable control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Block with override permits users to proceed using the Ok button on the Microsoft Edge notification.",
@@ -256,13 +245,24 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Learn does not yet specifically describe the hyperlink's rendering in Edge notifications.",
+      "n": 21,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated what happens to existing notifications when this hyperlink capability arrives.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Endpoint DLP notification hyperlink Get Support Devices only policy tips Set-DlpComplianceRule; Endpoint DLP Edge notification hyperlink default existing notifications automatically Chrome Firefox pricing meter PowerShell hyperlink. Read policy reference and both cited Edge pages.",
+      "quote": "Searched: Edge notification hyperlink default DLP. Read roadmap 560398, dlp-policy-reference, endpoint-dlp-getting-started, ms-edge-security-for-business and microsoft-edge-security-dlp; none states a rollout default or migration of existing notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Learn does not specifically document how this hyperlink renders in Edge notifications.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Endpoint DLP hyperlink Edge; Edge notification hyperlink default DLP. Opened dlp-policy-reference and both cited Edge articles; Get Support is described for Windows devices, without specifying the Edge hyperlink presentation.",
       "severity": null,
       "fix": null
     },
@@ -270,7 +270,7 @@
       "n": 23,
       "where": "Risk assessment: Autonomy & actions; controls[0].governs",
       "type": "applicability",
-      "claim": "Endpoint DLP rule actions decide whether relevant Edge activity is audited, warned or blocked.",
+      "claim": "DLP rule actions configure auditing, Block with override and blocking for endpoint browser activities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "You can tell DLP to Allow, Audit only, Block with override, or Block (the actions) these user activities for onboarded Windows devices.",
@@ -281,7 +281,7 @@
       "n": 24,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Custom policy tips come from the most restrictive rule, which need not be the rule performing the restriction.",
+      "claim": "Custom policy tips show for the most restrictive rule, not necessarily the rule performing the restriction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "Custom Policy Tips show for the most restrictive rule, not necessarily the rule that's performing the restriction.",
@@ -290,9 +290,9 @@
     },
     {
       "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.model; Cost and licensing",
       "type": "licensing",
-      "claim": "The cited Edge documentation requires Microsoft 365 E5, Microsoft 365 E5 Compliance or Microsoft 365 Business Premium for Endpoint DLP.",
+      "claim": "The hyperlink is an option within licensed Endpoint DLP, supporting the included licensing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/ms-edge-security-for-business",
       "quote": "Microsoft Endpoint data loss prevention requires a Microsoft 365 E5, a Microsoft 365 E5 Compliance, or a Microsoft 365 Business Premium subscription.",
@@ -301,12 +301,12 @@
     },
     {
       "n": 26,
-      "where": "front matter: licensing.model; Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Endpoint DLP, including its rule notification options, is included in Microsoft 365 E5/A5/G5 and the other suites listed in the Purview service description.",
+      "claim": "The cited Edge documentation names Microsoft 365 E5, Microsoft 365 E5 Compliance or Microsoft 365 Business Premium for Endpoint DLP.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| Endpoint Data Loss Prevention (DLP) | Included |",
+      "source": "https://learn.microsoft.com/deployedge/ms-edge-security-for-business",
+      "quote": "Microsoft Endpoint data loss prevention requires a Microsoft 365 E5, a Microsoft 365 E5 Compliance, or a Microsoft 365 Business Premium subscription.",
       "severity": null,
       "fix": null
     },
@@ -314,29 +314,62 @@
       "n": 27,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The service description's Endpoint DLP table does not list Business Premium.",
+      "claim": "The Purview service description lists Endpoint DLP as included in Microsoft 365 E5/A5/G5 and other listed suites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| Endpoint Data Loss Prevention (DLP) | Included |",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |\n| --- | --- |\n| Endpoint Data Loss Prevention (DLP) | Included |",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate hyperlink-specific licence.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Business Premium is not listed in the service description's Endpoint DLP table.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP notification hyperlinks separate licence price meter. Read Edge security licensing, Endpoint DLP prerequisites, Purview service description Endpoint DLP table and policy reference; results document product licensing, not a separate hyperlink entitlement or billing mechanism.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Scope: Roles; Governance guidance",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No separate licence specific to notification hyperlinks is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Endpoint DLP hyperlink license. Opened the Purview service description's Endpoint DLP table, Endpoint DLP getting-started and Edge security licensing note; they name product entitlements, not a separate hyperlink licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price or charge specific to notification hyperlinks is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Endpoint DLP notification hyperlink price; Endpoint DLP hyperlink license. Read Purview service description, Endpoint DLP getting-started, Edge security licensing and DLP policy reference; no separate hyperlink price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to notification hyperlinks is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Endpoint DLP notification hyperlink price; Endpoint DLP hyperlink license. Opened Purview service description, Endpoint DLP getting-started, Edge security and DLP policy reference; no notification-hyperlink meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Roles",
       "type": "role",
-      "claim": "The deployment guide lists Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator for creating and deploying policies.",
+      "claim": "The deployment guide permits the five role groups listed in the briefing to create and deploy DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
       "quote": "The account you use to create and deploy policies must be a member of one of these role groups:\n- Compliance administrator\n- Compliance data administrator\n- Information Protection\n- Information Protection Admin\n- Security administrator",
@@ -344,32 +377,43 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 33,
+      "where": "What's changing; Scope: Users and Prerequisites",
+      "type": "applicability",
+      "claim": "Endpoint DLP monitoring and protection apply to onboarded devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
+      "quote": "Once a device is onboarded, DLP detects when sensitive items are used and shared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "The printed Purview path through Policies, Edit policy, Customize advanced DLP rules and rule Actions reaches Service domain and browser activities > Block with override.",
+      "claim": "The stated Purview policy-editing path reaches Block with override for Service domain and browser activities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-unauthorized-data-sharing",
-      "quote": "Go to the Customize advanced DLP rules page and edit the Low volume of content detected scenarios U.S. PII Data Enhanced. Scroll down to the Actions > Audit or restrict activities on Windows device section and set both options under the Service domain and browser activities to Block with override.",
+      "quote": "Scroll down to the Actions > Audit or restrict activities on Windows device section and set both options under the Service domain and browser activities to Block with override.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
       "where": "controls[0].api",
       "type": "command",
-      "claim": "Set-DlpComplianceRule -Identity <rule> -EndpointDlpRestrictions @(@{\"Setting\"=\"<Setting>\"; \"Value\"=\"Warn\"}) modifies an Endpoint DLP rule's restriction.",
+      "claim": "Set-DlpComplianceRule -Identity <rule> accepts EndpointDlpRestrictions with Setting and Value keys and the Warn value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-      "quote": "The EndpointDlpRestrictions parameter specifies the restricted endpoints for Endpoint DLP. This parameter uses the following syntax: @(@{\"Setting\"=\"<Setting>\"; \"Value\"=\"<Value>}\",@{\"Setting\"=\"<Setting>\"; \"Value\"=\"<Value>\"},...).",
+      "quote": "The available values for <Value> are: Audit, Block, Ignore, or Warn.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "EndpointDlpRestrictions requires Compliance Administrator or Compliance Data Administrator in Microsoft Entra ID.",
+      "claim": "EndpointDlpRestrictions requires Compliance Administrator or Compliance Data Administrator membership in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
       "quote": "This parameter requires membership in the Compliance Administrator or Compliance Data Administrator roles in Microsoft Entra ID.",
@@ -377,43 +421,54 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 37,
       "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "Block and Warn values require NotifyUser as well.",
+      "claim": "Block and Warn EndpointDlpRestrictions values also require NotifyUser.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-      "quote": "The available values for <Value> are: Audit, Block, Ignore, or Warn. When you use the values Block or Warn in this parameter, also need to use the NotifyUser parameter.",
+      "quote": "When you use the values Block or Warn in this parameter, also need to use the NotifyUser parameter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[1].ui; Governance guidance; Governance controls",
+      "n": 38,
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Purview > Data loss prevention > Policies > policy > Edit policy > Customize advanced DLP rules > rule reaches the rule containing the documented custom notification options; the cited reference supplies no further UI step labels.",
+      "claim": "The second control's policy-editing route reaches the rule, while its reference documents notification customisation without further UI step labels.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-policy-reference#policy-tips-and-user-notifications-configuration-options",
-      "quote": "If you selected Devices only, you get all the same options that are available for Exchange, SharePoint, OneDrive, Teams Chat and Channel, and Instances, plus the option to customize the notification title, content, and add a hyperlink",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-unauthorized-data-sharing",
+      "quote": "Sign in to the Microsoft Purview portal > Data loss prevention > Policies.\nChoose Edit policy.\nGo to the Customize advanced DLP rules page and edit the Low volume of content detected scenarios U.S. PII Data Enhanced.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].api; Governance controls; Open questions",
+      "n": 39,
+      "where": "controls[1].api",
       "type": "absence",
-      "claim": "No documented automation operation or Set-DlpComplianceRule parameter specifically configures the Endpoint DLP notification hyperlink.",
+      "claim": "No documented automation specifically sets the Endpoint DLP notification hyperlink.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Endpoint DLP notification hyperlink PowerShell NotifyPolicyTipUrl Get Support. Read Set-DlpComplianceRule syntax and notification parameter descriptions; searched its text for hyperlink and NotifyPolicyTip names. NotifyPolicyTipUrl is documented for Exchange, not Endpoint DLP hyperlinks.",
+      "quote": "Searched: Endpoint DLP hyperlink PowerShell. Inspected Set-DlpComplianceRule EndpointDlpRestrictions and all Notify parameters, plus dlp-policy-reference; NotifyPolicyTipUrl is Exchange-specific and no Endpoint DLP hyperlink-setting operation was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 40,
+      "where": "controls[1].governs; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Notification hyperlink customisation is configured at rule level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "Custom Policy Tips show for the most restrictive rule, not necessarily the rule that's performing the restriction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Set-DlpComplianceRule documents NotifyPolicyTipUrl for Exchange popup dialogs.",
+      "claim": "NotifyPolicyTipUrl is documented as setting the popup URL for Exchange workloads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
       "quote": "The NotifyPolicyTipUrl parameter specifies the URL in the popup dialog for Exchange workloads.",
@@ -421,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 42,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Custom policy tips can be localised using Set-DlpComplianceRule -NotifyPolicyTipCustomTextTranslations.",
+      "claim": "Custom policy tips can be localised with Set-DlpComplianceRule -NotifyPolicyTipCustomTextTranslations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "You can localize your custom policy tips by using the Set-DlpComplianceRule -NotifyPolicyTipCustomTextTranslations cmdlet.",
@@ -432,59 +487,26 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 43,
       "where": "Open questions",
       "type": "absence",
-      "claim": "Neither the roadmap nor Learn specifically confirms that the Edge notification hyperlink also applies to Chrome and Firefox with the Purview extension.",
+      "claim": "Neither the roadmap nor Learn establishes whether this Edge notification hyperlink change also applies to the Chrome and Firefox extensions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Endpoint DLP\" \"hyperlink\" \"Chrome\" \"Firefox\". Read roadmap, policy reference and search excerpts for Chrome notifications, Firefox extension and browser restrictions; they document browser protection and notifications, not this Edge hyperlink's applicability to other browsers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance controls; rationale: risk",
-      "type": "behaviour",
-      "claim": "The custom notification hyperlink is an option configured within a DLP rule.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
-      "quote": "Rules: If you selected Devices only, you get all the same options that are available for Exchange, SharePoint, OneDrive, Teams Chat and Channel, and Instances, plus the option to customize the notification title, content, and add a hyperlink",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price for notification hyperlinks.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP notification hyperlinks separate licence price meter. Read Purview service description Endpoint DLP licensing table, Edge security subscription requirement and policy reference; no hyperlink-specific price stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate meter for notification hyperlinks.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP notification hyperlinks separate licence price meter. Read Purview service description, Endpoint DLP prerequisites, Edge security licensing and policy reference; no hyperlink-specific billing meter stated.",
+      "quote": "Searched: DLP hyperlink Chrome Firefox. Read roadmap 560398, dlp-policy-reference, dlp-chrome-learn-about and dlp-firefox-extension-learn; browser protections are described, but not this Edge notification hyperlink change for either extension.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T06:54:00.133Z",
+    "at": "2026-12-14T13:45:45.842Z",
     "summary": {
       "links": 11,
-      "unreachable": 9,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -500,48 +522,48 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-policy-reference",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-unauthorized-data-sharing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/ms-edge-security-for-business",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-security-dlp",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-policy-reference#policy-tips-and-user-notifications-configuration-options",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -550,7 +572,7 @@
         "side": "ui",
         "governs": "Whether Edge activities on sensitive content are audited, warned (Block with override) or blocked",
         "docs": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-unauthorized-data-sharing",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data loss prevention",
           "Policies",
@@ -561,32 +583,23 @@
           "Service domain and browser activities",
           "Block with override"
         ],
-        "missing": [
-          "Data loss prevention",
-          "Policies",
-          "Edit policy",
-          "Customize advanced DLP rules",
-          "Actions",
-          "Audit or restrict activities on Windows device",
-          "Service domain and browser activities",
-          "Block with override"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether Edge activities on sensitive content are audited, warned (Block with override) or blocked",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-DlpComplianceRule",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Custom notification title, content and hyperlink for an Endpoint DLP rule",
         "docs": "https://learn.microsoft.com/purview/dlp-policy-reference#policy-tips-and-user-notifications-configuration-options",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data loss prevention",
           "Policies",
@@ -594,8 +607,6 @@
           "Customize advanced DLP rules"
         ],
         "missing": [
-          "Data loss prevention",
-          "Policies",
           "Edit policy",
           "Customize advanced DLP rules"
         ]
@@ -614,6 +625,12 @@
       "date": "2026-11-26",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -117,18 +117,20 @@ changes:
     note: "Corrected label testing waits (24 hours for a new label with Teams shared channel controls), completed the community label route and two admin paths, and removed the default-label checklist step."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 74
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "5cbfc4aa651ec13ca9157563196dfedb"
 ---
 
@@ -227,10 +229,12 @@ cost: Low. Microsoft's Purview service description lists manual sensitivity labe
 impact: Medium. People who create or administer Engage communities get a label choice that sets privacy, and members see the label in the community banner.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Licence / licensing: The licence list includes AIP Plan 2 without the service description's additional Plan 1 assignment requirement. | Found: A standard/Plan 1 license must be assigned in addition to the premium/P2 license for users to have access to sensitivity labeling for Information Protection for Office 365 and AIP, even if the premium licenses/Plan 2 are assigned. | Fix: Immediately after the licence list, add: 'For Information Protection for Office 365 and AIP, a standard/Plan 1 licence must also be assigned in addition to the premium/P2 licence; for example, AIP P2 users must also have AIP P1 assigned.' This qualification is in the cited Microsoft Purview service description. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Governance guidance: After rollout / date: Changes to a label already applied to containers take at least 24 hours to replicate. | Found: If you do, remember to wait at least 24 hours for the changes to replicate to all containers that have the label applied. | Fix: Add: 'The cited Entra guide gives different guidance for existing Microsoft 365 groups: changes to published label group settings are not automatically applied to labelled groups and require manual reapplication.' Cite https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels#group-setting-changes-to-published-labels-arent-updated-on-the-groups. | Source: https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites
-- [supported, minor] controls[4].ui; Governance controls table / admin-path: The guest-access route follows the modern label wizard to Privacy and external user access settings. | Found: If you selected Privacy and external user access settings, now configure the following settings: ... External user access: Control whether the owner can add guests to the container | Fix: Complete controls[4].ui.path as 'Solutions > Information Protection > Sensitivity labels > + Create > Label > Define the scope for this label > Groups & sites > Define protection settings for groups and sites > Privacy and external user access settings > External user access', using https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites. | Source: https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: The checklist names community label assignment and removal of existing guests as controls, but neither has a corresponding table row. | Found: to set it they open the community, select More > Settings ... remove existing guests separately ... Table rows cover label disablement, tenant enablement, publishing, privacy and guest admission, not community assignment or membership removal. | Fix: Remove the community-setting procedure from the At rollout checklist bullet, retaining 'Tell community admins that changing a community's label changes its privacy.' Replace 'if guest access is tightened, remove existing guests separately' with 'tightening guest access does not revoke existing guests' access'. No additional control rows are requested.
+- [supported, minor] controls[3].note; Governance controls table / date: Changes to an applied container label take at least 24 hours to replicate. | Found: If you do, remember to wait at least 24 hours for the changes to replicate to all containers that have the label applied. | Fix: Add after this statement: 'The Microsoft Entra guide gives different guidance for existing Microsoft 365 groups: changes to published label group settings are not automatically applied to labelled groups and require manual reapplication.' Cite https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels#group-setting-changes-to-published-labels-arent-updated-on-the-groups. | Source: https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: The modern Purview label creation route reaches the guest-access setting through Privacy and external user access settings. | Found: If you selected Privacy and external user access settings, now configure the following settings: ... External user access: Control whether the owner can add guests to the container | Fix: Complete controls[4].ui.path as 'Solutions > Information Protection > Sensitivity labels > + Create > Label > Define the scope for this label > Groups & sites > Define protection settings for groups and sites > Privacy and external user access settings > External user access'. The current route stops on the right settings page but omits the final control. | Source: https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites
+- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls table / consistency: The checklist tells readers how to assign a community label and to remove existing guests, but the controls table has no rows for those controls. | Found: to set it they open the community, select More > Settings ... remove existing guests separately ... Table rows cover label disablement, container enablement, publishing, privacy and guest admission, not community assignment or membership removal. | Fix: Remove the community-setting procedure from the At rollout checklist bullet, retaining 'Tell community admins that changing a community's label changes its privacy.' Replace 'if guest access is tightened, remove existing guests separately, because the change does not apply to existing users' with 'tightening guest access does not revoke existing guests’ access, because the change does not apply to existing users'. Do not add control rows.
 -->

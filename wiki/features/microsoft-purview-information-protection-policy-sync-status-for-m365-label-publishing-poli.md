@@ -98,15 +98,17 @@ changes:
     note: "Corrected: the retry row and guidance now say RetryDistribution targets Exchange Online locations, one policy at a time; removed unsupported read-only and end-user statements."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -201,8 +203,8 @@ cost: Low. Microsoft publishes no separate licence or meter for the sync status;
 impact: Low. It is an administrator-facing status view for those who manage sensitivity labels in the Microsoft Purview portal.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: The path ending at Edit members of the role group is the route given for reviewing membership and removing unnecessary read access. | Found: On Edit members of the role group, select the check box for all users or groups you want to remove from the role group. ... Select Remove members, and then select Next. | Fix: For the removal instruction, extend the path to 'Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Remove members', after selecting the members to remove, as documented at https://learn.microsoft.com/purview/purview-permissions. | Source: https://learn.microsoft.com/purview/purview-permissions
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: The printed path ending at Edit members of the role group reaches the page for reviewing membership and removing unnecessary access. | Found: On **Edit members of the role group**, select the check box for all users or groups you want to remove from the role group. 5. Select **Remove members**, and then select **Next**. | Fix: For the removal instruction, extend the path to 'Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Remove members', after selecting the members to remove, as documented at https://learn.microsoft.com/purview/purview-permissions. | Source: https://learn.microsoft.com/purview/purview-permissions
 -->

@@ -66,15 +66,17 @@ changes:
     note: "Corrected four statements the check could not confirm: removed the claims that the feature leaves storage and access unchanged and the seek bar's on-screen position, and narrowed the autonomy line to what the roadmap describes."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -166,8 +168,8 @@ cost: Low. Stream comes with Microsoft 365 plans that include SharePoint and One
 impact: Medium. People who watch Teams meeting recordings in Stream on the web would notice the hover preview; other videos are out of scope according to the roadmap item.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Set-SPOTenant reference / absence: The Set-SPOTenant reference does not mention a seek bar thumbnail setting. | Found: Searched: "Set-SPOTenant" "thumbnail". Fetched the Set-SPOTenant reference and searched its entire text for thumbnail, seek, Stream and Clipchamp; no seek bar thumbnail setting found. StreamLaunchConfig describes only the Stream Launch config state. | Fix: Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant to sources for the reference explicitly mentioned in Governance controls.
+- [supported, minor] Governance controls: Set-SPOTenant reference / absence: The Set-SPOTenant reference does not mention a seek bar thumbnail setting. | Found: Searched: Set-SPOTenant thumbnail. Opened the full Set-SPOTenant reference and searched its text for thumbnail, seek, Stream and Clipchamp. No seek bar thumbnail setting appears; StreamLaunchConfig only says: Sets the Stream Launch config state. | Fix: Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant to sources because Governance controls explicitly relies on that reference. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
 -->

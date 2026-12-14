@@ -3,7 +3,7 @@
   "roadmapId": 561489,
   "title": "Microsoft Purview Data Security Investigations: OCR extracts text from images for AI analysis",
   "status": "verified",
-  "date": "2026-11-26",
+  "date": "2026-12-14",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 90,
-    "confirmed": 90,
+    "claims": 82,
+    "confirmed": 82,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: Microsoft's documentation supports automatic OCR, the billing requirements, investigation access boundaries and the listed controls. The roadmap facts match, and the briefing appropriately reports the different format lists and the unresolved relationship with tenant-level OCR. The cited pages opened successfully during this check.",
+  "summary": "The briefing's automatic OCR behaviour, consumption billing, permissions and governance controls are supported by Microsoft's documentation. Its rollout facts match the roadmap record, and it accurately flags the differing published lists of supported image formats.",
   "claims": [
     {
       "n": 1,
@@ -37,39 +37,6 @@
     },
     {
       "n": 2,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The record lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is July CY2026.",
@@ -80,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is May CY2026.",
@@ -91,32 +58,54 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products; title",
+      "n": 4,
+      "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The feature belongs to Microsoft Purview.",
+      "claim": "The record lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "DSI extracts text from supported images using optical character recognition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
+      "quote": "Microsoft Purview Data Security Investigations supports Optical Character Recognition (OCR) text extraction for supported image file types.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "DSI adds OCR to extract text from images and incorporate it into investigation data for AI content analysis.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "adding optical character recognition (OCR), extracting text from images and incorporating it into investigation data. This enables AI-powered deep content analysis",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: defaultState; summary; Risk assessment",
+      "where": "front matter: defaultState; summary; What's changing; Risk assessment; controls[0].note",
       "type": "default",
-      "claim": "OCR is on automatically for supported investigation images without an OCR-specific enabling action.",
+      "claim": "OCR runs automatically during data preparation, so its default state within DSI is on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
       "quote": "OCR text extraction occurs automatically during data preparation and the extracted text is vectorized for use in AI-based analysis tools.",
@@ -124,19 +113,8 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Risk assessment; controls[0].note",
-      "type": "behaviour",
-      "claim": "OCR text extraction runs during data preparation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
-      "quote": "OCR text extraction occurs automatically during data preparation",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; rationale: risk; rationale: cost",
+      "n": 9,
+      "where": "What's changing; Why it matters; Risk assessment; Governance controls; rationale: risk",
       "type": "behaviour",
       "claim": "Image extraction is part of adding items to an investigation scope.",
       "status": "supported",
@@ -146,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Extracted image text is vectorized for AI analysis tools.",
+      "claim": "Extracted image text is vectorised for the investigation's AI analysis tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
       "quote": "the extracted text is vectorized for use in AI-based analysis tools.",
@@ -157,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Scope: Prerequisites",
+      "n": 11,
+      "where": "What's changing: supported formats; Scope",
       "type": "behaviour",
-      "claim": "The DSI file-types page supports BMP OCR text extraction.",
+      "claim": "The DSI file-types page supports BMP OCR extraction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
       "quote": "| image/bmp | Yes | Yes | Yes | .bmp |",
@@ -168,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Prerequisites",
+      "n": 12,
+      "where": "What's changing: supported formats; Scope",
       "type": "behaviour",
-      "claim": "The DSI file-types page supports EMF OCR text extraction.",
+      "claim": "The DSI file-types page supports EMF OCR extraction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
       "quote": "| image/emf | Yes | Yes | Yes | .emf |",
@@ -179,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Scope: Prerequisites",
+      "n": 13,
+      "where": "What's changing: supported formats; Scope",
       "type": "behaviour",
-      "claim": "The DSI file-types page supports GIF OCR text extraction.",
+      "claim": "The DSI file-types page supports GIF OCR extraction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
       "quote": "| image/gif | Yes | Yes | Yes | .gif |",
@@ -190,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Scope: Prerequisites",
+      "n": 14,
+      "where": "What's changing: supported formats; Scope",
       "type": "behaviour",
-      "claim": "The DSI file-types page supports JPEG OCR text extraction.",
+      "claim": "The DSI file-types page supports JPEG OCR extraction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
       "quote": "| image/jpeg | Yes | Yes | Yes | .jpeg; .jpg |",
@@ -201,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Scope: Prerequisites",
+      "n": 15,
+      "where": "What's changing: supported formats; Scope",
       "type": "behaviour",
-      "claim": "The DSI file-types page supports PNG OCR text extraction.",
+      "claim": "The DSI file-types page supports PNG OCR extraction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
       "quote": "| image/png | Yes | Yes | Yes | .png |",
@@ -212,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Scope: Prerequisites",
+      "n": 16,
+      "where": "What's changing: supported formats; Scope",
       "type": "behaviour",
-      "claim": "The DSI file-types page supports SVG OCR text extraction.",
+      "claim": "The DSI file-types page supports SVG OCR extraction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
       "quote": "| image/svg+xml | Yes | Yes | Yes | .svg |",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Scope: Prerequisites",
+      "n": 17,
+      "where": "What's changing: supported formats; Scope",
       "type": "behaviour",
-      "claim": "The DSI file-types page supports TIFF OCR text extraction.",
+      "claim": "The DSI file-types page supports TIFF OCR extraction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
       "quote": "| image/tiff | Yes | Yes | Yes | .tif |",
@@ -234,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Scope: Prerequisites",
+      "n": 18,
+      "where": "What's changing: supported formats; Scope",
       "type": "behaviour",
-      "claim": "The DSI file-types page supports DWG/DXF OCR text extraction.",
+      "claim": "The DSI file-types page supports DWG/DXF OCR extraction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
       "quote": "| image/vnd.dwg | Yes | Yes | Yes | .dwg; .dxf |",
@@ -245,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Scope: Prerequisites",
+      "n": 19,
+      "where": "What's changing: supported formats; Scope",
       "type": "behaviour",
-      "claim": "The DSI file-types page supports WMF OCR text extraction.",
+      "claim": "The DSI file-types page supports WMF OCR extraction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
       "quote": "| image/wmf | Yes | Yes | Yes | .wmf |",
@@ -256,32 +234,32 @@
       "fix": null
     },
     {
+      "n": 20,
+      "where": "What's changing: comparison of format lists",
+      "type": "behaviour",
+      "claim": "The AI analysis overview names JPEG, PNG and scanned PDF files for automatic OCR before vectorisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai",
+      "quote": "For JPEG, PNG, and scanned PDF files, Optical Character Recognition (OCR) automatically extracts text from images before vectorization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The two DSI pages give different format lists, and only the AI overview names scanned PDFs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai",
+      "quote": "For JPEG, PNG, and scanned PDF files, Optical Character Recognition (OCR) automatically extracts text from images before vectorization.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 22,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The AI page specifically describes automatic OCR before vectorization for JPEG, PNG and scanned PDFs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai",
-      "quote": "For JPEG, PNG, and scanned PDF files, Optical Character Recognition (OCR) automatically extracts text from images before vectorization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "The two cited OCR format descriptions differ, with scanned PDFs named only in the AI page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai",
-      "quote": "For JPEG, PNG, and scanned PDF files, Optical Character Recognition (OCR) automatically extracts text from images before vectorization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing",
+      "where": "What's changing: automatic vectorisation",
       "type": "date",
-      "claim": "New investigations automatically vectorize data during Add to scope starting June 2026.",
+      "claim": "Automatic vectorisation for new investigations began in June 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
       "quote": "Starting June 2026, all new investigations automatically vectorize data when items are added to the investigation scope.",
@@ -289,10 +267,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing",
+      "n": 23,
+      "where": "What's changing: investigations created before June 2026",
+      "type": "behaviour",
+      "claim": "Older investigations retained Prepare for AI during the June-August 2026 transition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
+      "quote": "June–August 2026: Existing investigations that already have scoped data retain the Prepare for AI experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: investigations created before June 2026",
       "type": "date",
-      "claim": "After August 2026 the Prepare for AI action is removed from all investigations.",
+      "claim": "Prepare for AI is removed from all investigations after August 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
       "quote": "After August 2026: The Prepare for AI action is removed from all investigations.",
@@ -300,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "n": 25,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "Older investigations with never-prepared data must rerun Add to scope to trigger automatic vectorization.",
+      "claim": "Existing unprepared data requires rerunning Add to scope to trigger vectorisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
       "quote": "If you have an existing investigation with data that was never prepared for AI, you must rerun Add to scope to trigger automatic vectorization for those items.",
@@ -311,8 +300,8 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing",
+      "n": 26,
+      "where": "What's changing: rerunning Add to scope",
       "type": "behaviour",
       "claim": "Rerunning Add to scope on previously scoped data does not create duplicate copies.",
       "status": "supported",
@@ -322,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing",
+      "n": 27,
+      "where": "What's changing: rerunning Add to scope",
       "type": "cost",
       "claim": "Rerunning Add to scope on previously scoped data does not incur additional storage charges.",
       "status": "supported",
@@ -333,63 +322,96 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; rationale: impact",
+      "n": 28,
+      "where": "Why it matters: searchable by meaning",
       "type": "behaviour",
-      "claim": "Vector search can retrieve OCR text from screenshots and scanned documents by semantic meaning rather than exact keywords.",
+      "claim": "Vector search can retrieve contextually relevant items without the exact query keywords.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai",
+      "quote": "This focus helps you quickly locate relevant documents, emails, or records, even if they don't contain the exact keywords you used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: impact",
+      "type": "behaviour",
+      "claim": "Vector search includes OCR-extracted text from screenshots and scanned documents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "Vector-based semantic search enables similarity-based information retrieval and understands user intent beyond literal words. ... You can find text from screenshots and scanned documents alongside text-based content.",
+      "quote": "Vector search also includes content from image-based items that were processed through Optical Character Recognition (OCR). You can find text from screenshots and scanned documents alongside text-based content.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Reviewers assigned to an investigation can use its AI tools to access vectorized image text.",
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: impact",
+      "type": "behaviour",
+      "claim": "Vectorised investigation data enables categorisation and examination.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
-      "quote": "If you're not assigned to the Data Security Investigations Admins role group, you can only view investigations you're assigned to as an investigator or reviewer.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
+      "quote": "This automatic vectorization process runs in the background during each Add to scope action and enables you to use AI-based categorization and examination tools on these items.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Users outside the DSI Admins role group can view only investigations to which they are assigned.",
+      "where": "Why it matters: tenants without DSI billing",
+      "type": "applicability",
+      "claim": "Tenants that have not configured DSI billing cannot use this DSI processing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
-      "quote": "If you're not assigned to the Data Security Investigations Admins role group, you can only view investigations you're assigned to as an investigator or reviewer.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Before you can use Data Security Investigations in your organization, you must configure both billing models.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[1].note; Scope; Risk assessment",
-      "type": "role",
-      "claim": "DSI Admins can add items to an investigation.",
+      "where": "licensing.notes; What's changing; Why it matters; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Automatic DSI OCR processing is not an additional charge.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "| Create searches and add items to an investigation | Yes | Yes | No | ... | Manage investigation scope | Yes | Yes | No |",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
+      "quote": "Extraction of images is part of adding items to an investigation scope and automatic OCR processing isn't an additional charge for your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[1].note; Scope; Risk assessment",
-      "type": "role",
-      "claim": "DSI Investigators can add items to an investigation.",
+      "where": "Why it matters; Cost and licensing: This feature; rationale: cost",
+      "type": "cost",
+      "claim": "Data size and extracted text influence the compute units used by Add to scope.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "| Create searches and add items to an investigation | Yes | Yes | No | ... | Manage investigation scope | Yes | Yes | No |",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "| Add to scope (including data preparation for AI analysis) | Size of data and extracted text |",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[1].note; Scope; Risk assessment",
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "DSI Admins can add items and manage investigation scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "| Create searches and add items to an investigation | Yes | Yes | No |\n| Manage investigation scope | Yes | Yes | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "DSI Investigators can add items and manage investigation scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "| Create searches and add items to an investigation | Yes | Yes | No |\n| Manage investigation scope | Yes | Yes | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Risk assessment: Data exposure; Scope",
       "type": "role",
       "claim": "DSI Reviewers can run vector searches.",
       "status": "supported",
@@ -399,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].note; Scope; Risk assessment",
+      "n": 37,
+      "where": "controls[1].note; Risk assessment: Data exposure; Scope",
       "type": "role",
-      "claim": "DSI Reviewers can run categorization.",
+      "claim": "DSI Reviewers can run categorisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
       "quote": "| Run categorization activities | Yes | Yes | Yes |",
@@ -410,8 +432,8 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1].note; Scope; Risk assessment",
+      "n": 38,
+      "where": "controls[1].note; Risk assessment: Data exposure; Scope",
       "type": "role",
       "claim": "DSI Reviewers can run examination.",
       "status": "supported",
@@ -421,8 +443,19 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[1].note; Risk assessment",
+      "n": 39,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "Users outside DSI Admins can view only investigations assigned to them as investigators or reviewers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
+      "quote": "If you're not assigned to the Data Security Investigations Admins role group, you can only view investigations you're assigned to as an investigator or reviewer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Risk assessment: Security & identity",
       "type": "role",
       "claim": "Compliance Administrator includes the DSI Admin role.",
       "status": "supported",
@@ -432,8 +465,8 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[1].note; Risk assessment",
+      "n": 41,
+      "where": "controls[1].note; Risk assessment: Security & identity",
       "type": "role",
       "claim": "Organization Management includes the DSI Admin role.",
       "status": "supported",
@@ -443,549 +476,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Data exposure",
-      "type": "availability",
-      "claim": "Compute unit processing can be configured for ANZ, EU, UK or US.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Compute unit processing uses GPU resources in Azure datacenters ... Australia/New Zealand (ANZ) ... Europe (EU) ... United Kingdom (UK) ... United States (US)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Data exposure",
-      "type": "availability",
-      "claim": "Organizations can opt in to worldwide compute unit provisioning and AI analysis processing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "You can opt in to having compute units provisioned and AI analysis processing done anywhere in the world",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "DSI uses consumption billing for stored data and AI capacity rather than a dedicated enterprise plan or license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Billing in Data Security Investigations is based solely on the combination of the amount of stored data and the associated computing capacity needed for AI analysis. It isn't based on a dedicated enterprise plan or license.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 42,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "DSI requires an Azure subscription in the same tenant as Microsoft Purview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "An Azure subscription in the same tenant as Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "DSI billing requires an Azure resource group in that subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "An Azure resource group in that subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing; Scope: Prerequisites; Why it matters",
-      "type": "licensing",
-      "claim": "Both the storage meter and AI capacity billing models must be configured before DSI can be used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Before you can use Data Security Investigations in your organization, you must configure both billing models.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope: Roles to configure DSI billing",
-      "type": "role",
-      "claim": "Configuring DSI billing requires the Global Administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "To configure the storage meter and capacity for Data Security Investigations, you must have: ... The Global Administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Scope: Roles to configure DSI billing",
-      "type": "role",
-      "claim": "Configuring DSI billing also requires Owner or Contributor on the Azure resource group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The resource group Owner or Contributor role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Scope: Roles to configure DSI billing",
-      "type": "role",
-      "claim": "Configuring AI capacity requires membership in the DSI Admins role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "To configure the AI capacity for Data Security Investigations, you must be a member of the Data Security Investigations Admins role group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing: Meters",
-      "type": "cost",
-      "claim": "Stored data across all investigations is billed pay-as-you-go per GB per month.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The storage meter for Data Security Investigations uses the pay-as-you-go billing model. You pay for storage on a gigabyte (GB) per month basis for stored data associated with all investigations in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing: Meters; rationale: cost",
-      "type": "cost",
-      "claim": "AI capacity is billed pay-as-you-go in Data Security Investigations Compute Units, paying only for units used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Data Security Investigations Compute Units (compute unit) measure the computational capacity needed to run the AI analysis ... Data Security Investigations uses the pay-as-you-go billing model for AI capacity. ... You pay only for the compute units you use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Microsoft states automatic DSI OCR processing is not an additional charge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
-      "quote": "automatic OCR processing isn't an additional charge for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Why it matters; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Add to scope compute use is influenced by the size of data and extracted text.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "| Add to scope (including data preparation for AI analysis) | Size of data and extracted text | ... These variables primarily influence the cost for compute unit billing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing: This feature; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not publish a quantified OCR-extracted-text contribution to DSI compute use.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Data Security Investigations\" \"OCR\" compute units extracted text rate; opened DSI billing, supported file types and AI pages. Found cost influencers and no extra OCR charge, but no quantified OCR-text increment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft Purview portal > Data Security Investigations > Usage dashboard opens the usage dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Go to Data Security Investigations in the Microsoft Purview portal ... Select Usage dashboard in the left-navigation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing; controls[3]; Governance guidance",
-      "type": "behaviour",
-      "claim": "The usage dashboard reports storage usage per investigation and process.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The data storage usage for each investigation and the total for each process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing; controls[3]; Governance guidance",
-      "type": "behaviour",
-      "claim": "The usage dashboard reports compute unit use per investigation and process, including Add to scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The compute unit usage for each investigation and the total for each process. ... Add to scope: Storage and compute supporting processes when adding items to the investigation scope",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[3].note; Governance controls",
-      "type": "role",
-      "claim": "Only users with the Data Security Investigations Admin role can access the usage dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Only users assigned the Data Security Investigations Admin role can access the Pay-as-you-go usage dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[3].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Dashboard billing data can take up to 48 hours to appear.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "It might take up to 48 hours for the latest billing data to show up on the Pay-as-you-go usage dashboard for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[3].note",
-      "type": "behaviour",
-      "claim": "The dashboard export includes job identifiers and consumed units per process.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "JobID: The ID for the process. ... ConsumedUnits: The amount of compute units used for the process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[3].note; Cost and licensing",
-      "type": "applicability",
-      "claim": "The usage dashboard is a reporting control, not a spending stop.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Use the Pay-as-you-go usage dashboard to quickly view and track data storage and compute unit usage for each investigation in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Cost and licensing: Spend controls",
-      "type": "applicability",
-      "claim": "Microsoft recommends Azure budgets and threshold alerts for the DSI resource group and meters.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Create budgets for the Data Security Investigations resource group and meter level. ... Configure alerts when spending approaches defined thresholds",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Cost and licensing: Spend controls",
-      "type": "applicability",
-      "claim": "Azure budget notifications do not stop resource consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
-      "quote": "Notifications are triggered when the budget thresholds are exceeded. Resources aren't affected, and your consumption isn't stopped.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls",
-      "type": "cost",
-      "claim": "Stopping DSI billing requires disabling both storage meter and AI capacity support.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "To stop billing for Data Security Investigations, disable both storage meter and AI capacity support.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Stopping both DSI billing models deletes all investigations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "This action deletes all investigations in Data Security Investigations and deletes compute units for your resource group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The deletion involved in stopping DSI billing is irreversible.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Deleting investigations and your compute unit resource group is irreversible.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "DSI role membership is configured through Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Select Settings ... select Roles and groups, then select Role groups ... Select the Data Security Investigations Admins role group, then select Edit. ... Select Choose users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a management role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[2].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Item actions are reached through Data Security Investigations > Investigations > investigation > Analysis > item > Actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
-      "quote": "Select Analysis ... within a specific investigation ... Select a data item to display more information about the item. ... Select Actions on the command bar for these options.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[2].note; Risk assessment; Governance controls",
-      "type": "behaviour",
-      "claim": "Explicitly excluded scope items are not prepared for AI analysis.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
-      "quote": "All data items in the investigation scope are prepared for AI analysis unless you explicitly exclude them. You can change the status of any excluded data item later",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[2].note; Governance controls",
-      "type": "applicability",
-      "claim": "Exclusion is an item-level investigation action rather than a tenant-wide policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
-      "quote": "For each data item, you can choose to exclude the item from AI analysis",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft does not document an API or PowerShell operation for excluding DSI scope items from AI analysis.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Data Security Investigations\" exclude items AI analysis API PowerShell Microsoft Graph; site:learn.microsoft.com/graph \"Data Security Investigations\" exclude. Opened DSI scope, AI analysis and Security & Compliance PowerShell; no exclusion operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[3].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft does not document an API or PowerShell equivalent for the DSI usage dashboard.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Data Security Investigations\" usage dashboard export API PowerShell compute units; site:learn.microsoft.com/powershell \"Data Security Investigations\" usage. Opened DSI billing and Security & Compliance PowerShell; found portal Export but no equivalent operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[0]; Why it matters; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "No DSI-specific OCR on/off control is documented for either admin UI or automation as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Data Security Investigations\" \"OCR\" disable setting PowerShell; site:learn.microsoft.com/powershell \"Data Security Investigations\" OCR. Opened DSI file-types, scope, AI, tenant OCR and Security & Compliance PowerShell pages; no DSI-specific switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "behaviour",
-      "claim": "The tenant OCR supported-solutions table lists DLP, information protection, records management and insider risk management, but does not name DSI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "Data loss prevention ... Information protection: Auto-labeling policies ... Records management: Autoapply retention label policies ... Insider risk management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Scope: Other OCR configurations",
-      "type": "licensing",
-      "claim": "Tenant-level Purview OCR is enabled using Microsoft Syntex pay-as-you-go billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "To use OCR, set up Microsoft Syntex pay-as-you-go billing. (You don't need to set up Microsoft Syntex itself.)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Scope: Other OCR configurations; Open questions",
-      "type": "behaviour",
-      "claim": "The separate Purview OCR configuration is tenant-level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "OCR scanning is an optional feature that you must enable at the tenant level. ... Select the groups that you want included or excluded from OCR scans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Scope: Other OCR configurations",
-      "type": "behaviour",
-      "claim": "eDiscovery OCR is configured at the case level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-settings-search-analytics",
-      "quote": "The case level setting for OCR is distinct from the tenant level OCR setting",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The tenant OCR page's summary says configured OCR is available to the entire Purview stack.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "Configure OCR at the tenant level, so once OCR is configured, it's available to the entire Microsoft Purview stack.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not explain how tenant-level OCR configuration and group scopes relate to DSI's automatic OCR.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Data Security Investigations\" \"tenant\" \"OCR\" setting groups. Opened tenant OCR, DSI file-types, scope, AI, permissions and billing pages. Found tenant-stack wording and automatic DSI OCR, but no explanation of their configuration relationship.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[4].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft Purview portal > Audit > Search reaches audit log search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "controls[4].api; Governance controls table",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog searches the audit log using PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog. That means you can use this cmdlet to search the audit log",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "controls[4].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "DSIPurviewSearchAddToEvidenceSetJobSubmitted records a user adding searched data to investigation scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "| Submitted DSI search add to evidence set job | DSIPurviewSearchAddToEvidenceSetJobSubmitted | A user added searched data to an investigation scope. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "controls[4].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "DSIInvestigationVectorizationJobSubmitted records a user starting a vectorization job.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "| Started vectorization job | DSIInvestigationVectorizationJobSubmitted | A user stated a vectorization job. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Why it matters; Risk assessment; controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Automatic data preparation runs in the background during each Add to scope action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
-      "quote": "This automatic vectorization process runs in the background during each Add to scope action",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "Cost and licensing: Meters",
-      "type": "cost",
-      "claim": "The DSI billing page links to Azure Purview pricing for storage rates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "For more data storage rates and pricing, see Data Security Investigations storage meter pricing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Scope: Platform",
-      "type": "availability",
-      "claim": "DSI is accessed through the Microsoft Purview portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "Go to Data Security Investigations in the Microsoft Purview portal",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "controls[1].note; Scope; Risk assessment",
-      "type": "role",
-      "claim": "DSI Admins can manage investigation scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "| Manage investigation scope | Yes | Yes | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "controls[1].note; Scope; Risk assessment; controls[2].note",
-      "type": "role",
-      "claim": "DSI Investigators can manage investigation scope, including item exclusion.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "| Manage investigation scope | Yes | Yes | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Compute unit processing uses GPU resources in Azure datacenters.",
+      "claim": "Compute unit processing uses Azure datacentres.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "Compute unit processing uses GPU resources in Azure datacenters protected by Azure security and privacy controls.",
@@ -993,37 +487,455 @@
       "fix": null
     },
     {
-      "n": 89,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "An excluded item's status can later be changed to allow AI processing.",
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
+      "type": "availability",
+      "claim": "AI capacity configuration offers ANZ, EU, UK and US processing locations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
-      "quote": "You can change the status of any excluded data item later if you want to have the data item processed for AI analysis.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "You can choose where to use compute units from any of the following locations:\n- Australia/New Zealand (ANZ)\n- Europe (EU)\n- United Kingdom (UK)\n- United States (US)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 90,
-      "where": "Open questions",
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Tenant-level OCR settings include group inclusion and exclusion.",
+      "claim": "Administrators can opt in to worldwide compute unit provisioning and AI processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "You can opt in to having compute units provisioned and AI analysis processing done anywhere in the world to mitigate potential disruptions in case your primary location experiences high activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "OCR runs within the data preparation step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
+      "quote": "OCR text extraction occurs automatically during data preparation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "DSI has consumption-based billing rather than a dedicated enterprise plan or licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Billing in Data Security Investigations is based solely on the combination of the amount of stored data and the associated computing capacity needed for AI analysis. It isn't based on a dedicated enterprise plan or license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Configuring DSI requires an Azure subscription in the same tenant as Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "An Azure subscription in the same tenant as Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Configuring DSI requires an Azure resource group in that subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "An Azure resource group in that subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Licence; Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "Both the storage meter and AI capacity billing models must be configured before using DSI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Before you can use Data Security Investigations in your organization, you must configure both billing models.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "licensing.notes; Cost and licensing: Meters; rationale: cost",
+      "type": "cost",
+      "claim": "DSI storage is billed pay-as-you-go per GB per month across all investigations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The storage meter for Data Security Investigations uses the pay-as-you-go billing model. You pay for storage on a gigabyte (GB) per month basis for stored data associated with all investigations in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: cost; licensing.notes; Cost and licensing: Meters; rationale: cost",
+      "type": "cost",
+      "claim": "AI analysis is metered in Data Security Investigations Compute Units, with payment for units used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Data Security Investigations uses the pay-as-you-go billing model for AI capacity. You need compute units for deep analysis and AI-related processing in your investigations. You pay only for the compute units you use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "The DSI billing page links to Azure Purview pricing for storage rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "For more data storage rates and pricing, see Data Security Investigations storage meter pricing (https://azure.microsoft.com/pricing/details/purview/).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: This feature; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not publish a quantity of compute units added specifically by OCR-extracted text.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Data Security Investigations\" \"OCR\" \"compute units\" rate; opened DSI billing, supported-file-types, AI overview and AI analysis pages. They give cost variables and no additional OCR charge, not an OCR-text compute-unit conversion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].note; Why it matters; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The usage dashboard reports storage and compute consumption per investigation and process, including Add to scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The compute unit usage for each investigation and the total for each process.\nAdd to scope: Storage and compute supporting processes when adding items to the investigation scope, including automatic vectorization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].note; Cost and licensing: Spend controls",
+      "type": "behaviour",
+      "claim": "The usage dashboard is reporting, not a control that stops spending.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Use the Pay-as-you-go usage dashboard to quickly view and track data storage and compute unit usage for each investigation in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Spend controls",
+      "type": "cost",
+      "claim": "Microsoft recommends Azure budgets and alerts for DSI spending.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Create budgets for the Data Security Investigations resource group and meter level.\nConfigure alerts when spending approaches defined thresholds (for example, 50%, 75%, or 90%).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Spend controls",
+      "type": "cost",
+      "claim": "Azure budgets and their threshold alerts do not themselves stop consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
+      "quote": "Notifications are triggered when the budget thresholds are exceeded. Resources aren't affected, and your consumption isn't stopped.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope: Roles to configure DSI billing",
+      "type": "role",
+      "claim": "Configuring the DSI storage meter and capacity requires Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "To configure the storage meter and capacity for Data Security Investigations, you must have:\nThe Global Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Roles to configure DSI billing",
+      "type": "role",
+      "claim": "DSI billing configuration also requires Owner or Contributor on the Azure resource group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The resource group Owner or Contributor role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Roles to configure DSI billing",
+      "type": "role",
+      "claim": "Configuring AI capacity additionally requires DSI Admins role-group membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "To configure the AI capacity for Data Security Investigations, you must be a member of the Data Security Investigations Admins role group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Other OCR configurations",
+      "type": "licensing",
+      "claim": "The tenant-level Purview OCR configuration uses Microsoft Syntex pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ocr-learn-about",
-      "quote": "Select the groups that you want included or excluded from OCR scans.",
+      "quote": "To use OCR, set up Microsoft Syntex pay-as-you-go billing. (You don't need to set up Microsoft Syntex itself.)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].note; Scope: Other OCR configurations; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "The tenant OCR page lists DLP, information protection, records management and IRM, not DSI, while its summary says the entire Purview stack.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Configure OCR at the tenant level, so once OCR is configured, it's available to the entire Microsoft Purview stack.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Scope: Other OCR configurations",
+      "type": "behaviour",
+      "claim": "eDiscovery OCR is a per-case configuration distinct from tenant OCR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-settings-search-analytics",
+      "quote": "The case level setting for OCR is distinct from the tenant level OCR setting and doesn't incur the charges associated to that setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[0].ui and controls[0].api; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no DSI-specific UI switch or API to disable its automatic OCR.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Data Security Investigations\" OCR disable setting PowerShell; \"Data Security Investigations\" \"PowerShell\" \"OCR\". Read DSI supported-file-types, scope, AI and billing pages and tenant OCR configuration; no DSI OCR switch or command documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "DSI role-group users can be edited in Microsoft Purview portal > Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Role groups in the left navigation.\nSelect the Data Security Investigations Admins role group, then select Edit.\nSelect Choose users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.\nThe Identity parameter specifies the role group to add a member to.\nThe Member parameter specifies who you want to add to the role group.\nUser ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The item-exclusion route is Microsoft Purview portal > Data Security Investigations > Investigations > investigation > Analysis > item > Actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
+      "quote": "Select Analysis from the navigation options at the top of any page within a specific investigation to access the investigation scope.\nSelect a data item to display more information about the item.\nSelect Actions on the command bar for these options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No API or PowerShell operation for excluding a DSI scope item from AI analysis is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Data Security Investigations\" exclude items AI analysis API PowerShell; \"Data Security Investigations\" \"exclude\" \"API\". Read scope, AI analysis and permissions pages; results document UI exclusions, not an exclusion API or cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions; Governance controls",
+      "type": "behaviour",
+      "claim": "Explicitly excluded scope items are not prepared for AI analysis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
+      "quote": "All data items in the investigation scope are prepared for AI analysis unless you explicitly exclude them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Item exclusion is an investigator action within an individual investigation rather than a tenant policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-scope",
+      "quote": "For each data item, you can choose to exclude the item from AI analysis, add the item to your mitigation plan, or purge the item from its source location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The reporting route is Microsoft Purview portal > Data Security Investigations > Usage dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Go to Data Security Investigations in the Microsoft Purview portal\nSelect Usage dashboard in the left-navigation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[3].api",
+      "type": "absence",
+      "claim": "Microsoft does not document a DSI usage-dashboard API or PowerShell equivalent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Data Security Investigations\" usage dashboard API compute OCR extracted text pricing; \"Data Security Investigations\" \"usage\" \"PowerShell\". Read DSI billing dashboard and export instructions; no dashboard API or cmdlet was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "Only users assigned the DSI Admin role can access the usage dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Only users assigned the Data Security Investigations Admin role can access the Pay-as-you-go usage dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Billing data can take up to 48 hours to appear in the usage dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "It might take up to 48 hours for the latest billing data to show up on the Pay-as-you-go usage dashboard for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "Dashboard export includes per-job consumed compute units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "JobID: The ID for the process.\nConsumedUnits: The amount of compute units used for the process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[4].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Audit searches are available at Microsoft Purview portal > Audit > Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal.\nSelect the Audit solution card.\nOn the Search page, configure the following search criteria as applicable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog is the Exchange Online PowerShell audit-search equivalent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog.\nYou have to run this cmdlet in Exchange Online PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[4].note; Governance controls table; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "DSIPurviewSearchAddToEvidenceSetJobSubmitted audits a user adding searched data to an investigation scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Submitted DSI search add to evidence set job | DSIPurviewSearchAddToEvidenceSetJobSubmitted | A user added searched data to an investigation scope. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[4].note; Governance controls table; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "DSIInvestigationVectorizationJobSubmitted audits starting a vectorisation job.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Started vectorization job | DSIInvestigationVectorizationJobSubmitted | A user stated a vectorization job. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls: stopping DSI billing",
+      "type": "cost",
+      "claim": "The billing page says stopping DSI billing requires disabling both storage and AI capacity support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "To stop billing for Data Security Investigations, disable both storage meter and AI capacity support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls: stopping DSI billing",
+      "type": "behaviour",
+      "claim": "Stopping DSI billing deletes all investigations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "This action deletes all investigations in Data Security Investigations and deletes compute units for your resource group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls: stopping DSI billing",
+      "type": "behaviour",
+      "claim": "Deletion when stopping billing is irreversible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Deleting investigations and your compute unit resource group is irreversible.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T06:53:58.307Z",
+    "at": "2026-12-14T13:45:43.823Z",
     "summary": {
       "links": 14,
-      "unreachable": 11,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 4,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1034,38 +946,38 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-ref-supported-file-types",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-ai",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-scope",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/ocr-learn-about",
@@ -1074,13 +986,13 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/edisc-settings-search-analytics",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
@@ -1089,13 +1001,13 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-search",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1104,7 +1016,7 @@
         "side": "ui",
         "governs": "Who can add items to an investigation scope and run AI analysis on them",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -1113,30 +1025,23 @@
           "Edit",
           "Choose users"
         ],
-        "missing": [
-          "Settings",
-          "Roles and groups",
-          "Role groups",
-          "role group",
-          "Edit",
-          "Choose users"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who can add items to an investigation scope and run AI analysis on them",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-RoleGroupMember",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which items in an investigation are prepared for AI analysis",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-scope",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data Security Investigations",
           "Investigations",
@@ -1144,52 +1049,40 @@
           "Analysis",
           "Actions"
         ],
-        "missing": [
-          "Data Security Investigations",
-          "Investigations",
-          "investigation",
-          "Analysis",
-          "Actions"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Storage and compute unit spend per investigation",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data Security Investigations",
           "Usage dashboard"
         ],
-        "missing": [
-          "Data Security Investigations",
-          "Usage dashboard"
-        ]
+        "missing": []
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Audit records of Data Security Investigations activity, including Add to scope and vectorisation jobs",
         "docs": "https://learn.microsoft.com/purview/audit-search",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Audit",
           "Search"
         ],
-        "missing": [
-          "Audit",
-          "Search"
-        ]
+        "missing": []
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Audit records of Data Security Investigations activity, including Add to scope and vectorisation jobs",
         "docs": "https://learn.microsoft.com/purview/audit-search",
-        "reachable": false,
+        "reachable": true,
         "token": "Search-UnifiedAuditLog",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1205,6 +1098,12 @@
       "date": "2026-11-26",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

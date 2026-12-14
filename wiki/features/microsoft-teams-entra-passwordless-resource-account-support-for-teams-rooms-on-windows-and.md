@@ -86,15 +86,17 @@ changes:
     note: "Corrected after the independent check: the resource-account bullet no longer says migration removes file and recording access, and the After rollout checklist keeps only the Cleanup password step."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 99 statements confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-26"
+  date: "2026-12-14"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 99
-  confirmed: 99
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0

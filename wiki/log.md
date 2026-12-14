@@ -2199,3 +2199,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-14 lint: 1933 briefings ok, 0 errors (0 quarantined), 35 warnings, 2926 notes; 2041 checked, 0 awaiting correction, 16 held
 - 2026-12-14 index: 1917 briefings, 16 archived, 108 concepts indexed
 - 2026-12-14 digest: 2026-w51 written (530 updated briefings)
+- 2026-12-14 message-center: 819 posts read (federated credential (GitHub Actions OIDC)), 557 in scope and published, 0 new, 0 changed, 238 outside the topics, 24 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 6 guid); 747 in the ledger, 22 with an act-by date ahead (4s)
+- 2026-12-14 ingest: 2421 roadmap items fetched, 1875 in scope, 0 new, 0 changed, 11 queued for compile (copilot-studio 4, power-platform 3, governance 2, m365-copilot 0, modern-work 2; 0 review due; 0 refresh after a Message Center post), 259 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 55 briefed item(s) missing from the feed (1s)
+- 2026-12-14 source watch: 7 of 4509 Microsoft pages cited by 2025 live pages re-read in 2s (4502 read earlier today), 7 read for the first time, 0 changed
+- 2026-12-14 compile: 2 briefings written, 2 concept pages written, 0 rejected by schema, 0 not reached, 4 attempted (copilot, claude-opus-5.5, 398 AI credits)
+- 2026-12-14 verify: 29 checked (7 verified, 20 verified with gaps, 2 held, 0 not reached, 2 live page(s) held on re-check (check-expired 2; blockers: licensing 2)) on copilot gpt-6.1-sol; 14 page(s) held in total
+- 2026-12-14 spend: 1,800 AI credits this run (398 writing, 1,402 checking); 19,043 of 15,000 today over 8 runs; next run not started: today's budget of 15,000 AI credits is spent (COMPILE_DAILY_CREDITS)
+- 2026-12-14 lint: 1934 briefings ok, 0 errors (0 quarantined), 28 warnings, 2891 notes; 2043 checked, 0 awaiting correction, 14 held
+- 2026-12-14 index: 1918 briefings, 16 archived, 109 concepts indexed
+- 2026-12-14 digest: 2026-w51 written (533 updated briefings)

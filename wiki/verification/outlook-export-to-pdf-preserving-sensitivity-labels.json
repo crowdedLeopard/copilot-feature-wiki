@@ -2,31 +2,755 @@
   "slug": "outlook-export-to-pdf-preserving-sensitivity-labels",
   "roadmapId": 561651,
   "title": "Outlook desktop: Create PDF from email that keeps the sensitivity label",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-14",
   "version": 4,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 1,
-  "hold": {
-    "reason": "unverified",
-    "since": "2026-12-14",
-    "reasons": [
-      "Written but not yet checked against Microsoft Learn."
-    ]
-  },
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
+    "claims": 56,
+    "confirmed": 56,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
+  "summary": "The briefing passes: Microsoft's updated support article confirms label-preserving PDF export, its menu route and listed classic Outlook builds, and the documented controls and licensing support the page. One minor correction should acknowledge differing Microsoft guidance about PDF attachment encryption, which is distinct from exporting an email.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The supplied roadmap still lists the feature as In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Desktop is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Current Channel as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"Current Channel\", \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"Current Channel\", \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed, without an explicit exclusion of other clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Outlook as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Outlook\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-05-08T22:15:03.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-08T22:15:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes creating PDFs from email messages while preserving sensitivity labels.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Ability to create PDFs from email messages and preserve Sensitivity labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap gives File > Open & Export > Create PDF as the feature's route.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is accessible from File -> Open & Export -> Create PDF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters",
+      "type": "date",
+      "claim": "The Microsoft support article was last updated on 8 December 2026.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "Last Updated: December 8, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The supported Export to PDF functionality preserves the sensitivity label applied to the email.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "Classic Outlook now supports Export to PDF, which preserves the sensitivity label applied to the email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Scope",
+      "type": "availability",
+      "claim": "Microsoft documents this functionality as available in classic Outlook, despite the supplied roadmap's development status.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "STATUS: FIXED\nClassic Outlook now supports Export to PDF",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The support article lists Current Channel Version 2607 (Build 20228.20110).",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "Current Channel: Version 2607 (Build 20228.20110)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The support article lists Monthly Enterprise Channel Version 2609 (Build 16.0.20430.20180).",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "Monthly Enterprise Channel: Version 2609 (Build 16.0.20430.20180)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Why it matters",
+      "type": "admin-path",
+      "claim": "Users can directly export a selected or opened email through File > Open & Export > Create PDF.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "1. Select or open the email.\n2. Select File > Open & Export > Create PDF.\n3. Choose a file name and location, then save the PDF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft says the previous registry workarounds are no longer needed when using label-preserving export.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "The registry workarounds below are no longer needed when you use this functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Printing an email to PDF in classic Outlook does not preserve its sensitivity label.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "When you print an email to PDF in classic Outlook, the sensitivity label is not preserved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Mandatory labelling blocks printing a labelled email to an unlabelled PDF in classic Outlook.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "If Mandatory Labeling is enabled, Outlook blocks printing to PDF.\nYou can continue to the export flow or cancel. You cannot proceed with printing an unlabeled PDF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].governs; What's changing; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The Print to PDF restriction is governed by the sensitivity label policy's mandatory labelling setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Because this option removes the sensitivity label, this option won't be available to users if you're using mandatory labeling. This configuration refers to the sensitivity label policy setting that requires users to apply a label to their emails and documents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Word, Excel and PowerPoint for Windows support exporting Office documents to PDF.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Office for Windows: Word, Excel, and PowerPoint support the following methods to convert an Office document into a PDF document:\n- File > Save As > PDF\n- File > Export > PDF\n- Share > Send a Copy > PDF",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Those exported PDFs inherit the sensitivity label and its content markings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "When the PDF is created, it inherits the label with any content markings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft Edge on Windows or Mac can open encrypted PDFs created through the documented Office PDF support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "For Windows, if the label applied encryption, that encryption is also inherited. Encrypted PDFs can be opened with Microsoft Edge on Windows or Mac.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft Learn states that Outlook does not currently support PDF attachments inheriting encryption from a labelled message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Outlook doesn't currently support PDF attachments inheriting encryption from a labeled message.\n[Message encryption FAQ:] If enabled in Exchange Online, PDF encryption allows you to protect sensitive PDF documents attached to emails.",
+      "severity": "minor",
+      "fix": "Replace the attachment-encryption sentence with: \"The Office-apps Learn page says Outlook does not currently support PDF attachments inheriting encryption from a labelled message, while the Message encryption FAQ documents Exchange Online PDF attachment encryption for new Outlook and other listed clients. Neither passage documents encryption inheritance for Create PDF in classic Outlook.\" Cite https://learn.microsoft.com/purview/ome-faq alongside the existing Office-apps source, and retain the export-encryption open question without treating attachment inheritance as evidence about export."
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Encryption inheritance for the PDF created from a classic Outlook email is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"Create PDF\" \"encryption\". Opened the cited classic Outlook support article and Office-apps PDF support; read Message encryption FAQ. Export preserves the label; attachment encryption guidance does not establish email-to-PDF export encryption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description names no new permission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Ability to create PDFs from email messages and preserve Sensitivity labels. This feature is accessible from File -> Open & Export -> Create PDF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description names no new connection.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Ability to create PDFs from email messages and preserve Sensitivity labels. This feature is accessible from File -> Open & Export -> Create PDF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description names no new identity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Ability to create PDFs from email messages and preserve Sensitivity labels. This feature is accessible from File -> Open & Export -> Create PDF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions; Why it matters",
+      "type": "behaviour",
+      "claim": "Creating the PDF is a user-initiated menu action.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "You can also use the export flow without first attempting to print:\n1. Select or open the email.\n2. Select File > Open & Export > Create PDF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The default state is user-opt-in: users choose the available export action.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "Classic Outlook now supports Export to PDF\nYou can also use the export flow without first attempting to print:\n1. Select or open the email.\n2. Select File > Open & Export > Create PDF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "summary; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No dedicated administrator setting for enabling or disabling Create PDF itself is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Create PDF sensitivity labels disablepdfprotectioninoutlook admin setting Group Policy encryption. Opened the classic Outlook support article and Office-apps PDF support. They document protection policies and registry workarounds, not a dedicated Create PDF availability switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Included is the licensing model for this new option within licensed Outlook, with no feature-specific entitlement published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Outlook for Windows desktop with a Microsoft 365 organizational email address requires a plan that includes desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Purview table includes Manual Sensitivity Labeling in Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium\n| Manual Sensitivity Labeling | Included | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Purview table includes Manual Sensitivity Labeling in OneDrive for Business Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "OneDrive for Business (Plan 2)\n| Manual Sensitivity Labeling | Included | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Purview table includes Manual Sensitivity Labeling in Enterprise Mobility + Security E3/E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Enterprise Mobility + Security E3/E5\n| Manual Sensitivity Labeling | Included | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Purview table includes Manual Sensitivity Labeling in Office 365 E5/A5/E3/A3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Office 365 E5/A5/E3/A3\n| Manual Sensitivity Labeling | Included | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Purview table includes Manual Sensitivity Labeling in AIP Plan 1 and AIP Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "AIP Plan 1, AIP Plan 2\n| Manual Sensitivity Labeling | Included | Included | Included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The same Purview page also states that sensitivity labelling, including automatic or policy-based labelling, requires Microsoft 365 E5 or Microsoft 365 Information Protection and Governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Sensitivity labeling, including automatic or policy-based labeling, requires a Microsoft 365 E5 license or Microsoft 365 Information Protection and Governance (IPG).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "For Information Protection for Office 365 and AIP, users must also be assigned Standard/Plan 1 alongside premium/Plan 2 to access sensitivity labelling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "A standard/Plan 1 license must be assigned in addition to the premium/P2 license for users to have access to sensitivity labeling for Information Protection for Office 365 and AIP, even if the premium licenses/Plan 2 are assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate meter is documented for Create PDF in Outlook.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Create PDF preserving sensitivity labels licensing price meter. Opened the feature support article, Outlook licensing options and Purview service description; read sensitivity-label licensing search excerpts. No meter for this email-export feature was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "A licence requirement specific to Create PDF in Outlook is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Create PDF preserving sensitivity labels licensing price meter. Opened the feature support article, Outlook licensing options and Purview service description. These state product and labelling entitlements, not a separate Create PDF licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A price specific to Create PDF in Outlook is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Create PDF preserving sensitivity labels licensing price meter. Opened the feature support article, Outlook licensing options and Purview service description. None states a separate price for Create PDF in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].ui; Governance controls: mandatory labelling row",
+      "type": "admin-path",
+      "claim": "The mandatory labelling control is at Microsoft Purview portal > Solutions > Information Protection > Publishing policies > policy > Edit Policy > Policy settings > Require users to apply a label to their email or documents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "In the label policy configuration from the Microsoft Purview portal, on the Policy settings page: Select Require users to apply a label to their email or documents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].api; controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "Set-LabelPolicy -Identity <policy> -AdvancedSettings @{DisableMandatoryInOutlook=\"True\"} exempts messages from mandatory labelling in supporting Outlook apps, rather than configuring mandatory labelling for documents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy",
+      "quote": "DisableMandatoryInOutlook: Outlook apps that support this setting exempt Outlook messages from mandatory labeling. Example: Set-LabelPolicy -Identity Global -AdvancedSettings @{DisableMandatoryInOutlook=\"True\"}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note; Governance controls",
+      "type": "admin-path",
+      "claim": "Learn documents clearing an email-specific mandatory labelling checkbox within the label policy configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Then select Next > Next and clear the checkbox Require users to apply a label to their emails. Keep the checkbox selected if you want mandatory labeling to apply to emails as well as to documents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].ui; controls[1].note; Governance controls",
+      "type": "admin-path",
+      "claim": "Group Policy can disable documented PDF support for Word, Excel and PowerPoint through User Configuration/Administrative Templates/Microsoft Office 2016/Microsoft Save As PDF and Save As XPS add-ins > Use the Sensitivity feature in Office to apply sensitivity labels to PDFs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "User Configuration/Administrative Templates/Microsoft Office 2016/Microsoft Save As PDF and Save As XPS add-ins:\n- Use the Sensitivity feature in Office to apply sensitivity labels to PDFs\nConfigure this setting to be Disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "The Office-wide registry policy is DWORD disablepdfprotection = 1 at HKEY_CURRENT_USER\\software\\policies\\microsoft\\office\\16.0\\common\\fixedformat.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "Path: HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Office\\16.0\\Common\\FixedFormat Name: disablepdfprotection Type: DWORD (32-bit) Value: 1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].governs; controls[1].note; Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "The Office-wide PDF protection policy disables sensitivity-label protection across Office applications for both printing and exporting PDFs.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "This setting disables sensitivity label protection for PDFs across Office applications. It affects both printing to PDF and exporting to PDF, including from applications such as Word and Excel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].api; controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The classic Outlook-specific printing workaround is DWORD disablepdfprotectioninoutlook = 1 at HKEY_CURRENT_USER\\Software\\Microsoft\\Office\\16.0\\Outlook\\Preferences.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "This setting applies only to classic Outlook and allows printing to PDF without preserving the sensitivity label.\nPath: HKEY_CURRENT_USER\\Software\\Microsoft\\Office\\16.0\\Outlook\\Preferences Name: disablepdfprotectioninoutlook Type: DWORD (32-bit) Value: 1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "No application or policy UI setting is documented for the Outlook-specific disablepdfprotectioninoutlook workaround.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"disablepdfprotectioninoutlook\" \"policy\"; Outlook Create PDF sensitivity labels disablepdfprotectioninoutlook admin setting Group Policy encryption. Opened the support article and Office-apps PDF support. The Outlook-specific workaround is documented as a registry value only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].governs; controls[2].note; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Printing labelled content to PDF, including through the documented registry workarounds, loses its label and any applied encryption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "If users select this option, they are warned that the document or email will lose the protection of the label, and encryption (if applied), and must confirm to continue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].scope; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Mandatory labelling is configured per label policy in the tenant and applied to the users targeted by that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "As part of the label policy, you select users and groups to have sensitivity labels and label policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].scope",
+      "type": "applicability",
+      "claim": "The Office PDF protection policy has user scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "User Configuration/Administrative Templates/Microsoft Office 2016/Microsoft Save As PDF and Save As XPS add-ins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].scope",
+      "type": "applicability",
+      "claim": "The Outlook-specific registry workaround has current-user scope.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+      "quote": "Path: HKEY_CURRENT_USER\\Software\\Microsoft\\Office\\16.0\\Outlook\\Preferences",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-14T13:45:37.389Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561651",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Mandatory labelling for email and documents, which makes Print to PDF unavailable for labelled content",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Information Protection",
+          "Publishing policies",
+          "Edit Policy",
+          "Policy settings",
+          "Require users to apply a label to their email or documents"
+        ],
+        "missing": [
+          "Publishing policies",
+          "Edit Policy"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Mandatory labelling for email and documents, which makes Print to PDF unavailable for labelled content",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy",
+        "reachable": true,
+        "token": "Set-LabelPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Office policy that turns off label and encryption handling when creating PDFs",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "reachable": true,
+        "segments": [
+          "User Configuration/Administrative Templates/Microsoft Office 2016/Microsoft Save As PDF and Save As XPS add-ins",
+          "Use the Sensitivity feature in Office to apply sensitivity labels to PDFs"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Office policy that turns off label and encryption handling when creating PDFs",
+        "docs": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+        "reachable": true,
+        "token": "Registry value",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Outlook Desktop printing to PDF without preserving the label or encryption",
+        "docs": "https://support.microsoft.com/en-us/office/print-to-pdf-is-blocked-if-mandatory-labeling-is-enabled-328c575c-9db9-4879-953b-a5e176f61e78",
+        "reachable": true,
+        "token": "Registry value",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
   "history": [
     {
       "date": "2026-11-24",
@@ -51,6 +775,12 @@
       "status": "held",
       "version": 3,
       "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "held",
+      "version": 4,
+      "model": "none"
     }
   ]
 }

@@ -104,18 +104,20 @@ changes:
     note: "Corrected eDiscovery search access and DSPM for AI viewer roles, qualified the billing path for new versus classic customers, narrowed the Data Map API note and checklist."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 87
+  confirmed: 85
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "3fe1f8a80a2ed98e90dc1614d6ffcd87"
 ---
 
@@ -228,9 +230,12 @@ cost: Variable. Microsoft requires pay-as-you-go billing on an Azure subscriptio
 impact: Low. Compliance and security administrators set it up and work with the data.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.model and licensing.notes; Cost and licensing / licensing: The licensing model is consumption, with pay-as-you-go and a ChatGPT Enterprise plan as the stated licensing requirements. | Found: Collection policies require Purview E5 (or equivalent) per-seat licenses. Without the required licenses, the collection policies feature isn't available in the Purview portal. Additionally, some collection policies capabilities require the pay-as-you-go billing model. | Fix: Set licensing.model to 'mixed'. Add to licensing.notes and the Licence paragraph: 'Collection policies, which this connector requires, also require Purview E5 (or equivalent) per-seat licences; without them the collection policies feature is unavailable in the Purview portal.' Cite https://learn.microsoft.com/purview/collection-policies-create-deploy-policy. Retain the documented ChatGPT Enterprise, Enterprise Purview account and pay-as-you-go prerequisites. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The collection-policy wizard is reached through Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy. | Found: Open the Data loss prevention solution and navigate to Classifiers > Collection policies. Select + Create policy. | Fix: Keep the documented route into the wizard. Append to controls[1].note: 'Configure user/group scope and content capture in the wizard; content capture requires Content contains classifiers set to All.' The current route stops before those settings. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
-- [supported, minor] controls[1].note / availability: New-FeatureConfiguration is in Public Preview. | Found: This cmdlet is currently available in Public Preview, isn't available in all organizations, and is subject to change. | Fix: Replace 'Cmdlet is in Public Preview' in controls[1].note with 'Cmdlet is available only in Security & Compliance PowerShell, is in Public Preview, and is not available in all organizations.' | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The collection-policy creation wizard is reached through Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy. | Found: Open the Data loss prevention solution and navigate to Classifiers > Collection policies. Select + Create policy. | Fix: Keep the documented route into the wizard. Append to controls[1].note: 'Configure user/group scope and content capture in the wizard; content capture requires Content contains classifiers set to All.' The path reaches the correct wizard but stops before the settings named by the row. The latter condition is documented at https://learn.microsoft.com/purview/collection-policies-policy-reference. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
+- [supported, minor] controls[1].note; Governance controls table / availability: New-FeatureConfiguration is in Public Preview. | Found: This cmdlet is available only in Security & Compliance PowerShell. This cmdlet is currently available in Public Preview, isn't available in all organizations, and is subject to change. | Fix: Replace 'Cmdlet is in Public Preview' in controls[1].note with 'Cmdlet is available only in Security & Compliance PowerShell, is in Public Preview, and is not available in all organizations.' | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to configure the OpenAI API key scope, but no controls row represents that scope control. | Found: Request only the read scope for the OpenAI API key from OpenAI support. | The three controls rows govern workspace connection, collection policy capture/scope, and Azure billing linkage. | Fix: Remove the checklist bullet 'Request only the read scope for the OpenAI API key from OpenAI support.' Keep the supported API-key scope explanation in Risk assessment and the prerequisite in Scope; do not add a controls row.
 -->
