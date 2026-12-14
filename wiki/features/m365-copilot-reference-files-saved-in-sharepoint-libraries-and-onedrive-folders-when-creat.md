@@ -64,7 +64,7 @@ controls:
     note: "Applies to organization-wide search and Microsoft Copilot discovery scenarios, including tenant-wide content discovery. Existing permissions and direct access are unchanged."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
+updated: "2026-12-14"
 roadmapModified: "2026-10-22T22:58:40"
 changes:
   - date: "2026-11-19"
@@ -81,19 +81,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-14"
+    note: "Corrected after the independent check: added that configuring sensitivity-label-based DLP blocking for the Copilot policy location requires an E5 licence in the tenant."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3a3f9ab20a0eac8b1188076886b2c890"
+  contradicted: 0
+  attempts: 0
+  hash: "1728aca0faf126dbecf9b3608f067afd"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ Microsoft has not stated what happens on arrival, so base any plan on the fact t
 
 **Data exposure**
 - Files in SharePoint libraries and OneDrive folders become reachable from a prompt by name. Microsoft's data protection page says Copilot respects existing SharePoint and OneDrive permissions, so overshared files are the exposure. Restricted Content Discovery limits what appears in Copilot and organisation-wide search (see the controls table).
-- Generated slides can carry content from the referenced file into a new file. A DLP policy for Copilot can keep Copilot from summarising labelled files and emails, according to the same page. Microsoft documents sensitivity-label-based DLP blocking of file processing in Copilot in PowerPoint; protected items may still appear in citations, but their content is not used in the response.
+- Generated slides can carry content from the referenced file into a new file. A DLP policy for Copilot can keep Copilot from summarising labelled files and emails, according to the same page. Microsoft documents sensitivity-label-based DLP blocking of file processing in Copilot in PowerPoint; protected items may still appear in citations, but their content is not used in the response. Configuring sensitivity-label-based DLP blocking for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location requires an E5 licence in the tenant.
 
 **Security & identity**
 - Sensitivity labels still matter. Per Microsoft, Copilot and agents cannot access unopened documents in SharePoint and OneDrive that are labelled and encrypted with user-defined permissions, with two stated exceptions: a default sensitivity label that extends SharePoint permissions to downloaded documents, or a document the user references directly by typing "/". In both cases, the user must also have the EXTRACT usage right.
@@ -180,10 +184,4 @@ Microsoft Learn documents no switch that turns this file-reference capability on
 risk: Medium. Copilot can now pull a named SharePoint or OneDrive file into a new deck, so content that is overshared becomes easier to surface; existing permissions, labels and Restricted Content Discovery still apply.
 cost: Low. Microsoft publishes no separate meter or charge for this feature; the known cost is the Microsoft 365 Copilot licence the user needs for the full experience in PowerPoint, plus admin time to review oversharing.
 impact: Medium. Users of Copilot in PowerPoint on Desktop notice it, because they can name a file in a prompt instead of attaching it; it does not change anything for users who do not use Copilot in PowerPoint.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure, sensitivity-label-based DLP blocking / applicability: Sensitivity-label-based DLP blocking of file processing is presented as an available PowerPoint safeguard without its tenant E5 licensing prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: After the sentence about sensitivity-label-based DLP blocking in PowerPoint, add: "Configuring sensitivity-label-based DLP blocking for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location requires an E5 licence in the tenant." Retain the existing DLP source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

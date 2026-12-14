@@ -102,19 +102,23 @@ changes:
     note: "Corrected against current Learn: the decision tool is now decide_wem_supervisor_requests and covers shift-swap and shift-bid, bulk decisions need confirmation, a rejection reason is optional, and the list limit is updated."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 91 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-14"
+    note: "Corrected Scope: the decision tool's prerequisite is supervisor or reviewer access to Workforce Engagement Management requests, not to time-off requests specifically."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 90
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "568702385e1f563a8c0017a41ba88c39"
+  contradicted: 0
+  attempts: 0
+  hash: "a5801f00cbfd84a98fa9802f95799029"
 ---
 
 ## What's changing
@@ -161,7 +165,7 @@ The known indirect costs are admin time to review role assignments and to pilot 
 
 The roadmap lists Worldwide (Standard Multi-Tenant) and the Web platform. It lists no other cloud.
 
-Supervisors see requests within their authorised planning group, and customer service representatives see only their own. The tool pages require WEM to be enabled in the environment, read access to WEM requests for listing and opening, and supervisor or reviewer access to time-off requests for deciding. Learn's package page says the Workforce Management for Customer Service package must be installed before the workforce features can be enabled. Requests live in the Dataverse `msdyn_wemrequest` table.
+Supervisors see requests within their authorised planning group, and customer service representatives see only their own. The tool pages require WEM to be enabled in the environment, read access to WEM requests for listing and opening, and supervisor or reviewer access to Workforce Engagement Management requests for deciding. Learn's package page says the Workforce Management for Customer Service package must be installed before the workforce features can be enabled. Requests live in the Dataverse `msdyn_wemrequest` table.
 
 ## Governance guidance
 
@@ -208,8 +212,8 @@ cost: Low. The Learn pages for these tools name no licence or meter, so the only
 impact: Medium. It affects Workforce Engagement Management supervisors, who review requests for their planning group, and customer service representatives, who see their own requests.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: second paragraph / role: The decision tool requires supervisor or reviewer access specifically to time-off requests. | Found: Supervisor or reviewer access to Workforce Engagement Management requests. Use this capability when you're a supervisor deciding one or more pending Workforce Engagement Management (WEM) requests—time-off, shift-swap, or shift-bid | Fix: In Scope, replace 'supervisor or reviewer access to time-off requests for deciding' with 'supervisor or reviewer access to Workforce Engagement Management requests for deciding', as stated at https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_supervisor_requests. Access must concern the requests being decided, not a time-off-specific prerequisite. | Source: https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/decide_wem_supervisor_requests
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Risk assessment: Change & support; Open questions / behaviour: The roadmap names Microsoft 365 Copilot while the Learn overview gives Service Agent as its example experience. | Found: These tools connect conversational experiences, such as Service Agent or Microsoft 365 Copilot, with Dynamics 365 Customer Service and Dataverse | Fix: Replace the surface-comparison paragraph and matching Change & support bullet with: 'The roadmap names Microsoft 365 Copilot, and the current Learn overview names both Service Agent and Microsoft 365 Copilot as compatible hosts. The Service Agent FAQ identifies Service Agent as a Microsoft 365 Copilot agent.' Remove the final Open questions bullet asking whether these are the same surface. Both supporting pages are already cited: https://learn.microsoft.com/dynamics365/customer-service/develop/workforce-mcp-tools-overview-service-agent and https://learn.microsoft.com/dynamics365/customer-service/use/service-agent-faq. | Source: https://learn.microsoft.com/dynamics365/customer-service/develop/workforce-mcp-tools-overview-service-agent
 -->

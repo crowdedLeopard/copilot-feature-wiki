@@ -2,66 +2,61 @@
   "slug": "dynamics-365-field-service-optimize-resource-scheduling-optimize-schedules-with-scheduling",
   "roadmapId": 577807,
   "title": "Dynamics 365 Field Service: Scheduling Operations Agent suggests optimised technician schedules",
-  "status": "verified-with-gaps",
-  "date": "2026-12-07",
+  "status": "held",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-14",
+    "reasons": [
+      "5 blocking findings (claims 56, 60, 68, 72, 95)"
+    ]
+  },
   "counts": {
-    "claims": 105,
-    "confirmed": 105,
+    "claims": 98,
+    "confirmed": 93,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 5,
+    "blocker": 5,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing passes: the roadmap facts, preview limits, billing model and governance mechanisms are supported by Microsoft documentation. The enablement path should extend to the toggle, and three correct REST calls should move their request-body details into the notes. The cited Learn pages opened successfully in this check.",
+  "summary": "Hold: the permissions guidance omits the separately required Field Service column security profiles, which can cause applying schedules to fail. Current documentation also supports Equipment resources and multiday requirements with newer versions, contrary to the briefing, and the route to team settings omits a required menu.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Field Service as products.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Field Service\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: targetDate; What's changing; Open questions",
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap target is March CY2027, not a committed availability date.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"March CY2027\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is June CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"June CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The roadmap release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -69,7 +64,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,7 +75,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists the Web platform.",
@@ -91,65 +86,252 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products",
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap associates the item with Microsoft Copilot (Microsoft 365) and Dynamics 365 Field Service.",
+      "claim": "The roadmap target is March CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Field Service\"]",
+      "quote": "\"targetDate\": \"March CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"June CY2025\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-22T23:45:32.",
+      "where": "front matter: defaultState; summary; Why it matters; Scope; rationale: impact",
+      "type": "default",
+      "claim": "The agent requires administrator setup before dispatchers can use it, so its default state is admin-opt-in.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-22T23:45:32\"",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "Before dispatchers can use the agent, an administrator must set it up in your environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes Copilot requests to optimise technician utilisation or work order priority.",
+      "where": "front matter: licensing.model and notes; summary; Cost and licensing",
+      "type": "licensing",
+      "claim": "The agent uses consumption-based billing measured in Microsoft Copilot Studio credits.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can direct Copilot to optimize for the business goal you want, such as maximizing technician usage or work order priority.",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "These capabilities use consumption-based billing, charging per use, and credits are the billing units that measure usage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap places the feature in the Copilot side pane anywhere in the Field Service application.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "The setup page does not give a numerical credit rate for an optimisation.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can access the feature from the Copilot side pane anywhere within the Dynamics 365 Field Service application.",
+      "source": null,
+      "quote": "Searched: \"Scheduling Operations Agent\" \"credits\" \"limit\" billing. Read soa-setup, including its billing section; it gives resource-based consumption but no numerical per-optimisation rate.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The roadmap describes enablement by administrators for end users.",
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Variable cost reflects the agent's Copilot Studio credits meter.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled by admins/makers/marketers for end users",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "For the Scheduling Operations Agent, a single optimization request consumes credits based on the number of resources it includes, so optimizing more resources at once uses more capacity.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "title; summary; What's changing",
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The enablement route is Field Service app > Resources > Scheduling Parameters > Resource Scheduling > Agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "Change to the Resources area and go to Scheduling Parameters > Resource Scheduling. Go to the Agents tab and turn on Scheduling Operations Agent (Preview).",
+      "severity": "minor",
+      "fix": "Extend controls[0].ui.path and the rendered path to 'Resources > Scheduling Parameters > Resource Scheduling > Agents > Scheduling Operations Agent (Preview)'. The current path stops on the correct tab but omits the toggle."
+    },
+    {
+      "n": 13,
+      "where": "controls[0].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no automation for the agent's environment enablement toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Scheduling Operations Agent\" \"toggle\" \"Web API\"; \"msdyn_enablesuggestschedule\" \"Scheduling Operations Agent\". Read soa-setup and Scheduling Parameter reference: no documented toggle mapping or value; Enable Suggest Schedule is an unexplained memo.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; Governance controls; Cost and licensing; Scope",
+      "type": "role",
+      "claim": "Setting up the agent requires an administrator role in Dynamics 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "You have an administrator role in Dynamics 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
-      "claim": "The agent suggests optimised schedules for one or more Field Service technicians.",
+      "claim": "Turning on the agent enables both interactive and batch optimisations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "Turning on the agent enables both interactive and batch optimizations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "User security roles are assigned through Power Platform admin center > environment > Settings > Users + permissions > Users > user > Manage security roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "Select your environment, and then go to Settings > Users + permissions > Users. Select a user, and then select Manage security roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed v9.0 POST systemuserroles_association/$ref request with @odata.id assigns a security role to the identified user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
+      "quote": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref\nAccept: application/json\n\n{\n  \"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\"\n}",
+      "severity": "minor",
+      "fix": "Set controls[1].api.call and its rendered call to 'POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref'. Add to its note: 'The request body's @odata.id identifies the Scheduling Operations Agent User or Administrator role.'"
+    },
+    {
+      "n": 18,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Booking status optimisation methods are set in Field Service app > Resources > Booking Settings > Booking Statuses > booking status > Optimization Method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "Open the Field Service app and go to the Resources area. Select Booking Settings > Booking Statuses. To show all statuses, remove all filters from the view. For each booking status, set the Optimization Method property",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed v9.2 PATCH bookingstatuses request sets msdyn_optimizationmethod with valid update headers and JSON.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/bookingstatus",
+      "quote": "Update Event: True | PATCH /bookingstatuses(bookingstatusid) See Update",
+      "severity": "minor",
+      "fix": "Set controls[2].api.call and its rendered call to 'PATCH [Organization URI]/api/data/v9.2/bookingstatuses(<booking status ID>)'. Add to its note: 'The request body sets msdyn_optimizationmethod; 192350000 selects Optimize.' The column is on the already cited Field Service BookingStatus reference; the already cited Web API update page supplies v9.2 syntax and headers."
+    },
+    {
+      "n": 20,
+      "where": "controls[2].api and note; Governance controls table",
+      "type": "command",
+      "claim": "The msdyn_optimizationmethod value 192350000 selects Optimize.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus",
+      "quote": "LogicalName | msdyn_optimizationmethod; 192350000 | Optimize",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The msdyn_optimizationmethod value 192350001 selects Do Not Move.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus",
+      "quote": "192350001 | Do Not Move",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The msdyn_optimizationmethod value 192350002 selects Ignore.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus",
+      "quote": "192350002 | Ignore",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "default",
+      "claim": "An unset status Optimization Method is treated as Do Not Move.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "If you don't set this field, the agent treats all bookings in that status as Do Not Move.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "A batch plan's Apply method is reached in Resource Scheduling app > Settings > Optimization > Scheduling Plans > New > Apply method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations",
+      "quote": "In the Settings area of the Resource Scheduling app, under Optimization, select Scheduling Plans, and then select New. ... For Apply method, select Review before apply or Apply automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed v9.2 PATCH msdyn_schedulingoptimizationplans request sets msdyn_applymethod with valid update headers and JSON.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/msdyn_schedulingoptimizationplan",
+      "quote": "Update Event: True | PATCH /msdyn_schedulingoptimizationplans(msdyn_schedulingoptimizationplanid) See Update; LogicalName | msdyn_applymethod",
+      "severity": "minor",
+      "fix": "Set controls[3].api.call and its rendered call to 'PATCH [Organization URI]/api/data/v9.2/msdyn_schedulingoptimizationplans(<plan ID>)'. Add to its note: 'The request body sets msdyn_applymethod; 859530000 selects Review before apply.' The already cited Web API update page supplies v9.2 syntax and headers."
+    },
+    {
+      "n": 26,
+      "where": "controls[3].api and note; Governance controls table",
+      "type": "command",
+      "claim": "The msdyn_applymethod value 859530000 selects Review before apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/msdyn_schedulingoptimizationplan",
+      "quote": "859530000 | Review before apply",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "The Scheduling Operations Agent Administrator role allows administrators to create scopes, goals and plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "Scheduling Operations Agent Administrator | Administrators who create scopes, goals, and plans | Create, edit, and delete scopes, goals, and plans, and view optimization results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "title; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The Scheduling Operations Agent suggests schedules for one or more Field Service technicians for dispatchers to review and apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-overview",
       "quote": "The Scheduling Operations Agent in Dynamics 365 Field Service optimizes the schedules of one or more technicians at the same time.",
@@ -157,32 +339,76 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "summary; What's changing; Scope; Open questions",
-      "type": "behaviour",
-      "claim": "Interactive optimisations support up to five resources, with each capacity point counting against that limit.",
+      "n": 29,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes directing Copilot to maximise technician utilisation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "Up to 5. A resource with a capacity greater than 1 counts as one resource for each capacity point.",
+      "source": "roadmap record",
+      "quote": "You can direct Copilot to optimize for the business goal you want, such as maximizing technician usage or work order priority.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 30,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes directing Copilot to optimise work order priority.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can direct Copilot to optimize for the business goal you want, such as maximizing technician usage or work order priority.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap places the feature in the Copilot side pane anywhere in the Field Service app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can access the feature from the Copilot side pane anywhere within the Dynamics 365 Field Service application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Interactive requests can be launched from Copilot, the schedule board or a resource list.",
+      "claim": "Interactive optimisation can be launched from the schedule board, a resource list or Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-overview",
-      "quote": "Interactive optimizations let a dispatcher select up to five resources from the schedule board, a resource list, or Copilot",
+      "quote": "Interactive optimizations let a dispatcher select up to five resources from the schedule board, a resource list, or Copilot, and then review a suggested schedule before applying it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 33,
+      "where": "summary; What's changing; Scope; Open questions",
+      "type": "behaviour",
+      "claim": "Interactive optimisation supports up to five resources subject to resource capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
+      "quote": "Resources | Up to 5. A resource with a capacity greater than 1 counts as one resource for each capacity point.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "A resource with capacity greater than one counts once per capacity point against the interactive resource limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
+      "quote": "A resource with a capacity greater than 1 counts as one resource for each capacity point.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "A dispatcher reviews an interactive suggestion before applying it.",
+      "claim": "Dispatchers review interactive suggestions before applying them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-interactive-optimizations",
       "quote": "You select the resources to optimize, review the agent's suggested schedule, and apply it when you're satisfied.",
@@ -190,7 +416,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 36,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Batch optimisations run asynchronously.",
@@ -201,18 +427,18 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; controls[3].note",
+      "n": 37,
+      "where": "What's changing; controls[3].governs",
       "type": "behaviour",
-      "claim": "Batch work is configured through a scope, a goal and a plan.",
+      "claim": "Batch optimisation is configured using a scope, a goal and a plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations",
-      "quote": "You configure the work once as a scope, a goal, and a plan",
+      "quote": "You configure the work once as a scope, a goal, and a plan, run it on demand, and review the results before they're applied or have them applied automatically.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 38,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "A batch plan can run on demand.",
@@ -223,8 +449,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; controls[3]",
+      "n": 39,
+      "where": "What's changing; controls[3].governs",
       "type": "behaviour",
       "claim": "A batch plan can run on a recurring schedule.",
       "status": "supported",
@@ -234,21 +460,32 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 40,
       "where": "What's changing; controls[3].note; Governance guidance",
       "type": "behaviour",
-      "claim": "The plan's Apply method choices are Review before apply and Apply automatically.",
+      "claim": "The Review before apply batch plan option holds results for review.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations",
-      "quote": "For Apply method, select Review before apply or Apply automatically.",
+      "quote": "Whether the results are applied automatically or held for you to review depends on the plan's Apply method, which you set in Step 3.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing",
+      "n": 41,
+      "where": "What's changing; Risk assessment: Autonomy & actions; controls[3].note; rationale: risk",
       "type": "behaviour",
-      "claim": "The overview says the agent never moves bookings marked Do Not Move, qualified here by the booking-level override.",
+      "claim": "A batch plan set to Apply automatically applies results without a review step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-overview",
+      "quote": "Review the results before applying them, or configure the plan to apply them automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Learn's overview says the agent never moves Do Not Move bookings; the briefing separately notes booking-level overrides.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-overview",
       "quote": "The agent never moves bookings that are marked Do Not Move",
@@ -256,7 +493,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 43,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The agent respects technicians' working hours.",
@@ -267,7 +504,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 44,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The agent respects technicians' breaks.",
@@ -278,10 +515,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 45,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "An individual booking's Optimization behavior overrides its booking status optimisation method.",
+      "claim": "An individual booking's Optimization behavior setting overrides its booking status method.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-booking-level-restrictions",
       "quote": "When you set Optimization behavior on an individual booking, the agent uses that setting for the booking instead of the behavior that the booking's status optimization method implies.",
@@ -289,10 +526,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 46,
       "where": "What's changing; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "Learn documents the agent as preview, distinct from the roadmap's In development status.",
+      "claim": "Learn documents the agent as preview despite the roadmap's In development status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-overview",
       "quote": "This is a preview feature.",
@@ -300,18 +537,7 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Microsoft says preview features are not meant for production use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-overview",
-      "quote": "Preview features aren't meant for production use and may have restricted functionality.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 47,
       "where": "What's changing; Scope",
       "type": "availability",
       "claim": "The agent is rolling out gradually across supported Azure regions.",
@@ -322,10 +548,21 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 48,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft says preview features are not meant for production use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-overview",
+      "quote": "Preview features aren't meant for production use and may have restricted functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "The agent is available in Field Service's Azure regions except Azure Government and China.",
+      "claim": "Learn states the agent is available in the same Azure regions as Field Service except Azure Government and China.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-overview",
       "quote": "The Scheduling Operations Agent is available in the same Azure regions as Dynamics 365 Field Service, except Azure Government and China.",
@@ -333,7 +570,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 50,
       "where": "Scope; Open questions",
       "type": "availability",
       "claim": "Learn points to Universal Resource Scheduling version history for regional rollout dates.",
@@ -344,131 +581,32 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The feature is admin-opt-in: dispatchers cannot use it until an administrator sets it up.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Before dispatchers can use the agent, an administrator must set it up in your environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "The enablement route is Field Service app > Resources > Scheduling Parameters > Resource Scheduling > Agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Change to the Resources area and go to Scheduling Parameters > Resource Scheduling. Go to the Agents tab and turn on Scheduling Operations Agent (Preview).",
-      "severity": "minor",
-      "fix": "Extend controls[0].ui.path and the rendered path to 'Resources > Scheduling Parameters > Resource Scheduling > Agents > Scheduling Operations Agent (Preview)', as documented at https://learn.microsoft.com/dynamics365/field-service/soa-setup."
-    },
-    {
-      "n": 32,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no automation for this agent's enablement toggle at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Scheduling Operations Agent enable toggle API msdyn schedulingparameter entity reference; Scheduling Operations Agent msdyn enable API Field Service schedulingparameter. Read soa-setup and schedulingparameter search excerpts; no documented mapping from a writable column to this toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].note; Governance controls; Scope",
-      "type": "role",
-      "claim": "Setting up the agent requires an administrator role in Dynamics 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "You have an administrator role in Dynamics 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].note",
+      "n": 51,
+      "where": "Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Turning on the agent enables interactive and batch optimisations.",
+      "claim": "The agent can write changes to booking records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Turning on the agent enables both interactive and batch optimizations.",
+      "quote": "Optimize: The agent can move or delete bookings with this status to generate an optimal schedule.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Roles are assigned in Power Platform admin center > environment > Settings > Users + permissions > Users > user > Manage security roles.",
+      "n": 52,
+      "where": "Why it matters",
+      "type": "cost",
+      "claim": "The setup page says AI capabilities are unavailable after quota depletion until capacity is added.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Select your environment, and then go to Settings > Users + permissions > Users. Select a user, and then select Manage security roles.",
+      "quote": "When the quota is depleted, AI capabilities are unavailable until more capacity is added.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "The printed v9.0 POST systemuserroles_association/$ref with @odata.id assigns a security role to the identified user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-      "quote": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref\nAccept: application/json\n{ \"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\" }",
-      "severity": "minor",
-      "fix": "Set controls[1].api.call and its rendered call to 'POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref'. Add to its note: 'The request body's @odata.id identifies the Scheduling Operations Agent User or Administrator role.'"
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; controls[3].note; Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "Scheduling Operations Agent Administrator grants creation of scopes, goals and plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Scheduling Operations Agent Administrator | Administrators who create scopes, goals, and plans | Create, edit, and delete scopes, goals, and plans, and view optimization results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "Scheduling Operations Agent User grants running optimisations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Scheduling Operations Agent User | Dispatchers who run optimizations | View scopes, goals, and plans; run interactive optimizations from the schedule board and batch optimizations from a plan; and view optimization results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Security & identity; Governance guidance",
-      "type": "role",
-      "claim": "The agent's two security roles are additive to existing user roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "They're additive, so assign them alongside a user's existing roles rather than replacing them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; Governance guidance",
-      "type": "role",
-      "claim": "Users also need access to underlying scheduling tables, for example through Field Service - Dispatcher.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Each user also needs a role that grants access to the underlying scheduling tables, such as bookable resources, bookings, and resource requirements - for example, a dispatcher role like Field Service - Dispatcher.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 53,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "The agent runs as an application user belonging to Scheduling Operations Agent Team.",
+      "claim": "The agent runs as an application user in the Scheduling Operations Agent Team.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
       "quote": "The agent runs as an application user that belongs to the Scheduling Operations Agent Team.",
@@ -476,10 +614,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 54,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "Each change uses the combined permissions of the running user and the agent application user, and both need record access.",
+      "claim": "Agent changes use the combined permissions of the running user and application user, and both need access to affected records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
       "quote": "Each change the agent makes uses the combined permissions of the user who runs the optimization and the agent's application user, so both must have access to the affected records.",
@@ -487,10 +625,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 55,
       "where": "Risk assessment: Data exposure",
       "type": "default",
-      "claim": "The agent application user can read and write standard scheduling tables by default.",
+      "claim": "The agent's application user can read and write standard scheduling tables by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
       "quote": "By default, the agent's application user can read and write the standard scheduling tables.",
@@ -498,200 +636,68 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Optimisations using custom, Field Service or Project Operations tables require matching roles on Scheduling Operations Agent Team.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "If your optimizations use custom tables, Field Service or Project Operations tables, or queries that reference other tables, assign the matching security roles to the Scheduling Operations Agent Team",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Columns used by scopes or queries with column-level security require adding the agent team to the matching field security profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "If you use column-level security (field security profiles) on any columns that your scopes or queries reference, also add the Scheduling Operations Agent Team to the matching field security profile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Without the matching field security profile the agent might ignore column filters and return incorrect results.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Otherwise, the agent might ignore filter conditions on those columns and return incorrect results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[2].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Booking status methods are configured in Field Service app > Resources > Booking Settings > Booking Statuses > booking status > Optimization Method.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Open the Field Service app and go to the Resources area. Select Booking Settings > Booking Statuses. For each booking status, set the Optimization Method property",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "The printed PATCH v9.2 bookingstatuses request updates msdyn_optimizationmethod to Optimize with valid JSON and update headers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/bookingstatus",
-      "quote": "Update Event: True | PATCH /bookingstatuses(bookingstatusid) See Update",
-      "severity": "minor",
-      "fix": "Set controls[2].api.call and its rendered call to 'PATCH [Organization URI]/api/data/v9.2/bookingstatuses(<booking status ID>)'. Add to its note: 'The request body sets msdyn_optimizationmethod; 192350000 selects Optimize.' The column and choices are documented at https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus, and v9.2 update syntax at the already cited Web API update page."
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk; Why it matters",
-      "type": "behaviour",
-      "claim": "An Optimize booking status permits the agent to move bookings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Optimize: The agent can move or delete bookings with this status to generate an optimal schedule.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk; Why it matters",
-      "type": "behaviour",
-      "claim": "An Optimize booking status permits the agent to delete bookings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Optimize: The agent can move or delete bookings with this status to generate an optimal schedule.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[2].note; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "default",
-      "claim": "An unset booking status Optimization Method is treated as Do Not Move.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "If you don't set this field, the agent treats all bookings in that status as Do Not Move.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Do Not Move preserves the booking, subject to the stated booking-level override.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Do Not Move: The agent must preserve the estimated arrival time of bookings with this status. It only updates the travel time if a previous booking is moved or changed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[2].governs; Governance guidance",
-      "type": "behaviour",
-      "claim": "Ignore is the booking status method that permits overriding bookings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Ignore: The agent can override bookings with this status and move or create new bookings on top of them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[2].api; controls[2].note",
-      "type": "command",
-      "claim": "The writable msdyn_optimizationmethod value 192350000 selects Optimize.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus",
-      "quote": "LogicalName | msdyn_optimizationmethod; msdyn_OptimizationMethod Choices/Options: 192350000 | Optimize",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "The msdyn_optimizationmethod value 192350001 selects Do Not Move.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus",
-      "quote": "192350001 | Do Not Move",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 56,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "The msdyn_optimizationmethod value 192350002 selects Ignore.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus",
-      "quote": "192350002 | Ignore",
-      "severity": null,
-      "fix": null
+      "where": "Risk assessment: Data exposure, first bullet",
+      "type": "role",
+      "claim": "The team's access guidance leaves Field Service table permissions as extra roles to review without stating the required Field Service role and profile.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "Assign the Field Service - Dispatcher security role to the Scheduling Operations Agent Team, and add the team to the Field Service - Dispatcher column security profile.",
+      "severity": "blocker",
+      "fix": "Replace the final clause of the first Data exposure bullet with: 'Assign the Field Service - Dispatcher security role and the separately assigned Field Service - Dispatcher column security profile to the Scheduling Operations Agent Team. Also assign matching security roles if optimisations use custom tables, Project Operations tables or queries referencing other tables.' This is required by https://learn.microsoft.com/dynamics365/field-service/soa-setup#assign-permissions-and-roles."
     },
     {
       "n": 57,
-      "where": "controls[3].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Plan apply behaviour is configured in Resource Scheduling app > Settings > Optimization > Scheduling Plans > New > Apply method.",
+      "where": "Risk assessment: Data exposure, second bullet",
+      "type": "applicability",
+      "claim": "Without access through matching column security profiles, the agent may ignore filter conditions on secured scope or query columns and return incorrect results.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations",
-      "quote": "In the Settings area of the Resource Scheduling app, under Optimization, select Scheduling Plans, and then select New. For Apply method, select Review before apply or Apply automatically.",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "also add the Scheduling Operations Agent Team to the column security profiles that grant access to those columns. Otherwise, the agent might ignore filter conditions on those columns and return incorrect results.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "The printed PATCH v9.2 msdyn_schedulingoptimizationplans request sets msdyn_applymethod to Review before apply with valid JSON and update headers.",
+      "where": "Risk assessment: Security & identity; controls[1].note; Scope; Governance guidance",
+      "type": "role",
+      "claim": "The Scheduling Operations Agent User role permits running optimisations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/msdyn_schedulingoptimizationplan",
-      "quote": "Update Event: True | PATCH /msdyn_schedulingoptimizationplans(msdyn_schedulingoptimizationplanid); LogicalName | msdyn_applymethod; 859530000 | Review before apply",
-      "severity": "minor",
-      "fix": "Set controls[3].api.call and its rendered call to 'PATCH [Organization URI]/api/data/v9.2/msdyn_schedulingoptimizationplans(<plan ID>)'. Add to its note: 'The request body sets msdyn_applymethod; 859530000 selects Review before apply.'"
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "Scheduling Operations Agent User | Dispatchers who run optimizations | View scopes, goals, and plans; run interactive optimizations from the schedule board and batch optimizations from a plan; and view optimization results.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 59,
-      "where": "controls[3].note; controls[3].api",
-      "type": "command",
-      "claim": "The writable msdyn_applymethod value 859530000 selects Review before apply.",
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "role",
+      "claim": "The two Scheduling Operations Agent security roles are additive rather than replacements for existing roles.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/msdyn_schedulingoptimizationplan",
-      "quote": "LogicalName | msdyn_applymethod; 859530000 | Review before apply",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "They're additive, so assign them alongside a user's existing roles rather than replacing them.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk; Governance guidance",
-      "type": "behaviour",
-      "claim": "Apply automatically applies batch results without a dispatcher review step.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations",
-      "quote": "Whether the results are applied automatically or held for you to review depends on the plan's Apply method",
-      "severity": null,
-      "fix": null
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout; controls[1].note",
+      "type": "role",
+      "claim": "The user permission guidance specifies an underlying scheduling role such as Field Service - Dispatcher but omits the separately required matching column security profile.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "Assign each Field Service role and its matching profile separately—for example, both the Field Service - Dispatcher security role and the Field Service - Dispatcher column security profile.",
+      "severity": "blocker",
+      "fix": "Replace the underlying-role sentence and the At rollout role-assignment bullet with: 'Assign Scheduling Operations Agent User to dispatchers alongside the Field Service - Dispatcher security role, and separately add them to the Field Service - Dispatcher column security profile. Assign Scheduling Operations Agent Administrator to administrators alongside the Field Service - Administrator security role, and separately add them to the Field Service - Administrator column security profile.' Add the same qualification to controls[1].note and its rendered note. The requirements are at https://learn.microsoft.com/dynamics365/field-service/soa-setup#assign-field-service-column-security-profiles."
     },
     {
       "n": 61,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "Risk assessment: Autonomy & actions; controls[2].governs; rationale: risk",
       "type": "behaviour",
-      "claim": "Results waiting for review expire at the start of the optimisation window if that occurs first.",
+      "claim": "An Optimize booking status lets the agent move or delete bookings with that status, subject to the stated booking-level override.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "Results that are waiting for review expire at the start of the optimization window or 72 hours after the request runs, whichever comes first.",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
+      "quote": "Optimize: The agent can move or delete bookings with this status to generate an optimal schedule.",
       "severity": null,
       "fix": null
     },
@@ -699,7 +705,7 @@
       "n": 62,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Results waiting for review expire 72 hours after the request if the optimisation window has not started earlier.",
+      "claim": "A result awaiting review expires at its optimisation window's start or 72 hours after the request runs, whichever is first.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
       "quote": "Results that are waiting for review expire at the start of the optimization window or 72 hours after the request runs, whichever comes first.",
@@ -710,7 +716,7 @@
       "n": 63,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The agent warns before applying when bookings, requirements or resources changed since the request ran.",
+      "claim": "The agent warns before applying reviewed results if bookings, requirements or resources changed since the request ran.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations",
       "quote": "If bookings, requirements, or resources changed since the request ran, the agent warns you before applying.",
@@ -732,10 +738,10 @@
       "n": 65,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Priority Value accepts numbers from 1 to 100.",
+      "claim": "Priority Value accepts 1 to 100 and determines which bookings or requirements have higher priority.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "It accepts numbers between 1 and 100.",
+      "quote": "The Priority Value property helps the agent decide which bookings or resource requirements are more important. It accepts numbers between 1 and 100. The higher the number, the higher the priority.",
       "severity": null,
       "fix": null
     },
@@ -743,10 +749,10 @@
       "n": 66,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Priority Value drives which work the agent favours, with higher numbers having higher priority.",
+      "claim": "The agent ignores Level of Importance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "The Priority Value property helps the agent decide which bookings or resource requirements are more important. The higher the number, the higher the priority.",
+      "quote": "The agent ignores the Level of Importance field",
       "severity": null,
       "fix": null
     },
@@ -754,10 +760,10 @@
       "n": 67,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The agent ignores Level of Importance.",
+      "claim": "Widely separated priority values can make the highest-priority bookings nearly always included despite inefficient placement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "The agent ignores the Level of Importance field.",
+      "quote": "if your values are Low - 1, Medium - 10, and Emergency - 100 ... This results in Emergency bookings nearly always being included in the result, regardless of how inefficient the placement is.",
       "severity": null,
       "fix": null
     },
@@ -765,21 +771,21 @@
       "n": 68,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Widely spaced priority values can make the highest priority work nearly always included regardless of inefficient placement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "if your values are Low - 1, Medium - 10, and Emergency - 100, the Emergency bookings are 10 times more important than Medium. This results in Emergency bookings nearly always being included in the result, regardless of how inefficient the placement is.",
-      "severity": null,
-      "fix": null
+      "claim": "Equipment resources are unsupported.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
+      "quote": "Support for Generic and Equipment resources requires Universal Resource Scheduling version 3.12.4005.55 or later.",
+      "severity": "blocker",
+      "fix": "Remove Equipment from the unsupported-resource list and state: 'Equipment resources are supported with Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer.' These version prerequisites are given at https://learn.microsoft.com/dynamics365/field-service/soa-setup#prerequisites and the support statement at https://learn.microsoft.com/dynamics365/field-service/soa-limits#known-issues-and-limitations."
     },
     {
       "n": 69,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Equipment resources are unsupported.",
+      "claim": "Pool resources are unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "It doesn't support resources of type Equipment, Pool, and Facility.",
+      "quote": "It doesn't support resources of type Pool or Facility.",
       "severity": null,
       "fix": null
     },
@@ -787,10 +793,10 @@
       "n": 70,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Pool resources are unsupported.",
+      "claim": "Facility resources are unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "It doesn't support resources of type Equipment, Pool, and Facility.",
+      "quote": "It doesn't support resources of type Pool or Facility.",
       "severity": null,
       "fix": null
     },
@@ -798,10 +804,10 @@
       "n": 71,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Facility resources are unsupported.",
+      "claim": "Requirement groups are unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "It doesn't support resources of type Equipment, Pool, and Facility.",
+      "quote": "It doesn't support requirement groups.",
       "severity": null,
       "fix": null
     },
@@ -809,29 +815,18 @@
       "n": 72,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Requirement groups are unsupported.",
-      "status": "supported",
+      "claim": "Multiday requirements with requirement detail records are unsupported.",
+      "status": "contradicted",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "It doesn't support requirement groups or multiday requirements (requirements that are related to requirement detail records).",
-      "severity": null,
-      "fix": null
+      "quote": "Starting with Universal Resource Scheduling version 3.12.4005.55, the agent schedules multiday requirements, which are requirements that have active requirement detail records.",
+      "severity": "blocker",
+      "fix": "Replace the multiday unsupported-case wording with: 'Multiday requirements are supported with Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer; multiday requirements that are part of a requirement dependency remain unsupported.' Sources: https://learn.microsoft.com/dynamics365/field-service/soa-setup#prerequisites and https://learn.microsoft.com/dynamics365/field-service/soa-limits#multiday-requirements."
     },
     {
       "n": 73,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Multiday requirements related to requirement detail records are unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "It doesn't support requirement groups or multiday requirements (requirements that are related to requirement detail records).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "A resource with four or more breaks per workday or shift produces an error.",
+      "claim": "Four or more breaks per work day or shift cause an error.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
       "quote": "A resource can have up to three breaks per work day or shift. With four or more breaks, the agent returns an error.",
@@ -839,43 +834,32 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The agent uses consumption-based billing.",
+      "n": 74,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The setup page's prerequisites do not name a dispatcher user licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "These capabilities use consumption-based billing, charging per use, and credits are the billing units that measure usage.",
+      "source": null,
+      "quote": "Searched: \"Scheduling Operations Agent\" \"license\" dispatcher. Read soa-setup prerequisites and billing and faqs-soa: versions, map settings and an administrator role are listed, but no dispatcher user licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap item does not specify a user licence requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled for:\n\nEnabled by admins/makers/marketers for end users",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "front matter: cost; licensing.notes; summary; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The meter is Microsoft Copilot Studio credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Scheduling Operations Agent and other Copilot and agent capabilities in Dynamics 365 use Microsoft Copilot Studio credits for AI interactions and tasks like retrieving information and responding to prompts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Cost and licensing; Why it matters; rationale: cost",
-      "type": "cost",
-      "claim": "An optimisation request consumes credits according to its number of resources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "For the Scheduling Operations Agent, a single optimization request consumes credits based on the number of resources it includes, so optimizing more resources at once uses more capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Prepaid billing uses Copilot Studio credit pack subscriptions purchased in advance.",
+      "claim": "Prepaid capacity is purchased through Copilot Studio credit pack subscriptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
       "quote": "The prepaid capacity model uses Copilot Studio credit pack subscriptions, which are a licensing option for Microsoft Copilot Studio that you purchase in advance.",
@@ -883,21 +867,21 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "licensing.notes; Cost and licensing",
+      "n": 77,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Pay-as-you-go charges for credits consumed through an Azure subscription.",
+      "claim": "Pay-as-you-go bills actual credit use and requires an Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "The pay-as-you-go model charges for the actual number of credits that agents consume during the month. To set up pay-as-you-go billing, you first need an active Azure subscription.",
+      "quote": "The pay-as-you-go model charges for the actual number of credits that agents consume during the month. ... To set up pay-as-you-go billing, you first need an active Azure subscription.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
+      "n": 78,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Both billing models can be used in one environment.",
+      "claim": "Prepaid and pay-as-you-go billing can coexist in one environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
       "quote": "You can use both billing models in the same environment.",
@@ -905,10 +889,10 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 79,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Prepaid capacity is consumed before pay-as-you-go capacity.",
+      "claim": "Prepaid capacity is consumed first when both models are used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
       "quote": "Prepaid capacity is consumed first.",
@@ -916,10 +900,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 80,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Both billing models require linking the Dynamics 365 environment to a Power Platform environment.",
+      "claim": "The setup page says both billing models require linking the Dynamics 365 environment to a Power Platform environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
       "quote": "Both models require that you link your Dynamics 365 environment to a Power Platform environment.",
@@ -927,21 +911,10 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Why it matters",
-      "type": "cost",
-      "claim": "The setup page says AI capabilities become unavailable when the quota is depleted until capacity is added.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "When the quota is depleted, AI capabilities are unavailable until more capacity is added.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
+      "n": 81,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The setup page directs pay-as-you-go administrators to Microsoft Cost Management in Azure for usage and budget adjustments.",
+      "claim": "For pay-as-you-go, the setup page points to Microsoft Cost Management in Azure for usage and budgets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
       "quote": "For pay-as-you-go, use Microsoft Cost Management in the Azure portal to view detailed usage and adjust spending limits, or budgets, to free up more capacity.",
@@ -949,10 +922,10 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 82,
       "where": "Cost and licensing; Governance controls",
       "type": "cost",
-      "claim": "Copilot Studio credit capacity and usage are visible in Power Platform admin center.",
+      "claim": "Copilot Studio credit capacity and usage are visible in the Power Platform admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
       "quote": "You can view Copilot Studio credit capacity and usage for both prepaid capacity and pay-as-you-go billing in the Power Platform admin center.",
@@ -960,87 +933,21 @@
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The setup page's prerequisite list names versions, map settings and an administrator role rather than a user licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "Your environment is updated to Field Service version 8.8.133.214 or newer and Universal Resource Scheduling version 3.12.149.15 or newer. Location and map settings are turned on for your environment. You have an administrator role in Dynamics 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "The setup page does not state a dispatcher's user licence beyond its credits billing discussion.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Scheduling Operations Agent license dispatcher. Opened soa-setup and faqs-soa; read setup prerequisites, billing and roles. Neither states a dispatcher user licence. This does not claim that Field Service requires no licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap record supplies no licence requirement.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled for: Enabled by admins/makers/marketers for end users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "The setup page gives no numerical credits rate per optimisation or resource.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Scheduling Operations Agent rate credits. Opened soa-setup; read Billing rates and management search excerpts. Setup states consumption depends on resources but gives no numerical optimisation rate; generic Copilot Studio rates do not identify this operation's rate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
+      "n": 83,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The setup page gives no spending cap specific to Scheduling Operations Agent.",
+      "claim": "The setup page does not give a cap specific to this agent.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Scheduling Operations Agent credits cap. Opened soa-setup and Manage Copilot Credits and capacity for Copilot Studio. Setup describes capacity management and quota depletion, not a separate agent-specific cap.",
+      "quote": "Searched: \"Scheduling Operations Agent\" \"credits\" \"limit\" billing. Read all of soa-setup: it describes quota depletion and capacity management but gives no agent-specific spending cap.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Learn documents no separate cap or switch specifically for this Field Service agent's credit use.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Scheduling Operations Agent credits cap; Scheduling Operations Agent credits spending cap switch data processing region cross region consent license dispatcher. Read soa-setup, faqs-soa and Copilot Studio capacity page; its agent limits do not identify Field Service agent applicability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "The agent's Learn pages do not specify its data-processing location or whether it requires cross-region consent.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Scheduling Operations Agent data region consent. Opened soa-overview, soa-setup, faqs-soa and geographical-availability-copilot. The latter says not all features use its setting and does not list Field Service; the agent pages do not specify processing location or consent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 93,
-      "where": "Scope",
+      "n": 84,
+      "where": "Scope; Cost and licensing",
       "type": "behaviour",
-      "claim": "Field Service version 8.8.133.214 or newer is required.",
+      "claim": "The base Field Service version prerequisite is 8.8.133.214 or newer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
       "quote": "Your environment is updated to Field Service version 8.8.133.214 or newer",
@@ -1048,10 +955,10 @@
       "fix": null
     },
     {
-      "n": 94,
-      "where": "Scope",
+      "n": 85,
+      "where": "Scope; Cost and licensing",
       "type": "behaviour",
-      "claim": "Universal Resource Scheduling version 3.12.149.15 or newer is required.",
+      "claim": "The base Universal Resource Scheduling version prerequisite is 3.12.149.15 or newer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
       "quote": "Universal Resource Scheduling version 3.12.149.15 or newer.",
@@ -1059,8 +966,8 @@
       "fix": null
     },
     {
-      "n": 95,
-      "where": "Scope",
+      "n": 86,
+      "where": "Scope; Cost and licensing",
       "type": "behaviour",
       "claim": "Location and map settings must be turned on.",
       "status": "supported",
@@ -1070,7 +977,7 @@
       "fix": null
     },
     {
-      "n": 96,
+      "n": 87,
       "where": "Scope",
       "type": "behaviour",
       "claim": "Each bookable resource considered by the agent needs Display on schedule board set to Yes.",
@@ -1081,29 +988,7 @@
       "fix": null
     },
     {
-      "n": 97,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "An interactive optimisation supports up to 120 jobs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "Interactive optimizations: Jobs (existing bookings and open requirements) | Up to 120.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 98,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "An interactive optimisation window is limited to 72 hours.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "Interactive optimizations: Optimization window | Any 72-hour window in the future.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
+      "n": 88,
       "where": "Scope",
       "type": "behaviour",
       "claim": "A batch optimisation supports up to 50 resources.",
@@ -1114,40 +999,62 @@
       "fix": null
     },
     {
-      "n": 100,
+      "n": 89,
       "where": "Scope",
       "type": "behaviour",
       "claim": "A batch optimisation supports up to 4,000 jobs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "Batch optimizations: Jobs (existing bookings and open requirements) | Up to 4,000.",
+      "quote": "Jobs (existing bookings and open requirements) | Up to 4,000.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 101,
+      "n": 90,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "A batch optimisation supports up to 2,000 bookings per resource.",
+      "claim": "Batch optimisation supports up to 2,000 bookings per resource.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "Batch optimizations: Bookings per resource | Up to 2,000.",
+      "quote": "Bookings per resource | Up to 2,000.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 102,
+      "n": 91,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "A batch optimisation range is limited to 14 days.",
+      "claim": "A batch optimisation covers up to 14 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-      "quote": "Batch optimizations: Optimization range | Up to 14 days.",
+      "quote": "Optimization range | Up to 14 days.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 103,
+      "n": 92,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "An interactive optimisation supports up to 120 jobs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
+      "quote": "Interactive optimizations: Jobs (existing bookings and open requirements) | Up to 120.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "An interactive optimisation supports a window of up to 72 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-interactive-optimizations",
+      "quote": "Each interactive optimization supports up to five selected resources, up to 120 jobs (existing bookings and open requirements combined), and an optimization window of up to 72 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
       "where": "Scope",
       "type": "behaviour",
       "claim": "Recurring plans have a minimum interval of 30 minutes.",
@@ -1158,37 +1065,59 @@
       "fix": null
     },
     {
-      "n": 104,
-      "where": "Governance controls",
+      "n": 95,
+      "where": "Governance controls: team configuration paragraph",
       "type": "admin-path",
-      "claim": "The agent team is configured in Power Platform admin center under environment > Settings > Teams.",
-      "status": "supported",
+      "claim": "The Scheduling Operations Agent Team is configured under the environment's Settings > Teams.",
+      "status": "contradicted",
       "source": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-      "quote": "In the Power Platform admin center, select your environment, and then go to Settings > Teams. Select the Scheduling Operations Agent Team.",
+      "quote": "In the Power Platform admin center, select your environment, and then go to Settings > Users + permissions > Teams. Select the Scheduling Operations Agent Team, and then select Manage security roles.",
+      "severity": "blocker",
+      "fix": "Replace the team route with 'Power Platform admin center > environment > Settings > Users + permissions > Teams > Scheduling Operations Agent Team > Manage security roles', as documented at https://learn.microsoft.com/dynamics365/field-service/soa-setup#assign-permissions-and-roles."
+    },
+    {
+      "n": 96,
+      "where": "Governance controls: credit-use paragraph",
+      "type": "absence",
+      "claim": "Learn documents no separate credit-use cap or switch specifically for Scheduling Operations Agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Scheduling Operations Agent\" \"credits\" \"limit\" billing. Read soa-setup and Manage Copilot Credits and capacity for Copilot Studio: the latter covers Copilot Studio agent limits but does not identify this Field Service agent as one of those agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 105,
-      "where": "rationale: impact",
-      "type": "behaviour",
-      "claim": "The affected roles are dispatchers running optimisations and technicians whose bookings change.",
+      "n": 97,
+      "where": "Open questions: data processing",
+      "type": "absence",
+      "claim": "This agent's Learn pages do not specify its processing location or whether it requires cross-region data-movement consent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-overview",
-      "quote": "Interactive optimizations let a dispatcher select up to five resources from the schedule board, a resource list, or Copilot, and then review a suggested schedule before applying it.",
+      "source": null,
+      "quote": "Searched: \"Scheduling Operations Agent\" \"data\" \"region\" consent processing. Read soa-overview, soa-setup, faqs-soa and geographical-availability-copilot: regional availability is stated, but no processing location or consent requirement specific to this agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap says administrators enable the feature for end users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled for:\n\nEnabled by admins/makers/marketers for end users",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T05:42:47.580Z",
+    "at": "2026-12-14T07:35:25.072Z",
     "summary": {
       "links": 12,
-      "unreachable": 11,
+      "unreachable": 3,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 4,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1199,28 +1128,28 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/field-service/soa-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/field-service/soa-interactive-optimizations",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/field-service/soa-limits",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/field-service/soa-booking-level-restrictions",
@@ -1229,8 +1158,8 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/field-service/developer/reference/entities/bookingstatus",
@@ -1244,13 +1173,13 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/update-delete-entities-using-web-api",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/entities/bookingstatus",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1259,54 +1188,44 @@
         "side": "ui",
         "governs": "Whether the Scheduling Operations Agent is turned on in the environment",
         "docs": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Resources",
           "Scheduling Parameters",
           "Resource Scheduling",
           "Agents"
         ],
-        "missing": [
-          "Resources",
-          "Scheduling Parameters",
-          "Resource Scheduling",
-          "Agents"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users can run optimisations or create scopes, goals and plans",
         "docs": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Users + permissions",
           "Users",
           "Manage security roles"
         ],
-        "missing": [
-          "Settings",
-          "Users + permissions",
-          "Users",
-          "Manage security roles"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users can run optimisations or create scopes, goals and plans",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-        "reachable": false,
+        "reachable": true,
         "token": "POST [Organization",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which booking statuses the agent may move, preserve or override",
         "docs": "https://learn.microsoft.com/dynamics365/field-service/soa-setup",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Resources",
           "Booking Settings",
@@ -1314,20 +1233,14 @@
           "booking status",
           "Optimization Method"
         ],
-        "missing": [
-          "Resources",
-          "Booking Settings",
-          "Booking Statuses",
-          "booking status",
-          "Optimization Method"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which booking statuses the agent may move, preserve or override",
         "docs": "https://learn.microsoft.com/dynamics365/developer/reference/entities/bookingstatus",
-        "reachable": false,
+        "reachable": true,
         "token": "Content-Type",
         "found": false
       },
@@ -1336,7 +1249,7 @@
         "side": "ui",
         "governs": "Batch plans: scope, goal, schedule and whether results apply automatically",
         "docs": "https://learn.microsoft.com/dynamics365/field-service/soa-batch-optimizations",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Optimization",
@@ -1344,13 +1257,7 @@
           "New",
           "Apply method"
         ],
-        "missing": [
-          "Settings",
-          "Optimization",
-          "Scheduling Plans",
-          "New",
-          "Apply method"
-        ]
+        "missing": []
       },
       {
         "index": 3,
@@ -1379,6 +1286,12 @@
     },
     {
       "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

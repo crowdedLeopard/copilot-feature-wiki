@@ -104,18 +104,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 71
+  claims: 72
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 2
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "e534a0c439f4973354e14f2963ca1d38"
 ---
 
@@ -215,11 +217,13 @@ cost: Medium. Process mining capacity comes from Power Automate Premium licences
 impact: Medium. Makers and analysts who build process mining models notice it; the roadmap says it is enabled automatically.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls: table and tutorial-version paragraph / command: The cited allocation tutorial uses PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2022-03-01-preview. | Found: Invoke-RestMethod -Method Patch -Uri "https://api.powerplatform.com/licensing/environments/$EnvironmentId/allocations?api-version=2024-10-01" | Fix: Replace controls[0].api.call and the rendered table call with 'PATCH https://api.powerplatform.com/licensing/environments/{environmentId}/allocations?api-version=2024-10-01'. Replace the version-comparison prose with 'The tutorial and current Currency Allocation reference both document API version 2024-10-01.' Append to controls[0].note and its rendered counterpart: 'The request body sets currencyAllocations; currencyType identifies ProcessMiningDataStorage and allocated specifies the allocation count.' The tutorial and https://learn.microsoft.com/rest/api/power-platform/licensing/currency-allocation/patch-currency-allocation-by-environment document this version and these properties. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls: first table row / command: The cited tutorial documents PATCH of the environment allocations endpoint with api-version=2022-03-01-preview to adjust add-on allocations. | Found: Invoke-RestMethod -Method Patch -Uri "https://api.powerplatform.com/licensing/environments/$EnvironmentId/allocations?api-version=2022-03-01-preview" | Fix: Append to controls[0].note: 'The request body sets currencyAllocations, with currencyType and allocated specifying each allocation.' These properties appear in the cited tutorial's request body. Keep the existing distinction between the tutorial's API version and the current reference. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-allocate-capacity-addons
-- [supported, minor] Governance controls / role: A Fabric administrator can configure the OneLake tenant setting in Fabric. | Found: These roles provide access to the admin experience in Govern and control over organization-wide Fabric settings, usage metrics, and admin features, except for licensing. | Fix: Add https://learn.microsoft.com/fabric/admin/roles to sources for the Fabric administrator statement; retain the existing OneLake tenant-settings citation. | Source: https://learn.microsoft.com/fabric/admin/roles
-- [contradicted, minor] Governance guidance: After rollout; controls[0] / consistency: The first controls row represents the checklist's capacity-usage monitoring control. | Found: Review capacity usage in the Power Platform admin center against the licensed pool (first controls row). / Process mining capacity add-on allocated to an environment | Fix: Remove '(first controls row)' from the After rollout usage-monitoring bullet: that row allocates capacity rather than displaying process mining usage. The checklist names capacity-usage monitoring without a corresponding row; do not add a row as part of this correction.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The controls table covers the checklist's optional Fabric export decision. | Found: Agree whether makers should use the optional Choose where to export step or Skip export / The controls table lists only capacity allocation and the undocumented OCPM on/off switch. | Fix: The At rollout export-decision bullet names a control with no table row. Remove that checklist bullet if table/checklist parity is required; retain the supported export description in What's changing. Do not add a control row as part of this correction.
+- [supported, minor] Cost and licensing: OneLake requests / cost: OneLake read and write requests consume Fabric Capacity Units. | Found: Requests to OneLake, such as reading or writing data, consume Fabric Capacity Units. | Fix: Replace the sentence with: 'OneLake read and write requests normally consume Fabric Capacity Units; when on-demand billing (preview) is enabled for a supported billing category, operations in that category are billed separately rather than drawing CUs from the provisioned capacity.' The qualification is documented at https://learn.microsoft.com/fabric/onelake/onelake-consumption#on-demand-billing. | Source: https://learn.microsoft.com/fabric/onelake/onelake-consumption
+- [supported, minor] Governance controls: OneLake tenant setting paragraph / role: A Fabric administrator can configure the OneLake tenant setting in Fabric. | Found: These roles provide access to the [admin experience in Govern](admin-overview#what-is-the-admin-experience-in-govern) and control over organization-wide Fabric settings, usage metrics, and admin features, except for licensing. | Fix: Add https://learn.microsoft.com/fabric/admin/roles to sources for the Fabric administrator statement; retain the cited OneLake tenant-settings page. | Source: https://learn.microsoft.com/fabric/admin/roles
+- [contradicted, minor] Governance guidance: After rollout; controls[0] / consistency: The first controls row covers the checklist's capacity-usage monitoring instruction. | Found: Review capacity usage in the Power Platform admin center against the licensed pool (first controls row). / Process mining capacity add-on allocated to an environment | Fix: Remove '(first controls row)' from the After rollout capacity-usage bullet. The table row allocates capacity rather than displaying process mining usage; the checklist's monitoring control has no matching row. Do not add a row as part of this correction.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The controls table covers the checklist's optional Fabric export decision. | Found: Agree whether makers should use the optional **Choose where to export** step or **Skip export** / The table lists capacity allocation and an OCPM on/off switch only. | Fix: Remove the At rollout bullet beginning 'Agree whether makers should use the optional'. It names a maker-side export choice with no corresponding controls-table row. Retain the supported optional-export description in What's changing; do not add a control row.
 -->

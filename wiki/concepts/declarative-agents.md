@@ -4,8 +4,8 @@ title: "Declarative agents: what Copilot runs for you, what it needs and where t
 slug: "declarative-agents"
 summary: "A declarative agent is a Microsoft 365 Copilot agent defined by instructions, knowledge and actions and run on Copilot's own orchestrator. Administrators use it to decide which agents exist, who can use them and which licence each needs."
 created: "2026-11-22"
-updated: "2026-11-22"
-version: 3
+updated: "2026-12-14"
+version: 4
 tags: ["declarative-agents","agents","m365-copilot","agent-governance","extensibility","licensing","m365-admin-center","agent-365"]
 covers: []
 sources:
@@ -57,7 +57,16 @@ sources:
   - title: "List Copilot packages"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list"
     kind: "learn"
-related: ["mcp","copilot-credits","spending-policies","agent-identity","app-management","knowledge-grounding","m365-copilot-employee-self-service-agent-in-m365-copilot","m365-copilot-use-agent-365-agents-within-m365-copilot-chat-and-declarative-agents"]
+  - title: "Declarative agent schema 1.8 for Microsoft 365 Copilot"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.8"
+    kind: "learn"
+  - title: "Billing rates and management"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management"
+    kind: "learn"
+  - title: "Share and manage agents built in Agent Builder"
+    url: "https://learn.microsoft.com/plugins/agent-builder-share-manage-agents"
+    kind: "learn"
+related: ["mcp","copilot-credits","spending-policies","agent-identity","app-management","knowledge-grounding","m365-copilot-use-agent-365-agents-within-m365-copilot-chat-and-declarative-agents"]
 controls:
   - governs: "Whether one agent is available to anyone in the organisation"
     scope: "agent"
@@ -80,7 +89,7 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors"
       docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
-    note: "Preview; applyOnce. For microsoft.agent.useraccess (resourceVersion 1), properties.valueObject.userAssignmentCategory sets everyone or noOne. Needs AI Administrator; the remediation page says TCM is global service only."
+    note: "Preview. Set the request body's mode to applyOnce; the baseline contains the microsoft.agent.useraccess resource, whose userAssignmentCategory sets everyone or noOne. Needs AI Administrator; TCM is global service only."
   - governs: "Which users or groups an agent is available to and deployed to"
     scope: "agent"
     ui:
@@ -104,7 +113,7 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list"
     note: "Read-only. By default the response contains only titles that contain an agent. Requires a Microsoft Agent 365 licence."
 confidence: "medium"
-dependents: 10
+dependents: 44
 changes:
   - date: "2026-11-22"
     note: "First concept page on declarative agents: what they are, which licence or billing each capability needs, and where administrators block, install and scope them."
@@ -120,18 +129,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 130 statements not yet confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 135 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Corrected four minor findings: the User access API note now says to set mode to applyOnce, the hosting table is followed by the custom engine hosting caveat, the SharePoint licence caveat from the knowledge-sources page is added, and three supporting sources are listed."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 129 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
-  version: 3
+  date: "2026-12-14"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 135
-  confirmed: 135
+  claims: 129
+  confirmed: 129
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "bde18750b0b9114754188e3e86775e35"
+  hash: "72ad56262f0ecb6267e77aa4e7c2eecb"
 ---
 
 ## What it is
@@ -148,6 +161,8 @@ Makers build one with Agent Builder (low-code, without external actions), with C
 | Hosting | Hosted in Microsoft 365 | Hosted in Microsoft 365 with Copilot Studio or externally with custom solutions such as Azure AI |
 | Proactive interactions | Not supported; rely on user-initiated interactions | Can trigger actions without user input |
 | Compliance | Inherits Microsoft 365 compliance, RAI and security standards | The maker must ensure their own |
+
+The same [comparison page](https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview)'s Custom engine agents section instead says they require additional hosting outside Microsoft 365, typically Azure.
 
 This page covers the declarative type only; custom engine agents are a separate approach.
 
@@ -166,6 +181,8 @@ Capabilities are what split the models:
 - Web search, scoped web search, custom actions, custom instructions, code interpreter, image generator and MCP Apps are marked available in Copilot Chat without usage-based billing, with usage limits.
 - SharePoint data, Copilot connectors, embedded file content and Dataverse knowledge need usage-based billing or a Copilot licence.
 - Email, People, Teams messages and Teams meetings knowledge need a Copilot licence.
+
+The [knowledge-sources page](https://learn.microsoft.com/plugins/knowledge-sources) separately says SharePoint and OneDrive retrieval requires an active Microsoft 365 Copilot licence and fails without one, despite its own metered-usage table.
 
 A user can use an agent only if they meet the requirements of every capability it uses. For SharePoint-grounded agents under pay-as-you-go, the billing policy must be connected to the SharePoint agents service. Agents built in Agent Builder do not consume the tenant's Dataverse storage entitlement. The Microsoft Graph Package Management API requires a Microsoft Agent 365 licence. Per-credit rates are on Microsoft's Copilot Studio billing rates page, not on this page.
 
@@ -188,7 +205,7 @@ A user can use an agent only if they meet the requirements of every capability i
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether one agent is available to anyone in the organisation</strong><br><small>Agent</small><br><small class="controls__note">Beta; the Package Management API requires a Microsoft Agent 365 licence. The UI action is documented for the selected agent; the API blocks the Copilot package identified by {id}.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block › Block agent <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users or groups can access agents and plugins</strong><br><small>Tenant</small><br><small class="controls__note">Preview; applyOnce. For microsoft.agent.useraccess (resourceVersion 1), properties.valueObject.userAssignmentCategory sets everyone or noOne. Needs AI Administrator; the remediation page says TCM is global service only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users or groups can access agents and plugins</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Set the request body's mode to applyOnce; the baseline contains the microsoft.agent.useraccess resource, whose userAssignmentCategory sets everyone or noOne. Needs AI Administrator; TCM is global service only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups an agent is available to and deployed to</strong><br><small>Agent</small><br><small class="controls__note">The request body sets allowedUsersAndGroups, acquireUsersAndGroups, availableTo and deployedTo. Beta; requires a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › Registry › Status › Available › agent › Install › Deploy agent to selected users <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Inventory of agents in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Read-only. By default the response contains only titles that contain an agent. Requires a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -213,11 +230,8 @@ Admin actions are recorded in the Purview audit log (for example BlockedAgent an
 - Preview TCM applyOnce documents automation for User access, Agent and plugin access and Sharing; the useraccess schema documents everyone and noOne, not specific users or groups.
 - Does Microsoft publish a Copilot Credits rate specific to declarative agents? This page defers to Microsoft's billing rates page.
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply User access configuration once. | Found: Create a new configurationMonitor ... applies a desired-state baseline once in applyOnce mode. ... mode ... Optional; defaults to monitorOnly. | Fix: Keep the call. Add to the row's note: 'Set the request body's mode to applyOnce; the baseline contains the microsoft.agent.useraccess resource.' Reference: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [supported, minor] What it is: comparison table, Hosting / behaviour: Custom engine agents are hosted in Microsoft 365 with Copilot Studio or externally with custom solutions such as Azure AI. | Found: Hosted in Microsoft 365 with Copilot Studio or externally with custom solutions such as Azure AI. ... Hosting: Require additional hosting outside of Microsoft 365, typically with cloud services such as Azure, at an additional cost. | Fix: Keep the table cell. Add immediately below the table: 'The same comparison page's Custom engine agents section instead says they require additional hosting outside Microsoft 365, typically Azure.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview
-- [supported, minor] Cost and licensing: SharePoint capability / licensing: SharePoint data requires usage-based billing or a Copilot licence. | Found: Custom knowledge: SharePoint data | ❌ | ✅ | ✅ | Fix: Keep the prerequisite-table statement. Add: 'The knowledge-sources page separately says SharePoint and OneDrive retrieval requires an active Microsoft 365 Copilot licence and fails without one, despite its own metered-usage table.' Cite https://learn.microsoft.com/plugins/knowledge-sources alongside https://learn.microsoft.com/plugins/prerequisites. | Source: https://learn.microsoft.com/plugins/prerequisites
-- [supported, minor] Cost and licensing; Governance controls: distribution boundary; sources / behaviour: The all-capabilities requirement, billing-rate reference and source-permission distinction rely on additional Microsoft pages missing from sources. | Found: Users can access a declarative agent only if they meet the requirements for all capabilities it uses. | Fix: Add these verified source URLs: https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.8 ; https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management ; https://learn.microsoft.com/plugins/agent-builder-share-manage-agents . | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.8
+- [supported, minor] Governance controls: source permissions / applicability: Access to connector content depends on connector-content permissions rather than agent distribution settings. | Found: You don't have the required permissions to access the content. | Fix: Add https://learn.microsoft.com/plugins/agent-builder-add-knowledge to sources for the connector-content permissions statement; its Copilot connectors section explains that scoped content can be unavailable when the user lacks the required permissions. | Source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
 -->

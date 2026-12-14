@@ -53,13 +53,13 @@ sources:
     url: "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity"
     kind: "learn"
 videos: []
-related: ["microsoft-power-platform-governance-and-administration-multi-grader-comparison","copilot-credits"]
+related: ["copilot-credits"]
 controls:
   - governs: "Estimated Copilot Credits shown for an evaluation run and each test case"
     scope: "agent"
     ui:
       surface: "Copilot Studio (maker)"
-      path: "agent > Evaluate > recent results > evaluation"
+      path: "agent > Evaluate > Evaluation name > evaluation > Results > Review the results > run > question > Details > estimated Copilot Credits"
       docs: "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-view"
     api:
       kind: "other"
@@ -81,13 +81,13 @@ controls:
     scope: "agent"
     ui:
       surface: "Power Platform admin center"
-      path: "Licensing > Copilot Studio > Manage Agents > agent > Set limit"
+      path: "Licensing > Copilot Studio > Manage Agents > agent > Set limit > Stop usage"
       docs: "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness"
     api: null
     note: "Limits are not applied instantly, so an agent can keep responding for some time after reaching one."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-19"
+updated: "2026-12-14"
 roadmapModified: "2026-09-15T23:00:36"
 changes:
   - date: "2026-11-17"
@@ -114,19 +114,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-14"
+    note: "Corrected after verification: the evaluation credits path now runs through Evaluation name, Results, a run and a question to the Details pane, and the agent limit path ends at Stop usage."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3484a9d832460970a997c10643ba7fce"
+  contradicted: 0
+  attempts: 0
+  hash: "4a6ae146f62dd1555f0910072740bb8a"
 ---
 
 ## What's changing
@@ -202,9 +206,9 @@ The Learn preview describes evaluations for agents created and saved with the Mi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Estimated Copilot Credits shown for an evaluation run and each test case</strong><br><small>Agent</small><br><small class="controls__note">Maker-side display, not a control. Preview page; not confirmed as the roadmap item. The preview Copilot Studio CLI reports evaluation credit usage; its page does not promise the portal's per-test-case breakdown.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>agent › Evaluate › recent results › evaluation <a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-view" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>msagent agent eval show --project &lt;project-path&gt; --agent-name &lt;agent-name&gt; --environment-id &lt;environment-id&gt; --run-id &lt;run-id&gt; --transcript</code> <a href="https://learn.microsoft.com/microsoft-365/copilot-managed-runtime/developer/agents/cli/evaluate?view=o365-worldwide" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Estimated Copilot Credits shown for an evaluation run and each test case</strong><br><small>Agent</small><br><small class="controls__note">Maker-side display, not a control. Preview page; not confirmed as the roadmap item. The preview Copilot Studio CLI reports evaluation credit usage; its page does not promise the portal's per-test-case breakdown.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>agent › Evaluate › Evaluation name › evaluation › Results › Review the results › run › question › Details › estimated Copilot Credits <a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-view" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>msagent agent eval show --project &lt;project-path&gt; --agent-name &lt;agent-name&gt; --environment-id &lt;environment-id&gt; --run-id &lt;run-id&gt; --transcript</code> <a href="https://learn.microsoft.com/microsoft-365/copilot-managed-runtime/developer/agents/cli/evaluate?view=o365-worldwide" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Credits allocated to an environment, and whether it draws from tenant capacity</strong><br><small>Environment</small><br><small class="controls__note">Needs Power Platform Administrator, Global Administrator or an equivalent role. A published environment-group rule makes the setting read-only; API updates are rejected with TenantPoolLockedByPolicy. Base URL https://api.powerplatform.com.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Licensing › Products › Copilot Studio › Manage Copilot Credits › environment › Capacity overages › Draw from the available capacity in my tenant <a href="https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PUT /licensing/allocationsV2?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Monthly Copilot Credit limit and Stop usage for one agent</strong><br><small>Agent</small><br><small class="controls__note">Limits are not applied instantly, so an agent can keep responding for some time after reaching one.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Licensing › Copilot Studio › Manage Agents › agent › Set limit <a href="https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Monthly Copilot Credit limit and Stop usage for one agent</strong><br><small>Agent</small><br><small class="controls__note">Limits are not applied instantly, so an agent can keep responding for some time after reaching one.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Licensing › Copilot Studio › Manage Agents › agent › Set limit › Stop usage <a href="https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -228,11 +232,8 @@ cost: Variable. The display is not described as a charge, but the evaluation act
 impact: Medium. Makers who run evaluations see the figures; owners of environments and capacity are affected through the credits those evaluations draw.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls table / admin-path: Copilot Studio (maker) > agent > Evaluate > recent results > evaluation is the route to run and individual test-case credits. | Found: Under Evaluation name, select an evaluation that has a prior test run to view its results. On the Results tab, the Review the results table lists individual runs. In the Review the results table, select a run to open its results. | Fix: Replace controls[0].ui.path and the rendered path with 'agent > Evaluate > Evaluation name > evaluation > Results > Review the results > run > question > Details > estimated Copilot Credits'. The cited page now selects an evaluation under Evaluation name, then a run, then a question; test-case credits are at the bottom of Details. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-view
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: PUT /licensing/allocationsV2?api-version=2024-10-01 writes an environment allocation and tenant-pool draw configuration. | Found: $apiVersion    = "2024-10-01" Invoke-RestMethod -Method Put ` -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Keep the call unchanged. Add to controls[1].note and the rendered note: 'The request body targets scope.environmentId; allocatedEntitlements uses entitlementId MCSMessages, allocation.quantity and enforcementRules with ruleType TenantPool and enabled false to disable tenant-capacity draw.' These properties are documented in the cited tutorial. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Licensing > Copilot Studio > Manage Agents > agent > Set limit reaches the monthly-limit and Stop usage settings. | Found: go to Licensing > Copilot Studio. Select Manage Agents. Select the agent, and then select Set limit. Enter the monthly Copilot Credit limit. Configure the notification threshold. Turn on Stop usage | Fix: Complete controls[2].ui.path and its rendered path as 'Licensing > Copilot Studio > Manage Agents > agent > Set limit > Stop usage'. The current path reaches the correct settings pane but stops before the row's stopping control. | Source: https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: PUT /licensing/allocationsV2?api-version=2024-10-01 sets environment credit allocations and tenant-capacity draw. | Found: Invoke-RestMethod -Method Put ` -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" ` -Headers $headers -ContentType "application/json" -Body $allocationBody | Fix: Keep the call unchanged. Append to controls[1].note and the rendered note: 'The request body identifies scope.environmentId and the MCSMessages entitlement in allocatedEntitlements; allocation.quantity sets the allocation, and enforcementRules with ruleType TenantPool and enabled sets tenant-capacity draw.' These properties are documented at https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
 -->

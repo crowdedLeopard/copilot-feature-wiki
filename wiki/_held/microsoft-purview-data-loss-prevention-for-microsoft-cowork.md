@@ -71,18 +71,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-14"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "179f216234f3f14228307a860560ab5b"
 ---
 
@@ -184,8 +186,10 @@ cost: Low. The only cost the sources show is admin time to review and tune polic
 impact: Medium. Security and compliance admins must review policies, and Cowork users whose prompts match a rule get no response or lose web search for that prompt.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: feature page Licensing section / licensing: The feature page's Licensing section only links to enterprise plans and security and compliance licensing guidance. | Found: Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location: | Fix: Replace the sentence beginning 'The Learn feature page's Licensing section only links' with: 'The Learn feature page requires a tenant E5 license to configure Content contains > Sensitivity labels, or Content contains > Sensitive information types with the Prevent Copilot from processing content > Performing Web Searches action, at the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.' Retain the service description's separate statement about prompt DLP availability. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] rationale: cost / licensing: The rationale describes the listed file and email protection plans collectively as E5-tier plans. | Found: Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance | Office 365 E5/A5 | Fix: In the cost rationale, replace 'included only in E5-tier plans' with 'included in the plans listed in Cost and licensing'. The documented list also includes suite and frontline entitlements. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] rationale: cost / licensing: The rationale describes the service description's eligible file and email protection plans collectively as E5-tier plans. | Found: Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance | Office 365 E5/A5 | Fix: In the cost rationale, replace 'included only in E5-tier plans' with 'included in the plans listed in Cost and licensing'. The documented list also includes suite and frontline entitlements. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

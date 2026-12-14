@@ -3,7 +3,7 @@
   "roadmapId": 577183,
   "title": "Power Platform governance: multi-grader comparison for agent evaluations",
   "status": "verified-with-gaps",
-  "date": "2026-12-07",
+  "date": "2026-12-14",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 52,
-    "confirmed": 50,
+    "claims": 48,
+    "confirmed": 46,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 1,
     "minor": 4
   },
-  "summary": "Pass with a descriptive gap: Microsoft has not documented that the new comparison displays agent responses, although the roadmap promises supporting evidence. The updated billing page supports the background credit statement; navigation, the scope of the user-profile statement and the action rating need small corrections.",
+  "summary": "The briefing passes with one unsupported descriptive detail: Microsoft has not confirmed that multi-grader comparison shows agent responses. The background evaluation controls are documented, but navigation, preview qualifications and the action rating need minor corrections.",
   "claims": [
     {
       "n": 1,
       "where": "front matter: status",
       "type": "record",
-      "claim": "The roadmap item is in development.",
+      "claim": "The roadmap status is in development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -48,6 +48,28 @@
     },
     {
       "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "General availability is targeted for October CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "Preview is targeted for September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -69,32 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "General availability is targeted for October CY2026 on the roadmap.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "Preview is targeted for September CY2026 on the roadmap.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"September CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
-      "where": "front matter: products; What's changing",
+      "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "The item is listed under Microsoft Copilot and Power Platform governance and administration.",
+      "claim": "The feature is listed under Power Platform governance and administration and Microsoft Copilot.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Microsoft Power Platform governance and administration\"]",
@@ -103,9 +103,9 @@
     },
     {
       "n": 8,
-      "where": "What's changing; Scope",
+      "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap description does not name the exact product surface, such as Copilot Studio.",
+      "claim": "Makers can compare results from multiple graders applied to the same evaluation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Multi-grader comparison enables makers to compare the results of multiple graders applied to the same evaluation.",
@@ -116,18 +116,18 @@
       "n": 9,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Makers can compare results of multiple graders applied to the same evaluation.",
+      "claim": "The comparison highlights agreement between graders.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Multi-grader comparison enables makers to compare the results of multiple graders applied to the same evaluation.",
+      "quote": "The experience highlights agreement, differences, and overall grading behavior.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "summary; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The planned experience highlights agreement between graders.",
+      "claim": "The comparison highlights differences between graders.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The experience highlights agreement, differences, and overall grading behavior.",
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "The planned experience highlights differences between graders.",
+      "claim": "The comparison highlights overall grading behaviour.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The experience highlights agreement, differences, and overall grading behavior.",
@@ -149,18 +149,7 @@
       "n": 12,
       "where": "What's changing",
       "type": "record",
-      "claim": "The planned experience highlights overall grading behaviour.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The experience highlights agreement, differences, and overall grading behavior.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap lists side-by-side grader comparison.",
+      "claim": "Graders can be compared side by side.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Compare graders side-by-side.",
@@ -168,32 +157,32 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
+      "n": 13,
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap lists score comparison.",
+      "claim": "Results provide score comparison in a comparative score view.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Compare scores.",
+      "quote": "Compare scores.\n\nComparative score view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Results include each grader's explanation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Review explanations from each grader.\n\nGrader explanations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists explanations from each grader in the results.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Review explanations from each grader. Grader explanations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap lists analysis of grading consistency.",
+      "claim": "The feature supports analysis of grading consistency.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Analyze grading consistency.",
@@ -201,21 +190,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Results include a comparative score view.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Comparative score view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
+      "n": 16,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Results include a pass or fail comparison.",
+      "claim": "Results include pass or fail comparison.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Pass / fail comparison.",
@@ -223,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "record",
       "claim": "Results include evidence supporting each evaluation.",
@@ -234,98 +212,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "Microsoft has not stated the default state of multi-grader comparison.",
+      "n": 18,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap does not identify an exact product surface such as Copilot Studio.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"multi-grader comparison\" permissions identity default admin switch API licensing credits; \"multi-grader\" evaluation permissions default licensing. Read roadmap, evaluation-results, preview evaluation-intro and Agents page; none states this comparison's default.",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Power Platform governance and administration: Multi-grader comparison\"; \"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Microsoft Power Platform governance and administration\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Licensing specific to multi-grader comparison is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Power Platform governance multi grader comparison licensing prerequisites pricing; \"multi-grader\" evaluation permissions default licensing. Opened billing-licensing, billing-credit-overview and preview evaluation-intro; no entitlement is tied to this unspecified surface.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].ui; Governance controls: table",
-      "type": "admin-path",
-      "claim": "Existing comparison is reached in Copilot Studio at agent > Evaluation > Recent test results > test run > Compare with > comparison run.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results#compare-test-results",
-      "quote": "In your agent's Evaluation page, under Recent test results, open the test run you want to use as the base for the comparison. Select the Compare with dropdown, and then select the time and date of the test run you want to compare with the currently open test results.",
-      "severity": "minor",
-      "fix": "Use 'Agents > agent > Evaluation > Recent test results > test run > Compare with > comparison run' in controls[0].ui.path and the table. Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/agents-page for selecting Agents and opening the agent. 'comparison run' is a valid placeholder for the selected run."
-    },
-    {
-      "n": 23,
-      "where": "controls[0].api; Governance controls: table and note",
-      "type": "command",
-      "claim": "POST https://api.powerplatform.com/copilotstudio/environments/{EnvironmentId}/bots/{BotId}/api/makerevaluation/testsets/{TestSetId}/run?api-version=2024-10-01 runs an existing test set.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-rest-api",
-      "quote": "Endpoint: POST https://api.powerplatform.com/copilotstudio/environments/{EnvironmentId}/bots/{BotId}/api/makerevaluation/testsets/{TestSetId}/run?api-version=2024-10-01",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].ui and api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft has not documented a tenant admin switch for multi-grader comparison on the UI or automation surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio multi-grader comparison admin enable disable Power Platform API pac admin Dataverse table; \"multi-grader comparison\". Read evaluation-results, evaluation-rest-api and data-policy page; search returned unrelated CLI and settings controls, not this switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft has not confirmed that the documented existing evaluation comparison and run API govern this planned multi-grader comparison.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"multi-grader comparison\" permissions sharing data policy harness; \"multi-grader\" \"comparison\" agent responses harness billing. Opened evaluation-results and evaluation-rest-api: standard-harness evaluations and same-test-set run comparison, not this named feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Risk assessment: Data exposure; Governance controls: table",
-      "type": "role",
-      "claim": "For existing evaluations, only the maker who initiated a run can see its agent responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results",
-      "quote": "Makers can see the run status and result metrics of any test run, but only the maker who initiated the test run can view the agent responses and result explanations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note; Governance controls: table",
-      "type": "command",
-      "claim": "The existing GET test-run-details operation returns evaluation results.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-rest-api",
-      "quote": "Endpoint: GET https://api.powerplatform.com/copilotstudio/environments/{EnvironmentId}/bots/{BotId}/api/makerevaluation/testruns/{TestRunId}?api-version=2024-10-01",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
+      "n": 19,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Learn advises investigating grader reliability when run-to-run score variance is high.",
+      "claim": "Learn recommends investigating grader reliability when run-to-run variance is high.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/evaluation-triage-readiness#handling-non-determinism-in-scores",
       "quote": "If runs vary by more than 10%, investigate grader reliability before you diagnose agent problems.",
@@ -333,62 +234,51 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 20,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Multi-grader comparison results show agent responses.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"multi-grader\" \"comparison\" agent responses harness billing; \"multi-grader comparison\" data access export explanations monitoring credit usage. Opened evaluation-results, evaluation-overview and preview evaluation-intro; these describe other experiences, not this planned comparison.",
+      "quote": "Searched: Copilot Studio multi grader comparison results agent responses evidence harness. Opened evaluation-results, evaluation-overview and agents-experience/analytics-agent-evaluation-intro; these document other evaluation experiences, not this planned comparison.",
       "severity": "major",
       "fix": "Replace 'Results show agent responses and evidence.' with 'The roadmap says results include evidence supporting each evaluation.'"
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure",
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Security & identity",
       "type": "absence",
-      "claim": "Permissions for multi-grader comparison are not yet documented.",
+      "claim": "Permissions and any new identity model for multi-grader comparison are not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"multi-grader comparison\" permissions identity default admin switch API licensing credits; \"multi-grader comparison\" permissions sharing data policy harness. Opened evaluation-results and evaluation-rest-api; neither identifies permissions for this named comparison.",
+      "quote": "Searched: \"multi-grader comparison\" default licensing permissions admin switch; \"multi-grader comparison\" \"Power Platform\" API switch permissions. Opened evaluation-results, evaluation-rest-api and preview evaluation-intro; no feature-specific permission or identity model found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Microsoft has not confirmed that existing Copilot Studio evaluation permissions apply to this feature.",
+      "n": 22,
+      "where": "Risk assessment: Data exposure; controls[0].note; Governance controls: table",
+      "type": "role",
+      "claim": "For existing evaluations, only the maker who initiated the test run can view agent responses.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"multi-grader comparison\" permissions sharing data policy harness; \"multi-grader\" evaluation permissions default licensing. Read evaluation-results sharing and maker-permissions passages; the roadmap does not place the feature in that documented experience.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results",
+      "quote": "Makers can see the run status and result metrics of any test run, but only the maker who initiated the test run can view the agent responses and result explanations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No new identity or permission model has been published for multi-grader comparison.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"multi-grader comparison\" permissions identity default admin switch API licensing credits; \"multi-grader\" evaluation permissions default licensing. Read roadmap, evaluation-results, evaluation-rest-api and preview evaluation-intro; no feature-specific identity model is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
+      "n": 23,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes comparison and does not describe new autonomous actions.",
+      "claim": "The roadmap describes a comparison experience and does not describe new autonomous actions.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Compare graders side-by-side. Compare scores. Review explanations from each grader. Analyze grading consistency.",
+      "quote": "The core capabilities include:\n\n- Compare graders side-by-side.\n- Compare scores.\n- Review explanations from each grader.\n- Analyze grading consistency.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 24,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Learn says up to 5% variance between runs is normal for language model graders.",
@@ -399,87 +289,153 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "availability",
-      "claim": "The documented Evaluate experience in the new Microsoft Copilot agent experience is preview.",
+      "n": 25,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The default state of multi-grader comparison is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"multi-grader comparison\" \"licensing\" \"default\"; Copilot Studio multi grader comparison default state licensing cost admin switch permissions Power Platform API Dataverse. Read the roadmap, evaluation-results, evaluation-overview and preview evaluation-intro; no default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Feature-specific licensing for multi-grader comparison has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"multi-grader comparison\" \"licensing\" \"default\". Opened requirements-licensing-subscriptions and billing-credit-overview; neither identifies this feature's product or harness.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The cited new Microsoft Copilot agent evaluation experience is preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro",
-      "quote": "Evaluate an agent (Microsoft Copilot) (preview). [This article is prerelease documentation and is subject to change.]",
+      "quote": "Evaluate an agent (Microsoft Copilot) (preview)\n\n[This article is prerelease documentation and is subject to change.]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "cost",
-      "claim": "The preview Evaluate experience surfaces estimated Copilot Credit usage.",
+      "claim": "Preview Evaluate displays estimated Copilot Credit usage, including individual test-case usage.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro#credit-usage",
-      "quote": "Evaluate surfaces estimated Copilot Credit usage throughout the testing process, so you can understand the cost of testing quality before you run larger test suites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "Those estimates include credit usage at the individual test-case level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro#credit-usage",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro#key-concepts",
       "quote": "You can see which experiences use credits, an estimated total for each evaluation run, a breakdown between generating and scoring responses, and credit usage at the individual test-case level.",
       "severity": null,
       "fix": null
     },
     {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Generating and creating agent evaluations consume credits for the Microsoft Copilot harness.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "For the Microsoft Copilot harness, creating an automated solution with natural language, previewing and testing an agent, and generating and creating agent evaluations all consume credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing; Governance controls: final paragraph",
+      "type": "absence",
+      "claim": "Microsoft has not identified which harness multi-grader comparison uses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio multi grader comparison results agent responses evidence harness. Opened evaluation-results, evaluation-rest-api, evaluation-overview, preview evaluation-intro and billing-credit-overview; their harness descriptions do not place this roadmap feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; Governance controls: final paragraph",
+      "type": "absence",
+      "claim": "Additional charges for multi-grader comparison are not confirmed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"multi-grader comparison\" \"licensing\" \"default\"; \"multi-grader comparison\" export explanations monitoring credits. Opened billing-credit-overview and preview evaluation-intro; they establish background evaluation billing, not additional comparison charges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Low reflects preparation and review effort, with no established feature-specific licence or meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio multi grader comparison default state licensing cost admin switch permissions Power Platform API Dataverse. Opened requirements-licensing-subscriptions, billing-credit-overview and preview evaluation-intro; no feature-specific entitlement or meter established.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "Existing run comparison is at Copilot Studio > agent > Evaluation > Recent test results > test run > Compare with > comparison run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results#compare-test-results",
+      "quote": "In your agent's Evaluation page, under Recent test results, open the test run you want to use as the base for the comparison.\nSelect the Compare with dropdown, and then select the time and date of the test run you want to compare with the currently open test results.",
+      "severity": "minor",
+      "fix": "Use 'Agents > agent > Evaluation > Recent test results > test run > Compare with > comparison run' in controls[0].ui.path and the table. Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/agents-page, which says to select Agents in the side pane and the agent's name to open it."
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; controls[0].note; Governance controls: table",
+      "type": "command",
+      "claim": "The printed Power Platform API POST operation runs an existing evaluation test set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-rest-api",
+      "quote": "POST https://api.powerplatform.com/copilotstudio/environments/{EnvironmentId}/bots/{BotId}/api/makerevaluation/testsets/{TestSetId}/run?api-version=2024-10-01",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Governance controls: table",
+      "type": "command",
+      "claim": "GET .../testruns/{TestRunId} retrieves existing evaluation results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-rest-api",
+      "quote": "GET https://api.powerplatform.com/copilotstudio/environments/{EnvironmentId}/bots/{BotId}/api/makerevaluation/testruns/{TestRunId}?api-version=2024-10-01\nPurpose: Retrieve the details of an evaluation by using the runId for your target evaluation run.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Governance controls: paragraph after table",
+      "type": "absence",
+      "claim": "The existing evaluation UI and API are not confirmed to govern multi-grader comparison.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Studio\" \"multi-grader\"; \"multi-grader comparison\" \"Power Platform\" API switch permissions. Opened evaluation-results and evaluation-rest-api; they document comparing test runs and running test sets, not this same-evaluation grader comparison.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].ui and controls[1].api; Governance controls: table and following paragraph",
+      "type": "absence",
+      "claim": "No tenant admin UI or API switch specifically for multi-grader comparison is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"multi-grader comparison\" default licensing permissions admin switch; \"multi-grader comparison\" \"Power Platform\" API switch permissions; \"multi-grader\" \"Dataverse\" \"comparison\". Opened evaluation-results, evaluation-rest-api and data policies; no comparison switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 38,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Generating agent evaluations consumes credits for the Microsoft Copilot harness.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "For the Microsoft Copilot harness, creating an automated solution with natural language, previewing and testing an agent, and generating and creating agent evaluations all consume credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Creating agent evaluations consumes credits for the Microsoft Copilot harness.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "For the Microsoft Copilot harness, creating an automated solution with natural language, previewing and testing an agent, and generating and creating agent evaluations all consume credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft has not stated which harness multi-grader comparison uses.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"multi-grader\" \"comparison\" agent responses harness billing; \"multi-grader comparison\" permissions sharing data policy harness. Read roadmap, billing-credit-overview, standard evaluation-results and preview evaluation-intro; none assigns this feature a harness.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing; Governance controls; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published whether multi-grader comparison adds charges or a feature-specific meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"multi-grader\" \"comparison\" agent responses harness billing; \"multi-grader comparison\" data access export explanations monitoring credit usage. Opened billing-credit-overview, billing-licensing and preview evaluation-intro; no additional comparison charge is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Governance controls",
+      "where": "Governance controls: paragraph after table",
       "type": "behaviour",
-      "claim": "Existing Copilot Studio evaluation is a maker feature.",
+      "claim": "Existing agent evaluation is a maker feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-rest-api",
       "quote": "Copilot Studio provides makers with tools to continuously evaluate agent performance by running automated tests against predefined test sets using the Power Platform REST API.",
@@ -487,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance controls",
+      "n": 39,
+      "where": "Governance controls: paragraph after table",
       "type": "behaviour",
-      "claim": "In the existing experience, Evaluate is a separate action selected at the end of creating or editing a test set.",
+      "claim": "In the existing experience, Evaluate is a separate action selected after creating or editing a test set.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results#run-a-test-with-a-test-set",
       "quote": "At the end of creating or editing a test set, select Evaluate.",
@@ -498,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 40,
       "where": "Governance controls: connector data policy paragraph",
       "type": "applicability",
-      "claim": "Turning off the Microsoft Copilot Studio connection prevents existing evaluation tests that use user authentication.",
+      "claim": "Blocking the Microsoft Copilot Studio connection prevents existing evaluations using user authentication.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results#run-a-test-with-a-test-set",
       "quote": "Agent evaluations that use user authentication require access through the Microsoft Copilot Studio connector. If your admin turns off this connection, you can't run tests by using the evaluation tool.",
@@ -509,21 +465,21 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 41,
       "where": "Governance controls: connector data policy paragraph",
       "type": "admin-path",
-      "claim": "The connector data policy is set at Power Platform admin center > Security > Data and privacy > Data policy.",
+      "claim": "The data policy is set in Power Platform admin center under Security > Data and privacy > Data policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "On the sidebar, select Security, and then select Data and privacy. The Data protection and privacy page opens. Select Data policy. The Data policies list appears.",
+      "quote": "On the sidebar, select Security, and then select Data and privacy. The Data protection and privacy page opens.\nSelect Data policy. The Data policies list appears.",
       "severity": "minor",
-      "fix": "Replace 'The data policy is set in the Power Platform admin center under Security > Data and privacy > Data policy' with 'Existing data policies are listed at Power Platform admin center > Security > Data and privacy > Data policy'. The printed route reaches the policy list rather than the connector setting."
+      "fix": "Replace 'The data policy is set in the Power Platform admin center under Security > Data and privacy > Data policy' with 'Existing data policies are listed at Power Platform admin center > Security > Data and privacy > Data policy'. The printed route reaches the policy list, not the connector setting."
     },
     {
-      "n": 46,
+      "n": 42,
       "where": "Governance controls: connector data policy paragraph",
       "type": "role",
-      "claim": "Existing evaluation access can be managed through agent sharing and the agent viewer role.",
+      "claim": "Agent sharing and the agent viewer role can manage access to existing evaluations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results#share-evaluations-using-the-agent-viewer-role",
       "quote": "If you're the agent owner and want to grant access only to the Evaluation page of your agent, share the agent and enable the agent viewer sharing role. Users with this role can manage evaluations for a specific agent without access to the agent itself.",
@@ -531,29 +487,29 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 43,
       "where": "Governance controls: connector data policy paragraph",
       "type": "absence",
-      "claim": "The existing authenticated-evaluation connector policy is not confirmed for the new comparison.",
+      "claim": "The authenticated-evaluation connector data policy is not confirmed for the new grader comparison.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"multi-grader comparison\" permissions sharing data policy harness. Read admin-data-loss-prevention and evaluation-results. The policy covers Copilot Studio agents and authenticated evaluations, but no source places this unspecified comparison in that class.",
+      "quote": "Searched: \"multi-grader comparison\" \"Power Platform\" API switch permissions. Opened admin-data-loss-prevention and evaluation-results; they cover agents and authenticated evaluation runs. The roadmap does not place comparison in a product or say it runs an authenticated evaluation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 44,
       "where": "Governance controls: connector data policy paragraph",
       "type": "absence",
-      "claim": "Agent sharing and the agent viewer role are not confirmed for the new comparison.",
+      "claim": "The existing agent viewer role is not confirmed for the new grader comparison.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"multi-grader comparison\" permissions sharing data policy harness; \"multi-grader\" evaluation permissions default licensing. Read evaluation-results sharing section; no source identifies this comparison as the standard agent Evaluation page.",
+      "quote": "Searched: \"multi-grader comparison\" default licensing permissions admin switch; \"multi-grader comparison\" \"Power Platform\" API switch permissions. Opened evaluation-results, including agent viewer sharing; no text assigns this roadmap comparison to that role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 45,
       "where": "Governance controls: final paragraph",
       "type": "behaviour",
       "claim": "Existing evaluations run with the currently signed-in user profile.",
@@ -561,35 +517,35 @@
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro#user-profile",
       "quote": "Evaluations and connections used by tools run with the currently signed-in user profile.",
       "severity": "minor",
-      "fix": "Replace the sentence with 'In the preview Microsoft Copilot agent experience, evaluations and connections used by tools run with the currently signed-in user profile.' This source describes that preview, whereas https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-rest-api documents standard-harness evaluation without authentication when mcsConnectionId is omitted."
+      "fix": "Replace the sentence with 'In the preview Microsoft Copilot agent experience, evaluations and connections used by tools run with the currently signed-in user profile.' The cited page describes that preview; the standard-harness API page separately says evaluations run without authentication when mcsConnectionId is omitted."
     },
     {
-      "n": 50,
+      "n": 46,
       "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "The linked evaluation-methods page lists the available graders for existing evaluations.",
+      "claim": "The linked evaluation methods page lists available graders for existing evaluations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-overview",
-      "quote": "When you create test sets, choose from different test methods to evaluate your agent's responses. Each test method has its own strengths and suits different types of evaluations.",
+      "quote": "Choose from different test methods to evaluate your agent's responses when you create test sets. Each method has its own strengths and suits different types of evaluations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "rationale: risk",
+      "n": 47,
+      "where": "Governance guidance: After rollout",
       "type": "absence",
-      "claim": "The feature's data-access details are not yet documented.",
+      "claim": "Feature-specific metering and monitoring for multi-grader comparison have not been documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"multi-grader comparison\" data access export explanations monitoring credit usage; \"multi-grader\" \"comparison\" agent responses harness billing. Read roadmap, evaluation-results, preview evaluation-intro and data-policy page; none specifies this comparison's data access.",
+      "quote": "Searched: \"multi-grader comparison\" export explanations monitoring credits. Opened billing-credit-overview and preview evaluation-intro; they describe general credit monitoring and estimates, without identifying this planned comparison or a comparison-specific meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 48,
       "where": "front matter: action; Governance guidance",
       "type": "consistency",
-      "claim": "The action rating none is consistent with the page's decisions about grader selection and piloting.",
+      "claim": "The action rating none is consistent with the page's grader-selection and pilot decisions.",
       "status": "contradicted",
       "source": "page",
       "quote": "action: \"none\"; Define which graders your team already trusts. Use comparison on a pilot test set before changing release criteria.",
@@ -598,14 +554,14 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-07T03:55:47.599Z",
+    "at": "2026-12-14T07:35:26.120Z",
     "summary": {
       "links": 14,
-      "unreachable": 0,
+      "unreachable": 10,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -616,18 +572,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-rest-api",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/evaluation-triage-readiness",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro",
@@ -646,38 +602,38 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results#compare-test-results",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/evaluation-triage-readiness#handling-non-determinism-in-scores",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro#key-concepts",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results#run-a-test-with-a-test-set",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results#share-evaluations-using-the-agent-viewer-role",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro#user-profile",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -686,7 +642,7 @@
         "side": "ui",
         "governs": "Running and comparing existing evaluation runs",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results#compare-test-results",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Evaluation",
           "Recent test results",
@@ -695,6 +651,10 @@
           "comparison run"
         ],
         "missing": [
+          "Evaluation",
+          "Recent test results",
+          "test run",
+          "Compare with",
           "comparison run"
         ]
       },
@@ -703,9 +663,9 @@
         "side": "api",
         "governs": "Running and comparing existing evaluation runs",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-rest-api",
-        "reachable": true,
+        "reachable": false,
         "token": "api.powerplatform.com/copilotstudio/environments/{EnvironmentId}/bots/{BotId}/api/makerevaluation/testsets/{TestSetId}/run",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -737,6 +697,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

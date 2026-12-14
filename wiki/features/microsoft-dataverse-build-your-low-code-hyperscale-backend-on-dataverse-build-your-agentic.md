@@ -58,9 +58,6 @@ sources:
   - title: "Use OAuth authentication with Microsoft Dataverse"
     url: "https://learn.microsoft.com/power-apps/developer/data-platform/authenticate-oauth"
     kind: "learn"
-  - title: "License requirements for tables"
-    url: "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-entity-licenses"
-    kind: "learn"
   - title: "Security roles and privileges for Dataverse"
     url: "https://learn.microsoft.com/power-platform/admin/security-roles-privileges"
     kind: "learn"
@@ -131,7 +128,7 @@ controls:
     note: "Microsoft Learn documents no setting specific to the SDK at the time of writing (November 2026). The general controls above are the nearest alternatives."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-20"
+updated: "2026-12-14"
 roadmapModified: "2026-10-16T19:10:05"
 changes:
   - date: "2026-11-17"
@@ -158,19 +155,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 95 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-14"
+    note: "Removed the unsupported sentence on which licences let users create custom tables, and its source link; the OAuth licensing statements are unchanged."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-14"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 94
-  unconfirmed: 1
+  claims: 97
+  confirmed: 97
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "8f05fd53e7ed1b2c7bcd42ba40ddb2fe"
+  attempts: 0
+  hash: "1bdff24929df1f6ffa827a6a95f51c5c"
 ---
 
 ## What's changing
@@ -213,7 +214,7 @@ Expect the first signs to come from developers and data scientists, not from a s
 
 ## Cost and licensing
 
-The SDK is published under open-source licensing (overview page). The getting-started page lists a Dataverse environment with read/write access, OAuth authentication, Python and network access to PyPI as prerequisites and names no Microsoft licence. The SDK pages name no SDK-specific Microsoft licence; existing Dataverse entitlements still apply. The Dataverse OAuth authentication page says that using an ordinary user's credentials for an app that does not run interactively needs a paid licence for that user account, and that an application user bound to a registered Microsoft Entra ID app does not consume a paid licence. The licence requirements for tables page says users can create custom tables with a Dynamics 365, Power Apps or Power Automate licence.
+The SDK is published under open-source licensing (overview page). The getting-started page lists a Dataverse environment with read/write access, OAuth authentication, Python and network access to PyPI as prerequisites and names no Microsoft licence. The SDK pages name no SDK-specific Microsoft licence; existing Dataverse entitlements still apply. The Dataverse OAuth authentication page says that using an ordinary user's credentials for an app that does not run interactively needs a paid licence for that user account, and that an application user bound to a registered Microsoft Entra ID app does not consume a paid licence.
 
 The Power Platform requests page says Dataverse create, read, update, delete, assign and share operations count toward request limits from any client or application, using any endpoint (SOAP or REST). The SDK calls the Dataverse Web API, so scripted traffic counts like other API traffic. The same page says application users, non-interactive users, administrative users and system users in a tenant share tenant-level limits. No SDK-specific meter or charge is documented at the time of writing (November 2026).
 
@@ -278,10 +279,8 @@ cost: Low. The SDK is open source and its Learn pages name no SDK-specific Micro
 impact: Low. Developers, data scientists and makers who choose to install the package notice it; most users and administrators see no change unless a script runs against their environment.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing / licensing: The licence requirements for tables page says users can create custom tables with a Dynamics 365, Power Apps or Power Automate licence. | Found: Searched: '"create custom tables" "Power Automate" "license"' and '"create custom tables" "Dynamics 365" "Power Apps"'; opened data-platform-entity-licenses (redirects to Dynamics-365 licensing guidance) and training/modules/create-manage-entities/4-licensing; no matching creation entitlement. | Fix: Remove the sentence 'The licence requirements for tables page says users can create custom tables with a Dynamics 365, Power Apps or Power Automate licence.' The cited URL now redirects to https://www.microsoft.com/licensing/guidance/Dynamics-365; the training page discusses table-use licensing, not this three-product creation entitlement. Retain the separately supported OAuth licensing statements.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Application-user creation and roles are reached through Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app. | Found: Select + New app user to open the Create a new app user pane. 7. Select + Add an app ... 9. Under Business Unit, select a business unit ... 11. Select the edit icon to select security roles for the new application user. | Fix: Extend controls[1].ui.path and the rendered route to 'Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app > security roles edit icon'. Keep the note about choosing the application and business unit. The remaining selector is documented at https://learn.microsoft.com/power-platform/admin/manage-application-users. | Source: https://learn.microsoft.com/power-platform/admin/manage-application-users
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Application-user creation is reached through Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app. | Found: Select + New app user to open the Create a new app user pane. ... Select + Add an app to choose the registered Microsoft Entra application ... Select the edit icon to select security roles for the new application user. | Fix: Extend controls[1].ui.path to 'Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app > app > Add > Business Unit > security roles edit icon'. This follows https://learn.microsoft.com/power-platform/admin/manage-application-users through role selection; email entry and final Save/Create remain procedural details. | Source: https://learn.microsoft.com/power-platform/admin/manage-application-users
 -->

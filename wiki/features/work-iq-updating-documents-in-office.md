@@ -70,7 +70,7 @@ controls:
     note: "Maker-side only. Whole workloads only, and it does not override organisational permissions or policies. Not confirmed as governing this feature."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-19"
+updated: "2026-12-14"
 roadmapModified: "2026-10-12T23:01:05"
 changes:
   - date: "2026-11-18"
@@ -97,19 +97,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-14"
+    note: "Correction: Scope now lists the Copilot Studio workloads selected by default (Business Apps is not), the Tools page Block action is qualified to supported tool types, and an unmatched permissions-review checklist item was removed."
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-14"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 58
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "61c6a5c6cd748461f90dfd11e64681fd"
+  contradicted: 0
+  attempts: 0
+  hash: "e427f0d82742069c177cf6abbff3bcb0"
 ---
 
 ## What's changing
@@ -156,12 +160,11 @@ Not yet published: whether document creation or editing is billed at a rate of i
 
 The roadmap lists the Worldwide (Standard Multi-Tenant) cloud, the Developer platform, and both General Availability and Preview release phases. Other clouds are not listed on the record; that is not a statement that the feature is unavailable there.
 
-The Work IQ MCP pages say requests are checked against the signed-in user's Microsoft 365 permissions, and the policy page says tenant-level policy is the control surface in the initial release. The preview requires Work IQ to be enabled in the organisation, and the linked [Work IQ enablement guide](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq) requires a Global Administrator for the one-time Work IQ setup. The documented preview covers Word documents, Excel workbooks and PowerPoint presentations. In Copilot Studio, Work IQ is added by default to every new agent that uses the Microsoft Copilot harness, with all available workloads selected.
+The Work IQ MCP pages say requests are checked against the signed-in user's Microsoft 365 permissions, and the policy page says tenant-level policy is the control surface in the initial release. The preview requires Work IQ to be enabled in the organisation, and the linked [Work IQ enablement guide](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq) requires a Global Administrator for the one-time Work IQ setup. The documented preview covers Word documents, Excel workbooks and PowerPoint presentations. In Copilot Studio, Work IQ is added by default to every new agent that uses the Microsoft Copilot harness, with Teams, OneDrive, SharePoint, People, Calendar and Outlook mail selected by default; the page specifically says Business Apps is not selected by default, despite its broader introductory wording.
 
 ## Governance guidance
 
 ### Before rollout
-- Review who can reach sensitive SharePoint and OneDrive content, because Work IQ requests run as the signed-in user and the user permission boundary does not by itself correct oversharing.
 - Check the Work IQ MCP tenant policy state in the Microsoft 365 admin center and record whether mutation operations are currently allowed (first row of the table).
 - Read the Office Document Tools preview page and watch Message center for changes to the preview scope.
 
@@ -189,7 +192,7 @@ Learn describes the Work IQ MCP policy as tenant-wide in the initial release: pe
 
 The workload Sources setting in Copilot Studio is limited to whole workloads: you cannot select individual sites or mailboxes, and selecting a workload does not override your organisation's permissions or policies. Microsoft Learn documents no API for it at the time of writing.
 
-The Tools page in the Microsoft 365 admin center also lists a Block action that prevents the selected tool from being used by agents or workflows.
+For supported tool types, the Tools page in the Microsoft 365 admin center lists a Block action that prevents the selected tool from being used by agents or workflows.
 
 ## Open questions
 
@@ -202,13 +205,4 @@ The Tools page in the Microsoft 365 admin center also lists a Block action that 
 risk: Medium. The roadmap says agents will edit documents, which is a write action; Learn says Work IQ MCP blocks mutation operations by default, and the documented preview uses Work IQ MCP do_action requests.
 cost: Variable. Learn says Work IQ usage is billed through usage-based billing and consumes Copilot Credits; no rate for document creation or editing is yet published.
 impact: Low. The roadmap lists the Developer platform, so builders of agents and the admins who govern Work IQ notice first; no user-facing rollout is stated.
--->
-
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: final sentence / default: All available Work IQ workloads are selected by default in Copilot Studio. | Found: The **Teams**, **OneDrive**, **SharePoint**, **People**, **Calendar**, and **Outlook mail** workloads are selected by default. **Business Apps** isn't selected by default. | Fix: Replace 'with all available workloads selected' with 'with Teams, OneDrive, SharePoint, People, Calendar and Outlook mail selected by default; the page specifically says Business Apps is not selected by default, despite its broader introductory wording'. Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq#work-iq-key-features. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: final paragraph / behaviour: The Microsoft 365 admin center Tools page offers a Block action preventing use of the selected tool by agents or workflows. | Found: The available actions depend on the tool type. For supported items, you can take the following actions: | Action | Description | | --- | --- | | Block | Prevents the selected tool from being used by agents or workflows. | | Fix: Narrow the sentence to 'For supported tool types, the Tools page in the Microsoft 365 admin center lists a Block action that prevents the selected tool from being used by agents or workflows.' This preserves the qualification at https://learn.microsoft.com/microsoft-agent-365/admin/agent-tools-overview#actions. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-tools-overview
-- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: Every control the governance checklist asks administrators to review has a corresponding controls-table row. | Found: Checklist: 'Review who can reach sensitive SharePoint and OneDrive content'. Controls table: tenant Work IQ MCP mutation policy; agent Work IQ workload Sources. Neither row covers SharePoint or OneDrive permissions. | Fix: Remove the Before rollout bullet beginning 'Review who can reach sensitive SharePoint and OneDrive content'. It asks for a permissions review without a corresponding controls-table row.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 569423,
   "title": "Microsoft Teams panels: hide the organiser name in Calendar View",
   "status": "verified-with-gaps",
-  "date": "2026-12-07",
+  "date": "2026-12-14",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,43 +14,43 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 47,
-    "confirmed": 46,
+    "claims": 51,
+    "confirmed": 50,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: Microsoft's notice confirms that organiser names remain visible unless an administrator hides them, and the published licences match. Minor corrections should complete the portal routes and flag that the permissions check has no controls-table row.",
+  "summary": "The briefing passes: the setting, default behaviour, licensing and rollout statements match Microsoft's sources. The portal routes need minor completion, and the permissions checklist instruction has no corresponding control row. The changed release notes retain the October feature entry and add newer maintenance updates without contradicting it.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Autonomy & actions",
+      "where": "summary; What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "Teams panels have a Show organizer name setting that lets administrators choose whether organiser names appear in Calendar View.",
+      "claim": "Teams panels gain a setting named Show organizer name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
-      "quote": "Admins can now decide whether the organizer’s name will appear in the calendar. They can toggle the “Show organizer name” setting On or Off",
+      "quote": "They can toggle the “Show organizer name” setting On or Off in the Pro Management portal or on their local device settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Data exposure; Governance guidance; rationale: risk",
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk and impact",
       "type": "behaviour",
-      "claim": "Turning Show organizer name off hides the organiser's name in Calendar View.",
+      "claim": "Turning the setting off hides the organiser's name in Calendar View on the panel.",
       "status": "supported",
       "source": "Message Center post MC1484010",
-      "quote": "When organizer names are hidden, the organizer name is not shown in Calendar View on the panel device.",
+      "quote": "Admins can toggle the Show organizer name setting ON or OFF in the Teams Rooms Pro Management portal or on the panel device. When organizer names are hidden, the organizer name is not shown in Calendar View on the panel device.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; Autonomy & actions; Governance guidance; Governance controls",
-      "type": "availability",
-      "claim": "Administrators can configure the setting in the Teams Rooms Pro Management portal.",
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Administrators can configure this setting in the Teams Rooms Pro Management portal.",
       "status": "supported",
       "source": "Message Center post MC1484010",
       "quote": "The setting can be configured from the Teams Rooms Pro Management portal or directly on a Teams panel device.",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing; Autonomy & actions; Governance guidance; Governance controls",
-      "type": "availability",
-      "claim": "Administrators can configure the setting on the panel device itself.",
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Administrators can also configure this setting directly on a panel device.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
       "quote": "They can toggle the “Show organizer name” setting On or Off in the Pro Management portal or on their local device settings.",
@@ -70,20 +70,9 @@
     },
     {
       "n": 5,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Teams panels are touchscreen devices mounted outside meeting spaces.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/devices/teams-panels",
-      "quote": "Microsoft Teams panels are the compact touchscreen devices that are mounted right outside of your meeting spaces, typically next to entrances.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; What's changing; Why it matters; Data exposure; rationale: risk and impact",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "default",
-      "claim": "Organiser names continue to be displayed in Calendar View by default, preserving existing behaviour when nobody acts.",
+      "claim": "Hiding organiser names is admin-opt-in: names continue to be displayed by default until an administrator changes the setting.",
       "status": "supported",
       "source": "Message Center post MC1484010",
       "quote": "By default, organizer names will continue to be displayed in Calendar View.",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "summary; What's changing",
+      "n": 6,
+      "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "Microsoft says no action is required to keep organiser names appearing.",
+      "claim": "Microsoft says no action is required to keep organiser names appearing in Calendar View.",
       "status": "supported",
       "source": "Message Center post MC1484010",
       "quote": "No action is required if you want organizer names to continue appearing in Calendar View on Teams panel devices.",
@@ -102,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft asks administrators who want to hide names to review their room privacy and display requirements.",
+      "claim": "Microsoft asks administrators who want names hidden to review room privacy and display requirements.",
       "status": "supported",
       "source": "Message Center post MC1484010",
       "quote": "If you want to hide organizer names:\n\n- Review your room privacy and display requirements.",
@@ -113,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing",
+      "n": 8,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Microsoft asks administrators who want to hide names to update the setting in the portal or on individual panels.",
+      "claim": "Microsoft asks administrators who want names hidden to update the setting in the portal or on individual panels.",
       "status": "supported",
       "source": "Message Center post MC1484010",
       "quote": "Update the Show organizer name setting in the Teams Rooms Pro Management portal or on individual Teams panel devices.",
@@ -124,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -135,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -146,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "front matter: releasePhase",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record; the briefing does not claim other clouds are unavailable.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -168,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "Android is a listed roadmap platform.",
@@ -179,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "Teams and Surface Devices is a listed roadmap platform.",
@@ -190,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap record supplies no preview date.",
@@ -201,10 +190,21 @@
       "fix": null
     },
     {
+      "n": 16,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-10-26T23:15:50.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-26T23:15:50\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 17,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1484010 gives the general availability rollout start as early October 2026.",
+      "claim": "MC1484010 gives the Worldwide general availability rollout beginning in early October 2026.",
       "status": "supported",
       "source": "Message Center post MC1484010",
       "quote": "General Availability (Worldwide): Beginning in early October 2026 and expected to complete by early October 2026",
@@ -215,7 +215,7 @@
       "n": 18,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1484010 gives expected general availability rollout completion as early October 2026.",
+      "claim": "MC1484010 gives expected rollout completion by early October 2026.",
       "status": "supported",
       "source": "Message Center post MC1484010",
       "quote": "General Availability (Worldwide): Beginning in early October 2026 and expected to complete by early October 2026",
@@ -224,12 +224,12 @@
     },
     {
       "n": 19,
-      "where": "What's changing; Scope",
+      "where": "What's changing; Cost and licensing; Scope",
       "type": "date",
-      "claim": "The Teams panels release notes list the setting under October 2026.",
+      "claim": "The Teams panels release notes list the organiser-name setting under October 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
-      "quote": "Teams panels\n## October 2026\n\n**Applies to:***Teams app version 1449/1.0.97.2026369007*\n\n- **Hide the organizer’s name in the calendar view**.",
+      "quote": "## October 2026\n\n**Applies to:***Teams app version 1449/1.0.97.2026369007*\n\n- **Hide the organizer’s name in the calendar view**.",
       "severity": null,
       "fix": null
     },
@@ -237,7 +237,7 @@
       "n": 20,
       "where": "Scope",
       "type": "availability",
-      "claim": "The release-note entry applies to Teams app version 1449/1.0.97.2026369007.",
+      "claim": "The October release-note entry applies to Teams app version 1449/1.0.97.2026369007.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
       "quote": "**Applies to:***Teams app version 1449/1.0.97.2026369007*",
@@ -246,9 +246,9 @@
     },
     {
       "n": 21,
-      "where": "front matter: licensing; Cost and licensing; Scope; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "The setting is available with Teams Rooms Pro licences.",
+      "claim": "The roadmap and release notes say the setting is available with Teams Rooms Pro licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
       "quote": "This feature is available with Teams Rooms Pro and Teams Shared Space licenses.",
@@ -257,9 +257,9 @@
     },
     {
       "n": 22,
-      "where": "front matter: licensing; Cost and licensing; Scope; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "The setting is available with Teams Shared Space licences.",
+      "claim": "The roadmap and release notes say the setting is available with Teams Shared Space licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
       "quote": "This feature is available with Teams Rooms Pro and Teams Shared Space licenses.",
@@ -270,7 +270,7 @@
       "n": 23,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "MC1484010 uses the licence names Teams Rooms Pro and Teams Shared Spaces.",
+      "claim": "MC1484010 uses the wording Teams Rooms Pro and Teams Shared Spaces licences.",
       "status": "supported",
       "source": "Message Center post MC1484010",
       "quote": "This feature is available with Teams Rooms Pro and Teams Shared Spaces licenses.",
@@ -281,7 +281,7 @@
       "n": 24,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is included within the named Teams device licences.",
+      "claim": "The setting is included in the named licences rather than requiring a separately named feature add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
       "quote": "This feature is available with Teams Rooms Pro and Teams Shared Space licenses.",
@@ -290,53 +290,53 @@
     },
     {
       "n": 25,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "Hiding organiser names is admin-opt-in: names stay visible until an administrator changes the setting.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter specific to this setting is stated in the Microsoft pages read.",
       "status": "supported",
-      "source": "Message Center post MC1484010",
-      "quote": "By default, organizer names will continue to be displayed in Calendar View.",
+      "source": null,
+      "quote": "Searched: Teams panels hide organizer name pricing separate charge meter. Opened devices/devices-release-notes, devices/teams-panels and rooms/pro-portal-settings; none names a meter for Show organizer name.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "The single-device portal settings route is Rooms/ Phones > device > Settings.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate price for this setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "Go to **Rooms/ Phones in the left navigation** and click the device you want to configure.\n2. Select the **Settings** tab in the device panel.\n3. Use the left navigation in the device panels to browse settings categories",
-      "severity": "minor",
-      "fix": "Keep the documented path and append to controls[0].note: 'This route stops at the Settings tab; browse the settings categories to find Show organizer name. Microsoft has not published which category contains it.' The cited page documents the route to settings, but not the final category."
+      "source": null,
+      "quote": "Searched: Teams panels hide organizer name pricing separate charge meter; Teams panels Show organizer name settings category home screen price license. Read the release notes and Teams panels licensing section; neither publishes a price for this setting.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].api; Governance controls; Open questions",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft documents no PowerShell, Graph or other API operation that sets Show organizer name on Teams panels.",
+      "claim": "The pages read state no separate charge for the setting; the briefing does not assert that the product itself is free.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams panels \"Show organizer name\" PowerShell Graph API settings jobs templates; site:learn.microsoft.com/powershell/module/teams \"panel\" \"organizer\"; Graph teamworkDevice configuration update. Read pro-portal-settings, release notes and teamworkDeviceConfiguration (only Get documented).",
+      "quote": "Searched: Teams panels hide organizer name pricing separate charge meter. Opened devices/devices-release-notes and devices/teams-panels; they name licence requirements but no separate charge for Show organizer name.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].note",
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The single-device settings route configures an individual device.",
+      "claim": "Teams panels are touchscreen devices mounted outside meeting spaces, where passers-by can see meeting details.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "To change settings on an individual device:\n\n1. Go to **Rooms/ Phones in the left navigation** and click the device you want to configure.",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/teams-panels",
+      "quote": "Microsoft Teams panels are the compact touchscreen devices that are mounted right outside of your meeting spaces, typically next to entrances.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[0].note; Security & identity; Governance guidance; Governance controls",
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance guidance; Governance controls",
       "type": "role",
-      "claim": "Configuring device settings through either portal route requires Rooms Management RBAC permissions.",
+      "claim": "Changing device settings in the Pro Management portal requires Rooms Management RBAC permissions, including for the general bulk control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "you can configure settings for Microsoft Teams devices (Teams Rooms on Windows, Teams Rooms on Android, Teams Panels and Teams Phones), provided you have the necessary role-based access control permissions for Rooms Management.",
@@ -345,53 +345,9 @@
     },
     {
       "n": 30,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented which portal Settings category contains Show organizer name.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams panels \"Show organizer name\" settings Meetings Calendar home screen. Read pro-portal-settings, devices-release-notes and device-settings-available; the latter says the full Teams Android Devices settings list documentation is coming soon.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[1].ui; Governance controls: second row",
-      "type": "admin-path",
-      "claim": "The route for bulk device setting jobs is Settings > Device Settings > Jobs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "go to **Settings** > **Device Settings**.\n2. Select the **Jobs** tab.\n3. Add **devices** or **groups of devices** where the setting changes are to be applied.\n4. Select **Settings** changes to be applied to devices.",
-      "severity": "minor",
-      "fix": "Extend controls[1].ui.path to 'Settings > Device Settings > Jobs > Settings'. Append to controls[1].note: 'On Jobs, add the target devices or groups of devices, then select the Settings changes to apply.' This completes the documented route without asserting feature-specific bulk support."
-    },
-    {
-      "n": 32,
-      "where": "controls[1].api",
-      "type": "absence",
-      "claim": "Microsoft documents no API or command equivalent for applying these panel device settings through bulk jobs.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Pro Management device settings jobs API PowerShell Microsoft Graph panels; \"Teams\" \"device settings jobs\" \"API\". Read pro-portal-settings bulk-job instructions and Graph teamworkDeviceConfiguration reference; no setting-write or bulk-job operation was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specifically confirmed that bulk jobs or templates can apply Show organizer name.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams panels \"Show organizer name\" PowerShell Graph API settings jobs templates. Read pro-portal-settings, devices-release-notes and device-settings-available; general jobs and templates are documented, but no feature-specific bulk support statement was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Data exposure",
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Teams panels usage page describes the scheduled-meeting Home screen tile as displaying the organiser's name.",
+      "claim": "The Learn article describes the Home screen's scheduled-meeting tile as displaying the organiser's name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/devices/use-teams-panels",
       "quote": "It displays meeting title in prominent text, meeting start and end times, and meeting organizer's name.",
@@ -399,21 +355,32 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Data exposure; Open questions",
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
       "claim": "Microsoft has not stated whether Show organizer name also affects the Home screen meeting tile.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams panels \"Show organizer name\" settings Meetings Calendar home screen. Read use-teams-panels and devices-release-notes; the usage page describes the tile, while the feature release note specifies calendar view without explaining the tile's treatment.",
+      "quote": "Searched: Show organizer name Teams panels Home screen tile settings Device settings. Read devices/use-teams-panels and devices/devices-release-notes; the former describes the tile, while the feature entry specifies calendar view without explaining the tile.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Change & support",
+      "n": 32,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Portal setting changes are applied as jobs.",
+      "claim": "A device setting changed from the portal is applied through a job rather than immediately in real time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Since setting changes from the Teams Rooms Pro management portal to the Teams device aren't in real-time, there will be a delay.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Apply Now queues a job to apply the setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "**Apply Now** - Queues a job to apply the setting and restarts the device as soon as possible to apply the setting changes.",
@@ -421,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Change & support; Governance guidance: At rollout",
+      "n": 34,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Apply Now restarts the device as soon as possible to apply the setting changes.",
+      "claim": "Apply Now restarts the device as soon as possible.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "**Apply Now** - Queues a job to apply the setting and restarts the device as soon as possible to apply the setting changes.",
@@ -432,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Change & support; Governance guidance: At rollout",
+      "n": 35,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Schedule Later applies the change during the nightly maintenance window.",
+      "claim": "Schedule Later applies the settings change during the nightly maintenance window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "**Schedule Later** - Schedules the settings change to be applied during the nightly maintenance window to avoid disrupting scheduled meetings during business hours.",
@@ -443,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Change & support",
+      "n": 36,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A device settings job can fail with DEVICE IN MEETING.",
+      "claim": "A settings job can fail with DEVICE IN MEETING.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "| Failed | DEVICE IN MEETING | Device is currently in a meeting. | Try again later. |",
@@ -454,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Change & support",
+      "n": 37,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "A device settings job can fail when the device is disconnected.",
+      "claim": "A settings job can fail if the device is disconnected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "| Failed | DEVICE DISCONNECTED | Device was disconnected when we attempted to execute the settings change, so no changes occurred. | Reapply the settings change. |",
@@ -465,9 +432,9 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Change & support; Governance guidance: Before rollout",
-      "type": "availability",
+      "n": 38,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "applicability",
       "claim": "Portal settings management is available only for signed-in devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
@@ -476,8 +443,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Change & support",
+      "n": 39,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Settings changed directly on a device synchronise back to the portal.",
       "status": "supported",
@@ -487,43 +454,120 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 40,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The first portal control configures an individual device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "To change settings on an individual device:\n\n1. Go to **Rooms/ Phones in the left navigation** and click the device you want to configure.\n2. Select the **Settings** tab in the device panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The single-device portal settings route is Rooms/ Phones > device > Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Go to **Rooms/ Phones in the left navigation** and click the device you want to configure.\n2. Select the **Settings** tab in the device panel.\n3. Use the left navigation in the device panels to browse settings categories",
+      "severity": "minor",
+      "fix": "Keep the documented path and append to controls[0].note: 'This route stops at the Settings tab; browse the settings categories to find Show organizer name. Microsoft has not published which category contains it.' The cited page documents the route to settings, not the final category."
+    },
+    {
+      "n": 42,
+      "where": "controls[0].api; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published a setting-specific price, separate charge or meter.",
+      "claim": "No PowerShell, Microsoft Graph or other API to set Show organizer name is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Show organizer name\" Teams panels price license meter. Read devices-release-notes, teams-panels, pro-portal-settings and the Teams Shared Space licensing search excerpt; the feature's named licence requirements are published, but no setting-specific price, charge or meter was found.",
+      "quote": "Searched: Teams panels Show organizer name PowerShell Graph API settings bulk templates; site:learn.microsoft.com/powershell/module/teams panel organizer. Searched the Teams cmdlet index and read Graph teamworkDevice and teamworkDeviceConfiguration; no setting-write operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The portal category containing Show organizer name is not documented in the pages found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams panels Show organizer name settings category home screen price license; hide organizer names calendar view Teams Panels setting Meetings bulk templates. Read pro-portal-settings and device-settings-available; the latter says the full Android settings list is coming soon.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Governance controls; Open questions",
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "The portal route for bulk device setting jobs is Settings > Device Settings > Jobs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "go to **Settings** > **Device Settings**.\n2. Select the **Jobs** tab.\n3. Add **devices** or **groups of devices** where the setting changes are to be applied.\n4. Select **Settings** changes to be applied to devices.",
+      "severity": "minor",
+      "fix": "Extend controls[1].ui.path to 'Settings > Device Settings > Jobs > Settings'. Append to controls[1].note: 'On Jobs, add the target devices or groups of devices, then select the Settings changes to apply.' This completes the route given at https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings without asserting feature-specific bulk support."
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; Governance controls: second row",
       "type": "absence",
-      "claim": "Microsoft Learn has not documented the on-device route through to Show organizer name.",
+      "claim": "No automation operation for applying these portal device settings through bulk jobs is documented in the references found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams panels \"Show organizer name\" settings Meetings Calendar home screen. Read use-teams-panels and devices-release-notes; generic routes to device and Teams admin settings exist, but neither supplies the final route to Show organizer name.",
+      "quote": "Searched: Teams panels Pro Management device settings jobs API PowerShell automation. Read pro-portal-settings, Graph teamworkDevice and teamworkDeviceConfiguration; searched the Teams cmdlet index for panel and device settings/job names. No bulk settings-write operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist's instruction to check who holds Rooms Management permissions has no corresponding permissions control row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: 'Confirm who holds Rooms Management permissions'. Table rows: 'Whether a panel shows the organiser name in Calendar View' and 'Applying device settings to many panels at once'. Neither row governs permission assignments.",
-      "severity": "minor",
-      "fix": "Remove the Before rollout bullet beginning 'Confirm who holds Rooms Management permissions'. Retain the verified permissions prerequisite in Security & identity and Governance controls; do not add a control row."
+      "n": 46,
+      "where": "controls[1].governs; Governance controls: second row",
+      "type": "applicability",
+      "claim": "The portal has a general device-settings job control that applies settings to multiple Teams devices, including the documented Teams panels device class.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "You can change settings on a single device, or for many devices at once using **Device setting jobs**. You can also maintain a reusable library of configurations with **settings templates**.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 46,
+      "n": 47,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specifically confirmed that Show organizer name can be applied through a bulk device settings job.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: hide organizer names calendar view Teams Panels setting Meetings bulk templates. Read pro-portal-settings, device-settings-available and devices-release-notes; none identifies Show organizer name as a bulk-supported setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specifically confirmed that Show organizer name can be applied through settings templates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: hide organizer names calendar view Teams Panels setting Meetings bulk templates. Read the Setting Templates section of pro-portal-settings, device-settings-available and devices-release-notes; no feature-specific template support statement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Learn pages found do not give the on-device route through to Show organizer name.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Show organizer name Teams panels Home screen tile settings Device settings. Read use-teams-panels and devices-release-notes: generic device/admin settings routes are given, but neither gives the final route to Show organizer name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Scope",
       "type": "record",
-      "claim": "MC1484010 says the available information does not indicate support for managing the setting through Microsoft Entra ID group membership.",
+      "claim": "MC1484010 says the available information does not indicate support for managing this control through Entra ID group membership.",
       "status": "supported",
       "source": "Message Center post MC1484010",
       "quote": "The available information does not indicate support for management through Entra ID group membership.",
@@ -531,24 +575,24 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[1].governs",
-      "type": "behaviour",
-      "claim": "Device setting jobs provide a general means of applying settings to multiple Teams devices, including panels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "you can configure settings for Microsoft Teams devices (Teams Rooms on Windows, Teams Rooms on Android, Teams Panels and Teams Phones) ... You can change settings on a single device, or for many devices at once using **Device setting jobs**.",
-      "severity": null,
-      "fix": null
+      "n": 51,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist instruction to take stock of Rooms Management permissions has no corresponding permissions control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Confirm who holds Rooms Management permissions'. Table controls: 'Whether a panel shows the organiser name in Calendar View' and 'Applying device settings to many panels at once'; neither governs permission assignments.",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet beginning 'Confirm who holds Rooms Management permissions'. Keep the verified permissions prerequisite in Security & identity and Governance controls; do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-12-07T14:13:41.883Z",
+    "at": "2026-12-14T07:35:25.997Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -566,23 +610,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/devices/teams-panels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/devices/use-teams-panels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -591,26 +635,34 @@
         "side": "ui",
         "governs": "Whether a panel shows the organiser name in Calendar View",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Rooms/ Phones",
           "device",
           "Settings"
         ],
-        "missing": []
+        "missing": [
+          "Rooms/ Phones",
+          "device",
+          "Settings"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Applying device settings to many panels at once",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Device Settings",
           "Jobs"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Device Settings",
+          "Jobs"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -630,6 +682,12 @@
     },
     {
       "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

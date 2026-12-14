@@ -131,17 +131,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 117 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
+  - date: "2026-12-14"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 115 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-14"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 111
-  confirmed: 111
+  claims: 115
+  confirmed: 114
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a5112e830b3dbea957915d3b65b1c837"
 ---
 
@@ -223,9 +225,11 @@ Two more surfaces have no row above. To see an environment's data policies, edit
 - Will per-environment exceptions to published group rules be supported? Microsoft says they are not currently supported.
 - Does the February 2027 block extend beyond opening apps to flows and agents? The licensing page describes apps.
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: active-usage condition / licensing: All active usage requires one of the listed standalone licences or meters, without the qualification that underlying app and flow licensing requirements still apply. | Found: Running premium apps and flows still requires the appropriate premium user license and usage rights. For example, a Power Automate Premium license doesn't grant rights to run a premium Power Apps app. | Fix: After the sentence 'When you activate managed environments, all active usage requires one of these standalone licences or meters.', add: 'Meeting the Managed Environments licensing requirement does not change the licensing requirements for the apps and flows users run. Premium apps and flows still require the appropriate premium user licence and usage rights; for example, Power Automate Premium does not grant rights to run a premium Power Apps app.' The source explicitly distinguishes governance entitlement from workload rights, so the qualifying-licence list alone is not sufficient coverage guidance. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: The embedded-credentials path goes through Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > target > Set up > Save. | Found: Select Set up. Select the following options to allow or block sharing agents with embedded maker credentials: - Don't let makers share agents with their own credentials embedded (recommended) - Let makers share agents with their own credentials embedded Select Save. | Fix: Complete the path as 'Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > environment or environment group > Set up > Don't let makers share agents with their own credentials embedded (recommended) or Let makers share agents with their own credentials embedded'. The existing path reaches the correct setting pane; both alternative tabs and target selections are documented. | Source: https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials
-- [supported, minor] controls[4].ui / admin-path: Maker guidelines is reached at Power Platform admin center > Copilot > Settings > Maker guidelines > Environments > environment > Edit setting. | Found: Select Copilot > Settings, and then select Maker guidelines. Select the Environments tab, select the environment, and then select Edit setting. Under Where to show the message, select Maker selects Review. | Fix: Complete the path as 'Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review'. The existing path stops on the correct setting pane. | Source: https://learn.microsoft.com/power-platform/admin/maker-guidelines
+- [supported, minor] controls[3].ui / admin-path: Embedded-credential sharing is configured through Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > target > Set up > Save. | Found: Select Set up. 6. Select the following options to allow or block sharing agents with embedded maker credentials: | Fix: Complete the path as 'Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > environment or environment group > Set up > Don't let makers share agents with their own credentials embedded (recommended) or Let makers share agents with their own credentials embedded'. Also acknowledge that https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials documents an environment route through 'Manage > Environments > environment > Settings > Features > Sharing agents with embedded maker credentials', with options 'All sharing allowed' and 'Safe sharing enforced', rather than silently treating the two pages' labels as identical. | Source: https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials
+- [supported, minor] controls[4].ui / admin-path: Maker guidelines is reached through Copilot > Settings > Maker guidelines > Environments > environment > Edit setting. | Found: Select Copilot > Settings, and then select Maker guidelines. Select the Environments tab, select the environment, and then select Edit setting. | Fix: Complete the path as 'Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review'. The current path reaches the correct setting pane but stops before its documented display option. | Source: https://learn.microsoft.com/power-platform/admin/maker-guidelines
 -->
