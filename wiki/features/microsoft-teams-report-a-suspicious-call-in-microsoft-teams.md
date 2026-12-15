@@ -85,10 +85,12 @@ changes:
     note: "Corrected: the -ReportCall cmdlet is no longer shown as a way to turn off call reporting, as its reference says it has no effect yet; clarified mailbox defaults and manual submission; removed unsupported checklist steps."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -193,9 +195,9 @@ cost: Low. Microsoft Learn ties call reporting to Microsoft Defender for Office 
 impact: Medium. Teams users see a Report call option in call history, but the work lands on security operations, who receive reports and default alerts to triage.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Cost and licensing; sources; Open questions: Preview label / behaviour: The Teams Learn page carries the title End user reporting for Teams Calling (Preview). | Found: End user reporting for Teams Calling (Preview) | Fix: Learn search still returns the quoted Preview title, but the opened page is now titled 'Report suspicious Teams Calls - Microsoft Teams' and has no Preview label. Use 'Report suspicious Teams Calls - Microsoft Teams' in the source and licensing paragraph; remove the sentence claiming the page is still titled '(Preview)' and the Preview-label open question. Keep the separately supported roadmap/cmdlet-reference release-status discrepancy. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to review reported calls on Defender Submissions has a corresponding controls row. | Found: After rollout: Review reported calls on the Defender User reported tab of the Submissions page. Controls rows: calling-policy reporting, monitoring reported calls, reporting destinations. | Fix: The After rollout step 'Review reported calls on the Defender User reported tab of the Submissions page' has no corresponding report-review row. Remove that checklist bullet; retain the supported description of the report in Why it matters.
+- [supported, minor] sources; What's changing; Cost and licensing: Licence; Open questions / behaviour: The Teams article is still titled End user reporting for Teams Calling (Preview). | Found: End user reporting for Teams Calling (Preview) | Fix: Learn search and Learn fetch still return the quoted Preview title, but the directly opened page is titled 'Report suspicious Teams Calls - Microsoft Teams' and has no Preview label. Use that current title in sources and Cost and licensing; remove the sentence claiming the page is still titled '(Preview)' and the Preview-label open question. Keep the separately supported roadmap/cmdlet-reference release-status discrepancy. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [contradicted, minor] Governance guidance: After rollout / consistency: Every control the governance checklist tells readers to check has a corresponding controls-table row. | Found: After rollout: Review reported calls on the Defender User reported tab of the Submissions page. Controls rows: calling-policy reporting, monitoring reported calls, reporting destinations. | Fix: Remove the After rollout bullet 'Review reported calls on the Defender User reported tab of the Submissions page.' It has no corresponding report-review row; retain the supported description of the report in Why it matters.
 -->

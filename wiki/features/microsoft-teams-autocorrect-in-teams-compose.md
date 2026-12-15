@@ -67,15 +67,17 @@ changes:
     note: "Corrected statements about how users turn autocorrect off and about admin controls to what Microsoft documents, revised the risk rationale, and added the Set-CsTeamsMessagingConfiguration reference."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 35
+  claims: 39
+  confirmed: 38
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -166,8 +168,8 @@ cost: Low. It comes with the Teams desktop and Mac clients and Microsoft publish
 impact: High. It changes default typing behaviour for every Teams user on desktop and Mac, who will notice words being changed as they type.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; rationale: impact / behaviour: Every desktop and Mac user encounters the change the next time they type and will notice words being changed. | Found: Searched: Teams autocorrect compose languages undo corrections disable default prerequisites; opened teams-admin and governmentchannel on Learn. The record and notes say commonly misspelled words are corrected, not that every user's next message changes. | Fix: Replace the first sentence of Why it matters with 'This changes typing behaviour in Teams compose on desktop and Mac.' Replace the impact rationale with 'High. It changes default typing behaviour in Teams compose on desktop and Mac.'
+- [unsupported, major] Why it matters; rationale: impact / behaviour: Every desktop and Mac user encounters the change the next time they type a message and will notice words being changed. | Found: Searched: Teams autocorrect compose disable administrator policy PowerShell default languages undo license prerequisites. Read the roadmap, teams-admin and governmentchannel; they describe common misspellings, not a correction in every user's next message. | Fix: Replace the first sentence of Why it matters with 'This changes typing behaviour in Teams compose on desktop and Mac.' Replace the impact rationale with 'High. It changes default typing behaviour in Teams compose on desktop and Mac.'
 -->

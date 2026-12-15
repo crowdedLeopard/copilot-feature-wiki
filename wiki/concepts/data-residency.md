@@ -144,14 +144,16 @@ changes:
     note: "Corrected the Claude settings: eligible EU Data Boundary tenants can now keep Claude Opus 5.5 and Sonnet 5.5 processing in the EU, the apps-only option was retired on December 9, 2026, and the Anthropic admin path now ends at Choose which users can access Anthropic models."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 103
+  claims: 104
+  confirmed: 104
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -244,8 +246,8 @@ Several processing settings are on for some tenants without an administrator cho
 - Will the flex routing and AI subprocessor settings get a Microsoft Graph or PowerShell equivalent?
 - Will the UK default or the in-country processing exclusion for Claude models change?
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: storage commitments table, Product Terms / applicability: Product Terms residency commitments cover Copilot and Copilot Chat for tenants whose sign-up country is on Microsoft's list. | Found: Tenant has a sign-up country/region included in Australia, Brazil, Canada, the European Union, France, Germany, India, Japan, Norway, Qatar, South Africa, South Korea, Sweden, Switzerland, the United Kingdom, the United Arab Emirates, or the United States. | Fix: Keep the service page's sign-up-country description, but append: 'For select commercial tenants, the Store Microsoft 365 customer data in-country setting controls whether the in-country Product Terms commitment is active.' The cited comparison page gives this qualification; https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-data-location-card explains that it applies to eligible commercial tenants in France, Germany, Norway, Sweden and Switzerland. | Source: https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings
+- [supported, minor] What it is, storage commitments table, Product Terms / applicability: Product Terms residency commitments cover Copilot and Copilot Chat for tenants whose sign-up country is on Microsoft's list. | Found: Data Residency Commitments Available for Microsoft 365 Copilot and Microsoft 365 Copilot Chat ... Product Terms ... Tenant has a sign-up country/region included in Australia, Brazil, Canada, the European Union | Fix: Append to the Product Terms coverage description: 'For select commercial tenants, the Store Microsoft 365 customer data in-country setting controls whether the in-country Product Terms commitment is active.' This qualification is stated at https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-compare-offerings; the cited Data Location Card page limits the setting to eligible commercial tenants in France, Germany, Norway, Sweden and Switzerland. | Source: https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-service-copilot-offerings
 -->

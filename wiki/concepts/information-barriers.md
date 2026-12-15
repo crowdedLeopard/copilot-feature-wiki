@@ -151,14 +151,16 @@ changes:
     note: "Corrected: search and Copilot visibility now says access is denied on opening content only where a user does not comply with the site's IB policy; segment rename note reflects both Learn pages; policy wizard path includes the assigned-segment step."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 128 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 141 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-12-14"
+  status: "verified-with-gaps"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 128
-  confirmed: 128
+  claims: 141
+  confirmed: 141
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -254,3 +256,9 @@ The controls run in sequence: segments, then policies (kept inactive until ready
 - Is scoped directory search in Teams still required in SingleSegment and MultiSegment modes? The Get started page requires it before the first policy, while the Teams page says IB V1 is respected in people search without the setting.
 - When and how will Legacy-mode tenants move to the current version, and what happens to the ABPs IB created? Watch the IB roadmap entries and Message center.
 - Will the organisation mode and people picker restriction get a setting in the Microsoft Purview portal, or stay PowerShell only?
+
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls: roles / role: SharePoint Administrators or Global Administrators can manage segments on SharePoint sites. | Found: SharePoint Administrators or Global Administrators can view and manage segments on a SharePoint site. You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet. | Fix: Keep the role statement supported by the SharePoint IB guide, but append: 'The Set-SPOSite reference additionally says that running the cmdlet requires being a site collection administrator.' Cite and add to sources https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps, whose Description states that additional requirement. | Source: https://learn.microsoft.com/purview/information-barriers-sharepoint
+-->

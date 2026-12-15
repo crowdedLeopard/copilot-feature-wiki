@@ -143,14 +143,16 @@ changes:
     note: "Completed four admin paths in the controls table with the screen and final step Microsoft names, and named the request-body properties the advanced connector policy call sets."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 101 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-12-14"
+  status: "verified-with-gaps"
+  date: "2026-12-15"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 101
+  claims: 113
+  confirmed: 113
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -239,3 +241,10 @@ To see what exists, `Get-AdminPowerAppConnection` returns connections from all e
 - When will advanced connector policies support custom and HTTP connectors? Microsoft says only that support is planned.
 - When will individual triggers be configurable in the Power Platform admin center? Microsoft says support is planned; today it is PowerShell only.
 - Which maker portals already enforce advanced connector policies at design time, and when does ACP reach general availability for each?
+
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].note; Open questions: individual triggers / applicability: Individual triggers in classic connector action control can currently be configured only through PowerShell. | Found: Support for allowing and blocking individual triggers is currently available only via PowerShell. Support is planned for the Power Platform admin center in the future. | Fix: Qualify the trigger statement with: 'The connector action control article says individual triggers are PowerShell-only. However, the Power Automate DLP enforcement change list says triggers and internal actions are listed in the Power Platform admin center, with full enforcement dated February 10, 2025.' Cite https://learn.microsoft.com/power-automate/prevent-data-loss#dlp-enforcement-change-list alongside the existing source; do not infer a configuration path from the change list. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] Risks and limits: HTTP classification; What to check: HTTP / behaviour: The HTTP connector's data-policy grouping can affect child flows running in that environment or tenant. | Found: The grouping that admins choose for HTTP connectors in a data policy might affect the ability to run child flows in that environment or tenant. | Fix: Keep the warning but add: 'Microsoft documentation differs here: the connector classification article warns that HTTP grouping can affect child flows, while the Power Automate DLP change list describes a change to stop blocking child flows merely because HTTP is blocked, alongside full child-flow enforcement listed for March 2023.' Cite https://learn.microsoft.com/power-automate/prevent-data-loss#dlp-enforcement-change-list. | Source: https://learn.microsoft.com/power-platform/admin/dlp-connector-classification
+-->

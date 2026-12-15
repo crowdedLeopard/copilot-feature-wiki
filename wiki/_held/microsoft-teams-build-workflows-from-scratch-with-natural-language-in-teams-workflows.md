@@ -116,18 +116,20 @@ changes:
     note: "Corrected connection statements to 'configured connections', removed unsupported claims about saving and runtime behaviour, reworded the spending-control absence, and added the data policy wizard pages to the admin path."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "c3076d568331e3d69df880b9ff7a650a"
 ---
 
@@ -219,4 +221,10 @@ Microsoft Learn documents no setting, in the Teams admin center or in PowerShell
 risk: Medium. AI will draft steps that run under configured connections in the default environment; the data policy on that environment and the Workflows app controls cover the result, but how the AI drafting is processed and governed is not yet documented.
 cost: Low. Microsoft Learn states there are no additional licensing requirements when you use Power Automate with Teams; whether the AI drafting carries any licence or meter of its own is not yet published.
 impact: Medium. Noticed by people who build their own workflows in the Teams Workflows app, and by the admins and help desk who support the flows they create.
+-->
+
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].ui; Governance controls table; Governance guidance / admin-path: The Teams-only app availability route is presented without the prerequisite concerning Microsoft 365 admin center in tenants not yet using unified app management. | Found: If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Keep the printed Teams availability path, whose labels are supported, and add this qualification to controls[2].note and the app-availability guidance: 'If your organisation has not migrated to unified app management, allow the app in both Teams admin center and the Integrated apps page in Microsoft 365 admin center; after migration, either admin centre can be used.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 -->

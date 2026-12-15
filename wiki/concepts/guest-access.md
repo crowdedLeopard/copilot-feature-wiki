@@ -177,14 +177,16 @@ changes:
     note: "Corrected after the independent check: the guest invitation path now runs to Review + invite, and the checklist no longer asks for a cross-tenant device trust review the controls table does not cover."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 101 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 93
+  claims: 101
+  confirmed: 101
   unconfirmed: 0
   contradicted: 0
   attempts: 0

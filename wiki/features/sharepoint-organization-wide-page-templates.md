@@ -78,15 +78,17 @@ changes:
     note: "Corrected: removed the multi-geo open question and stated, from Learn, that organisation page templates support Multi-Geo; removed an after-rollout step about reviewing and removing templates."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -184,10 +186,10 @@ cost: Low. The only cost the sources show is administrator and brand-manager tim
 impact: Medium. Page authors and the brand managers who would maintain the templates notice it; the roadmap does not say that existing pages or default behaviour change.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The brand center activation UI is at Microsoft 365 admin center > Settings > Org settings > Brand center. | Found: In the admin center, go to Settings > Org settings. Select Brand center. ... Confirm the existing organization assets site that the brand center recognizes. ... Activate the brand center app. | Fix: The path reaches the correct page but stops before activation. Add to the row note: 'On the Brand center page, create the site if the tenant does not use organization assets; otherwise confirm the recognized organization assets site and activate the brand center app.' Keep the existing path for the checklist's task of checking whether the brand center is set up. | Source: https://learn.microsoft.com/sharepoint/brand-center-overview
-- [supported, minor] Risk assessment: Change & support / behaviour: Authors with access can use published templates to create pages on sites in other geographies. | Found: Authors with access can use published templates to create pages on sites in other geographies. ... Some web parts might not display as expected in the preview or on pages created from a template in another geography. | Fix: Qualify the cross-geography sentence by adding: 'Some web parts might not display as expected in the preview or on pages created from a template in another geography.' This qualification is documented at https://learn.microsoft.com/sharepoint/organization-page-templates#use-organization-page-templates-across-geographies. | Source: https://learn.microsoft.com/sharepoint/organization-page-templates
-- [supported, minor] controls[0].note; Governance controls table / applicability: The brand center deactivation command's effect on page templates is described as undocumented. | Found: When used with the -BrandCenter parameter, this cmdlet removes Brand Center related organization assets libraries and deactivates Brand Center features for the tenant. | Fix: Replace the note's last sentence, 'Whether this affects page templates is not documented.', with 'The reference says this deactivates Brand Center features for the tenant; it does not state whether published organization page templates are removed.' The broad deactivation scope is documented, while removal of published templates remains unspecified. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/remove-spoorgassetslibrary?view=sharepoint-ps
+- [supported, minor] Risk assessment: Change & support / behaviour: Authors with access can use published templates to create pages on sites in other geographies. | Found: Authors with access can use published templates to create pages on sites in other geographies. ... Some web parts might not display as expected in the preview or on pages created from a template in another geography. | Fix: After the cross-geography sentence, add: 'Some web parts might not display as expected in the preview or on pages created from a template in another geography.' Keep the existing link to https://learn.microsoft.com/sharepoint/organization-page-templates#use-organization-page-templates-across-geographies. | Source: https://learn.microsoft.com/sharepoint/organization-page-templates
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Brand center activation is reached through Microsoft 365 admin center > Settings > Org settings > Brand center. | Found: In the admin center, go to Settings > Org settings. ... Select Brand center. ... Confirm the existing organization assets site that the brand center recognizes. ... Activate the brand center app. | Fix: Keep the existing path and add to controls[0].note and the rendered row: 'On the Brand center page, create the site if the tenant does not use organization assets; otherwise confirm the recognized organization assets site and activate the brand center app.' The checklist path already suffices for checking setup. | Source: https://learn.microsoft.com/sharepoint/brand-center-overview
+- [supported, minor] controls[0].note; Governance controls table / applicability: The control row describes the deactivation command's effect on page templates as undocumented. | Found: When used with the -BrandCenter parameter, this cmdlet removes Brand Center related organization assets libraries and deactivates Brand Center features for the tenant. | Fix: Replace the final two sentences of controls[0].note and its rendered counterpart with: 'The cmdlet removes Brand Center related organization assets libraries and deactivates Brand Center features for the tenant. The reference does not state whether published organization page templates are removed.' Keep the separate, narrower question about removal of published templates. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/remove-spoorgassetslibrary?view=sharepoint-ps
 -->

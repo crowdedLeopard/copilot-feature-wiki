@@ -3,8 +3,8 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Teams calling policy: which calling features does each user get?",
-  "status": "verified",
-  "date": "2026-12-13",
+  "status": "verified-with-gaps",
+  "date": "2026-12-15",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -21,48 +21,48 @@
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The page passes: Microsoft's documentation supports the controls, policy precedence, licensing statements and operational guidance. It explicitly reports the conflicting documentation about consent, Interpreter and the Copilot default rather than presenting those points as settled.",
+  "summary": "The calling-policy controls, assignment rules and licensing statements are supported by Microsoft documentation. The page correctly reports the conflicting consent and Interpreter references, but should also mention the separate Copilot requirements documented for Teams phone devices.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].ui; Governance controls table",
+      "where": "controls[0].ui",
       "type": "admin-path",
       "claim": "Create a custom calling policy at Teams admin center > Voice > Calling policies > Add.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "In the left navigation of the Microsoft Teams admin center, go to Voice > Calling policies. 2. Select Add.",
+      "quote": "In the left navigation of the Microsoft Teams admin center, go to **Voice** > **Calling policies**.\n2. Select **Add**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "controls[0].api; Governance controls table",
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "New-CsTeamsCallingPolicy -Identity <policy name> creates a custom policy using the MicrosoftTeams module.",
+      "claim": "New-CsTeamsCallingPolicy -Identity <policy name> creates a custom calling policy through MicrosoftTeams PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy",
-      "quote": "MicrosoftTeams PowerShell module\nUse this cmdlet to create a new instance of a Teams Calling Policy.\nNew-CsTeamsCallingPolicy\n    [-Identity] <string>",
+      "quote": "Use this cmdlet to create a new instance of a Teams Calling Policy.\n### -Identity\nName of the policy instance being created.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "controls[1].ui; Governance controls table; What to check",
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Group assignment and rank are configured at Teams admin center > Voice > Calling policies > Group policy assignment > Add group.",
+      "claim": "Assign a calling policy and rank to a group at Teams admin center > Voice > Calling policies > Group policy assignment > Add group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
-      "quote": "go to the policy type page. For example, go to Meetings > Meeting policies. 2. Select the Group policy assignment tab. 3. Select Add group",
+      "quote": "go to the policy type page.\n2. Select the **Group policy assignment** tab.\n3. Select **Add group**, and then in the **Assign policy to group**pane, do the following:",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "controls[1].api; Governance controls table",
+      "where": "controls[1].api",
       "type": "command",
-      "claim": "Grant-CsTeamsCallingPolicy -Group <group> -PolicyName <policy name> -Rank <rank> assigns a policy to a group with a rank.",
+      "claim": "Grant-CsTeamsCallingPolicy -Group <group> -PolicyName <policy name> -Rank <rank> assigns a calling policy and rank to a group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy",
       "quote": "Grant-CsTeamsCallingPolicy -Group sales@contoso.com -Rank 10 -PolicyName SalesCallingPolicy\nAssigns the TeamsCallingPolicy called \"SalesCallingPolicy\" to the members of the group sales@contoso.com.",
@@ -71,20 +71,20 @@
     },
     {
       "n": 5,
-      "where": "controls[2].ui; Governance controls table",
+      "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Assign an individual user at Teams admin center > Voice > Calling policies > policy > Assign users.",
+      "claim": "Assign an individual user's calling policy at Teams admin center > Voice > Calling policies > policy > Assign users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
-      "quote": "go to the policy page. 2. Select the policy you want to assign by clicking to the left of the policy name. 3. Select Assign users.",
+      "quote": "go to the policy page.\n2. Select the policy you want to assign by clicking to the left of the policy name.\n3. Select **Assign users**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "controls[2].api; Governance controls table",
+      "where": "controls[2].api",
       "type": "command",
-      "claim": "Grant-CsTeamsCallingPolicy -Identity <user> -PolicyName <policy name> assigns a calling policy to an individual.",
+      "claim": "Grant-CsTeamsCallingPolicy -Identity <user> -PolicyName <policy name> assigns a calling policy to an individual user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy",
       "quote": "Grant-CsTeamsCallingPolicy -identity user1@contoso.com -PolicyName SalesCallingPolicy\nAssigns the TeamsCallingPolicy called \"SalesCallingPolicy\" to user1@contoso.com",
@@ -93,64 +93,64 @@
     },
     {
       "n": 7,
-      "where": "controls[3].ui; Governance controls table",
+      "where": "controls[3].ui",
       "type": "admin-path",
-      "claim": "Make private calls is reached at Teams admin center > Voice > Calling policies > policy > Edit > Make private calls.",
+      "claim": "Make private calls is at Teams admin center > Voice > Calling policies > policy > Edit > Make private calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "select Voice > Calling policies. 2. Select the policy or policies that you want to modify, and then select Edit.\nMake private calls - This setting controls all calling capabilities in Teams.",
+      "quote": "select **Voice** > **Calling policies**.\n2. Select the policy or policies that you want to modify, and then select **Edit**.\n**Make private calls** - This setting controls all calling capabilities in Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "controls[3].api; Governance controls table",
+      "where": "controls[3].api",
       "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AllowPrivateCalling $false turns off calling for that policy.",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AllowPrivateCalling $false turns off Teams calling for users assigned the policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "-AllowPrivateCalling\nControls all calling capabilities in Teams. Turning this off will turn off all calling functionality in Teams.\nType: Boolean",
+      "quote": "### -AllowPrivateCalling\nControls all calling capabilities in Teams. Turning this off will turn off all calling functionality in Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "controls[4].ui; Governance controls table; What it is",
+      "where": "controls[4].ui",
       "type": "admin-path",
-      "claim": "Cloud recording for calling controls recording of 1:1 Teams and PSTN calls at Voice > Calling policies > policy > Cloud recording for calling.",
+      "claim": "Cloud recording for calling is at Teams admin center > Voice > Calling policies > policy > Cloud recording for calling.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "select Voice > Calling policies. 2. Select the policy that you want to edit. 3. Turn Cloud recording for calling to On.",
+      "quote": "select **Voice** > **Calling policies**.\n2. Select the policy that you want to edit.\n3. Turn **Cloud recording for calling** to **On**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "controls[4].api; Governance controls table",
+      "where": "controls[4].api",
       "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AllowCloudRecordingForCalls $true enables call recording in that policy.",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AllowCloudRecordingForCalls $true allows recording of users' 1:1 Teams and PSTN calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "For example, this script enables call recording for the global policy:\nSet-CsTeamsCallingPolicy -Identity Global -AllowCloudRecordingForCalls $true",
+      "quote": "control whether a user's 1:1 Teams call or Public Switched Telephone Network (PSTN) call can be recorded.\nSet-CsTeamsCallingPolicy -Identity Global -AllowCloudRecordingForCalls $true",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "controls[5].ui; Governance controls table; What it is",
+      "where": "controls[5].ui",
       "type": "admin-path",
-      "claim": "Call transcription is configured at Teams admin center > Voice > Calling policies > policy > Transcription.",
+      "claim": "Transcription is at Teams admin center > Voice > Calling policies > policy > Transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "select Voice > Calling policies. 2. Select the policy you want to modify. 3. Turn Transcription to On.",
+      "quote": "select **Voice** > **Calling policies**.\n2. Select the policy you want to modify.\n3. Turn **Transcription** to **On**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "controls[5].api; Governance controls table",
+      "where": "controls[5].api",
       "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AllowTranscriptionForCalling $true enables call transcription in that policy.",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AllowTranscriptionForCalling $true enables call transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "For example, this script enables transcription for the global policy:\nSet-CsTeamsCallingPolicy -Identity Global -AllowTranscriptionForCalling $true",
@@ -159,18 +159,18 @@
     },
     {
       "n": 13,
-      "where": "controls[6].ui; Governance controls table; What it is",
+      "where": "controls[6].ui",
       "type": "admin-path",
-      "claim": "Copilot in calls is configured at Teams admin center > Voice > Calling policies > policy > Copilot.",
+      "claim": "Configure Copilot in calls at Teams admin center > Voice > Calling policies > policy > Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-      "quote": "Under Voice, select Calling policies. 4. Either select an existing policy or create a new one. 5. From the dropdown for the Copilot setting, select On, On with saved transcript required, or Off.",
+      "quote": "Under **Voice**, select **Calling policies**.\n4. Either select an existing policy or create a new one.\n5. From the dropdown for the **Copilot** setting, select **On**, **On with saved transcript required**, or **Off**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "controls[6].api; Governance controls table",
+      "where": "controls[6].api",
       "type": "command",
       "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -Copilot Disabled turns off Copilot in calls.",
       "status": "supported",
@@ -181,42 +181,42 @@
     },
     {
       "n": 15,
-      "where": "controls[7].ui; Governance controls table; What it is",
+      "where": "controls[7].ui",
       "type": "admin-path",
-      "claim": "Participant agreement is configured at Voice > Calling policies > policy > Edit > Require participant agreement for recording and transcription.",
+      "claim": "Recording consent is at Teams admin center > Voice > Calling policies > policy > Edit > Require participant agreement for recording and transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "Select the policy or policies that you want to modify, and then select Edit.\nRequire participant agreement for recording and transcription - When this is on, participants must agree to be recorded and transcribed.",
+      "quote": "Select the policy or policies that you want to modify, and then select **Edit**.\n**Require participant agreement for recording and transcription -** When this is on, participants must agree to be recorded and transcribed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[7].api; Governance controls table",
+      "where": "controls[7].api",
       "type": "command",
-      "claim": "The reference documents Set-CsTeamsCallingPolicy -Identity <policy name> -ExplicitRecordingConsent <value>, subject to the row's unreleased-feature warning.",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -ExplicitRecordingConsent <value> is the documented consent parameter, subject to the row's explicit no-effect warning.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "-ExplicitRecordingConsent\nThis feature has not been released yet and will have no changes if it is enabled or disabled.\nEnabled: Requires users to give and obtain explicit consent before starting a call recording.",
+      "quote": "### -ExplicitRecordingConsent\nThis feature has not been released yet and will have no changes if it is enabled or disabled.\nPossible values:\n- **Enabled**: Requires users to give and obtain explicit consent before starting a call recording.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[8].ui; Governance controls table; What it is",
+      "where": "controls[8].ui",
       "type": "admin-path",
-      "claim": "Call captions are configured at Teams admin center > Voice > Calling policies > policy > Real-time captions in Teams calls.",
+      "claim": "Configure captions at Teams admin center > Voice > Calling policies > policy > Real-time captions in Teams calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "select Voice > Calling policies. 2. Select the policy you want to modify. 3. Turn Real-time captions in Teams calls to On.",
+      "quote": "select **Voice** > **Calling policies**.\n2. Select the policy you want to modify.\n3. Turn **Real-time captions in Teams calls** to **On**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[8].api; Governance controls table",
+      "where": "controls[8].api",
       "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -LiveCaptionsEnabledTypeForCalling Disabled prevents users from enabling call captions.",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -LiveCaptionsEnabledTypeForCalling Disabled prevents users from enabling real-time call captions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "the script prevents users from turning on real-time captions in the global policy:\nSet-CsTeamsCallingPolicy -Identity Global -LiveCaptionsEnabledTypeForCalling Disabled",
@@ -225,34 +225,34 @@
     },
     {
       "n": 19,
-      "where": "controls[9].api; Governance controls table; What it is",
-      "type": "command",
-      "claim": "The Interpreter guide documents Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled for licensed users' 1:1 Teams VoIP calls.",
+      "where": "controls[9].ui",
+      "type": "absence",
+      "claim": "Microsoft documents no Teams admin center control for Interpreter in 1:1 calls; management is PowerShell-only.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The -AIInterpreter parameter controls whether your users with a Microsoft Copilot license can use Interpreter during 1:1 VoIP calls in your organization.\nSet-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled",
+      "source": null,
+      "quote": "Searched: Teams calls Interpreter AIInterpreter Teams admin center PowerShell only manage. Read interpreter-agent-teams and the Calling policies section of settings-policies-reference; the Interpreter guide requires PowerShell and supplies no admin-center path.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[9].ui; What it is; Risks and limits: PowerShell-only settings",
-      "type": "absence",
-      "claim": "There is no documented Teams admin center control for Interpreter in calls; Microsoft requires PowerShell.",
+      "where": "controls[9].api",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled is documented to disable Interpreter for Copilot-licensed users' 1:1 VoIP calls, with the noted reference conflict.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Interpreter 1:1 calls AIInterpreter Teams admin center setting PowerShell only; Interpreter must use PowerShell calls. Opened learn.microsoft.com/microsoftteams/interpreter-agent-teams, which states 'You must use PowerShell to manage Interpreter for your entire organization.'",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The **`-AIInterpreter`** parameter controls whether your users with a Microsoft Copilot license can use Interpreter during 1:1 VoIP calls in your organization.\nSet-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0].note; Governance controls notes",
+      "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "New-CsTeamsCallingPolicy takes parameters that were not set from the Global policy instance.",
+      "claim": "A new calling policy takes unspecified parameters from the Global policy instance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy",
-      "quote": "The rest of the parameters are set to the corresponding values in the Global policy instance.",
+      "quote": "The cmdlet creates the policy instance Sales and sets the value of the parameter AllowPrivateCalling to false. The rest of the parameters are set to the corresponding values in the Global policy instance.",
       "severity": null,
       "fix": null
     },
@@ -260,7 +260,7 @@
       "n": 22,
       "where": "controls[1].note; controls[2].note; What it is: precedence table",
       "type": "behaviour",
-      "claim": "A direct individual or batch policy assignment takes precedence over group and Global policies.",
+      "claim": "A direct individual or batch assignment takes precedence over group and Global policies of the same type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
       "quote": "If a user is directly assigned a policy (either individually or through a batch assignment), that policy takes precedence.",
@@ -269,9 +269,20 @@
     },
     {
       "n": 23,
+      "where": "What it is: precedence table",
+      "type": "behaviour",
+      "claim": "A group-assigned calling policy applies when the user has no direct calling-policy assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
+      "quote": "If a user isn't directly assigned a policy of a given type, the policy assigned to a group that the user is a member of takes precedence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "controls[1].note; What it is: precedence table",
       "type": "behaviour",
-      "claim": "When multiple group assignments could apply, the highest-ranked assignment wins, with rank 1 highest.",
+      "claim": "The highest-ranked applicable group assignment wins, and rank 1 is highest.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
       "quote": "the user inherits the policy of the group assignment that has the highest ranking. Smaller the number, the higher the ranking with 1 being the highest ranking.",
@@ -279,10 +290,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 25,
       "where": "controls[1].note",
       "type": "default",
-      "claim": "A group assignment without an explicit rank receives the lowest rank.",
+      "claim": "A group policy assignment receives the lowest rank when no rank is specified.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
       "quote": "If you don't specify a ranking, the policy assignment is given the lowest ranking.",
@@ -290,21 +301,32 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[3].note; Risks and limits: Make private calls",
+      "n": 26,
+      "where": "What it is: precedence table; Why it matters",
       "type": "behaviour",
-      "claim": "Turning off Make private calls turns off all Teams calling functionality, not merely one calling feature.",
+      "claim": "Users without direct or group assignments receive the Global policy, so changing it affects those users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "Make private calls - This setting controls all calling capabilities in Teams. Turn this setting off to turn off all calling functionality in Teams.",
+      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
+      "quote": "When you make changes to the Global policy, they apply to everyone in your organization, except for users with an assigned custom meeting or calling policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
+      "where": "controls[3].note; Risks and limits: Make private calls",
+      "type": "behaviour",
+      "claim": "Turning off Make private calls turns off all calling functionality in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "**Make private calls** - This setting controls all calling capabilities in Teams. Turn this setting off to turn off all calling functionality in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "controls[3].note; Why it matters",
       "type": "default",
-      "claim": "The Teams settings reference lists Make private calls as On by default.",
+      "claim": "Make private calls is On by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
       "quote": "| Make private calls | On | This setting controls all calling capabilities in Teams.",
@@ -312,18 +334,18 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "controls[4].note; Why it matters",
       "type": "default",
       "claim": "The Teams settings reference lists Cloud recording for calling as Off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "| Cloud recording for calling | Off | This setting allows you to control whether call recording is available for your users.",
+      "quote": "| Cloud recording for calling | Off | This setting allows you to control whether call recording is available for your users. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "controls[5].note; Why it matters",
       "type": "default",
       "claim": "Call transcription is Off by default.",
@@ -334,32 +356,43 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[5].note; Why it matters",
-      "type": "behaviour",
-      "claim": "Copilot use after a PSTN or 1:1 VoIP call requires call transcription to be enabled.",
+      "n": 31,
+      "where": "controls[8].note; Why it matters",
+      "type": "default",
+      "claim": "Real-time captions in Teams calls are On by default.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-      "quote": "To allow your users to use Copilot with Teams calls after a PSTN or 1:1 peer-to-peer Voice over Internet Protocol (VoIP) call, turn on transcription via Teams calling policy.",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "Captions are real-time automatically generated text of what is said in a call. They appear a few lines at a time for a user who turns them on. Captions aren't saved. This setting is on by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
+      "where": "controls[8].note",
+      "type": "behaviour",
+      "claim": "DisabledUserOverride lets users turn on real-time call captions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "- DisabledUserOverride: Allows the user to turn on live captions.\n- Disabled: Prohibits the user from turning on live captions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "controls[6].note",
       "type": "behaviour",
-      "claim": "The Copilot UI value On corresponds to PowerShell Enabled and permits use with or without transcription during calls.",
+      "claim": "The Copilot UI value On maps to PowerShell Enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-      "quote": "| On | Enabled | This is the default value. Call participants can use Copilot with or without transcription during calls.",
+      "quote": "| On | Enabled | **This is the default value**. Call participants can use Copilot with or without transcription during calls.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[6].note; Why it matters",
+      "n": 34,
+      "where": "controls[6].note",
       "type": "behaviour",
-      "claim": "On with saved transcript required corresponds to EnabledWithTranscript and allows Copilot only once a licensed user starts transcription.",
+      "claim": "On with saved transcript required maps to EnabledWithTranscript.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
       "quote": "| On with saved transcript required | EnabledWithTranscript | Users assigned this policy can only use Copilot when a licensed user starts transcription during a call.",
@@ -367,18 +400,18 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "controls[6].note",
       "type": "behaviour",
-      "claim": "The Copilot UI value Off corresponds to PowerShell Disabled.",
+      "claim": "The Copilot UI value Off maps to PowerShell Disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-      "quote": "| Off | Disabled | Copilot is off for calls.",
+      "quote": "| Off | Disabled | Copilot is off for calls. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "controls[6].note; Cost and licensing",
       "type": "licensing",
       "claim": "Copilot in 1:1 Teams calls requires an add-on Microsoft Copilot licence for intended users.",
@@ -389,21 +422,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 37,
       "where": "controls[7].note",
       "type": "default",
-      "claim": "ExplicitRecordingConsent defaults to Disabled in its reference.",
+      "claim": "ExplicitRecordingConsent defaults to Disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "-ExplicitRecordingConsent\nDefault value: Disabled",
+      "quote": "### -ExplicitRecordingConsent\n| Type: | String |\n| Default value: | Disabled |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 38,
       "where": "controls[7].note; Risks and limits: Consent",
-      "type": "applicability",
-      "claim": "Explicit consent is not supported for call queue calls.",
+      "type": "availability",
+      "claim": "Explicit recording consent is not supported for call queue calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "Explicit consent is not supported for call queue calls.",
@@ -411,57 +444,24 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
       "where": "controls[7].note",
       "type": "behaviour",
-      "claim": "The Set-CsTeamsCallingPolicy reference warns that ExplicitRecordingConsent has not been released and has no effect.",
+      "claim": "The Set-CsTeamsCallingPolicy reference says ExplicitRecordingConsent is unreleased and enabling or disabling it has no effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "-ExplicitRecordingConsent\nThis feature has not been released yet and will have no changes if it is enabled or disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[8].note; Why it matters",
-      "type": "default",
-      "claim": "Real-time captions in Teams calls are On by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "Captions aren't saved. This setting is on by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[8].note",
-      "type": "behaviour",
-      "claim": "DisabledUserOverride permits users to turn on call captions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "-LiveCaptionsEnabledTypeForCalling\nDisabledUserOverride: Allows the user to turn on live captions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[9].note",
-      "type": "default",
-      "claim": "The Interpreter guide says AIInterpreter for 1:1 VoIP calls is enabled by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The -AIInterpreter parameter controls whether your users with a Microsoft Copilot license can use Interpreter during 1:1 VoIP calls in your organization. This parameter is enabled by default.",
+      "quote": "### -ExplicitRecordingConsent\nThis feature has not been released yet and will have no changes if it is enabled or disabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
       "where": "controls[9].note",
-      "type": "behaviour",
-      "claim": "The New-CsTeamsCallingPolicy reference says AIInterpreter has not been released and has no effect.",
+      "type": "default",
+      "claim": "AIInterpreter for 1:1 VoIP calls is enabled by default according to the Interpreter guide.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy",
-      "quote": "-AIInterpreter\nThis feature has not been released yet and will have no changes if it is enabled or disabled.",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The **`-AIInterpreter`** parameter controls whether your users with a Microsoft Copilot license can use Interpreter during 1:1 VoIP calls in your organization. **This parameter is enabled by default.**",
       "severity": null,
       "fix": null
     },
@@ -469,29 +469,40 @@
       "n": 41,
       "where": "controls[9].note",
       "type": "behaviour",
-      "claim": "The Set-CsTeamsCallingPolicy reference says AIInterpreter has not been released and has no effect.",
+      "claim": "The New-CsTeamsCallingPolicy reference says AIInterpreter is unreleased and has no effect.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "-AIInterpreter\nThis feature has not been released yet and will have no changes if it is enabled or disabled.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy",
+      "quote": "### -AIInterpreter\nThis feature has not been released yet and will have no changes if it is enabled or disabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "summary; What it is",
+      "where": "controls[9].note",
       "type": "behaviour",
-      "claim": "A Teams calling policy is a named set of settings determining users' calling and call forwarding features.",
+      "claim": "The Set-CsTeamsCallingPolicy reference says AIInterpreter is unreleased and has no effect.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "In Microsoft Teams, calling policies control which calling and call forwarding features are available to users.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "### -AIInterpreter\nThis feature has not been released yet and will have no changes if it is enabled or disabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "A calling policy is a named set of settings governing which calling and call-forwarding features are available to assigned Teams users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "In Microsoft Teams, calling policies control which calling and call forwarding features are available to users.\nYou can use the global (Org-wide default) policy that's created automatically or create and assign custom policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Each user has one effective policy of the calling-policy type.",
+      "claim": "Each user has one effective calling policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
       "quote": "A user has one effective policy for each policy type.",
@@ -499,7 +510,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 45,
       "where": "What it is: How it works",
       "type": "default",
       "claim": "The Global (Org-wide default) calling policy is created automatically.",
@@ -510,24 +521,13 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 46,
       "where": "What it is: How it works; What to check",
-      "type": "admin-path",
-      "claim": "Administrators can view and update the Global calling policy under Teams admin center > Voice > Calling policies > Global (Org-wide default).",
+      "type": "behaviour",
+      "claim": "Administrators can view and edit the Global calling policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
-      "quote": "Voice > Calling policies. 2. Select the Global (Org-wide default) policy to view the current settings. 3. Update the policy as needed, and then select Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "What it is: How it works",
-      "type": "behaviour",
-      "claim": "Administrators can assign a calling policy directly to individual users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "You can assign a policy directly to users, either individually or at scale through a batch assignment",
+      "quote": "Select the **Global (Org-wide default)** policy to view the current settings.\n3. Update the policy as needed, and then select **Save**.",
       "severity": null,
       "fix": null
     },
@@ -535,73 +535,29 @@
       "n": 47,
       "where": "What it is: How it works",
       "type": "behaviour",
-      "claim": "Administrators can assign policies to users through a batch assignment.",
+      "claim": "Policies can be assigned directly to batches of users as well as individually or through groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
-      "quote": "Assign a policy directly to users, either individually or at scale through a batch assignment",
+      "quote": "Assign a policy directly to users, either individually or at scale through a batch assignment, or to a group that the users are members of.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "summary; What it is: How it works",
+      "where": "What it is: settings",
       "type": "applicability",
-      "claim": "Calling policies support assignment to groups.",
+      "claim": "Calling policies include settings governing call routing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy",
-      "quote": "Assigns a specific Teams Calling Policy to a user, a group of users, or sets the Global policy instance.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "- **[Routing for PSTN calls](inbound-call-routing)**\n- **[Routing for federated calls](inbound-call-routing)**",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "What it is: precedence table",
-      "type": "behaviour",
-      "claim": "A group policy applies when the user has no direct assignment of that policy type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
-      "quote": "If a user isn't directly assigned a policy of a given type, the policy assigned to a group that the user is a member of takes precedence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "What it is: precedence table; Why it matters",
-      "type": "behaviour",
-      "claim": "The Global policy applies where there is neither a direct nor an applicable group assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
-      "quote": "If a user isn't directly assigned a policy or isn't a member of any groups that are assigned a policy, the user gets the global (Org-wide default) policy for that policy type.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "What it is: settings coverage",
+      "where": "What it is: settings",
       "type": "applicability",
-      "claim": "Calling policy settings cover call routing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "Routing for PSTN calls\nRouting for federated calls",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What it is: settings coverage",
-      "type": "applicability",
-      "claim": "Calling policy settings cover call forwarding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "Call forwarding and simultaneous ringing to people in your organization\nCall forwarding and simultaneous ringing to external phone numbers",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "What it is: settings coverage",
-      "type": "applicability",
-      "claim": "Calling policy settings cover simultaneous ringing.",
+      "claim": "Calling policies govern call forwarding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
       "quote": "Calling policies determine whether a user can make private calls, use call forwarding or simultaneous ringing to other users or external phone numbers",
@@ -609,87 +565,87 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "What it is: settings coverage",
+      "n": 50,
+      "where": "What it is: settings",
       "type": "applicability",
-      "claim": "Calling policy settings cover voicemail.",
+      "claim": "Calling policies govern simultaneous ringing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "Voicemail for inbound calls",
+      "quote": "use call forwarding or simultaneous ringing to other users or external phone numbers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What it is: settings",
+      "type": "applicability",
+      "claim": "Calling policies govern routing calls to voicemail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "route calls to voicemail, send calls to call groups, use delegation for inbound and outbound calls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What it is: settings",
+      "type": "applicability",
+      "claim": "Calling policies govern delegation for inbound and outbound calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "use delegation for inbound and outbound calls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What it is: settings",
+      "type": "applicability",
+      "claim": "Calling policies govern sending calls to call groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "route calls to voicemail, send calls to call groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What it is: settings",
+      "type": "applicability",
+      "claim": "Calling policies include music-on-hold settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "- **[Music on hold for calls](music-on-hold)**",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "What it is: settings coverage",
+      "where": "What it is: settings",
       "type": "applicability",
-      "claim": "Calling policy settings cover delegation.",
+      "claim": "Calling policies include web PSTN calling settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "Delegation for inbound and outbound calls",
+      "quote": "**Web PSTN calling** - This setting enables users to call PSTN numbers using the Teams web client.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "What it is: settings coverage",
+      "where": "What it is: settings",
       "type": "applicability",
-      "claim": "Calling policy settings cover call groups.",
+      "claim": "Calling policies include spam-filtering settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "Inbound calls can be routed to call groups",
+      "quote": "- **[Spam filtering](configure-call-spam-filtering)**",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "What it is: settings coverage",
-      "type": "applicability",
-      "claim": "Calling policy settings cover music on hold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "Music on hold for calls",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "What it is: settings coverage",
-      "type": "applicability",
-      "claim": "Calling policy settings cover web PSTN calling.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "Web PSTN calling - This setting enables users to call PSTN numbers using the Teams web client.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "What it is: settings coverage",
-      "type": "applicability",
-      "claim": "Calling policy settings cover spam filtering.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "Spam filtering",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "What it is: calls versus meetings; Risks and limits",
-      "type": "applicability",
-      "claim": "Calling policy controls discussed here govern calls rather than scheduled meetings or Meet now.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-      "quote": "Teams calling policies control Copilot in one-to-one and group calls. Teams meeting policies control Copilot in scheduled meetings and Meet now.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
       "where": "What it is: calls versus meetings",
       "type": "applicability",
-      "claim": "Microsoft states that calling policies control Copilot in both one-to-one and group calls.",
+      "claim": "Calling policies control Copilot in one-to-one and group calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
       "quote": "Teams calling policies control Copilot in one-to-one and group calls.",
@@ -697,10 +653,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "What it is: calls versus meetings",
+      "n": 58,
+      "where": "What it is: calls versus meetings; Risks and limits",
       "type": "applicability",
-      "claim": "Meeting policies control Copilot in scheduled meetings and Meet now.",
+      "claim": "Meeting policies, rather than calling policies, control Copilot in scheduled meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
       "quote": "Teams meeting policies control Copilot in scheduled meetings and Meet now.",
@@ -708,65 +664,109 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Why it matters: transferred-call summary example",
-      "type": "behaviour",
-      "claim": "Copilot summaries for transferred calls depend on transcription or recording being turned on.",
+      "n": 59,
+      "where": "What it is: calls versus meetings; Risks and limits",
+      "type": "applicability",
+      "claim": "Meeting policies, rather than calling policies, control Copilot in Meet now.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones",
-      "quote": "Copilot doesn't generate a summary if transcription or recording isn't turned on.",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "Teams meeting policies control Copilot in scheduled meetings and Meet now.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risks and limits: Calls and meetings are governed separately",
+      "type": "applicability",
+      "claim": "Disabling recording in a calling policy does not disable recording in meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
+      "quote": "The finance team can record and transcribe meetings, group calls, and events, but not 1:1 calls, because you didn't assign a custom meeting or event policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risks and limits: Calls and meetings are governed separately",
+      "type": "applicability",
+      "claim": "Disabling transcription in a calling policy does not disable transcription in meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
+      "quote": "**Meeting policies:** These policies control user permissions for recording and transcription in Teams meetings and group calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[5].note; Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot availability after a call depends on call transcription being enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "To allow your users to use Copilot with Teams calls *after* a PSTN or 1:1 peer-to-peer Voice over Internet Protocol (VoIP) call, turn on transcription via Teams calling policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "With On with saved transcript required, Copilot is usable only when a licensed user starts transcription during the call.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "Users assigned this policy can only use Copilot when a licensed user starts transcription during a call.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "Why it matters; Governance controls: Copilot and Transcription",
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Turning Copilot on and call transcription off limits Copilot to during the call, without retaining its content after the call.",
+      "claim": "In the only-during-call mode with transcription off, Copilot content is not retained after the call.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-      "quote": "In this mode, after a call ends, transcription or Copilot content generated during a call isn't retained. To enable this mode, you must use the Teams calling policy to turn on Copilot and turn off transcription for calls.",
+      "quote": "In this mode, after a call ends, transcription or Copilot content generated during a call isn't retained.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "Why it matters: changing the Global policy",
-      "type": "behaviour",
-      "claim": "Changing the Global calling policy affects users without a direct or group custom-policy assignment.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft does not publish a licence specific to the calling policy itself.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
-      "quote": "When you make changes to the Global policy, they apply to everyone in your organization, except for users with an assigned custom meeting or calling policy.",
+      "source": null,
+      "quote": "Searched: Teams calling policies policy itself license pricing charge custom policy. Read teams-calling-policy, teams-phone-licensing, using-admin-roles and the Copilot and Interpreter prerequisites. These name feature or Teams licences, not a separate calling-policy licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "Cost and licensing: first sentence",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft does not publish a separate licence for the calling policy itself.",
+      "claim": "Microsoft does not publish a separate charge for the calling policy itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams calling policy itself license pricing fee charge New-CsTeamsCallingPolicy; calling policy license charge. Opened Calling policies in Teams, New-CsTeamsCallingPolicy and Teams Phone licensing; no separate calling-policy licence was stated.",
+      "quote": "Searched: Teams calling policies policy itself license pricing charge custom policy. Read teams-calling-policy and teams-phone-licensing; search results price calling features and custom policy packages, not the calling policy itself.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Cost and licensing: first sentence",
-      "type": "absence",
-      "claim": "Microsoft does not publish a separate charge for the calling policy itself.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot in Teams calls page requires a Teams Phone licence for Copilot in PSTN calls.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams calling policy itself license pricing fee charge New-CsTeamsCallingPolicy; calling policy license charge. Opened Calling policies in Teams, New-CsTeamsCallingPolicy and Teams Phone licensing; no policy-creation or policy-management charge was stated.",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "For Public Switched Telephone Network (PSTN) calls, also assign a Teams Phone license and have a calling plan for your users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Cost and licensing: Copilot in PSTN calls",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot calls page says Copilot in PSTN calls additionally requires Teams Phone licensing.",
+      "claim": "The Copilot in Teams calls page also says to have a calling plan for PSTN users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
       "quote": "For Public Switched Telephone Network (PSTN) calls, also assign a Teams Phone license and have a calling plan for your users.",
@@ -775,20 +775,9 @@
     },
     {
       "n": 69,
-      "where": "Cost and licensing: Copilot in PSTN calls",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot calls page also says to have a calling plan for PSTN users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-      "quote": "For Public Switched Telephone Network (PSTN) calls, also assign a Teams Phone license and have a calling plan for your users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Cost and licensing: Microsoft-provided PSTN",
-      "type": "licensing",
-      "claim": "Teams Phone licensing says a Microsoft Calling Plan licence is required when Microsoft supplies PSTN access and phone numbers.",
+      "claim": "A Microsoft Calling Plan licence is required when Microsoft supplies PSTN access and phone numbers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
       "quote": "If you elect to use Microsoft to provide your PSTN access and phone numbers, in addition to Teams Phone licensing, the user also requires a Microsoft Calling Plan license.",
@@ -796,10 +785,10 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Cost and licensing: other PSTN operator",
+      "n": 70,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "That additional Microsoft Calling Plan licence is not required when another PSTN operator provides access.",
+      "claim": "Microsoft does not require that additional Calling Plan licence when a different PSTN operator provides access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
       "quote": "If you elect to use a PSTN operator other than Microsoft, then Microsoft doesn't require other licensing because the PSTN costs are incurred from your preferred operator.",
@@ -807,54 +796,43 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Cost and licensing: Interpreter",
+      "n": 71,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Interpreter users in 1:1 Teams VoIP calls require an eligible Microsoft 365 base licence.",
+      "claim": "Interpreter in 1:1 Teams VoIP calls requires an eligible Microsoft 365 base licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "prerequisites for users to access Interpreter in Teams meetings and Teams calls (VoIP only). Users must meet all the following requirements:\nAn eligible Microsoft 365 base license.",
+      "quote": "The following list contains the prerequisites for users to access Interpreter in Teams meetings and Teams calls (VoIP only). Users must meet all the following requirements:\n- An eligible *Microsoft 365*base license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Interpreter in 1:1 Teams VoIP calls requires an eligible Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "- An eligible *Microsoft Teams*license.\n- Teams licenses might be included in your *Microsoft 365* subscription, or you might need to purchase a separate Teams license if you have *Microsoft 365 (no Teams)* licenses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "Cost and licensing: Interpreter",
+      "where": "Cost and licensing; controls[9].governs",
       "type": "licensing",
-      "claim": "Interpreter users in 1:1 Teams VoIP calls require an eligible Teams licence.",
+      "claim": "Users need a Microsoft Copilot licence for Interpreter in 1:1 Teams VoIP calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "An eligible Microsoft Teams license.\nTeams licenses might be included in your Microsoft 365 subscription, or you might need to purchase a separate Teams license if you have Microsoft 365 (no Teams) licenses.",
+      "quote": "The **`-AIInterpreter`** parameter controls whether your users with a Microsoft Copilot license can use Interpreter during 1:1 VoIP calls in your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "Cost and licensing: Interpreter",
-      "type": "licensing",
-      "claim": "Interpreter users in 1:1 Teams VoIP calls require a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "A Microsoft Copilot license.\n20 hours of interpretation is included per user per month with a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Risks and limits: Calls and meetings",
-      "type": "applicability",
-      "claim": "Recording and transcription permissions in a calling policy do not set the corresponding meeting permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
-      "quote": "The finance team can record and transcribe meetings, group calls, and events, but not 1:1 calls, because you didn't assign a custom meeting or event policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Risks and limits: Calls and meetings",
+      "where": "Risks and limits: Calls and meetings are governed separately",
       "type": "behaviour",
-      "claim": "Microsoft recommends checking meeting recording settings because different call and meeting settings might confuse users.",
+      "claim": "Microsoft recommends checking meeting recording settings because different settings for calls and meetings can confuse users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "We recommend you check your meeting recording policy settings as well. If the settings are different for calls and meetings, it might cause confusion for your users.",
@@ -862,63 +840,63 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[7].governs; Risks and limits: Consent",
+      "n": 75,
+      "where": "Risks and limits: Consent stops at 1:1 calls",
       "type": "applicability",
-      "claim": "The call recording guide documents calling-policy consent for 1:1 VoIP calls.",
+      "claim": "The call recording guide documents the calling-policy consent parameter for Teams 1:1 VoIP calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "This parameter manages recording consent for Teams 1:1 VoIP and PSTN calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Risks and limits: Consent stops at 1:1 calls",
+      "type": "applicability",
+      "claim": "The call recording guide includes PSTN calls in the consent parameter's scope, with the reference disagreement explicitly reported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "This parameter manages recording consent for Teams 1:1 VoIP and PSTN calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risks and limits: Consent stops at 1:1 calls",
+      "type": "applicability",
+      "claim": "Audio conferencing consent is managed by Teams meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "Audio conferencing and group calls are managed by Teams Meeting Policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 78,
-      "where": "Risks and limits: Consent",
+      "where": "Risks and limits: Consent stops at 1:1 calls",
       "type": "applicability",
-      "claim": "The call recording guide includes PSTN calls in the consent parameter's scope, as contrasted with the reference warning reported alongside it.",
+      "claim": "Group-call consent is managed by Teams meeting policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "This parameter manages recording consent for Teams 1:1 VoIP and PSTN calls.",
+      "quote": "Audio conferencing and group calls are managed by Teams Meeting Policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 79,
-      "where": "Risks and limits: Consent",
-      "type": "applicability",
-      "claim": "Consent for audio conferencing is managed through meeting policy rather than calling policy.",
+      "where": "Risks and limits: Consent stops at 1:1 calls",
+      "type": "availability",
+      "claim": "The New-CsTeamsCallingPolicy reference lists PSTN endpoints as not yet supported for ExplicitRecordingConsent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "Audio conferencing and group calls are managed by Teams Meeting Policy.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy",
+      "quote": "### -ExplicitRecordingConsent\nThis feature is not yet supported on:\n- PSTN endpoints\n- Call queue calls",
       "severity": null,
       "fix": null
     },
     {
       "n": 80,
-      "where": "Risks and limits: Consent",
-      "type": "applicability",
-      "claim": "Consent for group calls is managed through meeting policy rather than calling policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "Audio conferencing and group calls are managed by Teams Meeting Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Risks and limits: Consent",
-      "type": "applicability",
-      "claim": "The New-CsTeamsCallingPolicy reference lists PSTN endpoints as not yet supported for ExplicitRecordingConsent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy",
-      "quote": "-ExplicitRecordingConsent\nThis feature is not yet supported on:\n- PSTN endpoints\n- Call queue calls",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Risks and limits: 1:1 call becomes a group call",
+      "where": "Risks and limits: A 1:1 call that becomes a group call",
       "type": "behaviour",
       "claim": "When a 1:1 call becomes a group call, its recording, transcript and related content remain associated with the original 1:1 chat.",
       "status": "supported",
@@ -928,10 +906,10 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Risks and limits: 1:1 call becomes a group call",
+      "n": 81,
+      "where": "Risks and limits: A 1:1 call that becomes a group call",
       "type": "behaviour",
-      "claim": "Microsoft identifies added participants' inability to access that content after the call as a known limitation.",
+      "claim": "Participants added to that call cannot access the content after the call, a documented known limitation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
       "quote": "Participants added to the call can't access this content after the call. This is a known limitation.",
@@ -939,7 +917,7 @@
       "fix": null
     },
     {
-      "n": 84,
+      "n": 82,
       "where": "Risks and limits: end-to-end encryption",
       "type": "availability",
       "claim": "Copilot in Teams calls is unavailable in end-to-end encrypted calls.",
@@ -950,13 +928,35 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 83,
       "where": "Governance controls: roles",
       "type": "role",
       "claim": "Teams Administrator can manage calling policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Administrator\nManage voice, including calling policies, phone number inventory and assignment, and voice application policies.",
+      "quote": "| Teams Administrator | Manage the Teams service, and manage and create Microsoft 365 Groups.\nManage voice, including calling policies, phone number inventory and assignment, and voice application policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls: roles",
+      "type": "role",
+      "claim": "Teams Communications Administrator can manage calling policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "| Teams Communications Administrator | Manage calling and meetings features within the Teams service.\nManage voice, including calling policies, phone number inventory and assignment, and resource account creation and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls: roles",
+      "type": "role",
+      "claim": "Teams Telephony Administrator can manage calling policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "| Teams Telephony Administrator | Manage Telephony features in Teams services | Manage voice and telephony, including calling policies, phone number management and assignment, voice applications, and resource account creation and management.",
       "severity": null,
       "fix": null
     },
@@ -964,10 +964,10 @@
       "n": 86,
       "where": "Governance controls: roles",
       "type": "role",
-      "claim": "Teams Communications Administrator can manage calling policies.",
+      "claim": "Teams Reader has read-only Teams admin center access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Communications Administrator\nManage voice, including calling policies, phone number inventory and assignment, and resource account creation and management.",
+      "quote": "| Teams Reader | Read everything in the Teams admin center, but not update anything | Manage entirety of Teams admin center with READ only view.",
       "severity": null,
       "fix": null
     },
@@ -975,51 +975,29 @@
       "n": 87,
       "where": "Governance controls: roles",
       "type": "role",
-      "claim": "Teams Telephony Administrator can manage calling policies.",
+      "claim": "Teams Reader cannot change Teams admin center settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Telephony Administrator\nManage voice and telephony, including calling policies, phone number management and assignment, voice applications, and resource account creation and management.",
+      "quote": "| Teams Reader | Read everything in the Teams admin center, but not update anything",
       "severity": null,
       "fix": null
     },
     {
       "n": 88,
       "where": "Governance controls: roles",
-      "type": "role",
-      "claim": "Teams Reader provides read access to the Teams admin center.",
+      "type": "licensing",
+      "claim": "For the listed voice-management capabilities, the administrator account must hold a valid Teams licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Reader | Read everything in the Teams admin center, but not update anything",
+      "quote": "^3^ Teams administrator account must have a valid Teams license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 89,
-      "where": "Governance controls: roles",
-      "type": "role",
-      "claim": "Teams Reader does not permit updates to the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Reader | Read everything in the Teams admin center, but not update anything",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
-      "where": "Governance controls: administrator licensing",
-      "type": "licensing",
-      "claim": "The administrator account needs a valid Teams licence for the cited voice-management capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Manage voice, including calling policies, phone number inventory and assignment, and voice application policies.^1,3^\n3 Teams administrator account must have a valid Teams license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "Governance controls: PowerShell policy updates",
+      "where": "Governance controls: policy parameters",
       "type": "behaviour",
-      "claim": "Set-CsTeamsCallingPolicy changes only supplied parameters and preserves the others.",
+      "claim": "Set-CsTeamsCallingPolicy changes only parameters explicitly specified and preserves the others.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
       "quote": "Only the parameters specified are changed. Other parameters keep their existing values.",
@@ -1027,10 +1005,21 @@
       "fix": null
     },
     {
-      "n": 92,
-      "where": "Governance controls: group assignment module version",
-      "type": "command",
-      "claim": "Grant-CsTeamsCallingPolicy group assignment requires Teams PowerShell module 4.5.1-preview or later.",
+      "n": 90,
+      "where": "Governance controls: Copilot and Transcription interaction",
+      "type": "behaviour",
+      "claim": "Turning Copilot on and call transcription off configures Copilot for use only during calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
+      "quote": "To enable this mode, you must use the Teams calling policy to turn on Copilot and turn off transcription for calls.",
+      "severity": "minor",
+      "fix": "After this sentence add: 'For Teams phone devices, however, Microsoft's phone guide says Copilot requires Copilot set to Enabled with Transcript and/or Cloud Recording for Calling enabled.' Cite the already listed https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones, Step 2, which documents this device-specific requirement."
+    },
+    {
+      "n": 91,
+      "where": "Governance controls: group assignment PowerShell",
+      "type": "availability",
+      "claim": "Grant-CsTeamsCallingPolicy group assignment requires Teams PowerShell 4.5.1-preview or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy",
       "quote": "The GrantToGroup syntax is supported in Teams PowerShell Module 4.5.1-preview or later.",
@@ -1038,21 +1027,21 @@
       "fix": null
     },
     {
-      "n": 93,
+      "n": 92,
       "where": "Governance controls: Activity log",
       "type": "admin-path",
-      "claim": "The Teams admin center Activity log is reached through Dashboard > Activity Log > View details.",
+      "claim": "Open the Teams admin center Activity log through Dashboard > Activity Log > View details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
-      "quote": "In the left navigation of the Microsoft Teams admin center, go to Dashboard, and then under Activity Log, select View details.",
+      "quote": "In the left navigation of the Microsoft Teams admin center, go to **Dashboard**, and then under **Activity Log**, select **View details**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 94,
+      "n": 93,
       "where": "Governance controls: Activity log",
       "type": "behaviour",
-      "claim": "The Activity log shows group policy operations submitted through the Teams admin center.",
+      "claim": "The Activity log shows group-policy operations performed in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
       "quote": "The activity log shows network record upload information, group policy operations from Teams admin center and PowerShell",
@@ -1060,10 +1049,10 @@
       "fix": null
     },
     {
-      "n": 95,
+      "n": 94,
       "where": "Governance controls: Activity log",
       "type": "behaviour",
-      "claim": "The Activity log also shows group policy operations submitted through PowerShell.",
+      "claim": "The Activity log also shows group-policy operations performed through PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
       "quote": "group policy operations from Teams admin center and PowerShell",
@@ -1071,10 +1060,10 @@
       "fix": null
     },
     {
-      "n": 96,
+      "n": 95,
       "where": "Governance controls: Activity log",
       "type": "behaviour",
-      "claim": "The Activity log shows admin-center batch policy operations for more than 20 users.",
+      "claim": "The Activity log shows batch-policy operations for more than 20 users submitted through the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
       "quote": "batch policy operations (for more than 20 users) from the Teams admin center",
@@ -1082,10 +1071,10 @@
       "fix": null
     },
     {
-      "n": 97,
+      "n": 96,
       "where": "Governance controls: Activity log",
       "type": "behaviour",
-      "claim": "The Activity log displays those policy operations for the last 30 days.",
+      "claim": "The Activity log shows the listed policy operations for the last 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/policy-assignment-overview",
       "quote": "group policy operations from Teams admin center and PowerShell, and batch policy operations (for more than 20 users) from the Teams admin center, for the last 30 days.",
@@ -1093,10 +1082,10 @@
       "fix": null
     },
     {
-      "n": 98,
+      "n": 97,
       "where": "Governance controls: consent audit",
       "type": "behaviour",
-      "claim": "Participants' consent choices are included in the Purview audit log for the call.",
+      "claim": "Participants' recording consent choices are included in the Purview audit log for the call.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "The consent choice for each participant is visible by the admin and is included in the Purview audit log for the call.",
@@ -1104,21 +1093,21 @@
       "fix": null
     },
     {
-      "n": 99,
-      "where": "Governance controls: consent audit filter",
+      "n": 98,
+      "where": "Governance controls: consent audit",
       "type": "admin-path",
       "claim": "Consent data can be viewed using the Added information about call participants filter in Teams calling audit logs in Purview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "You can view consent data using the Added information about call participants filter in the Teams calling audit logs in Purview.",
+      "quote": "You can view consent data using the **Added information about call participants** filter in the Teams calling audit logs in Purview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 100,
+      "n": 99,
       "where": "What to check: Get-CsTeamsCallingPolicy",
       "type": "command",
-      "claim": "Get-CsTeamsCallingPolicy retrieves calling-policy information for review, including the policy that holds PowerShell-only settings such as AIInterpreter.",
+      "claim": "Get-CsTeamsCallingPolicy retrieves calling-policy information for inspecting settings, including those managed only through PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamscallingpolicy",
       "quote": "Returns information about the teams calling policies configured for use in your organization.\nGet-CsTeamsCallingPolicy\n    [[-Identity] <string>]",
@@ -1126,10 +1115,10 @@
       "fix": null
     },
     {
-      "n": 101,
+      "n": 100,
       "where": "Open questions: Copilot default",
       "type": "default",
-      "claim": "The calling-policy section of the Teams settings reference lists Copilot's default as On with saved transcript required.",
+      "claim": "The Teams settings reference lists the calling-policy Copilot default as On with saved transcript required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
       "quote": "| Copilot | On with saved transcript required | Users assigned this setting in this policy can only use Copilot when a licensed user starts transcription during a call.",
@@ -1137,37 +1126,48 @@
       "fix": null
     },
     {
-      "n": 102,
+      "n": 101,
       "where": "Open questions: Copilot default",
       "type": "default",
-      "claim": "The Copilot calls page instead identifies On (Enabled) as the default.",
+      "claim": "The Copilot in Teams calls page instead identifies On (Enabled) as the default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-      "quote": "| On | Enabled | This is the default value.",
+      "quote": "| On | Enabled | **This is the default value**. Call participants can use Copilot with or without transcription during calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
+      "where": "Open questions: CallingSpendUserLimit",
+      "type": "absence",
+      "claim": "The unit for CallingSpendUserLimit remains unspecified in the documentation located.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: CallingSpendUserLimit unit currency cents Teams calling policy; \"CallingSpendUserLimit\" \"currency\"; Teams Calling Plans spending limits amount unit user monthly limit cents. Read New-/Set-CsTeamsCallingPolicy parameter sections; neither states a unit.",
       "severity": null,
       "fix": null
     },
     {
       "n": 103,
-      "where": "Open questions: CallingSpendUserLimit",
-      "type": "absence",
-      "claim": "The unit for CallingSpendUserLimit remains undocumented in the material found for this check.",
+      "where": "Why it matters: Copilot summary for transferred calls",
+      "type": "applicability",
+      "claim": "Copilot summaries for transferred calls depend on the recording or transcription settings discussed here.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: CallingSpendUserLimit unit currency limit Teams calling policy; CallingSpendUserLimit currency. Opened New-CsTeamsCallingPolicy and Set-CsTeamsCallingPolicy: both describe a maximum outgoing PSTN spend and a positive integer, but specify no currency or monetary unit.",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones",
+      "quote": "Copilot doesn't generate a summary if transcription or recording isn't turned on.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T09:15:27.824Z",
+    "at": "2026-12-15T08:36:08.657Z",
     "summary": {
       "links": 16,
-      "unreachable": 0,
+      "unreachable": 9,
       "uiPaths": 9,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 10,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 4,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1178,8 +1178,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
@@ -1198,13 +1198,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/batch-group-policy-assignment-edu",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
@@ -1213,8 +1213,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
@@ -1228,28 +1228,28 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamscallingpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1271,16 +1271,16 @@
         "side": "api",
         "governs": "Creation of a custom calling policy",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "New-CsTeamsCallingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which group receives a calling policy, and its rank",
         "docs": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Voice",
           "Calling policies",
@@ -1289,7 +1289,9 @@
         ],
         "missing": [
           "Voice",
-          "Calling policies"
+          "Calling policies",
+          "Group policy assignment",
+          "Add group"
         ]
       },
       {
@@ -1297,16 +1299,16 @@
         "side": "api",
         "governs": "Which group receives a calling policy, and its rank",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Grant-CsTeamsCallingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which calling policy an individual user holds",
         "docs": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Voice",
           "Calling policies",
@@ -1314,7 +1316,8 @@
         ],
         "missing": [
           "Voice",
-          "Calling policies"
+          "Calling policies",
+          "Assign users"
         ]
       },
       {
@@ -1322,9 +1325,9 @@
         "side": "api",
         "governs": "Which calling policy an individual user holds",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Grant-CsTeamsCallingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
@@ -1398,22 +1401,26 @@
         "side": "ui",
         "governs": "Whether and how Copilot is available in Teams calls",
         "docs": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Voice",
           "Calling policies",
           "Copilot"
         ],
-        "missing": []
+        "missing": [
+          "Voice",
+          "Calling policies",
+          "Copilot"
+        ]
       },
       {
         "index": 6,
         "side": "api",
         "governs": "Whether and how Copilot is available in Teams calls",
         "docs": "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsCallingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 7,
@@ -1489,6 +1496,12 @@
       "date": "2026-12-10",
       "status": "verified-with-gaps",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

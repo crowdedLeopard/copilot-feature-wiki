@@ -85,15 +85,17 @@ changes:
     note: "Corrected the Copilot prerequisite-licence statement, qualified the SharePoint Advanced Management requirement for snapshot reports, removed an audit checklist step without a control, and set the action to act now."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -190,8 +192,8 @@ cost: Medium. Microsoft's page says the feature is included with a Microsoft Cop
 impact: Low. Microsoft's page says the feature is available to SharePoint administrators, so only a small admin group notices it; end users see no change.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Reports > Data access governance in the SharePoint admin center reaches the reports used as the alternative to Copilot guidance. | Found: In the left pane, expand **Reports** and then select **Data access governance**. | Fix: Complete the route for generating the snapshot report: 'Reports > Data access governance > Site permissions across your organization > View reports > Create report'. The final button is 'Run reports' for subsequent runs. Add https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report to sources and use it as this UI side's docs URL. | Source: https://learn.microsoft.com/sharepoint/data-access-governance-reports
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Reports > Data access governance in the SharePoint admin center reaches the reports used as the alternative to Copilot guidance. | Found: In the left pane, expand **Reports** and then select **Data access governance**. | Fix: Complete the UI path as 'Reports > Data access governance > Site permissions across your organization > View reports > Create report'. The final button is 'Run reports' for subsequent runs. Add https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report to sources and use it as controls[1].ui.docs; it documents View reports and Create report. | Source: https://learn.microsoft.com/sharepoint/data-access-governance-reports
 -->

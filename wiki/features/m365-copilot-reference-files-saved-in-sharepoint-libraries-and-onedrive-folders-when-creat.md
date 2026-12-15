@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "add-on"
-  notes: "Microsoft describes Microsoft 365 Copilot as an add-on plan and the Premium licence as the full experience of Copilot in PowerPoint. Which licence tier covers this feature, and any meter, is not yet published."
+  notes: "Microsoft describes Microsoft 365 Copilot as an add-on plan. The service description lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence; no separate licence specific to implicit SharePoint and OneDrive file references, and no meter, is published."
 audiences: ["m365-admin","security","change-adoption"]
 tags: ["powerpoint","m365-copilot","sharepoint","onedrive","oversharing","sensitivity-labels"]
 sources:
@@ -64,7 +64,7 @@ controls:
     note: "Applies to organization-wide search and Microsoft Copilot discovery scenarios, including tenant-wide content discovery. Existing permissions and direct access are unchanged."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-12-14"
+updated: "2026-12-15"
 roadmapModified: "2026-10-22T22:58:40"
 changes:
   - date: "2026-11-19"
@@ -87,19 +87,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-15"
+    note: "Corrected after the independent check: Cost and licensing now states that the service description lists Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence; the meter question stays open."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "1728aca0faf126dbecf9b3608f067afd"
+  contradicted: 0
+  attempts: 0
+  hash: "451fd69c266e132abdec6f295cd600ea"
 ---
 
 ## What's changing
@@ -135,7 +139,7 @@ Microsoft has not stated what happens on arrival, so base any plan on the fact t
 
 ## Cost and licensing
 
-Microsoft's service description page calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites. The Microsoft Copilot overview describes the Premium licence as the Microsoft 365 Copilot add-on licence with the full experience of Copilot in Word, Excel, PowerPoint and OneNote, and describes a Basic experience for users without the add-on that can use Copilot in those apps, subject to fair use limits. Which of these covers file references from SharePoint and OneDrive is not yet published for this feature.
+Microsoft's service description page calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites. The Microsoft Copilot overview describes the Premium licence as the Microsoft 365 Copilot add-on licence with the full experience of Copilot in Word, Excel, PowerPoint and OneNote, and describes a Basic experience for users without the add-on that can use Copilot in those apps, subject to fair use limits. The service description lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence. No separate licence specific to implicit SharePoint and OneDrive file references is published.
 
 The release notes entry for this feature names no separate charge or meter, and a meter for it is not yet published. The indirect costs are admin time to review oversharing on sites and libraries and communication to users.
 
@@ -180,18 +184,10 @@ Microsoft Learn documents no switch that turns this file-reference capability on
 ## Open questions
 
 - Is the file-reference capability on by default for all users with Copilot in PowerPoint, and is there an admin setting to turn it off? Watch the Microsoft 365 Copilot release notes and the roadmap item.
-- Which Copilot licence tier covers file references in Agent Mode in PowerPoint, and is any Copilot Credits meter involved?
+- Is any Copilot Credits meter involved in file references in Agent Mode in PowerPoint?
 
 <!-- rationale
 risk: Medium. Copilot can now pull a named SharePoint or OneDrive file into a new deck, so content that is overshared becomes easier to surface; existing permissions, labels and Restricted Content Discovery still apply.
 cost: Low. Microsoft publishes no separate meter or charge for this feature; the known cost is the Microsoft 365 Copilot licence the user needs for the full experience in PowerPoint, plus admin time to review oversharing.
 impact: Medium. Users of Copilot in PowerPoint on Desktop notice it, because they can name a file in a prompt instead of attaching it; it does not change anything for users who do not use Copilot in PowerPoint.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Open questions / absence: Microsoft has not published which Copilot licence tier covers file references in Agent Mode in PowerPoint. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ ^2^ Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the tier-not-published statement in licensing.notes, Cost and licensing, and the licence part of Open questions with: 'The service description lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence. No separate licence specific to implicit SharePoint and OneDrive file references is published.' Keep the meter question separate. The roadmap places this capability in Agent Mode; https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office states that editing was previously marketed as Agent Mode. Cite that page alongside the existing service-description source. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: The overview says Microsoft 365 Copilot Basic users without the add-on can use Copilot in Office apps including PowerPoint. | Found: You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: After the Basic description add: 'The service description separately marks Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Premium feature requiring a Microsoft 365 Copilot licence, whereas the overview lists presentation creation and editing among Basic capabilities.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

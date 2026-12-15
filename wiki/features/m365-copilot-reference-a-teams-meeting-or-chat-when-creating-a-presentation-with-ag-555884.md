@@ -76,7 +76,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-12-13"
+updated: "2026-12-15"
 roadmapModified: "2026-06-02T23:00:40"
 changes:
   - date: "2026-11-24"
@@ -99,19 +99,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-15"
+    note: "Corrected licensing: users without the Copilot add-on can use Copilot inside PowerPoint only with Microsoft 365 Copilot (Basic); standalone Copilot Chat (Basic) does not give that in-app access."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-15"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2fe8b5cfe80d181ff7c6109bbfd10117"
+  contradicted: 0
+  attempts: 0
+  hash: "8f909588d03b8b2efc83409477f852ae"
 ---
 
 ## What's changing
@@ -149,7 +153,7 @@ Users choose whether to reference a Teams meeting or chat when creating a presen
 
 ## Cost and licensing
 
-The Microsoft Copilot overview says users with the Microsoft 365 Copilot add-on licence have access to the full experience of Copilot in Word, Excel, PowerPoint and OneNote, and that users without it can still use Copilot in those apps, with some features subject to fair use limits. The requirements page adds that chat experiences in Word, Excel and PowerPoint vary depending on the user's licence and tenant configuration.
+The Microsoft Copilot overview says users with the Microsoft 365 Copilot add-on licence have access to the full experience of Copilot in Word, Excel, PowerPoint and OneNote, and that Microsoft 365 Copilot (Basic) users without the add-on can use Copilot inside these apps, with some features subject to fair use limits; standalone Copilot Chat (Basic) does not provide that in-app access. The requirements page adds that chat experiences in Word, Excel and PowerPoint vary depending on the user's licence and tenant configuration.
 
 Microsoft's service description lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Microsoft 365 Copilot (Premium) feature, and states that a Microsoft 365 Copilot licence is required to access it. Microsoft's release notes give Agent Mode as the former name of Edit with Copilot in Excel. The release-notes entry for this feature does not name a separate licence for Teams references, and a meter specific to this feature is not yet published. Beyond that licence, admin time to assign licences and brief users is the only cost the sources show.
 
@@ -201,8 +205,8 @@ cost: Low. The only cost the sources show is admin time and the Microsoft 365 Co
 impact: Medium. Users of Agent Mode in PowerPoint on desktop notice it, because they can now name a Teams meeting or chat in a prompt; the roadmap record gives Desktop as the platform for this item.
 -->
 
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: first paragraph / licensing: Users without the Microsoft 365 Copilot add-on can still use Copilot in Word, Excel, PowerPoint and OneNote. | Found: You **don't** have the Microsoft 365 Copilot add-on license and **don't** have access to Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Replace the clause about users without the add-on with: 'Microsoft 365 Copilot (Basic) users without the add-on can use Copilot inside these apps, with some features subject to fair use limits; standalone Copilot Chat (Basic) does not provide that in-app access.' The distinction is in https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Open questions: meeting prerequisites / absence: The precise transcript, recap, recording and meeting-policy prerequisites specific to PowerPoint Teams references remain open. | Found: Searched: PowerPoint reference Teams meeting transcript recording prerequisite. Opened release notes and Copilot requirements. The latter says to configure transcription or recording for post-meeting references, but does not detail this PowerPoint workflow. | Fix: Replace the second open question with: 'Beyond the general requirement to configure transcription or recording for Copilot to reference meeting content after it ends, what additional prerequisites apply specifically to Teams references in PowerPoint?' The general requirement is documented at https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements under Microsoft 365 app and service requirements, Teams.
 -->

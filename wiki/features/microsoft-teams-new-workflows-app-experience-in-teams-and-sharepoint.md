@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 491632"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=491632"
     kind: "roadmap"
+  - title: "Release notes for Microsoft Teams admin features"
+    url: "https://learn.microsoft.com/officeupdates/teams-admin"
+    kind: "learn"
   - title: "Install the Workflows app in Microsoft Teams"
     url: "https://learn.microsoft.com/power-automate/teams/install-teams-app"
     kind: "learn"
@@ -42,6 +45,12 @@ sources:
     kind: "learn"
   - title: "Secure the default environment"
     url: "https://learn.microsoft.com/power-platform/guidance/adoption/secure-default-environment"
+    kind: "learn"
+  - title: "Manage and govern the default Power Platform environment"
+    url: "https://learn.microsoft.com/power-platform/guidance/adoption/manage-default-environment"
+    kind: "learn"
+  - title: "Change the owner of a cloud flow"
+    url: "https://learn.microsoft.com/power-automate/change-cloud-flow-owner"
     kind: "learn"
   - title: "Manage data policies"
     url: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
@@ -99,7 +108,7 @@ controls:
     note: "Connectors are assigned to Business, Non-Business or Blocked in the policy wizard. Tenant-level policies need the Power Platform Administrator role. UpdatedPolicy is the DLPPolicyDefinition object the policy is updated to."
 confidence: "medium"
 created: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-15"
 roadmapModified: "2026-03-06T00:00:43"
 changes:
   - date: "2026-12-12"
@@ -112,26 +121,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-15"
+    note: "Corrected: Learn's Teams admin release notes do describe the new Workflows experience; Scope now states that flows created from SharePoint always use the default environment, and that open question is removed."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 59
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "c4c1c04f0f1a18fd31033753c6975602"
+  contradicted: 0
+  attempts: 0
+  hash: "023f40d610e3d3447b1fa44866d94920"
 ---
 
 ## What's changing
 
 Microsoft is redesigning the Workflows app so that everyday Teams and SharePoint users can create automations in three steps or less. The roadmap item states that the new experience is fully launched in Teams and is coming to SharePoint lists and libraries soon.
 
-Microsoft Learn does not describe the redesigned experience yet, so what follows about it is the roadmap's description. Learn does document the Workflows app it builds on. The Power Automate app in Teams is now called Workflows, and the flows it creates are Power Automate cloud flows that can also be opened in Power Automate. Any flow created from the Workflows app is located in the organisation's default environment, and the app must be enabled in the Teams admin center for it to work. Makers sign in to each connector a flow uses when they set it up.
+Microsoft Learn's [Teams admin release notes](https://learn.microsoft.com/officeupdates/teams-admin) also describe the simpler, faster experience for creating automations in three steps or less; the rollout description here comes from the roadmap. Learn does document the Workflows app it builds on. The Power Automate app in Teams is now called Workflows, and the flows it creates are Power Automate cloud flows that can also be opened in Power Automate. Any flow created from the Workflows app is located in the organisation's default environment, and the app must be enabled in the Teams admin center for it to work. Makers sign in to each connector a flow uses when they set it up.
 
 The roadmap record lists the item as Launched, with a preview date of September CY2025 and a target date of February CY2026, for General Availability and Targeted Release, on Desktop and Mac, in the Worldwide (Standard Multi-Tenant) cloud. The record gives no separate date for SharePoint. Microsoft has not stated whether the new experience replaces the current one for every user or what users see on arrival.
 
@@ -172,7 +185,7 @@ Microsoft has not stated what happens on arrival. No source says the app's avail
 - **Clouds:** Worldwide (Standard Multi-Tenant) on the roadmap record. The Workflows app page states that the app isn't available in Microsoft 365 Government tenants.
 - **Platforms:** Desktop and Mac, per the record.
 - **Rollout:** General Availability and Targeted Release, per the record.
-- **Where flows live:** the organisation's default Power Platform environment.
+- **Where flows live:** the organisation's default Power Platform environment. Microsoft also states that Power Automate flows created from SharePoint always use the default environment ([Manage and govern the default Power Platform environment](https://learn.microsoft.com/power-platform/guidance/adoption/manage-default-environment)).
 - **Roles:** for the tenant-level data policy recommended here, sign in with the Power Platform Administrator role.
 
 ## Governance guidance
@@ -212,19 +225,9 @@ Microsoft has not stated what happens on arrival. No source says the app's avail
 - When will the Workflows experience reach SharePoint lists and libraries, and which SharePoint setting will govern it? Watch Message center and the SharePoint Learn pages.
 - Does the redesigned app replace the current Workflows experience for every user, and do existing flows appear in it unchanged? Watch the Workflows app pages on Learn.
 - Will the three-step experience offer premium connectors to users without a premium licence, or limit itself to standard connectors?
-- Will flows built in SharePoint lists and libraries also be created in the default environment?
 
 <!-- rationale
 risk: Medium. Making flow creation easier puts more user-owned flows in the default environment, which every employee can reach; the Teams app controls and Power Platform data policies cover it once they are set.
 cost: Low. Microsoft 365 licences carry the right to create and run cloud flows with standard connectors; Microsoft 365 seeded licences do not include premium connectors, custom connectors or on-premises gateways. The visible cost is admin time and user guidance.
 impact: Medium. Teams users who build or manage workflows see the redesigned app; SharePoint list and library users meet it when it reaches SharePoint.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing, second paragraph / absence: Microsoft Learn does not describe the redesigned experience yet. | Found: New Workflows app experience in Teams and SharePoint: The new Workflows app is to provide an experience that's both simpler and faster to enable everyday Teams and SharePoint users to create automations in three steps or less. | Fix: Replace the sentence with: 'Microsoft Learn's Teams admin release notes also describe the simpler, faster experience for creating automations in three steps or less; the rollout description here comes from the roadmap.' Cite https://learn.microsoft.com/officeupdates/teams-admin and add it to sources. | Source: https://learn.microsoft.com/officeupdates/teams-admin
-- [contradicted, blocker] Open questions, final bullet / absence: Whether Power Automate flows built from SharePoint lists and libraries use the default environment remains an open question. | Found: The Set-AdminPowerAppSharepointFormEnvironment cmdlet applies only to SharePoint forms customized by Power Apps. Power Automate flows created from SharePoint always use the default environment. | Fix: Remove the final Open questions bullet. In Scope, replace the Where flows live bullet with: '**Where flows live:** the organisation's default Power Platform environment. Microsoft also states that Power Automate flows created from SharePoint always use the default environment.' Cite https://learn.microsoft.com/power-platform/guidance/adoption/manage-default-environment and add it to sources. | Source: https://learn.microsoft.com/power-platform/guidance/adoption/manage-default-environment
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; rationale: risk / behaviour: A newly created flow is owned by the person who built it. | Found: When a flow is created, the creator is automatically set as the flow owner. | Fix: Add https://learn.microsoft.com/power-automate/change-cloud-flow-owner to sources for the statement that a flow's creator becomes its owner. | Source: https://learn.microsoft.com/power-automate/change-cloud-flow-owner
 -->

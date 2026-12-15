@@ -95,15 +95,17 @@ changes:
     note: "Corrected: the sensitivity-label forwarding restriction now states that it needs Teams Premium with a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription, citing the Teams Premium licensing page."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-15"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0

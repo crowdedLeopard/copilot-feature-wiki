@@ -4,8 +4,8 @@ title: "Oversharing: what can Copilot surface that people should not see, and ho
 slug: "oversharing"
 summary: "Oversharing is content open to more people than need it. Copilot respects existing permissions, so it can surface overshared content to anyone with access. Administrators find it with SharePoint and Purview reports and contain or fix it with site and sharing controls."
 created: "2026-11-29"
-updated: "2026-11-30"
-version: 2
+updated: "2026-12-15"
+version: 3
 tags: ["oversharing","sharepoint","onedrive","sharing","sharepoint-advanced-management","dspm","m365-copilot","purview","restricted-content-discovery","information-protection"]
 covers: []
 sources:
@@ -27,7 +27,10 @@ sources:
   - title: "Data access governance reports for SharePoint and OneDrive sites"
     url: "https://learn.microsoft.com/sharepoint/data-access-governance-reports"
     kind: "learn"
-  - title: "Get ready for Microsoft 365 Copilot and agents with SharePoint Advanced Management"
+  - title: "Get your organization's site permissions baseline with the snapshot report"
+    url: "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report"
+    kind: "learn"
+  - title: "Get ready for Microsoft Copilot and agents with SharePoint Advanced Management"
     url: "https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management"
     kind: "learn"
   - title: "Start-SPODataAccessGovernanceInsight"
@@ -60,7 +63,13 @@ sources:
   - title: "Configure sharing agents with embedded maker credentials"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials"
     kind: "learn"
-related: ["restricted-content-discovery","sensitivity-labels","agent-identity","role-groups","auditing","microsoft-purview-dspm-data-risk-assessments-item-level-investigation-and-remediati-523202","m365-copilot-files-found-via-chat-search-can-be-now-analyzed-by-code-interpreter","copilot-studio-safe-sharing-credential-oversharing"]
+  - title: "Microsoft 365 Copilot release notes"
+    url: "https://learn.microsoft.com/copilot/improve/release-notes"
+    kind: "learn"
+  - title: "Apply principles of Zero Trust to Microsoft Copilot"
+    url: "https://learn.microsoft.com/security/zero-trust/copilots/zero-trust-microsoft-365-copilot"
+    kind: "learn"
+related: ["restricted-content-discovery","sensitivity-labels","agent-identity","role-groups","auditing","microsoft-purview-dspm-data-risk-assessments-item-level-investigation-and-remediati-523202","m365-copilot-files-found-via-chat-search-can-be-now-analyzed-by-code-interpreter"]
 controls:
   - governs: "Organisation-level external sharing level for SharePoint and OneDrive"
     scope: "tenant"
@@ -99,8 +108,8 @@ controls:
     scope: "tenant"
     ui:
       surface: "SharePoint admin center"
-      path: "Reports > Data access governance > Snapshot reports > View reports"
-      docs: "https://learn.microsoft.com/sharepoint/data-access-governance-reports"
+      path: "Reports > Data access governance > Snapshot reports > Site permissions across your organization > View reports"
+      docs: "https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report"
     api:
       kind: "powershell"
       call: "Start-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers -Workload SharePoint -ReportType Snapshot -Name <report-name> -CountOfUsersMoreThan <number>"
@@ -110,12 +119,12 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "DSPM > Discover > Data risk assessments > Create custom assessment > Scan level > Item-level"
+      path: "DSPM > Discover > Data risk assessments > Microsoft 365 > Create custom assessment > Scan level > Item-level"
       docs: "https://learn.microsoft.com/purview/data-security-posture-management-oversharing"
     api: null
     note: "Item-level scanning needs a registered Microsoft Entra application, authenticated on the Scan level page."
 confidence: "medium"
-dependents: 47
+dependents: 106
 changes:
   - date: "2026-11-29"
     note: "New concept page: how Copilot surfaces overshared content, how DAG reports and DSPM data risk assessments find it, and the SharePoint controls that contain and fix it."
@@ -127,18 +136,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Corrected: baseline report path ends at Site permissions across your organization > View reports; DSPM paths include the Microsoft 365 tab; notes that Microsoft's pages differ on Restricted Content Discovery and recent interactions; sources added."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
-  version: 2
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 103
+  confirmed: 103
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "8c28022080d5e0d15f088542b4e7f54e"
+  hash: "10e66a69647a22469504f3fdb2174ab3"
 ---
 
 ## What it is
@@ -155,6 +168,8 @@ Copilot grounds its responses in the data a user already has permission to acces
 | Find | Data risk assessments in Microsoft Purview Data Security Posture Management (DSPM) | A weekly default scan of the top 100 SharePoint sites by usage, plus custom and item-level scans |
 | Contain | [Restricted Content Discovery](/concepts/restricted-content-discovery/), restricted site access, a DLP policy for Copilot | Limit a site's content in organisation-wide search and Copilot discovery (this does not prevent summarising an open document), limit a site to named groups, or stop Copilot summarising labelled items |
 | Fix | Sharing settings, site access reviews, sensitivity labels, retention | Narrow sharing, have site owners correct permissions, label or delete old content |
+
+The [SAM features table](https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license) describes an exception for recent interactions; the [Restricted Content Discovery page](https://learn.microsoft.com/sharepoint/restricted-content-discovery) says recently interacted files are included.
 
 Microsoft describes these SharePoint, OneDrive and Purview controls as limiting what Copilot can discover and reference without changing the underlying user permissions. Containment buys time; the fix step is what removes the exposure.
 
@@ -192,8 +207,8 @@ The starting point is permissive: Microsoft's SharePoint readiness guidance says
 <tr><td data-label="Control"><strong>Organisation-level external sharing level for SharePoint and OneDrive</strong><br><small>Tenant</small><br><small class="controls__note">OneDrive has its own -OneDriveSharingCapability parameter. Requires a SharePoint Online administrator.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Sharing › External sharing <a href="https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -SharingCapability &lt;SharingCapabilities&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether site-level access restriction can be used in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Must be on before any site can be restricted; can take up to one hour.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Access control › Site-level access restriction › Allow access restriction <a href="https://learn.microsoft.com/sharepoint/restricted-access-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableRestrictedAccessControl $true</code> <a href="https://learn.microsoft.com/sharepoint/restricted-access-control" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which groups' members can open a given site, in Copilot and search as well</strong><br><small>Site</small><br><small class="controls__note">Groups are set with -RestrictedAccessControlGroups; up to 10 per site. Needs SharePoint Advanced Management. On shared channel sites it applies only to internal users in the resource tenant.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › site › Settings › Restricted site access › Edit › Restrict SharePoint site access to only users in specified groups <a href="https://learn.microsoft.com/sharepoint/restricted-access-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictedAccessControl $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Oversharing baseline: report of sites by number of permissioned users</strong><br><small>Tenant</small><br><small class="controls__note">Requires a SharePoint Advanced Management licence and the SharePoint administrator role.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Reports › Data access governance › Snapshot reports › View reports <a href="https://learn.microsoft.com/sharepoint/data-access-governance-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Start-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers -Workload SharePoint -ReportType Snapshot -Name &lt;report-name&gt; -CountOfUsersMoreThan &lt;number&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Custom data risk assessments, including item-level scanning and remediation of overshared SharePoint items</strong><br><small>Tenant</small><br><small class="controls__note">Item-level scanning needs a registered Microsoft Entra application, authenticated on the Scan level page.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>DSPM › Discover › Data risk assessments › Create custom assessment › Scan level › Item-level <a href="https://learn.microsoft.com/purview/data-security-posture-management-oversharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Oversharing baseline: report of sites by number of permissioned users</strong><br><small>Tenant</small><br><small class="controls__note">Requires a SharePoint Advanced Management licence and the SharePoint administrator role.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Reports › Data access governance › Snapshot reports › Site permissions across your organization › View reports <a href="https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Start-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers -Workload SharePoint -ReportType Snapshot -Name &lt;report-name&gt; -CountOfUsersMoreThan &lt;number&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Custom data risk assessments, including item-level scanning and remediation of overshared SharePoint items</strong><br><small>Tenant</small><br><small class="controls__note">Item-level scanning needs a registered Microsoft Entra application, authenticated on the Scan level page.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>DSPM › Discover › Data risk assessments › Microsoft 365 › Create custom assessment › Scan level › Item-level <a href="https://learn.microsoft.com/purview/data-security-posture-management-oversharing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -207,7 +222,7 @@ The starting point is permissive: Microsoft's SharePoint readiness guidance says
 
 - Record the external sharing level for SharePoint and OneDrive under Policies > Sharing in the SharePoint admin centre.
 - Run the DAG site permissions report and list the sites with the most permissioned users and EEEU access.
-- Open DSPM > Discover > Data risk assessments, read the default assessment and run a custom assessment for sensitive sites outside the top 100.
+- Open DSPM > Discover > Data risk assessments > Microsoft 365, read the default assessment and run a custom assessment for sensitive sites outside the top 100.
 - Confirm whether site-level access restriction is allowed for the organisation and which sensitive sites use it.
 - Check that the shared and private channel sites of restricted teams carry their own restriction.
 
@@ -217,12 +232,9 @@ The starting point is permissive: Microsoft's SharePoint readiness guidance says
 - Which DSPM options used against oversharing fall under pay-as-you-go billing, and at what rate?
 - Will Microsoft publish an API or cmdlet to create and run data risk assessments?
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Tenant site access restriction is enabled at Policies > Access control > Site-level access restriction > Allow access restriction. | Found: Expand Policies and select Access control. Select Site-level access restriction. Select Allow access restriction and then select Save. | Fix: Keep this path. Add: 'The SharePoint readiness guide instead calls the option Enable site access restriction; the control's own article gives Site-level access restriction > Allow access restriction.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management and https://learn.microsoft.com/sharepoint/restricted-access-control. | Source: https://learn.microsoft.com/sharepoint/restricted-access-control
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: The baseline report is reached at Reports > Data access governance > Snapshot reports > View reports. | Found: From the Data access governance landing page, select View reports under Site permissions across your organization. | Fix: Replace the path with 'Reports > Data access governance > Snapshot reports > Site permissions across your organization > View reports' and set controls[3].ui.docs to https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report. The cited overview establishes Reports > Data access governance and the Snapshot reports category; the report article supplies View reports and its distinguishing heading. | Source: https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report
-- [supported, minor] controls[4].ui; Governance controls table; What to check / admin-path: Item-level assessments are at Purview > DSPM > Discover > Data risk assessments > Create custom assessment > Scan level > Item-level. | Found: For oversharing insights in SharePoint and OneDrive, use the Microsoft 365 tab Select Item-level on the Scan level page, and then Authenticate to specify the Entra application information. | Fix: Add the assessment-list tab: 'DSPM > Discover > Data risk assessments > Microsoft 365 > Create custom assessment > Scan level > Item-level'. In What to check, use 'DSPM > Discover > Data risk assessments > Microsoft 365' for the SharePoint default assessment. | Source: https://learn.microsoft.com/purview/data-security-posture-management-oversharing
-- [supported, minor] How it works: Contain row / applicability: Restricted Content Discovery limits SharePoint content in organisation-wide search and Copilot discovery. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add: 'The SAM features table describes an exception for recent interactions, whereas the Restricted Content Discovery page says recently interacted files are included in the restriction.' Cite https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license and https://learn.microsoft.com/sharepoint/restricted-content-discovery. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [supported, minor] Why it matters: code interpreter example; sources / behaviour: Code interpreter can analyse files found through Copilot Chat enterprise search. | Found: Copilot's code interpreter can now analyze files found via enterprise search in Chat, even if they weren't manually uploaded or linked. | Fix: Add the supporting Microsoft sources missing from the source list, together: https://learn.microsoft.com/microsoft-365/copilot/release-notes for code interpreter; https://learn.microsoft.com/security/zero-trust/copilots/zero-trust-microsoft-365-copilot#step-7-deploy-or-validate-minimum-user-permissions-to-data for the oversharing definition; https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report for the baseline report's final navigation. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [supported, minor] controls[1].ui / admin-path: The tenant restriction path is SharePoint admin center > Policies > Access control > Site-level access restriction > Allow access restriction. | Found: Expand Policies and select Access control. Select Site-level access restriction. Select Allow access restriction and then select Save. | Fix: Keep the cited path. Add to its note: 'Microsoft's readiness guide instead calls the option Enable site access restriction: https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management; the dedicated restricted access control page uses Site-level access restriction > Allow access restriction.' | Source: https://learn.microsoft.com/sharepoint/restricted-access-control
+- [supported, minor] controls[3].ui / admin-path: The site permissions baseline is reached through Reports > Data access governance > Snapshot reports > Site permissions across your organization > View reports. | Found: From the Data access governance landing page, select View reports under Site permissions across your organization. Select Create report to generate your first report. | Fix: Extend the first-report path to 'Reports > Data access governance > Snapshot reports > Site permissions across your organization > View reports > Create report'. Add to the note: 'For an existing report, select Run reports when enabled.' These actions are documented at https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report. | Source: https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report
 -->

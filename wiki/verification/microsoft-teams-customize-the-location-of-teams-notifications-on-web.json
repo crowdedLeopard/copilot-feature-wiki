@@ -3,7 +3,7 @@
   "roadmapId": 480720,
   "title": "Microsoft Teams on the web: users choose which screen corner shows notifications",
   "status": "verified-with-gaps",
-  "date": "2026-12-12",
+  "date": "2026-12-15",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,7 +12,7 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 33: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 36: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
@@ -24,13 +24,13 @@
     "major": 1,
     "minor": 2
   },
-  "summary": "The roadmap facts, product-level licensing and absence of a documented administrator control are supported. Two absolute assurances about data access and autonomous actions exceed the evidence. The discussion of the undocumented web settings route should acknowledge Microsoft's related Windows instructions without assuming they apply to the web.",
+  "summary": "The roadmap details, existing Teams licensing and absence of a documented administrator control are supported. Two assurances about autonomous actions and data access go beyond the published evidence. The discussion of the missing web settings route should acknowledge Microsoft's related Windows instructions without assuming they apply to the web.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Why it matters; controls[0].note; Governance guidance",
       "type": "record",
-      "claim": "The roadmap describes a personal choice of where Teams notifications appear when using Teams on the web.",
+      "claim": "Teams on the web lets each user choose where notifications appear on their screen.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can now customize where your Teams notification appear on your screen when using Teams on web.",
@@ -41,7 +41,7 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The available positions listed by the roadmap are bottom right, top right, bottom left and top left.",
+      "claim": "The roadmap lists bottom right, top right, bottom left and top left as the available positions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Options include bottom right, top right, bottom left, and top left, allowing you to choose the most convenient and least intrusive location for a better experience and productivity.",
@@ -52,18 +52,18 @@
       "n": 3,
       "where": "front matter: defaultState; summary; Why it matters",
       "type": "default",
-      "claim": "The position change is user-opt-in rather than dependent on an administrator enabling it.",
+      "claim": "The position choice is user-opt-in, with no administrator enabling step documented.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "You can now customize where your Teams notification appear on your screen when using Teams on web. Searched: Teams web notification position admin policy powershell corner; no enabling switch found in the settings/policies and notification-policy references.",
+      "quote": "You can now customize where your Teams notification appear on your screen when using Teams on web. Searched: Teams web notification position screen corner admin policy PowerShell default; opened settings/policies and Set-CsTeamsNotificationAndFeedsPolicy; no position-enabling switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "front matter: licensing.model and licensing.notes",
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The licensing model is included under the existing Teams entitlement for an option inside the web client.",
+      "claim": "The licensing model is included because this is an option inside the already licensed Teams web client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
@@ -83,9 +83,20 @@
     },
     {
       "n": 6,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence, add-on or meter specific to this notification-position option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams web customize notification position license pricing meter. Opened Microsoft Teams service description, Teams for Web, and Manage notifications in Microsoft Teams; no position-specific licence, add-on or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "The cost rating is none on the basis that this is an option inside the already licensed Teams web client.",
+      "claim": "The cost rating is none for an option inside the existing Teams web-client entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
@@ -93,7 +104,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -104,7 +115,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is April CY2025.",
@@ -115,7 +126,18 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The listed release phases are General Availability and Targeted Release.",
@@ -126,7 +148,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -137,7 +159,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "front matter: platforms; What's changing; Scope; rationale: impact",
       "type": "record",
       "claim": "Web is the only platform listed in this roadmap record.",
@@ -148,10 +170,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The record was last modified on 2 April 2025.",
+      "claim": "The roadmap record was last modified on 2 April 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-04-02T21:15:43\"",
@@ -159,139 +181,172 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 15,
       "where": "What's changing",
       "type": "absence",
       "claim": "Microsoft Learn does not describe this web notification-position feature at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"Customize\" \"location\" \"notifications\" \"web\"; \"Teams\" \"Position on the screen\". Opened Teams for Web, settings/policies and notification-policy references; no feature-specific Learn description found. The related position instructions are on Microsoft Support.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Open questions: default corner",
-      "type": "absence",
-      "claim": "Microsoft has not stated the default corner for this web option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"notification\" \"position\" \"default\"; Teams web notification location position default corner settings admin policy PowerShell Graph notification position. Opened Teams for Web and Manage notifications in Microsoft Teams; neither specifies this web option's default corner.",
+      "quote": "Searched: \"Teams\" \"notification position\"; \"Teams\" \"notifications\" \"location\" \"web\" \"480720\"; \"Teams\" \"notifications\" \"top left\". Opened Teams for Web, settings/policies and notification-policy references; no web position instructions found on Learn.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Open questions: settings location",
+      "where": "What's changing; Open questions: default corner",
       "type": "absence",
-      "claim": "Microsoft has not explicitly documented where the position option sits in Teams on the web settings.",
+      "claim": "Microsoft has not stated which corner this web option uses by default.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams web notification corner setting saved across browsers devices position notifications appearance. Opened Teams for Web and Manage notifications in Microsoft Teams. Support gives Display > Position on the screen in its Windows tab, without explicitly identifying that route for web.",
-      "severity": "minor",
-      "fix": "Narrow the location statement to: 'Microsoft Support documents Settings > Notifications and activity > Display > Position on the screen in its Windows instructions, but does not explicitly identify that route for Teams on the web.' Cite https://support.microsoft.com/en-us/office/manage-notifications-in-microsoft-teams-1cc31834-5fe5-412b-8edb-43fecc78413d. Keep the web-specific confirmation question open."
-    },
-    {
-      "n": 17,
-      "where": "controls[0] (ui and api both null); summary; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "No tenant or policy control for the position of Teams web notifications is documented on the administrator UI or automation surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams web notification position admin policy powershell corner; \"Teams\" \"notification\" \"location\" \"Graph\" settings. Opened settings-policies-reference and Set-CsTeamsNotificationAndFeedsPolicy; neither documents a position control. Graph results concern sending/subscribing, not position.",
+      "quote": "Searched: \"Teams\" \"notification position\" \"default\"; Teams web notification position screen corner admin policy PowerShell default. Opened Teams for Web and Manage notifications in Microsoft Teams; neither specifies this web option's default corner.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "Scope: Roles",
+      "n": 17,
+      "where": "What's changing; Open questions: settings location",
       "type": "absence",
-      "claim": "Microsoft Learn documents no administrator role for configuring this notification-position option.",
+      "claim": "Microsoft has not explicitly identified where the position option sits in Teams on the web settings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams web notification location position default corner settings admin policy PowerShell Graph notification position. Opened Teams for Web, settings-policies-reference and Set-CsTeamsNotificationAndFeedsPolicy; no administrator role for this position option is given.",
+      "quote": "Searched: \"Teams\" \"Position on the screen\" \"web\"; Teams web notification position screen corner admin policy PowerShell default. Opened Teams for Web and Manage notifications in Microsoft Teams; Support gives a position route under Windows, without explicit web applicability.",
+      "severity": "minor",
+      "fix": "Replace the settings-location statement with: 'Microsoft Support documents Settings > Notifications and activity > Display > Position on the screen in its Windows instructions, but does not explicitly identify that route for Teams on the web.' Cite https://support.microsoft.com/en-us/office/manage-notifications-in-microsoft-teams-1cc31834-5fe5-412b-8edb-43fecc78413d. Keep the web-specific confirmation question open."
+    },
+    {
+      "n": 18,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or policy administrator UI or automation for Teams web notification position is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams web notification screen position administrator role setting Graph API PowerShell policy. Opened Teams settings and policies reference and Set-CsTeamsNotificationAndFeedsPolicy; neither documents a notification-position control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "Scope: Roles",
       "type": "absence",
-      "claim": "Microsoft publishes no licence or add-on specific to this notification-position option.",
+      "claim": "Microsoft Learn documents no administrator role required for this position option.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams web customize notification position location license add-on meter price. Opened Teams service description and Teams for Web; read Teams add-on licenses search excerpts. No entitlement specific to notification position was identified.",
+      "quote": "Searched: Teams web notification screen position administrator role setting Graph API PowerShell policy. Opened Teams for Web, Teams settings and policies reference and Set-CsTeamsNotificationAndFeedsPolicy; no role requirement for position selection found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter for this notification-position option.",
+      "where": "Governance controls: Notifications and feeds section",
+      "type": "admin-path",
+      "claim": "The Teams admin center has a Notifications and feeds section under Teams settings.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams web customize notification position location license add-on meter price. Opened Teams service description and Teams for Web; read Teams add-on licenses search excerpts. No notification-position meter or rate was identified.",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "### Teams settings\n#### Notifications and feeds\n**Navigation:** Teams admin center &gt; Teams &gt; Teams settings",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Scope: Browsers",
-      "type": "availability",
-      "claim": "Teams for Web supports the latest three Microsoft Edge versions on desktop computers.",
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The settings reference's Notifications and feeds section documents only whether suggested feeds can appear in the user's activity feed.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-client-web",
-      "quote": "Teams for Web is supported on the following browsers when running on a desktop computer: ... Microsoft Edge | Latest three versions | Windows, macOS, Linux",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "| Suggested feeds can appear in a user's activity feed | On | When **On**, suggested feeds can appear in a user's activity feed. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Scope: Browsers",
-      "type": "availability",
-      "claim": "Teams for Web supports the latest three Chrome versions on desktop computers.",
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Set-CsTeamsNotificationAndFeedsPolicy can configure notifications about suggested activities and content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-client-web",
-      "quote": "Teams for Web is supported on the following browsers when running on a desktop computer: ... Chrome | Latest three versions | Windows, macOS, Linux",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy",
+      "quote": "The SuggestedFeedsEnabledType parameter in the Microsoft Teams notifications and feeds policy controls whether users receive notifications about suggested activities and content within their Teams environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Scope: Browsers",
-      "type": "availability",
-      "claim": "Teams for Web supports the latest three Firefox versions on desktop computers.",
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Set-CsTeamsNotificationAndFeedsPolicy can configure notifications about trending activities.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-client-web",
-      "quote": "Teams for Web is supported on the following browsers when running on a desktop computer: ... Firefox | Latest three versions | Windows, macOS, Linux",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy",
+      "quote": "The TrendingFeedsEnabledType parameter in the Microsoft Teams notifications and feeds policy controls whether users receive notifications about trending activities within their Teams environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Scope: Browsers",
-      "type": "availability",
-      "claim": "Teams for Web supports the latest two Safari versions on desktop computers.",
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The notification-and-feeds policy reference exposes no setting for notification position.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-client-web",
-      "quote": "Teams for Web is supported on the following browsers when running on a desktop computer: ... Safari | Latest two versions | macOS",
+      "source": null,
+      "quote": "Searched: Teams web notification position screen corner admin policy PowerShell default. Read the full Set-CsTeamsNotificationAndFeedsPolicy reference: its setting parameters are SuggestedFeedsEnabledType and TrendingFeedsEnabledType; none configures position.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
+      "where": "Scope: Browsers",
+      "type": "availability",
+      "claim": "Teams for Web supports the latest three versions of Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-client-web",
+      "quote": "| Microsoft Edge | Latest three versions | Windows, macOS, Linux |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope: Browsers",
+      "type": "availability",
+      "claim": "Teams for Web supports the latest three versions of Chrome.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-client-web",
+      "quote": "| Chrome | Latest three versions | Windows, macOS, Linux |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Browsers",
+      "type": "availability",
+      "claim": "Teams for Web supports the latest three versions of Firefox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-client-web",
+      "quote": "| Firefox | Latest three versions | Windows, macOS, Linux |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Browsers",
+      "type": "availability",
+      "claim": "Teams for Web supports the latest two versions of Safari.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-client-web",
+      "quote": "| Safari | Latest two versions | macOS |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Browsers",
+      "type": "availability",
+      "claim": "The listed browser support applies on desktop computers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-client-web",
+      "quote": "Teams for Web is supported on the following browsers when running on a desktop computer:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Scope: Browsers",
       "type": "availability",
       "claim": "Teams for Web is not supported on mobile browsers.",
@@ -302,7 +357,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "Scope: Browsers",
       "type": "availability",
       "claim": "Teams for Web is not supported in VDI environments.",
@@ -313,132 +368,77 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 32,
       "where": "Scope: Related limit",
-      "type": "availability",
-      "claim": "The Teams for Web page lists simultaneous availability and notifications across multiple accounts and tenants as unavailable.",
+      "type": "behaviour",
+      "claim": "Teams for Web does not offer simultaneous availability and notifications across multiple accounts and tenants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-client-web",
-      "quote": "The following notable features aren't available on Teams for Web: - Simultaneous availability and notifications across multiple accounts and tenants.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The Notifications and feeds section is under Teams settings in the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "### Teams settings ... #### Notifications and feeds ... **Navigation:** Teams admin center &gt; Teams &gt; Teams settings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The settings reference's Notifications and feeds section documents only the suggested-feeds setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "#### Notifications and feeds ... | Suggested feeds can appear in a user's activity feed | On | When **On**, suggested feeds can appear in a user's activity feed. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsNotificationAndFeedsPolicy can configure suggested feeds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy",
-      "quote": "The SuggestedFeedsEnabledType parameter in the Microsoft Teams notifications and feeds policy controls whether users receive notifications about suggested activities and content within their Teams environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsNotificationAndFeedsPolicy can configure trending feeds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy",
-      "quote": "The TrendingFeedsEnabledType parameter in the Microsoft Teams notifications and feeds policy controls whether users receive notifications about trending activities within their Teams environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "The notification-policy cmdlet reference has no setting for notification position.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams web notification position admin policy powershell corner. Opened the complete Set-CsTeamsNotificationAndFeedsPolicy reference; its deciding parameters are SuggestedFeedsEnabledType and TrendingFeedsEnabledType, with no position parameter.",
+      "quote": "The following notable features aren't available on Teams for Web:\n- Simultaneous availability and notifications across multiple accounts and tenants.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "rationale: risk",
-      "type": "behaviour",
-      "claim": "The notification-position option reads no new data.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams customize notification position location data access permissions actions security. Opened Teams for Web, Teams service description and Manage notifications in Microsoft Teams. The roadmap and position instructions do not state the option's data-access behaviour.",
-      "severity": "minor",
-      "fix": "Remove 'it reads no new data' from the risk rationale. Retain the risk judgement as analysis based on the roadmap's description of a notification-position choice, without claiming a documented data-access guarantee."
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap description concerns notification position rather than a change to notification contents, recipients or which notifications Teams sends.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now customize where your Teams notification appear on your screen when using Teams on web. Options include bottom right, top right, bottom left, and top left, allowing you to choose the most convenient and least intrusive location for a better experience and productivity.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, permission or identity behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now customize where your Teams notification appear on your screen when using Teams on web. Options include bottom right, top right, bottom left, and top left, allowing you to choose the most convenient and least intrusive location for a better experience and productivity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The feature takes no action on the user's behalf.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Teams customize notification position location data access permissions actions security. Opened Teams for Web and Manage notifications in Microsoft Teams. These and the roadmap describe position selection, not an assurance about every action the feature takes.",
+      "quote": "Searched: Teams customize notification position location data access permissions actions security. Opened Teams for Web and Manage notifications in Microsoft Teams; these and the roadmap describe position selection, not an assurance about every action the feature takes.",
       "severity": "major",
       "fix": "Replace the bullet with 'The roadmap describes a choice of notification position.'"
     },
     {
-      "n": 35,
-      "where": "Open questions: preference persistence",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the chosen position carries across browsers and devices or is stored per browser.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams web notification corner setting saved across browsers devices position notifications appearance; \"Teams\" \"notification\" \"position\" \"browser\". Opened Teams for Web and Manage notifications in Microsoft Teams; neither explains persistence or synchronization of the position choice.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 36,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap description concerns notification position rather than describing changes to notification content or recipients.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can now customize where your Teams notification appear on your screen when using Teams on web. Options include bottom right, top right, bottom left, and top left, allowing you to choose the most convenient and least intrusive location for a better experience and productivity.",
-      "severity": null,
-      "fix": null
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The notification-position option reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams customize notification position location data access permissions actions security. Opened Teams for Web, Teams service description and Manage notifications in Microsoft Teams; neither these pages nor the roadmap states this option's data-access behaviour.",
+      "severity": "minor",
+      "fix": "Remove 'reads no new data and ' from the risk rationale. Keep the risk judgement based on the described notification-position choice without asserting a documented data-access guarantee."
     },
     {
       "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap description does not describe new sign-in, permission or identity behaviour.",
+      "where": "Open questions: persistence across browsers and devices",
+      "type": "absence",
+      "claim": "Microsoft has not said whether the position preference carries across browsers and devices or is stored per browser.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can now customize where your Teams notification appear on your screen when using Teams on web. Options include bottom right, top right, bottom left, and top left, allowing you to choose the most convenient and least intrusive location for a better experience and productivity.",
+      "source": null,
+      "quote": "Searched: Teams web notification position settings sync browsers devices data permissions; Teams notification screen position synchronize browsers devices progressive web app. Opened Teams for Web and Manage notifications in Microsoft Teams; no position-persistence statement found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-12T14:13:15.530Z",
+    "at": "2026-12-15T08:36:09.932Z",
     "summary": {
       "links": 5,
-      "unreachable": 0,
+      "unreachable": 2,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -453,8 +453,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-client-web",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
@@ -468,12 +468,19 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-12",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

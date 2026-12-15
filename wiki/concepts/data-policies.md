@@ -122,14 +122,16 @@ changes:
     note: "Corrected the connector block and connector endpoint admin paths to include choosing the environment on the Available tab and selecting Add to policy."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-15"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
   contradicted: 0
   attempts: 0

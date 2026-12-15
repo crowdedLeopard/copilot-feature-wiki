@@ -93,15 +93,17 @@ changes:
     note: "Corrected: Teams roles need a valid Teams licence to administer calling policies; language list and Teams Rooms Pro allowance attributed to the Interpreter administration page; Auto-apply check dropped from the checklist."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 83 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
-  unconfirmed: 1
+  claims: 84
+  confirmed: 84
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
   hash: "bd4c1dc5b039286803f59e71cd3cdf33"
@@ -180,10 +182,12 @@ Copilot Credits drawn by consecutive interpretation appear in the Cost Managemen
 - Which `serviceId` identifies Teams: Consecutive interpretation in the Copilot Cost Management API?
 - When Interpreter reaches Teams events, will the meeting policy or the events policy govern it?
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What it is: consecutive-mode description / behaviour: Consecutive interpretation operates as a turn-by-turn conversation. | Found: Searched: Teams consecutive interpretation "turn-by-turn". Read microsoftteams/interpreter-agent-teams and returned excerpts: they describe a shared bilingual conversation but do not state turn-taking behaviour. The linked Support page could not be opened because access was denied. | Fix: Remove 'turn-by-turn' from the sentence, leaving: 'Consecutive mode is a shared conversation in two languages the organiser selects, designed for small groups with a maximum of 50 meeting participants.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; Governance controls table; What to check / command: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled disables Interpreter in supported 1:1 VoIP calls. | Found: To turn off Interpreter for your entire organization, use the following script: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled | Fix: Add this qualification to the calling-control note and corresponding governance prose: 'The Interpreter administration page documents this call control, but the Set-CsTeamsCallingPolicy reference still says the feature has not been released and enabling or disabling it has no effect.' The conflicting note is under -AIInterpreter at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy; retain the documented command. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] What it is: mode table; Cost and licensing: Simultaneous mode / licensing: The Interpreter administration page requires Teams Rooms Pro instead of Microsoft Copilot on room devices. | Found: For Teams Rooms devices, a Teams Rooms Pro license is required in place of the Microsoft Copilot license. | Fix: Retain the attribution to the administration page and add: 'The linked Microsoft Support comparison is narrower: it lists Microsoft Copilot (Premium) for scheduled meetings and Teams Rooms Pro for instant meetings in Rooms.' The comparison is at https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] What it is: consecutive-mode description / behaviour: Consecutive interpretation operates turn by turn. | Found: With consecutive interpretation turned on, all meeting participants hear the interpreted speech after each speaker finishes their turn. | Fix: Add https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d to sources as 'Interpreter in Microsoft Teams meetings and calls'. This is the supporting page for 'turn-by-turn', which the administration page does not itself state. | Source: https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d
+- [supported, minor] What it is: supported languages / availability: The administration page lists nine languages: Mandarin Chinese, English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: Keep the explicit administration-page attribution and add: 'Microsoft Support lists Taiwanese as well and labels Mandarin as Simplified Chinese, so the two lists differ.' The Support list is at https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] controls[2].api; Governance controls table; What to check / command: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled disables Interpreter in supported 1:1 VoIP calls. | Found: To turn off Interpreter for your entire organization, use the following script: Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled | Fix: Keep the documented command and add to the calling-control note and corresponding prose: 'The Interpreter administration page documents this call control, but the Set-CsTeamsCallingPolicy reference says the feature has not been released and enabling or disabling it has no effect.' The conflicting text is under -AIInterpreter at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] controls[3].ui; Governance controls table; What to check / admin-path: The spending policy's service-selection section is at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Agents and services. | Found: In the Microsoft 365 admin center, go to Copilot > Cost Management. Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. Agents and services | Fix: The path reaches the correct section but stops before choosing the service. Extend controls[3].ui.path and the rendered path to 'Copilot > Cost Management > Configuration > spending policy > Agents and services > Teams: Consecutive interpretation'. The service name is listed at https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 -->
