@@ -88,15 +88,17 @@ changes:
     note: "Corrected: recording (not transcription) is documented to start on answer; rollout window wording; licensing set to included under Call Queue base licensing; template defaults by surface; PowerShell assignment caveat; status now Rolling out."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -79,14 +79,16 @@ changes:
     note: "Corrected: the E5 licence needed for the sensitivity-label DLP control is now stated in the DLP row and Cost and licensing; the unsupported sentence on Viva Connections audio summaries is removed; OneDrive storage quota source added."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -161,9 +163,11 @@ The watermark row discloses AI generation; it does not restrict it. It is set in
 - Which Purview audit activity, if any, records that a user generated or saved an audio overview?
 - Will Microsoft add a setting that turns audio overview off without removing the rest of Copilot in the app?
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Where users meet it, OneDrive row / behaviour: Copilot in OneDrive on the web can generate audio overviews of documents. | Found: Copilot in OneDrive is available in OneDrive for Business on the web. ... Listen to your files: Generate audio overviews of Word documents, PDFs, and Teams meeting recordings that have transcripts. | Fix: Add the two Microsoft support pages used to verify the OneDrive surface and the newer notebook instructions to sources: https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d and https://support.microsoft.com/topic/get-an-audio-overview-of-your-notebook-with-microsoft-365-copilot-notebooks-a22df989-b9cd-47fb-abac-e888d8f10cd9. | Source: https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d
-- [supported, minor] What it is: Where users meet it, Copilot Notebooks row / behaviour: Users start notebook audio generation with Get audio overview at the top of the notebook. | Found: Simply select "Get audio overview" at the top of your notebook-available in English only, with more languages coming soon. | Fix: The cited 2025 release note supports this wording, but the November 2026 support article gives different entry points. Replace 'Get audio overview at the top of a notebook' with 'Audio overview in the Content pane of the Microsoft Copilot app, or under Quick Create on the notebook Overview page in OneNote'. The newer instructions are at https://support.microsoft.com/topic/get-an-audio-overview-of-your-notebook-with-microsoft-365-copilot-notebooks-a22df989-b9cd-47fb-abac-e888d8f10cd9. | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
+- [supported, minor] What it is: OneDrive row; sources / availability: Copilot in OneDrive is available on the web. | Found: Copilot in OneDrive is available in OneDrive for Business on the web. | Fix: Add the Microsoft pages relied on but absent from sources: https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d ; https://support.microsoft.com/topic/get-an-audio-overview-of-your-notebook-with-microsoft-365-copilot-notebooks-a22df989-b9cd-47fb-abac-e888d8f10cd9 ; https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing . | Source: https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d
+- [supported, minor] What it is: Copilot Notebooks row / behaviour: Users start notebook audio generation with Get audio overview at the top of the notebook. | Found: Simply select "Get audio overview" at the top of your notebook-available in English only, with more languages coming soon. | Fix: The cited release note supports this wording, but the November 2026 support instructions differ. Replace 'Get audio overview at the top of a notebook' with 'Audio overview in the Content pane of the Microsoft Copilot app, or under Quick Create on the notebook Overview page in OneNote'. Source: https://support.microsoft.com/topic/get-an-audio-overview-of-your-notebook-with-microsoft-365-copilot-notebooks-a22df989-b9cd-47fb-abac-e888d8f10cd9 . | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
+- [supported, minor] Cost and licensing: Licence / licensing: Microsoft 365 Copilot has licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: The cited service description supports this, but the licensing page differs. Replace the first Licence sentence with: 'The service description calls Microsoft 365 Copilot an add-on plan with licensing prerequisites. Microsoft's licensing page instead says it is available with Microsoft 365 E7 or as an add-on, and can also be purchased without a qualifying Microsoft 365 subscription; available experiences depend on app and service licences.' Source: https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing . | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] Cost and licensing: Licence; Open questions / absence: A separate licence statement specific to audio overview in OneDrive is not yet published. | Found: Searched: '"audio overview" "OneDrive" "license"', 'audio overview Word license Microsoft 365 Copilot'; opened OneDrive's get-started Support article and the service description. Found the parent product's Copilot licence requirement, not a separate audio-overview licence. | Fix: Replace the final Licence sentence with: 'Copilot in OneDrive requires a Microsoft 365 Copilot licence; an audio-overview-specific licence statement for Word is not yet published.' Narrow the first Open questions bullet to: 'Which licence does audio overview in Word require, and is it available to Copilot Chat users without a Microsoft 365 Copilot licence?' Source: https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d .
 -->

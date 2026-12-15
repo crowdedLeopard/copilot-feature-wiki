@@ -122,10 +122,12 @@ changes:
     note: "Added Microsoft Learn's data policy strategy page as the source for tenant data policies applying to the default environment; target date now January CY2027, following the updated roadmap record."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-15"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"

@@ -119,14 +119,16 @@ changes:
     note: "Corrected: channel sites draw from pooled SharePoint storage by default (storage open question removed); the Entra B2B direct connect path now reaches the setting; removed a checklist item with no control row."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 91
+  claims: 94
+  confirmed: 93
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -208,9 +210,9 @@ Channels are part of Microsoft Teams, which can be licensed as part of qualifyin
 - Is there an admin report that lists every shared channel with external participants across the tenant?
 - When will the Next Generation channel settings in `CsTeamsChannelsPolicy` take effect, and how will they relate to the current creation settings?
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: channel type is fixed; Risks and limits: The type cannot be changed later / behaviour: A channel's membership type cannot be changed after creation. | Found: You cannot update the membershipType value for an existing channel. | Fix: Add https://learn.microsoft.com/graph/api/channel-patch?view=graph-rest-1.0 to sources for channel-type immutability, and https://learn.microsoft.com/microsoft-copilot-studio/guidance/channels for the separate meaning of Copilot Studio publishing channels. These are the supporting Microsoft pages missing from sources. | Source: https://learn.microsoft.com/graph/api/channel-patch?view=graph-rest-1.0
-- [contradicted, minor] What to check: second owner; Governance controls table / consistency: Every ownership control the checklist tells readers to set is represented in the controls table. | Found: Ask owners of shared channels to add a second owner from your organisation, so a departure does not leave the channel ownerless. The table covers private/shared creation, external invitations, external participation and B2B direct connect, not channel ownership. | Fix: Remove the What to check bullet beginning 'Ask owners of shared channels to add a second owner'. Keep the existing Ownerless shared channels explanation in Risks and limits; do not add a control row.
+- [supported, minor] What it is: channel type is fixed / behaviour: A channel's membership type cannot be changed after creation. | Found: You cannot update the membershipType value for an existing channel. | Fix: Add https://learn.microsoft.com/graph/api/channel-patch?view=graph-rest-1.0 to sources for channel-type immutability and https://learn.microsoft.com/microsoft-copilot-studio/guidance/channels for the separate meaning of Copilot Studio publishing channels. These supporting Microsoft pages are missing from sources. | Source: https://learn.microsoft.com/graph/api/channel-patch?view=graph-rest-1.0
+- [contradicted, minor] What to check: second owner; Governance controls table / consistency: Every ownership control the checklist tells readers to set is represented in the controls table. | Found: Ask owners of shared channels to add a second owner from your organisation, so a departure does not leave the channel ownerless. The table covers channel creation, external invitations, external participation and B2B direct connect, not channel ownership. | Fix: Remove the What to check bullet beginning 'Ask owners of shared channels to add a second owner'. Keep the Ownerless shared channels explanation in Risks and limits; do not add a control row.
 -->

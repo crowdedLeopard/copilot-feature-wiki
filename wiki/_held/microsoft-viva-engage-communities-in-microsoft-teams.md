@@ -71,18 +71,20 @@ changes:
     note: "New briefing: Engage communities in Teams, on by default, with the Teams messaging setting that turns them off and the Entra sign-in prerequisite."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 71 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 4 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-10"
+  status: "held"
+  date: "2026-12-15"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
+  claims: 74
   confirmed: 69
-  unconfirmed: 2
-  contradicted: 0
-  attempts: 0
+  unconfirmed: 4
+  contradicted: 1
+  attempts: 1
   hash: "19e5f6904cb42334f3ec72349be61ff1"
 ---
 
@@ -175,11 +177,14 @@ cost: Low. Users on bundled Microsoft 365 plans such as Microsoft 365 Enterprise
 impact: High. Communities appear in the Teams navigation pane for users by default, changing what most Teams users see in Chat or Teams and Channels.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The experience adds no automated actions. | Found: Searched: '"communities in Teams" "automated actions"'. Read teams-viva-experiences, including Rich Engagement Features, and the returned Learn excerpts. They describe user actions and notifications, but do not state that the change adds no automated actions. | Fix: Remove 'No change: the experience adds no automated actions.' Retain the separately supported sentence about delegated posting.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Users encounter the new navigation section without notice. | Found: Searched: '"communities in Teams" "notice"'; 'Viva Engage communities Teams rollout user notification notice'. Read teams-viva-experiences and service-description communication excerpts. No feature-specific passage establishes that users receive no notice. | Fix: Replace 'On by default, so users meet a new section in Teams navigation without notice.' with 'On by default, so users meet a new section in Teams navigation.'
+- [unsupported, blocker] controls[0].governs and note; Risk assessment: Change & support; Governance guidance; Governance controls / applicability: The communities setting can be targeted to users and groups through custom policies instead of the org-wide default. | Found: Searched: '"communities in Teams" "Custom policies"'. Read teams-viva-experiences, unified-policy search excerpts and Set-CsTeamsMessagingConfiguration; no feature-specific custom-policy support. | Fix: Remove the claims about targeting communities through custom policies for users and groups. Use 'Whether Viva Engage communities appear in Teams for the organisation' for controls[0].governs and the table heading. Replace the first Before rollout bullet with 'Decide whether communities should appear in Teams for the organisation, and set communities in Teams in the Teams admin center messaging settings to match.' Elsewhere retain only the documented organisation-wide control.
+- [contradicted, blocker] controls[0].api; Governance controls table; Open questions: PowerShell / absence: Microsoft has not documented automation for the communities-in-Teams setting. | Found: This setting enables/disables Viva Engage Communities integration across the whole tenant. ... This feature has not been fully released yet, so the setting will have no effect. | Fix: Replace the blanket 'Not yet documented' statement with 'Microsoft documents Set-CsTeamsMessagingConfiguration -Identity Global -Communities <Enabled|Disabled> for the whole tenant, but warns that the setting currently has no effect.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration and preserve that warning wherever the command is shown; do not present it as an effective replacement for the admin UI. Replace the PowerShell open question with 'When will the documented Set-CsTeamsMessagingConfiguration -Communities setting take effect?' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration
+- [unsupported, blocker] What's changing; Governance guidance: After rollout; Open questions: public preview / availability: The Microsoft Learn admin page still describes communities in Teams as public preview in December 2026. | Found: Searched: '"communities in Teams" "public preview"'; '"teams-viva-experiences" "preview"'. Read teams-viva-experiences in full and relevant search excerpts; its current note no longer labels communities public preview. | Fix: Remove the statement that the admin page still describes communities as public preview, and remove that premise from After rollout and the first Open questions bullet. Retain the roadmap's Launched status and the supported statement that the admin page describes storylines as generally available.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The experience adds no automated actions. | Found: Searched: '"communities in Teams" "automated actions" "notice"'. Read teams-viva-experiences, including Rich Engagement Features, and relevant returned excerpts; none establishes the blanket absence of automated actions. | Fix: Remove 'No change: the experience adds no automated actions.' Retain the separately supported sentence about delegated posting.
+- [unsupported, major] Risk assessment: Change & support / behaviour: Users encounter the new navigation section without notice. | Found: Searched: 'Viva Engage communities Teams rollout user notification notice'. Read teams-viva-experiences and the returned Viva Engage service-description communication excerpt; no feature-specific passage establishes that users receive no notice. | Fix: Replace 'On by default, so users meet a new section in Teams navigation without notice.' with 'On by default, so users meet a new section in Teams navigation.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: The Teams admin center path is Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage > communities in Teams. | Found: Select either Global (Org-wide default) settings or Custom policies for users & groups. ... On the Messaging settings page, find the Viva Engage section. | Fix: Use 'Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams' in controls[0].ui.path and the table. The cited page confirms Global (Org-wide default) settings; the pre-check's missing-word warning is a false positive. Only the Messaging settings page label is omitted. | Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Teams admin center path is Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage > communities in Teams. | Found: Select Global (Org-wide default) settings. ... Scroll to the Messaging section and select Messaging. ... On the Messaging settings page, find the Viva Engage section. | Fix: Use 'Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams' in controls[0].ui.path and the table. The pre-check's missing 'Global settings' warning is a false positive; only the Messaging settings page label is omitted. | Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences
 -->

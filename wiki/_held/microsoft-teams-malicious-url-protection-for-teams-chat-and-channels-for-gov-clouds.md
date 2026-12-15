@@ -75,18 +75,20 @@ changes:
     note: "Corrected: the Security detections report has a Detection type column rather than a filter; Safe Links click-through depends on policy; ZAP for Teams is not available in GCC, GCC High or DoD; risk rationale narrowed."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 56
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "0e243b2386c3690e7d7a4ea5a2fb877f"
 ---
 
@@ -183,4 +185,10 @@ Safe Links for Teams and zero-hour auto purge are separate Defender for Office 3
 risk: Low. The feature adds warnings and is enabled by default for GCC, GCC High and DoD tenants; it does not block links.
 cost: None. Microsoft's Teams page says malicious URL protection is available for all Teams users as baseline protection and doesn't require an additional licence.
 impact: High. It is a tenant-wide change to default behaviour: any user who sends or receives a flagged link in a chat, channel or meeting conversation sees a warning.
+-->
+
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters; controls[1]; Cost and licensing; Governance guidance; Open questions / availability: Government-cloud administrators gain the Security detections report and should run, review and export it, with its government availability treated as an open question. | Found: | Report | Public | GCC | GCCH | DoD | What's measured? | | Security detections report | Yes | No | No | No | | Fix: Add to controls[1].note and its rendered note: 'The Security detections report is available in Public cloud, not GCC, GCC High or DoD.' Remove the report-benefit sentence from Why it matters, the report-review activity from Cost and licensing, and the run, review and export report bullets from Governance guidance. Replace the first Open questions bullet with: 'Microsoft lists the Security detections report as unavailable in GCC, GCC High and DoD.' Cite https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference for this qualification. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference
 -->

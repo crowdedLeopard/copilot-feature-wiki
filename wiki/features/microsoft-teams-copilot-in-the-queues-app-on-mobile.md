@@ -153,15 +153,17 @@ changes:
     note: "Named the assignLicense request-body properties (addLicenses, removeLicenses) in the licence assignment row, and updated the roadmap status in the text to Rolling out to match the record."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
 version: 7
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-15"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0

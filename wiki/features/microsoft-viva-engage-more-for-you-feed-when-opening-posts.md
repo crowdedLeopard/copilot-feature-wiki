@@ -99,16 +99,18 @@ changes:
     note: "Corrected: the advice to mute a community now depends on testing that Mute for network affects More for you; added that storyline notifications depend on the experiences each user activates."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 71 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "verified-with-gaps"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
+  claims: 71
   confirmed: 70
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "48d691d412f96345dcc6900ca9b729a0"
@@ -210,4 +212,12 @@ The two Teams toggles remove whole Engage experiences from Teams, which is far b
 risk: Low. The roadmap describes a feed of trending Engage posts shown after a user opens a notification in Teams; it describes no new data store, permission or action, though Microsoft has not said whether network mutes apply to it.
 cost: Low. The feed is part of Viva Engage experiences in Teams, which need a Microsoft 365 licence, a Teams licence and access to Viva Engage; the only cost the sources show is admin and communication time.
 impact: Medium. Users who open Engage notifications in Teams on Android or iOS notice extra posts; communicators and community admins see their popular posts reach more people.
+-->
+
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] controls[1].note; Scope: Preview status; Governance controls / behaviour: The cited Teams page marks communities in Teams as public preview. | Found: Searched: "Viva Engage" "communities" "public preview"; Viva Engage communities Teams "generally available". Opened teams-viva-experiences and its linked Getting started with Viva Engage Communities in Microsoft Teams page; neither labels this experience public preview. | Fix: Remove 'Communities in Teams is in public preview.' from controls[1].note and its rendered row. Replace the Scope preview-status bullet with 'The storylines experience in Teams is generally available.' The current cited page does not establish a communities preview status.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].scope and note; controls[2].scope and note; Governance controls / applicability: The Teams settings can be managed as org-wide defaults or custom policies for users and groups. | Found: Custom policies for users & groups: This is where you can create and manage custom policies that override the org-wide settings for specific users and groups. | Fix: Add https://learn.microsoft.com/microsoftteams/unified-policies-settings-management-teams-admin-center to sources as the supporting citation for the custom-policy scope in both Teams control notes. | Source: https://learn.microsoft.com/microsoftteams/unified-policies-settings-management-teams-admin-center
 -->

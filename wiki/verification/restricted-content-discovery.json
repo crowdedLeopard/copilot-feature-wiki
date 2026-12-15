@@ -3,39 +3,33 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Restricted Content Discovery: how do you keep a SharePoint site out of Copilot and organisation-wide search?",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-15",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-15",
-    "reasons": [
-      "1 blocking finding (claim 24)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 61,
-    "confirmed": 60,
+    "claims": 64,
+    "confirmed": 64,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 1
   },
-  "summary": "Hold: the comparison with Restricted Access Control overstates its protection, because that policy does not evaluate external participants from other tenants on shared channel sites. The Restricted Content Discovery controls and licensing are supported, but the page should also acknowledge conflicting Microsoft documentation about recently interacted content and the setting label.",
+  "summary": "The documented controls, licensing prerequisites and access limitations are supported. The page should acknowledge conflicting Microsoft guidance about whether recently interacted content remains discoverable.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What it is; controls[0].scope",
       "type": "behaviour",
-      "claim": "Restricted Content Discovery is a per-site SharePoint setting.",
+      "claim": "Restricted Content Discovery is a site-level SharePoint setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Restricted Content Discovery is a site-level setting.",
@@ -44,42 +38,42 @@
     },
     {
       "n": 2,
-      "where": "What it is, opening paragraph",
+      "where": "title; summary; What it is; Why it matters; controls[0].governs",
       "type": "behaviour",
-      "claim": "The restriction limits discovery of site content, including recently interacted files, in organization-wide search and Copilot responses.",
+      "claim": "The setting prevents site content from surfacing in organisation-wide discovery, including SharePoint home, Office.com and Bing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place.",
-      "severity": "minor",
-      "fix": "Keep the cited feature page's description, and append: 'Microsoft documentation differs here: Manage Microsoft Copilot Search says the restriction has an exception when a user owns or has recently interacted with the content.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites, which says 'unless a user owns or has recently interacted with content on those sites'."
+      "quote": "Restricted Content Discovery affects organization-wide search experiences (SharePoint home, Office.com, Bing) and Microsoft Copilot discovery scenarios, including experiences that rely on tenant-wide content discovery.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 3,
-      "where": "What it is, What it changes; summary; Why it matters",
+      "where": "title; summary; What it is; Why it matters; controls[0].governs",
       "type": "behaviour",
-      "claim": "Users do not see the Copilot button on restricted sites.",
+      "claim": "Restricted Content Discovery limits discovery of site content in Microsoft Copilot responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Users don't see entry points such as the Copilot button, AI actions menus (including creating agents), or Create pages with AI.",
+      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What it is, What it changes; Why it matters",
+      "where": "What it is: opening paragraph",
       "type": "behaviour",
-      "claim": "Users do not see AI actions menus, including creating agents, on restricted sites.",
+      "claim": "The discovery restriction includes recently interacted files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Users don't see entry points such as the Copilot button, AI actions menus (including creating agents), or Create pages with AI.",
-      "severity": null,
-      "fix": null
+      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place.",
+      "severity": "minor",
+      "fix": "After this sentence add: \"Microsoft's guidance differs: its Copilot Search management page describes an exception for content a user owns or recently interacted with, and its SAM licensing page describes a recent-interaction exception.\" Cite and add to sources https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites and https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license#sam-features-in-copilot-environments. Both pages were read and state those exceptions; retain the feature page's wording rather than silently choosing between them."
     },
     {
       "n": 5,
-      "where": "What it is, What it changes; Why it matters",
+      "where": "summary; What it is: What it changes; Why it matters; controls[0].governs",
       "type": "behaviour",
-      "claim": "Users do not see Create pages with AI on restricted sites.",
+      "claim": "Restricted sites do not display the Copilot button.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Users don't see entry points such as the Copilot button, AI actions menus (including creating agents), or Create pages with AI.",
@@ -88,18 +82,29 @@
     },
     {
       "n": 6,
-      "where": "What it is, What it changes; What to check",
+      "where": "What it is: What it changes; Why it matters",
       "type": "behaviour",
-      "claim": "A Restricted tag is visible on a site with the policy applied.",
+      "claim": "Restricted sites do not display AI actions menus, including creating agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "When a site has a Restricted Content Discovery policy applied to it, a Restricted tag is visible",
+      "quote": "Users don't see entry points such as the Copilot button, AI actions menus (including creating agents), or Create pages with AI.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "What it is, opening paragraph; Why it matters",
+      "where": "What it is: What it changes; Why it matters",
+      "type": "behaviour",
+      "claim": "Restricted sites do not display Create pages with AI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Users don't see entry points such as the Copilot button, AI actions menus (including creating agents), or Create pages with AI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: opening paragraph; Why it matters; Risks and limits: Temporary by design",
       "type": "behaviour",
       "claim": "Microsoft describes the setting as a temporary governance control for reviewing and right-sizing access while continuing Copilot deployment.",
       "status": "supported",
@@ -109,19 +114,19 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What it is, What it changes; controls[0].governs",
-      "type": "applicability",
-      "claim": "The affected discovery experiences include SharePoint home, Office.com, Bing and Microsoft Copilot discovery scenarios.",
+      "n": 9,
+      "where": "What it is: What it changes; What to check: Restricted tag",
+      "type": "behaviour",
+      "claim": "A Restricted tag is visible on a site with the policy applied.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery affects organization-wide search experiences (SharePoint home, Office.com, Bing) and Microsoft Copilot discovery scenarios, including experiences that rely on tenant-wide content discovery.",
+      "quote": "When a site has a Restricted Content Discovery policy applied to it, a Restricted tag is visible",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; What it is, What it does not change; Why it matters; Risks and limits",
+      "n": 10,
+      "where": "summary; What it is: What it does not change; Why it matters; Risks and limits",
       "type": "behaviour",
       "claim": "Restricted Content Discovery does not change existing permissions.",
       "status": "supported",
@@ -131,10 +136,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What it is, What it does not change; Risks and limits",
+      "n": 11,
+      "where": "What it is: What it does not change; Risks and limits: Discovery is hidden, access is not",
       "type": "behaviour",
-      "claim": "Users who have permission can continue to access restricted content directly.",
+      "claim": "Users with existing permissions can continue accessing the content directly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Users who already have access to content can continue to access that content directly.",
@@ -142,10 +147,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What it is, What it does not change; Risks and limits",
+      "n": 12,
+      "where": "What it is: What it does not change; Risks and limits",
       "type": "behaviour",
-      "claim": "Restricted content remains in the Microsoft 365 search index.",
+      "claim": "Restricted Content Discovery leaves content in the Microsoft 365 search index.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "The feature doesn't remove content from the Microsoft 365 search index.",
@@ -153,21 +158,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What it is, What it does not change",
-      "type": "applicability",
-      "claim": "Microsoft Purview eDiscovery continues to function.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Microsoft Purview capabilities such as eDiscovery and auto-labeling continue to function.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 13,
-      "where": "What it is, What it does not change",
+      "where": "What it is: What it does not change",
       "type": "applicability",
-      "claim": "Microsoft Purview auto-labelling continues to function.",
+      "claim": "Microsoft Purview eDiscovery continues working when Restricted Content Discovery is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Microsoft Purview capabilities such as eDiscovery and auto-labeling continue to function.",
@@ -176,7 +170,18 @@
     },
     {
       "n": 14,
-      "where": "What it is, What it does not change; Risks and limits",
+      "where": "What it is: What it does not change",
+      "type": "applicability",
+      "claim": "Microsoft Purview auto-labelling continues working when Restricted Content Discovery is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Microsoft Purview capabilities such as eDiscovery and auto-labeling continue to function.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: What it does not change; Risks and limits: Site-context searches",
       "type": "behaviour",
       "claim": "Searches originating from site context are not affected.",
       "status": "supported",
@@ -186,8 +191,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What it is, What it does not change; Risks and limits",
+      "n": 16,
+      "where": "What it is: What it does not change; Risks and limits",
       "type": "behaviour",
       "claim": "Microsoft 365 Feed is not affected.",
       "status": "supported",
@@ -197,8 +202,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What it is, What it does not change; Risks and limits",
+      "n": 17,
+      "where": "What it is: What it does not change; Risks and limits",
       "type": "behaviour",
       "claim": "Recommendations are not affected.",
       "status": "supported",
@@ -208,8 +213,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What it is, What it does not change",
+      "n": 18,
+      "where": "What it is: What it does not change",
       "type": "behaviour",
       "claim": "Experiences operating on content already in use, such as summarising an open document, are not affected.",
       "status": "supported",
@@ -219,10 +224,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What it is, closing paragraph; Risks and limits; controls[0].note",
-      "type": "applicability",
-      "claim": "The setting applies only to SharePoint sites and is not supported for OneDrive sites.",
+      "n": 19,
+      "where": "What it is: final paragraph; controls[0].note; Risks and limits: OneDrive",
+      "type": "availability",
+      "claim": "The feature applies only to SharePoint sites and is not supported for OneDrive sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "You can only apply this feature to SharePoint sites. It's not supported for OneDrive sites.",
@@ -230,8 +235,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What it is, closing paragraph; What to check",
+      "n": 20,
+      "where": "What it is: final paragraph; What to check: propagation",
       "type": "behaviour",
       "claim": "Changes take time because the setting propagates across indexing systems.",
       "status": "supported",
@@ -241,8 +246,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters, first paragraph",
+      "n": 21,
+      "where": "Why it matters: first paragraph",
       "type": "behaviour",
       "claim": "Microsoft lists high oversharing risk as a common use case.",
       "status": "supported",
@@ -252,10 +257,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Why it matters, first paragraph",
+      "n": 22,
+      "where": "Why it matters: first paragraph",
       "type": "behaviour",
-      "claim": "Microsoft lists sites undergoing permissions review as a common use case.",
+      "claim": "Microsoft lists permissions reviews as a common use case.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Sites undergoing permissions review.",
@@ -263,8 +268,8 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters, first paragraph",
+      "n": 23,
+      "where": "Why it matters: first paragraph",
       "type": "behaviour",
       "claim": "Microsoft lists phased Copilot rollouts as a common use case.",
       "status": "supported",
@@ -274,10 +279,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters, first paragraph",
+      "n": 24,
+      "where": "Why it matters: first paragraph",
       "type": "behaviour",
-      "claim": "Finance or Human Resources sites can be temporarily restricted while owners review permissions.",
+      "claim": "The setting can temporarily remove Finance or Human Resources sites from broad discovery during owners' permissions reviews.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "For example, you might temporarily apply Restricted Content Discovery to a group of Finance or Human Resources sites while site owners review permissions and access.",
@@ -285,32 +290,32 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Why it matters, comparison with Restricted Access Control; Risks and limits, Discovery is hidden",
-      "type": "applicability",
-      "claim": "Restricted Access Control stops users outside a named group from accessing the site at all.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
-      "quote": "For shared channel sites, restricted access control applies only to internal users in the resource tenant. External participants accessing the shared channel from another tenant aren't evaluated against the restricted access control policy.",
-      "severity": "blocker",
-      "fix": "In the comparison sentence, replace 'users outside a named group' with 'internal users outside the configured access-control groups'. Qualify the recommendation in Risks and limits by adding: 'On shared channel sites, Restricted Access Control does not evaluate external participants from other tenants.' The exception is documented at https://learn.microsoft.com/sharepoint/restricted-access-control#shared-and-private-channel-sites."
-    },
-    {
       "n": 25,
-      "where": "Cost and licensing, first paragraph",
-      "type": "licensing",
-      "claim": "The organization needs a Microsoft Copilot licence to configure Restricted Content Discovery.",
+      "where": "Why it matters: Restricted Access Control comparison; Risks and limits",
+      "type": "applicability",
+      "claim": "Restricted Access Control stops internal users outside the configured access-control groups from accessing the site.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Ensure your organization has a Microsoft Copilot license.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "Users not in the specified group can't access the site or its content, even if they had prior permissions or a shared link.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Cost and licensing, first paragraph",
+      "where": "Cost and licensing: first paragraph",
       "type": "licensing",
-      "claim": "The organization must have SharePoint Advanced Management available.",
+      "claim": "A Microsoft Copilot licence is a prerequisite for Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Ensure your organization has a Microsoft Copilot license. Restricted Content Discovery is intended for Microsoft Copilot deployment and governance scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: first paragraph",
+      "type": "licensing",
+      "claim": "The organisation must have SharePoint Advanced Management available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
@@ -318,21 +323,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Cost and licensing, first paragraph",
+      "n": 28,
+      "where": "Cost and licensing: first paragraph",
       "type": "licensing",
-      "claim": "Assigning a Microsoft Copilot licence to at least one user provides SAM capabilities for the Copilot deployment.",
+      "claim": "Assigning at least one user a Microsoft Copilot licence provides SAM capabilities supporting the organisation's Copilot deployment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
-      "quote": "You get SharePoint Advanced Management capabilities to support your Microsoft Copilot deployment when at least one of the following conditions is met:\n- At least one user in your organization is assigned a Microsoft Copilot license.",
+      "quote": "If your organization has at least one Microsoft Copilot license assigned to a user, your SharePoint administrators automatically receive access to SharePoint Advanced Management capabilities to support your Copilot deployment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Cost and licensing, first paragraph",
+      "n": 29,
+      "where": "Cost and licensing: first paragraph",
       "type": "licensing",
-      "claim": "The SAM prerequisites list purchasing the SharePoint Advanced Management Plan 1 add-on for subscriptions including SharePoint K, P1 or P2 as an alternative route to SAM.",
+      "claim": "The SAM prerequisites list purchasing the SharePoint Advanced Management Plan 1 add-on for a subscription including SharePoint K, P1 or P2 as an alternative SAM entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
       "quote": "Your subscription includes SharePoint K, P1, or P2, and your organization purchases the SharePoint Advanced Management Plan 1 add-on.",
@@ -340,10 +345,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Cost and licensing, first paragraph",
+      "n": 30,
+      "where": "Cost and licensing: first paragraph",
       "type": "licensing",
-      "claim": "The SAM prerequisites list Microsoft 365 E7 as another qualifying route.",
+      "claim": "The SAM prerequisites list Microsoft 365 E7 as another entitlement route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
       "quote": "Your organization has Microsoft 365 E7, also known as The Frontier Suite.",
@@ -351,10 +356,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing, first paragraph",
+      "n": 31,
+      "where": "Cost and licensing: first paragraph",
       "type": "licensing",
-      "claim": "SAM also requires a listed base subscription, with Microsoft 365 E3 and E5 among the options.",
+      "claim": "A listed base subscription is also required, with Microsoft 365 E3 and E5 among the choices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
       "quote": "Your organization must have one of the following base licenses:\n- Office 365 E3, E5, or A5\n- Microsoft 365 E1, E3, E5, or A5\n- Microsoft 365 GCC, GCC-High, or DoD",
@@ -362,32 +367,32 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Cost and licensing, second paragraph",
+      "n": 32,
+      "where": "Cost and licensing: second paragraph",
       "type": "absence",
       "claim": "The Restricted Content Discovery page publishes no separate price or meter for the setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Restricted Content Discovery\" \"price\" \"meter\"; opened learn.microsoft.com/sharepoint/restricted-content-discovery and /sharepoint/sharepoint-advanced-management-prerequisites. Neither lists a separate setting price or meter.",
+      "quote": "Searched: \"Restricted Content Discovery\" price meter cost licensing; read https://learn.microsoft.com/sharepoint/restricted-content-discovery in full and the SAM prerequisites. The feature page names prerequisites, not a separate price or meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Cost and licensing, second paragraph",
-      "type": "licensing",
-      "claim": "Copilot licence pricing is referred to Microsoft's licensing pages rather than published on the Restricted Content Discovery page.",
+      "n": 33,
+      "where": "Cost and licensing: second paragraph",
+      "type": "absence",
+      "claim": "The feature page directs readers to Microsoft's Copilot licensing information rather than publishing a Copilot licence price itself.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing",
-      "quote": "Before you purchase or assign licenses, confirm eligibility in the Microsoft Product Terms, and Microsoft Copilot pricing and plans.",
-      "severity": "minor",
-      "fix": "Add the supporting licensing page to sources: https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing. It links readers to Microsoft's Copilot pricing and plans."
+      "source": null,
+      "quote": "Searched: \"Restricted Content Discovery\" price meter cost licensing; read the feature page in full. Its prerequisites link to /microsoft-365/copilot/microsoft-365-copilot-licensing; it gives no Copilot licence price.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 33,
-      "where": "Risks and limits, Overuse thins Copilot answers",
+      "n": 34,
+      "where": "Risks and limits: Overuse thins Copilot answers",
       "type": "behaviour",
-      "claim": "Excessive use can reduce available content and affect the completeness and relevance of search results and Copilot responses.",
+      "claim": "Microsoft cautions that excessive use can reduce available content and affect search and Copilot completeness and relevance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Excessive use can reduce the amount of content available to organization-wide search and Microsoft Copilot experiences, which can affect the completeness and relevance of search results and AI-generated responses.",
@@ -395,10 +400,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risks and limits, Changes can take days",
+      "n": 35,
+      "where": "Risks and limits: Changes can take days",
       "type": "behaviour",
-      "claim": "For sites with more than 500,000 items, an update could take more than a week to fully affect search and Copilot.",
+      "claim": "An update for a site with more than 500,000 items could take more than a week to fully affect search and Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "For sites with more than 500,000 items, an update to Restricted Content Discovery could take more than a week to fully process and reflect in search and Copilot experiences.",
@@ -406,10 +411,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risks and limits, Changes can take days; What to check",
+      "n": 36,
+      "where": "Risks and limits: Changes can take days; What to check",
       "type": "behaviour",
-      "claim": "A newly restricted site can continue appearing in results during propagation.",
+      "claim": "A site configured for the restriction can still appear in search results while changes propagate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "If a site is configured for Restricted Content Discovery but continues to appear in search results, allow time for index propagation and review the number of items stored in the site.",
@@ -417,87 +422,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risks and limits, Temporary by design",
-      "type": "behaviour",
-      "claim": "After completing the review, administrators can remove the restriction and restore discovery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "After the review is complete, you can remove the restriction and allow the sites to become discoverable again.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 37,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The UI path is SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "In the SharePoint admin center, expand Sites and select Active sites.\nSelect the site you want to configure.\nOpen the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
-      "severity": "minor",
-      "fix": "Keep the path supported by the feature page. Add to its note: 'Microsoft's Copilot readiness guide labels the setting Restrict content discovery > On instead.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which says 'Under Restrict content discovery, select On.'"
-    },
-    {
-      "n": 38,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables the site's restriction in SharePoint Online PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
-      "quote": "For any parameters that are passed in, the Set-SPOSite cmdlet sets or updates the setting for the site collection identified by parameter Identity.\n-RestrictContentOrgWideSearch\nControls whether org-wide content search is enabled for a site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "Using $false with Set-SPOSite -RestrictContentOrgWideSearch removes the restriction.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "To disable Restricted Content Discovery for a site, open PowerShell as an administrator and run the following command:\nSet-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $false",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].note",
-      "type": "admin-path",
-      "claim": "In the admin centre, select Save after enabling the setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.\nSelect Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true delegates management to site administrators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
-      "quote": "-DelegateRestrictedContentDiscoverabilityManagement\nAllows SharePoint administrators to delegate the management of Restricted content discoverability policy on sites to site admins and owners.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].ui",
-      "type": "absence",
-      "claim": "No admin UI for enabling tenant delegation is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"DelegateRestrictedContentDiscoverabilityManagement\" \"admin center\" delegation UI; opened learn.microsoft.com/sharepoint/restricted-content-discovery and the Set-SPOTenant reference. Found PowerShell delegation, not a tenant-delegation UI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].governs; Risks and limits; What to check",
+      "where": "controls[1].governs; Risks and limits: Delegation shifts the control; What to check",
       "type": "role",
-      "claim": "With tenant delegation enabled, site administrators can manage the setting for their own sites.",
+      "claim": "Enabling tenant delegation allows site administrators to manage Restricted Content Discovery for their own sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "When delegation is enabled, site administrators can manage Restricted Content Discovery for their sites.",
@@ -505,8 +433,8 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[1].note; Risks and limits",
+      "n": 38,
+      "where": "controls[1].note; Risks and limits: Delegation shifts the control",
       "type": "behaviour",
       "claim": "Site administrators must provide a justification when they change the setting.",
       "status": "supported",
@@ -516,54 +444,131 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "Start-SPORestrictedContentDiscoverabilityReport generates a tenant report identifying sites where the setting is enabled.",
+      "n": 39,
+      "where": "Risks and limits: Temporary by design",
+      "type": "behaviour",
+      "claim": "The restriction can be removed after review so the sites become discoverable again.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Administrators can use PowerShell to generate reports that identify sites where Restricted Content Discovery is enabled.\nGenerate a report\nOpen PowerShell as an administrator and run the following command:\nStart-SPORestrictedContentDiscoverabilityReport",
+      "quote": "After the review is complete, you can remove the restriction and allow the sites to become discoverable again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "The setting is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites.\nSelect the site you want to configure.\nOpen the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].api; Governance controls: first table row",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables the site restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+      "quote": "For any parameters that are passed in, the Set-SPOSite cmdlet sets or updates the setting for the site collection identified by parameter Identity.\n### -RestrictContentOrgWideSearch\nType: System.Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].note; Governance controls: first table row",
+      "type": "command",
+      "claim": "Using $false for RestrictContentOrgWideSearch removes the restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "To disable Restricted Content Discovery for a site, open PowerShell as an administrator and run the following command:\nSet-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "In the admin centre, select Save after turning the setting on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.\n4. Select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].ui; Governance controls: second table row",
+      "type": "absence",
+      "claim": "A tenant admin UI for delegating Restricted Content Discovery management is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Restricted Content Discovery\" \"delegation\" \"admin center\"; read /sharepoint/restricted-content-discovery and /sharepoint/catalog-management on Learn. Delegation is documented with Set-SPOTenant, not an admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; Governance controls: second table row",
+      "type": "command",
+      "claim": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true enables tenant delegation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+      "quote": "Set-SPOTenant\nSets properties on the SharePoint Online organization.\n### -DelegateRestrictedContentDiscoverabilityManagement\nType: System.Boolean",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[2].ui",
+      "where": "controls[2].ui; Governance controls: third table row",
       "type": "absence",
-      "claim": "No admin UI for this tenant-wide Restricted Content Discovery report is documented.",
+      "claim": "No admin UI equivalent to the tenant-wide inventory report of Restricted Content Discovery sites is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Restricted Content Discovery\" \"report\" \"admin center\"; opened learn.microsoft.com/sharepoint/restricted-content-discovery. Results describe PowerShell reporting, catalog-group status and agent reports, not a UI equivalent of this tenant-wide report.",
+      "quote": "Searched: \"Restricted Content Discovery\" \"report\" \"admin center\"; read the RCD, catalog-management and agent-governance-generate-agent-access-report Learn pages. Other UI reports cover catalog groups or agent activity, not the complete RCD inventory.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[2].note; Governance controls, report commands",
+      "where": "controls[2].api; controls[2].governs; Governance controls: third table row; What to check",
       "type": "command",
-      "claim": "Get-SPORestrictedContentDiscoverabilityReport displays report status.",
+      "claim": "Start-SPORestrictedContentDiscoverabilityReport generates a tenant report identifying sites where the setting is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "View report status\nOpen PowerShell as an administrator and run the following command:\nGet-SPORestrictedContentDiscoverabilityReport",
+      "quote": "Administrators can use PowerShell to generate reports that identify sites where Restricted Content Discovery is enabled.\n### Generate a report\nStart-SPORestrictedContentDiscoverabilityReport",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "controls[2].note; Governance controls, report commands",
+      "where": "controls[2].note; Governance controls: third table row and report notes",
       "type": "command",
-      "claim": "Get-SPORestrictedContentDiscoverabilityReport -Action Download -ReportId <ReportGUID> downloads the report.",
+      "claim": "Get-SPORestrictedContentDiscoverabilityReport displays report status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Download a report\nOpen PowerShell as an administrator and run the following command:\nGet-SPORestrictedContentDiscoverabilityReport -Action Download -ReportId <ReportGUID>",
+      "quote": "### View report status\nOpen PowerShell as an administrator and run the following command:\nGet-SPORestrictedContentDiscoverabilityReport",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Governance controls, first paragraph",
+      "where": "controls[2].note; Governance controls: report notes",
+      "type": "command",
+      "claim": "Get-SPORestrictedContentDiscoverabilityReport -Action Download -ReportId <ReportGUID> downloads the report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "### Download a report\nOpen PowerShell as an administrator and run the following command:\nGet-SPORestrictedContentDiscoverabilityReport -Action Download -ReportId <ReportGUID>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: roles paragraph",
       "type": "role",
-      "claim": "By default, only SharePoint administrators manage Restricted Content Discovery until delegation is enabled.",
+      "claim": "Microsoft says only SharePoint administrators can manage the setting before delegation is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
@@ -571,8 +576,8 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance controls, first paragraph",
+      "n": 51,
+      "where": "Governance controls: roles paragraph",
       "type": "role",
       "claim": "The SAM prerequisites name the SharePoint Administrator role.",
       "status": "supported",
@@ -582,8 +587,8 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Governance controls, first paragraph",
+      "n": 52,
+      "where": "Governance controls: roles paragraph",
       "type": "role",
       "claim": "The SAM prerequisites also name the SharePoint Advanced Management Administrator role.",
       "status": "supported",
@@ -593,8 +598,8 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance controls, first paragraph",
+      "n": 53,
+      "where": "Governance controls: roles paragraph",
       "type": "role",
       "claim": "The SAM administrative roles are assigned in Microsoft Entra ID.",
       "status": "supported",
@@ -604,10 +609,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls, first paragraph",
+      "n": 54,
+      "where": "Governance controls: roles paragraph",
       "type": "role",
-      "claim": "The Set-SPOSite reference requires a SharePoint Online administrator who is also a site collection administrator.",
+      "claim": "The Set-SPOSite reference requires a SharePoint Online administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
       "quote": "You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet.",
@@ -615,21 +620,32 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls, second paragraph",
-      "type": "command",
-      "claim": "Get-SPOSite -Identity <site-url> | Select RestrictContentOrgWideSearch checks a site's restriction status.",
+      "n": 55,
+      "where": "Governance controls: roles paragraph",
+      "type": "role",
+      "claim": "The Set-SPOSite reference also requires the caller to be a site collection administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Check Restricted Content Discovery status for a site\nOpen PowerShell as an administrator and run the following command:\nGet-SPOSite -Identity <site-url> | Select RestrictContentOrgWideSearch",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+      "quote": "You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Governance controls, second paragraph; What to check",
+      "n": 56,
+      "where": "Governance controls: status commands",
       "type": "command",
-      "claim": "Get-SPOTenant | Select-Object DelegateRestrictedContentDiscoverabilityManagement checks tenant delegation status.",
+      "claim": "Get-SPOSite -Identity <site-url> | Select RestrictContentOrgWideSearch checks a site's restriction status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "## Check Restricted Content Discovery status for a site\nOpen PowerShell as an administrator and run the following command:\nGet-SPOSite -Identity <site-url> | Select RestrictContentOrgWideSearch",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: status commands; What to check: tenant delegation",
+      "type": "command",
+      "claim": "Get-SPOTenant | Select-Object DelegateRestrictedContentDiscoverabilityManagement checks delegation status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "To verify delegation status, run:\nGet-SPOTenant | Select-Object DelegateRestrictedContentDiscoverabilityManagement",
@@ -637,10 +653,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Governance controls, second paragraph; Open questions",
+      "n": 58,
+      "where": "Governance controls: auditing; Open questions: audit event names",
       "type": "behaviour",
-      "claim": "Purview audit logs record enabling Restricted Content Discovery.",
+      "claim": "Purview auditing records enabling Restricted Content Discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "You can view audit events through Microsoft Purview audit log activities for activities involving Restricted Content Discovery.\nThese events include:\n- Enabling Restricted Content Discovery.",
@@ -648,10 +664,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Governance controls, second paragraph; Open questions",
+      "n": 59,
+      "where": "Governance controls: auditing; Open questions: audit event names",
       "type": "behaviour",
-      "claim": "Purview audit logs record disabling Restricted Content Discovery.",
+      "claim": "Purview auditing records disabling Restricted Content Discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "These events include:\n- Enabling Restricted Content Discovery.\n- Disabling Restricted Content Discovery.",
@@ -659,10 +675,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls, second paragraph; Open questions",
+      "n": 60,
+      "where": "Governance controls: auditing; Open questions: audit event names",
       "type": "behaviour",
-      "claim": "Purview audit logs record justifications supplied when the setting is updated.",
+      "claim": "Purview auditing records justifications supplied when the setting is updated.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Justifications provided when updates are made to the setting.",
@@ -670,41 +686,52 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls, second paragraph; Open questions",
-      "type": "absence",
-      "claim": "No Microsoft Graph or other REST equivalent of the per-site setting is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"RestrictContentOrgWideSearch\" \"Graph\" \"REST\" and SharePoint RestrictContentOrgWideSearch Microsoft Graph REST API restricted content discovery; opened the feature page and Microsoft Graph beta site and siteSettings references. No setting operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Open questions, agent grounding",
-      "type": "absence",
-      "claim": "The feature page does not separately enumerate agent-grounding cases or settle grounding behavior for every agent.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Restricted Content Discovery\" \"declarative\" grounding; opened learn.microsoft.com/sharepoint/restricted-content-discovery and read declarative-agent manifest search excerpts. The feature page names Copilot discovery but does not separately list agent-grounding cases.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 61,
-      "where": "Open questions, audit event names",
+      "where": "Governance controls: final sentence; Open questions: Microsoft Graph or REST",
       "type": "absence",
-      "claim": "The feature page describes audited activities without publishing their exact audit operation names.",
+      "claim": "No Microsoft Graph or other REST equivalent for the per-site setting is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Restricted Content Discovery\" \"audit\" \"operation\"; opened learn.microsoft.com/sharepoint/restricted-content-discovery and /purview/audit-log-activities; searched the latter for restricted discovery/content and RestrictContentOrgWideSearch. No exact event names found.",
+      "quote": "Searched: SharePoint Restricted Content Discovery Microsoft Graph REST RestrictContentOrgWideSearch API; \"RestrictContentOrgWideSearch\" \"REST\". Read RCD and Graph beta site/siteSettings references; no equivalent call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risks and limits: Discovery is hidden, access is not",
+      "type": "applicability",
+      "claim": "Restricted Access Control does not evaluate external participants from other tenants on shared channel sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "For shared channel sites, restricted access control applies only to internal users in the resource tenant. External participants accessing the shared channel from another tenant aren't evaluated against the restricted access control policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Open questions: agent grounding",
+      "type": "absence",
+      "claim": "The feature page does not separately enumerate agent-grounding behaviour for every declarative and other agent case.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Restricted Content Discovery\" \"declarative\" \"grounding\"; \"Restricted Content Discovery\" \"agent\" \"grounding\" SharePoint. Read RCD and Manage access to agents excerpts; the latter covers adding site content to agents, not every grounding case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Open questions: audit event names",
+      "type": "absence",
+      "claim": "The feature page lists audited activities without giving exact Purview operation names.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/purview/audit-log-activities \"RestrictedContent\"; read RCD Auditing and searched the fetched Audit log activities reference for restricted content, RestrictContent, ContentDiscovery and discoverab. No RCD operation names found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-15T14:46:10.975Z",
+    "at": "2026-12-15T19:45:03.833Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -803,6 +830,12 @@
       "date": "2026-12-06",
       "status": "verified-with-gaps",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-15",
+      "status": "held",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

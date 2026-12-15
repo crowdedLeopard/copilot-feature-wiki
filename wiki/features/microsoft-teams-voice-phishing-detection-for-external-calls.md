@@ -102,10 +102,12 @@ changes:
     note: "Corrected the calling policy default: the Set-CsTeamsCallingPolicy and New-CsTeamsCallingPolicy references list None, consistent with MC1584670; removed the open question on it and noted call reporting is in Preview."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
 version: 7
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-15"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
