@@ -73,12 +73,12 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "The request body sets periodLimit and perUserLimit. Users who hit a limit lose access to agents and services until credits reset on the first of the month."
+    note: "The request body sets periodLimit and perUserLimit. Users who hit a limit lose access to agents and services until credits reset on the first of the month. Beta API; use in production applications is not supported."
   - governs: "Whether a spending policy's users can spend Copilot Credits on advanced work in SharePoint"
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost management > Add spending policy > Agents and services > Advanced work in SharePoint"
+      path: "Copilot > Cost management > Add spending policy > Access scope > Agents and services > Advanced work in SharePoint"
       docs: "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started"
     api:
       kind: "graph"
@@ -89,7 +89,7 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost Management > Configuration > + Add spending policy > Select agents and services > Auto-apply new services"
+      path: "Copilot > Cost Management > Configuration > + Add spending policy > Policy scope > Identity > Select agents and services > Auto-apply new services"
       docs: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     api: null
     note: "Selected by default for spending policies."
@@ -107,19 +107,23 @@ changes:
     note: "New briefing: model and reasoning effort choice for Copilot in SharePoint and OneDrive, targeted for January CY2027, with spending policy and AI provider controls."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-15"
+    note: "Corrected the EU Data Boundary statement for Claude models, the admin path to Auto-apply new services (Policy scope > Identity step), and the claim about users who never open the selector; added the Access scope step and a beta API note."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 63
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "47a6588bb13c067f592b87d2e378d2fa"
+  contradicted: 0
+  attempts: 0
+  hash: "036bd5848af170e846749dc29bfaf3d0"
 ---
 
 ## What's changing
@@ -132,14 +136,14 @@ The roadmap lists the item as In development, with General Availability targeted
 
 ## Why it matters
 
-This moves a spending decision from the administrator to the individual user. Once a tenant has Copilot Credits enabled, the roadmap says users can pick a specific model for a chat and that chat draws credits; Auto stays the default, so a user who never opens the selector stays on the included experience. The amount drawn is bounded by the spending policies that already govern Copilot Credits, not by anything specific to SharePoint or OneDrive that Microsoft has documented. Expect the first sign of uptake to be in the Cost Management dashboard rather than in a support ticket.
+This moves a spending decision from the administrator to the individual user. Once a tenant has Copilot Credits enabled, the roadmap says users can pick a specific model for a chat and that chat draws credits; the roadmap states that Auto remains the default and is included with Microsoft 365 Copilot. The amount drawn is bounded by the spending policies that already govern Copilot Credits, not by anything specific to SharePoint or OneDrive that Microsoft has documented. Expect the first sign of uptake to be in the Cost Management dashboard rather than in a support ticket.
 
 The second question is which providers' models users reach. Microsoft enables Claude models from Anthropic by default for most customers in commercial cloud, and the AI provider setting in the Microsoft 365 admin center decides which users can use them. Microsoft has not said which providers or models will appear in the SharePoint and OneDrive selector, so check the provider setting now rather than after users start choosing.
 
 ## Risk assessment
 
 **Data exposure**
-- Choosing a non-default model may send SharePoint and OneDrive content to a different provider's model. The AI provider setting decides which users can use Anthropic models; Microsoft documents that as of December 9, 2026 only Claude Opus 5.5 and Claude Sonnet 5.5 are processed within the EU Data Boundary for eligible customers, and that Claude models are excluded from in-country processing commitments when applicable.
+- Choosing a non-default model may send SharePoint and OneDrive content to a different provider's model. The AI provider setting decides which users can use Anthropic models. As of December 9, 2026, eligible EU Data Boundary customers can select **Models hosted within the EU** for Claude Opus 5.5 and Claude Sonnet 5.5; Microsoft says to disable flex routing as well if all processing must remain within the EU Data Boundary. Claude models are excluded from in-country processing commitments when applicable.
 - Restricted Content Discovery still applies: where it is enabled on a site, Copilot in SharePoint and AI actions don't appear on that site.
 
 **Security & identity**
@@ -194,9 +198,9 @@ The second question is which providers' models users reach. Microsoft enables Cl
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users can use Anthropic (Claude) models in Microsoft Copilot experiences</strong><br><small>Group</small><br><small class="controls__note">AI Administrator or Global Administrator. Applied per provider across Microsoft Copilot and Copilot Studio; which providers SharePoint and OneDrive offer is not yet documented.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose which users can access Anthropic models <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Monthly policy limit and per-user limit for Copilot Credits</strong><br><small>Group</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Users who hit a limit lose access to agents and services until credits reset on the first of the month.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a spending policy's users can spend Copilot Credits on advanced work in SharePoint</strong><br><small>Group</small><br><small class="controls__note">The request body sets serviceId and state. Whether model-choice chats bill under this service is not yet documented.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Add spending policy › Agents and services › Advanced work in SharePoint <a href="https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether newly supported Copilot services join a spending policy automatically</strong><br><small class="controls__note">Selected by default for spending policies.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Select agents and services › Auto-apply new services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Monthly policy limit and per-user limit for Copilot Credits</strong><br><small>Group</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Users who hit a limit lose access to agents and services until credits reset on the first of the month. Beta API; use in production applications is not supported.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a spending policy's users can spend Copilot Credits on advanced work in SharePoint</strong><br><small>Group</small><br><small class="controls__note">The request body sets serviceId and state. Whether model-choice chats bill under this service is not yet documented.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Add spending policy › Access scope › Agents and services › Advanced work in SharePoint <a href="https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether newly supported Copilot services join a spending policy automatically</strong><br><small class="controls__note">Selected by default for spending policies.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Policy scope › Identity › Select agents and services › Auto-apply new services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which models and reasoning effort levels users can choose in SharePoint and OneDrive</strong><br><small>Tenant</small><br><small class="controls__note">Model templates in spending policies are currently available only for Copilot Cowork.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -215,16 +219,4 @@ Spending policies bound total Copilot Credits per user and per policy; the model
 risk: Medium. Each user can decide, chat by chat, to spend Copilot Credits on a specific model; spending policy limits and the AI provider setting cover this, but no per-model or per-feature switch is documented.
 cost: Variable. Auto is included with Microsoft 365 Copilot, but choosing a specific model uses Copilot Credits for that chat; a credit rate for this feature is not yet published.
 impact: Medium. Microsoft 365 Copilot users in tenants with Copilot Credits enabled see a new choice in SharePoint and OneDrive on the web; Auto remains the default, so only users who pick a model change how they are billed.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / behaviour: As of December 9, 2026, Claude Opus 5.5 and Claude Sonnet 5.5 are processed within the EU Data Boundary for eligible customers, without further qualifications. | Found: If you want all processing to occur in the EU Data Boundary, select Models hosted within the EU and disable flex routing. | Fix: Replace the EU-processing clause with: 'As of December 9, 2026, eligible EU Data Boundary customers can select Models hosted within the EU for Claude Opus 5.5 and Claude Sonnet 5.5; Microsoft says to disable flex routing as well if all processing must remain within the EU Data Boundary.' Keep the separate in-country processing exclusion. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [contradicted, blocker] controls[3].ui; Governance controls table row 4 / admin-path: The path from + Add spending policy directly to Select agents and services gives the required route to Auto-apply new services. | Found: Create and name the policy and then choose Identity as the scope. Use this option when you need to manage usage by users or groups for a supported service. | Fix: Replace controls[3].ui.path and its rendered counterpart with 'Copilot > Cost Management > Configuration > + Add spending policy > Policy scope > Identity > Select agents and services > Auto-apply new services'. The omitted Identity choice selects the policy type, not merely its target users. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-- [contradicted, blocker] Why it matters: first paragraph / cost: A user who never opens the model selector stays on the included experience. | Found: Everyday individual productivity is included with the Microsoft 365 Copilot license. Advanced work requires usage-based billing and consumes Copilot Credits. | Fix: Replace 'Auto stays the default, so a user who never opens the selector stays on the included experience' with 'The roadmap states that Auto remains the default and is included with Microsoft 365 Copilot'. Not choosing a model does not establish that other SharePoint work is unmetered. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table row 2 / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} sets policy and per-user limits through periodLimit and perUserLimit. | Found: PATCH /copilot/costManagement/spendingPolicies/{id} ... The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. ... APIs under the /beta version are subject to change. | Fix: Append 'Beta API; use in production applications is not supported.' to controls[1].note and the corresponding rendered table note. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
-- [supported, minor] controls[2].ui; Governance controls table row 3 / admin-path: The printed path reaches Advanced work in SharePoint in the add-spending-policy workflow. | Found: Select Add spending policy and give the policy a name. ... Under Access scope, choose whether the policy applies to all users or to specific security groups. ... Under Agents and services, select Advanced work in SharePoint. | Fix: Include the omitted scope section: 'Copilot > Cost management > Add spending policy > Access scope > Agents and services > Advanced work in SharePoint'. The source describes choosing all users or specific security groups under Access scope. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
-- [supported, minor] controls[2].api; Governance controls table row 3 / command: POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a governed service using serviceId and state. | Found: Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy. ... POST /copilot/costManagement/spendingPolicies/{id}/serviceSettings ... Required properties are serviceId and state. | Fix: Append 'Beta API; use in production applications is not supported.' to controls[2].note and the corresponding rendered table note. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create
 -->

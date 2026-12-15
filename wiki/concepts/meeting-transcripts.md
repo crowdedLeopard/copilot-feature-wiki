@@ -4,8 +4,8 @@ title: "Meeting transcripts: who can create them, where they live and who can re
 slug: "meeting-transcripts"
 summary: "A Teams meeting transcript is the saved written record of a meeting. Administrators decide who can create one, how long it is kept, and whether Copilot, apps and agents can read it."
 created: "2026-11-19"
-updated: "2026-11-20"
-version: 2
+updated: "2026-12-15"
+version: 3
 tags: ["meeting-transcripts","teams","meeting-policy","intelligent-recap","work-iq","microsoft-graph","ediscovery","privacy","retention"]
 covers: []
 sources:
@@ -42,6 +42,24 @@ sources:
   - title: "Work IQ overview"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/"
     kind: "learn"
+  - title: "Set-CsTeamsMeetingPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps"
+    kind: "learn"
+  - title: "Set-CsTeamsMeetingConfiguration"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration?view=teams-ps"
+    kind: "learn"
+  - title: "Set-CsTeamsCallingPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps"
+    kind: "learn"
+  - title: "Compliance"
+    url: "https://learn.microsoft.com/microsoftteams/manage-teams-recording-compliance"
+    kind: "learn"
+  - title: "Learn about retention for SharePoint and OneDrive"
+    url: "https://learn.microsoft.com/purview/retention-policies-sharepoint"
+    kind: "learn"
+  - title: "Get callTranscript"
+    url: "https://learn.microsoft.com/graph/api/calltranscript-get?view=graph-rest-1.0"
+    kind: "learn"
 related: ["meeting-policy","work-iq","retention","sensitivity-labels","work-iq-real-time-transcripts","microsoft-teams-admins-can-control-profanity-filtering-in-meeting-transcripts","microsoft-teams-audio-announcement-for-recording-and-transcription","microsoft-teams-enhanced-copilot-and-ai-controls-for-meetings"]
 controls:
   - governs: "Whether users with a meeting policy can transcribe meetings and group calls"
@@ -76,7 +94,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot EnabledWithTranscriptDefaultOn"
       docs: "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
-    note: "The default value, EnabledWithTranscript, is enforced and organizers cannot change it. Needs an add-on Microsoft Copilot licence."
+    note: "The default value, EnabledWithTranscript, is enforced and organizers cannot change it. Needs an add-on Microsoft Copilot licence. The cmdlet reference lists only Enabled and EnabledWithTranscript."
   - governs: "Whether recordings and transcripts automatically expire, and after how many days"
     scope: "user"
     ui:
@@ -122,7 +140,7 @@ controls:
       docs: "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access"
     note: "Off by default and independent of Graph access. The organizer's organisation setting applies. Needs the latest Teams PowerShell module."
 confidence: "medium"
-dependents: 12
+dependents: 48
 changes:
   - date: "2026-11-19"
     note: "New concept page: how Teams meeting transcripts are created, stored, expired and exposed to Copilot, Graph and Work IQ."
@@ -138,18 +156,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Corrected the audio announcement scope (PSTN and 1:1 Teams-to-PSTN calls) and noted that its cmdlet references say the setting has no effect yet; noted the Copilot cmdlet reference's values; removed two answered open questions and an unmatched checklist item; added reference sources."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 111 statements confirmed"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-14"
-  version: 2
+  status: "verified"
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 107
+  claims: 111
+  confirmed: 111
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "bd3a5b07fa7da125ffacea878c0bfa3a"
+  hash: "2731459da8700e00a22a998c6a26d8a2"
 ---
 
 ## What it is
@@ -194,7 +216,7 @@ Charges for apps and agents that read transcripts belong to those products; see 
 - **Graph access is all-or-nothing at tenant level.** While the Microsoft Graph access toggle is off, apps and agents cannot read transcripts whatever permissions they hold. Once it is on, individual apps are allowed or blocked through Microsoft Entra API permissions.
 - **Work IQ changes are not immediate and do not cut live transcripts.** The organizer's organisation decides, a change can take time to apply, and turning access off does not stop transcripts apps are already receiving.
 - **Work IQ access is not a transcription switch.** Turning it off does not turn off transcription, and Copilot, Facilitator and intelligent recap keep working as configured.
-- **Participants may not know.** The audio announcement for recording and transcription is Disabled by default, and does not cover PSTN users.
+- **Participants may not know.** The audio announcement policy for recording and transcription is Disabled by default; it does not control PSTN users or Teams users in 1:1 Teams-to-PSTN calls, where announcements are enabled by default.
 
 ## Governance controls
 
@@ -205,7 +227,7 @@ Charges for apps and agents that read transcripts belong to those products; see 
 <tbody>
 <tr><td data-label="Control"><strong>Whether users with a meeting policy can transcribe meetings and group calls</strong><br><small>User</small><br><small class="controls__note">On by default for new policies. The organizer and the user who starts the transcript both need it on.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether transcription is allowed in events up to 1,000 attendees</strong><br><small>User</small><br><small class="controls__note">Large-audience events use -TranscriptionForTownhall; both on by default. The reference marks events policies preview and types the parameter String (default Enabled); the guide shows $true.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Transcription for events up to 1k attendees <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -TranscriptionForWebinar $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether organizers' meetings default to Copilot with a saved transcript</strong><br><small>User</small><br><small class="controls__note">The default value, EnabledWithTranscript, is enforced and organizers cannot change it. Needs an add-on Microsoft Copilot licence.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -Copilot EnabledWithTranscriptDefaultOn</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether organizers' meetings default to Copilot with a saved transcript</strong><br><small>User</small><br><small class="controls__note">The default value, EnabledWithTranscript, is enforced and organizers cannot change it. Needs an add-on Microsoft Copilot licence. The cmdlet reference lists only Enabled and EnabledWithTranscript.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -Copilot EnabledWithTranscriptDefaultOn</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether recordings and transcripts automatically expire, and after how many days</strong><br><small>User</small><br><small class="controls__note">General default is 120 days; maximum default for A1 users is 30 days; published Teams event recordings expire after 30 days, extendable to 90. Only new files are affected. -1 (PowerShell only) never expires.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Recordings and transcriptions automatically expire <a href="https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -NewMeetingRecordingExpirationDays &lt;days&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether apps and agents can read meeting transcripts through Microsoft Graph</strong><br><small>Tenant</small><br><small class="controls__note">Off by default. Individual apps are then allowed or blocked through API permissions in the Microsoft Entra admin center.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting settings › Transcript API access › Microsoft Graph access <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingConfiguration -Identity Global -EnableGraphTranscriptAccess $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether transcripts read through Microsoft Graph include speaker attribution</strong><br><small>Tenant</small><br><small class="controls__note">Off by default. Applies only to Microsoft Graph; Work IQ transcripts include speaker names.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting settings › Transcript API access › Microsoft Graph access › Configure › Include speaker attribution <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingConfiguration -Identity Global -EnableAttributedTranscripts $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -215,7 +237,7 @@ Charges for apps and agents that read transcripts belong to those products; see 
 
 Policies take effect for users through assignment: the global policy covers everyone without a custom assignment, and custom policies are assigned to users or groups.
 
-These controls sit on the same Microsoft pages but are not in the table: `-ExplicitRecordingConsent Enabled` in the meeting policy requires participants to consent to being recorded or transcribed; `-RecordingAndTranscriptionAudioNotification Enabled` in the meeting and calling policies turns on audio announcements; `-ChannelRecordingDownload Block` saves channel recordings and transcripts to a view-only folder; and a per-organizer setting, on by default, lets organizers stop participants copying or forwarding transcripts.
+These controls sit on the same Microsoft pages but are not in the table: `-ExplicitRecordingConsent Enabled` in the meeting policy requires participants to consent to being recorded or transcribed; `-RecordingAndTranscriptionAudioNotification Enabled` in the meeting and calling policies turns on audio announcements; `-ChannelRecordingDownload Block` saves channel recordings and transcripts to a view-only folder; and a per-organizer setting, on by default, lets organizers stop participants copying or forwarding transcripts. As of December 2026, the sensitive-meetings guide documents the audio announcement commands as operational, but the [Set-CsTeamsMeetingPolicy](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps#-recordingandtranscriptionaudionotification) and [Set-CsTeamsCallingPolicy](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps#-recordingandtranscriptionaudionotification) references say the feature is not fully released and the setting has no effect.
 
 For Work IQ, turning the setting on is not enough: AI must be allowed in the meeting, transcription must be running (Work IQ does not start it), and the app must act for a signed-in user with the permissions it needs in Microsoft Entra ID.
 
@@ -228,23 +250,7 @@ To find transcripts, use eDiscovery in the Microsoft Purview portal. To delete t
 - Check the Copilot value in each meeting policy, and whether a saved transcript is required.
 - Confirm whether Microsoft Graph access, speaker attribution and Work IQ access are on or off in Meeting settings.
 - Review the expiry setting and the default expiration time.
-- Check organizers' OneDrive quota before encouraging transcription at scale.
 
 ## Open questions
 
 - Does Microsoft state a licence requirement for the base Transcription policy setting? The transcription admin page does not.
-- How does an auto-apply retention label policy interact with the expiry setting when both apply to the same transcript? Not yet documented on the pages read.
-- Which Microsoft Entra permission names allow an app to read Graph transcripts? The transcript API page points to the Entra admin centre without listing them.
-
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: Participants may not know / applicability: The recording and transcription audio announcement policy does not cover PSTN users. | Found: This policy doesn't control audio announcements for PSTN users or for Teams users in 1:1 calls between Teams and PSTN. Audio announcements for these scenarios are enabled by default. | Fix: Replace the bullet's sentence with: 'The audio announcement policy for recording and transcription is Disabled by default; it does not control PSTN users or Teams users in 1:1 Teams-to-PSTN calls, where announcements are enabled by default.' | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options
-- [supported, minor] controls[2].api / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot EnabledWithTranscriptDefaultOn defaults meetings to Copilot with a saved transcript. | Found: To set the organizer's default Copilot option to During and after the meeting and allow them to change it, use the following script: ... Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot EnabledWithTranscriptDefaultOn | Fix: Keep the guide-backed call. Append to controls[2].note: 'As of December 2026, the guide documents EnabledWithTranscriptDefaultOn, but the cmdlet reference lists only Enabled and EnabledWithTranscript: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps.' | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
-- [supported, minor] Governance controls: controls outside the table / command: RecordingAndTranscriptionAudioNotification Enabled in a meeting policy turns on audio announcements. | Found: For example, to enable announcements in the global meeting and calling policies, run: ... Set-CsTeamsMeetingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled | Fix: Append: 'As of December 2026, the sensitive-meetings guide documents the meeting-policy command as operational, but its reference says the feature is not fully released and the setting has no effect: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps#-recordingandtranscriptionaudionotification.' | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options
-- [supported, minor] Governance controls: controls outside the table / command: RecordingAndTranscriptionAudioNotification Enabled in a calling policy turns on audio announcements. | Found: For example, to enable announcements in the global meeting and calling policies, run: ... Set-CsTeamsCallingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled | Fix: Append: 'As of December 2026, the sensitive-meetings guide documents the calling-policy command as operational, but its reference says the feature is not fully released and the setting has no effect: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps#-recordingandtranscriptionaudionotification.' | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options
-- [supported, minor] Open questions: retention labels and expiration / absence: The cited pages do not explain how auto-apply retention labels interact with transcript expiration. | Found: Searched: Teams transcript auto apply retention label expiration retention precedence. Read cited storage, expiration and sensitive-meetings pages; also manage-teams-recording-compliance and retention-policies-sharepoint, which document retention taking precedence. | Fix: Remove the open question beginning 'How does an auto-apply retention label policy interact'. The answer is documented at https://learn.microsoft.com/microsoftteams/manage-teams-recording-compliance and https://learn.microsoft.com/purview/retention-policies-sharepoint: retention takes precedence over permanent deletion. No replacement paragraph is needed.
-- [supported, minor] Open questions: Microsoft Entra permission names / absence: The transcript API admin page points to Microsoft Entra without listing the Graph permission names. | Found: Searched: Microsoft Graph calltranscript get permissions OnlineMeetingTranscript.Read.All. Read meeting-transcript-api-access and graph/api/calltranscript-get: the admin page omits permission names; the Graph reference supplies them. | Fix: Remove the open question beginning 'Which Microsoft Entra permission names'. The permissions are documented at https://learn.microsoft.com/graph/api/calltranscript-get?view=graph-rest-1.0, including OnlineMeetingTranscript.Read.All and OnlineMeetingTranscript.Read.Chat. No replacement paragraph is needed.
-- [contradicted, minor] What to check: OneDrive quota / consistency: Every control the checklist asks administrators to review has a corresponding controls-table row. | Found: Check organizers' OneDrive quota before encouraging transcription at scale. | The table lists transcription, event transcription, Copilot, expiration, Graph access, speaker attribution and Work IQ access, but no OneDrive quota control. | Fix: Remove the checklist bullet 'Check organizers' OneDrive quota before encouraging transcription at scale.' Keep the storage quota information in Cost and licensing; do not add a control row.
-- [supported, minor] Sources / behaviour: Additional Microsoft references substantiate command checks and answer the retention and Graph-permission questions. | Found: Delegated (work or school account) | OnlineMeetingTranscript.Read.All (for online meetings) ... Application | OnlineMeetingTranscript.Read.All, OnlineMeetingTranscript.Read.Chat (for online meetings) | Fix: Add these Microsoft pages together to sources: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps; https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration?view=teams-ps; https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps; https://learn.microsoft.com/microsoftteams/manage-teams-recording-compliance; https://learn.microsoft.com/purview/retention-policies-sharepoint; https://learn.microsoft.com/graph/api/calltranscript-get?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/calltranscript-get?view=graph-rest-1.0
--->

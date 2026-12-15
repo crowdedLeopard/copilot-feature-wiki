@@ -3,7 +3,7 @@
   "roadmapId": 89975,
   "title": "Microsoft Teams: meeting participants can ask to start collaborative annotations on a shared screen",
   "status": "verified-with-gaps",
-  "date": "2026-12-09",
+  "date": "2026-12-15",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,35 +22,35 @@
     "major": 0,
     "minor": 1
   },
-  "summary": "The request and approval flow, roadmap details, licensing treatment and meeting-policy controls are supported. The refreshed PowerShell reference still documents the parameters used in the table; one checklist path could be extended to name the final setting.",
+  "summary": "The briefing passes: the request and approval flow, meeting policy controls, default and licensing description are supported. The changed Whiteboard storage documentation does not contradict the desktop and Mac scenario described here. One checklist path should be extended to name the setting.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope: Users",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Meeting participants who are not sharing can request a collaborative annotation session while a screen or window is shared.",
+      "claim": "Meeting participants who are not sharing their screen can request collaborative annotations.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "In Microsoft Teams meetings, participants who are not sharing their screen can request to start a collaborative annotation session while a screen or window is being shared.",
+      "quote": "participants who are not sharing their screen can request to start a collaborative annotation session",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment; Governance guidance: At rollout; rationale: risk",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The active sharer must approve a participant's request before annotations start.",
+      "claim": "The request flow works while a screen or window is being shared.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "The active sharer (presenter) must approve the request before annotations start for everyone in the meeting.",
+      "quote": "while a screen or window is being shared",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing, first paragraph",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "Approval starts the collaborative annotation session for everyone in the meeting.",
+      "claim": "The active sharer must approve a participant's request before annotations start for everyone.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The active sharer (presenter) must approve the request before annotations start for everyone in the meeting.",
@@ -59,53 +59,53 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; controls[2].note; Scope; Governance controls",
+      "where": "summary; What's changing; Scope; controls[2].note; Governance controls",
       "type": "record",
-      "claim": "Organisers can choose who can start annotations.",
+      "claim": "Organisers and co-organisers can control who can start annotations.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Organizers and co-organizers can control who can start annotations via a new Meeting Options setting under Participation (Everyone (default) or Active sharer).",
+      "quote": "Organizers and co-organizers can control who can start annotations",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing; controls[2].note; Scope; Governance controls",
+      "where": "What's changing; Risk assessment: Change & support; controls[2].note; Governance controls",
       "type": "record",
-      "claim": "Co-organisers can choose who can start annotations.",
+      "claim": "The roadmap places the per-meeting annotation-start setting in Meeting options under Participation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Organizers and co-organizers can control who can start annotations via a new Meeting Options setting under Participation (Everyone (default) or Active sharer).",
+      "quote": "via a new Meeting Options setting under Participation",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What's changing; controls[2].note; Risk assessment: Change & support; Governance controls",
+      "where": "What's changing; Risk assessment: Change & support; Governance controls",
       "type": "record",
-      "claim": "The organiser's choice is made per meeting in Meeting options under Participation.",
+      "claim": "The roadmap gives Everyone and Active sharer as the choices for who can start annotations.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Organizers and co-organizers can control who can start annotations via a new Meeting Options setting under Participation (Everyone (default) or Active sharer).",
+      "quote": "(Everyone (default) or Active sharer)",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "What's changing; controls[2]; Risk assessment: Change & support; Governance controls",
-      "type": "record",
-      "claim": "The choices for who can start annotations are Everyone and Active sharer.",
+      "where": "What's changing; Why it matters",
+      "type": "default",
+      "claim": "Everyone is the default choice for who can start annotations.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Organizers and co-organizers can control who can start annotations via a new Meeting Options setting under Participation (Everyone (default) or Active sharer).",
+      "quote": "Everyone (default)",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: defaultState; What's changing; Why it matters",
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The new request capability is on without a separate admin opt-in, with Everyone the default meeting choice.",
+      "claim": "The request capability reaches its intended users without a new administrator opt-in, represented as defaultState on.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Organizers and co-organizers can control who can start annotations via a new Meeting Options setting under Participation (Everyone (default) or Active sharer).",
@@ -114,7 +114,7 @@
     },
     {
       "n": 9,
-      "where": "front matter: status; What's changing; Scope: Release",
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -125,7 +125,7 @@
     },
     {
       "n": 10,
-      "where": "front matter: targetDate; What's changing; Scope: Release",
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is May CY2026.",
       "status": "supported",
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record gives no preview date.",
+      "claim": "The roadmap does not supply a preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -147,20 +147,9 @@
     },
     {
       "n": 12,
-      "where": "front matter: releasePhase; What's changing; Scope: Release",
+      "where": "front matter: platforms; What's changing; Risk assessment; Scope; rationale: impact",
       "type": "record",
-      "claim": "The listed release phases are General Availability and Targeted Release (Entire Organization).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release (Entire Organization)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: platforms; What's changing; Scope: Platforms; Risk assessment; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap lists Desktop and Mac.",
+      "claim": "The roadmap platforms are Desktop and Mac.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -168,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: clouds; Scope: Clouds",
+      "n": 13,
+      "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
@@ -179,76 +168,54 @@
       "fix": null
     },
     {
+      "n": 14,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release (Entire Organization).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release (Entire Organization)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 15,
-      "where": "controls[0].ui; Governance controls: first table row",
+      "where": "controls[0].ui; Governance controls: first row",
       "type": "admin-path",
       "claim": "Collaborative annotations is at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Collaborative annotations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Go to the Content sharing section. Select the settings you want to use.",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Go to the Content sharing section. ... To enable Collaborative annotations, a per-user policy, you must first enable Whiteboard.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[0].api; Governance controls: first table row; Scope: Admin control",
+      "where": "controls[0].api; Governance controls: first row; Scope",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowAnnotations $false configures the annotation permission through MicrosoftTeams PowerShell.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowAnnotations $false configures which users can use annotations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Module: MicrosoftTeams PowerShell module. [[-Identity] <XdsIdentity>] [-AllowAnnotations <Boolean>]. This setting will allow admins to choose which users will be able to use the Annotation feature.",
+      "quote": "Set-CsTeamsMeetingPolicy\n    [[-Identity] <XdsIdentity>]\n... [-AllowAnnotations <Boolean>] ...\nThis setting will allow admins to choose which users will be able to use the Annotation feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[0].note; What's changing; Scope: Admin control; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Collaborative annotations is a per-user meeting policy governing users' ability to use annotations in Teams meetings.",
+      "where": "controls[1].ui; Governance controls: second row; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Whiteboard is at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Whiteboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "To enable Collaborative annotations, a per-user policy, you must first enable Whiteboard.",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Go to the Content sharing section. ... The Whiteboard setting for Teams meetings is a per-user setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[0].note; controls[1].governs; What's changing; Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "Collaborative annotations requires Whiteboard to be enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "To enable Collaborative annotations, a per-user policy, you must first enable Whiteboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[1].note; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling either Whiteboard or Collaborative annotations removes access to annotations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "If Whiteboard or Collaborative annotations are disabled, users don't have access to annotations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[1].ui; Governance controls: second table row",
-      "type": "admin-path",
-      "claim": "Whiteboard is at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Whiteboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Go to the Content sharing section. Select the settings you want to use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].api; Governance controls: second table row; Scope: Admin control",
+      "where": "controls[1].api; Governance controls: second row; Scope",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowWhiteboard $false prohibits Whiteboard through MicrosoftTeams PowerShell.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowWhiteboard $false prohibits Whiteboard through meeting policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
       "quote": "### -AllowWhiteboard\nDetermines whether whiteboard is allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.",
@@ -256,10 +223,21 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[1].governs; controls[1].note; Scope: Admin control; Governance controls",
+      "n": 19,
+      "where": "controls[0].scope; controls[0].note; What's changing; Scope; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "The Whiteboard meeting-policy setting is per-user and controls whether a user can share a whiteboard in a meeting.",
+      "claim": "Collaborative annotations is a per-user meeting policy governing whether assigned users can use annotations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "To enable Collaborative annotations, a per-user policy, you must first enable Whiteboard. When you Collaborative annotations enable for users with an assigned policy, these users can use annotations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].scope; controls[1].note; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Whiteboard is a per-user Teams meeting setting controlling whether a user can share a whiteboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
       "quote": "The Whiteboard setting for Teams meetings is a per-user setting. This setting controls whether a user can share the Whiteboard in a meeting.",
@@ -267,73 +245,106 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[0].note; Governance controls: parameter disagreement",
-      "type": "command",
-      "claim": "The content sharing policy page names -AllowCollaborativeAnnotations rather than the reference's -AllowAnnotations.",
+      "n": 21,
+      "where": "controls[0].note; What's changing; Why it matters; Governance guidance",
+      "type": "applicability",
+      "claim": "Whiteboard must be enabled before Collaborative annotations can be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "To enable Collaborative Annotations using PowerShell, set the -AllowCollaborativeAnnotations parameter to $true from Set-CsTeamsMeetingPolicy",
+      "quote": "To enable Collaborative annotations, a per-user policy, you must first enable Whiteboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Why it matters; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling either Whiteboard or Collaborative annotations removes users' access to annotations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "If Whiteboard or Collaborative annotations are disabled, users don't have access to annotations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls: PowerShell parameter discrepancy",
+      "type": "absence",
+      "claim": "The content sharing page names -AllowCollaborativeAnnotations, whereas the cmdlet reference lists -AllowAnnotations and not -AllowCollaborativeAnnotations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: annotation and collaborative in the fetched Set-CsTeamsMeetingPolicy reference: only -AllowAnnotations appears. Read content sharing: 'set the -AllowCollaborativeAnnotations parameter to $true'. Both names and their discrepancy were checked.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Governance controls: parameter disagreement",
+      "where": "controls[2]; Risk assessment: Change & support; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The Set-CsTeamsMeetingPolicy reference does not list -AllowCollaborativeAnnotations at the time of writing.",
+      "claim": "No administrator default or enforcement for Everyone versus Active sharer is documented in the admin UI, meeting policy PowerShell or Graph onlineMeeting properties.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: AllowCollaborativeAnnotations and Annotation in the fetched Set-CsTeamsMeetingPolicy reference; only -AllowAnnotations appears. Opened content-sharing policy and cmdlet reference; they still use different names.",
+      "quote": "Searched: Teams 'who can start annotations' policy PowerShell Graph licensing; 'who can start annotations' 'policy'; 'onlineMeeting' 'annotations'. Read content-sharing policy, Set-CsTeamsMeetingPolicy and beta onlineMeetingBase: no Everyone/Active sharer admin control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[2].ui; controls[2].api; Why it matters; Risk assessment: Change & support; Governance controls",
+      "where": "Why it matters",
       "type": "absence",
-      "claim": "Microsoft documents no admin UI setting or meeting-policy cmdlet parameter to default or enforce Everyone versus Active sharer for annotation initiation.",
+      "claim": "Microsoft Learn does not document an administrator setting specific to the annotation request flow.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams \"who can start annotations\" policy PowerShell Graph; \"Teams\" \"annotation\" \"Who can start\" \"admin\". Opened content-sharing policy, Set-CsTeamsMeetingPolicy, Support annotation instructions; no admin default or enforcement found.",
+      "quote": "Searched: 'Teams' 'annotations' 'request' 'policy'; Teams 'who can start annotations' policy PowerShell Graph licensing. Read content-sharing policy, Set-CsTeamsMeetingPolicy, beta onlineMeetingBase and Support annotation instructions; no request-specific admin setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Governance controls, final paragraph",
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout; Open questions",
       "type": "absence",
-      "claim": "Microsoft Graph onlineMeeting documents no property to set or enforce the annotation-initiation choice.",
+      "claim": "Microsoft does not document whose meeting policy determines whether the annotation request option appears.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com/graph/api/resources/onlinemeeting \"annotation\". Opened beta onlineMeeting and onlineMeetingBase property tables and JSON; neither documents an annotation-initiation property.",
+      "quote": "Searched: Teams annotation Request presenter approval snapshot Whiteboard annotations storage retention policy requester; 'Teams' 'annotations' 'request' 'policy'. Read content-sharing policy and Support request instructions; neither specifies policy precedence for request visibility.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing, second paragraph",
-      "type": "behaviour",
-      "claim": "While another person presents, the participant selects Annotate > Request and can annotate after presenter approval.",
+      "where": "What's changing: Microsoft Support request instructions",
+      "type": "admin-path",
+      "claim": "While someone else presents, a participant selects Annotate > Request in meeting controls.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/use-annotation-while-sharing-your-screen-in-microsoft-teams-876ba527-7112-437e-b410-5aec7363c473",
-      "quote": "Select Annotate in your meeting controls. Select Request. Once your request is approved by the presenter, you can annotate on the screen and everyone in the meeting will be able to see your annotations.",
+      "quote": "Turn annotation on while someone else presents\n1. Select Annotate in your meeting controls.\n2. Select Request.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Risk assessment: Data exposure",
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Everyone in the meeting can see the approved requester's annotations.",
+      "claim": "After presenter approval, the requesting participant can annotate the shared screen.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/use-annotation-while-sharing-your-screen-in-microsoft-teams-876ba527-7112-437e-b410-5aec7363c473",
-      "quote": "Once your request is approved by the presenter, you can annotate on the screen and everyone in the meeting will be able to see your annotations.",
+      "quote": "Once your request is approved by the presenter, you can annotate on the screen",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Everyone in the meeting can see the participant's annotations.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-annotation-while-sharing-your-screen-in-microsoft-teams-876ba527-7112-437e-b410-5aec7363c473",
+      "quote": "everyone in the meeting will be able to see your annotations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Participants can save annotation snapshots to a Whiteboard file for later viewing.",
@@ -344,24 +355,13 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Whiteboards created in Teams meetings are stored in the OneDrive of the person who starts the whiteboard.",
+      "claim": "In the desktop and Mac meeting scenario, whiteboards are created in the OneDrive of the person who starts the whiteboard.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "Whiteboards are created in the OneDrive of the person who starts the whiteboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not document the storage location of annotations not saved as snapshots.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams collaborative annotation unsaved annotations storage retention snapshot; \"Teams\" \"annotations\" \"not saved\" storage retention. Opened Support annotation, Manage data for Microsoft Whiteboard and content-sharing policy; unsaved location not stated.",
+      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations?view=o365-worldwide",
+      "quote": "Whiteboards are created in the OneDrive folder of the person who starts the whiteboard. ... This process applies to all whiteboards created in the standalone Whiteboard applications, and in Microsoft Teams meetings, chats, and channels.",
       "severity": null,
       "fix": null
     },
@@ -369,29 +369,29 @@
       "n": 32,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not document how long annotations not saved as snapshots are retained.",
+      "claim": "Microsoft does not document the storage location for annotations not saved as a snapshot.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams collaborative annotation unsaved annotations storage retention snapshot. Read Support annotation and Whiteboard data pages and Purview Teams retention search excerpts; no retention duration for unsaved screen annotations found.",
+      "quote": "Searched: Teams annotation Request presenter approval snapshot Whiteboard annotations storage retention policy requester; 'Teams' 'annotation' 'not saved' retention storage. Read Support annotation instructions and Manage data for Microsoft Whiteboard; neither identifies unsaved annotation storage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Security & identity; Governance guidance: After rollout; Open questions",
+      "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Which participant's policy determines whether the annotation request option appears is not documented.",
+      "claim": "Microsoft does not document how long annotations not saved as a snapshot are retained.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams annotation request participant presenter organizer policy AllowAnnotations request option. Opened content-sharing policy, Set-CsTeamsMeetingPolicy and Support annotation instructions; no request-option policy evaluation rule found.",
+      "quote": "Searched: 'Teams' 'annotation' 'not saved' retention storage. Read Support annotation instructions, Whiteboard data guidance and Teams retention search excerpts; no retention duration for unsaved screen annotations. Support describes visibility on restarting a session, not a retention period.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model uses Teams' general entitlement through qualifying Microsoft 365 offerings or a standalone Teams SKU.",
+      "claim": "Teams is licensed through qualifying Microsoft 365 offerings or a standalone Teams SKU.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
@@ -400,42 +400,53 @@
     },
     {
       "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a licensing requirement specific to collaborative annotations or the request flow.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included within the product's Teams licensing, with no separately published feature-specific requirement.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams collaborative annotations license licensing Premium Whiteboard request. Opened Teams service description, Teams Premium licensing, content-sharing policy and Support annotation instructions; no feature-specific requirement found.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Cost and licensing, first paragraph",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "The content sharing meeting-policy page describes Collaborative annotations without naming a licence.",
+      "claim": "Microsoft has not published a licensing requirement specific to collaborative annotations or the request flow.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams collaborative annotations license licensing Premium Whiteboard request. Opened meeting-policies-content-sharing and read Collaborative annotations and Whiteboard sections; they name no annotation licence.",
+      "quote": "Searched: 'collaborative annotations' 'license'; 'Teams' 'annotations' 'license' 'request'. Read Teams service description, Teams Premium licensing, content-sharing policy and Support annotation instructions; no annotation-specific licensing requirement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Cost and licensing, first paragraph",
+      "where": "Cost and licensing: content sharing policy description",
       "type": "absence",
-      "claim": "The Teams Premium licensing page does not list annotations among Premium features.",
+      "claim": "The content sharing policy page describes Collaborative annotations without naming a licence.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams collaborative annotations license licensing Premium Whiteboard request. Opened Microsoft Teams Premium licensing; searched the fetched page for annotat and Whiteboard, with no matches.",
+      "quote": "Searched: 'collaborative annotations' 'license'. Read the complete content-sharing policy article, including Collaborative annotations and its Whiteboard dependency; no licence requirement is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Open questions, second bullet",
-      "type": "behaviour",
-      "claim": "An admin meeting-policy default is documented for Who can present.",
+      "where": "Cost and licensing: Teams Premium comparison",
+      "type": "absence",
+      "claim": "The Teams Premium licensing page does not list annotations among Teams Premium features.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: annotat in the fetched Microsoft Teams Premium licensing page; no matches. Read its feature comparison tables and licensing requirements; annotations are not listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Open questions: comparison with Who can present",
+      "type": "applicability",
+      "claim": "Administrators have a meeting policy default for Who can present.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
       "quote": "This setting is a per-user policy that lets you choose the default value for the Who can present setting that organizers see in their Meeting options.",
@@ -443,35 +454,24 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 40,
       "where": "Governance guidance: Before rollout, first bullet",
       "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Meeting policies > policy > Content sharing is the location to check Collaborative annotations.",
+      "claim": "Teams admin center > Meetings > Meeting policies > policy > Content sharing is the place to check Collaborative annotations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
       "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Go to the Content sharing section. Select the settings you want to use.",
       "severity": "minor",
       "fix": "Extend the first Before rollout bullet's parenthetical path to 'Teams admin center > Meetings > Meeting policies > policy > Content sharing > Collaborative annotations', matching controls[0].ui and https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing."
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Annotations appear over the content being shared.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/use-annotation-while-sharing-your-screen-in-microsoft-teams-876ba527-7112-437e-b410-5aec7363c473",
-      "quote": "In the snapshot, you'll be able to see the annotations over the screen that was being shared when the snapshot was taken.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-09T13:30:30.459Z",
+    "at": "2026-12-15T05:49:33.908Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -484,8 +484,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
@@ -494,8 +494,8 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/onlinemeetingbase?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
@@ -509,18 +509,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations?view=o365-worldwide",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -529,14 +529,19 @@
         "side": "ui",
         "governs": "Which users can use collaborative annotations in Teams meetings",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Content sharing",
           "Collaborative annotations"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Collaborative annotations"
+        ]
       },
       {
         "index": 0,
@@ -552,14 +557,19 @@
         "side": "ui",
         "governs": "Whether users can share Whiteboard in meetings, which annotations depend on",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Content sharing",
           "Whiteboard"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Whiteboard"
+        ]
       },
       {
         "index": 1,
@@ -582,6 +592,12 @@
     },
     {
       "date": "2026-12-06",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-09",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

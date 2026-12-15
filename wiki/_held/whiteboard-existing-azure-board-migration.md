@@ -115,18 +115,20 @@ changes:
     note: "First briefing for this item: covers the move of Azure-stored whiteboards to OneDrive, the WhiteboardAdmin cmdlets to inventory, check, restore and delete boards, and the missing opt-out."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 70 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-15"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 74
+  confirmed: 72
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "0128f1e7e11af0ae0db20f8731a8e35e"
 ---
 
@@ -230,11 +232,13 @@ cost: Low. Microsoft publishes no licence or charge for the migration. The known
 impact: Medium. Owners of boards still held in Azure are affected, along with the compliance and records teams who start to see those boards as OneDrive files. Boards already created in OneDrive are not part of this move.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no actions of its own on users' behalf. | Found: Searched: "Whiteboard" "migration" autonomous actions. Read roadmap, Manage data, migration mapping and Restore-Whiteboard. They describe content migration and management but do not state this blanket assurance about actions. | Fix: Replace the Autonomy & actions bullet with: 'The roadmap describes a move of stored boards from Azure to OneDrive for Business.'
+- [contradicted, blocker] controls[4].ui; Governance controls table / absence: No UI is documented for deleting a whiteboard held in Azure. | Found: To delete a whiteboard, do the following steps: 1. Select the More (...) button for the whiteboard you want to delete. 2. Select Delete. | Fix: Replace controls[4].ui with surface 'Microsoft Whiteboard', path 'whiteboard > More (...) > Delete', docs 'https://learn.microsoft.com/microsoft-365/whiteboard/gdpr-requests', and render that existing row consistently. This is the documented in-app deletion route, not a tenant administrator's route to another user's boards; retain the existing PowerShell call for administrative deletion. | Source: https://learn.microsoft.com/microsoft-365/whiteboard/gdpr-requests
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no actions of its own on users' behalf. | Found: Searched: "Whiteboard" "migration" "autonomous"; Whiteboard Azure OneDrive migration shared permissions notification autonomous actions. Read roadmap, Manage data, Manage sharing, migration mapping and Restore-Whiteboard; none states this blanket assurance. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes a move of stored boards from Azure to OneDrive for Business.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support; Scope / behaviour: Manage data says boards started on a Surface Hub are stored in Azure. | Found: The only exception is whiteboards started from a Surface Hub will be stored in Azure, though they'll be moved to OneDrive in the future. | Fix: After the Surface Hub storage statement, add: 'Microsoft's Manage sharing for Microsoft Whiteboard page instead describes boards created on a Surface Hub running Windows 10 Team edition as local until a user signs in to save and share them to OneDrive for Business; the pages disagree.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations. Keep the Azure statement attributed to Manage data wherever repeated. | Source: https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations
-- [supported, minor] What's changing; Risk assessment: Change & support; Scope / behaviour: Manage data says boards started on Teams Rooms devices are stored in Azure. | Found: Whiteboards that were originally created in Azure, and whiteboards that were initiated on a Surface Hub or a Microsoft Teams Rooms device, are stored in Azure. | Fix: After the Teams Rooms storage statement, add: 'Microsoft's Manage sharing for Microsoft Whiteboard page instead describes Teams Rooms boards as temporary local content, saved to a non-Teams-Rooms participant's OneDrive for Business when that participant joins the meeting; the pages disagree.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations. Keep the Azure statement attributed to Manage data wherever repeated. | Source: https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown. | Found: Whiteboard collaboration is supported only in a Microsoft 365 commercial environment and requires Microsoft 365 with cloud-based Microsoft Entra ID. | Fix: Set licensing.model to 'included' and begin its notes with 'Whiteboard collaboration requires Microsoft 365 with cloud-based Microsoft Entra ID.' Cite https://learn.microsoft.com/surface-hub/whiteboard-collaboration. Keep the narrower statement that migration-specific licensing is not published. | Source: https://learn.microsoft.com/surface-hub/whiteboard-collaboration
+- [supported, minor] What's changing; Risk assessment: Change & support; Scope; Governance guidance / behaviour: Manage data says boards started on a Surface Hub are stored in Azure. | Found: The only exception is whiteboards started from a Surface Hub will be stored in Azure, though they'll be moved to OneDrive in the future. | Fix: After the attributed Surface Hub storage statement, add: 'Microsoft's Manage sharing page instead describes boards created on a Surface Hub running Windows 10 Team edition as local until a user signs in to save and share them to OneDrive for Business; the pages disagree.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations. | Source: https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations
+- [supported, minor] What's changing; Risk assessment: Change & support; Scope; Governance guidance / behaviour: Manage data says boards started on Teams Rooms devices are stored in Azure. | Found: Whiteboards that were originally created in Azure, and whiteboards that were initiated on a Surface Hub or a Microsoft Teams Rooms device, are stored in Azure. | Fix: After the attributed Teams Rooms storage statement, add: 'Microsoft's Manage sharing page instead describes Teams Rooms boards as temporary local content, saved to a non-Teams-Rooms in-tenant participant's OneDrive for Business when that participant joins the meeting; the pages disagree.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations. | Source: https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations
 -->

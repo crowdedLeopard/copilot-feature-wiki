@@ -40,6 +40,9 @@ sources:
   - title: "Set-OwaMailboxPolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps"
     kind: "learn"
+  - title: "You cannot undo the changes if you mark all messages as read"
+    url: "https://learn.microsoft.com/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read"
+    kind: "learn"
 videos: []
 related: ["outlook-choose-to-show-unread-or-total-count-for-each-folder"]
 controls:
@@ -87,19 +90,23 @@ changes:
     note: "Target moved from November CY2026 to January CY2027; the new Outlook path to Mark as read now starts at File, and users on the Popout only reading pane layout are called out."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 38 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-15"
+    note: "Corrected: removed the unsupported statement about an earlier target date (current roadmap target: January CY2027), and added a Microsoft source for marking a message unread by hand."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 41 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-15"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
+  claims: 41
+  confirmed: 40
   unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "79cb08ab076d375cd9c567e63f59242d"
+  attempts: 2
+  hash: "49645fa137864a84a90b7d5498805646"
 ---
 
 ## What's changing
@@ -111,7 +118,7 @@ Microsoft plans to change when Outlook marks a message as read. The roadmap item
 
 Microsoft Learn does not describe this change yet, so what follows about its behaviour is the roadmap's description. The reading pane setting it refers to already exists: the Exchange Online reference for `Set-MailboxMessageConfiguration` describes `PreviewMarkAsReadBehavior` as "the options for marking an item as Read in the reading pane", with the values Delayed, OnSelectionChange and Never, and OnSelectionChange as the default. In new Outlook, users reach the same choice under **File > Settings > Mail > Message handling > Mark as read**.
 
-The roadmap item is tagged for new Outlook for Windows and lists the Desktop and Web platforms. Its status is In development, with a target of January CY2027 for general availability in the Worldwide (Standard Multi-Tenant) cloud; the target was previously November CY2026. Microsoft has not given a rollout window or stated whether the change arrives on by default.
+The roadmap item is tagged for new Outlook for Windows and lists the Desktop and Web platforms. Its status is In development, with a target of January CY2027 for general availability in the Worldwide (Standard Multi-Tenant) cloud. Microsoft has not given a rollout window or stated whether the change arrives on by default.
 
 ## Why it matters
 
@@ -198,7 +205,5 @@ impact: Medium. People who triage mail with the Unread filter or open messages i
 <!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing; front matter: changes, 2026-12-15 / date: The target was previously November CY2026. | Found: Searched: '"577546" "November" "2026"' and 'Outlook "Mark as read improvements" "November"'. Read the supplied current roadmap record and new Outlook release notes; neither establishes a previous November CY2026 target. | Fix: Remove '; the target was previously November CY2026' from What's changing. In the December 15 change note, replace 'Target moved from November CY2026 to January CY2027' with 'Current roadmap target: January CY2027'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout / behaviour: Users can manually mark an individual message unread again. | Found: Right-click an item in a folder, and then select Mark as Unread. This returns the individual message item to the unread status. | Fix: Add https://learn.microsoft.com/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read to sources to support the advice about manually marking a message unread. | Source: https://learn.microsoft.com/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read
+- [unsupported, blocker] front matter: changes, first entry dated 2026-12-15 / date: The roadmap target moved from November CY2026 to January CY2027. | Found: Searched: '"577546" "November"' and '"Outlook" "Mark as read improvements" rollout default license pricing'; read the supplied roadmap record. It establishes January CY2027 only, without target history; no Microsoft passage establishing the November target was found. | Fix: In the first changes entry dated 2026-12-15, replace 'Target moved from November CY2026 to January CY2027;' with 'Current roadmap target: January CY2027;'. Leave the rest of that note unchanged.
 -->

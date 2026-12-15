@@ -146,14 +146,16 @@ changes:
     note: "Corrected after the independent check: connected platforms now described as syncing on a schedule or on demand, the connection path and credential note updated, the unsupported one-hour risk-count lag and Frontier label removed, and the sync checklist step reworded."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 114 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-15"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 122
-  confirmed: 122
+  claims: 114
+  confirmed: 114
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -256,8 +258,9 @@ Controls that apply to agents through Microsoft Entra, such as Conditional Acces
 - When will the block, unblock and reassign calls move from `/beta` to a supported version?
 - How will the Microsoft Entra and Microsoft 365 admin center views of an agent be reconciled when an agent has no Entra Agent ID?
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: inventory gaps / behaviour: Draft-agent visibility is currently limited to Copilot Studio. | Found: Currently, you can only view draft agents from Copilot Studio. | Fix: Replace the inventory-gaps bullet with: 'The agent-management overview says draft visibility is limited to Copilot Studio and excludes Agent Builder, Foundry and SharePoint. OpenAI connection guidance also says a synchronized OpenAI agent without a session is Draft.' Add https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms-openai to sources; its 'What Agent 365 syncs' section states: 'An agent with at least one session is Published, and an agent without one is Draft.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview
+- [supported, minor] controls[3].ui; Governance controls / admin-path: Platform connection setup starts at Microsoft 365 admin center > Agents > All agents > Manage connected platforms > + Add connection. | Found: In the navigation pane, select Agents > All agents, and then select Manage connected platforms. Select + Add connection. The Add a connection pane opens. | Fix: Prepend 'Preview.' to controls[3].note and the corresponding rendered table note. The connection-management article labels the whole connected-platform feature preview, not just observability collection. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections
+- [supported, minor] Risks and limits: inventory gaps / behaviour: Draft-agent visibility is currently limited to Copilot Studio. | Found: Currently, you can only view draft agents from Copilot Studio. | Fix: Replace the inventory-gaps bullet with: 'The agent-management overview says draft visibility is limited to Copilot Studio and excludes Agent Builder, Foundry and SharePoint. OpenAI connection guidance also says a synchronized OpenAI agent without a session is Draft.' Add https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms-openai to sources; it states: 'An agent with at least one session is Published, and an agent without one is Draft.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview
 -->

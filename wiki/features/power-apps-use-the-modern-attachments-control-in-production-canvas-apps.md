@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Part of canvas apps: users need the plan the app's licence designation requires (Power Apps for Office 365, per app or per user plan for Standard apps; per app or per user plan for Premium apps). Nothing specific to this control is published."
+  notes: "Part of canvas apps: users need the plan the app's licence designation requires (Power Apps for Office 365, per app or per user plan for Standard apps; per app or per user plan for Premium apps), or access through the Power Apps per-app pay-as-you-go meter. Nothing specific to this control is published."
 audiences: ["power-platform-admin","maker","security"]
 tags: ["power-apps","canvas-apps","modern-controls","file-upload","data-policies","dataverse","sharepoint-lists"]
 sources:
@@ -33,6 +33,9 @@ sources:
     kind: "learn"
   - title: "How to check license designation for an app"
     url: "https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation"
+    kind: "learn"
+  - title: "Pay-as-you-go meters"
+    url: "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
     kind: "learn"
   - title: "Manage data policies"
     url: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
@@ -102,19 +105,23 @@ changes:
     note: "New briefing: modern Attachments control for canvas apps, with data policy and Dataverse blocked file type controls."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 76 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-15"
+    note: "Corrected: the Dataverse upload-size limit is now noted as applying to Base64-encoded size; the blocked-type error is no longer tied to upload size; removed the upload-size checklist step; added the Power Apps per-app meter as a licensing alternative; fixed the data policy path."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-15"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 76
-  confirmed: 73
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "be3d6f55d50de298869fa4e02394390c"
+  confirmed: 76
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "c1d7ee9ab38583baab99e7ea22e6de41"
 ---
 
 ## What's changing
@@ -153,7 +160,7 @@ The control is opt-in for makers, and no source says existing apps change, so th
 
 ## Cost and licensing
 
-**Licence.** The control is part of canvas apps, so users need the licence the app's designation requires. The [licence designation page](https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation) says a Standard app (standard connectors only) needs a Power Apps for Office 365 plan, per app plan or per user plan, and a Premium app (at least one premium connector, a custom connector or an on-premises gateway) needs a per app plan or per user plan.
+**Licence.** The control is part of canvas apps, so users need the licence the app's designation requires. The [licence designation page](https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation) says a Standard app (standard connectors only) needs a Power Apps for Office 365 plan, per app plan or per user plan, and a Premium app (at least one premium connector, a custom connector or an on-premises gateway) needs a per app plan or per user plan. These are the designation page's plan-based requirements; Microsoft's [pay-as-you-go documentation](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) also allows authenticated users to access canvas apps through the Power Apps per-app meter without a Power Apps licence.
 
 **Meter.** Microsoft publishes no separate licence, meter or charge for the modern Attachments control at the time of writing (December 2026).
 
@@ -170,9 +177,8 @@ The control is opt-in for makers, and no source says existing apps change, so th
 ## Governance guidance
 
 ### Before rollout
-- Check which data policies cover the Office 365 Outlook, SharePoint and Dataverse connectors in maker environments (Power Platform admin center > Security > Data and privacy > Data policy), since the control's standalone examples send files through them.
+- Check which data policies cover the Office 365 Outlook, SharePoint and Dataverse connectors in maker environments (Power Platform admin center > Security > Settings > Data and privacy > Data policy), since the control's standalone examples send files through them.
 - Review the **Block these file extensions** list in each environment where apps will save files to Dataverse attachments or file columns.
-- Confirm the Dataverse maximum upload file size suits the **MaxAttachmentSize** values makers plan to set; the default is 5 MB.
 
 ### At rollout
 - Tell makers that **AcceptedFileTypes**, **MaxAttachments** and **MaxAttachmentSize** guide selection in their app and do not replace data-source or organisation file policies.
@@ -180,7 +186,7 @@ The control is opt-in for makers, and no source says existing apps change, so th
 - Brief app users that removing a saved file takes effect only after saving, and that a same-name upload is added with a suffix.
 
 ### After rollout
-- Watch support requests for the Dataverse error "The attachment is either not a valid type or is too large", which points to the blocked extensions or upload size settings.
+- Watch support requests for the Dataverse error "The attachment is either not a valid type or is too large", which Microsoft documents for blocked file types.
 - Ask makers to re-test downloads on the mobile devices their users carry.
 
 ## Governance controls
@@ -199,7 +205,7 @@ The control is opt-in for makers, and no source says existing apps change, so th
 
 Microsoft Learn documents no tenant or environment setting that turns modern controls, or the Attachments control alone, on or off at the time of writing (December 2026); the **Modern controls and themes** switch is set by the maker in each app. File-type, count and size limits on the control are maker properties per app.
 
-The environment-level controls are general ones. Data policies decide which connectors apps can combine or use; environment admins can't edit or delete policies created by a tenant admin, and environment-level policies can't override tenant-wide ones. Dataverse's blocked extension list applies to file columns, attachments and notes. Dataverse also enforces a maximum upload size for attachments and notes (Organization.MaxUploadFileSize: default 5 MB, maximum 128 MB), which the [file data page](https://learn.microsoft.com/power-apps/developer/data-platform/attachment-annotation-files) says is set in the environment's email settings. The control's own limits don't override these.
+The environment-level controls are general ones. Data policies decide which connectors apps can combine or use; environment admins can't edit or delete policies created by a tenant admin, and environment-level policies can't override tenant-wide ones. Dataverse's blocked extension list applies to file columns, attachments and notes. Dataverse also enforces a maximum upload size for attachments and notes (Organization.MaxUploadFileSize: default 5 MB, maximum 128 MB; for Dataverse attachments and notes, this limit applies to the Base64-encoded file size, which is larger than the original file data), which the [file data page](https://learn.microsoft.com/power-apps/developer/data-platform/attachment-annotation-files) says is set in the environment's email settings. The control's own limits don't override these.
 
 ## Open questions
 
@@ -214,13 +220,8 @@ cost: Low. The Learn page names no separate licence or meter; app users need the
 impact: Low. Makers who choose to add the control, and the users of those apps, notice it; no source says existing apps or the classic Attachments control change.
 -->
 
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout; Governance controls: maximum upload size / default: Dataverse's default attachment and note upload-size limit is 5 MB, given without an encoding qualification when advising comparison with MaxAttachmentSize. | Found: The maximum upload file size limit applies to the size of the file in Base64 encoding. A Base64 encoding produces a string that is larger than the original byte[] file data. | Fix: Append to the Before rollout upload-size bullet: 'For Dataverse attachments and notes, this limit applies to the Base64-encoded file size, which is larger than the original file data.' Add the same qualification after the default 5 MB and maximum 128 MB figures in Governance controls. The figures themselves are supported by https://learn.microsoft.com/power-apps/developer/data-platform/attachment-annotation-files#file-size-limits. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/attachment-annotation-files
-- [unsupported, major] Governance guidance: After rollout / behaviour: That same error is documented as pointing to the Dataverse upload-size setting as well as blocked extensions. | Found: Searched: '"The attachment is either not a valid type or is too large" "size"'. Opened Files and images overview and Attachment and Note file-size limits; the former documents blocked types, while the latter gives 'Attachment file size is too big.' for oversize uploads. | Fix: Replace the After rollout bullet with: 'Watch support requests for the Dataverse error "The attachment is either not a valid type or is too large", which Microsoft documents for blocked file types.' Keep the citation to https://learn.microsoft.com/power-apps/developer/data-platform/files-images-overview; do not infer an upload-size cause from this error's wording.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The designation page lists Power Apps for Office 365, per app or per user plans for Standard apps. | Found: An end user must have a Power Apps for Office 365 plan, per app plan, or a per user plan to access this app. | Fix: Keep the designation table's plan lists, but qualify the general requirement in licensing.notes and the Licence paragraph with: 'These are the designation page's plan-based requirements; Microsoft's pay-as-you-go documentation also allows authenticated users to access canvas apps through the Power Apps per-app meter without a Power Apps licence.' Cite https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters, which explicitly documents that alternative. | Source: https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation
-- [supported, minor] Governance guidance: Before rollout, data-policy path / admin-path: Power Platform admin center > Security > Data and privacy > Data policy reaches the policy list. | Found: In the Security pane, under Settings, select Data and privacy. In the Data protection and privacy screen, select the Data policy section. | Fix: Use 'Power Platform admin center > Security > Settings > Data and privacy > Data policy' in the Before rollout bullet, restoring the Settings heading already present in controls[2].ui. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks the administrator to check maximum upload file size, but that control has no controls-table row. | Found: Confirm the Dataverse maximum upload file size suits the MaxAttachmentSize values makers plan to set; the default is 5 MB. [...] Controls rows cover modern controls, an availability-switch gap, data policies and blocked extensions. | Fix: Remove the 'Confirm the Dataverse maximum upload file size' bullet from Before rollout: that checklist control has no controls-table row. Retain the independently documented size information in the prose, with its encoding qualification; do not add a row as part of this correction.
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The licence designation page lists per app or per user plans for Premium apps. | Found: An end user must have a per app plan or per user plan to access. | Fix: At the first mention of the per user plan in licensing.notes and Cost and licensing, append '(now called Power Apps Premium)'. Add https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps to sources: it states, 'Power Apps per user has been renamed Power Apps Premium.' The entitlement described by the designation page is unchanged. | Source: https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation
 -->

@@ -104,15 +104,17 @@ changes:
     note: "Corrected after the independent check: the alert-access sentence now names the Insider Risk Management role groups that can investigate alerts, and the auditing note states the documented dependency on the audit log."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-15"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0

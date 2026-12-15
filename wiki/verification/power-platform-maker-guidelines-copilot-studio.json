@@ -3,7 +3,7 @@
   "roadmapId": 570967,
   "title": "Power Platform: maker guidelines shown inside the Copilot Studio Review pane",
   "status": "verified-with-gaps",
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,46 +14,46 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 65,
-    "confirmed": 65,
+    "claims": 67,
+    "confirmed": 67,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: the documented controls, preview behaviour and roadmap targets are supported. Minor corrections should acknowledge alternative Copilot Studio licensing routes and the differing Apply label in the environment group rules gallery documentation.",
+  "summary": "The roadmap facts, preview behavior and three admin paths are supported; the cited Learn pages opened successfully. Minor corrections should qualify the per-user and tenant licensing route against Microsoft's documented alternatives and acknowledge that the rules gallery calls enforcement Apply rather than Publish rules.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "front matter: roadmapId; sources",
       "type": "record",
-      "claim": "Maker Guidelines belongs to Microsoft Power Platform governance and administration.",
+      "claim": "This briefing concerns roadmap item 570967, Maker Guidelines.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Power Platform governance and administration: Maker Guidelines\"",
+      "quote": "\"id\": 570967, \"title\": \"Microsoft Power Platform governance and administration: Maker Guidelines\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap product is Microsoft Power Platform governance and administration.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "\"products\": [\"Microsoft Power Platform governance and administration\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: targetDate; What's changing",
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The General Availability target is November CY2026.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2026\"",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The preview target is September CY2026.",
+      "claim": "The roadmap preview target is September CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"September CY2026\"",
@@ -70,42 +70,64 @@
     },
     {
       "n": 5,
-      "where": "front matter: releasePhase",
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The roadmap General Availability target is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
+      "quote": "\"targetDate\": \"November CY2026\", \"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: clouds; Scope",
+      "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: platforms",
+      "where": "front matter: clouds; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "What's changing; summary; rationale: risk",
+      "where": "front matter: platforms",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-09-25T22:37:50.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-25T22:37:50\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment; Governance controls; rationale",
       "type": "behaviour",
-      "claim": "Maker guidelines lets administrators display organisation-specific guidance to Copilot Studio makers while they build.",
+      "claim": "Maker guidelines lets administrators display organizational guidance and help links to Copilot Studio makers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "Maker guidelines let Power Platform administrators share organization-specific guidance with Copilot Studio makers while they build.",
@@ -113,10 +135,21 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "title; summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The guidance appears in the Copilot Studio Review pane alongside the agent's blockers and warnings.",
+      "claim": "The guidance appears in the Copilot Studio Review pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
+      "quote": "The guidance appears in the Copilot Studio Review pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The Review pane shows the message alongside the agent's blockers and warnings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "When a maker selects Review for an agent in Copilot Studio, the pane shows the agent's blockers and warnings together with A message from your admin.",
@@ -124,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The guidance is headed A message from your admin.",
+      "claim": "The message heading is A message from your admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "the pane shows the agent's blockers and warnings together with A message from your admin.",
@@ -135,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Maker guidelines remains available when the agent has no issues.",
+      "claim": "Maker guidelines remains available when the agent has no blockers or warnings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "Maker guidelines remain available when the agent has no blockers or warnings, giving makers a consistent place to find organizational expectations and help.",
@@ -146,79 +179,46 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "summary; What's changing; Scope; controls[0].scope",
-      "type": "applicability",
-      "claim": "Maker guidelines can be configured for an individual managed environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "You can configure maker guidelines for an individual managed environment or for an environment group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "summary; What's changing; Scope; controls[1].scope",
-      "type": "applicability",
-      "claim": "Maker guidelines can be configured for an environment group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "You can configure maker guidelines for an individual managed environment or for an environment group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; controls[0].note; controls[1].note",
-      "type": "behaviour",
-      "claim": "Maker guidelines is documented as preview content that is subject to change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "Configure maker guidelines for Copilot Studio (preview)\n\n[This article is prerelease documentation and is subject to change.]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "front matter: defaultState; What's changing; rationale: risk",
-      "type": "default",
-      "claim": "Microsoft has not stated the default on arrival for Maker guidelines, so defaultState is unknown.",
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Administrators can configure maker guidelines for an individual managed environment.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"maker guidelines\" \"default\"; \"maker guidelines\" default enabled license pricing government GCC Power Apps Power Automate. Read the roadmap record, Configure maker guidelines, authoring-agent-status and Environment group rules gallery; no feature default stated.",
+      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
+      "quote": "You can configure maker guidelines for an individual managed environment or for an environment group.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
+      "where": "summary; What's changing; Scope",
       "type": "behaviour",
-      "claim": "The Maker guidelines message is plain text.",
+      "claim": "Administrators can configure maker guidelines for an environment group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "Enter a plain-text message of up to 400 characters.",
+      "quote": "You can configure maker guidelines for an individual managed environment or for an environment group.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The Maker guidelines message supports up to 400 characters.",
+      "where": "What's changing; controls[0].note; controls[1].note",
+      "type": "availability",
+      "claim": "Microsoft Learn describes maker guidelines as preview content subject to change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "Enter a plain-text message of up to 400 characters.",
+      "quote": "Configure maker guidelines for Copilot Studio (preview)\n[This article is prerelease documentation and is subject to change.]",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "summary; What's changing; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Maker guidelines supports an optional HTTPS button link.",
+      "where": "front matter: defaultState; What's changing; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated the default on arrival for maker guidelines.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "Optionally, add:\n- An HTTPS Button link to guidance or a request process.",
+      "source": null,
+      "quote": "Searched: \"maker guidelines\" \"default\". Read roadmap, maker-guidelines, authoring-agent-status and environment-group-rules-gallery; none states this control's default on arrival.",
       "severity": null,
       "fix": null
     },
@@ -226,7 +226,40 @@
       "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The optional button label supports up to 50 characters.",
+      "claim": "The maker guidelines message uses plain text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
+      "quote": "Enter a plain-text message of up to 400 characters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The message limit is 400 characters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
+      "quote": "Enter a plain-text message of up to 400 characters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Administrators can optionally add an HTTPS button link.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
+      "quote": "Optionally, add:\n- An HTTPS Button link to guidance or a request process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The optional button label can contain up to 50 characters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "A Button label of up to 50 characters.",
@@ -234,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "summary; What's changing; Why it matters; controls[0].governs",
+      "n": 23,
+      "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Maker guidelines supports an optional contact email that makers can use for help.",
+      "claim": "Administrators can optionally provide a contact email for makers seeking help.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "A Contact email that makers can use for help.",
@@ -245,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Environment-group rules override environment-level messages.",
@@ -256,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "What's changing",
       "type": "applicability",
-      "claim": "The related custom guidance message documentation applies to agents and agent flows powered by the standard harness.",
+      "claim": "The related custom guidance documentation applies to agents and agent flows powered by the standard harness.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
       "quote": "This article describes features used in agents or agent flows powered by the standard harness.",
@@ -267,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Change & support; controls[2].note",
-      "type": "behaviour",
-      "claim": "Custom guidance message is a preview feature.",
+      "n": 26,
+      "where": "What's changing; Risk assessment; controls[2].note",
+      "type": "availability",
+      "claim": "Custom guidance message is documented as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
       "quote": "Custom guidance message (preview)",
@@ -278,57 +311,24 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The custom guidance message replaces the default Contact your admin prompt.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
-      "quote": "This plain-text message replaces the default Contact your admin prompt.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Custom guidance can appear when a maker encounters a blocked connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
-      "quote": "As an admin, you can set an environment-level guidance message for users when they encounter a blocked or disabled capability.\nOn the Tools page, tools blocked by policy appear as disabled cards.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Custom guidance can appear when a maker encounters a blocked channel.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
-      "quote": "Screenshot of a disabled SharePoint channel with a custom guidance message in the popover.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "admin-path",
-      "claim": "The custom guidance page documents Maker guidance with Your message, URL name and URL link fields, rather than the Maker guidelines field labels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
-      "quote": "From the Settings menu, under the Copilot Studio section, select Maker guidance.\nIn the Your message field, set the custom guidance message.\nIn the URL name and URL link fields, set the display name for the custom URL and the link URL respectively.",
+      "quote": "As an admin, you can set an environment-level guidance message for users when they encounter a blocked or disabled capability. This plain-text message replaces the default Contact your admin prompt.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Risk assessment: Change & support",
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The custom guidance message is not localised.",
+      "claim": "Custom guidance can appear for blocked connectors or channels.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
-      "quote": "Custom guidance messages aren't localized. The message appears exactly as configured, regardless of users' language settings.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
+      "quote": "On the Channels tab, channel cards blocked by policy appear grayed out. An information icon appears on the disabled card. Select the icon to see a popover message explaining why the channel is disabled.",
       "severity": null,
       "fix": null
     },
@@ -336,15 +336,26 @@
       "n": 29,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The custom guidance link remains clickable even when its destination is unreachable.",
+      "claim": "Custom guidance messages are not localized.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
-      "quote": "Link functionality remains available even if the destination URL is unreachable. Maintain valid links for the best experience.",
+      "quote": "Custom guidance messages aren't localized. The message appears exactly as configured, regardless of users' language settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A custom guidance link remains functional even if its destination is unreachable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
+      "quote": "Link functionality remains available even if the destination URL is unreachable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Creating and managing standard-harness agents requires a Copilot Studio User License for each user.",
@@ -352,10 +363,10 @@
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing",
       "quote": "To create and manage agents with Copilot Studio, you need:\n- A license for each user, also known as a per user license (or Copilot Studio User License",
       "severity": "minor",
-      "fix": "Replace the licensing sentence in the notes and body with 'For the per-user and tenant licensing route, creating and managing standard-harness agents requires a Copilot Studio User License for each user and a Copilot Studio tenant license.' Add https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing to sources and append 'The standard-harness licensing overview also lists the Copilot Studio authors role for applicable pay-as-you-go scenarios and a trial license as alternative access configurations.' The cited requirements page supports the existing sentence, but the overview documents alternatives."
+      "fix": "Qualify the repeated licensing sentence: 'For the per-user and tenant licensing route, creating and managing standard-harness agents requires a Copilot Studio User License for each user and a Copilot Studio tenant license.' Add https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing to sources and append: 'Other documented access configurations include the Copilot Studio pay-as-you-go users tenant setting and trial licenses.' The licensing overview documents these alternatives, whereas the cited requirements page supports the existing route."
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Creating and managing standard-harness agents requires a Copilot Studio tenant license.",
@@ -363,46 +374,35 @@
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing",
       "quote": "A license for your organization, also known as a tenant license (or Copilot Studio as referred to on the Microsoft 365 admin center).",
       "severity": "minor",
-      "fix": "Apply the same per-user-and-tenant-route qualification once in each repeated licensing passage: 'For the per-user and tenant licensing route, creating and managing standard-harness agents requires a Copilot Studio User License for each user and a Copilot Studio tenant license.' Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing, which also says pay-as-you-go permits building agents 'without any license commitment or upfront purchasing'. Do not present the tenant-license route as the sole documented route."
-    },
-    {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to Maker guidelines.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio maker guidelines feature licensing price meter. Read Configure maker guidelines, requirements-licensing, billing-licensing and managed-environment-licensing; product and Managed Environments requirements are stated, but no feature-specific licence.",
-      "severity": null,
-      "fix": null
+      "fix": "Use the same qualified replacement once in each licensing passage: 'For the per-user and tenant licensing route, creating and managing standard-harness agents requires a Copilot Studio User License for each user and a Copilot Studio tenant license.' Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing, which also describes pay-as-you-go as building agents 'without any license commitment or upfront purchasing'. Do not present the tenant-license route as the sole route."
     },
     {
       "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no price specific to Maker guidelines.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Maker guidelines is an included option inside the licensed Copilot Studio and Managed Environments products.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio maker guidelines feature licensing price meter. Read Configure maker guidelines, billing-licensing, managed-environment-licensing and the Billing rates and management search excerpts; no Maker guidelines price or rate found.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
+      "quote": "To use Copilot Studio, you need one of the following configurations:",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Cost and licensing; front matter: licensing.notes",
+      "where": "front matter: licensing.notes; Cost and licensing; Governance controls; rationale: cost",
       "type": "licensing",
-      "claim": "The Maker guidelines preview page lists Managed Environments as its prerequisite and names no other licence or charge.",
+      "claim": "Maker guidelines requires Managed Environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "Prerequisites\n\nMaker guidelines is available only for managed environments.",
+      "quote": "Maker guidelines is available only for managed environments.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "front matter: licensing.model",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Maker guidelines is an included option inside the licensed Copilot Studio and Managed Environments product context.",
+      "claim": "Power Apps Premium includes Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio",
@@ -413,29 +413,7 @@
       "n": 36,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Power Apps Premium includes a Managed Environments entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-      "quote": "Managed environments are included as an entitlement in the following licenses: Power Apps Premium",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Power Automate Premium includes a Managed Environments entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-      "quote": "Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Copilot Studio includes a Managed Environments entitlement.",
+      "claim": "Power Automate Premium includes Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio",
@@ -443,10 +421,32 @@
       "fix": null
     },
     {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot Studio includes Managed Environments entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+      "quote": "Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Power Pages includes Managed Environments entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+      "quote": "Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Power Pages includes a Managed Environments entitlement.",
+      "claim": "Dynamics 365 Premium is listed among licenses with Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
@@ -457,7 +457,7 @@
       "n": 40,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Dynamics 365 Premium includes a Managed Environments entitlement.",
+      "claim": "Dynamics 365 Enterprise is listed among licenses with Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
@@ -468,7 +468,7 @@
       "n": 41,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Dynamics 365 Enterprise includes a Managed Environments entitlement.",
+      "claim": "Dynamics 365 Team Members is listed among licenses with Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
@@ -479,7 +479,7 @@
       "n": 42,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Dynamics 365 Team Members includes a Managed Environments entitlement.",
+      "claim": "Dynamics 365 Customer Insights is listed among licenses with Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
@@ -490,17 +490,6 @@
       "n": 43,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Dynamics 365 Customer Insights includes a Managed Environments entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-      "quote": "Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing",
-      "type": "licensing",
       "claim": "The Power Apps per app pay-as-you-go meter qualifies for Managed Environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
@@ -509,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The Power Pages pay-as-you-go meter qualifies for Managed Environments.",
@@ -520,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The Copilot Studio pay-as-you-go meter qualifies for Managed Environments.",
@@ -531,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing; front matter: licensing.notes",
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "When Managed Environments is activated, all active usage requires a qualifying standalone licence or pay-as-you-go meter.",
+      "claim": "Activating Managed Environments requires qualifying standalone licenses or meters for all active usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters.",
@@ -542,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Managed Environments licensing page directs readers to the Microsoft Power Platform Licensing Guide for the current qualifying licence list.",
+      "claim": "The Managed Environments licensing page refers readers to the Power Platform Licensing Guide for the current qualifying list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "For the complete and current list of qualifying licenses, refer to the Microsoft Power Platform Licensing Guide.",
@@ -553,43 +542,54 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Environment groups can contain only managed environments.",
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a maker-guidelines-specific price.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "Environment groups can only contain managed environments.",
+      "source": null,
+      "quote": "Searched: \"maker guidelines\" licensing; \"maker guidelines\" \"price\". Opened maker-guidelines, managed-environment-licensing, requirements-licensing and billing-licensing; no feature-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a license specific to maker guidelines.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"maker guidelines\" licensing. Opened maker-guidelines, managed-environment-licensing, requirements-licensing and billing-licensing; product-level requirements are published, but no feature-specific license was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Governance controls; Scope; rationale: impact",
-      "type": "applicability",
-      "claim": "A published environment-group rule applies its configured setting to every environment in the group.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The maker guidelines preview page lists Managed Environments as its prerequisite and names no other license or charge.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "When a rule is published at the environment group level, it's enforced across every environment within that group.",
+      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
+      "quote": "Prerequisites\nMaker guidelines is available only for managed environments.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "An environment added to an environment group inherits the group's published rules.",
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Government-cloud dates for maker guidelines are not published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "When an environment is added to the group, it inherits the group's published rules.",
+      "source": null,
+      "quote": "Searched: \"maker guidelines\" \"GCC\"; \"maker guidelines\" \"default\" licensing price government GCC. Read roadmap and maker-guidelines; neither gives government-cloud dates, and no feature-specific government schedule was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Scope: Roles",
+      "where": "Scope; Risk assessment: Security & identity",
       "type": "role",
-      "claim": "The Maker guidelines page describes configuration by Power Platform administrators.",
+      "claim": "The maker guidelines page addresses Power Platform administrators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "Maker guidelines let Power Platform administrators share organization-specific guidance with Copilot Studio makers while they build.",
@@ -598,9 +598,9 @@
     },
     {
       "n": 53,
-      "where": "Scope: Roles; Risk assessment: Security & identity",
+      "where": "Scope; Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Power Platform tenant administrators have permission to create environment groups and configure their rules.",
+      "claim": "Power Platform tenant administrators can create environment groups and configure their rules with group write permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
       "quote": "To create and manage environment groups and their rules, you need one of the following:\n- The Power Platform administrator or Global administrator role in Microsoft Entra ID.",
@@ -611,7 +611,7 @@
       "n": 54,
       "where": "controls[0].ui; Governance controls: first row",
       "type": "admin-path",
-      "claim": "The environment control is at Power Platform admin center > Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review.",
+      "claim": "The environment path is Power Platform admin center > Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "Select Copilot > Settings, and then select Maker guidelines. Select the Environments tab, select the environment, and then select Edit setting.\nUnder Where to show the message, select Maker selects Review.",
@@ -620,12 +620,12 @@
     },
     {
       "n": 55,
-      "where": "controls[0].api; Governance controls: first row and automation note",
+      "where": "controls[0].api; Governance controls: first row and closing paragraph",
       "type": "absence",
-      "claim": "Microsoft has not documented an automation operation for the environment-level Maker guidelines message, link and contact.",
+      "claim": "No automation equivalent is documented for setting the environment's maker guidelines message, link and contact.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"maker guidelines\" \"API\" \"Power Platform\" automation PowerShell pac Dataverse; \"maker guidelines\" \"table\" \"entity reference\". Read Maker guidelines, pac admin and Rule Sets Update Rule Set; no operation or property identified for this setting.",
+      "quote": "Searched: \"maker guidelines\" API PowerShell pac admin Dataverse table rule settings; \"maker guidelines\" \"table\" \"entity reference\". Read maker-guidelines, pac admin set-governance-config excerpt and Rule Sets Update; no deciding guidance property found.",
       "severity": null,
       "fix": null
     },
@@ -633,7 +633,7 @@
       "n": 56,
       "where": "controls[1].ui; Governance controls: second row",
       "type": "admin-path",
-      "claim": "The group control is at Power Platform admin center > Manage > Environment groups > group > Rules > Add rules > Maker guidelines > Where to show the message > Maker selects Review, with Add rules conditional on the rule being absent.",
+      "claim": "The group path is Power Platform admin center > Manage > Environment groups > group > Rules > Add rules > Maker guidelines > Where to show the message > Maker selects Review.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "Select Manage > Environment groups, select the environment group, and then select the Rules tab. If Maker guidelines isn't listed, select Add rules, find Maker guidelines, and add it to the group. Open Maker guidelines.\nUnder Where to show the message, select Maker selects Review.",
@@ -642,12 +642,12 @@
     },
     {
       "n": 57,
-      "where": "controls[1].api; Governance controls: second row and automation note",
+      "where": "controls[1].api; Governance controls: second row and closing paragraph",
       "type": "absence",
-      "claim": "Microsoft has not documented an automation operation that sets Maker guidelines as an environment-group rule.",
+      "claim": "No automation equivalent is documented for configuring maker guidelines as an environment-group rule.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"maker guidelines\" \"rule\" \"Rule Sets\" API message; \"maker guidelines\" \"table\" \"entity reference\". Read Maker guidelines, Environment groups, Rule Sets and Update Rule Set; generic rules API exists but no Maker guidelines rule identifier or setting mapping is documented.",
+      "quote": "Searched: Power Platform rule sets API maker guidelines guidance message rulesettings; \"maker guidelines\" API PowerShell pac admin Dataverse table rule settings. Read Rule Sets and Update Rule Set; generic rule parameters exist, but no maker-guidelines setting is identified.",
       "severity": null,
       "fix": null
     },
@@ -655,7 +655,7 @@
       "n": 58,
       "where": "controls[1].note; Governance controls: second row",
       "type": "admin-path",
-      "claim": "Add rules is needed only if Maker guidelines is not already listed for the group.",
+      "claim": "Add rules is needed only when Maker guidelines is not already listed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "If Maker guidelines isn't listed, select Add rules, find Maker guidelines, and add it to the group. Open Maker guidelines.",
@@ -675,31 +675,64 @@
     },
     {
       "n": 60,
-      "where": "controls[2].ui; Governance controls: third row",
+      "where": "controls[2].ui; What's changing; Governance controls: third row",
       "type": "admin-path",
-      "claim": "The blocked-item control is at Power Platform admin center > Copilot > Settings > Copilot Studio > Maker guidance > environment or environment group > Edit setting > Agent status > Display guidance messaging in popovers for blocked items.",
+      "claim": "Custom guidance is configured at Power Platform admin center > Copilot > Settings > Copilot Studio > Maker guidance > environment or environment group > Edit setting > Agent status > Display guidance messaging in popovers for blocked items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
-      "quote": "under the Copilot Studio section, select Maker guidance.\nselect the environments or environment groups you want to configure a custom guidance message for. Select Edit setting\nUnder Agent status, select either or both of the\nDisplay guidance messaging in popovers for blocked items",
+      "quote": "From the Settings menu, under the Copilot Studio section, select Maker guidance.\nDisplay guidance messaging in popovers for blocked items",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "controls[2].api; Governance controls: third row and automation note",
+      "where": "controls[2].api; Governance controls: third row and closing paragraph",
       "type": "absence",
-      "claim": "Microsoft has not documented an automation equivalent for the custom guidance message displayed in blocked-item popovers.",
+      "claim": "No automation equivalent is documented for custom guidance displayed on blocked items.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"custom guidance message\" \"Maker guidance\" PowerShell API Dataverse; \"maker guidance\" \"pac admin\" \"Set-AdminPowerAppEnvironment\". Read authoring-agent-status, pac admin, PowerShell support excerpts and Rule Sets Update Rule Set; none documents this setting's operation.",
+      "quote": "Searched: \"Maker guidance\" \"custom guidance\" Power Platform API PowerShell pac admin Dataverse; \"custom guidance message\" API. Read authoring-agent-status, PowerShell and pac admin excerpts and Rule Sets Update; no operation identifying this message setting found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "Governance controls",
+      "where": "Governance controls: closing paragraph",
       "type": "behaviour",
-      "claim": "Maker welcome content is separate from Maker guidelines and sets expectations when makers first enter the product.",
+      "claim": "Environment groups can contain only managed environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
+      "quote": "Environment groups can only contain managed environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Environments added to a group inherit its published rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
+      "quote": "When an environment is added to the group, it inherits the group's published rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "An environment-group rule applies the same configured message to every environment in the group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
+      "quote": "When a rule is published at the environment group level, it's enforced across every environment within that group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Maker welcome content is separate guidance shown when makers first enter the product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "Maker welcome content sets expectations when makers first enter the product. Maker guidelines keeps that guidance close at hand while they work.",
@@ -707,32 +740,21 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Government-cloud dates for Maker guidelines have not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio Maker guidelines government cloud availability GCC rollout. Read the roadmap, Maker guidelines and search excerpts from Copilot Studio for US Government customers and product availability; no feature-specific government rollout dates found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Administrators can use the message to explain approved tools, models, connectors and channels and point makers to policy, request or support information.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Administrators can explain which tools, models, connectors, and channels are approved for an environment and point makers to the right policy, request process, or support contact.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
+      "n": 66,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The custom guidance experience offers an option to display the message from Agent status.",
+      "claim": "The custom guidance page uses different message and link field labels from the maker guidelines page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
+      "quote": "In the Your message field, set the custom guidance message.\nIn the URL name and URL link fields, set the display name for the custom URL and the link URL respectively.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The custom guidance configuration offers an option to display guidance from Agent status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
       "quote": "Under Agent status, select either or both of the Display guidance messaging when makers select View on Agent status and Display guidance messaging in popovers for blocked items check boxes.",
@@ -741,12 +763,12 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-13T04:44:32.776Z",
+    "at": "2026-12-15T05:49:34.890Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -759,33 +781,33 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -794,7 +816,7 @@
         "side": "ui",
         "governs": "Maker guidelines message, link and contact",
         "docs": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Settings",
@@ -804,14 +826,22 @@
           "Where to show the message",
           "Maker selects Review"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Settings",
+          "Maker guidelines",
+          "Environments",
+          "Edit setting",
+          "Where to show the message",
+          "Maker selects Review"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Maker guidelines as an environment group rule",
         "docs": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environment groups",
@@ -821,14 +851,22 @@
           "Where to show the message",
           "Maker selects Review"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environment groups",
+          "Rules",
+          "Add rules",
+          "Maker guidelines",
+          "Where to show the message",
+          "Maker selects Review"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Custom guidance message for blocked items in the agent status pane",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Settings",
@@ -840,7 +878,14 @@
           "Display guidance messaging in popovers for blocked items"
         ],
         "missing": [
-          "environment or environment group"
+          "Copilot",
+          "Settings",
+          "Copilot Studio",
+          "Maker guidance",
+          "environment or environment group",
+          "Edit setting",
+          "Agent status",
+          "Display guidance messaging in popovers for blocked items"
         ]
       }
     ],
@@ -879,6 +924,12 @@
     },
     {
       "date": "2026-11-30",
+      "status": "verified-with-gaps",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
       "status": "verified-with-gaps",
       "version": 5,
       "model": "gpt-6.1-sol"

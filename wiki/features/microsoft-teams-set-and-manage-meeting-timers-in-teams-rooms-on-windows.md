@@ -4,7 +4,7 @@ slug: "microsoft-teams-set-and-manage-meeting-timers-in-teams-rooms-on-windows"
 roadmapId: 581893
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams Rooms on Windows will get a shared countdown timer started from the touch console, shown in the room and to participants. The roadmap ties it to a Teams Rooms Pro licence. No admin control is documented yet."
+summary: "Pro-licensed Teams Rooms on Windows get a shared countdown timer run from the touch console and shown in the room and to participants, rolling out from mid-January 2027 (MC1593034). No admin switch is documented; tell room users."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -13,38 +13,61 @@ targetDate: "January CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
-impact: "low"
-defaultState: "unknown"
-action: "review"
+impact: "medium"
+defaultState: "on"
+action: "prepare"
 licensing:
   model: "included"
-  notes: "The roadmap item states the timer is available with a Teams Rooms Pro licence. The Teams Rooms licences page lists no price or timer-specific entitlement."
-audiences: ["m365-admin","service-owner","end-user"]
+  notes: "Microsoft's roadmap item and notice MC1593034 state that the timer requires a Teams Rooms Pro licence on the room. Microsoft lists Teams Rooms Pro starting from $40.00 room/month, paid yearly; no separate price or meter for the timer is published."
+audiences: ["m365-admin","service-owner","end-user","change-adoption"]
 tags: ["teams","teams-rooms","pro-management-portal","licensing"]
 sources:
+  - title: "MC1593034: Microsoft Teams: Set and manage meeting timers in Teams Rooms on Windows"
+    url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1593034"
+    kind: "message-center"
   - title: "Microsoft 365 Roadmap 581893"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=581893"
     kind: "roadmap"
   - title: "Microsoft Teams Rooms licenses"
     url: "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing"
     kind: "learn"
-  - title: "Teams Rooms (Windows and Android) home screen and admin controls"
-    url: "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh"
-    kind: "learn"
   - title: "Compare Microsoft Teams Rooms plans"
     url: "https://www.microsoft.com/en-us/microsoft-teams/microsoft-teams-rooms/compare-rooms-plans"
     kind: "docs"
+  - title: "Facilitator in Microsoft Teams Rooms"
+    url: "https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms"
+    kind: "learn"
+  - title: "Settings available for remote management in Teams Rooms Pro management portal"
+    url: "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available"
+    kind: "learn"
+  - title: "Which Teams Rooms resource accounts hold a Teams Rooms Pro licence, which the timer requires (Microsoft 365 admin center)"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
+    kind: "learn"
+  - title: "Which Teams Rooms resource accounts hold a Teams Rooms Pro licence, which the timer requires (PowerShell)"
+    url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+    kind: "learn"
 videos: []
-related: ["microsoft-teams-standard-and-basic-licensed-teams-rooms-on-windows-in-the-pro-management-p","microsoft-teams-ai-powered-notes-for-in-person-meetings-with-facilitator-in-teams-r-560318"]
+related: ["microsoft-teams-ai-powered-notes-for-in-person-meetings-with-facilitator-in-teams-r-560318","microsoft-teams-standard-and-basic-licensed-teams-rooms-on-windows-in-the-pro-management-p"]
 controls:
-  - governs: "A switch for the Teams Rooms meeting timer"
+  - governs: "Per-room or tenant switch for the shared meeting timer"
     scope: "other"
     ui: null
     api: null
-    note: "No admin setting for the timer is documented at the time of writing (November 2026). The roadmap states only a Teams Rooms Pro licence condition."
-confidence: "low"
+    note: "No setting for the timer is documented at the time of writing (December 2026). MC1593034 states only the Teams Rooms Pro licence condition."
+  - governs: "Which Teams Rooms resource accounts hold a Teams Rooms Pro licence, which the timer requires"
+    scope: "user"
+    ui:
+      surface: "Microsoft 365 admin center"
+      path: "Billing > Licenses > product > Assign licenses"
+      docs: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
+    api:
+      kind: "powershell"
+      call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
+      docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+    note: "At least License or User Administrator. Teams Rooms licences are assigned to the room's resource account. Licence-level control, not a timer switch."
+confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-15"
 roadmapModified: "2026-11-21T00:14:55"
 changes:
   - date: "2026-11-21"
@@ -61,77 +84,86 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
-version: 3
+  - date: "2026-12-15"
+    note: "Added MC1593034: rollout mid-January to early February 2027, on for Pro-licensed rooms, Meet Now support and Copilot agendas in the room; added the Pro licence assignment row."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+version: 4
 verification:
-  status: "verified"
-  date: "2026-11-28"
-  version: 3
+  status: "verified-with-gaps"
+  date: "2026-12-15"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "5b4a5b6ceb575374453c9bd619de081f"
+  hash: "78dce721c0d80730fec4babecb227b99"
 ---
 
 ## What's changing
 
-Microsoft plans a shared countdown timer for Microsoft Teams Rooms on Windows. Per the roadmap item, a room user can start, pause, resume or cancel the timer from the room's touch console. The countdown is shown on the front-of-room display and in participants' meeting views.
+Microsoft is adding a shared countdown timer to Microsoft Teams Rooms on Windows. Per the roadmap item and Microsoft's notice MC1593034, users can start, pause, resume or cancel a timer from the room's touch console, and the countdown appears on the front-of-room display and in participants' meeting views. The notice says timer controls will be available for scheduled meetings and Meet Now meetings, and that agendas meeting organisers create with Copilot will also be visible in the Teams Rooms meeting experience.
 
-Microsoft Learn does not describe this feature at the time of writing (November 2026), so what follows about its behaviour is the roadmap's description. The roadmap states it is available with a Teams Rooms Pro licence. It does not say whether the timer is on by default or who in a meeting can start it.
+Microsoft Learn does not describe this timer yet at the time of writing (December 2026), so what follows about its behaviour is the roadmap's and the notice's description. MC1593034 says these capabilities require a Teams Rooms Pro licence, describes what users will be able to do once the rollout starts, and recommends no step to turn the timer on: it asks administrators to confirm that the relevant devices have a Teams Rooms Pro licence and to inform meeting organisers and room users. Learn already documents a separate agenda timer that Facilitator shows on the front-of-room display when a scheduled meeting has an agenda; Microsoft has not said how the new timer relates to it.
 
-The roadmap item lists the status as In development, with a target of January CY2027 and General Availability as the release phase. The cloud listed is Worldwide (Standard Multi-Tenant), and the platforms listed are Desktop and Teams and Surface Devices. These are Microsoft's targets, not commitments.
+The roadmap item lists the status as In development, General Availability as the release phase and a target of January CY2027, for the Worldwide (Standard Multi-Tenant) cloud. MC1593034 gives the rollout window: it will begin in mid-January 2027 and is expected to complete by early February 2027. The notice sets no act-by date.
 
 ## Why it matters
 
-For most tenants this is a small change with no data or spend consequence documented. Its practical effect is on rooms: the roadmap ties the timer to the Teams Rooms Pro licence, so rooms on other licences are a question to settle before users ask where the timer is.
+This is a visible change in meeting rooms rather than a data or spend change. Once the rollout reaches a Pro-licensed room, anyone at its console can put a countdown in front of everyone in the meeting, with no admin step described in the notice. Expect room users to ask why the timer appears in some rooms and not others: Microsoft's Teams Rooms licences page says a feature that is not available for a licence cannot be used on devices assigned that licence, and the notice ties the timer to Pro.
 
-Microsoft has not stated what happens on arrival. Confirm the timer's default and any admin setting against Message center and Microsoft Learn when feature-specific guidance is published.
+The agenda part deserves a moment's thought. An agenda an organiser drafts with Copilot will be visible in the room experience, so whatever the agenda says is shown on a shared screen. Most tenants need only a short message to room users and organisers before mid-January 2027.
 
 ## Risk assessment
 
 **Data exposure**
-- No source describes the timer reading or storing anything beyond the meeting it runs in. Microsoft has not said whether timer actions appear in meeting records or logs.
+- Copilot-created meeting agendas will be visible in the Teams Rooms meeting experience, per MC1593034, so agenda text is shown to whoever is in the room. The notice names no setting to hide it; organisers control it by what they put in the agenda.
+- No source describes the timer itself reading or storing anything beyond the meeting it runs in.
 
 **Security & identity**
-- No change documented. The roadmap says the countdown is visible in participants' meeting views, so treat the timer text as visible to meeting participants.
+- No change documented. The Teams Rooms Pro licence the timer needs is assigned to the room's resource account.
 
 **Autonomy & actions**
-- The roadmap describes the timer as started, paused, resumed and cancelled from the room's touch console. It does not describe any automatic or AI-driven action.
+- The timer is started, paused, resumed and cancelled by people at the room's touch console. Neither the roadmap nor the notice describes any automatic action.
 
 **Change & support**
-- Expect help-desk questions from room users in January CY2027 if the timer appears in some rooms and not others, because the roadmap ties it to a Teams Rooms Pro licence.
-- Microsoft has not documented a timer-specific admin setting as of November 2026; the roadmap states that the timer is available with a Teams Rooms Pro licence.
+- Microsoft Learn documents no setting to turn the timer off per room or per tenant at the time of writing (December 2026), so communication is the lever before rollout.
+- Rooms on Teams Rooms Basic are likely to generate help-desk questions, because the notice ties the timer to Pro.
 
 ## Cost and licensing
 
-The roadmap item states: "Available with a Teams Rooms Pro license." The Teams Rooms licences page describes Teams Rooms Pro as the licence that delivers enhanced in-room meeting experiences and advanced management features, and Teams Rooms Basic as providing core meeting experiences to organisations that purchase a certified Microsoft Teams Rooms system, at no additional cost ([Microsoft Teams Rooms licenses](https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing)).
+**Licence.** The roadmap item states the timer is "Available with a Teams Rooms Pro license", and MC1593034 says the capabilities "require a Teams Rooms Pro license". The [Microsoft Teams Rooms licenses](https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing) page says a feature not available for a licence cannot be used on Teams Rooms devices assigned that licence, and that Teams Rooms Basic can license up to 25 Teams Rooms systems. Its feature comparison tables do not list the timer at the time of writing (December 2026).
 
-That page's Basic and Pro feature comparison tables do not list a meeting timer, so whether a Basic-licensed room gets the timer is not stated beyond the roadmap's wording. That page publishes no separate meter or price for the timer. Microsoft's compare plans page lists Teams Rooms Pro starting at $40.00 room/month, paid yearly ([Compare Teams Rooms plans](https://www.microsoft.com/en-us/microsoft-teams/microsoft-teams-rooms/compare-rooms-plans)).
+**Price.** Microsoft's [compare plans page](https://www.microsoft.com/en-us/microsoft-teams/microsoft-teams-rooms/compare-rooms-plans) lists Teams Rooms Pro starting from $40.00 room/month, paid yearly, and Teams Rooms Basic as available at no charge. For rooms already on Pro, no separate price or meter for the timer is published.
 
-Indirect cost is admin time. Moving a Basic-licensed room to Pro would be a separate licensing purchase; Microsoft lists Pro starting at $40.00 room/month, paid yearly.
+**Indirect costs.** Admin time to check which rooms are on Pro, and a message to organisers and room users. Moving a Basic room to Pro for the timer is a separate licensing decision.
 
 ## Scope
 
-The roadmap lists Microsoft Teams as the product, Teams Rooms on Windows in the title, the Worldwide (Standard Multi-Tenant) cloud, and the platforms Desktop and Teams and Surface Devices. The roadmap item does not list GCC, GCC High or DoD; that is a record fact, not a statement that the feature is unavailable there.
-
-The room needs a Teams Rooms Pro licence according to the roadmap. Microsoft has not published rollout mechanics, a required app version or release channel, or the roles needed to configure the feature.
+- **Rooms:** Teams Rooms on Windows with a Teams Rooms Pro licence, per the roadmap item and MC1593034. The notice lists organisations using such rooms, and meeting organisers and participants using them, as affected.
+- **Meetings:** scheduled meetings and Meet Now meetings, per the notice.
+- **Cloud:** Worldwide (Standard Multi-Tenant) is the cloud the roadmap item lists. GCC, GCC High and DoD are not listed; that is a record fact, not a statement that the feature is unavailable there.
+- **Platforms:** Desktop and Teams and Surface Devices, as the roadmap item lists them.
+- **Rollout:** mid-January 2027 to early February 2027, per MC1593034. Microsoft has not published a minimum Teams Rooms app version for the timer.
 
 ## Governance guidance
 
 ### Before rollout
-- Decide whether any Basic-licensed room justifies moving to Pro for the timer, and use the published Pro licence price ([Compare Teams Rooms plans](https://www.microsoft.com/en-us/microsoft-teams/microsoft-teams-rooms/compare-rooms-plans)) or your organisation's contracted price in that decision.
-- Tell room owners and meeting organisers that a shared countdown on the front-of-room display and in participants' meeting views is targeted for January CY2027 on the roadmap, not committed for that month.
+- Check which Teams Rooms on Windows resource accounts hold a Teams Rooms Pro licence in the Microsoft 365 admin center (Billing > Licenses > product), as MC1593034 recommends.
+- Decide whether any Basic-licensed room justifies moving to Pro for the timer, using the published Pro price or your contracted price.
+- Tell meeting organisers and room users, before mid-January 2027, that a shared countdown can be run from the room console and that Copilot-created agendas will show in the room.
+- Remind organisers that agenda text will be visible on the front-of-room display in rooms that receive the change.
 
 ### At rollout
-- Watch Message center and the roadmap item for a post that states the default, the rollout window and any admin setting.
-- Test the timer in one Pro-licensed room first and record who can start it and which participants see it.
+- Test the timer in one Pro-licensed room during the rollout window and note what participants on their own devices see.
+- Watch Message center for an update to MC1593034 that adds an admin setting or changes the rollout dates.
 
 ### After rollout
-- Ask room users whether the timer appears consistently across rooms and report gaps against the room's licence type first.
-- Re-read this page when Microsoft publishes a Learn article for the timer, because the controls table currently has no documented setting.
+- Route reports that the timer is missing to a check of the room's licence type first.
+- Re-read this page when Microsoft publishes a Learn article for the timer, because no admin setting is documented yet.
 
 ## Governance controls
 
@@ -140,24 +172,32 @@ The room needs a Teams Rooms Pro licence according to the roadmap. Microsoft has
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>A switch for the Teams Rooms meeting timer</strong><br><small class="controls__note">No admin setting for the timer is documented at the time of writing (November 2026). The roadmap states only a Teams Rooms Pro licence condition.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Per-room or tenant switch for the shared meeting timer</strong><br><small class="controls__note">No setting for the timer is documented at the time of writing (December 2026). MC1593034 states only the Teams Rooms Pro licence condition.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which Teams Rooms resource accounts hold a Teams Rooms Pro licence, which the timer requires</strong><br><small>User</small><br><small class="controls__note">At least License or User Administrator. Teams Rooms licences are assigned to the room's resource account. Licence-level control, not a timer switch.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-No admin setting, policy parameter or API for the timer is documented at the time of writing (November 2026), so the table shows the gap rather than a control. Room-level settings that Microsoft documents for Teams Rooms on Windows, such as those in the Pro Management portal, are not documented as governing the timer, and none of them should be assumed to.
+Microsoft Learn documents no setting for the timer at the time of writing (December 2026): the Pro Management portal's list of remotely managed Teams Rooms on Windows settings and the Set-CsTeamsMeetingPolicy reference include none. The Teams Rooms Pro licence on the room's resource account is the condition Microsoft states, so the licence row decides which rooms get the timer; it is a licensing control, not a timer switch, and removing Pro also removes the other Pro features listed on the Teams Rooms licences page.
 
-The room's licence is the only condition the roadmap states. Treat that as a licensing fact about the room account, not as a control over who can start the timer.
+Assigning licences needs at least the License or User Administrator role. The Pro Management portal's Rooms and Inventory views show each device's licence type in the License Type column, which is a quick way to see which rooms will get the timer.
 
 ## Open questions
 
-- Is the timer on by default in Pro-licensed rooms, and will Microsoft announce it in Message center with a rollout window?
-- Will an admin setting in the Pro Management portal, the Teams admin center or PowerShell turn the timer off per room or per tenant?
-- Who in a meeting can start, pause, resume or cancel the timer: only the room console, or also organisers and presenters on other devices?
-- Does a Teams Rooms Basic licence get the timer, or is it limited to Pro as the roadmap wording suggests?
-- Is timer activity recorded in any audit log or meeting record?
+- Will Microsoft add a per-room or tenant setting to turn the timer off, in the Pro Management portal or the Teams admin center? Watch MC1593034 and the Teams Rooms release notes.
+- Can participants on their own devices start or stop the timer, or only see it?
+- How does the new timer relate to the agenda timer Facilitator already shows in rooms for meetings with an agenda?
+- Which Copilot experience creates the agendas the notice says will show in the room, and does it need a Copilot licence for the organiser?
+- Will the Teams Rooms licences page add the timer to its Basic and Pro feature comparison?
 
 <!-- rationale
-risk: Low. The timer is a display feature in meetings that room users start themselves, and no source describes it reading new organisational data or acting on its own.
-cost: Low. For rooms already licensed with Teams Rooms Pro, the known incremental cost is admin time; no separate timer meter is documented.
-impact: Low. The roadmap describes a countdown shown on the front-of-room display and in participants' meeting views, with timer actions available from the room console.
+risk: Low. The timer is a countdown that people in the room start and stop themselves; no source describes it reading new organisational data or acting on its own.
+cost: Low. MC1593034 ties the timer to the Teams Rooms Pro licence, so rooms already on Pro carry admin and communication time only; Basic rooms would need Pro, listed from $40.00 room/month, paid yearly.
+impact: Medium. People using Pro-licensed Teams Rooms on Windows, and participants in their meetings, see the timer once the rollout described in MC1593034 reaches them.
+-->
+
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0]; summary; Risk assessment: Change & support; Governance controls / absence: No per-room or tenant timer switch is documented in the admin UI or automation, including the cited settings list and meeting-policy reference. | Found: Searched: "Teams Rooms" "timer" "disable"; "Teams Rooms" "timer" "Set-CsTeamsMeetingPolicy". Opened device-settings-available, xml-config-file and Set-CsTeamsMeetingPolicy; searched each for timer/countdown, with no matches. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy to sources for the explicitly named meeting-policy reference. Keep the existing absence wording and null control sides.
+- [supported, minor] Scope: Rollout / absence: Microsoft has not published a minimum Teams Rooms app version for this timer. | Found: Searched: "Teams Rooms" "meeting timer" "version". Opened rooms-release-note and searched its full text for timer/countdown; no matches. The supplied roadmap and MC1593034 also specify no app version. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note to sources for the minimum-version documentation check.
 -->

@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 582700"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=582700"
     kind: "roadmap"
+  - title: "MC1593027: Microsoft Teams: Explicit consent for Copilot for PSTN participants in meetings and 1:1 calls"
+    url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1593027"
+    kind: "message-center"
   - title: "Explicit recording and transcription consent for Audio Conferencing"
     url: "https://learn.microsoft.com/microsoftteams/conferencing-recording-consent"
     kind: "learn"
@@ -55,6 +58,9 @@ sources:
   - title: "What you need to use Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
     kind: "learn"
+  - title: "Microsoft Copilot requirements"
+    url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+    kind: "learn"
   - title: "Whether meetings of organisers with this policy require participants, including dial-in callers, to consent (PowerShell)"
     url: "https://learn.microsoft.com/microsoftteams/meeting-recording"
     kind: "learn"
@@ -62,7 +68,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-explicit-consent-for-recording-and-transcription-in-one-to-one-pstn-calls","microsoft-teams-explicit-recording-and-transcription-consent-for-pstn-participants-now-ava","microsoft-teams-new-policy-setting-to-require-explicit-consent-for-recording-and-transcrip","meeting-policy","meeting-transcripts"]
+related: ["microsoft-teams-explicit-consent-for-recording-and-transcription-in-one-to-one-pstn-calls","microsoft-teams-explicit-recording-and-transcription-consent-for-pstn-participants-now-ava","microsoft-teams-new-policy-setting-to-require-explicit-consent-for-recording-and-transcrip","meeting-transcripts"]
 controls:
   - governs: "Whether meetings of organisers with this policy require participants, including dial-in callers, to consent"
     scope: "user"
@@ -96,7 +102,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
-    note: "Default On with saved transcript required (EnabledWithTranscript). Enabled lets organisers choose Only during the meeting."
+    note: "Default EnabledWithTranscript. The meeting guide documents Disabled as setting the organiser's default to Off with override allowed; the Set-CsTeamsMeetingPolicy reference lists only Enabled and EnabledWithTranscript as possible values."
   - governs: "Copilot in 1:1 and PSTN calls, and whether it needs transcription"
     scope: "user"
     ui:
@@ -115,7 +121,7 @@ controls:
     note: "No separate Copilot-specific consent setting is documented; the existing meeting ExplicitRecordingConsent parameter names Copilot."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-08"
+updated: "2026-12-15"
 roadmapModified: "2026-12-08T00:19:29"
 changes:
   - date: "2026-12-05"
@@ -138,19 +144,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
-version: 4
+  - date: "2026-12-15"
+    note: "Noted that the meeting-policy cmdlet reference lists only Enabled and EnabledWithTranscript for -Copilot, added the requirements page's statement that call content needs transcription or recording, and added MC1593027's rollout window and no-action statement."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-10"
-  version: 4
+  status: "held"
+  date: "2026-12-15"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 71
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "df1ab89c13ddaff1987f28259580c015"
+  contradicted: 3
+  attempts: 1
+  hash: "37b08cc0041bcbc961a61f9dcaa057b7"
 ---
 
 ## What's changing
@@ -161,13 +171,13 @@ The keypad controls already exist for recording and transcription. The [Audio Co
 
 The consent setting is Off by default: with it off, participants are not asked for consent. So the new behaviour reaches only meetings and calls of users whose policy an administrator has turned on.
 
-The item is **In development**, targeted for **January CY2027**, for General Availability in Worldwide, GCC, GCC High and DoD, with Android and iOS listed as platforms. Learn currently lists PSTN endpoints in 1:1 calls as auto-consented for recording and transcription, while the roadmap describes one-on-one phone callers being prompted; the calling-policy cmdlet reference also marks its consent parameter as not yet released.
+The item is **In development**, targeted for **January CY2027**, for General Availability in Worldwide, GCC, GCC High and DoD, with Android and iOS listed as platforms. Learn currently lists PSTN endpoints in 1:1 calls as auto-consented for recording and transcription, while the roadmap describes one-on-one phone callers being prompted; the calling-policy cmdlet reference also marks its consent parameter as not yet released. Microsoft's notice MC1593027 says rollout will begin in mid-January 2027 and is expected to complete by late January 2027 (Worldwide) and by mid-February 2027 (GCC, GCC High, DoD); it sets no act-by date.
 
 ## Why it matters
 
-Copilot in Teams can run without a saved transcript: in meetings the **Only during the meeting** option relies on speech-to-text audio processing that is not saved afterwards, and in calls the default Copilot setting given in the calling guide works with or without transcription. The roadmap plans one consent decision covering Copilot, recording and transcription for phone participants; validate that experience against your consent requirements.
+Copilot in Teams can run without a saved transcript: in meetings the **Only during the meeting** option relies on speech-to-text audio processing that is not saved afterwards, and in calls the default Copilot setting given in the calling guide works with or without transcription. Microsoft's [general Copilot requirements page](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#microsoft-365-app-and-service-requirements) instead says that transcription or recording must be enabled for Copilot to use call content; validate your calling scenario. The roadmap plans one consent decision covering Copilot, recording and transcription for phone participants; validate that experience against your consent requirements.
 
-If nobody acts, tenants with the consent setting at its default Off see no change. Tenants that already require consent should expect phone participants to be prompted more often, and muted until they press 1, in meetings where Copilot is used. Microsoft has not stated whether existing enabled policies pick up Copilot coverage without further action; plan the help-desk and organiser briefing on the assumption that they do.
+If nobody acts, tenants with the consent setting at its default Off see no change. Tenants that already require consent should expect phone participants to be prompted more often, and muted until they press 1, in meetings where Copilot is used. Microsoft's notice MC1593027 says no action is required and that the consent experience applies automatically when the relevant Explicit Consent policy is enabled; plan the help-desk and organiser briefing accordingly.
 
 ## Risk assessment
 
@@ -227,7 +237,7 @@ Indirect costs are admin time to review policy assignments and support time for 
 <tbody>
 <tr><td data-label="Control"><strong>Whether meetings of organisers with this policy require participants, including dial-in callers, to consent</strong><br><small>User</small><br><small class="controls__note">Off (Disabled) by default. The parameter also manages consent for Audio Conferencing. The meeting-policy reference also names Copilot; the PSTN extension is described by the roadmap.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting Policies › policy › Recording &amp; Transcription › Require participant agreement for recording and transcription <a href="https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -ExplicitRecordingConsent Enabled</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether 1:1 VoIP and PSTN calls require consent before recording</strong><br><small>User</small><br><small class="controls__note">Default Disabled. The cmdlet reference says the feature has not been released yet and the setting has no effect.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Edit › Require participant agreement for recording and transcription <a href="https://learn.microsoft.com/microsoftteams/teams-calling-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -ExplicitRecordingConsent Enabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Copilot in meetings and events, and whether it can run without a saved transcript</strong><br><small>User</small><br><small class="controls__note">Default On with saved transcript required (EnabledWithTranscript). Enabled lets organisers choose Only during the meeting.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -Copilot Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Copilot in meetings and events, and whether it can run without a saved transcript</strong><br><small>User</small><br><small class="controls__note">Default EnabledWithTranscript. The meeting guide documents Disabled as setting the organiser's default to Off with override allowed; the Set-CsTeamsMeetingPolicy reference lists only Enabled and EnabledWithTranscript as possible values.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -Copilot Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Copilot in 1:1 and PSTN calls, and whether it needs transcription</strong><br><small>User</small><br><small class="controls__note">Default On (Enabled): Copilot works with or without transcription in calls. The Teams settings and policies reference instead lists On with saved transcript required as the calling Copilot default; check your tenant.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -Copilot Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate setting for whether consent covers Copilot</strong><br><small>User</small><br><small class="controls__note">No separate Copilot-specific consent setting is documented; the existing meeting ExplicitRecordingConsent parameter names Copilot.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -241,7 +251,6 @@ The Copilot settings decide whether Copilot can run without a transcript. When o
 
 ## Open questions
 
-- Will meeting and calling policies that already require consent cover Copilot automatically, or does an admin need to change a setting? Watch Message center.
 - Does Copilot coverage apply to Copilot running **Only during the meeting** (no saved transcript) as well as with a transcript?
 - Will PSTN endpoints in 1:1 calls stop being auto-consented, and when will the calling-policy consent parameter be released? Watch the participant agreement page.
 - How is a consent decision triggered by Copilot recorded in the Purview audit log and the attendance report?
@@ -253,9 +262,11 @@ cost: Low. Microsoft publishes no separate licence or charge for the consent pro
 impact: Low. Only phone participants in meetings and calls of users whose meeting or calling policy requires consent notice the prompt; in a tenant that has not turned consent on, nobody does.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState / default: The Copilot consent extension arrives as admin-opt-in. | Found: No action is required. The consent experience applies automatically when the relevant Explicit Consent policy is enabled. | Fix: Set defaultState to "on" for the extension, and distinguish it from the existing policy default: "The extension applies automatically wherever the relevant Explicit Consent policy is already enabled. The existing consent setting remains Off by default; disabled policies produce no prompt." This is an automatic extension of an existing control, not a new opt-in.
+- [contradicted, blocker] Open questions: first bullet / absence: Whether consent covers Copilot without a saved transcript remains an open question. | Found: With this update, consent will also cover Copilot, including scenarios where Copilot is used without recording or transcription. | Fix: Remove the first Open questions bullet. Add to What's changing: "Microsoft's notice MC1593027 explicitly includes Copilot-only scenarios, where recording and transcription are not used."
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; Governance controls / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled sets the organiser's default meeting Copilot option to Off, with organiser override allowed. | Found: To set the organizer's default Copilot option to **Off** and allow them to change it, use the following script: ```PowerShell Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled | Fix: Keep the command. Append to controls[2].note: "The meeting guide documents Disabled as setting the organiser's default to Off with override allowed; the Set-CsTeamsMeetingPolicy reference lists only Enabled and EnabledWithTranscript as possible values." Both pages are already cited: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription and https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
-- [supported, minor] controls[3].note; Why it matters; Governance guidance: Before rollout; Governance controls / behaviour: The cited calling guide allows Copilot to work with or without transcription in calls. | Found: Call participants can use Copilot with or without transcription during calls. | Fix: After the first statement about calls without transcription, add: "Microsoft's general Copilot requirements page instead says that transcription or recording must be enabled for Copilot to use call content; validate your calling scenario." Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#microsoft-365-app-and-service-requirements, which states: "Transcription or recording must be enabled for Copilot to use call content." | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
+- [contradicted, minor] front matter: action / consistency: Review is the appropriate action classification for this change. | Found: action: "review" The consent experience applies automatically when the relevant Explicit Consent policy is enabled. | Fix: Set action to "prepare": the extension arrives automatically for organisations already requiring consent, and the briefing recommends communication and support preparation. The standard reserves review for changes that do nothing until someone chooses them.
 -->

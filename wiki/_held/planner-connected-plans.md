@@ -91,7 +91,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
   - date: "2026-12-15"
     note: "Status moved from In development to Launched; added Microsoft's feature description, the Plan 5 end of sale and the licence administrator role; dropped the Teams app notes."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
+verification:
+  status: "held"
+  date: "2026-12-15"
+  version: 3
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 48
+  confirmed: 46
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
+  hash: "b2188176fe1f74cd9fba7e45e813e30d"
 ---
 
 ## What's changing
@@ -184,4 +198,13 @@ Turning Planner off with IsPlannerAllowed removes far more than connected plans.
 risk: Low. Linking plans is something a person does between existing plans, with nothing that runs on its own; what a connection shows to people outside a linked plan is not yet documented.
 cost: Medium. The Planner service description lists connected plans as Yes only for Planner and Project Plan 3 (existing Plan 5 subscriptions include all Plan 3 capabilities); Microsoft 365 and Planner Plan 1 are view only.
 impact: Medium. Project managers and teams running several related plans notice it; colleagues on Microsoft 365 or Planner Plan 1 licences are listed as view only.
+-->
+
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState; Why it matters / default: The default is unknown because Microsoft has not stated whether licensed users can use connected plans without an administrative enablement step. | Found: Open a basic plan you can edit and choose a task that would benefit from more detailed planning. ... Select Connect to a plan, and then select New plan. | Fix: Set defaultState to user-opt-in. Replace the first sentence of Why it matters' second paragraph with: 'Licensed users choose to connect a task to another plan; Microsoft's instructions start from a basic plan the user can edit.' Cite https://support.microsoft.com/planner/connected-plans. Independent searches for a connected-plans admin switch and Set-PlannerConfiguration parameter found none; the documented user choice therefore meets the schema's user-opt-in definition. | Source: https://support.microsoft.com/planner/connected-plans
+- [unsupported, major] Risk assessment: Autonomy & actions; rationale: risk / behaviour: Nothing in connected plans runs on its own. | Found: Searched: 'Planner connected plans license price meter billing existing plans automatic changes admin setting Microsoft Graph API connections'. Read roadmap, feature details and connected-plans instructions; no blanket absence of autonomous activity is stated. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes linking and navigation between plans, not autonomous execution.' Replace 'with nothing that runs on its own' in the risk rationale with 'as described in the roadmap'. These narrower statements report the record without asserting an undocumented universal.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: second paragraph / absence: Microsoft Learn does not describe the steps for making a connection. | Found: Searched: '"connected plans" "create" "Planner"'; '"connected plans" Planner permissions create default admin switch'. Opened Learn feature details and Planner for admins; they lack steps. Followed feature details' connected-plans link: Microsoft Support does provide steps. | Fix: Narrow the misleading gap statement by replacing 'Microsoft Learn does not describe how a connection is made, who can make one, or what a person sees of a connected plan they are not a member of' with 'Microsoft documents connecting a task to a new or existing basic plan, starting from a basic plan the user can edit; what a non-member sees through a connection remains an open question.' Add https://support.microsoft.com/planner/connected-plans to sources.
 -->

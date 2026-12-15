@@ -2244,3 +2244,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-15 lint: 1934 briefings ok, 0 errors (0 quarantined), 56 warnings, 3058 notes; 2041 checked, 0 awaiting correction, 20 held
 - 2026-12-15 index: 1918 briefings, 16 archived, 108 concepts indexed
 - 2026-12-15 digest: 2026-w51 written (487 updated briefings)
+- 2026-12-15 message-center: 838 posts read (federated credential (GitHub Actions OIDC)), 570 in scope and published, 8 new, 0 changed, 243 outside the topics, 25 withheld by the tenant screen (13 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 6 guid); 759 in the ledger, 21 with an act-by date ahead (4s)
+- 2026-12-15 ingest: 2430 roadmap items fetched, 1880 in scope, 0 new, 0 changed, 18 queued for compile (copilot-studio 4, power-platform 3, governance 3, m365-copilot 3, modern-work 5; 0 review due; 3 refresh after a Message Center post), 262 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 55 briefed item(s) missing from the feed (1s)
+- 2026-12-15 source watch: 800 of 4506 Microsoft pages cited by 2026 live pages re-read in 179s (1582 read earlier today), 16 read for the first time, 7 changed (38 briefings queued for a re-check), 2124 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-15 compile: 10 briefings written, 2 concept pages written, 0 rejected by schema, 0 not reached, 12 attempted (copilot, claude-opus-5.5, 1,157 AI credits)
+- 2026-12-15 verify: 36 checked (12 verified, 20 verified with gaps, 4 held, 0 not reached, 1 live page(s) held on re-check (source-changed 1; blockers: absence 1)) on copilot gpt-6.1-sol; 16 page(s) held in total
+- 2026-12-15 spend: 3,040 AI credits this run (1,157 writing, 1,883 checking); 11,722 of 15,000 today over 3 runs; next run starts when this one finishes
+- 2026-12-15 lint: 1937 briefings ok, 0 errors (0 quarantined), 31 warnings, 2914 notes; 2046 checked, 0 awaiting correction, 16 held
+- 2026-12-15 index: 1921 briefings, 16 archived, 109 concepts indexed
+- 2026-12-15 digest: 2026-w51 written (494 updated briefings)

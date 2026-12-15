@@ -87,15 +87,17 @@ changes:
     note: "Corrected licensing to mixed and cost to variable: authors can let unlicensed visitors chat under pay-as-you-go (Copilot Studio message meter); added Microsoft's statement that no admin switch exists for the web part; removed an unsupported data-access check."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 56
+  confirmed: 55
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -197,9 +199,9 @@ cost: Variable. Authors can enable unlicensed visitors to chat through the organ
 impact: Low. Page authors who choose to add the web part, and Copilot-licensed users who open those pages, are the people who notice it; nothing changes for other users.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Meter; rationale: cost / cost: The cited Copilot meters page says agent usage is billed through the Copilot Studio message meter. | Found: Any agent or custom Copilot usage is billed through Copilot Studio message meter. | $0.01 per message | Fix: After the message-meter sentence, add: 'Microsoft's Power Platform meters page instead describes the Copilot Studio meter as counting Copilot Credits, at $0.01 per credit; the billing pages use different units.' Cite https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters. Its table states: 'The Copilot Studio pay-as-you-go meter counts the total number of Copilot Credits consumed by agents' and '$0.01 per credit'. | Source: https://learn.microsoft.com/copilot/plan/pay-as-you-go-meters
-- [contradicted, minor] rationale: impact / consistency: Only authors and Copilot-licensed page visitors notice the change; nothing changes for other users. | Found: Impact: 'Copilot-licensed users who open those pages ... nothing changes for other users.' Licensing: 'unlicensed visitors then use the organisation's pay-as-you-go setup.' | Fix: Replace the impact rationale with: 'Low. Page authors who choose to add the web part, and visitors who can access its configured agent, are the people who notice it. Visitors need a Microsoft 365 Copilot licence unless the author enables Show for unlicensed Copilot users; unlicensed visitors then use the organisation's pay-as-you-go setup.' This is supported by https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part.
+- [supported, minor] Cost and licensing: Meter; rationale: cost / cost: The cited Copilot meters page describes agent billing through the Copilot Studio message meter. | Found: Any agent or custom Copilot usage is billed through Copilot Studio message meter. | Fix: After the message-meter sentence, add: 'Microsoft's Power Platform meters page instead describes the Copilot Studio meter as counting Copilot Credits, at $0.01 per credit; the billing pages use different units.' Cite https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters. The updated https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing also says the common currency changed from messages to Copilot Credits on September 1, 2025. | Source: https://learn.microsoft.com/copilot/plan/pay-as-you-go-meters
+- [contradicted, minor] rationale: impact / consistency: The impact rationale restricts the affected audience to authors and Copilot-licensed visitors, saying nothing changes for other users. | Found: Impact: 'Copilot-licensed users who open those pages ... nothing changes for other users.' Licensing: 'unlicensed visitors then use the organisation's pay-as-you-go setup.' | Fix: Replace the impact rationale with: 'Low. Page authors who choose to add the web part, and visitors who can access its configured agent, are the people who notice it. Visitors need a Microsoft 365 Copilot licence unless the author enables Show for unlicensed Copilot users; unlicensed visitors then use the organisation's pay-as-you-go setup.' This is supported by https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part.
 -->

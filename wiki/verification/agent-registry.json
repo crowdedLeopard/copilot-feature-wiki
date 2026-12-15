@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Agent registry: which agents does your tenant have, and who can stop them?",
   "status": "verified-with-gaps",
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,153 +15,131 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 122,
-    "confirmed": 122,
+    "claims": 114,
+    "confirmed": 114,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The documented controls, licensing and connected-platform sync behaviour are supported. One qualification needs updating: the overview limits draft visibility to Copilot Studio, while OpenAI connection guidance also describes synchronized agents appearing as Draft.",
+  "summary": "The inventory, licensing, roles, controls and documented limits are supported by Microsoft's current documentation. Two minor qualifications remain: connected platforms should be labelled preview more clearly, and the draft-visibility statement should acknowledge conflicting OpenAI integration guidance.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Block is reached in Microsoft 365 admin center through Agents > All agents > agent > Block.",
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "The registry is a centralized inventory of agents available to the organization in the Microsoft 365 admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+      "quote": "The agent registry in Microsoft 365 admin center provides a centralized view of all agents available for your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks the selected package.",
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Administrators can see agent ownership in the registry.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
+      "quote": "For each agent, you can see who owns it, how much people use it, and whether it has any risks.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "User access is reached in Microsoft 365 admin center through Agents > Settings > User access.",
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "The registry displays agent risk information.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Open the Microsoft 365 admin center in your browser. ... Select Agents > Settings > User access to manage your organization's agents and plugins.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+      "quote": "The Agent Registry provides a consolidated view of agent risk across your tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the User access baseline using applyOnce.",
+      "where": "summary; What it is; Why it matters",
+      "type": "behaviour",
+      "claim": "Administrators can block an agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-      "quote": "Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Bulk agent management rules are reached through Agents > Settings > Agent management rules > Add rule.",
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Administrators can install agents for users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "In the Microsoft 365 admin center, go to Agents > Settings > Agent management rules, and then select Add rule.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Install and uninstall | Install an agent for users without requiring manual installation by end users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Connection creation opens through Agents > All agents > Manage connected platforms > + Add connection.",
+      "where": "summary; What it is; Why it matters",
+      "type": "behaviour",
+      "claim": "Administrators can delete agents.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections",
-      "quote": "In the navigation pane, select Agents > All agents, and then select Manage connected platforms. ... Select + Add connection. The Add a connection pane opens.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Delete, restore, and permanently delete | Delete an agent with a 30-day recovery window, restore a deleted agent, or permanently delete it before the recovery window ends.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "controls[4].ui",
-      "type": "admin-path",
-      "claim": "Ownership reassignment opens through Agents > All agents > agent > Assign new owner.",
+      "where": "summary; What it is; Why it matters",
+      "type": "behaviour",
+      "claim": "Administrators can reassign ownership of eligible agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... select an Agent Builder or Copilot Studio agent that you want to reassign. ... In the agent details pane, immediately under the agent name, select Assign new owner.",
+      "quote": "Assign a new owner | Assign a new owner to agents that are ownerless or active.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "controls[4].api",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/reassign reassigns package ownership.",
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Organization-wide blocking is at Microsoft 365 admin center > Agents > All agents > agent > Block.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-reassign",
-      "quote": "Reassign ownership of a Copilot package to a different user. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/reassign",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents.\nIn the All agents page, select an agent from the list of agents.\nIn the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "controls[5].ui; What it is; What to check",
-      "type": "admin-path",
-      "claim": "The inventory is reached through Microsoft 365 admin center > Agents > All agents > Registry.",
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks the selected package.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "Sign in to the Microsoft 365 admin center. ... In the left navigation pane, select Agents > All Agents > Registry.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "controls[5].api",
-      "type": "command",
-      "claim": "GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages reads the tenant package inventory.",
+      "where": "controls[0].note; Governance controls: Preview",
+      "type": "availability",
+      "claim": "The block API is a beta preview operation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
-      "quote": "Retrieves a list of the packages available in the tenant. ... GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "Block (preview) | POST /copilot/admin/catalog/packages/{id}/block | Block a package to prevent its usage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "controls[2].api; Open questions",
-      "type": "absence",
-      "claim": "An API for configuring the agent management rules is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'agent management rules Microsoft Graph API bulk lifecycle rule'; '\"agent management rules\" \"API\" \"create\"'. Opened agent-settings, Package Management API overview and utcm-agent-resources; no operation for configuring these rules was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[3].api; Open questions",
-      "type": "absence",
-      "claim": "An API for creating or synchronizing Agent 365 connected-platform connections is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Agent 365 connected platforms connection create sync API Graph'; 'site:learn.microsoft.com/graph \"connected platforms\" \"connection\" \"POST\"'. Opened connected-platforms and manage-platform-connections; results describe UI or unrelated search-index connections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[0].note; controls[5].note; Cost and licensing",
+      "where": "controls[0].note; controls[5].note; Cost and licensing: Package Management API",
       "type": "licensing",
-      "claim": "Package Management API access requires a Microsoft Agent 365 licence.",
+      "claim": "Access to the Package Management API, including blocking and listing packages, requires a Microsoft Agent 365 license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -169,21 +147,21 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[0].note",
+      "n": 12,
+      "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "The block API needs delegated CopilotPackages.ReadWrite.All.",
+      "claim": "The block API requires delegated CopilotPackages.ReadWrite.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All ... Application | Not available.",
+      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.\nApplication | Not available. | Not available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 13,
       "where": "controls[0].note; Risks and limits: per-agent block",
       "type": "applicability",
-      "claim": "Agent actions apply to the selected agent and must not be assumed to apply to its plugin package, skills, shared MCP servers or connections.",
+      "claim": "Agent lifecycle actions apply to the selected agent and should not be assumed to apply to its plugin package, skills, shared MCP servers or connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "These actions apply to the selected agent. If the agent is included in a plugin, don't assume the action also applies to the whole plugin package, its skills, shared MCP servers, or connections.",
@@ -191,7 +169,18 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 14,
+      "where": "controls[1].ui; Governance controls; What to check",
+      "type": "admin-path",
+      "claim": "Tenant agent and plugin user access is configured at Microsoft 365 admin center > Agents > Settings > User access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "Select Agents > Settings > User access to manage your organization's agents and plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "controls[1].note; What to check",
       "type": "default",
       "claim": "All users is the default User access option.",
@@ -202,8 +191,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "controls[1].note",
+      "n": 16,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "User access offers a No users option.",
       "status": "supported",
@@ -213,10 +202,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[1].note",
+      "n": 17,
+      "where": "controls[1].note; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "The User access UI can select specific users or groups.",
+      "claim": "User access can restrict agent and plugin use to specific users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "Specific users or groups - This option lets you select specific users or groups in your organization to have access to agents and plugins.",
@@ -224,13 +213,24 @@
       "fix": null
     },
     {
+      "n": 18,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the User access setting using an applyOnce baseline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors\nAn active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 19,
       "where": "controls[1].note; Governance controls: User access API",
       "type": "command",
-      "claim": "The configuration monitor request uses mode applyOnce to apply the baseline once.",
+      "claim": "The one-time setting operation uses mode applyOnce.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-      "quote": "mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
+      "quote": "Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode.",
       "severity": null,
       "fix": null
     },
@@ -238,10 +238,10 @@
       "n": 20,
       "where": "controls[1].note; Governance controls: User access API",
       "type": "command",
-      "claim": "The baseline resourceType is microsoft.agent.useraccess.",
+      "claim": "The baseline resource for agent User access has resourceType microsoft.agent.useraccess.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "\"displayName\": \"Agent user access\", \"resourceType\": \"microsoft.agent.useraccess\", \"resourceVersion\": 1",
+      "quote": "\"resourceType\": \"microsoft.agent.useraccess\"",
       "severity": null,
       "fix": null
     },
@@ -249,7 +249,7 @@
       "n": 21,
       "where": "controls[1].note; Governance controls: User access API",
       "type": "command",
-      "claim": "The User access baseline uses resourceVersion 1.",
+      "claim": "The User access baseline resource uses resourceVersion 1.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
       "quote": "All resources on this page use resourceVersion: 1 and are singletons.",
@@ -258,31 +258,42 @@
     },
     {
       "n": 22,
-      "where": "controls[1].note; Governance controls: User access API",
+      "where": "controls[1].note; Governance controls: User access API; Open questions",
       "type": "command",
-      "claim": "The baseline sets properties.valueObject.userAssignmentCategory to everyone or noOne.",
+      "claim": "properties.valueObject.userAssignmentCategory sets everyone or noOne in the preview Agent User access resource.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "\"properties\": { \"valueObject\": { \"userAssignmentCategory\": \"everyone\" } } ... userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
+      "quote": "\"properties\": {\n    \"valueObject\": {\n      \"userAssignmentCategory\": \"everyone\"\n    }\n  }\nuserAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "Apply template is a one-time bulk operation.",
+      "where": "controls[2].ui; Governance controls; What to check",
+      "type": "admin-path",
+      "claim": "Bulk agent lifecycle rules are reached through Microsoft 365 admin center > Agents > Settings > Agent management rules > Add rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "The Apply template action is a one-time bulk operation.",
+      "quote": "In the Microsoft 365 admin center, go to Agents > Settings > Agent management rules, and then select Add rule.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "controls[2].note",
+      "where": "controls[2].api; Open questions: agent management rules API",
+      "type": "absence",
+      "claim": "No API for the Microsoft 365 admin center agent management rules settings was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'agent management rules API Microsoft Graph bulk ownerless agents rule'; read agent-settings and Package Management API overview. Dataverse AgentRule describes event/schedule-based instruction activation, not these tenant lifecycle rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Apply template is not a scheduled rule.",
+      "claim": "Apply template is a one-time bulk operation rather than a scheduled rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "The Apply template action is a one-time bulk operation. It isn't a scheduled rule.",
@@ -290,21 +301,43 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[3].note",
-      "type": "role",
-      "claim": "An Agent 365 AI administrator creates the platform connection.",
+      "n": 26,
+      "where": "controls[3].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Platform connection setup starts at Microsoft 365 admin center > Agents > All agents > Manage connected platforms > + Add connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections",
-      "quote": "Prerequisites ... You're an Agent 365 AI administrator.",
+      "quote": "In the navigation pane, select Agents > All agents, and then select Manage connected platforms.\nSelect + Add connection. The Add a connection pane opens.",
+      "severity": "minor",
+      "fix": "Prepend 'Preview.' to controls[3].note and the corresponding rendered table note. The connection-management article labels the whole connected-platform feature preview, not just observability collection."
+    },
+    {
+      "n": 27,
+      "where": "controls[3].api; Open questions: connected platform API",
+      "type": "absence",
+      "claim": "No API for creating or synchronizing Agent 365 connected platform connections was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Agent 365 connected platform connections create synchronize Microsoft Graph API'; read manage-platform-connections, connected-platforms and Package Management API overview. Results document UI setup and sync, not a connection-management API.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[3].note",
+      "n": 28,
+      "where": "controls[3].note; Governance controls",
       "type": "role",
-      "claim": "The platform administrator prepares secretless authentication or a credential according to the platform and sign-in method.",
+      "claim": "The Agent 365 AI administrator creates the platform connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms",
+      "quote": "The Agent 365 AI administrator then creates the connection in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The source-platform administrator prepares secretless authentication or a credential according to the platform and sign-in method.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms",
       "quote": "A platform administrator prepares access in the source platform. They set up secretless authentication or create a credential, grant the required permissions, and turn on telemetry when needed.",
@@ -312,10 +345,43 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[4].note",
+      "n": 30,
+      "where": "controls[4].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Ownership reassignment is at Microsoft 365 admin center > Agents > All agents > agent > Assign new owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents.\nIn the All agents page, from the list of agents select an Agent Builder or Copilot Studio agent that you want to reassign.\nIn the agent details pane, immediately under the agent name, select Assign new owner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[4].api; Governance controls",
       "type": "command",
-      "claim": "The reassign request body sets userId.",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/reassign reassigns package ownership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-reassign",
+      "quote": "Reassign ownership of a Copilot package to a different user.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/reassign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[4].note; Governance controls: Preview",
+      "type": "availability",
+      "claim": "The ownership reassignment API is a beta preview operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "Reassign (preview) | POST /copilot/admin/catalog/packages/{id}/reassign | Reassign ownership of a package to a different user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[4].note; Governance controls",
+      "type": "command",
+      "claim": "The reassign request body identifies the new owner with userId.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-reassign",
       "quote": "userId | String | Required. The user ID of the new package owner.",
@@ -323,10 +389,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[4].note",
+      "n": 34,
+      "where": "controls[4].note; Governance controls",
       "type": "applicability",
-      "claim": "UI ownership reassignment is limited to shared Agent Builder and Copilot Studio agents.",
+      "claim": "UI ownership reassignment supports only shared Agent Builder and Copilot Studio agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "You can only reassign ownership of shared agents for Agent Builder and Copilot Studio agents. You can't reassign ownership of first-party agents, such as system agents or pre-built agents by Microsoft.",
@@ -334,95 +400,84 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[5].note",
-      "type": "role",
-      "claim": "CopilotPackages.Read.All is the least-privileged list-packages permission.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
-      "quote": "Delegated (work or school account) | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All ... Application | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "The agent registry is the Microsoft 365 admin center tenant agent inventory.",
+      "n": 35,
+      "where": "controls[5].ui; What it is; Governance controls; What to check",
+      "type": "admin-path",
+      "claim": "The inventory is at Microsoft 365 admin center > Agents > All agents > Registry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "The agent registry in Microsoft 365 admin center provides a centralized view of all agents available for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "The registry shows agent ownership.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
-      "quote": "For each agent, you can see who owns it, how much people use it, and whether it has any risks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "The registry shows agent risk signals.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
-      "quote": "The agent registry shows risk signals from Microsoft Defender, Microsoft Entra, and Microsoft Purview in one place.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "Agent lifecycle actions include installation and deletion as well as blocking and reassignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Install and uninstall | Install an agent for users without requiring manual installation by end users. ... Delete, restore, and permanently delete | Delete an agent with a 30-day recovery window",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "The agent registry is part of Microsoft Agent 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/agent-registry-convergence",
-      "quote": "A key capability within Microsoft Agent 365 is the agent registry",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Microsoft describes Agent 365 as an observability platform.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
-      "quote": "Microsoft Agent 365 is the observability platform for AI, bringing together agent management, governance, security, and business value measurement",
+      "quote": "In the left navigation pane, select Agents > All Agents > Registry.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Agent 365 provides a unified view including Microsoft, partner and internally built agents.",
+      "where": "controls[5].api; Governance controls",
+      "type": "command",
+      "claim": "GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages lists tenant packages.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
-      "quote": "It gives you one view of the agents in your organization, including agents from Microsoft and from other providers. ... It includes agents from Microsoft, from partners, and from your own teams.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
+      "quote": "Retrieves a list of the packages available in the tenant.\nGET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
+      "where": "controls[5].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The inventory-list operation is read-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
+      "quote": "Retrieves a list of the packages available in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[5].note; Governance controls",
+      "type": "role",
+      "claim": "CopilotPackages.Read.All is the least-privileged permission for listing packages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
+      "quote": "Delegated (work or school account) | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All\nApplication | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "The registry is part of Microsoft Agent 365, which Microsoft describes as an observability platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
+      "quote": "Microsoft Agent 365 is the observability platform for AI, bringing together agent management, governance, security, and business value measurement to help organizations scale AI with confidence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Agent 365 provides one view of organizational agents, including Microsoft and other providers' agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
+      "quote": "It gives you one view of the agents in your organization, including agents from Microsoft and from other providers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "The registry includes agents from Microsoft, partners and the organization's own teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
+      "quote": "The agent registry in the Microsoft 365 admin center lists the agents in your organization. It includes agents from Microsoft, from partners, and from your own teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "What it is: Agent types",
       "type": "behaviour",
       "claim": "Microsoft agents are built and maintained by Microsoft.",
@@ -433,10 +488,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 43,
       "where": "What it is: Agent types",
       "type": "behaviour",
-      "claim": "External partner-built agents are trusted non-Microsoft developers' agents published for broader or public availability.",
+      "claim": "External partner-built agents are built by trusted non-Microsoft developers and published for broader or public availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "External partner-built agents | Agents built by trusted non-Microsoft developers and published for broader or public availability.",
@@ -444,10 +499,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 44,
       "where": "What it is: Agent types",
       "type": "behaviour",
-      "claim": "Published by your org means organisation-approved and published custom agents, also called line-of-business agents.",
+      "claim": "Published by your org identifies organization-approved and published custom agents, also called line-of-business agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "Published by your org | Custom agents approved and published by your organization for broader use. These agents might be referred to as LOB (Line of Business) agents.",
@@ -455,10 +510,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 45,
       "where": "What it is: Agent types",
       "type": "behaviour",
-      "claim": "Shared by creator means agents created and shared by individual organisational users or developers, also called shared agents.",
+      "claim": "Shared by creator identifies agents created and shared by individual users or developers, also called shared agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "Shared by creator | Agents created and shared by individual users or developers at your organization. These agents are commonly referred to as Shared agents.",
@@ -466,10 +521,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What it is: How agents get in; Risks and limits",
+      "n": 46,
+      "where": "What it is: How agents get in; Risks and limits: duplicate rows",
       "type": "behaviour",
-      "claim": "One Copilot Studio agent can have separate Shared by creator and Published by your org records.",
+      "claim": "One Copilot Studio agent can have both Shared by creator and Published by your org registry entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "The same Copilot Studio agent (declarative or custom engine) can appear more than once in the registry with different publisher types, such as Shared by creator and Published by your org.",
@@ -477,10 +532,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "What it is: How agents get in",
+      "n": 47,
+      "where": "What it is: How agents get in; Risks and limits: duplicate rows",
       "type": "behaviour",
-      "claim": "Duplicate-looking records are intentional, not inventory errors.",
+      "claim": "Duplicate-looking entries are intentional separate lifecycle and publisher records rather than an inventory error.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "These duplicate-looking rows are expected and by design. They represent separate lifecycle and publisher records for the same underlying agent, not an inventory error.",
@@ -488,40 +543,40 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What it is: How agents get in; Risks and limits",
+      "n": 48,
+      "where": "What it is: How agents get in; Risks and limits: duplicate rows",
       "type": "behaviour",
-      "claim": "Acting on one duplicate-looking record does not remove the other record.",
+      "claim": "Acting on one duplicate-looking Copilot Studio entry does not remove the other entry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "Available admin actions differ by agent type and publisher state. ... some offer only Block. Removing one entry doesn't remove the other.",
+      "quote": "Available admin actions differ by agent type and publisher state. For example, some entries offer Delete, others offer Remove, and some offer only Block. Removing one entry doesn't remove the other.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 49,
       "where": "What it is: How agents get in",
       "type": "behaviour",
-      "claim": "Add agent allows an administrator to upload an agent packaged as a ZIP file.",
+      "claim": "Add agent accepts an agent packaged as a ZIP file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "Add agent | Provides a method to upload an agent manifest file (.zip). ... To upload an agent, the agent must be contained in a ZIP packet file.",
+      "quote": "Add agent | Provides a method to upload an agent manifest file (.zip).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 50,
       "where": "What it is: How agents get in",
       "type": "behaviour",
-      "claim": "A connected-platform connection discovers supported source-platform agents and adds them to the registry.",
+      "claim": "An external-platform connection lets Agent 365 discover supported agents and add them to the registry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms",
-      "quote": "After you create a connection, Agent 365 can discover supported agents on that platform and add them to the Microsoft 365 agent registry",
+      "quote": "After you create a connection, Agent 365 can discover supported agents on that platform and add them to the Microsoft 365 agent registry, the central inventory of agents in your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 51,
       "where": "What it is: How agents get in",
       "type": "availability",
       "claim": "Amazon Bedrock is a supported connected platform.",
@@ -532,7 +587,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 52,
       "where": "What it is: How agents get in",
       "type": "availability",
       "claim": "Google Vertex AI is a supported connected platform.",
@@ -543,10 +598,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "What it is",
+      "n": 53,
+      "where": "What it is: registry summary",
       "type": "behaviour",
-      "claim": "The registry summarizes the tenant's total agents.",
+      "claim": "The registry summarizes the total number of tenant agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "Total agents | The number of agents available in your organization's tenant.",
@@ -554,8 +609,8 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "What it is; What to check",
+      "n": 54,
+      "where": "What it is: registry summary; What to check",
       "type": "behaviour",
       "claim": "The registry summarizes agents without owners.",
       "status": "supported",
@@ -565,10 +620,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "What it is; What to check",
+      "n": 55,
+      "where": "What it is: registry summary; What to check",
       "type": "behaviour",
-      "claim": "The registry summarizes unmanaged agents.",
+      "claim": "The registry includes an unmanaged-agents summary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "Unmanaged agents | The number of agents created or managed outside of Agent365, without its risk protection and observability.",
@@ -576,21 +631,21 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "What it is",
+      "n": 56,
+      "where": "What it is: registry summary",
       "type": "behaviour",
-      "claim": "Unmanaged agents means agents created or managed outside Agent 365.",
+      "claim": "Unmanaged agents are created or managed outside Agent 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "Unmanaged agents | The number of agents created or managed outside of Agent365",
+      "quote": "Unmanaged agents | The number of agents created or managed outside of Agent365, without its risk protection and observability.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "What it is",
+      "n": 57,
+      "where": "What it is: registry summary",
       "type": "behaviour",
-      "claim": "Microsoft Entra's agent inventory focuses on agents with an Entra Agent ID rather than the complete Agent 365 inventory.",
+      "claim": "Microsoft Entra's agent inventory focuses on agents with a Microsoft Entra Agent ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-registry-convergence",
       "quote": "Identity administrators can see agents that have a Microsoft Entra Agent ID for viewing and managing them. The comprehensive agent inventory, including agents without a Microsoft Entra agent identity, is available in Agent 365.",
@@ -598,10 +653,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 58,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Deleting a shared agent's creator from the organisation can leave the agent ownerless.",
+      "claim": "Shared agents can become ownerless when their creator is deleted from the organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
       "quote": "Shared agents can become ownerless when you delete the user who created them from the organization.",
@@ -609,32 +664,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].governs; Why it matters",
-      "type": "applicability",
-      "claim": "Blocking applies to the selected agent across the organisation, subject to the host limits the page explains.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Block or unblock agents for the entire organization by using the same controls that work for any other app in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].governs; Why it matters",
-      "type": "applicability",
-      "claim": "User access governs which organisational users can access agents and plugins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Use User access to control how members of your organization access and install agents and plugins.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 59,
       "where": "Cost and licensing: Viewing the inventory",
       "type": "licensing",
-      "claim": "Viewing all agents in Microsoft 365 admin center does not require a specific licence.",
+      "claim": "Viewing all agents in the Microsoft 365 admin center requires no specific license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-registry-convergence",
       "quote": "Viewing all agents in the Microsoft 365 admin center doesn't require a specific license.",
@@ -642,10 +675,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Cost and licensing: Viewing the inventory; Governance controls: Roles",
+      "n": 60,
+      "where": "Cost and licensing: Viewing the inventory",
       "type": "role",
-      "claim": "Appropriate roles such as AI Reader or AI Administrator grant inventory viewing access.",
+      "claim": "Inventory access requires an appropriate administrator role such as AI Reader or AI Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-registry-convergence",
       "quote": "Administrators only need the appropriate role, such as AI Reader (recommended least-privilege role) or AI Administrator, to access the inventory view.",
@@ -653,21 +686,21 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 61,
       "where": "Cost and licensing: Risk signals",
       "type": "licensing",
-      "claim": "Viewing agent risk requires an E7 or Agent 365 licence in the tenant.",
+      "claim": "Viewing agent risk requires an E7 or Agent 365 license in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "Prerequisites for viewing agent risk ... Your tenant must have an E7 or Agent 365 (A365) license.",
+      "quote": "Your tenant must have an E7 or Agent 365 (A365) license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 62,
       "where": "Cost and licensing: Agent 365 itself",
       "type": "licensing",
-      "claim": "Agent 365 is licensed per user.",
+      "claim": "Microsoft Agent 365 is licensed per user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
       "quote": "Microsoft Agent 365 is licensed on a per-user basis.",
@@ -675,10 +708,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 63,
       "where": "Cost and licensing: Agent 365 itself",
       "type": "licensing",
-      "claim": "At least one user must have a qualifying licence to enable Agent 365.",
+      "claim": "At least one user must have a qualifying Agent 365 license to enable Agent 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
       "quote": "At least one user must be licensed with a qualifying Microsoft Agent 365 license to enable Agent 365.",
@@ -686,10 +719,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 64,
       "where": "Cost and licensing: Agent 365 itself",
       "type": "licensing",
-      "claim": "Microsoft 365 E7 includes Agent 365.",
+      "claim": "Microsoft 365 E7 includes Microsoft Agent 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview",
       "quote": "Microsoft Agent 365 is also included in Microsoft 365 (E7).",
@@ -697,10 +730,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 65,
       "where": "Cost and licensing: Agent 365 itself",
       "type": "cost",
-      "claim": "Microsoft's Agent 365 pages provide plans and pricing information.",
+      "claim": "Microsoft provides Agent 365 plans and pricing on its product pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
       "quote": "For plans and pricing information, see Microsoft Agent 365: Plans and pricing.",
@@ -708,10 +741,10 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Cost and licensing: Connected platforms; Risks and limits",
+      "n": 66,
+      "where": "Cost and licensing: Connected platforms; Risks and limits: observability",
       "type": "cost",
-      "claim": "Reading connected-platform observability data can incur source-provider data access or query charges.",
+      "claim": "Reading observability telemetry can incur source-provider data-access or query charges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms",
       "quote": "Reading telemetry can incur data access or query charges from the source platform's provider.",
@@ -719,10 +752,10 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Cost and licensing",
+      "n": 67,
+      "where": "Cost and licensing: Entra controls",
       "type": "licensing",
-      "claim": "Entra security and governance controls for agents, such as Conditional Access, require appropriate Entra Agent ID licensing.",
+      "claim": "Applying Entra agent security and governance controls such as Conditional Access requires appropriate Microsoft Entra Agent ID licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-registry-convergence",
       "quote": "Applying security and governance controls for agents, such as Conditional Access or identity governance policies, requires the appropriate licensing for Microsoft Entra Agent ID.",
@@ -730,10 +763,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 68,
       "where": "Risks and limits: per-agent block",
       "type": "behaviour",
-      "claim": "Blocking does not necessarily revoke connected-service permissions.",
+      "claim": "Blocking an agent does not necessarily revoke connected-service permissions or credentials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Agent approval or blocking doesn't necessarily grant or revoke connected-service permissions or credentials.",
@@ -741,21 +774,10 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Risks and limits: per-agent block",
-      "type": "behaviour",
-      "claim": "Blocking does not necessarily revoke connected-service credentials.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Agent approval or blocking doesn't necessarily grant or revoke connected-service permissions or credentials.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
+      "n": 69,
       "where": "Risks and limits: per-agent block",
       "type": "admin-path",
-      "claim": "Plugins, skills and MCP servers are managed under Agents > Tools.",
+      "claim": "Agents > Tools is the Microsoft 365 admin center surface for managing plugins, skills and MCP servers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "To manage plugins, skills, and MCP servers, use Agents > Tools.",
@@ -763,43 +785,32 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Risks and limits: host reach",
-      "type": "applicability",
-      "claim": "Blocking a SharePoint-created agent affects only its availability in Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Risks and limits: host reach",
-      "type": "behaviour",
-      "claim": "The agent-actions guidance says Foundry blocking affects only Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 70,
       "where": "Risks and limits: host reach",
-      "type": "behaviour",
-      "claim": "Foundry-specific guidance says Block disables the agent under normal enforcement.",
+      "type": "applicability",
+      "claim": "Blocking a SharePoint-created agent affects its availability only in Microsoft Copilot Chat.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/control-plane/govern-agent-infrastructure-entra-admin",
-      "quote": "Block | Block | Disable in this tenant | Disables the agent. | Reverse with Unblock.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
       "where": "Risks and limits: host reach",
+      "type": "applicability",
+      "claim": "The agent-actions article says blocking a Foundry-created agent affects only Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risks and limits: host reach",
       "type": "date",
-      "claim": "Foundry enforces administrative state for agents created on or after October 23, 2026 at 16:00 UTC.",
+      "claim": "Foundry's separate guidance says an Entra block prevents agents created on or after October 23, 2026 at 16:00 UTC from running.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/control-plane/govern-agent-infrastructure-entra-admin",
       "quote": "Foundry enforces admin state for agents created on or after October 23, 2026 at 16:00 UTC. An Entra block or deletion prevents these agents from running, even if the developer configuration is enabled.",
@@ -807,10 +818,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 73,
       "where": "Risks and limits: host reach",
       "type": "behaviour",
-      "claim": "Agents created before the Foundry enforcement cutoff bypass Entra-state enforcement through a legacy exception.",
+      "claim": "Foundry agents created before that cutoff bypass Entra-state enforcement through a legacy exception.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/control-plane/govern-agent-infrastructure-entra-admin",
       "quote": "Agents created before this cutoff bypass Entra-state enforcement through a legacy exception, regardless of their developer configuration or Entra state at the cutoff.",
@@ -818,21 +829,10 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Risks and limits: connected-platform sync",
-      "type": "behaviour",
-      "claim": "A connection's first sync starts automatically.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms",
-      "quote": "The first sync starts automatically when you create the connection.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 74,
-      "where": "Risks and limits: connected-platform sync",
+      "where": "Risks and limits: connected platform sync",
       "type": "behaviour",
-      "claim": "Later syncs can run on the chosen schedule.",
+      "claim": "Connected platforms support scheduled synchronization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections",
       "quote": "On a schedule | Agent 365 syncs automatically at the frequency and times that you choose.",
@@ -841,42 +841,53 @@
     },
     {
       "n": 75,
-      "where": "Risks and limits: connected-platform sync; What to check",
+      "where": "Risks and limits: connected platform sync",
       "type": "behaviour",
-      "claim": "An administrator can sync on demand from a connection's details.",
+      "claim": "The first connection sync starts automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections",
-      "quote": "With either option, you can sync on demand from the connection's details at any time. Sync on demand ... before reviews that depend on current registry data.",
+      "quote": "Agent 365 creates the connection and starts the first sync immediately.",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "Risks and limits: connected-platform sync",
+      "where": "Risks and limits: connected platform sync",
       "type": "behaviour",
-      "claim": "Source-platform deletion is not guaranteed to remove the agent from the registry.",
+      "claim": "The connection's configured schedule controls subsequent automatic synchronization.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms",
-      "quote": "Deletion reconciliation isn't guaranteed. An agent that you delete on the source platform might stay in the agent registry.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections",
+      "quote": "The first sync starts when you create the connection. After that, the connection's sync schedule controls when Agent 365 checks the source platform for new or changed agents.",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "Risks and limits: connected-platform sync",
+      "where": "Risks and limits: connected platform sync; What to check",
       "type": "behaviour",
-      "claim": "Stale registry entries may need manual removal.",
+      "claim": "Administrators can sync on demand from a connection's details, including before registry reviews.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms",
-      "quote": "An agent that you delete on the source platform might stay in the agent registry. Delete it in Agent 365 if you no longer need it.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections",
+      "quote": "With either option, you can sync on demand from the connection's details at any time. Sync on demand after you add, update, or remove agents in the source platform, and before reviews that depend on current registry data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 78,
+      "where": "Risks and limits: connected platform sync",
+      "type": "behaviour",
+      "claim": "Deleting an agent on its source platform does not guarantee its removal from the registry; stale entries can need manual deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms",
+      "quote": "Deletion reconciliation isn't guaranteed. An agent that you delete on the source platform might stay in the agent registry. Delete it in Agent 365 if you no longer need it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
       "where": "Risks and limits: observability collection",
       "type": "default",
-      "claim": "New connections have Collect agent observability data enabled by default where observability is supported.",
+      "claim": "New connections to platforms supporting observability have Collect agent observability data enabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections",
       "quote": "New connections collect observability data by default: when you create a connection to a platform that supports observability, Agent 365 turns on collection.",
@@ -884,24 +895,13 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 80,
       "where": "Risks and limits: observability collection",
       "type": "availability",
-      "claim": "Connected-platform connections and their observability collection are in preview.",
+      "claim": "The observability collection feature is in preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections",
-      "quote": "This is a preview feature. ... Turn observability data collection on or off (preview)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Risks and limits: deletion",
-      "type": "behaviour",
-      "claim": "A soft-deleted agent and associated properties and resources are retained for 30 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "A soft-deleted agent is unavailable to its maker and end users, but its properties and associated resources are retained for 30 days.",
+      "quote": "Turn observability data collection on or off (preview)",
       "severity": null,
       "fix": null
     },
@@ -909,10 +909,10 @@
       "n": 81,
       "where": "Risks and limits: deletion",
       "type": "behaviour",
-      "claim": "A soft-deleted agent can be restored during that 30-day window.",
+      "claim": "Deleting an agent retains its properties and associated resources for a 30-day recovery period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "You can restore an agent only while it's soft deleted and within its 30-day retention period.",
+      "quote": "A soft-deleted agent is unavailable to its maker and end users, but its properties and associated resources are retained for 30 days.",
       "severity": null,
       "fix": null
     },
@@ -920,10 +920,10 @@
       "n": 82,
       "where": "Risks and limits: deletion",
       "type": "behaviour",
-      "claim": "General agent-actions guidance says permanent deletion removes the agent and its associated resources.",
+      "claim": "A soft-deleted agent can be restored during that 30-day period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Permanently deleting an agent removes the agent and its associated resources and can't be undone.",
+      "quote": "You can restore an agent only while it's soft deleted and within its 30-day retention period.",
       "severity": null,
       "fix": null
     },
@@ -931,7 +931,7 @@
       "n": 83,
       "where": "Risks and limits: deletion",
       "type": "behaviour",
-      "claim": "Permanent agent deletion cannot be undone.",
+      "claim": "The agent-actions article says permanent deletion removes the agent and its associated resources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Permanently deleting an agent removes the agent and its associated resources and can't be undone.",
@@ -942,6 +942,17 @@
       "n": 84,
       "where": "Risks and limits: deletion",
       "type": "behaviour",
+      "claim": "Permanent agent deletion cannot be undone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Permanently deleting an agent removes the agent and its associated resources and can't be undone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Risks and limits: deletion",
+      "type": "behaviour",
       "claim": "Foundry governance deletion does not automatically delete Azure infrastructure resources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/control-plane/govern-agent-infrastructure-entra-admin",
@@ -950,10 +961,10 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 86,
       "where": "Risks and limits: ownership reassignment",
       "type": "behaviour",
-      "claim": "After reassignment the previous owner loses all access, including read rights.",
+      "claim": "The previous owner loses all access, including read rights, after ownership reassignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "The previous owner loses all access, including read rights.",
@@ -961,7 +972,7 @@
       "fix": null
     },
     {
-      "n": 86,
+      "n": 87,
       "where": "Risks and limits: inventory gaps",
       "type": "behaviour",
       "claim": "Draft-agent visibility is currently limited to Copilot Studio.",
@@ -969,24 +980,13 @@
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview",
       "quote": "Currently, you can only view draft agents from Copilot Studio.",
       "severity": "minor",
-      "fix": "Replace the inventory-gaps bullet with: 'The agent-management overview says draft visibility is limited to Copilot Studio and excludes Agent Builder, Foundry and SharePoint. OpenAI connection guidance also says a synchronized OpenAI agent without a session is Draft.' Add https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms-openai to sources; its 'What Agent 365 syncs' section states: 'An agent with at least one session is Published, and an agent without one is Draft.'"
-    },
-    {
-      "n": 87,
-      "where": "Risks and limits: inventory gaps",
-      "type": "availability",
-      "claim": "Agent Builder draft agents are not currently visible.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview",
-      "quote": "Support for draft agents from other platforms, such as Agent Builder, Foundry, and SharePoint, isn't currently available.",
-      "severity": null,
-      "fix": null
+      "fix": "Replace the inventory-gaps bullet with: 'The agent-management overview says draft visibility is limited to Copilot Studio and excludes Agent Builder, Foundry and SharePoint. OpenAI connection guidance also says a synchronized OpenAI agent without a session is Draft.' Add https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms-openai to sources; it states: 'An agent with at least one session is Published, and an agent without one is Draft.'"
     },
     {
       "n": 88,
       "where": "Risks and limits: inventory gaps",
       "type": "availability",
-      "claim": "Foundry draft agents are not currently visible.",
+      "claim": "Draft agents from Agent Builder are not currently visible according to the agent-management overview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview",
       "quote": "Support for draft agents from other platforms, such as Agent Builder, Foundry, and SharePoint, isn't currently available.",
@@ -997,7 +997,7 @@
       "n": 89,
       "where": "Risks and limits: inventory gaps",
       "type": "availability",
-      "claim": "SharePoint draft agents are not currently visible.",
+      "claim": "Draft agents from Foundry are not currently visible according to the agent-management overview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview",
       "quote": "Support for draft agents from other platforms, such as Agent Builder, Foundry, and SharePoint, isn't currently available.",
@@ -1006,12 +1006,12 @@
     },
     {
       "n": 90,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "Microsoft Entra administrator roles control access to agent management.",
+      "where": "Risks and limits: inventory gaps",
+      "type": "availability",
+      "claim": "Draft agents from SharePoint are not currently visible according to the agent-management overview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Access to agent management in Microsoft 365 admin center is controlled by Microsoft Entra admin roles.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview",
+      "quote": "Support for draft agents from other platforms, such as Agent Builder, Foundry, and SharePoint, isn't currently available.",
       "severity": null,
       "fix": null
     },
@@ -1019,10 +1019,10 @@
       "n": 91,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "AI Administrators can install agents.",
+      "claim": "Microsoft Entra administrator roles control access to agent management in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... AI Administrator | ✔ | ✔ | ✔",
+      "quote": "Access to agent management in Microsoft 365 admin center is controlled by Microsoft Entra admin roles.",
       "severity": null,
       "fix": null
     },
@@ -1030,10 +1030,10 @@
       "n": 92,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Global Administrators can install agents.",
+      "claim": "AI Administrators can install, modify, approve and manage agent configurations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... Global Administrator | ✔ | ✔ | ✔",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations\nAI Administrator | ✔ | ✔ | ✔",
       "severity": null,
       "fix": null
     },
@@ -1041,10 +1041,10 @@
       "n": 93,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Global Readers can view registry information.",
+      "claim": "Global Administrators can install, modify, approve and manage agent configurations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... Global Reader | ✔ | ✔ | ✖*",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations\nGlobal Administrator | ✔ | ✔ | ✔",
       "severity": null,
       "fix": null
     },
@@ -1052,10 +1052,10 @@
       "n": 94,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Global Readers are not authorised to manage agent configurations.",
+      "claim": "Global Readers can view registry information but cannot manage agent configurations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Global Reader | ✔ | ✔ | ✖* ... *Read Only – Tools and settings",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations\nGlobal Reader | ✔ | ✔ | ✖*\n* Read Only – Tools and settings",
       "severity": null,
       "fix": null
     },
@@ -1063,10 +1063,10 @@
       "n": 95,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "AI Readers are not authorised to manage agent configurations.",
+      "claim": "AI Readers can view registry information but cannot manage agent configurations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "AI Reader | ✔ | ✔ | ✖* ... *Read Only – Tools and settings",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations\nAI Reader | ✔ | ✔ | ✖*\n* Read Only – Tools and settings",
       "severity": null,
       "fix": null
     },
@@ -1074,7 +1074,7 @@
       "n": 96,
       "where": "Governance controls: Limits of those roles",
       "type": "role",
-      "claim": "The AI Administrator role does not authorise Conditional Access policy configuration.",
+      "claim": "The AI Administrator role does not authorize configuring Conditional Access policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "AI Administrators aren't authorized to configure Conditional Access policies or Microsoft Entra access package policies.",
@@ -1085,7 +1085,7 @@
       "n": 97,
       "where": "Governance controls: Limits of those roles",
       "type": "role",
-      "claim": "The AI Administrator role does not authorise Entra access package policy configuration.",
+      "claim": "The AI Administrator role does not authorize configuring Microsoft Entra access package policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "AI Administrators aren't authorized to configure Conditional Access policies or Microsoft Entra access package policies.",
@@ -1096,7 +1096,7 @@
       "n": 98,
       "where": "Governance controls: Limits of those roles",
       "type": "role",
-      "claim": "Managing or changing agent identities needs Agent ID Administrator.",
+      "claim": "The Agent ID Administrator role is needed to manage or change agent identities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-registry-convergence",
       "quote": "The Agent ID Administrator role is needed to manage or change agent identities.",
@@ -1105,31 +1105,20 @@
     },
     {
       "n": 99,
-      "where": "Governance controls: User access API",
-      "type": "availability",
-      "claim": "TCM support for Agent resources and applyOnce is in preview.",
+      "where": "Governance controls: User access API; Open questions",
+      "type": "absence",
+      "claim": "An API for choosing specific users or groups in the tenant User access setting was not found; the documented TCM resource supports everyone and noOne.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "This article lists the Agent resource types supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta. These resources also support remediation and applyOnce.",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph microsoft.agent.useraccess specific users groups userAssignmentCategory'; read utcm-agent-resources and agent-settings. The API resource documents only everyone and noOne; the UI separately supports specific users or groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 100,
-      "where": "Governance controls: User access API; Open questions",
-      "type": "absence",
-      "claim": "TCM User access automation documents everyone and noOne, not selection of specific users or groups.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'site:learn.microsoft.com/graph \"microsoft.agent.useraccess\" \"specific\"'. Opened utcm-agent-resources and utcm-remediation-applyonce-resources: userAssignmentCategory allows everyone and noOne; no specific-user/group assignment schema was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 101,
       "where": "Governance controls: User access API",
       "type": "role",
-      "claim": "Creating an applyOnce monitor requires delegated ConfigurationMonitoring.ReadWrite.All for the calling application.",
+      "claim": "The app creating an applyOnce monitor needs delegated ConfigurationMonitoring.ReadWrite.All.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
       "quote": "Creating an applyOnce monitor supports delegated permissions only. In addition to the calling app's delegated ConfigurationMonitoring.ReadWrite.All permission, the TCM service principal needs delegated permissions for the target workloads",
@@ -1137,10 +1126,10 @@
       "fix": null
     },
     {
-      "n": 102,
+      "n": 101,
       "where": "Governance controls: User access API",
       "type": "role",
-      "claim": "Applying the User access resource needs delegated CopilotPolicySettings.ReadWrite on the TCM service principal.",
+      "claim": "Applying an Agent resource needs delegated CopilotPolicySettings.ReadWrite on the TCM service principal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
       "quote": "For remediation and applyOnce, grant it the CopilotPolicySettings.ReadWrite delegated permission.",
@@ -1148,10 +1137,10 @@
       "fix": null
     },
     {
-      "n": 103,
+      "n": 102,
       "where": "Governance controls: User access API",
       "type": "role",
-      "claim": "The signed-in user needs AI Administrator for Agent resource remediation or applyOnce.",
+      "claim": "AI Administrator is the least-privileged signed-in user role for applying Agent resources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
       "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
@@ -1159,10 +1148,10 @@
       "fix": null
     },
     {
-      "n": 104,
+      "n": 103,
       "where": "Governance controls: User access API",
       "type": "availability",
-      "claim": "The TCM remediation and applyOnce guidance limits availability to the global service.",
+      "claim": "The TCM remediation and applyOnce preview is available only in the global service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
       "quote": "These capabilities are available in preview through Microsoft Graph beta. TCM is available only in the global service, not in national clouds.",
@@ -1170,10 +1159,10 @@
       "fix": null
     },
     {
-      "n": 105,
+      "n": 104,
       "where": "Governance controls: Other settings",
-      "type": "applicability",
-      "claim": "Agent and plugin access controls which types users can view and install.",
+      "type": "behaviour",
+      "claim": "Agent and plugin access controls which types of agents and plugins users can view and install.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "The Agent and plugin access setting controls which types of agents and plugins users can view and install from the agent catalog.",
@@ -1181,7 +1170,7 @@
       "fix": null
     },
     {
-      "n": 106,
+      "n": 105,
       "where": "Governance controls: Other settings",
       "type": "behaviour",
       "claim": "Microsoft-built agents remain visible when their Agent and plugin access option is disabled.",
@@ -1192,10 +1181,10 @@
       "fix": null
     },
     {
-      "n": 107,
+      "n": 106,
       "where": "Governance controls: Other settings",
       "type": "behaviour",
-      "claim": "Users cannot install the Microsoft-built agents when that option is disabled.",
+      "claim": "Users cannot install Microsoft-built agents while that access option is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "Users see agents and plugins built by Microsoft even if you disable the setting, but they can't install those agents and plugins.",
@@ -1203,18 +1192,18 @@
       "fix": null
     },
     {
-      "n": 108,
-      "where": "controls[0].note; controls[4].note; Governance controls: Preview; Open questions",
+      "n": 107,
+      "where": "Governance controls: Preview",
       "type": "availability",
-      "claim": "The block operation is in preview.",
+      "claim": "Microsoft says use of the beta package APIs in production applications is not supported.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "Block (preview) | POST /copilot/admin/catalog/packages/{id}/block | Block a package to prevent its usage.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 109,
+      "n": 108,
       "where": "Governance controls: Audit",
       "type": "behaviour",
       "claim": "The Microsoft 365 audit log records BlockedAgent events.",
@@ -1225,7 +1214,7 @@
       "fix": null
     },
     {
-      "n": 110,
+      "n": 109,
       "where": "Governance controls: Audit",
       "type": "behaviour",
       "claim": "The Microsoft 365 audit log records UnblockedAgent events.",
@@ -1236,7 +1225,7 @@
       "fix": null
     },
     {
-      "n": 111,
+      "n": 110,
       "where": "Governance controls: Audit",
       "type": "behaviour",
       "claim": "The Microsoft 365 audit log records DeletedAgent events.",
@@ -1247,10 +1236,10 @@
       "fix": null
     },
     {
-      "n": 112,
+      "n": 111,
       "where": "Governance controls: Audit",
       "type": "behaviour",
-      "claim": "The Microsoft 365 audit log records UpdatedTenantSettings events for agent tenant-setting changes.",
+      "claim": "The Microsoft 365 audit log records UpdatedTenantSettings events for tenant-level agent settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-activities",
       "quote": "Updated Tenant-level Agent Settings | UpdatedTenantSettings | An admin updated tenant level settings that apply to agents.",
@@ -1258,10 +1247,10 @@
       "fix": null
     },
     {
-      "n": 113,
-      "where": "controls[2].governs; What to check",
+      "n": 112,
+      "where": "controls[2].governs; What to check: agent management rules",
       "type": "behaviour",
-      "claim": "Agent management rules support blocking ownerless agents without usage in bulk.",
+      "claim": "Agent management rules support blocking ownerless agents without usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "Admins can create a custom rule to block multiple ownerless agents that have no usage.",
@@ -1269,21 +1258,10 @@
       "fix": null
     },
     {
-      "n": 114,
+      "n": 113,
       "where": "What to check: agent management rules",
       "type": "behaviour",
-      "claim": "Agent management rules support bulk ownership reassignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Transfer ownership by using a bulk reassignment action to the manager of the previous owner based on Microsoft Entra ID hierarchy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 115,
-      "where": "What to check: agent management rules",
-      "type": "behaviour",
-      "claim": "Agent management rules support bulk rejection of publish requests.",
+      "claim": "Agent management rules support rejecting agent publish requests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
       "quote": "Admins can create a custom rule to reject multiple agent publish requests that are older than a specified number of days.",
@@ -1291,92 +1269,26 @@
       "fix": null
     },
     {
-      "n": 116,
-      "where": "Governance controls: Preview",
-      "type": "availability",
-      "claim": "Microsoft says beta APIs are not supported in production applications.",
+      "n": 114,
+      "where": "What to check: agent management rules",
+      "type": "behaviour",
+      "claim": "Agent management rules support ownership reassignment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 117,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "AI Administrators can modify agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... AI Administrator | ✔ | ✔ | ✔",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 118,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "AI Administrators can approve agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... AI Administrator | ✔ | ✔ | ✔",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 119,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "Global Administrators can modify agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... Global Administrator | ✔ | ✔ | ✔",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 120,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "Global Administrators can approve agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... Global Administrator | ✔ | ✔ | ✔",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 121,
-      "where": "controls[4].note; Governance controls: Preview; Open questions",
-      "type": "availability",
-      "claim": "The reassign operation is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "Reassign (preview) | POST /copilot/admin/catalog/packages/{id}/reassign | Reassign ownership of a package to a different user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 122,
-      "where": "Open questions: beta operations",
-      "type": "availability",
-      "claim": "The unblock operation is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "Unblock (preview) | POST /copilot/admin/catalog/packages/{id}/unblock | Unblock a package to allow its usage.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "Transfer ownership by using a bulk reassignment action to the manager of the previous owner based on Microsoft Entra ID hierarchy",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T06:09:43.035Z",
+    "at": "2026-12-15T05:49:32.644Z",
     "summary": {
       "links": 19,
-      "unreachable": 0,
+      "unreachable": 15,
       "uiPaths": 6,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1392,43 +1304,43 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/agent-id/agent-registry-convergence",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
@@ -1437,13 +1349,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-reassign",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities",
@@ -1452,28 +1364,28 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-agent-resources",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/azure/foundry/control-plane/govern-agent-infrastructure-entra-admin",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1504,50 +1416,64 @@
         "side": "ui",
         "governs": "Which users or groups can access agents and plugins",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "Settings",
           "User access"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "Settings",
+          "User access"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users or groups can access agents and plugins",
         "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/admin/configurationManagement",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Bulk lifecycle rules, such as blocking ownerless agents without usage",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "Settings",
           "Agent management rules",
           "Add rule"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "Settings",
+          "Agent management rules",
+          "Add rule"
+        ]
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Connections that sync agents from external platforms into the registry",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "All agents",
           "Manage connected platforms",
           "+ Add connection"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "All agents",
+          "Manage connected platforms",
+          "+ Add connection"
+        ]
       },
       {
         "index": 4,
@@ -1567,9 +1493,9 @@
         "side": "api",
         "governs": "Reassigning ownership of an agent",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-reassign",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/copilot/admin",
-        "found": true
+        "found": false
       },
       {
         "index": 5,
@@ -1589,9 +1515,9 @@
         "side": "api",
         "governs": "Reading the agent inventory",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/copilot/admin",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1619,6 +1545,12 @@
       "date": "2026-12-13",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
+      "status": "verified-with-gaps",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

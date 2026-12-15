@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "verified-with-gaps"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -190,4 +192,10 @@ Microsoft Learn documents no tenant setting that turns embedded knowledge on or 
 risk: Medium. Microsoft states that Information Barriers are not supported on embedded files, so anyone who can reach the agent can see answers grounded in them; blocking the agent is the documented control.
 cost: Variable. Embedded file content needs a Microsoft 365 Copilot licence or usage-based billing, which is consumed as Copilot Credits; no rate specific to this capability is published.
 impact: Medium. Developers and makers who build declarative agents use it, and users who can access those agents see the results.
+-->
+
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls; Governance guidance / admin-path: An administrator can block an agent through Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select Agents > All agents. 3. In the All agents page, select an agent from the list of agents. 4. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock. | Fix: Include the inventory tab named at https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview and https://learn.microsoft.com/microsoft-agent-365/admin/agent-details: change the UI path in front matter and the rendered table to 'Agents > All agents > Registry > agent > Block'. The agent-details page says Registry is selected by default, so this is not a broken route. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
 -->

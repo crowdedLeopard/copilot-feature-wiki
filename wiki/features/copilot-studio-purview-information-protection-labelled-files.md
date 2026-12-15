@@ -175,10 +175,12 @@ changes:
     note: "Corrected after verification: the Cost and licensing section and the DLP checklist step now state the tenant E5 licence the Copilot DLP location page requires for the Sensitivity labels condition."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 9
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-15"
   version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -288,9 +290,9 @@ cost: Variable. Existing agent usage is measured in Copilot Credits; qualifying 
 impact: Medium. Makers of agents on the Microsoft 365 channel, their users and the compliance team that owns the label taxonomy would notice; users without agents on that channel would not.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview DLP path reaches the correct custom-policy Copilot location, but stops before configuring the sensitivity-label rule. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Clarify the continuation in controls[2].note and the rendered row: 'This route stops at the policy location. Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' These condition and action names are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: The encryption path correctly combines the label-edit route and encryption wizard, but ends at Access control before its configuration choices. | Found: Then, on the Choose protection settings for the types of items you selected page, make sure you select Control access. On the Access control page, select one of the following options: | Fix: Append ' > Configure access control settings > Assign permissions now' to controls[3].ui.path and the corresponding rendered path. The note already gives these choices, and https://learn.microsoft.com/purview/encryption-sensitivity-labels documents them. The preceding Solutions, Edit label and scope steps are supported by the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview custom DLP policy path reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. 3. Select the Custom template, then Custom policy. 4. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Add to controls[2].note and the rendered row: 'This route stops at the policy location. Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' These labels are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[3].ui; controls[3].note; Governance controls table / admin-path: The combined label-edit and encryption wizard path reaches Access control, where Configure access control settings and Assign permissions now configure encryption permissions. | Found: When you select Configure access control settings on the Access control page to create or edit a sensitivity label, choose one of the following options: - Assign permissions now | Fix: Append ' > Configure access control settings > Assign permissions now' to controls[3].ui.path and the rendered path. The note already names these choices. The existing preceding Solutions > Information Protection > Sensitivity labels > label > Edit label and scope steps are supported by the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

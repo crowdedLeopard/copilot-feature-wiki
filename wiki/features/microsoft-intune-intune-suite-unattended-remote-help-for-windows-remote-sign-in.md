@@ -144,7 +144,7 @@ controls:
     note: "Records persist for 30 days on Microsoft servers. Only metadata is stored."
 confidence: "high"
 created: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-15"
 roadmapModified: "2026-06-24T23:15:55"
 changes:
   - date: "2026-12-01"
@@ -161,19 +161,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 98 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-15"
+    note: "Corrected device eligibility: Windows Education and Windows Pro Education editions are not supported for unattended control (Risk assessment and Scope)."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 97
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "7dcca0057c28be8f7eab2e8f9ce3ecb1"
+  contradicted: 0
+  attempts: 0
+  hash: "cf6fbc428205d925478439bc764c9091"
 ---
 
 ## What's changing
@@ -207,7 +211,7 @@ If nobody acts, nothing changes: Remote Help is disabled for a tenant by default
 - The session starts without a response after 30 seconds, and immediately when nobody is signed in. The signed-in user sees the lock screen and cannot watch what the helper does; they can sign back in and choose to continue or disconnect the session.
 
 **Change & support**
-- Unattended support works only on physical, Intune-managed, corporate-owned x64 Windows devices that are Microsoft Entra joined or hybrid joined, powered on and online. Windows 365, Azure Virtual Desktop, unenrolled and personal (BYOD) devices are not supported, and it is not available for tenants in the Switzerland North datacenter region.
+- Unattended support works only on physical, Intune-managed, corporate-owned x64 Windows devices that are Microsoft Entra joined or hybrid joined, powered on and online. Windows Education and Windows Pro Education editions are not supported for unattended control. Windows 365, Azure Virtual Desktop, unenrolled and personal (BYOD) devices are not supported, and it is not available for tenants in the Switzerland North datacenter region.
 - The Azure Virtual Desktop agent updates itself, and Learn states the update process cannot be controlled or managed.
 
 ## Cost and licensing
@@ -225,7 +229,7 @@ If nobody acts, nothing changes: Remote Help is disabled for a tenant by default
 ## Scope
 
 - **Helpers:** users in the admin group of a role assignment that includes **Remote Help app - Windows unattended control remote sign-in**, together with **Remote Tasks - Offer remote assistance** and **Remote Assistance Connector - Read**. The built-in Help Desk Operator role does not include the Windows unattended permission.
-- **Devices:** physical, corporate-owned, Intune-managed x64 Windows devices, Microsoft Entra joined or hybrid joined, with the Intune Management Extension, the Azure Virtual Desktop agent and bootloader, and Remote Desktop enabled. Helpers, sharers and devices must be in the same tenant.
+- **Devices:** physical, corporate-owned, Intune-managed x64 Windows devices, Microsoft Entra joined or hybrid joined, with the Intune Management Extension, the Azure Virtual Desktop agent and bootloader, and Remote Desktop enabled. Windows Education and Windows Pro Education editions are not supported for unattended control. Helpers, sharers and devices must be in the same tenant.
 - **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant). Learn states Remote Help is not supported in DoD tenants, and Windows unattended remote sign-in is not available for tenants in the Switzerland North datacenter region.
 - **Roles to configure:** creating and assigning the custom role needs the Intune Role Administrator built-in role or a custom role with Roles Assign, Create, Delete, Read and Update, plus Organization Read. Microsoft's [custom-role creation page](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role) instead names Intune Service Administrator as the required Microsoft Entra role.
 
@@ -277,12 +281,4 @@ Conditional Access for helpers is set in Microsoft Entra after creating the Remo
 risk: Medium. Nothing happens until an admin grants the Windows unattended control remote sign-in permission, but once granted a helper's session starts automatically if the device's user does not respond within 30 seconds.
 cost: Medium. Helpers and sharers need a Remote Help licence: included in Microsoft 365 E3, E5 and E7 from July 2026, also available as a standalone add-on or in the Intune Suite.
 impact: Low. Only helpers given the custom role and the users of the Windows devices scoped to it notice; users see a notification and a locked screen during a session.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Scope: Devices / availability: The device eligibility guidance presents physical, corporate-owned, managed x64 Windows devices meeting join and deployment prerequisites as eligible without excluding Windows Education editions. | Found: Windows Education and Windows Pro Education editions aren't supported for unattended control. | Fix: Add to both the Change & support device-support bullet and Scope's Devices bullet: 'Windows Education and Windows Pro Education editions are not supported for unattended control.' Source: https://learn.microsoft.com/intune/remote-help/plan#supported-platforms. | Source: https://learn.microsoft.com/intune/remote-help/plan
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Why it matters / behaviour: Remote Help permits an authorized helper to sign in to a corporate Windows device without an end user present or accepting the connection. | Found: Allows an authorized helper to sign in to a corporate Windows device with their own credentials and troubleshoot without requiring an end user to be present or signed in. | Fix: Add: 'The Intune for Education comparison table still marks unattended access and file transfer as unsupported (https://learn.microsoft.com/intune-education/remote-assist-mobile-devices); the Windows unattended procedure explicitly documents both (https://learn.microsoft.com/intune/remote-help/start-session#provide-help).' | Source: https://learn.microsoft.com/intune/remote-help/
 -->

@@ -183,26 +183,30 @@ changes:
     note: "Correction after verification: permission-set names and settings (Manager, User-level export and insights, Identifiability) and the row 1 path corrected; AutoCxoIdentification and the Viva Insights web app master switch now stated."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 121 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 12
+  - date: "2026-12-15"
+    note: "Correction after verification: manager access now also requires a Viva Insights service plan, and the After rollout item on reviewing access-policy assignments, which had no matching control row, was removed."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 115 statements confirmed"
+version: 13
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 12
+  version: 13
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 121
-  confirmed: 119
+  claims: 115
+  confirmed: 115
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "a3ea624e6271dac89630a1ef0bc18c07"
+  contradicted: 0
+  attempts: 0
+  hash: "1759283ab117362bde0dee3f2a38c504"
 ---
 
 ## What's changing
 
 Agent 365 Business Analytics is an app that brings AI spend, usage and value into one place, so leaders can see where AI investment goes, what value it delivers and where to invest next. The roadmap item describes exploring cost across services, models, agents and users, the business use cases AI supports, and forecasts of future spend.
 
-Microsoft Learn documents it as a Frontier preview (Microsoft's early-access programme for AI features) and says its availability and capabilities might change over time. It is a dedicated app for business decision makers and general managers (GMs), with Overview, Use cases, Cost & forecast, Users & groups and a page for each AI service, covering licensed Microsoft 365 Copilot alongside usage-based services such as Copilot Cowork, agents and GitHub Copilot. In the preview documentation, leaders in the top three layers of the organisation, managers whose teams meet the minimum team size of 10 people, and global admins have access by default, and access or admin settings already configured in Copilot Analytics or Viva Insights apply to the app by default.
+Microsoft Learn documents it as a Frontier preview (Microsoft's early-access programme for AI features) and says its availability and capabilities might change over time. It is a dedicated app for business decision makers and general managers (GMs), with Overview, Use cases, Cost & forecast, Users & groups and a page for each AI service, covering licensed Microsoft 365 Copilot alongside usage-based services such as Copilot Cowork, agents and GitHub Copilot. In the preview documentation, leaders in the top three layers of the organisation, managers whose teams meet the minimum team size of 10 people and who have a Viva Insights service plan, and global admins have access by default, and access or admin settings already configured in Copilot Analytics or Viva Insights apply to the app by default.
 
 The Cost & forecast page covers usage-based billing; Microsoft Copilot user subscription licence costs are not included. It offers forecasts, what-if scenarios for a spend cap or model mix, and a reporting budget target. Creating the target does not configure a spending policy or enforce a spending limit, and a scenario changes only the forecast comparison. AI value is an estimate, documented for Cowork, and Microsoft says it does not represent realised cost savings.
 
@@ -217,7 +221,7 @@ The app reports spend; it does not enforce it. Copilot Credits limits are set in
 ## Risk assessment
 
 **Data exposure**
-- Default access goes to leaders in the top three layers (tenant-level access), managers whose teams meet the minimum team size of 10 people (insights for their own organisation) and global admins. Consumption insights are on by default for GMs; for business leaders, an admin must turn them on. The updated access guide says an administrator must turn on Cost insights for managers using the Manager access policy ([Set up roles and access](https://learn.microsoft.com/a365-business-analytics/manage/access#turn-on-cost-insights-for-managers-teams)).
+- Default access goes to leaders in the top three layers (tenant-level access), managers whose teams meet the minimum team size of 10 people and who have a Viva Insights service plan (insights for their own organisation) and global admins. Consumption insights are on by default for GMs; for business leaders, an admin must turn them on. The updated access guide says an administrator must turn on Cost insights for managers using the Manager access policy ([Set up roles and access](https://learn.microsoft.com/a365-business-analytics/manage/access#turn-on-cost-insights-for-managers-teams)).
 - The system-defined Chief Officer access, Manager access and Analyst access policies each pair their own permission set (Chief Officer, Manager or Analyst) with the Global partition, which includes the full eligible employee population. The **Identifiability** setting in a permission set decides whether users see identifiable employee information, such as names, where privacy settings allow it, or de-identified data, and **User-level export and insights** whether they can export user-level data and see user-level insights (row 1).
 - The Users tab on Cost & forecast lists people who have an assigned usage limit, with their cost and limit, when the viewer's role permits.
 
@@ -245,7 +249,7 @@ The app reports spend; it does not enforce it. Copilot Credits limits are set in
 
 The roadmap lists Worldwide (Standard Multi-Tenant) and GCC, the web platform, and both Preview and General Availability phases. The Microsoft Agent 365 service description gives GCC availability as No for the Business Analytics Frontier public preview capabilities, so the roadmap and Learn differ on GCC at the time of writing (December 2026). The Viva feature access management page says its access controls are not available in GCC High or DoD.
 
-Access, as the preview documentation states: leaders in the top three layers get tenant-level access, managers whose teams meet the minimum team size of 10 people get access, and global admins have access by default. Insights analysts, Insights admins and other leaders or GMs who are not detected automatically need a Global admin to assign access, and leaders can assign delegates. Existing Viva Insights role assignments and tenant settings such as minimum group size carry over. Global administrators, AI administrators and Viva Insights administrators manage access policies, permission sets and partitions.
+Access, as the preview documentation states: leaders in the top three layers get tenant-level access, managers whose teams meet the minimum team size of 10 people and who have a Viva Insights service plan get access, and global admins have access by default. Insights analysts, Insights admins and other leaders or GMs who are not detected automatically need a Global admin to assign access, and leaders can assign delegates. Existing Viva Insights role assignments and tenant settings such as minimum group size carry over. Global administrators, AI administrators and Viva Insights administrators manage access policies, permission sets and partitions.
 
 ## Governance guidance
 
@@ -262,7 +266,6 @@ Access, as the preview documentation states: leaders in the top three layers get
 
 ### After rollout
 - Compare the Spending limits section with the spending policies in row 3, and change limits there, not in the app.
-- Review custom access policies and security-group assignments in Access management, since overlapping assignments add up (row 1).
 
 ## Governance controls
 
@@ -297,14 +300,5 @@ The older [Identification in Copilot Analytics](https://learn.microsoft.com/viva
 <!-- rationale
 risk: Medium. Qualifying leaders and managers get app access and usage insights by default; the updated access guide requires an admin to turn on Cost insights. Admins should review user-level export and identifiability in permission sets; reporting budget targets enforce no spending limit.
 cost: Medium. The preview needs at least 50 assigned Copilot licences, and viewing third-party agent data needs an Agent 365 licence; the cost it reports comes from Copilot Credits spending policies, which the app does not set.
-impact: Medium. Executives, general managers, managers whose teams meet the minimum team size of 10 people, and global admins are the audience, not most users.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Risk assessment: Data exposure; Scope; rationale: impact / licensing: Managers whose teams meet the minimum team size of 10 people get access, without a manager-specific service-plan qualification. | Found: If a manager says they can't see their team, check three things in this order: 1. They're selected on the Manager access policy 2. Their team ... meets the minimum team size 3. They have a Viva Insights service plan | Fix: In What's changing, Risk assessment, Scope and the impact rationale, qualify the manager-access wording with 'and who have a Viva Insights service plan'. The access guide requires this plan as well as policy selection and sufficient team size: https://learn.microsoft.com/a365-business-analytics/manage/access#verify-access-for-a-specific-manager. | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope / role: Insights analysts, Insights admins and leaders or GMs not detected automatically need a Global admin to assign access. | Found: Access assigned by a Global admin | - Insights analysts - Insights admins - Other leaders or GMs who aren't detected automatically | Fix: After this sentence add: 'For manually added chief officers, the access guide also permits an AI administrator.' The introduction gives Global admin, but https://learn.microsoft.com/a365-business-analytics/manage/access#add-a-chief-officer-manually permits Global administrator or AI administrator. | Source: https://learn.microsoft.com/a365-business-analytics/introduction
-- [contradicted, minor] Governance guidance: After rollout, second bullet / consistency: The checklist's instruction to review custom access policies and security-group assignments is covered by row 1. | Found: Review custom access policies and security-group assignments in Access management ... (row 1). / Row 1: Whether users can export user-level data and view identifiable employee information; Permission sets > Manage | Fix: The After rollout instruction to review custom access policies and security-group assignments has no corresponding controls row: row 1 edits permission sets, not policy assignments. Remove that checklist bullet; do not add a control row as part of this correction.
+impact: Medium. Executives, general managers, managers whose teams meet the minimum team size of 10 people and who have a Viva Insights service plan, and global admins are the audience, not most users.
 -->

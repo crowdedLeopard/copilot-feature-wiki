@@ -5,7 +5,7 @@ slug: "meeting-policy"
 summary: "A Teams meeting policy is a named set of Teams admin centre settings that switches meeting features, such as recording, transcription, captions and Copilot, on or off for the users and groups it is assigned to."
 created: "2026-11-17"
 updated: "2026-12-15"
-version: 4
+version: 5
 tags: ["meeting-policy","teams","policy","admin-controls","powershell","meeting-transcripts"]
 covers: []
 sources:
@@ -45,7 +45,13 @@ sources:
   - title: "Manage Teams with Microsoft Teams PowerShell"
     url: "https://learn.microsoft.com/microsoftteams/teams-powershell-managing-teams"
     kind: "learn"
-related: ["microsoft-teams-enhanced-copilot-and-ai-controls-for-meetings","meeting-transcripts"]
+  - title: "Audit log activities"
+    url: "https://learn.microsoft.com/purview/audit-log-activities"
+    kind: "learn"
+  - title: "Search the audit log for events in Microsoft Teams"
+    url: "https://learn.microsoft.com/purview/audit-teams-audit-log-events"
+    kind: "learn"
+related: ["microsoft-teams-enhanced-copilot-and-ai-controls-for-meetings","meeting-transcripts","auditing"]
 controls:
   - governs: "Settings held in a meeting policy (global or custom)"
     scope: "tenant"
@@ -149,18 +155,22 @@ changes:
     note: "Corrected minor findings: noted the alternative user-assignment route, the large-group propagation warning, conflicting guidance on deleting assigned policies, the Copilot transcription exception and the cmdlet's listed Copilot values."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-15"
+    note: "Corrected the audit note: meeting-policy changes are covered by the TeamsAdminAction audit activity, and Teams audit logs are retrieved in the Microsoft Purview portal; the open question on audit events is removed."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 86
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "b10d7e7d75a5334962df57e28182c0fe"
+  contradicted: 0
+  attempts: 0
+  hash: "9746c6758ea5285388f36dc583976654"
 ---
 
 ## What it is
@@ -232,7 +242,7 @@ Teams Administrator and Teams Communications Administrator both list managing me
 
 Order of work: set the Global policy first, then create custom policies only for users who need to differ, and assign them to groups where possible. Group assignments need a ranking when a user may be in several groups; an assignment without one gets the lowest ranking. In the Teams admin centre, changing a ranking means removing and re-adding the assignment; PowerShell Grant cmdlets can change the ranking of an existing assignment.
 
-Settings that depend on one another: Transcription and Copilot interact, and the Copilot page tabulates the combinations. Policy assignments made in the admin centre are tracked in the Teams admin centre Activity log, which shows group operations and batch operations for more than 20 users for the last 30 days. Related meeting AI controls are discussed in [the MeetingAI briefing](/features/microsoft-teams-enhanced-copilot-and-ai-controls-for-meetings/).
+Settings that depend on one another: Transcription and Copilot interact, and the Copilot page tabulates the combinations. Policy assignments made in the admin centre are tracked in the Teams admin centre Activity log, which shows group operations and batch operations for more than 20 users for the last 30 days. Microsoft documents the TeamsAdminAction audit activity for administrators updating, adding or deleting Teams settings or configurations through PowerShell, the admin centre or APIs; retrieve Teams audit logs in the Microsoft Purview portal (see [Microsoft Purview Audit](/concepts/auditing/)). Related meeting AI controls are discussed in [the MeetingAI briefing](/features/microsoft-teams-enhanced-copilot-and-ai-controls-for-meetings/).
 
 ## What to check
 
@@ -246,11 +256,4 @@ Settings that depend on one another: Transcription and Copilot interact, and the
 
 - How long does group policy propagation take for large groups? The group-assignment article gives no group-size-specific propagation time; Microsoft's general policy guidance says changes may take up to 24 hours to take effect. The [New-CsGroupPolicyAssignment reference](https://learn.microsoft.com/powershell/module/microsoftteams/new-csgrouppolicyassignment) separately warns that propagation to all members of large groups may take 24 hours or more.
 - Is there an admin centre toggle for channel recording download? The recording page documents it only as a PowerShell parameter.
-- Which audit events record a change to a meeting policy, and where do they appear? The pages read for this page do not say.
 - How will the MeetingAI settings interact with existing Copilot policy values in scripts?
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: meeting-policy audit events / absence: The page leaves which audit events record meeting-policy changes and where they appear unanswered, saying the pages read do not say. | Found: Teams Admin Action | TeamsAdminAction | Logged when a Teams admin performs actions like updating, adding, or deleting Teams related settings or configurations using admin tools like PowerShell, Admin Center, API, etc. | Fix: Replace the audit open-question bullet with: 'Microsoft documents TeamsAdminAction for administrators updating, adding or deleting Teams settings or configurations through PowerShell, the admin center or APIs. Retrieve Teams audit logs in the Microsoft Purview portal.' Cite https://learn.microsoft.com/purview/audit-log-activities#teams-activities and https://learn.microsoft.com/purview/audit-teams-audit-log-events#retrieve-teams-data-from-the-audit-log. | Source: https://learn.microsoft.com/purview/audit-log-activities#teams-activities
--->

@@ -2,8 +2,8 @@
   "slug": "m365-copilot-copilot-extensibility-embedded-knowledge-capability-support-for-declarative-a",
   "roadmapId": 474448,
   "title": "Microsoft 365 Copilot: embedded knowledge files in declarative agents built with the toolkit",
-  "status": "verified",
-  "date": "2026-12-13",
+  "status": "verified-with-gaps",
+  "date": "2026-12-15",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 57,
+    "confirmed": 57,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing passes: its roadmap facts, licensing, controls and documented limitations are supported. Microsoft Learn still marks toolkit-based embedded files as unavailable, and the briefing explicitly reports that conflict with the launched roadmap item.",
+  "summary": "The licensing, blocking controls and reported disagreement over toolkit availability remain supported. The otherwise correct blocking path should include the Registry tab named in the current inventory documentation. The previously rate-limited Microsoft pages were accessible during this check.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary",
+      "where": "What's changing; title",
       "type": "record",
-      "claim": "The roadmap describes developers and makers embedding PDF, Word and PowerPoint knowledge in declarative agents built with Teams Toolkit for grounding.",
+      "claim": "The roadmap describes developers and makers embedding PDF, Word and PowerPoint knowledge in declarative agents built with Teams Toolkit.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Developers and makers can embed knowledge (pdf, doc/docx, ppt) into their declarative agents built with Teams Toolkit for additional grounding capabilities.",
@@ -37,20 +37,9 @@
     },
     {
       "n": 2,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is May CY2025.",
@@ -80,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -91,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -102,13 +91,24 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap platform is Developer.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Developer\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
@@ -125,9 +125,20 @@
     },
     {
       "n": 10,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "Schema 1.9 documents EmbeddedKnowledge for grounding with files locally in the agent's app package.",
+      "claim": "Microsoft Learn uses Microsoft 365 Agents Toolkit for the tool previously called Teams Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/m365-apps/prerequisites",
+      "quote": "Install Microsoft 365 Agents Toolkit (previously known as Teams Toolkit) extension for Microsoft Visual Studio Code",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Embedded knowledge uses files in the agent's app package for grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
       "quote": "Indicates that the declarative agent can use files locally in the app package.",
@@ -135,10 +146,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Embedded files are identified by relative paths in the manifest.",
+      "claim": "Declarative agent schema 1.9 documents the EmbeddedKnowledge capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
+      "quote": "| `name` | String | Required. Must be set to `EmbeddedKnowledge`. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The embedded files are identified by relative paths.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
       "quote": "| `file` | String | Required. The file relative path for the embedded file. |",
@@ -146,18 +168,18 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "The EmbeddedKnowledge files array permits at most 10 files.",
+      "claim": "The manifest permits at most 10 embedded knowledge files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
-      "quote": "| `files` | Array of File object | Required. List of objects identifying files that contain knowledge the agent can use for grounding. Maximum size of the array is 10. |",
+      "quote": "List of objects identifying files that contain knowledge the agent can use for grounding. Maximum size of the array is 10.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "What's changing; Scope",
       "type": "behaviour",
       "claim": "Each manifest-embedded knowledge file has a maximum size of 1 MB.",
@@ -168,109 +190,54 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The manifest supports Word knowledge files with .doc and .docx extensions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
-      "quote": "Word document (.doc, .docx)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The manifest supports PowerPoint knowledge files with .ppt and .pptx extensions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
-      "quote": "PowerPoint presentation (.ppt, .pptx)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The manifest supports Excel knowledge files with .xls and .xlsx extensions.",
+      "claim": "The manifest reference permits .doc, .docx, .ppt, .pptx, .xls, .xlsx, .txt and .pdf files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
-      "quote": "Excel workbook (.xls, .xlsx)",
+      "quote": "Word document (.doc, .docx)\n- PowerPoint presentation (.ppt, .pptx)\n- Excel workbook (.xls, .xlsx)\n- Plain text (.txt)\n- Portable Document Format (.pdf)",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The manifest supports plain-text knowledge files with the .txt extension.",
+      "claim": "The developer chooses to declare embedded knowledge through the manifest's capabilities configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
-      "quote": "Plain text (.txt)",
+      "quote": "| `capabilities` | Array of Capabilities object | Optional. Contains an array of objects that define capabilities of the declarative agent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The manifest supports PDF knowledge files.",
+      "type": "availability",
+      "claim": "The knowledge sources table marks embedded file content as configurable through Agent Builder.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
-      "quote": "Portable Document Format (.pdf)",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/knowledge-sources",
+      "quote": "| Capability or knowledge source | Agent Builder | Agents Toolkit | License or metered usage required? |\n| Embedded file content | ✅ | ❌ | Yes |",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The developer chooses to declare the embedded knowledge capability in the agent manifest.",
+      "where": "summary; What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "Learn still marks embedded file content as unavailable through Agents Toolkit, despite the launched roadmap status.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
-      "quote": "| `capabilities` | Array of Capabilities object | Optional. Contains an array of objects that define capabilities of the declarative agent. The array can't contain more than one of each derived type of Capabilities object. |",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/knowledge-sources",
+      "quote": "| Capability or knowledge source | Agent Builder | Agents Toolkit | License or metered usage required? |\n| Embedded file content | ✅ | ❌ | Yes |",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Microsoft Learn calls the former Teams Toolkit Microsoft 365 Agents Toolkit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/m365-apps/prerequisites",
-      "quote": "Microsoft 365 Agents Toolkit (previously known as Teams Toolkit)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The knowledge-source support table marks embedded file content as configurable through Agent Builder.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/knowledge-sources",
-      "quote": "| Capability or knowledge source | Agent Builder | Agents Toolkit | License or metered usage required? |\n| Embedded file content | ✅ | ❌ | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "summary; What's changing; Risk assessment; Governance guidance; Open questions",
-      "type": "availability",
-      "claim": "The knowledge-source support table still marks embedded file content as unavailable through Agents Toolkit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/knowledge-sources",
-      "quote": "| Capability or knowledge source | Agent Builder | Agents Toolkit | License or metered usage required? |\n| Embedded file content | ✅ | ❌ | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
       "where": "What's changing; Open questions",
       "type": "availability",
-      "claim": "The schema's sensitivity-label note says embedded files and that property are not enabled yet.",
+      "claim": "The manifest's sensitivity label note says the property and embedded files are not enabled yet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
       "quote": "Sensitivity labels are only applied to the agent, when the agent has Embedded Files. This property is not enabled yet, since Embedded Files are not enabled yet.",
@@ -278,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Agent Builder provides a no-code interface for creating declarative agents in Microsoft 365 Copilot.",
+      "claim": "Agent Builder provides a natural-language, no-code route to building declarative agents in Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-build-agents",
       "quote": "Agent Builder provides a simple interface that you can use to quickly build declarative agents by using natural language.",
@@ -289,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Agent Builder has a direct upload route for embedding file content from a device or the cloud.",
+      "claim": "Agent Builder has a direct file upload route for embedded knowledge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/knowledge-sources",
       "quote": "If you're using Agent Builder to build your agent, you can upload files directly from your device or the cloud to embed the content for your agent to use as knowledge.",
@@ -300,18 +267,7 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Cost and licensing",
-      "type": "behaviour",
-      "claim": "Files uploaded through Agent Builder are stored in tenant-owned SharePoint Embedded containers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
-      "quote": "Agent creators can use Agent Builder in Microsoft Copilot to upload files for the agent to use as knowledge. Copilot stores the uploaded files in tenant-owned SharePoint Embedded containers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Agent Builder upload route has different limits from the manifest-packaged route.",
@@ -322,21 +278,21 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Agent Builder's embedded files count against the tenant's OneDrive and SharePoint capacity.",
+      "n": 24,
+      "where": "What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Files uploaded through Agent Builder are stored in tenant-owned SharePoint Embedded containers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/knowledge-sources",
-      "quote": "The embedded file content is stored in SharePoint Embedded. These files count against the OneDrive and SharePoint capacity in your tenant.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
+      "quote": "Agent creators can use Agent Builder in Microsoft Copilot to upload files for the agent to use as knowledge. Copilot stores the uploaded files in tenant-owned SharePoint Embedded containers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 25,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Grounding directly on SharePoint and OneDrive content follows the user's access to those sources, unlike sharing embedded content with an agent.",
+      "claim": "With SharePoint and OneDrive knowledge sources, retrieval follows the user's existing access to the source files, folders or sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/knowledge-sources",
       "quote": "When you configure your agent to use SharePoint and OneDrive content as knowledge, Copilot searches SharePoint and OneDrive files, folders, or sites that a user has access to for grounding information.",
@@ -344,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 26,
       "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "applicability",
       "claim": "Microsoft Purview Information Barriers are not supported on embedded files.",
@@ -355,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk and impact",
+      "n": 27,
+      "where": "Why it matters; Risk assessment; Scope; rationale: risk; rationale: impact",
       "type": "behaviour",
-      "claim": "Any user who can access the agent can see responses grounded in its embedded file content.",
+      "claim": "Any user who can access the agent can see responses grounded in its embedded files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/knowledge-sources",
       "quote": "Any user who can access the agent can see responses grounded in the embedded file content.",
@@ -366,10 +322,32 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 28,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Embedded knowledge is user-opt-in: a maker chooses to add it rather than it being added automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
+      "quote": "| `capabilities` | Array of Capabilities object | Optional. Contains an array of objects that define capabilities of the declarative agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1]; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not document a separate tenant-wide UI switch or API for turning embedded knowledge on or off independently of an agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: declarative agents EmbeddedKnowledge embedded knowledge tenant admin disable switch Graph PowerShell. Opened knowledge-sources, manifest 1.9, agent-settings, agent-actions and copilotPackage block; no separate embedded-knowledge switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Risk assessment; Governance guidance; Open questions",
       "type": "applicability",
-      "claim": "The documented service-applied sensitivity label for embedded content applies only to agents created with Agent Builder, not toolkit-created agents.",
+      "claim": "The documented service-applied sensitivity labels for embedded content apply only to agents created with Agent Builder, not toolkit-built agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
       "quote": "The service only applies sensitivity labels if:\n\n    - You create the agent by using Microsoft Copilot Agent Builder.\n    - The agent includes embedded files.",
@@ -377,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "summary; Risk assessment; Scope; Governance controls",
+      "n": 31,
+      "where": "Risk assessment; Scope; Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "Building toolkit agents requires an administrator to enable custom-app sideloading in the tenant.",
+      "claim": "Building and testing agents with Agents Toolkit requires the administrator to permit custom app sideloading.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "To build agents with Agents Toolkit and other IDEs, you must have your admin enable the ability to sideload a custom app to your tenant.",
@@ -388,21 +366,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment",
-      "type": "behaviour",
-      "claim": "Allowing custom-app uploads lets users upload packages for personal or organizational use without submitting them to the Teams app store.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy?view=teams-ps",
-      "quote": "Turning it on lets you create or develop a custom app to be used personally or across your organization without having to submit it to the Teams app store.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "EmbeddedKnowledge adds grounding content rather than agent actions.",
+      "claim": "The EmbeddedKnowledge capability supplies grounding content rather than adding actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
       "quote": "List of objects identifying files that contain knowledge the agent can use for grounding.",
@@ -410,10 +377,43 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "n": 33,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft's licensing table permits embedded file content for Microsoft 365 Copilot licensed users.",
+      "claim": "The mixed licensing model reflects access through either a Microsoft 365 Copilot licence or usage-based billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
+      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom knowledge: Embedded file content | ❌ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The agent licensing table makes embedded file content available to Microsoft 365 Copilot licensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
+      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom knowledge: Embedded file content | ❌ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The agent licensing table makes embedded file content available to Copilot Chat users with usage-based billing enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
+      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom knowledge: Embedded file content | ❌ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The agent licensing table excludes embedded file content for Copilot Chat users without usage-based billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom knowledge: Embedded file content | ❌ | ✅ | ✅ |",
@@ -422,42 +422,9 @@
     },
     {
       "n": 37,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Microsoft's licensing table permits embedded file content for Copilot Chat users with usage-based billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom knowledge: Embedded file content | ❌ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft's licensing table does not permit embedded file content for Copilot Chat users without usage-based billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom knowledge: Embedded file content | ❌ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is mixed because licensed-user and usage-based routes both cover embedded file content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "| Capability | Copilot Chat (no usage-based billing)* | Copilot Chat (usage-based billing)** | Microsoft 365 Copilot (licensed) |\n| Custom knowledge: Embedded file content | ❌ | ✅ | ✅ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: cost; licensing.notes; summary; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Usage-based billing is consumed as Copilot Credits.",
+      "claim": "Usage-based billing is consumed as Copilot Credits, supporting the variable cost rating.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "Usage-based billing (pay-as-you-go) - Tenants can enable agent access without a full license, with some limitations to agent configuration options. Consumption is measured in Copilot Credits.",
@@ -465,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 38,
       "where": "Why it matters; Cost and licensing",
       "type": "cost",
-      "claim": "Usage billing applies to agents grounded in tenant data.",
+      "claim": "The prerequisites page says usage billing applies to agents grounded in tenant data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "Usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.",
@@ -476,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 39,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The prerequisites page describes agents grounded in public data or instructions as free to use.",
+      "claim": "The prerequisites page says agents grounded in public data or instructions are free to use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "Usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.",
@@ -487,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 40,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Usage-based billing requires an Azure subscription.",
@@ -498,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 41,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Usage-based billing requires billing-policy setup in the Microsoft 365 admin center.",
+      "claim": "Usage-based billing requires billing policy setup in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "An Azure subscription and billing policy setup in the Microsoft 365 admin center are required.",
@@ -509,54 +476,54 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating reflects the documented Copilot Credits consumption route.",
+      "n": 42,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A Copilot Credits rate specific to embedded knowledge is not published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "Usage-based billing (pay-as-you-go) - Tenants can enable agent access without a full license, with some limitations to agent configuration options. Consumption is measured in Copilot Credits.",
+      "source": null,
+      "quote": "Searched: \"embedded file\" \"Copilot Credits\" rate billing. Opened prerequisites, knowledge-sources and requirements-messages-management; no embedded-knowledge-specific rate found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Files uploaded through Agent Builder count against the tenant's OneDrive and SharePoint capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/knowledge-sources",
+      "quote": "The embedded file content is stored in SharePoint Embedded. These files count against the OneDrive and SharePoint capacity in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the service-side storage destination for files packaged with a toolkit agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: declarative agent EmbeddedKnowledge packaged files stored storage capacity backend. Opened manifest 1.9, knowledge-sources, agent-details and data-privacy-security; backend storage is only described for Agent Builder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published whether toolkit-packaged files count against tenant SharePoint and OneDrive capacity.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: EmbeddedKnowledge toolkit files storage SharePoint capacity Copilot Credits embedded knowledge rate. Opened knowledge-sources, manifest 1.9 and agent-details; capacity statement is for Agent Builder uploads.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A Copilot Credits rate specific to embedded knowledge is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Credits embedded knowledge embedded file content specific rate. Read prerequisites licensing tables and Billing rates and management, including its feature-rate table; no separate embedded-knowledge rate found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published the service storage location for files packaged with a toolkit agent, distinct from their location in the app package.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: declarative agent toolkit EmbeddedKnowledge files storage SharePoint capacity. Read schema 1.9, knowledge-sources and agent-details; storage statements cover app packaging or Agent Builder uploads, not toolkit service storage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published whether toolkit-packaged files count against SharePoint and OneDrive capacity.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: declarative agent toolkit EmbeddedKnowledge files storage SharePoint capacity. Read schema 1.9, knowledge-sources and agent-details; the capacity statement specifically describes Agent Builder uploads.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
       "where": "Scope",
       "type": "availability",
-      "claim": "Microsoft states that embedded file content is unsupported in GCC.",
+      "claim": "Microsoft states embedded file content is not supported in GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/knowledge-sources",
       "quote": "Embedded file content isn't supported in Microsoft 365 Government Community Cloud (GCC) environments.",
@@ -564,62 +531,62 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 47,
       "where": "Scope",
       "type": "availability",
-      "claim": "Usage-based billing is unsupported in GCC.",
+      "claim": "Usage-based billing is not supported in GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "Usage-based billing isn't supported in Microsoft 365 Government Community Cloud High (GCCH) and Government Community Cloud (GCC) environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Usage-based billing is not supported in GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
+      "quote": "Usage-based billing isn't supported in Microsoft 365 Government Community Cloud High (GCCH) and Government Community Cloud (GCC) environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].ui; Governance controls; Governance guidance",
+      "type": "admin-path",
+      "claim": "An administrator can block an agent through Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents.\n3. In the All agents page, select an agent from the list of agents.\n4. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "severity": "minor",
+      "fix": "Include the inventory tab named at https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview and https://learn.microsoft.com/microsoft-agent-365/admin/agent-details: change the UI path in front matter and the rendered table to 'Agents > All agents > Registry > agent > Block'. The agent-details page says Registry is selected by default, so this is not a broken route."
+    },
+    {
+      "n": 50,
+      "where": "controls[0].api; Governance controls; Governance guidance",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks the agent package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.\n\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "Usage-based billing is unsupported in GCC High.",
+      "where": "controls[0].note; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Blocking restricts access to the whole selected agent across the organisation rather than disabling only embedded knowledge.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "Usage-based billing isn't supported in Microsoft 365 Government Community Cloud High (GCCH) and Government Community Cloud (GCC) environments.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "| Block and unblock | Restrict access to an agent across the organization, preventing any user from using it. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "An administrator can block an agent through Microsoft 365 admin center > Agents > All agents > agent > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0]; Risk assessment; Governance guidance; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Blocking applies to the whole selected agent across the organization, rather than only its embedded knowledge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "These actions apply to the selected agent.\nBlock and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
       "where": "controls[0].note; Governance controls",
       "type": "availability",
       "claim": "The Graph block operation is a beta API.",
@@ -630,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 53,
       "where": "controls[0].note; Governance controls",
       "type": "licensing",
-      "claim": "The Package Management API used for blocking requires a Microsoft Agent 365 license.",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -641,21 +608,21 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 54,
       "where": "Governance controls",
       "type": "command",
-      "claim": "The block API requires the CopilotPackages.ReadWrite.All delegated permission.",
+      "claim": "The Graph block operation requires the CopilotPackages.ReadWrite.All delegated permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "| Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available. |",
+      "quote": "| Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available. |\n| Application | Not available. | Not available. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 55,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "Custom-app uploads are configured at Teams admin center > Teams apps > Setup policies > Global (Org-wide default) > Upload custom apps.",
+      "claim": "Custom app uploads can be configured at Teams admin center > Teams apps > Setup policies > Global (Org-wide default) > Upload custom apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "To enable sideloading, from Teams admin center, select Teams apps > Setup policies > Global (Org-wide default), and switch the Upload custom apps toggle to On.",
@@ -663,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 56,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Microsoft documents Set-CsTeamsAppSetupPolicy for completeness but instructs administrators to create and modify setup policies in the admin center instead.",
+      "claim": "Microsoft documents Set-CsTeamsAppSetupPolicy for completeness but directs administrators not to use it for creating or modifying app setup policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy?view=teams-ps",
       "quote": "The existence of this cmdlet is being documented for completeness, but do not use this cmdlet.",
@@ -674,44 +641,22 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 57,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The All agents inventory can be filtered to agents that use embedded files as knowledge, including the described Agent Builder agents.",
+      "claim": "The All agents inventory supports filtering to Agent Builder agents that use embedded file content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details#manage-agents-with-embedded-file-content-as-a-knowledge-source",
       "quote": "In the All agents page in the Microsoft 365 admin center, you can filter the agent inventory to view only agents that use embedded files as knowledge sources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].ui and controls[1].api; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No separate tenant-wide UI or API switch for embedded knowledge in toolkit declarative agents is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: declarative agents EmbeddedKnowledge embedded knowledge tenant disable admin setting Microsoft Graph; \"EmbeddedKnowledge\" \"disable\" \"tenant\". Read knowledge-sources, schema 1.9, agent-settings, agent-actions and copilotPackage: block; no separate embedded-knowledge switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "User-opt-in describes the optional maker-declared capability, rather than automatic grounding of existing agents.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"embedded files\" \"disable\" \"declarative\"; \"embedded knowledge\" \"tenant\" \"settings\". Read schema 1.9, knowledge-sources and agent-settings; capability declaration is optional and no feature-specific admin switch found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T13:49:51.660Z",
+    "at": "2026-12-15T05:49:35.322Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
@@ -726,23 +671,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/knowledge-sources",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
@@ -756,8 +701,8 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsappsetuppolicy?view=teams-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
@@ -766,18 +711,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-build-agents",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/platform/m365-apps/prerequisites",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details#manage-agents-with-embedded-file-content-as-a-knowledge-source",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -821,6 +766,12 @@
     },
     {
       "date": "2026-12-08",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"
