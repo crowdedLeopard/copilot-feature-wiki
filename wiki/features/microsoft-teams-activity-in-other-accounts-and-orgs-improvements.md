@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Desktop","Mac"]
-targetDate: "January CY2027"
+targetDate: "February CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -52,8 +52,8 @@ controls:
     note: "Set by GPO or MDM on the device, not in an admin centre. Does not stop users switching to tenants where they are guests."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-12-07"
-roadmapModified: "2026-11-03T00:14:11"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-19"
     note: "First briefing for this roadmap item: documents the panel from Learn, notes the preview-versus-roadmap difference and the gaps in default, licence and admin control."
@@ -67,19 +67,23 @@ changes:
     note: "Corrected: removed the claim about earlier tenant switching and the guest-tenant question, added the pinning cloud rule and the see-all option, set licensing to the Teams licence and action to prepare."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
-version: 2
+  - date: "2026-12-15"
+    note: "Corrected: removed the unsupported clause that the sign-in policy governs how many accounts the panel can read; target date updated to February CY2027 to match the roadmap record."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
-  version: 2
+  status: "verified"
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 49
-  confirmed: 48
-  unconfirmed: 1
+  confirmed: 49
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "493c2ee53676234ca8a6d83526ad7a50"
+  hash: "9c1b60c9d2ce5180b638985761324cee"
 ---
 
 ## What's changing
@@ -88,7 +92,7 @@ Microsoft plans improvements to the **Activity in other accounts and orgs** pane
 
 Microsoft Learn documents the panel itself, not the improvements. A panel entry point icon appears in the Teams sidebar when a user is signed in to multiple accounts or organisations, with a badge counting new activity notifications. Selecting a notification opens that chat or channel in a separate child window without switching tenants in the main app window. Learn shows only 10 notifications per tenant in the panel, with an option to see all, and lets users pin up to three tenants to the left sidebar. Guest accounts can be pinned only when the guest organisation and the account's home organisation are in the same cloud; cross-cloud guest accounts cannot be pinned. This restriction applies to pinning, not to activity-panel availability. Notifications from pinned tenants do not show in the panel. Learn says the panel is for Teams on Windows and macOS desktop only. Microsoft Learn does not say what the roadmap's improvements change, so treat the roadmap description as the only statement of them.
 
-The roadmap record lists the item as In development, with a target of January CY2027, release phase General Availability, platforms Desktop and Mac, and the Worldwide, GCC, GCC High and DoD clouds. The Learn page is titled as a preview and states that the feature is currently in Public Preview. The two sources therefore differ on stage, and the dates are Microsoft's targets, not commitments.
+The roadmap record lists the item as In development, with a target of February CY2027, release phase General Availability, platforms Desktop and Mac, and the Worldwide, GCC, GCC High and DoD clouds. The Learn page is titled as a preview and states that the feature is currently in Public Preview. The two sources therefore differ on stage, and the dates are Microsoft's targets, not commitments.
 
 ## Why it matters
 
@@ -114,7 +118,7 @@ Microsoft has not stated what happens on arrival or whether an admin must act, s
 **Change & support**
 
 - Learn says only 10 notifications per tenant are shown, with an option to see all, and that pinned tenants are left out of the panel. Expect support questions about activity that seems to be missing.
-- The roadmap target is January CY2027, while the Learn page is a preview page. Brief the help desk on both.
+- The roadmap target is February CY2027, while the Learn page is a preview page. Brief the help desk on both.
 
 ## Cost and licensing
 
@@ -127,7 +131,7 @@ The only cost the sources show is indirect: admin time to tell affected users an
 - **Users:** Learn says the panel entry point appears only when a user is signed in to multiple accounts or organisations, and that users with no access to other organisations or accounts do not see it.
 - **Platforms:** the roadmap record lists Desktop and Mac. The Learn page says the panel is available on Teams for desktop (Windows and macOS) only.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.
-- **Rollout:** the roadmap target is January CY2027, release phase General Availability, status In development. Microsoft has not described the rollout mechanics or a prerequisite beyond signing in to more than one account.
+- **Rollout:** the roadmap target is February CY2027, release phase General Availability, status In development. Microsoft has not described the rollout mechanics or a prerequisite beyond signing in to more than one account.
 
 ## Governance guidance
 
@@ -159,7 +163,7 @@ The only cost the sources show is indirect: admin time to tell affected users an
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns the panel on or off, and no Teams PowerShell or Graph setting for it, at the time of writing (November 2026). The second row is today's nearest control, not a control over this feature: it limits which Microsoft Entra tenants accounts can sign in from, so it governs how many accounts can exist for the panel to read. Learn says the policy is deployed through device management (MDM or GPO), and that it does not restrict users from being invited as guests in other tenants or switching to them.
+Microsoft Learn documents no setting that turns the panel on or off, and no Teams PowerShell or Graph setting for it, at the time of writing (November 2026). The second row is today's nearest control, not a control over this feature: it limits which Microsoft Entra tenants accounts can sign in from. Learn says the policy is deployed through device management (MDM or GPO), and that it does not restrict users from being invited as guests in other tenants or switching to them.
 
 ## Open questions
 
@@ -171,10 +175,4 @@ Microsoft Learn documents no setting that turns the panel on or off, and no Team
 risk: Low. The panel gathers missed activity notifications from tenants a user is already signed in to; the roadmap item describes no new data source, and Learn documents no admin setting for it.
 cost: Low. The only cost the sources show is admin time to brief users; Microsoft has not published a panel-specific licence requirement or meter beyond the Teams licence.
 impact: Low. Learn says the panel appears only for users signed in to more than one account or organisation, so a minority of users notice it.
--->
-
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance controls / behaviour: The sign-in restriction governs how many accounts can exist for the panel to read. | Found: Searched: Teams activity other accounts orgs RestrictTeamsSignInToAccountsFromTenantList number accounts panel. Opened sign-in-teams and activity-in-other-accounts-orgs; neither states an account-count mechanism for the panel. | Fix: Remove the clause ', so it governs how many accounts can exist for the panel to read'. Keep the preceding documented statement that it limits which Microsoft Entra tenants accounts can sign in from.
 -->

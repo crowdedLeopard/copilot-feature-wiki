@@ -5,7 +5,7 @@ roadmapId: 543713
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Teams Rooms on Android devices will show users a call quality survey after meetings, on by default per Microsoft's notice. No action is required, but plan communication and review the feedback policy."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Teams and Surface Devices"]
@@ -62,8 +62,8 @@ controls:
     note: "Policy: Allow users to receive and respond to in-product surveys from Microsoft. Release notes say the surveys can be controlled using feedback policies. Not Configured has the same effect as Enabled."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-28"
-roadmapModified: "2026-11-20T23:20:27"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-18"
     note: "First briefing for the Teams Rooms on Android call quality surveys, based on MC1490912 and the Cloud Policy feedback documentation."
@@ -99,19 +99,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
-version: 7
+  - date: "2026-12-15"
+    note: "Removed the At rollout checklist step on checking device update status, which named a control with no table row; the status now reads Launched, as on the roadmap record."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+version: 8
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-13"
-  version: 7
+  status: "verified"
+  date: "2026-12-15"
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "4b71665b0d0d6b93fc568a092f7576ba"
+  hash: "8ee8b09bc2acaff0447cb0eb9291c865"
 ---
 
 ## What's changing
@@ -120,7 +124,7 @@ Microsoft Teams is adding call quality feedback (CQF) surveys to Microsoft Teams
 
 Microsoft's notice MC1490912 (published 7 October 2026) says the feature becomes available once eligible Teams Rooms on Android devices are updated to the required app version, and that it is enabled by default once available. The notice says no admin action is required before rollout. It recommends updating devices to the latest supported app version through the Teams admin center, telling users they may be prompted, and updating training and support material. Microsoft's current [transition guidance](https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1) makes the Teams Rooms Pro Management portal the primary management portal; public-cloud Android room administration in the Teams admin center is being retired from mid-November to the end of November 2026. The notice does not name the required app version. The Teams Rooms release notes list Call Quality Feedback surveys under app version 1449/1.0.96.2026344105 (November 2026) and say the results are visible in the Call Quality Dashboard and can be controlled using feedback policies.
 
-The roadmap record lists the item as Rolling out, with a General Availability target of November CY2026 for Worldwide (Standard Multi-Tenant) on Android and Teams and Surface Devices. Dates are Microsoft's targets. The notice says Worldwide General Availability begins in November 2026.
+The roadmap record lists the item as Launched, with a General Availability target of November CY2026 for Worldwide (Standard Multi-Tenant) on Android and Teams and Surface Devices. Dates are Microsoft's targets. The notice says Worldwide General Availability begins in November 2026.
 
 ## Why it matters
 
@@ -172,7 +176,6 @@ Rollout: the notice says it begins in November 2026 and that the feature becomes
 
 - Tell users in advance that a survey may appear after meetings on room devices.
 - Brief the service desk on what users can rate: call, video, audio and screen-sharing quality.
-- Check device update status in the Teams Rooms Pro Management portal under Rooms > device > Updates, then confirm on a pilot room that an updated device shows the survey.
 
 ### After rollout
 
@@ -203,10 +206,4 @@ The feedback policies page says policies set to Not Configured have the same eff
 risk: Low. The surveys collect user ratings and Microsoft's notice says they store new customer data, but a feedback policy that can disable in-product surveys is documented for Teams Rooms.
 cost: Low. The only cost the sources show is admin time for device updates and user communication; Microsoft has not published a survey-specific licence or meter.
 impact: Medium. People who attend meetings on Teams Rooms on Android devices will periodically be prompted after a meeting ends.
--->
-
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout / controls table / consistency: The checklist's device-update-status control has a corresponding row in the controls table. | Found: Check device update status in the Teams Rooms Pro Management portal under Rooms > device > Updates ... The table contains only: Whether Teams Rooms devices show in-product surveys, including call quality feedback prompts. | Fix: Remove the At rollout bullet beginning 'Check device update status in the Teams Rooms Pro Management portal'. The checklist names a control with no table row; do not add a row as part of this correction.
 -->

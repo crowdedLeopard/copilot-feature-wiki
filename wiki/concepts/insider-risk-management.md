@@ -4,8 +4,8 @@ title: "Microsoft Purview Insider Risk Management: what does it detect, who sees
 slug: "insider-risk-management"
 summary: "Microsoft Purview Insider Risk Management scores user activity against policies you write and raises alerts for analysts. Administrators use it to decide what is detected, who can see it and which indicators incur pay-as-you-go charges."
 created: "2026-11-21"
-updated: "2026-12-14"
-version: 3
+updated: "2026-12-15"
+version: 4
 tags: ["insider-risk-management","adaptive-protection","auditing","administrative-units","communication-compliance","defender-xdr","privacy","pay-as-you-go"]
 covers: []
 sources:
@@ -172,18 +172,22 @@ changes:
     note: "Corrected after the independent check: auditing is described as a prerequisite rather than a cause of no signals, the retired data risk graph is removed, and Risky Agents, Triage Agent and preview labels are qualified."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 163 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-15"
+    note: "Corrected after the independent check: the open question no longer implies Microsoft has not identified which indicators need pay-as-you-go billing; it now asks only about the rate."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 152 statements not yet confirmed"
 verification:
-  status: "held"
-  date: "2026-12-14"
-  version: 3
+  status: "verified-with-gaps"
+  date: "2026-12-15"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 163
-  confirmed: 162
+  claims: 152
+  confirmed: 152
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "7430654dbcefeb54372e28918f88ebf8"
+  contradicted: 0
+  attempts: 0
+  hash: "6ef6a6664d9eef30e8c874c72f6b3e28"
 ---
 
 ## What it is
@@ -259,13 +263,11 @@ For policies and settings, Microsoft's Insider Risk Management pages document th
 
 ## Open questions
 
-- Which indicators need pay-as-you-go billing, and at what rate? The Get started page states the requirement but no rate.
+- At what rate are pay-as-you-go indicators charged? The Get started page states the requirement but no rate.
 - Can policies or settings be scripted? Microsoft's Insider Risk Management pages document portal steps only.
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: first bullet / absence: Which indicators require pay-as-you-go billing remains an open documentation question. | Found: Cloud storage indicators Important To use this indicator, enable pay-as-you-go billing in your organization. | Fix: Remove 'Which indicators need pay-as-you-go billing, and at what rate?' from the first Open questions bullet. The cited policy-indicators page already identifies pay-as-you-go requirements by indicator, including cloud storage, cloud services, network, Microsoft Fabric and generative AI categories with qualifications. Retain only the narrower verified sentence 'The Get started page states the requirement but no rate.' Do not imply that Microsoft has not identified the chargeable indicators. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls: fourth row / admin-path: Global exclusions are reached through Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > <exclusion type>. | Found: Under Insider risk settings, select Global exclusions. 4. In the Type panel to the right, select File types. 5. In the File types panel to the right, select one of the following tabs: | Fix: The placeholder is valid, not a missing Microsoft label, but the route stops before the exclusion controls. Keep the common route and append these documented individual-item endings in the note: 'File types > Individual file types > Add file type'; 'Keywords > Individual keywords > Exclude these keywords'; 'File paths > Individual file paths > Add file paths to exclude'; 'Sensitive info types > Individual sensitive info types > Add or edit sensitive info types to exclude'. Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
+- [supported, minor] controls[3].ui / admin-path: Global exclusions are reached through Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > exclusion type. | Found: Under Insider risk settings, select Global exclusions. 4. In the Type panel to the right, select File types. 5. In the File types panel to the right, select one of the following tabs: | Fix: The placeholder is valid, but the route stops at the correct panel. Extend its note with: 'For individual entries, use File types > Individual file types > Add file type; Keywords > Individual keywords > Exclude these keywords; File paths > Individual file paths > Add file paths to exclude; or Sensitive info types > Individual sensitive info types > Add or edit sensitive info types to exclude.' These routes are given at https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
 -->

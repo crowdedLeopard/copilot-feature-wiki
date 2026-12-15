@@ -69,7 +69,7 @@ controls:
     note: "Learn describes localisation as enabled automatically when automatic notifications are on."
 confidence: "high"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-15"
 roadmapModified: "2026-08-04T22:45:42"
 changes:
   - date: "2026-11-20"
@@ -80,19 +80,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-15"
+    note: "Corrected: automatic result emails depend on the AIR verdict and, for high confidence phishing or malware, on remediation; removed an unsupported data-access claim; AIR PowerShell parameters noted as reserved."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-14"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-15"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 55
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "1048d19bdd747844115821eed6386153"
+  claims: 58
+  confirmed: 58
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "78603e89ffb0b493644e56401e26633b"
 ---
 
 ## What's changing
@@ -113,7 +117,7 @@ Microsoft's notice says the localised template is enabled by default when automa
 
 **Data exposure**
 
-- No change in data access: Learn describes a change to the language of the notification, and says verdicts, classification logic and automated investigation behaviour are unchanged.
+- Learn describes a change to the language of the notification, and says verdicts, classification logic and automated investigation behaviour are unchanged.
 
 **Security & identity**
 
@@ -121,7 +125,7 @@ Microsoft's notice says the localised template is enabled by default when automa
 
 **Autonomy & actions**
 
-- Notification emails go out without further admin action when automatic notifications are turned on, because Learn says localised default templates are enabled automatically in that case. The change is to the content of those emails, not to what triggers them.
+- Automatic feedback emails depend on the AIR verdict and selected notification options. For high confidence phishing or malware, the message must be remediated and the investigation closed as Remediated or Partially remediated before a notification is sent. The change is to the content of those emails, not to what triggers them.
 
 **Change & support**
 
@@ -175,7 +179,7 @@ Learn lists Security Administrator or Hygiene Management role group membership, 
 
 Learn documents no separate switch for localisation: the localised default is enabled with automatic notifications, and custom body or footer text replaces it. Customising the text is therefore the route that stops localised default text being sent, and it applies to every recipient of that verdict.
 
-The cmdlet reference describes PhishingReviewResultMessage for phishing result text; the body text for the other verdicts is set with separate parameters on the same cmdlet. The automatic investigation result option is Plan 2 only and has no documented PowerShell parameter in the pages read.
+The cmdlet reference describes PhishingReviewResultMessage for phishing result text; the body text for the other verdicts is set with separate parameters on the same cmdlet. The automatic investigation result option is Plan 2 only and has no documented supported PowerShell operation; the AIR notification parameters in Set-ReportSubmissionPolicy are reserved for internal Microsoft use.
 
 ## Open questions
 
@@ -189,11 +193,8 @@ cost: Low. The only cost the sources show is admin time to brief users and the h
 impact: Medium. People who report messages and receive the default result email notice the change, and the helpdesk may see questions; administrators who use the default template also see it.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The localisation change makes no change in data access. | Found: Searched: Defender localized default mark notify email template data access; Defender localized templates data access. Read admin review, user reported settings, AIR automatic feedback and What's new. They establish unchanged verdicts and investigations, not unchanged data access. | Fix: Remove 'No change in data access:' and retain the documented statement about unchanged verdicts, classification logic and automated investigation behaviour.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: Notification emails go out without further admin action when automatic notifications are turned on. | Found: After the message has been remediated, the investigation is closed as **Remediated** or **Partially remediated**. Only when the investigation status is one of those values is the email notification sent to the user who reported the message. | Fix: Replace the first sentence of Autonomy & actions with: 'Automatic feedback emails depend on the AIR verdict and selected notification options. For high confidence phishing or malware, the message must be remediated and the investigation closed as Remediated or Partially remediated before a notification is sent.' The cited AIR page documents this qualification. | Source: https://learn.microsoft.com/defender-office-365/air-user-automatic-feedback-response
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls: closing paragraph / absence: No supported PowerShell operation is documented for configuring automatic AIR result emails. | Found: Searched: Set-ReportSubmissionPolicy automatically email users results investigation automatic feedback response parameter; NotificationsForSubmissionAirInvestigationsEnabled. Read AIR and Set-ReportSubmissionPolicy: the AIR notification parameters are reserved for internal Microsoft use. | Fix: Keep controls[1].api null. Replace 'has no documented PowerShell parameter in the pages read' with 'has no documented supported PowerShell operation; the AIR notification parameters in Set-ReportSubmissionPolicy are reserved for internal Microsoft use' and retain the existing cmdlet reference link.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Defender portal custom result email route is Settings > Email & collaboration > User reported settings > Email notifications > Results email > Customize results email. | Found: **Results email** section: Select **Customize results email**. In the **Customize admin review email notifications** flyout that opens, configure the following settings on the **Phishing**, **Junk** and **No threats found** tabs | Fix: Extend controls[0].ui.path and the matching table path to 'Settings > Email & collaboration > User reported settings > Email notifications > Results email > Customize results email > Customize admin review email notifications > verdict > Email body results text'. In the note, define verdict as the Phishing, Junk or No threats found tab. The cited page documents this continuation. | Source: https://learn.microsoft.com/defender-office-365/submissions-admin-review-user-reported-messages
 -->

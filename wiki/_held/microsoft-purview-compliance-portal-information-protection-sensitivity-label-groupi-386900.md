@@ -99,18 +99,20 @@ changes:
     note: "First briefing for roadmap item 386900, the Worldwide entry for label groups replacing parent labels."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-15"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
+  claims: 72
   confirmed: 70
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "835299fdfbe5a7b8f96e07927e75b201"
 ---
 
@@ -207,8 +209,10 @@ cost: Low. Sensitivity labels already need per-user licences; Microsoft publishe
 impact: Low. Learn says label groups look and behave the same to users; the people who notice are the admins who configure labels and label policies.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing / record: Roadmap item 386901 has status In development. | Found: "id": 386901; "status": "Launched"; "statusKey": "launched"; "modified": "2026-12-15T00:07:57" | Fix: In the last sentence of What's changing, replace 'with status In development and a target of November CY2026' with 'with status Launched and a target of November CY2026'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The governance checklist asks readers to edit label actions, rename sublabels and check advanced settings, but those controls have no table row. | Found: Remove label actions such as encryption or content marking ... Rename any sublabel ... Check advanced settings ... The table covers migration, group creation, publishing policies and role-group membership. | Fix: Remove the Before rollout bullets beginning 'Remove label actions' and 'Rename any sublabel', and the After rollout bullet beginning 'Check advanced settings': these label-configuration checklist steps have no matching controls-table row.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist directs admins to edit label actions, rename sublabels and check advanced settings, but these controls have no matching table row. | Found: Remove label actions such as encryption or content marking ... Rename any sublabel ... Check advanced settings ... The table covers migration, group creation, publishing policies and role-group membership. | Fix: Remove the Before rollout bullets beginning 'Remove label actions' and 'Rename any sublabel', and the After rollout bullet beginning 'Check advanced settings': these checklist controls have no matching controls-table row.
 -->

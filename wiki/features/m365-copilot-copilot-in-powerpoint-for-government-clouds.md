@@ -4,8 +4,8 @@ slug: "m365-copilot-copilot-in-powerpoint-for-government-clouds"
 roadmapId: 561322
 topic: "m365-copilot"
 products: ["PowerPoint","Microsoft Copilot (Microsoft 365)"]
-summary: "The roadmap says Copilot in PowerPoint is rolling out to GCC for Microsoft 365 Copilot-licensed users, with brand kit support. No admin switch for it is documented; the licence is the control. Check your tenant's availability."
-status: "rolling-out"
+summary: "The roadmap says Copilot in PowerPoint has launched in GCC for Microsoft 365 Copilot-licensed users, with brand kit support. No feature-specific admin switch is documented; licence assignment controls entitlement. Check your tenant's availability."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["GCC"]
 platforms: ["Desktop","Web"]
@@ -68,8 +68,8 @@ controls:
     note: "Requires at least License Administrator or User Administrator. Governs the Copilot licence, not a switch specific to Copilot in PowerPoint."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
-roadmapModified: "2026-10-19T23:15:15"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-21"
     note: "First briefing for this item: roadmap says rolling out to GCC, while Microsoft's service description still lists Edit with Copilot in PowerPoint as not currently available in GCC."
@@ -85,26 +85,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
-version: 2
+  - date: "2026-12-15"
+    note: "Roadmap status is now Launched; the summary now says no feature-specific admin switch is documented and that licence assignment controls entitlement, rather than implying the licence is the only control."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
-  version: 2
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "2068d0fb58c1205497462439761c009d"
+  hash: "13b7c72ec413dd169e163d7489f1776b"
 ---
 
 ## What's changing
 
 Microsoft plans to make Copilot in PowerPoint available in the GCC (Government Community Cloud) environment. The roadmap item says users can create, edit and refine presentations through conversation inside the presentation: start a new deck or build on an existing one, ask Copilot to generate slides, update content, improve layouts and polish design while preserving formatting, structure and branding. It says Copilot uses files, meetings, emails and more, and connects to a brand kit so users can apply branded templates, insert brand-approved images and check brand compliance.
 
-The roadmap record lists the platforms as Desktop and Web, the release phase as General Availability and the status as Rolling out, with a target of October CY2026. These are Microsoft's plans as the record gives them; the record was fetched on 13 November 2026 and the target month has passed. No Message Center post was supplied with the item, and the record has no more-info link.
+The roadmap record lists the platforms as Desktop and Web, the release phase as General Availability and the status as Launched, with a target of October CY2026. These are as the record gives them. No Message Center post was supplied with the item, and the record has no more-info link.
 
 Microsoft's service description for Microsoft Copilot reads differently at the time of writing (November 2026). Its feature-availability table, which Microsoft says shows availability as of the page's last update, lists "Copilot Chat in Word, Excel, PowerPoint, and OneNote" as available in GCC, and "Edit with Copilot in Word, Excel, PowerPoint, and OneNote" as "Not currently available" in GCC. The table does not say which row this roadmap item corresponds to, and the page's last-update date was not captured, so the two sources may simply differ in age.
 
@@ -184,8 +188,8 @@ cost: Medium. Users who do not already hold Microsoft 365 Copilot need the add-o
 impact: Medium. Licensed GCC users who build decks, plus brand managers, will notice it; unlicensed users are not named as in scope by the roadmap.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Governance controls; rationale: risk / absence: No feature-specific admin switch is documented, with the summary describing the licence as the control. | Found: Searched: '"PowerPoint" "Copilot" "disable" "policy"' and the GCC default/enabled query; read Copilot settings and privacy. No rollout-specific switch found; privacy documents connected-experience controls affecting PowerPoint. | Fix: Replace the summary sentence 'No admin switch for it is documented; the licence is the control.' with 'No feature-specific admin switch is documented; licence assignment controls entitlement.' The cited privacy page documents broader connected-experience controls, so avoid implying the licence is the only availability control.
+- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft's government-cloud overview says Copilot prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: Qualify this general statement with: 'Separate Microsoft guidance documents an exception for optional Anthropic-operated models enabled by non-federal GCC customers: Customer Data is processed outside Microsoft's FedRAMP-authorized U.S. Government cloud. That guidance currently limits the model-picker option to Copilot Chat in the Microsoft Copilot app and on the web, not PowerPoint.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which states both the exception and the currently supported surfaces; do not infer that PowerPoint uses those models. | Source: https://learn.microsoft.com/copilot/plan/gov-overview
 -->

@@ -5,7 +5,7 @@ roadmapId: 560318
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)","Microsoft Teams"]
 summary: "Facilitator in Teams Rooms on Windows can take AI notes of in-person meetings from a console tap. Microsoft's notice says it becomes available automatically once rooms hold Teams Rooms Pro and the prerequisites are met."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
 platforms: ["Teams and Surface Devices"]
@@ -59,7 +59,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Teams admin center"
-      path: "Teams apps > Manage apps > Facilitator > Allow or Block"
+      path: "Teams apps > Manage apps > Facilitator > actions menu > Allow or Block"
       docs: "https://learn.microsoft.com/microsoftteams/facilitator-teams"
     api:
       kind: "powershell"
@@ -103,8 +103,8 @@ controls:
     note: "Learn says the default setting is enabled. Per room."
 confidence: "high"
 created: "2026-11-19"
-updated: "2026-12-13"
-roadmapModified: "2026-10-21T23:02:10"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-19"
     note: "First briefing for roadmap item 560318 (Teams Rooms on Windows), covering rollout, prerequisites, the Learn preview note and the controls table."
@@ -122,19 +122,23 @@ changes:
     note: "Corrected Scope: Learn now says Facilitator in-person notes are available on Teams Rooms on Android as well as Windows, not projected for a future release."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 85 statements not yet confirmed"
-version: 3
+  - date: "2026-12-15"
+    note: "Status updated to Launched to match the roadmap record; the Facilitator allow or block path now includes the actions menu step; removed an unsupported claim about users outside rooms from the impact rationale."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-13"
-  version: 3
+  status: "verified"
+  date: "2026-12-15"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
-  unconfirmed: 1
+  claims: 86
+  confirmed: 86
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "953426e01cc7a69905bbde0a48f00e18"
+  hash: "8b1e221c0ba6b14d74086a549fbf2a5b"
 ---
 
 ## What's changing
@@ -143,7 +147,7 @@ Facilitator, Microsoft's AI meeting agent, can now take notes in a physical room
 
 Learn describes the session this way: Facilitator turns on transcription only, and the meeting is not recorded. At the end, someone selects **Save notes** and adds participants' names so they can open the notes and transcript later; unsaved notes are deleted after the session ends. Saved notes appear under **Recap** > **Notes** in the Teams meeting chat titled 'Meeting with [conference room name]'. Facilitator stores the notes as a Loop file in SharePoint Embedded storage that belongs to the tenant, and the data is treated as meeting transcript data. The notice states that no meeting data is stored or cached on the room device after the meeting ends.
 
-The roadmap record shows status Rolling out, release phase General Availability, target October CY2026, for Worldwide (Standard Multi-Tenant) and GCC. The notice gives a rollout start in late October 2026 (previously early September) and completion by mid-November 2026 (previously late September), with no act-by date. The Learn page for the feature still carries a note, at the time of writing (November 2026), that in-person note-taking is in preview and that its experience and licensing model may change before final release. The roadmap and the notice describe general availability, so treat the two as differing until Learn is updated.
+The roadmap record shows status Launched, release phase General Availability, target October CY2026, for Worldwide (Standard Multi-Tenant) and GCC. The notice gives a rollout start in late October 2026 (previously early September) and completion by mid-November 2026 (previously late September), with no act-by date. The Learn page for the feature still carries a note, at the time of writing (November 2026), that in-person note-taking is in preview and that its experience and licensing model may change before final release. The roadmap and the notice describe general availability, so treat the two as differing until Learn is updated.
 
 ## Why it matters
 
@@ -214,7 +218,7 @@ For a service owner the decision is whether to leave that default in place. The 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Facilitator app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Learn: Facilitator is allowed by default. Scope to groups with an app permission policy; room resource accounts must be included. The cmdlet page is generic and does not name Facilitator.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Facilitator › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/facilitator-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -IsBlocked $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Facilitator app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Learn: Facilitator is allowed by default. Scope to groups with an app permission policy; room resource accounts must be included. The cmdlet page is generic and does not name Facilitator.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Facilitator › actions menu › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/facilitator-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -IsBlocked $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can transcribe meetings</strong><br><small>User</small><br><small class="controls__note">Facilitator in Teams Rooms lists turning on transcription as a setup step. Which policy applies to a room account is not stated.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Loop components in Teams (IsLoopEnabled)</strong><br><small>Tenant</small><br><small class="controls__note">Applies to the entire tenant, not per user. Needs the SharePoint Online administrator role. Listed in the notice as a prerequisite.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -IsLoopEnabled $true</code> <a href="https://learn.microsoft.com/microsoft-365/loop/loop-components-configuration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Collaborative meeting notes in Teams (IsCollabMeetingNotesFluidEnabled)</strong><br><small>Tenant</small><br><small class="controls__note">Applies to the entire tenant, not per user. Listed in the notice as a prerequisite; the Facilitator page says disabling it turns off AI-generated meeting notes for all users.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -IsCollabMeetingNotesFluidEnabled $true</code> <a href="https://learn.microsoft.com/microsoft-365/loop/loop-components-configuration" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -236,12 +240,5 @@ The two Loop settings apply to the entire tenant and cannot be configured at use
 <!-- rationale
 risk: Medium. Speech in the room is transcribed and summarised into notes kept in tenant SharePoint Embedded storage, and Microsoft's notice says the feature needs no extra admin enablement once prerequisites are met.
 cost: Low. Learn says the feature is currently included with Teams Rooms Pro and lists no per-use meter; rooms without a Teams Rooms Pro licence would need one, so the main cost is licence and admin time.
-impact: Medium. People who meet in rooms with Teams Rooms Pro devices see a Take notes button and an on-screen Facilitator; users elsewhere notice nothing.
--->
-
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Facilitator allow or block is reached through Teams admin center > Teams apps > Manage apps > Facilitator > Allow or Block. | Found: select Teams apps > Manage apps. Select Facilitator from the app list. In the actions menu, select Allow or Block. | Fix: Include the intervening menu in controls[0].ui.path and the rendered table: 'Teams apps > Manage apps > Facilitator > actions menu > Allow or Block'. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
-- [unsupported, minor] rationale: impact / behaviour: Users elsewhere notice nothing. | Found: Searched: Facilitator Teams Rooms in-person notes users outside room unaffected participants personal devices access. Opened Facilitator in Teams Rooms and read Rooms release-note search results; neither states that all users elsewhere are unaffected. | Fix: Remove '; users elsewhere notice nothing' from the impact rationale. Keep the supported statement that in-room participants see the Take notes entry point and Facilitator display.
+impact: Medium. People who meet in rooms with Teams Rooms Pro devices see a Take notes button and an on-screen Facilitator.
 -->

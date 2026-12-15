@@ -7,7 +7,7 @@ products: ["Microsoft Teams"]
 summary: "Presenters in Teams meetings on desktop, Mac and web will be able to pause a screen share while attendees see the last frame. No admin setting is documented; brief presenters and the service desk before the January CY2027 preview target."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
-clouds: ["Worldwide (Standard Multi-Tenant)"]
+clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Desktop","Mac","Web"]
 targetDate: "February CY2027"
 previewDate: "January CY2027"
@@ -15,12 +15,12 @@ risk: "low"
 cost: "low"
 impact: "medium"
 defaultState: "user-opt-in"
-action: "prepare"
+action: "review"
 licensing:
   model: "included"
   notes: "The Microsoft Teams service description lists screen sharing as available in Teams Business plans and Teams Enterprise plans. Microsoft has not published anything on licensing specific to pausing a share."
 audiences: ["m365-admin","service-owner","change-adoption","end-user"]
-tags: ["teams","screen-sharing","meeting-policy"]
+tags: ["teams","screen-sharing","meeting-policy","gcc","gcc-high","dod"]
 sources:
   - title: "Microsoft Teams: Pause and update your content privately before resuming screen share"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=582049"
@@ -69,8 +69,8 @@ controls:
     note: "Sets the default for new meetings, not an enforced value; organisers can change it unless a sensitivity label enforces one."
 confidence: "low"
 created: "2026-12-03"
-updated: "2026-12-11"
-roadmapModified: "2026-12-11T00:04:54"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:20:34"
 changes:
   - date: "2026-12-03"
     note: "New briefing: presenters can pause a screen share in Teams meetings on desktop and Mac, targeted for January CY2027."
@@ -86,19 +86,23 @@ changes:
     note: "The roadmap item now lists Web alongside Desktop and Mac; added that Single application acts as Not enabled in a web browser, and the Who can present meeting policy setting as a control."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
-version: 3
+  - date: "2026-12-15"
+    note: "Action changed from prepare to review, as pausing is an optional presenter capability; clouds updated to the record, which now lists GCC, GCC High and DoD alongside Worldwide."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-11"
-  version: 3
+  status: "verified"
+  date: "2026-12-15"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "d9fd1a3f1cf7506deb813f019bdf5efe"
+  hash: "9232a6904a8d92e74317dcfd0b548f7f"
 ---
 
 ## What's changing
@@ -107,7 +111,7 @@ Microsoft plans to let presenters pause a screen share during a Teams meeting, c
 
 According to the roadmap item, while a share is paused attendees see the last frame that was shared, so they can keep reading the paused content. The presenter resumes sharing from the sharing toolbar. The item presents pausing as something each presenter chooses during a meeting, and Microsoft Learn documents no admin setting for it at the time of writing (December 2026).
 
-The roadmap item lists the change as In development, with a Preview target of January CY2027 and a General Availability target of February CY2027, for the Worldwide (Standard Multi-Tenant) cloud on Desktop, Mac and Web. No Message Center post about it has been supplied.
+The roadmap item lists the change as In development, with a Preview target of January CY2027 and a General Availability target of February CY2027, for the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds on Desktop, Mac and Web. No Message Center post about it has been supplied.
 
 ## Why it matters
 
@@ -143,7 +147,7 @@ The operational risk is confusion rather than exposure. Attendees looking at a f
 
 - **Users:** presenters in Teams meetings, per the roadmap item. Who can be a presenter starts from the **Who can present** meeting policy setting, which sets the default for new meetings; organisers can change it unless a sensitivity label enforces a value (controls table, row 3).
 - **Platforms:** Desktop, Mac and Web, as the roadmap item lists them.
-- **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap item lists it.
+- **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap item lists them.
 - **Release:** Preview targeted for January CY2027 and General Availability targeted for February CY2027; status In development.
 - **Prerequisite:** the presenter must be allowed to share under the **Screen sharing mode** setting of their meeting policy; in a web browser, **Single application** functions as **Not enabled**.
 
@@ -190,10 +194,4 @@ Microsoft Learn documents no admin setting or PowerShell parameter for pausing a
 risk: Low. Pausing keeps a presenter's edits off attendees' screens, who keep seeing the last shared frame, and who can share at all is still decided by the existing Screen sharing mode meeting policy setting.
 cost: Low. The Teams service description lists screen sharing in Teams Business and Enterprise plans; the only cost the sources show is time to brief presenters and the service desk. Nothing on licensing specific to pausing is published.
 impact: Medium. Presenters on Teams desktop, Mac and web get a new choice to pause a share, and attendees in their meetings see a still frame while a share is paused.
--->
-
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the standard for this optional presenter capability. | Found: action: "prepare"; defaultState: "user-opt-in". The standard defines review as "an optional capability, or a new control, that changes nothing until an admin or maker chooses it. Check fit." | Fix: Change action from prepare to review. Keep the optional presenter and service-desk briefing advice.
 -->

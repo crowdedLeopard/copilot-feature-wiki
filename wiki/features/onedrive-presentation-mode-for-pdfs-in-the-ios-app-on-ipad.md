@@ -5,7 +5,7 @@ roadmapId: 573697
 topic: "modern-work"
 products: ["OneDrive"]
 summary: "OneDrive for iPad gets a Presentation button in the PDF viewer that locks pages against swipe scrolling. Microsoft says it is on by default with no admin control; no admin action is required, but helpdesk should be told."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["iOS"]
@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. Microsoft's notice names no licence or meter for presentation mode and says it is enabled by default for all OneDrive for Business customers. The Learn PDF features page does not list it."
+  model: "included"
+  notes: "OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, or purchased as a standalone plan. Microsoft has not published licensing specific to presentation mode. MC1558041 says it is enabled by default for all OneDrive for Business customers."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["onedrive","pdf-viewer","mobile","user-experience"]
 sources:
@@ -31,6 +31,9 @@ sources:
   - title: "Features available for PDFs in OneDrive in Web and mobiles/iPads"
     url: "https://learn.microsoft.com/sharepoint/onedrive-pdf-features"
     kind: "learn"
+  - title: "OneDrive service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description"
+    kind: "learn"
 videos: []
 related: ["onedrive-pdf-annotation-for-sensitivity-label-protected-pdfs-in-onedrive-sharepoint-web-vi"]
 controls:
@@ -41,8 +44,8 @@ controls:
     note: "Microsoft's notice MC1558041 says no admin control or tenant configuration is available for this feature."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
-roadmapModified: "2026-10-05T23:03:05"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-23"
     note: "New briefing: presentation mode for PDFs in OneDrive for iPad, rolling out from early December 2026 per MC1558041."
@@ -50,19 +53,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
-version: 1
+  - date: "2026-12-15"
+    note: "Corrected the At rollout check to MC1558041's rollout window, dropping an unsupported app-update claim; licensing now names OneDrive's plan inclusion from the service description; status updated to Rolling out."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
-  version: 1
+  status: "verified"
+  date: "2026-12-15"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
-  unconfirmed: 1
+  claims: 52
+  confirmed: 52
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "9a9fb888d3e92c0e59ee4e0ce3851a37"
+  hash: "53c95d3c676146ec8497dd25da531e92"
 ---
 
 ## What's changing
@@ -71,7 +78,7 @@ Microsoft is adding presentation mode to the OneDrive app for iPad. Users select
 
 Microsoft's notice MC1558041 adds detail: presentation mode supports all PDFs, shows them without editing controls, and does not intentionally change them or create a new copy. Free scrolling or swiping between pages is disabled, and users switch pages only by selecting the on-screen navigation buttons.
 
-The roadmap item is In development with a target of December CY2026 for General Availability, Worldwide (Standard Multi-Tenant), on iOS. MC1558041, published 2026-11-17, says rollout begins in early December 2026 and is expected to complete by late December 2026. Microsoft Learn does not yet describe presentation mode, so this page rests on the roadmap record and the notice.
+The roadmap item is Rolling out with a target of December CY2026 for General Availability, Worldwide (Standard Multi-Tenant), on iOS. MC1558041, published 2026-11-17, says rollout begins in early December 2026 and is expected to complete by late December 2026. Microsoft Learn does not yet describe presentation mode, so this page rests on the roadmap record and the notice.
 
 ## Why it matters
 
@@ -96,7 +103,7 @@ Microsoft's notice says the feature is enabled by default for all OneDrive for B
 
 ## Cost and licensing
 
-Microsoft has not published a licence or meter for presentation mode. The notice says the feature is enabled by default for all OneDrive for Business customers and names no additional licence or charge. The Learn page on PDF features in OneDrive lists freemium and premium PDF features, and presentation mode is not among them at the time of writing (November 2026).
+OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, or purchased as a standalone plan. Microsoft has not published licensing specific to presentation mode. The notice says the feature is enabled by default for all OneDrive for Business customers and names no additional licence or charge. The Learn page on PDF features in OneDrive lists freemium and premium PDF features, and presentation mode is not among them at the time of writing (November 2026).
 
 The known cost is indirect: admin time to brief helpdesk and update user guidance, as the notice recommends.
 
@@ -118,7 +125,7 @@ The known cost is indirect: admin time to brief helpdesk and update user guidanc
 - Identify teams that present from iPads, such as sales or field staff, and brief their managers.
 
 ### At rollout
-- Check with a pilot iPad user that the Presentation button appears in the PDF viewer once the app update reaches them, remembering that rollout runs from early to late December 2026.
+- Check with a pilot iPad user that the Presentation button appears in the PDF viewer during rollout, which Microsoft says begins in early December 2026 and is expected to complete by late December 2026.
 - Direct questions about missing swipe gestures to the on-screen navigation buttons described in the notice.
 
 ### After rollout
@@ -148,12 +155,4 @@ Microsoft's notice says no admin control or tenant configuration is available fo
 risk: Low. Microsoft's notice says presentation mode changes how a PDF is displayed and does not intentionally change file storage, permissions, sharing, retention or audit behaviour.
 cost: Low. The only cost the sources show is admin time to brief helpdesk and update user guidance; no licence or meter for this feature is yet published.
 impact: Low. Only users who open and present PDFs in the OneDrive app on iPad notice it, and they choose to use it by selecting the Presentation button.
--->
-
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: At rollout / behaviour: The Presentation button appears once an app update reaches the iPad user. | Found: Searched: OneDrive iPad PDF Presentation button app update version release presentation mode. Read roadmap, MC1558041, PDF features and returned release-note excerpts; none states an iPad app-update delivery mechanism for this feature. | Fix: Replace the first At rollout bullet with: 'Check with a pilot iPad user that the Presentation button appears in the PDF viewer during rollout, which Microsoft says begins in early December 2026 and is expected to complete by late December 2026.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost / licensing: Licensing is unknown because Microsoft has not published licensing specific to presentation mode. | Found: OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. | Fix: Set licensing.model to included. Replace 'Not yet published' in licensing.notes and the opening licensing sentence with: 'OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, or purchased as a standalone plan. Microsoft has not published licensing specific to presentation mode.' Cite https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description. Retain the narrower feature-specific gap in Open questions and the cost rationale. | Source: https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description
 -->

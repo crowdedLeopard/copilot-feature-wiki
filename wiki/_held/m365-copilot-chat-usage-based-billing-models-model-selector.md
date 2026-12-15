@@ -146,18 +146,20 @@ changes:
     note: "Corrected after verification: the EU Data Boundary note now says Claude Opus 5.5 and Sonnet 5.5 stay in the boundary only with Models hosted within the EU selected and flex routing disabled; the spending-policy path ends at Spending limits."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 123 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 119 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 8
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-15"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 123
-  confirmed: 123
+  claims: 119
+  confirmed: 118
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "6b7df97955df00df7b2e6da8a9f078a8"
 ---
 
@@ -256,4 +258,10 @@ Azure Cost Management shows pay-as-you-go charges and P3 purchase or amortized c
 risk: Medium. This adds a user-driven spend path, and the terms differ by model: Claude Fable 5.1 is not yet covered by the EU Data Boundary processing commitment and some Claude models are covered by Anthropic's own terms. Exposure depends on who has usage-based billing enabled.
 cost: Variable. The meter is Copilot Credits, consumed per interaction under usage-based billing on top of the Microsoft 365 Copilot user subscription licence. Per-model credit rates are not yet published.
 impact: Medium. Licensed users with usage-based billing enabled and credits gain extra model choices; users already under a spending policy with Auto-apply new services on get them with no new enablement action. Others have no access until it is enabled.
+-->
+
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].note; Governance controls: second row / role: Configuring access requests needs the Global administrator role. | Found: To configure the setting in the Microsoft 365 admin center, you need to be assigned to the Global administrator or AI Administrator role. | Fix: Replace 'Needs the Global administrator role.' with 'Needs the Global administrator or AI Administrator role.' in controls[1].note and the rendered second-row note, as documented at https://learn.microsoft.com/copilot/implement/request-access-usage-based-billing-experiences. | Source: https://learn.microsoft.com/copilot/implement/request-access-usage-based-billing-experiences
 -->

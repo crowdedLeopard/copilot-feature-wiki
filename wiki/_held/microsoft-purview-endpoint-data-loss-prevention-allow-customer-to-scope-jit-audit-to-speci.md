@@ -4,18 +4,18 @@ slug: "microsoft-purview-endpoint-data-loss-prevention-allow-customer-to-scope-j
 roadmapId: 562991
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Endpoint DLP just-in-time protection will require explicit audit scope configuration; block-scope users will also continue to have activity recorded. Admins should review who generates JIT audit events today and add them before the December 2026 rollout."
+summary: "Endpoint DLP just-in-time protection will require explicit audit scope configuration; block-scope users will also continue to have activity recorded. Admins should review who generates JIT audit events today and add them before the April 2027 rollout."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "April CY2027"
 previewDate: null
 risk: "medium"
 cost: "low"
 impact: "low"
 defaultState: "unknown"
-action: "act-now"
+action: "prepare"
 licensing:
   model: "included"
   notes: "The Microsoft Purview service description lists Endpoint DLP as Included for Microsoft 365 E5/A5/G5 and the Purview Suite plans it names. No licence or price specific to scoping JIT audit is published at the time of writing (November 2026)."
@@ -47,7 +47,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Data Loss Prevention > Just-in-time protection"
+      path: "Settings > Data Loss Prevention > Just-in-time protection > Devices > Audit covered user activities"
       docs: "https://learn.microsoft.com/purview/endpoint-dlp-get-started-jit"
     api: null
     note: "Microsoft's notice MC1387575 places Audit covered user activities on the Devices tab here; Learn does not yet document that setting."
@@ -61,8 +61,8 @@ controls:
     note: "Existing control, not the audit scope: it sets the location JIT monitors, not which users are audited."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
-roadmapModified: "2026-09-14T23:03:47"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-19"
     note: "New briefing: JIT audit scoping in Endpoint DLP, with the notice's rollout window and the gap between the notice and Microsoft Learn."
@@ -76,19 +76,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
-version: 2
+  - date: "2026-12-15"
+    note: "Extended the audit-scope control path to the Devices tab and Audit covered user activities from MC1387575; updated dates to the April CY2027 target and late April 2027 rollout, and moved the action to prepare."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
-  version: 2
+  status: "held"
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
+  claims: 64
   confirmed: 61
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "a97cbb53ea0ef407370683bf6e8278c4"
+  unconfirmed: 1
+  contradicted: 2
+  attempts: 1
+  hash: "6e22613a8aadc643dc8971909c6c972a"
 ---
 
 ## What's changing
@@ -99,7 +103,7 @@ Microsoft's notice MC1387575 gives the detail. It says audit logging "must be ex
 
 The audited activities the notice lists are printing, transfers to removable media or network shares, copying or moving files using Remote Desktop Protocol or an unapproved Bluetooth app, and uploading files to a restricted cloud service domain.
 
-The roadmap item is In development, with a target of December CY2026 and release phase General Availability. The notice, updated 14 September 2026, moves the start of the rollout to mid-December 2026 (previously mid-September) with completion expected by end of December 2026. Microsoft Learn's just-in-time protection pages do not yet describe the Audit covered user activities setting (at the time of writing, November 2026), so its behaviour here is as the notice and roadmap describe it.
+The roadmap item is In development, with a target of April CY2027 and release phase General Availability. The notice, updated 14 December 2026, moves the start of the rollout to late April 2027 (previously mid-December 2026) with completion expected by end of April 2027 (previously end of December 2026). Microsoft Learn's just-in-time protection pages do not yet describe the Audit covered user activities setting (at the time of writing, December 2026), so its behaviour here is as the notice and roadmap describe it.
 
 ## Why it matters
 
@@ -135,7 +139,7 @@ Microsoft's notice says admins managing Microsoft Purview Endpoint DLP and JIT p
 
 - **Devices:** Learn lists JIT protection support for Windows 10, Windows 11 and the three most recent macOS versions. The roadmap lists the platform as Web.
 - **Cloud:** the roadmap record lists Worldwide (Standard Multi-Tenant).
-- **Rollout:** the notice gives mid-December to end of December 2026; the roadmap target is December CY2026.
+- **Rollout:** the notice gives late April to end of April 2027; the roadmap target is April CY2027.
 - **Prerequisite:** the notice asks for anti-malware client 4.18.26060 or later; Learn gives 4.18.23080 as the JIT minimum.
 - **Roles:** Learn's JIT pages name no role for changing the setting at the time of writing (November 2026).
 
@@ -162,14 +166,14 @@ Microsoft's notice says admins managing Microsoft Purview Endpoint DLP and JIT p
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users and groups just-in-time protection audits and blocks</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft's notice MC1387575 places Audit covered user activities on the Devices tab here; Learn does not yet document that setting.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Data Loss Prevention › Just-in-time protection <a href="https://learn.microsoft.com/purview/endpoint-dlp-get-started-jit" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups just-in-time protection audits and blocks</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft's notice MC1387575 places Audit covered user activities on the Devices tab here; Learn does not yet document that setting.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Data Loss Prevention › Just-in-time protection › Devices › Audit covered user activities <a href="https://learn.microsoft.com/purview/endpoint-dlp-get-started-jit" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether just-in-time protection monitors Devices</strong><br><small>Tenant</small><br><small class="controls__note">Existing control, not the audit scope: it sets the location JIT monitors, not which users are audited.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Data Loss Prevention › Just-in-time protection › Choose which locations to monitor › Devices <a href="https://learn.microsoft.com/purview/endpoint-dlp-get-started-jit" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 The notice names two scopes, audit and block. The roadmap item speaks of including or excluding users and groups, while the notice describes explicit inclusion; the setting's exact options are not yet documented on Learn.
 
-The path in the table is the Learn page's route to Just-in-time protection settings. The notice places Audit covered user activities on the Devices tab of that page; Learn does not yet document that setting. Microsoft Learn documents no PowerShell, Graph or other API for JIT protection settings at the time of writing (November 2026), so changes are made in the portal. Learn's JIT pages name no role needed to change the setting at the time of writing.
+The path in the table follows the Learn page's route to Just-in-time protection settings, then the Devices tab and the Audit covered user activities setting that Microsoft's notice MC1387575 gives; Learn does not yet document that tab or setting. Microsoft Learn documents no PowerShell, Graph or other API for JIT protection settings at the time of writing (November 2026), so changes are made in the portal. Learn's JIT pages name no role needed to change the setting at the time of writing.
 
 ## Open questions
 
@@ -184,8 +188,11 @@ cost: Low. The only cost the sources show is admin time and client updates; Endp
 impact: Low. Admins who manage Endpoint DLP and just-in-time protection notice first; users in block scope see JIT blocking as before, and out-of-scope users see no change on their device.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].ui: docs; Governance controls table / admin-path: The linked Learn page documents the audit control's Devices tab and Audit covered user activities setting. | Found: Select Settings > Data Loss Prevention > Just-in-time protection. 3. Under Choose which locations to monitor, select the checkbox next to Devices. 4. Under Fallback action in case of failure, select Allow users to complete actions. | Fix: Keep the notice-supported path, but change controls[0].ui.docs and that table row's reference link to https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1387575, which actually gives the Devices tab and Audit covered user activities setting. Keep the existing Learn source for the general JIT settings route. | Source: https://learn.microsoft.com/purview/endpoint-dlp-get-started-jit
+- [unsupported, blocker] controls[0].governs; Governance controls table / applicability: The Audit covered user activities control decides which users and groups JIT both audits and blocks. | Found: Searched: Purview "Audit covered user activities" "block"; "just-in-time" "Audit covered user activities". Read MC1387575 and both JIT guides. The notice identifies audit behavior and distinguishes block scope; no source read says this setting configures block scope. | Fix: Replace controls[0].governs and the matching table label with 'Whether just-in-time protection audits covered user activities'. This describes the documented setting without claiming that the audit toggle configures blocking scope.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance / Before rollout / admin-path: Microsoft Purview portal > Settings > Data Loss Prevention > Just-in-time protection reaches the page holding audit and block scoping. | Found: Sign in to the Microsoft Purview portal. 2. Select Settings > Data Loss Prevention > Just-in-time protection. | Fix: Extend controls[0].ui.path and the corresponding rendered table path to 'Settings > Data Loss Prevention > Just-in-time protection > Devices > Audit covered user activities'. MC1387575 supplies the final tab and setting; retain the note explaining that Learn does not yet document them. | Source: https://learn.microsoft.com/purview/endpoint-dlp-get-started-jit
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: The checklist's monitoring and prerequisite checks are represented in the controls table. | Found: Check the anti-malware client version ... using the Learn Advanced hunting query or the Diagnostics page. ... Validate in Activity explorer ... Table rows: Which users and groups just-in-time protection audits and blocks; Whether just-in-time protection monitors Devices. | Fix: The Before rollout client-version check through Advanced hunting or Diagnostics, and the After rollout Activity explorer validation, have no corresponding rows in the controls table.
 -->

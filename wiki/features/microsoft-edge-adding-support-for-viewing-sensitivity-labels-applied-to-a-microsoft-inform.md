@@ -4,8 +4,8 @@ slug: "microsoft-edge-adding-support-for-viewing-sensitivity-labels-applied-to-a
 roadmapId: 489232
 topic: "modern-work"
 products: ["Microsoft Edge"]
-summary: "Microsoft plans to show the sensitivity label on MIP protected PDFs in Edge's new PDF viewer. Microsoft has not stated a default or a switch, so check which PDF reader your users get and who opens protected PDFs."
-status: "in-development"
+summary: "The roadmap lists as launched the display of the sensitivity label on MIP protected PDFs in Edge's new PDF viewer. Microsoft has not stated a default or a switch, so check which PDF reader your users get and who opens protected PDFs."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -49,8 +49,11 @@ sources:
   - title: "Learn about sensitivity labels: encryption"
     url: "https://learn.microsoft.com/purview/encryption-sensitivity-labels"
     kind: "learn"
+  - title: "Microsoft Edge and Adobe partner to improve the PDF experience"
+    url: "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481"
+    kind: "blog"
 videos: []
-related: ["sensitivity-labels","microsoft-edge-allow-users-to-translate-pdf-documents-into-their-preferred-language","onedrive-pdf-annotation-for-sensitivity-label-protected-pdfs-in-onedrive-sharepoint-web-vi","endpoint-dlp"]
+related: ["sensitivity-labels","microsoft-edge-built-in-pdf-reader-powered-by-adobe-engine","microsoft-edge-allow-users-to-translate-pdf-documents-into-their-preferred-language","endpoint-dlp"]
 controls:
   - governs: "Whether Edge uses the new Adobe Acrobat powered PDF reader (deprecated policy)"
     scope: "tenant"
@@ -62,7 +65,7 @@ controls:
       kind: "other"
       call: "Registry: SOFTWARE\\Policies\\Microsoft\\Edge, value NewPDFReaderEnabled (REG_DWORD)"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled"
-    note: "Deprecated from Edge 156, planned obsolete from 162. The roadmap says this feature is in the new PDF viewer; Learn does not say this policy governs label display."
+    note: "Deprecated from Edge 156, planned obsolete from 162. Selects the Adobe Acrobat powered built-in PDF reader for all PDF files; it is not a separate label-display setting."
   - governs: "A setting that shows or hides the sensitivity label in the PDF viewer"
     scope: "tenant"
     ui: null
@@ -70,8 +73,8 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-12-05"
-roadmapModified: "2026-12-04T23:11:33"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-21"
     note: "New briefing on the planned sensitivity label display for MIP protected PDFs in Edge's new PDF viewer."
@@ -91,11 +94,15 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
-version: 3
+  - date: "2026-12-15"
+    note: "Status updated to Launched; the NewPDFReaderEnabled note now says the policy selects the new built-in PDF reader, and the Edge and Adobe FAQ's version 156 legacy-engine removal date is added beside the policy's version 162 date."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-10"
-  version: 3
+  status: "verified"
+  date: "2026-12-15"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 40
@@ -103,16 +110,16 @@ verification:
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "8145a5e880d95609b08b4a5a3264877d"
+  hash: "9f6b9dd312dccf276c729a258b527619"
 ---
 
 ## What's changing
 
-Microsoft plans to let users see the sensitivity label applied to a Microsoft Information Protection (MIP) protected PDF when they open it in the new PDF viewer in Microsoft Edge. The roadmap item says the aim is that enterprise customers are well informed of the data classification so they can handle such documents appropriately.
+This change lets users see the sensitivity label applied to a Microsoft Information Protection (MIP) protected PDF when they open it in the new PDF viewer in Microsoft Edge. The roadmap item says the aim is that enterprise customers are well informed of the data classification so they can handle such documents appropriately.
 
-The roadmap still lists In development with a December CY2026 target, but Microsoft's Stable channel release notes for version 138.0.3351.55, dated June 26, 2025, already describe sensitivity-label viewing in the new built-in PDF reader as available through a controlled feature rollout. Learn's page on the Edge PDF reader already says users can view MIP protected files saved locally or in the cloud, and that the file opens if the signed-in profile has at least view permissions. Learn also documents a built-in PDF reader powered by Adobe Acrobat's rendering engine, controlled by the NewPDFReaderEnabled policy; whether that is the viewer this item means is the roadmap's wording ("the new PDF viewer"), not something Learn states.
+The roadmap lists the item as Launched with a December CY2026 target, and Microsoft's Stable channel release notes for version 138.0.3351.55, dated June 26, 2025, describe sensitivity-label viewing in the new built-in PDF reader as available through a controlled feature rollout. Learn's page on the Edge PDF reader already says users can view MIP protected files saved locally or in the cloud, and that the file opens if the signed-in profile has at least view permissions. Learn also documents a built-in PDF reader powered by Adobe Acrobat's rendering engine, controlled by the NewPDFReaderEnabled policy. The policy selects the new built-in PDF reader; the Stable release notes document label viewing in the new built-in PDF reader.
 
-The roadmap record shows the status as In development, with a target of December CY2026, for Worldwide (Standard Multi-Tenant), on the Web platform, at General Availability. These are Microsoft's targets, not commitments. Microsoft has not stated what happens on arrival. Microsoft's Stable channel release notes describe a controlled feature rollout; the feature might not yet be visible on every device.
+The roadmap record shows the status as Launched, with a target of December CY2026, for Worldwide (Standard Multi-Tenant), on the Web platform, at General Availability. Microsoft has not stated what happens on arrival. Microsoft's Stable channel release notes describe a controlled feature rollout; the feature might not yet be visible on every device.
 
 ## Why it matters
 
@@ -135,7 +142,7 @@ Microsoft has not stated what happens on arrival or whether an administrator can
 
 **Change & support**
 - Expect help-desk questions from users who see a label they do not recognise on a PDF. Microsoft's Stable channel release notes describe a controlled feature rollout; the feature might not yet be visible on every device. Helpdesk briefing is the main control.
-- The NewPDFReaderEnabled policy is deprecated from Microsoft Edge version 156 and planned to become obsolete from version 162, after which organisations can no longer use it to opt out of the new PDF reader.
+- The NewPDFReaderEnabled policy is deprecated from Microsoft Edge version 156 and planned to become obsolete from version 162, after which organisations can no longer use it to opt out of the new PDF reader. Microsoft's Edge and Adobe FAQ instead schedules removal of the legacy engine for Edge version 156; the published retirement timing differs.
 
 ## Cost and licensing
 
@@ -170,12 +177,12 @@ Learn's protected PDF page lists work or school credentials as the supported sig
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Edge uses the new Adobe Acrobat powered PDF reader (deprecated policy)</strong><br><small>Tenant</small><br><small class="controls__note">Deprecated from Edge 156, planned obsolete from 162. The roadmap says this feature is in the new PDF viewer; Learn does not say this policy governs label display.</small></td><td data-label="Admin UI"><strong>Group Policy (ADMX)</strong><br>Administrative Templates › Microsoft Edge › Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated) <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry: SOFTWARE\Policies\Microsoft\Edge, value NewPDFReaderEnabled (REG_DWORD)</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Edge uses the new Adobe Acrobat powered PDF reader (deprecated policy)</strong><br><small>Tenant</small><br><small class="controls__note">Deprecated from Edge 156, planned obsolete from 162. Selects the Adobe Acrobat powered built-in PDF reader for all PDF files; it is not a separate label-display setting.</small></td><td data-label="Admin UI"><strong>Group Policy (ADMX)</strong><br>Administrative Templates › Microsoft Edge › Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated) <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry: SOFTWARE\Policies\Microsoft\Edge, value NewPDFReaderEnabled (REG_DWORD)</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A setting that shows or hides the sensitivity label in the PDF viewer</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The controls table includes the NewPDFReaderEnabled policy, which Learn describes as choosing the new Adobe Acrobat powered PDF reader. It is deprecated, and Learn does not state that it governs label display. Microsoft Learn documents no setting that shows or hides the sensitivity label in the PDF viewer at the time of writing (November 2026).
+The controls table includes the NewPDFReaderEnabled policy, which Learn describes as choosing the new Adobe Acrobat powered PDF reader. It is deprecated. The policy selects the new built-in PDF reader; the Stable release notes document label viewing in the new built-in PDF reader. Microsoft Learn documents no setting that shows or hides the sensitivity label in the PDF viewer at the time of writing (November 2026).
 
 The Edge PDF reader page says the signed-in profile needs at least view permissions to open a protected PDF.
 
@@ -185,17 +192,10 @@ The Edge PDF reader page says the signed-in profile needs at least view permissi
 - Is there an Edge policy or management service setting that turns the label display off? Watch the Edge policy reference and the PDF reader page on Learn.
 - Is sensitivity-label display covered on macOS?
 - Does the display cover labels applied without encryption, or only PDFs protected by MIP encryption?
-- Is the feature tied to the new PDF viewer that the NewPDFReaderEnabled policy selects, and what does the viewer do once that policy becomes obsolete?
+- What does the PDF viewer do once the NewPDFReaderEnabled policy becomes obsolete?
 
 <!-- rationale
 risk: Low. The roadmap describes displaying a label already applied to a protected PDF; no new data access, sharing or autonomous action is described, and no default is stated.
 cost: Low. Microsoft Learn says a licence is required for MIP and names no separate licence or meter for this feature, so the known cost is admin and communication time.
 impact: Low. The roadmap describes a read-only display of the label for people who open MIP protected PDFs in Edge; it does not describe any change to who can open them.
--->
-
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Risk assessment: Change & support; Governance guidance: Before rollout / behaviour: The policy reference plans NewPDFReaderEnabled obsolescence starting in Edge version 162. | Found: The policy will remain supported for a minimum of 6 major releases and is planned to become obsolete starting in Microsoft Edge version 162. | Fix: Keep the policy reference's version 162 target. Add: 'Microsoft's Edge/Adobe FAQ instead schedules legacy-engine removal for Edge version 156; the published retirement timing differs.' Cite https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481, which says 'the legacy engine in the Microsoft Edge PDF solution is scheduled to be removed in Edge version 156'. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled
-- [supported, minor] controls[0].note; What's changing; Governance controls; Open questions / applicability: The reader-selection control is qualified as not explicitly confirmed to govern this feature's label display. | Found: If you enable this policy, Microsoft Edge will use the new Adobe Acrobat powered built-in PDF reader to open all PDF files. | Fix: Replace the row's applicability caveat with 'Selects the Adobe Acrobat powered built-in PDF reader for all PDF files; it is not a separate label-display setting.' In What's changing and Governance controls, replace the repeated viewer-identity uncertainty with 'The policy selects the new built-in PDF reader; the Stable release notes document label viewing in the new built-in PDF reader.' Remove the reader-identity part of the final Open question, retaining the question about obsolescence. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled
 -->

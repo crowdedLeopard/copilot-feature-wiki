@@ -5,7 +5,7 @@ roadmapId: 569205
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Every Teams user gets an option in the profile menu to pause all Teams notifications for a chosen period, after which their existing settings resume. Microsoft says no admin action is required; tell users and brief the help desk."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
@@ -53,8 +53,8 @@ controls:
     note: "MC1465768 says no admin action is required; pausing is each user's own choice from the profile menu."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
-roadmapModified: "2026-09-16T22:57:03"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-28"
     note: "New briefing: users can pause all Teams notifications for a chosen period, rolling out to all clouds per MC1465768, with no documented admin control."
@@ -64,19 +64,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 46 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 50 statements not yet confirmed"
-version: 1
+  - date: "2026-12-15"
+    note: "Corrected the Data exposure bullet and risk rationale to say only that the notice describes pausing without changing existing notification settings; status updated to Launched per the roadmap record."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
-  version: 1
+  status: "verified"
+  date: "2026-12-15"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 48
-  unconfirmed: 2
+  claims: 46
+  confirmed: 46
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "b5407030301be55cbd7ad0d38c39da27"
+  hash: "c70ef69e56d5abc554441a8679027c3b"
 ---
 
 ## What's changing
@@ -85,7 +89,7 @@ Microsoft Teams is adding a way for users to pause all their Teams notifications
 
 According to MC1465768, users reach the option from the profile menu in the upper-right corner of the Teams application and pick how long to pause for. When the pause period ends, notifications resume automatically using the user's existing notification preferences. The notice says no admin action is required and recommends telling users about the capability.
 
-The roadmap item is at status Rolling out, with a target date of September CY2026, release phases General Availability and Targeted Release, the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds, and the Android, Desktop, iOS, Mac and Web platforms. MC1465768, last updated on 10 November 2026, gives Targeted Release (Worldwide) as beginning mid-September 2026 and expected to complete by early October 2026, and General Availability (Worldwide, GCC, GCC High, DoD) as beginning early October 2026 and expected to complete by end November 2026 (previously late October). The notice sets no act-by date.
+The roadmap item is at status Launched, with a target date of September CY2026, release phases General Availability and Targeted Release, the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds, and the Android, Desktop, iOS, Mac and Web platforms. MC1465768, last updated on 10 November 2026, gives Targeted Release (Worldwide) as beginning mid-September 2026 and expected to complete by early October 2026, and General Availability (Worldwide, GCC, GCC High, DoD) as beginning early October 2026 and expected to complete by end November 2026 (previously late October). The notice sets no act-by date.
 
 ## Why it matters
 
@@ -97,7 +101,7 @@ For roles that depend on Teams alerts (on-call staff, incident responders, peopl
 
 **Data exposure**
 
-- No change described: pausing alters when a user is alerted, not what data Teams holds or who can see it. MC1465768 identifies no compliance considerations.
+- No change described: the notice describes pausing notifications without changing existing notification settings. MC1465768 identifies no compliance considerations.
 
 **Security & identity**
 
@@ -165,14 +169,7 @@ Microsoft Learn documents no Teams admin center setting or Teams PowerShell para
 - Will Microsoft add an admin setting or usage report for pausing? Watch the Teams settings and policies reference.
 
 <!-- rationale
-risk: Low. Pausing is each user's own choice, touches no new data and leaves notification settings unchanged; the exposure is a user missing an urgent message while paused.
+risk: Low. Pausing is each user's own choice and leaves notification settings unchanged; the exposure is a user missing an urgent message while paused.
 cost: Low. The feature is part of Teams, which each user needs a licence for; Microsoft names no separate licence or meter, so the only cost shown is telling users and the help desk.
 impact: High. Microsoft's notice says all Microsoft Teams users are affected, on desktop, web and mobile; behaviour changes only for those who choose to pause.
--->
-
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: Pausing touches no new data and does not change what data Teams holds. | Found: Searched: 'Teams pause notifications data permissions'. Read MC1465768 and teams-admin. They describe unchanged notification settings, not unchanged data storage or the absence of additional data handling. | Fix: Replace 'pausing alters when a user is alerted, not what data Teams holds or who can see it' with 'the notice describes pausing notifications without changing existing notification settings'. Remove 'touches no new data and' from the risk rationale.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Pausing does not change who can see Teams data. | Found: Searched: 'Teams pause notifications data permissions'. Read MC1465768 and teams-admin. Neither describes the pause's effect on who can see Teams data. | Fix: Replace 'pausing alters when a user is alerted, not what data Teams holds or who can see it' with 'the notice describes pausing notifications without changing existing notification settings'. Keep the separate statement about the notice identifying no compliance considerations.
 -->

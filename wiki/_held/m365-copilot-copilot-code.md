@@ -151,18 +151,20 @@ changes:
     note: "Corrected the shared-app data access, work-account sign-in and default permission-prompt statements, removed the unsupported claim that publishing is in preview, and set the action to act-now for the MC1587361 rollout."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 112 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 116 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 8
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-15"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 112
-  confirmed: 112
+  claims: 116
+  confirmed: 113
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "65d1c22b0499ed7f2ceef136d68c5cb8"
 ---
 
@@ -268,8 +270,12 @@ cost: Variable. Usage is metered in Copilot Credits through a spending policy, o
 impact: Medium. Makers and developers who are included notice it; Microsoft Learn says only users in a spending policy for Copilot Code can build apps, so other users are not reached until included.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState / default: Microsoft has not stated Copilot Code's default state. | Found: Copilot Code execution location | On (cloud only) | This policy setting controls where Copilot Code can run agent sessions: on the user's device, in the cloud, or both. Admins can restrict this to manage cost or data residency, On if the admin has configured billing for Copilot Code. | Fix: Set defaultState to 'on' and state: 'For eligible work accounts covered by an enabled spending policy that includes Code, the documented default execution location is cloud only. Spending policies have Auto-apply new services enabled by default, so existing policies can provide that coverage.' Cite https://learn.microsoft.com/copilot/code/code-admin and https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits. | Source: https://learn.microsoft.com/copilot/code/code-admin
+- [contradicted, blocker] What's changing: paragraph 2; Governance guidance: At rollout / behaviour: Building does not publish an app, and publishing happens only when the user asks for it. | Found: Your app saves automatically as you work. The first time Code builds your app, it's published automatically. After that, your changes stay private to you until you publish again. | Fix: Replace the publishing statement with: 'The first time Code builds an app, it is published automatically. Subsequent changes stay private until the user selects Publish or asks Code to publish again.' In Governance guidance, replace 'publishing is a separate step' with 'the first build publishes automatically, while later changes require publishing again'. Cite https://learn.microsoft.com/copilot/code/use-code#publish-your-app. | Source: https://learn.microsoft.com/copilot/code/use-code
+- [contradicted, blocker] Why it matters: paragraph 2; Open questions: existing spending policies / absence: Microsoft has not stated which existing spending policies will include Code when general availability arrives. | Found: When a spending policy has Auto-apply new services turned on, newly supported Microsoft Copilot services and agents are automatically added to the policy as they become available. | Fix: Replace the absence with: 'Existing spending policies with Auto-apply new services turned on automatically include newly supported services as they become available; policies with it turned off require an administrator to add them.' Replace the corresponding open question with advice to review that toggle and the policy's selected services. Cite https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#select-agents-and-services and https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits, which lists Code as supported. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / applicability: Managed Runtime apps inherit the default environment group's connector, sharing and external-content settings. | Found: Every app inherits the default environment group settings, which control what it can connect to, who it can be shared with, and what external content it can load. | Fix: Add: 'The detailed security and governance page qualifies this for existing Power Platform customers: apps respect existing environment routing, environment groups and advanced connector policies.' Cite https://learn.microsoft.com/copilot/managed-runtime/managed-runtime-security-governance, which says existing configurations are preserved and defaults apply where no routing configuration exists. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/
+- [supported, minor] Risk assessment: Data exposure / applicability: Apps on Copilot Managed Runtime inherit the default environment group's connector, sharing and external-content settings. | Found: Every app inherits the default environment group settings, which control what it can connect to, who it can be shared with, and what external content it can load. | Fix: Add: 'The detailed security and governance page qualifies this for existing Power Platform customers: apps preserve existing environment routing, environment groups and advanced connector policies. The Microsoft-managed default environment group applies where there is no existing routing configuration.' Cite https://learn.microsoft.com/copilot/managed-runtime/managed-runtime-security-governance#route-app-creators-to-governed-environments. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/
 -->

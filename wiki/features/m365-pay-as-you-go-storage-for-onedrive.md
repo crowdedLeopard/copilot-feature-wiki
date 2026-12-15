@@ -5,7 +5,7 @@ roadmapId: 562352
 topic: "modern-work"
 products: ["OneDrive"]
 summary: "A new metered service, Microsoft 365 OneDrive Storage, lets administrators raise selected users' OneDrive limits above their licence and pay for the overage. Nothing changes until an administrator sets up billing."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -18,14 +18,14 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "consumption"
-  notes: "Pay-as-you-go: only usage above each account's licensed entitlement is billed, at $0.20/GB/month on Microsoft's pricing page. Requires an Azure subscription and resource group, and at least one SharePoint licence in the tenant."
+  notes: "Pay-as-you-go: only usage above each account's licensed entitlement is billed, at a list price of $0.20 USD per GB per month. Requires an Azure subscription and resource group, and at least one SharePoint licence in the tenant."
 audiences: ["m365-admin","finops","service-owner"]
 tags: ["onedrive","pay-as-you-go","usage-based-billing","cost-management","finops","m365-admin-center","licensing","powershell"]
 sources:
   - title: "Microsoft 365 Roadmap 562352"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=562352"
     kind: "roadmap"
-  - title: "Add more OneDrive and SharePoint storage to your Microsoft 365 subscription"
+  - title: "Add more SharePoint and OneDrive storage to your Microsoft 365 subscription"
     url: "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space"
     kind: "learn"
   - title: "Set up and manage pay-as-you-go billing in the Billing node of the Microsoft 365 admin center"
@@ -89,8 +89,8 @@ controls:
     note: "General control: Microsoft has not confirmed how it interacts with OneDrive Storage. Values above a user's licence are rounded down."
 confidence: "high"
 created: "2026-11-16"
-updated: "2026-11-25"
-roadmapModified: "2026-11-25T00:10:31"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this item: documents the OneDrive Storage pay-as-you-go service, its set-up path, meter, budget behaviour and per-user limit controls."
@@ -102,19 +102,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
-version: 2
+  - date: "2026-12-15"
+    note: "Corrected after the independent check: setup roles now attributed to the Billing node prerequisites; $0.20 per GB per month described as the list price, with the Azure consumption discount noted; status now reads Launched, as the roadmap record does."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
-  version: 2
+  status: "verified"
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "4d2ddca94d27d41714eb9e47f4f94a2b"
+  hash: "d62ec85ab11b875bf1f6862396512ac0"
 ---
 
 ## What's changing
@@ -123,7 +127,7 @@ Microsoft is adding Microsoft 365 OneDrive Storage, a pay-as-you-go service that
 
 On Learn, the service works through a billing policy in the Microsoft 365 admin center. After the policy is connected to the service, an administrator raises the individual user's OneDrive storage limit above the licensed quota. Learn says the maximum value remains 25,600 GB and that only usage above the licensed quota is billed. If an administrator later disconnects the service while accounts are over their quota, enforcement of the quota resumes.
 
-The roadmap item is Rolling out, with a preview date of July CY2026 and a General Availability target of November CY2026, for Worldwide (Standard Multi-Tenant) on the web. Microsoft's notice MC1477185 (published 2026-09-22, updated 2026-10-06) says public preview is available to all commercial tenants, and General Availability rollout begins in early November 2026 and is expected to complete by early December 2026. The same post says Microsoft is no longer releasing to gov clouds at this time and will announce that separately. The post sets no act-by date and says no action is required if you do not want to use pay-as-you-go storage.
+The roadmap item is Launched, with a preview date of July CY2026 and a General Availability target of November CY2026, for Worldwide (Standard Multi-Tenant) on the web. Microsoft's notice MC1477185 (published 2026-09-22, updated 2026-10-06) says public preview is available to all commercial tenants, and General Availability rollout begins in early November 2026 and is expected to complete by early December 2026. The same post says Microsoft is no longer releasing to gov clouds at this time and will announce that separately. The post sets no act-by date and says no action is required if you do not want to use pay-as-you-go storage.
 
 ## Why it matters
 
@@ -137,7 +141,7 @@ Plan it as a finance decision as much as an admin one. Decide who may approve ra
 - Microsoft documents additional storage above licensed quotas; the cited setup documentation does not discuss changes to content-access permissions. Billing setup asks for a Region, which Learn says determines where the tenant ID and usage data are stored.
 
 **Security & identity**
-- Setup needs Azure rights and a Microsoft 365 role. Learn lists Owner or Contributor on the Azure subscription and resource group, and SharePoint Administrator or Global Administrator for the admin centre. Keep that role set narrow, since connecting a policy creates a recurring charge.
+- Setup needs Azure rights and a Microsoft 365 role. The Billing node page lists Owner or Contributor on the Azure subscription and resource group, and one of SharePoint Administrator, Billing Administrator, AI Administrator or Global Administrator to complete its tasks. Keep that role set narrow, since connecting a policy creates a recurring charge.
 
 **Autonomy & actions**
 - Nothing grows on its own: Learn describes setting a storage limit above the licensed quota as an administrator action per user. Large uploads, sync clients or ransomware-style file growth in an account with a raised limit would be billed rather than blocked, so raise limits selectively.
@@ -150,7 +154,7 @@ Plan it as a finance decision as much as an admin one. Decide who may approve ra
 
 **Licence.** Microsoft's billing setup page says the tenant must have at least one SharePoint licence, or a licence that includes SharePoint. Learn's OneDrive page lists an Azure subscription, a resource group and the Azure roles above as prerequisites, and no separate OneDrive licence.
 
-**Meter.** Microsoft's pay-as-you-go pricing page counts the gigabytes of data that exceed each account's licensed storage entitlement, and lists $0.20/GB/month (shown on the invoice as $0.00667/GB/day). That page is the pricing source at the time of writing (November 2026); the OneDrive page describes the service as entering public preview in July 2026, and Microsoft has not said whether the price changes at General Availability. Example, built from the published rate: 500 GB above entitlement across all accounts for a month would be 500 x $0.20 = $100.
+**Meter.** Microsoft's pay-as-you-go pricing page counts the gigabytes of data that exceed each account's licensed storage entitlement, and lists $0.20/GB/month (shown on the invoice as $0.00667/GB/day). That page is the pricing source at the time of writing (November 2026); the OneDrive page describes the service as entering public preview in July 2026, and Microsoft has not said whether the price changes at General Availability. Microsoft's storage page gives $0.20 USD per GB per month as the list price. An Azure consumption discount, where held, applies to pay-as-you-go storage. Example, built from the published list price: 500 GB above entitlement across all accounts for a month would be 500 x $0.20 = $100.
 
 **Cap.** A budget per billing policy sends alerts, optionally up to four more thresholds between 1% and 99% besides the 100% default. It does not stop billing. Spending can be viewed on the policy's Budget tab, where data can take up to four hours to appear, and in Microsoft Cost Management for Azure.
 
@@ -160,7 +164,7 @@ Plan it as a finance decision as much as an admin one. Decide who may approve ra
 
 - **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant). The OneDrive Learn page says the product is not currently available to education, GCC, or Microsoft 365 operated by 21Vianet in China customers; MC1477185 says gov cloud release is paused.
 - **Users:** on the Billing node page, the All users option is applied automatically for services other than Microsoft Copilot ones, so the billing policy itself cannot be limited to a group. Which individual accounts can exceed their licensed quota is controlled by the storage limit set per user.
-- **Roles:** the OneDrive Learn page names SharePoint Administrator or Global Administrator for the admin centre; the Billing node page lists SharePoint Administrator, Billing Administrator, AI Administrator and Global Administrator. Both also require Owner or Contributor on the Azure subscription and resource group.
+- **Roles:** the OneDrive Learn page refers to the shared Billing node prerequisites, which list SharePoint Administrator, Billing Administrator, AI Administrator or Global Administrator. They also require Owner or Contributor on the Azure subscription and resource group.
 - **Platform and rollout:** web, with GA rollout starting early November 2026 per MC1477185.
 
 ## Governance guidance
@@ -210,13 +214,6 @@ The budget page gives the path Copilot > Billing & usage, while the Billing node
 
 <!-- rationale
 risk: Medium. Nothing is billed until an administrator connects a billing policy, but once connected, a budget only sends alerts: Microsoft states that reaching 100% of the budget does not stop the service or billing.
-cost: Variable. Metered per GB per month of OneDrive data above each account's licensed entitlement; Microsoft's pricing page lists $0.20/GB/month, billed through an Azure subscription.
+cost: Variable. Metered per GB per month of OneDrive data above each account's licensed entitlement; Microsoft's list price is $0.20 USD per GB per month, billed through an Azure subscription.
 impact: Low. Administrators set it up, and only the users whose storage limit is raised see more space; users who stay within their licensed quota notice nothing.
--->
-
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Scope: Roles / role: SharePoint Administrator or Global Administrator can perform setup, attributed to the OneDrive Learn page. | Found: You must have one of the following roles to complete the tasks in this article: SharePoint Administrator; Billing Administrator; AI Administrator; Global Administrator | Fix: Replace the outdated separate-role-list attribution in Scope with: 'The OneDrive Learn page now refers to the shared Billing node prerequisites, which list SharePoint Administrator, Billing Administrator, AI Administrator or Global Administrator.' In Security & identity, attribute the roles to the Billing node page. Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node. | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node
-- [supported, minor] licensing.notes; Cost and licensing: Meter; rationale: cost / cost: Microsoft publishes a price of $0.20 per GB per month for OneDrive Storage. | Found: All four options have a list price of $0.20 USD per GB per month. If your organization has an Azure consumption discount, it applies to the two pay-as-you-go options, not to storage packs. | Fix: Describe $0.20 USD/GB/month as the list price in the licensing notes, Meter paragraph and cost rationale. Add to the Meter paragraph: 'An Azure consumption discount, where held, applies to pay-as-you-go storage.' Source: https://learn.microsoft.com/microsoft-365/commerce/add-storage-space. | Source: https://learn.microsoft.com/microsoft-365/commerce/add-storage-space
 -->

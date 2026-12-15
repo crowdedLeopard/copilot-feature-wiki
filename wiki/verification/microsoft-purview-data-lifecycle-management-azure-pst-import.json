@@ -3,7 +3,7 @@
   "roadmapId": 557559,
   "title": "Microsoft Purview: Azure PST Import to Exchange Online mailboxes",
   "status": "verified",
-  "date": "2026-11-27",
+  "date": "2026-12-15",
   "version": 24,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 76,
-    "confirmed": 76,
+    "claims": 78,
+    "confirmed": 78,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately separates the planned PowerShell-only import from the existing Purview import service. Its rollout dates, prerequisites, licensing context and Azure storage controls are supported by Microsoft's notice and documentation.",
+  "summary": "The briefing accurately reports Microsoft's planned rollout and administrator-driven import workflow. The storage permissions, Azure role-assignment controls, published bulk-import licensing rights and Blob Storage meters are supported; no blocking inaccuracies were found.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Azure PST Import is planned to import PST files from Azure Blob Storage directly into Exchange Online mailboxes.",
+      "claim": "Microsoft plans Azure PST Import to import PST files from Azure Blob Storage directly into Exchange Online mailboxes.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Azure PST Import is a migration method that enables PST files stored in Azure Blob Storage to be imported directly into Exchange Online mailboxes.",
@@ -50,27 +50,27 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The workflow includes creating a migration endpoint.",
+      "claim": "The workflow starts by creating an Azure PST Import migration endpoint.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "The process also involves creating a migration endpoint",
+      "source": "Message Center post MC1281505",
+      "quote": "The process starts by creating an Azure PST Import endpoint to establish the connection between Azure storage and Exchange Online.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "Administrators run an analysis-only batch to validate readiness before importing.",
+      "claim": "The initial analysis phase validates and assesses PST data.",
       "status": "supported",
-      "source": "Message Center post MC1281505",
-      "quote": "Administrators then run a migration batch in Analyze mode to review readiness and validate the input before proceeding.",
+      "source": "roadmap record",
+      "quote": "an initial analysis phase to validate and assess PST data",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing; Governance guidance",
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
       "claim": "Administrators use the analysis results to configure the final import batch.",
       "status": "supported",
@@ -81,7 +81,7 @@
     },
     {
       "n": 6,
-      "where": "What's changing; Governance guidance",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "Starting the import batch imports PST content into the specified target mailboxes.",
       "status": "supported",
@@ -92,7 +92,7 @@
     },
     {
       "n": 7,
-      "where": "summary; What's changing; Risk assessment",
+      "where": "summary; What's changing; Risk assessment: Change & support",
       "type": "record",
       "claim": "Administrators complete Azure PST Import using PowerShell cmdlets only.",
       "status": "supported",
@@ -103,9 +103,9 @@
     },
     {
       "n": 8,
-      "where": "What's changing; Risk assessment",
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "Azure PST Import is not available through a graphical user interface.",
+      "claim": "The Azure PST Import experience is not available through a GUI.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "This experience is not available through a graphical user interface (GUI).",
@@ -114,20 +114,20 @@
     },
     {
       "n": 9,
-      "where": "What's changing; Why it matters; Governance guidance; Cost and licensing",
+      "where": "What's changing; Why it matters; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The workflow provides analysis results and reports for administrators to review.",
+      "claim": "The workflow provides analysis results and reports for administrators to review before import.",
       "status": "supported",
       "source": "Message Center post MC1281505",
-      "quote": "Reviewing analysis results and reports",
+      "quote": "Administrators then run a migration batch in Analyze mode to review readiness and validate the input before proceeding. Once the analysis results are reviewed, they use those results to create and start the import batch",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Governance guidance; Cost and licensing",
+      "where": "What's changing; Cost and licensing; Governance guidance: After rollout",
       "type": "record",
-      "claim": "Post-import cleanup is part of the workflow Microsoft lists.",
+      "claim": "Microsoft includes post-import cleanup in the workflow.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Performing post-import cleanup",
@@ -138,10 +138,10 @@
       "n": 11,
       "where": "What's changing; Governance controls",
       "type": "absence",
-      "claim": "Microsoft Learn has no page describing this Azure PST Import feature at the time of writing in November 2026.",
+      "claim": "Microsoft Learn has no dedicated page documenting the Azure PST Import feature described by the roadmap and notice.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Azure PST Import migration endpoint Analyze PowerShell license; \"Azure PST Import\" PowerShell migration endpoint documentation; \"Azure PST Import\" licensing cmdlets roles. Read PST import overview and returned Exchange references; none describes this new workflow.",
+      "quote": "Searched: \"Azure PST Import\" PowerShell migration endpoint licensing limits; \"AzurePSTImport\"; \"Azure PST Import\" \"migration\" \"Analyze\". Opened PST import overview and New-MigrationEndpoint/New-MigrationBatch references; no documentation identified this feature.",
       "severity": null,
       "fix": null
     },
@@ -149,18 +149,7 @@
       "n": 12,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Microsoft Learn documents an existing PST import service in the Microsoft Purview portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/pst-import-overview",
-      "quote": "Use the Import service in the Microsoft Purview portal to quickly bulk-import PST files to Exchange Online mailboxes in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The existing PST import service supports network upload.",
+      "claim": "The existing Microsoft Purview portal Import service supports network upload of PST files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/pst-import-overview",
       "quote": "Network upload: Upload the PST files over the network to a temporary Azure Storage location in the Microsoft cloud.",
@@ -168,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The existing PST import service supports drive shipping.",
+      "claim": "The existing Microsoft Purview portal Import service also supports drive shipping.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/pst-import-overview",
       "quote": "Drive shipping: Copy the PST files to a BitLocker-encrypted hard drive and then physically ship the drive to Microsoft.",
@@ -179,21 +168,21 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What's changing; Open questions",
-      "type": "behaviour",
+      "type": "admin-path",
       "claim": "Existing PST import jobs are created on the Import PST files page in the Microsoft Purview portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/pst-import-overview",
-      "quote": "Create a PST import job on the Import PST files page in the Microsoft Purview portal and submit the PST import mapping file you created in the previous step.",
+      "quote": "Create a PST import job: Create a PST import job on the Import PST files page in the Microsoft Purview portal and submit the PST import mapping file you created in the previous step.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap item is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -201,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -212,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -223,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "General Availability is a listed release phase.",
@@ -234,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "Preview is a listed release phase.",
@@ -245,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 20,
       "where": "front matter: previewDate; summary; What's changing; Why it matters",
       "type": "record",
       "claim": "The roadmap preview target is January CY2027.",
@@ -256,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 21,
       "where": "front matter: targetDate; summary; What's changing",
       "type": "record",
       "claim": "The roadmap general availability target is March CY2027.",
@@ -267,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "What's changing; Open questions",
       "type": "record",
       "claim": "Microsoft updated the MC1281505 timeline on 17 November 2026.",
@@ -278,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Open questions",
+      "n": 23,
+      "where": "What's changing",
       "type": "record",
       "claim": "MC1281505 schedules Public Preview rollout to begin mid-January 2027.",
       "status": "supported",
@@ -289,18 +278,7 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The previous Public Preview rollout start was mid-October 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1281505",
-      "quote": "Public Preview: We will begin rolling out mid-January 2027 (previously mid-October 2026)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 24,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1281505 expects Public Preview rollout to complete by mid-February 2027.",
@@ -311,19 +289,30 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "The previous Public Preview completion window was late October 2026.",
+      "claim": "The previously announced Public Preview rollout start was mid-October 2026.",
       "status": "supported",
       "source": "Message Center post MC1281505",
-      "quote": "expect to complete by mid-February 2027 (previously late October 2026)",
+      "quote": "mid-January 2027 (previously mid-October 2026)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Open questions",
+      "n": 26,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The previously announced Public Preview rollout completion was late October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1281505",
+      "quote": "mid-February 2027 (previously late October 2026)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
       "type": "record",
       "claim": "MC1281505 schedules Worldwide rollout to begin early March 2027.",
       "status": "supported",
@@ -333,24 +322,35 @@
       "fix": null
     },
     {
+      "n": 28,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1281505 expects Worldwide rollout to complete by late March 2027.",
+      "status": "supported",
+      "source": "Message Center post MC1281505",
+      "quote": "expect to complete by late March 2027 (previously late February)",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 29,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1281505 gives the previous Worldwide start as late January.",
+      "claim": "The notice gives the previous Worldwide rollout start as late January.",
       "status": "supported",
       "source": "Message Center post MC1281505",
-      "quote": "Worldwide: We will begin rolling out early March 2027 (previously late January)",
+      "quote": "early March 2027 (previously late January)",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing; Open questions",
+      "where": "What's changing",
       "type": "record",
-      "claim": "MC1281505 expects Worldwide rollout to complete by late March 2027.",
+      "claim": "The notice gives the previous Worldwide rollout completion as late February.",
       "status": "supported",
       "source": "Message Center post MC1281505",
-      "quote": "expect to complete by late March 2027 (previously late February).",
+      "quote": "late March 2027 (previously late February)",
       "severity": null,
       "fix": null
     },
@@ -358,18 +358,7 @@
       "n": 31,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1281505 gives the previous Worldwide completion as late February.",
-      "status": "supported",
-      "source": "Message Center post MC1281505",
-      "quote": "expect to complete by late March 2027 (previously late February).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "MC1281505 sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Act by: none",
@@ -377,10 +366,21 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "summary; Why it matters; Risk assessment; rationale: risk, impact",
+      "n": 32,
+      "where": "summary; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "Azure PST Import is admin-driven.",
+      "claim": "Azure PST Import is an administrator-driven workflow.",
+      "status": "supported",
+      "source": "Message Center post MC1281505",
+      "quote": "There is no direct user impact; the feature is admin-driven.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "summary; Why it matters; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft says there is no direct user impact.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "There is no direct user impact; the feature is admin-driven.",
@@ -389,28 +389,6 @@
     },
     {
       "n": 34,
-      "where": "summary; Why it matters; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Microsoft states that the feature has no direct user impact.",
-      "status": "supported",
-      "source": "Message Center post MC1281505",
-      "quote": "There is no direct user impact; the feature is admin-driven.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The feature requires administrator configuration and initiation, supporting admin-opt-in.",
-      "status": "supported",
-      "source": "Message Center post MC1281505",
-      "quote": "The process starts by creating an Azure PST Import endpoint to establish the connection between Azure storage and Exchange Online. Administrators then run a migration batch in Analyze mode to review readiness and validate the input before proceeding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
       "where": "Why it matters; Governance controls",
       "type": "record",
       "claim": "Administrator access to PowerShell cmdlets controls the feature.",
@@ -421,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "Why it matters; Governance controls; controls[0].note",
       "type": "applicability",
-      "claim": "Azure role assignments on the storage account are controls for Azure PST Import.",
+      "claim": "Azure role assignments on the storage account are controls applicable to Azure PST Import.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "The feature is controlled through administrator access to PowerShell cmdlets and Azure role assignments, including permissions on the Azure storage account used for PST import.",
@@ -432,13 +410,35 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Data exposure; rationale: risk, impact",
-      "type": "record",
-      "claim": "Imported PST content is stored in target Exchange Online mailboxes within the customer's tenant.",
+      "n": 36,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The default state is admin-opt-in: an administrator must configure and start the import workflow.",
       "status": "supported",
       "source": "Message Center post MC1281505",
-      "quote": "PST file contents are imported into Exchange Online mailboxes within the customer’s Microsoft 365 tenant",
+      "quote": "The process starts by creating an Azure PST Import endpoint to establish the connection between Azure storage and Exchange Online. Administrators then run a migration batch in Analyze mode to review readiness and validate the input before proceeding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Imported PST content is stored in Exchange Online mailboxes in the customer's tenant according to its data residency and storage configuration.",
+      "status": "supported",
+      "source": "Message Center post MC1281505",
+      "quote": "PST file contents are imported into Exchange Online mailboxes within the customer’s Microsoft 365 tenant and are stored according to the tenant’s data residency and storage configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Imported mailbox data becomes subject to existing Microsoft Purview retention policies configured for the target mailbox.",
+      "status": "supported",
+      "source": "Message Center post MC1281505",
+      "quote": "Once imported, mailbox data becomes subject to any existing Microsoft Purview retention policies, retention labels, holds, and deletion workflows already configured for the target mailboxes.",
       "severity": null,
       "fix": null
     },
@@ -446,10 +446,10 @@
       "n": 39,
       "where": "Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Imported content follows the tenant's data residency and storage configuration.",
+      "claim": "Imported mailbox data becomes subject to existing retention labels configured for the target mailbox.",
       "status": "supported",
       "source": "Message Center post MC1281505",
-      "quote": "are stored according to the tenant’s data residency and storage configuration.",
+      "quote": "Once imported, mailbox data becomes subject to any existing Microsoft Purview retention policies, retention labels, holds, and deletion workflows already configured for the target mailboxes.",
       "severity": null,
       "fix": null
     },
@@ -457,7 +457,7 @@
       "n": 40,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "Imported data becomes subject to existing retention policies configured for target mailboxes.",
+      "claim": "Imported mailbox data becomes subject to existing holds configured for the target mailbox.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Once imported, mailbox data becomes subject to any existing Microsoft Purview retention policies, retention labels, holds, and deletion workflows already configured for the target mailboxes.",
@@ -466,9 +466,9 @@
     },
     {
       "n": 41,
-      "where": "Risk assessment: Data exposure",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "Imported data becomes subject to existing retention labels configured for target mailboxes.",
+      "claim": "Imported mailbox data becomes subject to existing deletion workflows configured for the target mailbox.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Once imported, mailbox data becomes subject to any existing Microsoft Purview retention policies, retention labels, holds, and deletion workflows already configured for the target mailboxes.",
@@ -477,31 +477,9 @@
     },
     {
       "n": 42,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Imported data becomes subject to existing holds configured for target mailboxes.",
-      "status": "supported",
-      "source": "Message Center post MC1281505",
-      "quote": "Once imported, mailbox data becomes subject to any existing Microsoft Purview retention policies, retention labels, holds, and deletion workflows already configured for the target mailboxes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "Imported data becomes subject to existing deletion workflows configured for target mailboxes.",
-      "status": "supported",
-      "source": "Message Center post MC1281505",
-      "quote": "Once imported, mailbox data becomes subject to any existing Microsoft Purview retention policies, retention labels, holds, and deletion workflows already configured for the target mailboxes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance; controls[0]",
-      "type": "record",
-      "claim": "The Office 365 Import Service app requires Storage Blob Data Reader on the target storage account.",
+      "claim": "The required storage-account role is Storage Blob Data Reader.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Grant the Storage Blob Data Reader role to the Office 365 Import Service app on the target storage account.",
@@ -509,10 +487,21 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 43,
+      "where": "Risk assessment: Security & identity; Scope; controls[0].governs",
+      "type": "record",
+      "claim": "The required role assignment's recipient is the Office 365 Import Service app.",
+      "status": "supported",
+      "source": "Message Center post MC1281505",
+      "quote": "Grant the Storage Blob Data Reader role to the Office 365 Import Service app on the target storage account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "Azure PST Import endpoint creation fails without the required storage role assignment.",
+      "claim": "Creating the Azure PST Import endpoint fails without that permission.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Without this permission, creating the Azure PST Import endpoint will fail.",
@@ -520,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 45,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The endpoint creation cmdlet validates the Azure storage account during setup.",
@@ -531,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 46,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The endpoint creation cmdlet validates the container during setup.",
@@ -542,13 +531,24 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 47,
       "where": "Risk assessment: Change & support; Cost and licensing; Scope",
       "type": "record",
-      "claim": "The target mailbox must have an appropriate licence assigned.",
+      "claim": "Analysis prerequisites include an appropriate licence assigned to the target mailbox.",
       "status": "supported",
       "source": "Message Center post MC1281505",
-      "quote": "Confirm analysis prerequisites for target mailboxes: - Appropriate license assigned",
+      "quote": "Confirm analysis prerequisites for target mailboxes:- Appropriate license assigned",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "record",
+      "claim": "A target mailbox must not be inactive.",
+      "status": "supported",
+      "source": "Message Center post MC1281505",
+      "quote": "Mailbox is not inactive or soft-deleted",
       "severity": null,
       "fix": null
     },
@@ -556,7 +556,7 @@
       "n": 49,
       "where": "Risk assessment: Change & support; Scope",
       "type": "record",
-      "claim": "The mailbox must not be inactive.",
+      "claim": "A target mailbox must not be soft-deleted.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Mailbox is not inactive or soft-deleted",
@@ -567,18 +567,7 @@
       "n": 50,
       "where": "Risk assessment: Change & support; Scope",
       "type": "record",
-      "claim": "The mailbox must not be soft-deleted.",
-      "status": "supported",
-      "source": "Message Center post MC1281505",
-      "quote": "Mailbox is not inactive or soft-deleted",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Change & support; Scope",
-      "type": "record",
-      "claim": "The recipient type must be UserMailbox.",
+      "claim": "A target mailbox's recipient type must be UserMailbox.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Recipient type is UserMailbox",
@@ -586,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 51,
       "where": "Risk assessment: Change & support; Scope",
       "type": "record",
       "claim": "The archive must be enabled when importing to an archive.",
@@ -597,10 +586,21 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "n": 52,
+      "where": "Risk assessment: Change & support; Why it matters; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Analysis validates ArchiveQuota.",
+      "claim": "ArchiveQuota validation occurs during analysis before import.",
+      "status": "supported",
+      "source": "Message Center post MC1281505",
+      "quote": "Quota validations (ArchiveQuota / RecoverableItemsQuota) occur during analysis",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Change & support; Why it matters; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "RecoverableItemsQuota validation occurs during analysis before import.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Quota validations (ArchiveQuota / RecoverableItemsQuota) occur during analysis",
@@ -609,18 +609,7 @@
     },
     {
       "n": 54,
-      "where": "Risk assessment: Change & support; Governance guidance",
-      "type": "record",
-      "claim": "Analysis validates RecoverableItemsQuota.",
-      "status": "supported",
-      "source": "Message Center post MC1281505",
-      "quote": "Quota validations (ArchiveQuota / RecoverableItemsQuota) occur during analysis",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "where": "Risk assessment: Change & support; Why it matters; Governance guidance: At rollout",
       "type": "record",
       "claim": "Analysis verifies that all specified PST files exist.",
       "status": "supported",
@@ -630,7 +619,7 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 55,
       "where": "Risk assessment: Change & support",
       "type": "record",
       "claim": "Analysis validates PST file size.",
@@ -641,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "n": 56,
+      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Microsoft asks administrators to prepare XML and/or CSV batch input files.",
+      "claim": "Microsoft tells administrators to prepare XML and/or CSV batch input files.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Prepare your batch input files (XML and/or CSV) and run the migration batch in Analyze mode first so the service can validate readiness before importing.",
@@ -652,21 +641,21 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Risk assessment: Change & support; Governance controls; Open questions",
+      "n": 57,
+      "where": "Risk assessment: Change & support; Governance controls",
       "type": "record",
-      "claim": "The supplied notice does not name the cmdlets.",
+      "claim": "The supplied notice does not specify the cmdlet names.",
       "status": "supported",
       "source": "Message Center post MC1281505",
-      "quote": "Administrators complete the Azure PST Import process using PowerShell cmdlets only.",
+      "quote": "For detailed cmdlet usage and guidance, review the Azure PST Import documentation on Microsoft Learn.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 58,
       "where": "Risk assessment: Change & support",
       "type": "record",
-      "claim": "PST import administrative actions are logged using existing Exchange Online and Microsoft Purview audit mechanisms.",
+      "claim": "PST-import administrative actions are logged using existing Exchange Online and Microsoft Purview audit mechanisms.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Administrative actions related to PST import and the resulting mailbox changes are logged using existing Exchange Online and Microsoft Purview audit logging mechanisms.",
@@ -674,7 +663,7 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 59,
       "where": "Risk assessment: Change & support",
       "type": "record",
       "claim": "Resulting mailbox changes are logged using existing Exchange Online and Microsoft Purview audit mechanisms.",
@@ -685,76 +674,109 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "front matter: licensing.model, licensing.notes; Cost and licensing",
+      "n": 60,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Bulk-PST-import user rights are included in named licences, including Exchange Online P2 and Microsoft 365 E5/A5/G5/E3/A3/G3.",
+      "claim": "Exchange Online P2 provides user rights to bulk-import PST files to Exchange Online mailboxes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "To bulk-import PST files to Exchange Online mailboxes, the following licenses provide user rights: - Exchange Online P2 - Microsoft 365 E5/A5/G5/E3/A3/G3",
+      "quote": "To bulk-import PST files to Exchange Online mailboxes, the following licenses provide user rights:\n\n- Exchange Online P2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5/A5/G5/E3/A3/G3 provide bulk-PST-import user rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "To bulk-import PST files to Exchange Online mailboxes, the following licenses provide user rights:\n\n- Exchange Online P2\n- Microsoft 365 E5/A5/G5/E3/A3/G3",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "A licence requirement specific to Azure PST Import is not yet published.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under Microsoft's published bulk-PST-import user rights, with Azure-PST-Import-specific requirements left open.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Azure PST Import\" licensing cmdlets roles; \"Azure PST Import\" pricing license cost. Read Microsoft Purview service description and PST import overview; they publish bulk-import rights but no separate entitlement for this planned method.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "To bulk-import PST files to Exchange Online mailboxes, the following licenses provide user rights:\n\n- Exchange Online P2\n- Microsoft 365 E5/A5/G5/E3/A3/G3",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "A charge specific to Azure PST Import is not yet published.",
+      "claim": "No licence requirement specific to Azure PST Import, beyond the published bulk-PST-import rights, has been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Azure PST Import\" pricing license cost; Azure PST Import migration endpoint Analyze PowerShell license. Read Purview service description, PST import overview and Azure Blob Storage cost documentation; no separate Azure PST Import charge was stated.",
+      "quote": "Searched: \"Azure PST Import\" \"license\" and \"Azure PST Import\" PowerShell migration endpoint licensing limits. Opened Microsoft Purview service description and PST import overview; they publish bulk-import rights but no separate Azure PST Import licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "Cost and licensing; Scope; Governance guidance; rationale: cost",
-      "type": "record",
-      "claim": "The Azure storage account must already exist and be reachable.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No charge specific to Azure PST Import has been published.",
       "status": "supported",
-      "source": "Message Center post MC1281505",
-      "quote": "Ensure your Azure storage account and container exist and are reachable",
+      "source": null,
+      "quote": "Searched: \"Azure PST Import\" pricing charge and \"Azure PST Import\" \"license\". Opened Microsoft Purview service description, PST import overview and Blob Storage cost documentation; no Azure-PST-Import-specific charge was identified.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "Cost and licensing; Scope; Governance guidance",
+      "where": "Cost and licensing; Scope; Governance guidance: At rollout; rationale: cost",
       "type": "record",
-      "claim": "The Azure container must already exist and be reachable.",
+      "claim": "The Azure storage account must already exist and be reachable.",
       "status": "supported",
       "source": "Message Center post MC1281505",
-      "quote": "Ensure your Azure storage account and container exist and are reachable",
+      "quote": "Ensure your Azure storage account and container exist and are reachable; the endpoint creation cmdlet validates both during setup.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Azure Blob Storage data storage is metered per GB per month, supporting the variable cost rating.",
+      "where": "Cost and licensing; Scope; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The Azure storage container must already exist and be reachable.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs",
-      "quote": "When you create or use Blob Storage resources, you're charged for the following meters: | Data storage | Per GB / per month |",
+      "source": "Message Center post MC1281505",
+      "quote": "Ensure your Azure storage account and container exist and are reachable; the endpoint creation cmdlet validates both during setup.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
+      "where": "Cost and licensing; rationale: cost; Open questions",
+      "type": "cost",
+      "claim": "Creating or using Blob Storage resources incurs metered Azure charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs",
+      "quote": "When you create or use Blob Storage resources, you're charged for the following meters:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Azure Blob Storage operations are metered per transaction.",
+      "claim": "The Blob Storage data-storage meter is per GB per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs",
+      "quote": "| Data storage | Per GB / per month |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The Blob Storage operations meter is per transaction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs",
       "quote": "| Operations | Per transaction |",
@@ -762,21 +784,21 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Cost and licensing; Open questions",
+      "n": 70,
+      "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "The Azure storage resources holding the PST files accrue the ordinary Blob Storage charges.",
+      "claim": "Variable is the cost category because the account storing the PST files uses Azure Blob Storage meters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs",
-      "quote": "you're billed for all Azure services and resources used for your Azure subscription, including the third-party services.",
+      "quote": "When you create or use Blob Storage resources, you're charged for the following meters:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 71,
       "where": "Scope",
       "type": "record",
-      "claim": "The notice names Microsoft 365 administrators managing Exchange Online as an affected audience.",
+      "claim": "The notice's affected audience includes Microsoft 365 administrators managing Exchange Online.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Microsoft 365 administrators managing Exchange Online",
@@ -784,10 +806,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 72,
       "where": "Scope",
       "type": "record",
-      "claim": "The notice names Microsoft Purview Data Lifecycle Management administrators as an affected audience.",
+      "claim": "The notice's affected audience includes administrators using Microsoft Purview Data Lifecycle Management.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "Administrators using Microsoft Purview Data Lifecycle Management",
@@ -795,8 +817,8 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Scope; Governance guidance",
+      "n": 73,
+      "where": "Scope; Governance guidance: Before rollout",
       "type": "record",
       "claim": "The notice covers organisations importing PST files into user or archive mailboxes.",
       "status": "supported",
@@ -806,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Scope; Governance controls; Open questions",
+      "n": 74,
+      "where": "Scope; Governance controls",
       "type": "record",
-      "claim": "The supplied notice does not name the Exchange or Purview admin roles needed to run the cmdlets.",
+      "claim": "MC1281505 does not name the Exchange or Purview admin roles needed to run the cmdlets.",
       "status": "supported",
       "source": "Message Center post MC1281505",
       "quote": "The feature is controlled through administrator access to PowerShell cmdlets and Azure role assignments, including permissions on the Azure storage account used for PST import.",
@@ -817,32 +839,32 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 75,
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The Azure portal route through storage account, Access control (IAM), Role assignments, Add role assignment, Role/Job function roles and Members assigns Storage Blob Data Reader to the Office 365 Import Service app.",
+      "claim": "The Azure portal route is storage account > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Job function roles > Storage Blob Data Reader > Members > User, group, or service principal > Select members > Office 365 Import Service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal",
-      "quote": "Click Add > Add role assignment. ... On the Role tab, select the tab for the type of role you want to assign. ... On the Members tab, select User, group, or service principal ... Click Select members.",
+      "quote": "On the Members tab, select User, group, or service principal to assign the selected role to one or more Microsoft Entra users, groups, or service principals (applications).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[0].api; Governance controls table",
+      "n": 76,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "az role assignment create supports --role \"Storage Blob Data Reader\", --assignee-object-id, --assignee-principal-type and a storage account --scope to grant the required role.",
+      "claim": "az role assignment create --role \"Storage Blob Data Reader\" --assignee-object-id \"<object-id>\" --assignee-principal-type \"<type>\" --scope \"<storage-account-scope>\" assigns the role to the specified principal at storage-account scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/storage/blobs/assign-azure-role-data-access",
-      "quote": "az role assignment create ... --role \"Storage Blob Data Reader\" ... --assignee-object-id \"aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb\" ... --assignee-principal-type \"User\" ... --scope ...",
+      "quote": "az role assignment create \\\n    --role \"Storage Blob Data Reader\" \\\n    --assignee-object-id \"aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb\" \\\n    --assignee-principal-type \"User\" \\",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[0].note; Governance controls table; Governance guidance",
+      "n": 77,
+      "where": "controls[0].note; Governance controls; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "Assigning Azure roles requires Microsoft.Authorization/roleAssignments/write permissions at the corresponding scope or higher.",
+      "claim": "Assigning the Azure role requires Microsoft.Authorization/roleAssignments/write permissions at the corresponding scope or higher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/storage/blobs/assign-azure-role-data-access",
       "quote": "To run the command, you must have a role that includes Microsoft.Authorization/roleAssignments/write permissions assigned to you at the corresponding scope or higher.",
@@ -850,10 +872,10 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 78,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Azure role-assignment changes can take up to 10 minutes to take effect.",
+      "claim": "Azure role-assignment changes at the storage-account scope can take up to 10 minutes to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/storage/blobs/assign-azure-role-data-access",
       "quote": "When you assign roles or remove role assignments, it can take up to 10 minutes for changes to take effect.",
@@ -862,7 +884,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-11-27T11:53:41.513Z",
+    "at": "2026-12-15T02:09:44.521Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -951,12 +973,6 @@
     {
       "date": "2026-11-18",
       "status": "verified",
-      "version": 13,
-      "model": "gpt-6.1-sol"
-    },
-    {
-      "date": "2026-11-18",
-      "status": "verified",
       "version": 14,
       "model": "gpt-6.1-sol"
     },
@@ -1016,6 +1032,12 @@
     },
     {
       "date": "2026-11-20",
+      "status": "verified",
+      "version": 24,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-27",
       "status": "verified",
       "version": 24,
       "model": "gpt-6.1-sol"

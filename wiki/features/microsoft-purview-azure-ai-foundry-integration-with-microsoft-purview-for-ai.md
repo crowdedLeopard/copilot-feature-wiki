@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Requires a Microsoft Purview licence, which the Defender for AI Services plan does not include. Purview Audit covers Foundry data under the Purview licence; managing policies for Foundry interactions requires Purview pay-as-you-go billing through an Azure subscription."
+  notes: "Requires a Microsoft Purview licence, which the Defender for AI Services plan does not include. Collection policies require Purview E5 (or equivalent) per-seat licences. Purview Audit covers Foundry data under the Purview licence; managing policies for Foundry interactions requires Purview pay-as-you-go billing through an Azure subscription."
 audiences: ["compliance","security","service-owner","finops"]
 tags: ["purview","microsoft-foundry","dspm","auditing","pay-as-you-go","collection-policies","defender-for-cloud","retention","ediscovery","ai"]
 sources:
@@ -48,6 +48,12 @@ sources:
     kind: "learn"
   - title: "Collection policy reference"
     url: "https://learn.microsoft.com/purview/collection-policies-policy-reference"
+    kind: "learn"
+  - title: "Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat"
+    url: "https://learn.microsoft.com/purview/ai-m365-copilot"
+    kind: "learn"
+  - title: "Develop and deploy secure and compliant Microsoft Foundry or custom AI apps"
+    url: "https://learn.microsoft.com/purview/developer/secure-ai-with-purview"
     kind: "learn"
   - title: "Microsoft 365 Roadmap: Azure AI Foundry integration with Microsoft Purview for AI"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=537271"
@@ -109,7 +115,7 @@ controls:
     note: "Prompts and responses are captured in the unified audit log, including for apps whose calls carry no user context."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-15"
 roadmapModified: "2026-06-26T22:01:51"
 changes:
   - date: "2026-11-27"
@@ -122,19 +128,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-15"
+    note: "Corrected: added that collection policies require Purview E5 (or equivalent) per-seat licences; narrowed what the native Foundry subscription integration does when left off."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-14"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ea8a6b2788202d66bf9810cf0e39accc"
+  contradicted: 0
+  attempts: 0
+  hash: "1fed004aeca42be891eddbda67a26093"
 ---
 
 ## What's changing
@@ -149,7 +159,7 @@ The roadmap item is **Launched**, listed under General Availability and Preview,
 
 ## Why it matters
 
-This is the switch that brings Foundry-built apps inside the same Purview controls already used for Microsoft 365 Copilot: audit, retention, eDiscovery, Insider Risk Management and DSPM for AI. Until an administrator enables it, Microsoft's page says Purview cannot manage these interactions, so a tenant with Foundry apps in production may have AI prompts and responses that compliance teams cannot search or retain.
+This is the switch that brings Foundry-built apps inside the same Purview controls already used for Microsoft 365 Copilot: audit, retention, eDiscovery, Insider Risk Management and DSPM for AI. The native subscription integration requires administrator enablement.
 
 The catch is in two details. First, enabling it creates a new copy of prompt and response content inside Purview, which needs the same access and retention decisions as Copilot data. Second, Microsoft's page says data security policies apply to API calls using Microsoft Entra ID with a user-context token, or calls that explicitly include user context; for all other authentication scenarios, interactions appear only in Audit and DSPM for AI Activity Explorer. Expect audit visibility without policy enforcement for calls that meet neither user-context condition.
 
@@ -170,7 +180,7 @@ The catch is in two details. First, enabling it creates a new copy of prompt and
 
 ## Cost and licensing
 
-**Licence.** The Defender for Cloud page says the feature requires a Microsoft Purview licence, which is not included in the Defender for AI Services plan, and calls data security for AI interactions "a paid Purview feature". The [Purview Foundry page](https://learn.microsoft.com/purview/ai-azure-foundry) says Purview Audit includes Foundry data as part of the Purview licence.
+**Licence.** The Defender for Cloud page says the feature requires a Microsoft Purview licence, which is not included in the Defender for AI Services plan, and calls data security for AI interactions "a paid Purview feature". The [Purview Foundry page](https://learn.microsoft.com/purview/ai-azure-foundry) says Purview Audit includes Foundry data as part of the Purview licence. The [Collection policy reference](https://learn.microsoft.com/purview/collection-policies-policy-reference) says collection policies require Purview E5 (or equivalent) per-seat licences; without them, the collection policies feature isn't available in the Purview portal.
 
 **Meter.** The same page says managing policies for Foundry interactions requires [pay-as-you-go billing](https://learn.microsoft.com/purview/purview-billing-models). That model is billed through an Azure subscription associated with the Microsoft 365 tenant, with an Azure bill at month end. The billing models page lists meters for non-Microsoft 365 AI interactions: Data Lifecycle Management per interaction under a retention policy, Communication Compliance per text record scanned, and data security for generative AI apps per request or message. The Audit consumption meter applies to non-Microsoft AI applications; custom applications built using Microsoft Foundry are included in Audit Standard ([Audit logs for Copilot and AI applications](https://learn.microsoft.com/purview/audit-copilot)). Rates are on the Microsoft Purview pricing page that the billing models page links to; a rate specific to Foundry is not yet published.
 
@@ -184,7 +194,7 @@ The catch is in two details. First, enabling it creates a new copy of prompt and
 - **Unit of enablement:** an Azure subscription; the roadmap item and the Defender for Cloud route both work per subscription.
 - **Roles:** Foundry's administrator guide lists Foundry Account Owner, on the Foundry resource, as the minimum role to configure Microsoft Purview. Enabling the Defender for AI Services plan needs Owner or Contributor. DSPM for AI gives Microsoft Entra Compliance Administrator as an example of an account with appropriate permissions.
 - **Portal:** the Foundry Compliance view is available only in the Foundry (new) portal.
-- **Prerequisites:** a Purview licence and Purview pay-as-you-go billing for policy features. Data security policies apply to API calls that use Microsoft Entra ID authentication with a user-context token, or explicitly include user context. Other authentication scenarios appear only in Audit and DSPM for AI Activity Explorer.
+- **Prerequisites:** a Purview licence and Purview pay-as-you-go billing for policy features. Collection policies require Purview E5 (or equivalent) per-seat licences. Data security policies apply to API calls that use Microsoft Entra ID authentication with a user-context token, or explicitly include user context. Other authentication scenarios appear only in Audit and DSPM for AI Activity Explorer.
 - **Agents:** the roadmap item includes agents; the Defender for Cloud page excludes Foundry agent data (see What's changing).
 
 ## Governance guidance
@@ -219,7 +229,7 @@ The catch is in two details. First, enabling it creates a new copy of prompt and
 </tbody>
 </table>
 
-The Foundry and Defender for Cloud switches decide whether a subscription's interactions reach Purview at all; the collection policy decides which Purview solutions receive prompt and response content. Neither enables data security policies for apps that call models without user context. The Foundry Compliance page describes **Powered by Microsoft Purview** as showing the integration's enabled state and does not set out the steps to change it; configuring Purview needs the Foundry Account Owner role. `New-FeatureConfiguration` is in public preview, and its reference does not give the location value for Foundry. Microsoft Learn documents no Azure REST or CLI operation for either enabling switch at the time of writing (November 2026).
+The Foundry and Defender for Cloud switches enable the native subscription-level integration; the collection policy decides which Purview solutions receive prompt and response content. Neither enables data security policies for apps that call models without user context. The Foundry Compliance page describes **Powered by Microsoft Purview** as showing the integration's enabled state and does not set out the steps to change it; configuring Purview needs the Foundry Account Owner role. `New-FeatureConfiguration` is in public preview, and its reference does not give the location value for Foundry. Microsoft Learn documents no Azure REST or CLI operation for either enabling switch at the time of writing (November 2026).
 
 ## Open questions
 
@@ -230,16 +240,13 @@ The Foundry and Defender for Cloud switches decide whether a subscription's inte
 - Which location value does `New-FeatureConfiguration` take to scope a collection policy to Foundry?
 
 <!-- rationale
-risk: Medium. Turning it on lets Purview access, process and store prompt and response data from Foundry, and left off, Foundry interactions stay outside Purview; data security policies only apply to calls that carry user context.
+risk: Medium. Turning it on lets Purview access, process and store prompt and response data from Foundry, and left off, this native integration does not send Foundry interactions to Purview; data security policies only apply to calls that carry user context.
 cost: Variable. Managing policies for Foundry interactions requires Purview pay-as-you-go billing through an Azure subscription. Audit of Foundry applications is included in Audit Standard.
 impact: Low. Compliance and Foundry administrators notice it; developers may need to pass user context for policies to apply.
 -->
 
-<!-- verifier-findings (2026-12-14, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Prerequisites / licensing: The licensing prerequisites for the described policy workflow are given as a Microsoft Purview licence and pay-as-you-go billing, without the collection-policy E5 qualification. | Found: Collection policies require Purview E5 (or equivalent) per-seat licenses. Without the required licenses, the collection policies feature isn't available in the Purview portal. | Fix: Add the qualification 'Collection policies require Purview E5 (or equivalent) per-seat licences' to licensing.notes, Cost and licensing: Licence, and Scope: Prerequisites. Retain the existing Audit-versus-pay-as-you-go distinction. The already cited https://learn.microsoft.com/purview/collection-policies-policy-reference states this requirement. | Source: https://learn.microsoft.com/purview/collection-policies-policy-reference
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: comparison with Microsoft 365 Copilot / applicability: DSPM for AI is also a Purview capability used for Microsoft 365 Copilot. | Found: | DSPM and DSPM for AI (classic) | **✓** | | Fix: Add https://learn.microsoft.com/purview/ai-m365-copilot to sources for the comparison with Microsoft 365 Copilot; its capabilities table also supports the same paragraph's retention, eDiscovery and Insider Risk Management comparison. | Source: https://learn.microsoft.com/purview/ai-m365-copilot
-- [supported, minor] Why it matters: Until enabled; Governance controls: at all; rationale: risk / applicability: The enabling switches determine whether subscription interactions reach Purview at all. | Found: Before Microsoft Purview can manage these AI interactions, ensure you perform either of the following configuration steps: | Fix: Narrow the claim to the native integration. In Why it matters, replace the sentence beginning 'Until an administrator enables it' with 'The native subscription integration requires administrator enablement.' In Governance controls replace 'decide whether a subscription's interactions reach Purview at all' with 'enable the native subscription-level integration'. In the risk rationale replace 'left off, Foundry interactions stay outside Purview' with 'left off, this native integration does not send Foundry interactions to Purview'. Add https://learn.microsoft.com/purview/developer/secure-ai-with-purview to sources: it separately documents Microsoft Graph and Agent Framework integration routes. | Source: https://learn.microsoft.com/purview/ai-azure-foundry
+- [supported, minor] Why it matters; Risk assessment; Scope; Governance guidance / applicability: Data security policies also support API calls that explicitly include user context. | Found: Data Security Policies for Microsoft Foundry interactions are supported only for API calls that use Microsoft Entra ID authentication with a user-context token, or for API calls that explicitly include user context. | Fix: After the authentication requirements in Why it matters, add: 'Microsoft's pages differ here: the Defender for Cloud onboarding page also permits calls that explicitly include user context, while the Purview Foundry page names only Entra ID user-context tokens and says other authentication scenarios have Audit and Activity Explorer visibility only.' Cite https://learn.microsoft.com/azure/defender-for-cloud/ai-onboarding and https://learn.microsoft.com/purview/ai-azure-foundry. | Source: https://learn.microsoft.com/azure/defender-for-cloud/ai-onboarding
 -->

@@ -5,7 +5,7 @@ roadmapId: 567886
 topic: "m365-copilot"
 products: ["Planner","Microsoft Copilot (Microsoft 365)"]
 summary: "Planner Agent in Microsoft 365 Copilot can draft status reports from plan data for users with a Copilot licence. Microsoft's notice MC1506735 says no action is required; confirm licences and availability settings."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Web"]
@@ -67,11 +67,11 @@ controls:
       kind: "powershell"
       call: "Set-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId <security group id>"
       docs: "https://learn.microsoft.com/planner/turn-off-planner-agent"
-    note: "Documented for Planner Agent in Planner, including status reporting; Microsoft has not confirmed it governs the new AI-generated reports. Changes can take up to 1 hour."
+    note: "Applies to Planner Agent task execution and status reporting in basic and premium plans in Planner. For Planner Agent in Microsoft Copilot, Microsoft directs administrators to the Microsoft 365 admin center."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-17"
-roadmapModified: "2026-11-06T23:04:41"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-17"
     note: "New briefing: Microsoft's notice MC1506735 puts general availability from late October to mid-November 2026, with no act-by date."
@@ -89,19 +89,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
-version: 3
+  - date: "2026-12-15"
+    note: "Reworded the Planner PowerShell control's scope in Microsoft's terms (task execution and status reporting in Planner; Microsoft 365 admin center for Copilot), narrowed the matching open question, and updated the roadmap status to Launched."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
-  version: 3
+  status: "verified"
+  date: "2026-12-15"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "6700d2a1d66911eb2c6737baae1a6d37"
+  hash: "8705a83b4d041875e7c8b2bfef6e1871"
 ---
 
 ## What's changing
@@ -112,7 +116,7 @@ The notice says reports are generated only from Planner content the user already
 
 Microsoft Learn describes the storage differently: its page on disabling Loop says Planner Agent status reports open in Loop and are stored in the plan's SharePoint folder. The notice and Learn page are not reconciled, so treat where a report is stored as something to confirm.
 
-The roadmap item is Rolling out, with a General Availability target of October CY2026 and a preview date of August CY2026. The notice says the public preview rollout has completed and that general availability for Worldwide begins in late October 2026 and is expected to finish by mid-November 2026, with Microsoft's end date 2026-12-15. It sets no act-by date. The roadmap lists Desktop and Web only.
+The roadmap item is Launched, with a General Availability target of October CY2026 and a preview date of August CY2026. The notice says the public preview rollout has completed and that general availability for Worldwide begins in late October 2026 and is expected to finish by mid-November 2026, with Microsoft's end date 2026-12-15. It sets no act-by date. The roadmap lists Desktop and Web only.
 
 ## Why it matters
 
@@ -186,20 +190,20 @@ Neither source names a separate price, meter or Copilot Credits rate for status 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide availability of Planner Agent (block)</strong><br><small>Tenant</small><br><small class="controls__note">General agent control; the notice says the agent can be blocked tenant-wide. Learn does not name Planner Agent. Graph call is beta, needs a Microsoft Agent 365 licence and CopilotPackages.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block › Block agent › Save <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who can use Planner Agent in Planner, all users or one security group</strong><br><small>Tenant</small><br><small class="controls__note">Documented for Planner Agent in Planner, including status reporting; Microsoft has not confirmed it governs the new AI-generated reports. Changes can take up to 1 hour.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId &lt;security group id&gt;</code> <a href="https://learn.microsoft.com/planner/turn-off-planner-agent" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can use Planner Agent in Planner, all users or one security group</strong><br><small>Tenant</small><br><small class="controls__note">Applies to Planner Agent task execution and status reporting in basic and premium plans in Planner. For Planner Agent in Microsoft Copilot, Microsoft directs administrators to the Microsoft 365 admin center.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId &lt;security group id&gt;</code> <a href="https://learn.microsoft.com/planner/turn-off-planner-agent" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 The notice says the agent can be blocked tenant-wide and that existing Planner sharing permissions, Copilot policies and agent controls continue to apply. Microsoft Learn's agent actions page describes Block as restricting access to an agent across the organisation.
 
-Neither Learn page read names Planner Agent in the Copilot app for the Block action or the Graph call, so confirm the entry appears in your tenant. The Graph call is in beta, unsupported for production use, and needs a Microsoft Agent 365 licence. The Planner PowerShell setting is documented for Planner Agent in Planner, and its page covers task execution and status reporting; Microsoft has not confirmed it governs the new AI-generated reports, and its own note points to the Microsoft 365 admin center for Planner Agent in Microsoft Copilot.
+Neither Learn page read names Planner Agent in the Copilot app for the Block action or the Graph call, so confirm the entry appears in your tenant. The Graph call is in beta, unsupported for production use, and needs a Microsoft Agent 365 licence. The Planner PowerShell setting applies to Planner Agent task execution and status reporting in basic and premium plans in Planner. For Planner Agent in Microsoft Copilot, Microsoft directs administrators to the Microsoft 365 admin center.
 
 Disabling Loop is not a targeted control: Microsoft Learn describes it as stopping reports from opening or generating, and it affects other Planner and Loop features.
 
 ## Open questions
 
 - Can status reports be turned off separately from Planner Agent, or is blocking the agent the only switch? Watch MC1506735 and the Planner Learn pages.
-- Does `Set-PlannerConfiguration -AllowPlannerCopilot` govern AI-generated status reports in the Reports tab and in Copilot, or only the earlier Planner Agent experience?
+- Does this Planner-specific PowerShell setting also govern reports requested in Microsoft Copilot?
 - Where is an exported report stored, given that the notice names Copilot Pages, Word and PDF and Microsoft Learn names Loop and the plan's SharePoint folder?
 - When auditing is enabled, Copilot user interactions are logged in Microsoft Purview Audit. Does status report generation have a distinct report-specific event?
 - Is any price or Copilot Credits meter planned for status reports beyond the Microsoft 365 Copilot licence?
@@ -208,10 +212,4 @@ Disabling Loop is not a targeted control: Microsoft Learn describes it as stoppi
 risk: Medium. The agent reads plan data users can already open and writes new report content to Copilot conversations, Copilot Pages or Word and PDF files, and Microsoft's notice says no admin action is needed for it to arrive.
 cost: Low. Microsoft's notice says only users generating reports need a Microsoft 365 Copilot licence and names no separate price or meter, so the known cost is admin time, communications and training.
 impact: Medium. Licensed Planner Agent users and the project managers who report on plans notice it first; people who only view or edit reports need no Copilot licence, per the notice.
--->
-
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls; Open questions / PowerShell applicability / applicability: The correctly documented Planner access control is qualified as not confirmed for the new AI-generated reports. | Found: restrict access to the Planner Agent experience for task execution and status reporting in both basic and premium plans ... For information on how to manage the Planner Agent in Microsoft Copilot, please see Manage agents in the Microsoft 365 admin center. | Fix: Replace the applicability caveat in controls[1].note, its rendered table note and matching Governance controls prose with: 'Applies to Planner Agent task execution and status reporting in basic and premium plans in Planner. For Planner Agent in Microsoft Copilot, Microsoft directs administrators to the Microsoft 365 admin center.' Narrow the matching open question to: 'Does this Planner-specific PowerShell setting also govern reports requested in Microsoft Copilot?' Source: https://learn.microsoft.com/planner/turn-off-planner-agent | Source: https://learn.microsoft.com/planner/turn-off-planner-agent
 -->

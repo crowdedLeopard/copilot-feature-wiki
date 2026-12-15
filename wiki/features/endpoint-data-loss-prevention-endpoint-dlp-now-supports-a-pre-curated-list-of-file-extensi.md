@@ -4,12 +4,12 @@ slug: "endpoint-data-loss-prevention-endpoint-dlp-now-supports-a-pre-curated-lis
 roadmapId: 562993
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Microsoft plans to replace free-text entry in the Endpoint DLP File extension condition with a curated picker from mid-December 2026. Existing policies keep enforcing; edited ones must drop unsupported extensions."
+summary: "Microsoft plans to replace free-text entry in the Endpoint DLP File extension condition with a curated picker from April 2027. Existing policies keep enforcing; edited ones must drop unsupported extensions."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "April CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -64,14 +64,14 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > Enterprise applications & devices > Create policy > Custom > Custom policy"
+      path: "Data Loss Prevention > Policies > Enterprise applications & devices > Create policy > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices"
       docs: "https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan"
     api: null
-    note: "Then: Full directory > Devices > rule > Conditions > Document could not be scanned > Actions > Audit or restrict activities on devices > Apply restrictions to only unsupported file extensions. Preview; no Device and device groups scoping."
+    note: "Then Apply restrictions to specific activity > Apply restrictions to only unsupported file extensions, with the Conditions > Document could not be scanned condition. Preview; no Device and device groups scoping."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
-roadmapModified: "2026-09-18T22:00:04"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-19"
     note: "First briefing: free-text file extension entry in Endpoint DLP gives way to a curated picker from mid-December 2026, per MC1384415."
@@ -87,19 +87,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
-version: 2
+  - date: "2026-12-15"
+    note: "Correction: completed the admin path for the unsupported-extensions rule and noted the other page's step order, removed the inventory checklist step, and moved dates to April 2027 per the roadmap record and MC1384415."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
-  version: 2
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "66fb90831c04e82e3bff1c8f2114bd8c"
+  hash: "81792a69efd4ac24393b426dbeade4b8"
 ---
 
 ## What's changing
@@ -108,7 +112,7 @@ Microsoft plans to replace free-text entry in the **File extension is** conditio
 
 Microsoft's notice MC1384415 sets out the behaviour. Only file types that are supported and can be scanned appear in the picker, and free-form text entry is no longer available. Existing policies continue to enforce as they do today unless edited. If an edited policy contains unsupported file extensions, those entries must be removed before the policy can be saved. To keep coverage for unsupported or non-scannable types, the notice points to the **Apply restrictions to only unsupported file extensions** feature, and says the overall protection posture does not change.
 
-The roadmap record shows the item as In development, targeted for December CY2026, General Availability, Worldwide (Standard Multi-Tenant), platform Web. MC1384415 was updated on 18 September 2026 and says rollout begins in mid-December 2026 (previously mid-September) and completes by the end of December 2026. It sets no act-by date. These are Microsoft's targets, not shipped behaviour.
+The roadmap record shows the item as In development, targeted for April CY2027, General Availability, Worldwide (Standard Multi-Tenant), platform Web. MC1384415 was updated on 14 December 2026 and says rollout begins in April 2027 (previously mid-December 2026) and completes by the end of April 2027 (previously end of December 2026). It sets no act-by date. These are Microsoft's targets, not shipped behaviour.
 
 Microsoft Learn currently describes **File extension is** as a condition where you add file extensions separated by commas. The notice says the Learn pages on Endpoint DLP and on conditions supported for Endpoints will be updated before rollout, so what the picker contains is not yet on Learn and this page relies on the notice.
 
@@ -116,7 +120,7 @@ Microsoft Learn currently describes **File extension is** as a condition where y
 
 Nothing breaks on arrival: the notice says existing policies keep enforcing, and it asks for no action if you are not modifying policies. The effect lands on the next edit. A rule that lists an extension outside the curated list cannot be saved until that entry is removed, so a routine change request to such a rule can stall until someone decides what covers those files.
 
-The replacement Microsoft names works differently. Learn says Endpoint DLP scans content for the **File extension is** condition, which lets you see Sensitive info type values in events or alerts, while **Apply restrictions to only unsupported file extensions** does not scan file content. Learn also says that option does not support scoping by **Device and device groups** in the policy location setting, and the pages describing it mark the scenario as preview. Plan the rule edits as a small migration, not a tidy-up. Because the default is on, the picker reaches tenants in the December window without anyone enabling it.
+The replacement Microsoft names works differently. Learn says Endpoint DLP scans content for the **File extension is** condition, which lets you see Sensitive info type values in events or alerts, while **Apply restrictions to only unsupported file extensions** does not scan file content. Learn also says that option does not support scoping by **Device and device groups** in the policy location setting, and the pages describing it mark the scenario as preview. Plan the rule edits as a small migration, not a tidy-up. Because the default is on, the picker reaches tenants in the April 2027 window without anyone enabling it.
 
 ## Risk assessment
 
@@ -151,7 +155,7 @@ The replacement Microsoft names works differently. Learn says Endpoint DLP scans
 
 - **Who is affected:** Microsoft 365 administrators managing Microsoft Purview Endpoint DLP device policies, per MC1384415. The notice lists the platforms as Microsoft Purview, Endpoint Data Loss Prevention and supported Windows endpoints; the roadmap record lists the platform as Web.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant) only.
-- **Rollout:** the roadmap targets December CY2026; MC1384415 says rollout begins in mid-December 2026 and completes by the end of December 2026.
+- **Rollout:** the roadmap targets April CY2027; MC1384415 says rollout begins in April 2027 and completes by the end of April 2027.
 - **Existing policies:** continue to enforce as they do today unless edited, per the notice.
 - **Prerequisites:** none are stated for the picker beyond the Endpoint DLP licensing above.
 
@@ -159,7 +163,6 @@ The replacement Microsoft names works differently. Learn says Endpoint DLP scans
 
 ### Before rollout
 
-- Inventory every Endpoint DLP rule that uses **File extension is** and list the extensions each holds, as the notice recommends.
 - Compare each extension with the monitored and unsupported file lists on the Learn page "Learn about Endpoint data loss prevention", and mark any that look unsupported.
 - Decide, for each unsupported entry, whether a separate rule using **Apply restrictions to only unsupported file extensions** should cover it. Test it outside production first, as its Learn page cautions, and note that it does not support scoping by **Device and device groups**.
 - Warn policy owners that an edit may be refused until unsupported entries are removed.
@@ -167,7 +170,7 @@ The replacement Microsoft names works differently. Learn says Endpoint DLP scans
 ### At rollout
 
 - Build and enable the replacement rules before you remove unsupported extensions from existing rules, so coverage does not lapse between edits.
-- Edit existing rules in planned batches during mid to late December 2026 and keep the old and new lists in your change record.
+- Edit existing rules in planned batches during April 2027 and keep the old and new lists in your change record.
 - Check which applications touch the extensions you are about to block, as Learn advises, before enabling a blocking action.
 
 ### After rollout
@@ -184,11 +187,11 @@ The replacement Microsoft names works differently. Learn says Endpoint DLP scans
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant switch to keep free-form file extension entry in the File extension condition</strong><br><small>Tenant</small><br><small class="controls__note">MC1384415 says free-form entry is no longer available once the picker rolls out.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Coverage for file extensions Endpoint DLP does not scan (the alternative Microsoft names)</strong><br><small>Tenant</small><br><small class="controls__note">Then: Full directory &gt; Devices &gt; rule &gt; Conditions &gt; Document could not be scanned &gt; Actions &gt; Audit or restrict activities on devices &gt; Apply restrictions to only unsupported file extensions. Preview; no Device and device groups scoping.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Enterprise applications &amp; devices › Create policy › Custom › Custom policy <a href="https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Coverage for file extensions Endpoint DLP does not scan (the alternative Microsoft names)</strong><br><small>Tenant</small><br><small class="controls__note">Then Apply restrictions to specific activity &gt; Apply restrictions to only unsupported file extensions, with the Conditions &gt; Document could not be scanned condition. Preview; no Device and device groups scoping.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Enterprise applications &amp; devices › Create policy › Categories › Custom › Regulations › Custom policy › Admin units › Full directory › Devices › rule › Actions › Audit or restrict activities on devices <a href="https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-No tenant setting to switch off the picker is documented at the time of writing (November 2026). The replacement the notice names is the policy action in the second row; it is a different mechanism with its own limits, not a control over the picker.
+No tenant setting to switch off the picker is documented at the time of writing (November 2026). The replacement the notice names is the policy action in the second row; it is a different mechanism with its own limits, not a control over the picker. The page on a defined set of unsupported files gives the same route with **Create policy** selected before **Enterprise applications & devices**.
 
 The **Unsupported file extension exclusions** list in Endpoint DLP settings is a separate control that trims what the unsupported-files approach covers; see [Configure endpoint data loss prevention settings](https://learn.microsoft.com/purview/dlp-configure-endpoint-settings#unsupported-file-extension-exclusions).
 
@@ -206,9 +209,8 @@ cost: Low. The only cost the sources show is admin time to review and edit rules
 impact: Low. The notice names Microsoft 365 administrators managing Endpoint DLP device policies as the people affected; end users are not described as changed.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; controls[1].note; Governance controls / admin-path: The cited Microsoft Purview route starts Data Loss Prevention > Policies > Enterprise applications & devices > Create policy > Custom > Custom policy. | Found: Open Data Loss Prevention > Policies. ... Select Enterprise applications & devices. ... Select Create policy and select the Custom from the Categories then Custom policy template from Regulations. | Fix: Complete controls[1].ui.path as 'Data Loss Prevention > Policies > Enterprise applications & devices > Create policy > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Apply restrictions to only unsupported file extensions'. Keep 'Conditions > Document could not be scanned' in the note. The cited https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan gives this route; acknowledge that the also-cited https://learn.microsoft.com/purview/dlp-create-policy-sharing-set-unsupported-files instead puts Create policy before Enterprise applications & devices. | Source: https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instruction to inventory rules using File extension is has a corresponding controls-table row. | Found: Inventory every Endpoint DLP rule that uses File extension is ... Table rows: Tenant switch to keep free-form file extension entry; Coverage for file extensions Endpoint DLP does not scan. | Fix: Remove the checklist bullet 'Inventory every Endpoint DLP rule that uses File extension is and list the extensions each holds, as the notice recommends.' The controls table has no row for that condition. Do not add a row; retain the supported discussion of reviewing extension lists.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Microsoft Purview route through Policies, Enterprise applications & devices, the Custom policy template, Full directory and Devices reaches the rule action. | Found: Select **Enterprise applications & devices**. Select **Create policy** and select the **Custom** from the **Categories** then **Custom policy** template from **Regulations**. Select **Audit or restrict activities on devices**. | Fix: Complete controls[1].ui.path and its rendered route as 'Data Loss Prevention > Policies > Enterprise applications & devices > Create policy > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Apply restrictions to only unsupported file extensions'. These final selections are already correctly described in the note and documented at https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan. | Source: https://learn.microsoft.com/purview/dlp-create-policy-files-edlp-doesnt-scan
 -->

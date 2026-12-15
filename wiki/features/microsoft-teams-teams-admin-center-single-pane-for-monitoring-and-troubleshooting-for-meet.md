@@ -4,8 +4,8 @@ slug: "microsoft-teams-teams-admin-center-single-pane-for-monitoring-and-trouble
 roadmapId: 568782
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "The Teams admin center gains one place to monitor and troubleshoot in-progress and completed meetings and calls across the tenant. Microsoft says no action is required; plan for who sees participant telemetry."
-status: "rolling-out"
+summary: "The Teams admin center has one place to monitor and troubleshoot in-progress and completed meetings and calls across the tenant. Microsoft says no action is required; decide who can see participant telemetry."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
 platforms: ["Web"]
@@ -18,9 +18,9 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "mixed"
-  notes: "Learn says data is available for all Teams users regardless of licence type, while depth and retention vary by licence (Teams Premium, Teams Rooms Pro). Copilot analysis needs at least one Copilot-licensed user. No price is published."
+  notes: "Learn says troubleshooting data is available for all Teams users regardless of licence type, while depth and retention vary by licence (Teams Premium, Teams Rooms Pro). Copilot analysis needs at least one Copilot-licensed user in the organisation. No price is published."
 audiences: ["m365-admin","service-owner","security"]
-tags: ["teams","monitoring","telemetry","debugging","admin-center","gcc"]
+tags: ["teams","monitoring","telemetry","debugging","admin-center","teams-premium","administrative-units","gcc"]
 sources:
   - title: "Microsoft 365 Roadmap 568782"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=568782"
@@ -40,8 +40,11 @@ sources:
   - title: "List callRecords"
     url: "https://learn.microsoft.com/graph/api/callrecords-cloudcommunications-list-callrecords?view=graph-rest-1.0"
     kind: "learn"
+  - title: "Audit log activities"
+    url: "https://learn.microsoft.com/purview/audit-log-activities"
+    kind: "learn"
 videos: []
-related: ["microsoft-teams-admin-center-intelligent-insights-for-meeting-quality"]
+related: ["microsoft-teams-admin-center-intelligent-insights-for-meeting-quality","microsoft-teams-troubleshoot-meetings-and-calls-with-automatic-issue-identification-and-re","administrative-units","teams-premium"]
 controls:
   - governs: "Which admins hold the Teams roles that can open meeting and call details"
     scope: "tenant"
@@ -69,11 +72,11 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "Microsoft Learn documents no such switch at the time of writing (November 2026); the notice says the experience is available automatically."
+    note: "Microsoft Learn documents no such switch at the time of writing (December 2026); the notice says the experience is available automatically."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-25"
-roadmapModified: "2026-09-21T23:04:49"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-18"
     note: "First briefing for roadmap item 568782, covering the organisation-wide meeting and call troubleshooting pane and its role and licence conditions."
@@ -87,30 +90,34 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
-version: 2
+  - date: "2026-12-15"
+    note: "Status moved to Launched; re-checked the Learn article, roles and controls, and added that Microsoft's audit activity list names no event for viewing or exporting meeting data."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+version: 3
 verification:
-  status: "verified"
-  date: "2026-12-14"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "bdc15717e14133a149264546236a1783"
+  hash: "39ac775b8f0208496039ca9058ac48f9"
 ---
 
 ## What's changing
 
-The Teams admin center is getting an organisation-wide view for monitoring and troubleshooting meetings and calls. The roadmap item describes it as a single pane where administrators monitor meeting and call health across the organisation, uncover recurring patterns, and troubleshoot active and completed meetings and calls.
+The Teams admin center now has an organisation-wide view for monitoring and troubleshooting meetings and calls. The roadmap item describes it as a single pane where administrators monitor meeting and call health across the organisation, uncover recurring patterns, and troubleshoot active and completed meetings and calls.
 
-Microsoft's notice MC1462463 says administrators will find a new experience under Meetings & Calls: "Teams admin center > Meetings & Calls > Meetings or Calls". It lists in-progress and completed meetings, completed calls, issue details, detailed diagnostics, filters (time range of 7, 15 or 30 days or a custom range, meetings with issues, organiser, meeting type), search by meeting identifier, export for offline analysis, and Microsoft 365 Copilot for Admins to investigate a meeting or analyse trends. The notice says completed meetings cover the previous 30 days.
+Microsoft's notice MC1462463 says administrators find the new experience under Meetings & Calls: "Teams admin center > Meetings & Calls > Meetings or Calls". It lists in-progress and completed meetings, completed calls, issue details, detailed diagnostics, filters (time range of 7, 15 or 30 days or a custom range, meetings with issues, organiser, meeting type), search by meeting identifier, export for offline analysis, and Microsoft 365 Copilot for Admins to investigate a meeting or analyse trends. The notice says completed meetings cover the previous 30 days.
 
 The Learn article for the experience describes three connected views (user, meeting and participant), and its steps start from a user: Manage users, select the user, then the Meetings & calls tab. It does not give the Meetings & Calls > Meetings route from the notice, so that route rests on the notice. Learn says meeting and call quality is no longer labelled Good or Poor; it now shows whether the user had quality or reliability issues, judged by intelligent media classifiers once the meeting ends.
 
-The roadmap record shows status Rolling out, release phase General Availability, target September CY2026, for Worldwide (Standard Multi-Tenant) and GCC, on the web. The notice gives a rollout window of late September 2026 to mid October 2026 for both clouds and says the experience is available automatically after rollout.
+The roadmap record shows status Launched, release phase General Availability, target September CY2026, for Worldwide (Standard Multi-Tenant) and GCC, on the web. The notice gave a rollout window of late September 2026 to mid October 2026 for both clouds and says the experience is available automatically after rollout.
 
 ## Why it matters
 
@@ -133,7 +140,7 @@ The wiki's view: the new pane makes participant-level telemetry easier to reach,
 - The sources describe monitoring, diagnostics and Copilot analysis. The notice describes Copilot analysis of meetings and trends; Learn says the Troubleshoot action opens Copilot in a chat window with a prefilled prompt that the admin runs.
 
 **Change & support**
-- Support staff used to the earlier Recent meetings and Past meetings lists will see In-progress meetings and Completed meetings instead, and the Good or Poor labels are gone. Brief them before they open tickets about missing labels.
+- Support staff used to the earlier Recent meetings and Past meetings lists see In-progress meetings and Completed meetings instead, and the Good or Poor labels are gone. Brief them before they open tickets about missing labels.
 - The notice and Learn differ on in-progress data and licences (see Scope), so test with a known meeting before telling staff what they can see.
 - Completed-meeting telemetry takes 30 minutes to 2 hours to process after a meeting ends, per Learn, so a recent meeting may not be listed yet.
 
@@ -141,7 +148,7 @@ The wiki's view: the new pane makes participant-level telemetry easier to reach,
 
 Learn's prerequisites for the experience list an admin role in Microsoft Entra ID, Administrative Unit assignment where used, a GDAP role for partners, and that the users being investigated use Microsoft Teams; the list names no licence for the administrator. Learn adds that meeting troubleshooting data (real-time granular and aggregate) is available for all Teams users regardless of licence type, while the depth and retention period of telemetry varies by licence.
 
-The documented difference: real-time telemetry is kept for seven days after the meeting ends for Teams Premium and Teams Rooms Pro accounts, and for the duration of the meeting for other users. Aggregated telemetry is available for 30 days after the meeting ends for all users. Copilot analysis is described by Learn as available only if at least one user in the organisation has a Copilot licence. No meter, price or Copilot Credits rate is published for the Copilot analysis in these pages at the time of writing (November 2026).
+The documented difference: real-time telemetry is kept for seven days after the meeting ends for Teams Premium and Teams Rooms Pro accounts, and for the duration of the meeting for other users. Aggregated telemetry is available for 30 days after the meeting ends for all users. Learn describes Copilot analysis as available only if at least one user in the organisation has a Copilot licence, and the article names no other licence condition or charge for it at the time of writing (December 2026).
 
 Indirect cost is admin and support time to learn the new views and to review who holds the roles. Sources: MC1462463 and the Learn article "Monitor and troubleshoot Teams meetings and calls from the Teams admin center".
 
@@ -165,7 +172,7 @@ Indirect cost is admin and support time to learn the new views and to review who
 - Run a test meeting with a Teams Premium or Teams Rooms Pro participant and one without, and note what each licence shows for in-progress and completed data.
 
 ### After rollout
-- Review who has opened or exported meeting data once Microsoft documents audit events for it; Microsoft Learn documents none at the time of writing (November 2026).
+- Watch the Teams activities list in Microsoft Purview's audit log documentation for an event that records viewing or exporting meeting troubleshooting data; it lists none at the time of writing (December 2026).
 - Check the Learn article and Message center for the Meetings & Calls > Meetings route, role scope and Copilot licensing, and update your runbooks when Microsoft documents them.
 - Consider Microsoft Graph call records if you need a programmatic feed; it is a separate existing API (see the controls table).
 
@@ -178,11 +185,11 @@ Indirect cost is admin and support time to learn the new views and to review who
 <tbody>
 <tr><td data-label="Control"><strong>Which admins hold the Teams roles that can open meeting and call details</strong><br><small>Tenant</small><br><small class="controls__note">Teams Reader cannot access Meetings &amp; Calls details of users. The roles page gives Teams Administrator access to everything in the Teams admin center; Teams Communications Support Specialist is limited to the specific user searched for.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Identity › Roles &amp; admins › role › Add assignments <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-MgRoleManagementDirectoryRoleAssignment -DirectoryScopeId '/' -PrincipalId &lt;user-or-group-id&gt; -RoleDefinitionId &lt;role-definition-id&gt;</code> <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Where admins open meeting and call troubleshooting data, and the call records feed</strong><br><small>Tenant</small><br><small class="controls__note">UI path is the per-user route Learn documents, not the notice's Meetings &amp; Calls &gt; Meetings route. Graph call records are an existing API (CallRecords.Read.All); not confirmed as the pane's data source.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Manage users › user › Meetings &amp; calls <a href="https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET /v1.0/communications/callRecords</code> <a href="https://learn.microsoft.com/graph/api/callrecords-cloudcommunications-list-callrecords?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Tenant-wide switch to turn the organisation-wide Meetings &amp; Calls pages on or off</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such switch at the time of writing (November 2026); the notice says the experience is available automatically.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Tenant-wide switch to turn the organisation-wide Meetings &amp; Calls pages on or off</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such switch at the time of writing (December 2026); the notice says the experience is available automatically.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Access is controlled by role assignment, not by a feature switch. Microsoft Learn documents no tenant-wide setting to turn the organisation-wide Meetings & Calls pages off at the time of writing (November 2026), so the roles in the table are the practical lever.
+Access is controlled by role assignment, not by a feature switch. Microsoft Learn documents no tenant-wide setting to turn the organisation-wide Meetings & Calls pages off at the time of writing (December 2026), so the roles in the table are the practical lever.
 
 The per-user route and the Graph call records API are existing surfaces. Microsoft has not said that the new organisation-wide pages use call records or the same permissions; treat Graph as an alternative feed, not as a control over the new pane. The call records API list page names the application permission CallRecords.Read.All, so grant it sparingly. Teams Communications Support Specialist is described on the roles page as able to view information only for the specific user being searched for; whether that limit applies to the new lists is not documented.
 
@@ -190,11 +197,17 @@ The per-user route and the Graph call records API are existing surfaces. Microso
 
 - Which roles can open the organisation-wide Meetings and Calls pages, and does the Teams Communications Support Specialist limit to a specific searched user apply? Watch the Learn article and the Teams admin roles page.
 - Which licence conditions apply to in-progress meetings: the notice says a Teams Premium or Teams Rooms Pro participant is needed, while Learn says in-progress data includes all users regardless of licence type?
-- Does Microsoft 365 Copilot for Admins in this pane consume Copilot Credits or need a licence beyond at least one Copilot-licensed user in the organisation? No rate is published.
+- Does Microsoft 365 Copilot for Admins in this pane consume Copilot Credits or need a licence beyond at least one Copilot-licensed user in the organisation?
 - Is there a switch, policy or audit event for who views or exports meeting and call data? Watch Message center and the Teams admin center documentation.
 
 <!-- rationale
-risk: Low. The feature adds a view of meeting and call telemetry for administrators; it shows participant details such as location based on public IP, and Microsoft Learn documents no tenant-wide switch for it.
-cost: Low. The only cost the sources show is admin time. Microsoft Learn says troubleshooting data is available regardless of licence type but that telemetry depth varies by licence; no price is published.
-impact: Low. Teams administrators and support staff see a new Meetings and Calls experience; end users see no change described in the sources.
+risk: Low. The change gives administrators a view of meeting and call telemetry, including participant location based on public IP; access follows existing Teams admin roles, and Microsoft Learn documents no tenant-wide switch for it.
+cost: Low. The only cost the sources show is admin time. Microsoft Learn says troubleshooting data is available for all Teams users regardless of licence type, with telemetry depth and retention varying by licence; no price is published.
+impact: Low. Teams administrators and support staff see a new Meetings and Calls experience; the sources describe no change for end users.
+-->
+
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing / licensing: The troubleshooting article says other users' real-time telemetry is retained for the duration of the meeting. | Found: For all other users, the real-time telemetry is retained for the duration of the meeting. | Fix: After this retention sentence add: 'Microsoft's Teams Premium licensing comparison separately lists "Live meeting telemetry (24-hour retention)" for Teams and Teams Premium, which differs from the troubleshooting article's duration-of-meeting statement for other users.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams#advanced-collaboration-tools and add that URL to sources. | Source: https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls
 -->
