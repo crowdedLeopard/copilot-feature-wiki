@@ -75,15 +75,17 @@ changes:
     note: "Corrected after verification: added the documented PowerShell call (New-DlpComplianceRule -RestrictAccess UploadText Block) and the Copilot DLP page's E5 requirement for label and web-search controls."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -121,15 +121,17 @@ changes:
     note: "Added that the sensitivity label exclusion depends on supported Office client versions and is not available in Excel for the web; noted the Graph Copilot policy settings API is in preview."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0

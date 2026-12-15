@@ -101,17 +101,19 @@ changes:
     note: "Reworded the AppLocker and App Control for Business note to Learn's guidance (no blocking policy, or an exception for the SlimCore packages); removed the network endpoint checklist step, which stays in Risk assessment."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "verified-with-gaps"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 89
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "0bc238e381d63f335f62b82e0743b001"
 ---
@@ -211,4 +213,10 @@ The allow-list policy for the SlimCore packages needs the Windows updates Learn 
 risk: Medium. SlimCore handles call media and signalling on the user endpoint, while Omnissa outgoing screen sharing runs on the virtual machine, so network, app-install and Conditional Access rules need review.
 cost: Low. The optimisation is part of the Teams desktop client, which the Teams service description makes available on all supported plans; the cost is admin time for clients, network rules and testing.
 impact: Medium. Users who run Teams in Omnissa Horizon desktops from Windows devices notice it: a different media engine, new features and new failure modes. Other Teams users are unaffected.
+-->
+
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist's outgoing screen-sharing monitoring instruction has no corresponding controls-table row. | Found: Checklist: "Watch outgoing screen sharing ... in the Teams admin center ... and in Call Quality Dashboard". The controls table lists optimisation permission, policy assignment, non-optimised calling and package installation, but no monitoring row. | Fix: The first After rollout checklist bullet names outgoing screen-sharing monitoring in Teams admin center and Call Quality Dashboard without a corresponding controls-table row. Move that bullet to the Governance controls notes; do not add a control row as part of this correction.
 -->

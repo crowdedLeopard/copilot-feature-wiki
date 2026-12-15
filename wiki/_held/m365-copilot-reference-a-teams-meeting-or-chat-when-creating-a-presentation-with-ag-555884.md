@@ -97,18 +97,20 @@ changes:
     note: "Corrected licensing: Microsoft's service description lists Edit with Copilot in PowerPoint as requiring a Microsoft 365 Copilot licence; removed the licensing open question and an unsupported checklist step on deck protection."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-13"
+  status: "held"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 48
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "2fe8b5cfe80d181ff7c6109bbfd10117"
 ---
 
@@ -197,4 +199,10 @@ The licence row needs at least the License Administrator or User Administrator r
 risk: Medium. Teams meeting and chat content becomes source material for slides. Copilot only references content the user is already authorised to access, but labels protecting Teams meetings and chats are not currently recognised by Copilot and agents.
 cost: Low. The only cost the sources show is admin time and the Microsoft 365 Copilot licence that Microsoft's service description requires for Edit with Copilot in PowerPoint; no meter specific to this feature is published.
 impact: Medium. Users of Agent Mode in PowerPoint on desktop notice it, because they can now name a Teams meeting or chat in a prompt; the roadmap record gives Desktop as the platform for this item.
+-->
+
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: first paragraph / licensing: Users without the Microsoft 365 Copilot add-on can still use Copilot in Word, Excel, PowerPoint and OneNote. | Found: You **don't** have the Microsoft 365 Copilot add-on license and **don't** have access to Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Replace the clause about users without the add-on with: 'Microsoft 365 Copilot (Basic) users without the add-on can use Copilot inside these apps, with some features subject to fair use limits; standalone Copilot Chat (Basic) does not provide that in-app access.' The distinction is in https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

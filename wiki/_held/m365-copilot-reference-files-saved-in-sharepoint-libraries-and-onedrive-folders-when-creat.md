@@ -85,18 +85,20 @@ changes:
     note: "Corrected after the independent check: added that configuring sensitivity-label-based DLP blocking for the Copilot policy location requires an E5 licence in the tenant."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-14"
+  status: "held"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 56
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "1728aca0faf126dbecf9b3608f067afd"
 ---
 
@@ -184,4 +186,12 @@ Microsoft Learn documents no switch that turns this file-reference capability on
 risk: Medium. Copilot can now pull a named SharePoint or OneDrive file into a new deck, so content that is overshared becomes easier to surface; existing permissions, labels and Restricted Content Discovery still apply.
 cost: Low. Microsoft publishes no separate meter or charge for this feature; the known cost is the Microsoft 365 Copilot licence the user needs for the full experience in PowerPoint, plus admin time to review oversharing.
 impact: Medium. Users of Copilot in PowerPoint on Desktop notice it, because they can name a file in a prompt instead of attaching it; it does not change anything for users who do not use Copilot in PowerPoint.
+-->
+
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Open questions / absence: Microsoft has not published which Copilot licence tier covers file references in Agent Mode in PowerPoint. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ ^2^ Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the tier-not-published statement in licensing.notes, Cost and licensing, and the licence part of Open questions with: 'The service description lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence. No separate licence specific to implicit SharePoint and OneDrive file references is published.' Keep the meter question separate. The roadmap places this capability in Agent Mode; https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office states that editing was previously marketed as Agent Mode. Cite that page alongside the existing service-description source. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing / licensing: The overview says Microsoft 365 Copilot Basic users without the add-on can use Copilot in Office apps including PowerPoint. | Found: You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: After the Basic description add: 'The service description separately marks Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Premium feature requiring a Microsoft 365 Copilot licence, whereas the overview lists presentation creation and editing among Basic capabilities.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

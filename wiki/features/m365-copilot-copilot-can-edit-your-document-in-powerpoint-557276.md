@@ -151,15 +151,17 @@ changes:
     note: "Corrected the Anthropic admin path to end at Choose which users can access Anthropic models, and cited roadmap items 557277 and 548646 for the separate desktop and web items."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-15"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -261,8 +263,8 @@ cost: Low. The roadmap says no Microsoft 365 Copilot licence is needed, so the k
 impact: Medium. PowerPoint users on Mac notice it, including those without a Microsoft 365 Copilot licence if the roadmap item is right.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; controls[3].note; Governance guidance: Before rollout and After rollout / date: The Anthropic setting changes for EU, EFTA and UK tenants take effect on December 9, 2026, so the checklist asks for a check before that date. | Found: There are important setting changes that took effect on December 9, 2026 ... The information in this article applies only to customer in the European Union (EU), European Free Trade Association (EFTA), and United Kingdom (UK). | Fix: In Why it matters, replace 'Microsoft's Anthropic setting changes on December 9, 2026' with 'Microsoft's Anthropic setting changed on December 9, 2026'. In controls[3].note, use 'setting changes took effect on December 9, 2026'. Replace the Before rollout bullet with 'Check the Anthropic subprocessor setting now if the tenant is in the EU, EFTA or UK, and set the users or groups who may use Claude models.' Keep the After rollout recheck. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+- [supported, minor] Why it matters; controls[3].note; Governance guidance: Before rollout and After rollout / date: The Anthropic settings changed on December 9, 2026, although the briefing still frames that date as upcoming. | Found: On December 9, 2026, we retired the All users for Microsoft 365 apps only option that was available for eligible tenants when Anthropic is enabled as a subprocessor. | Fix: In Why it matters, replace "Microsoft's Anthropic setting changes on December 9, 2026" with "Microsoft's Anthropic setting changed on December 9, 2026". In controls[3].note and the rendered table, replace "setting changes take effect" with "setting changes took effect". Replace the Before rollout bullet with "Check the Anthropic subprocessor setting now if the tenant is in the EU, EFTA or UK, and set the users or groups who may use Claude models." Keep the After rollout recheck. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
 -->

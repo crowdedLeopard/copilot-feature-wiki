@@ -3,7 +3,7 @@
   "roadmapId": 496370,
   "title": "Excel for the web: Copilot completes formulas as users type the equals sign",
   "status": "verified-with-gaps",
-  "date": "2026-12-12",
+  "date": "2026-12-15",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 42,
-    "confirmed": 41,
+    "claims": 39,
+    "confirmed": 38,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
-    "minor": 3
+    "minor": 4
   },
-  "summary": "The briefing passes: the rollout facts and licence-assignment controls match Microsoft's sources, and searches did not establish a feature-specific switch or licence requirement. Remove the unverified assertion that an accepted completion becomes an ordinary formula, and keep the personal-account limitation explicit when quoting the advice about turning off Copilot.",
+  "summary": "The briefing passes: its roadmap facts and licence-assignment controls match the sources, and the searches found no documented formula-completion switch or specific entitlement. Remove the unverified claim about how accepted suggestions are stored, keep the personal-account limitation explicit, and acknowledge the newer licensing guidance.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; Why it matters; rationale: risk",
+      "where": "What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "Formula completion uses AI.",
+      "claim": "The feature uses AI to complete formulas.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature leverages AI to autocomplete the user's formula upon typing the '=' sign.",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "What's changing; title; summary; Governance guidance; rationale: impact",
+      "where": "title; summary; What's changing; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "Copilot offers formula completions when the user types the '=' sign.",
+      "claim": "Formula-completion suggestions are triggered by typing the equals sign.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature leverages AI to autocomplete the user's formula upon typing the '=' sign.",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap describes context-based suggestions.",
+      "claim": "The roadmap describes the suggestions as context-based.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It provides context-based suggestions, streamlining the formula creation process by offering intelligent and relevant completions.",
@@ -61,10 +61,10 @@
       "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The suggestions are intended to speed up formula creation.",
+      "claim": "The roadmap presents the suggestions as intended to speed up formula creation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "It provides context-based suggestions, streamlining the formula creation process by offering intelligent and relevant completions.",
+      "quote": "streamlining the formula creation process by offering intelligent and relevant completions.",
       "severity": null,
       "fix": null
     },
@@ -83,21 +83,21 @@
       "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: platforms; title; summary; What's changing; Scope",
+      "where": "front matter: products and platforms; title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the Web platform for this Excel feature.",
+      "claim": "The record describes an Excel feature on the Web platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [ \"Excel\" ], \"platforms\": [ \"Web\" ]",
+      "quote": "\"products\": [\"Excel\"], \"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
@@ -105,10 +105,10 @@
       "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "Worldwide (Standard Multi-Tenant) is the listed cloud.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
@@ -116,10 +116,10 @@
       "n": 9,
       "where": "Scope: Cloud",
       "type": "record",
-      "claim": "No government cloud is listed in the roadmap record.",
+      "claim": "No government cloud is listed in the record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
@@ -158,64 +158,53 @@
     },
     {
       "n": 13,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The September CY2025 target is more than a year before the December 2026 run date.",
+      "where": "What's changing; Open questions; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn and the cited release notes do not document this specific formula-completion feature.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"September CY2025\"",
+      "source": null,
+      "quote": "Searched: \"formula completion\" \"Copilot\". Opened current and 2025 Copilot release notes; searched formula completion, autocomplete, equals and natural-language formulas. Found the related July formula-generation entry, not this specific feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Governance guidance: At rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn and the Copilot release notes do not describe this specific formula-autocompletion feature.",
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated whether formula completion is on for every eligible user on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Excel formula completion' and 'Excel Copilot formula completion autocomplete equals sign 496370 default accept dismiss context licensing'; searched the 2026/2025 release notes for formula completion, autocomplete and 496370; opened the linked formula-generation support article.",
+      "quote": "Searched: \"Excel\" \"formula completion\" \"default\" \"accept\" \"context\"; \"formula completion\" \"Copilot\". Read roadmap, Copilot admin settings, current and 2025 release notes; no default for this specific feature was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated this feature's default state or whether every eligible user receives it without admin action.",
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not described which context this formula-completion feature reads.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Excel Copilot formula completion autocomplete equals sign 496370 default accept dismiss context licensing'; read the roadmap, searched both release-note pages, and opened Copilot Chat in Microsoft 365 apps and the formula-generation support article; none specifies this feature's default.",
+      "quote": "Searched: \"Excel\" \"formula completion\" \"default\" \"accept\" \"context\". Read roadmap, Copilot privacy page and linked formula-generation support article; none specifies this feature's context.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "absence",
-      "claim": "Microsoft has not described the specific context formula completion reads.",
+      "claim": "Microsoft has not documented how users accept or dismiss suggestions from this specific feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Excel Copilot formula completion autocomplete equals sign 496370 default accept dismiss context licensing' and 'Copilot Excel formula completion'; read the roadmap and searched the release notes; prompt-based context and other Copilot features do not specify this completion's input scope.",
+      "quote": "Searched: \"Excel\" \"formula completion\" \"default\" \"accept\" \"context\"; \"formula completion\" \"Copilot\". Opened both release-note pages and the linked generate-formulas support URL; no acceptance or dismissal instructions for this feature were found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "absence",
-      "claim": "Microsoft has not documented how a user accepts or dismisses this feature's suggestions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Excel Copilot formula completion autocomplete equals sign 496370 default accept dismiss context licensing' and 'Excel Copilot formula completion accepted suggestion ordinary formula workbook'; opened the linked formula-generation support article and searched the release notes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The July 2025 release notes describe typing '=' in the grid or formula bar to generate formulas from natural language.",
+      "claim": "The July 2025 release notes describe generating formulas from natural language after typing equals.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/improve/previous-year-release-notes",
       "quote": "July 22, 2025 ... Ask Copilot to generate formulas [Web] ... Type \"=\" anywhere on your grid or in the formula bar and let Copilot generate formulas from natural language, making complex calculations simpler and faster.",
@@ -223,18 +212,18 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft has not stated how the July natural-language formula capability relates to this roadmap item.",
+      "claim": "Microsoft has not stated how the July formula-generation capability relates to roadmap formula completion.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Excel formula completion' and 'Excel Copilot formula completion autocomplete equals sign 496370 default accept dismiss context licensing'; read July 22, 2025 release notes and the linked support article; neither identifies the relationship to roadmap item 496370.",
+      "quote": "Searched: \"formula completion\" \"Copilot\"; Excel Copilot \"formula completion\" settings licensing default context. Read July 22, 2025 release-note entry and its support link; neither identifies formula completion or roadmap item 496370.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap description names no new identity, permission or connection.",
@@ -245,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 20,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes suggestions rather than specifying edits made on the user's behalf.",
+      "claim": "The roadmap describes suggestions rather than describing autonomous workbook edits.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It provides context-based suggestions, streamlining the formula creation process by offering intelligent and relevant completions.",
@@ -256,18 +245,18 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 21,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "An accepted suggestion becomes an ordinary formula.",
+      "claim": "An accepted suggestion becomes an ordinary formula whose errors propagate to whatever reads the workbook.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: 'Excel Copilot formula completion accepted suggestion ordinary formula workbook'; read the roadmap, searched the release notes and opened the formula-generation support article; none describes the stored result of accepting this particular feature's suggestion.",
+      "quote": "Searched: \"Excel\" \"formula completion\" \"default\" \"accept\" \"context\"; \"formula completion\" \"Copilot\". Read roadmap, release notes and generate-formulas support URL; no passage describes the stored result of accepting this feature's suggestion.",
       "severity": "major",
       "fix": "Replace 'An accepted suggestion becomes an ordinary formula, so errors are carried into whatever reads the workbook' with 'Review suggested completions for errors before using them in critical workbooks.'"
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "Risk assessment: Change & support; Governance controls; rationale: risk",
       "type": "applicability",
       "claim": "Turning off connected experiences that analyse content makes Copilot features unavailable in Excel.",
@@ -278,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "Risk assessment: Change & support; Governance controls; rationale: risk",
       "type": "availability",
-      "claim": "That privacy-control passage covers Windows, Mac, iOS and Android, and does not list the web.",
+      "claim": "The privacy page specifies Windows, Mac, iOS and Android for that control and does not list the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
@@ -289,18 +278,18 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 24,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "Microsoft's personal-account support article says Copilot cannot be turned off in Excel for the web.",
+      "claim": "Microsoft's support article for personal accounts says Copilot cannot be turned off in Excel for the web.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/turn-off-copilot-in-microsoft-365-apps-bc7e530b-152d-4123-8e78-edc06f8b85f1",
-      "quote": "The information in this article applies only when you're signed in to your Microsoft 365 apps with a Microsoft account. ... You can’t turn off Copilot in the iOS, Android, or web versions of Word, Excel, or PowerPoint.",
+      "quote": "The information in this article applies only when you're signed in to your Microsoft 365 apps with a Microsoft account. ... You can't turn off Copilot in the iOS, Android, or web versions of Word, Excel, or PowerPoint.",
       "severity": "minor",
-      "fix": "In Governance guidance > Before rollout, replace the last clause with 'and that its support page for personal Microsoft accounts says Copilot cannot be turned off in Excel for the web; that page does not cover work or school accounts.'"
+      "fix": "In Governance guidance > Before rollout, replace 'and that its support page says Copilot can't be turned off in the web version of Excel' with 'and that its support page for personal Microsoft accounts says Copilot cannot be turned off in Excel for the web; that page does not cover work or school accounts.'"
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
       "type": "licensing",
       "claim": "The support article says access to Copilot in Excel requires an M365 Copilot (Basic) or M365 Copilot (Premium) label.",
@@ -311,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "A Microsoft Copilot licence provides advanced AI features directly in the Excel spreadsheet.",
+      "claim": "The support article says a Microsoft Copilot licence adds advanced AI features directly in the spreadsheet.",
       "status": "supported",
       "source": "https://support.microsoft.com/Microsoft-365-Copilot/how-copilot-chat-works-in-microsoft-365-apps",
       "quote": "If you have a Microsoft Copilot license, you also get access to advanced AI features in Excel both directly in the spreadsheet and by selecting Agent Mode from the Tools menu.",
@@ -322,98 +311,54 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 27,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot is an add-on plan.",
+      "claim": "The Microsoft Copilot service description says Microsoft 365 Copilot is an add-on plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": "minor",
+      "fix": "Replace the sentence with 'The Microsoft Copilot service description describes Microsoft 365 Copilot as an add-on plan; Microsoft's licensing guidance also says it is available with Microsoft 365 E7.' Add https://learn.microsoft.com/copilot/plan/copilot-license-options to sources; that page states 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.'"
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not published which Copilot label this specific formula-completion feature requires.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Excel\" \"formula completion\" \"license\" \"meter\". Read service description feature table, licensing options, Copilot overview and Excel section of Copilot Chat support article; no formula-completion entitlement was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[1].note; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft has not published which Copilot label or licence this specific formula-completion feature requires.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed model reflects Basic and add-on Premium access to Copilot in Excel while leaving feature-specific entitlement unsettled.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Excel Copilot formula completion license Basic Premium pricing meter optional connected experiences' and 'Copilot Excel formula completion licensing pricing'; opened the service description, Copilot overview and Copilot Chat support article; none names formula completion's entitlement.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel). ... Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources with the title 'Microsoft Copilot overview' to support the Basic versus add-on Premium distinction; retain the explicit uncertainty about formula completion."
     },
     {
       "n": 30,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The service description's feature-availability table has no formula-completion entry.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Excel formula completion licensing pricing'; opened and read the service description's entire Feature availability table, including Copilot Chat and Edit with Copilot; no row names formula completion.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "No meter or per-use charge is documented specifically for formula completion.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Excel Copilot formula completion license Basic Premium pricing meter optional connected experiences' and 'Copilot Excel formula completion licensing pricing'; read the service description and Copilot overview's licensing and billing sections; neither meters this feature.",
+      "quote": "Searched: \"Excel\" \"formula completion\" \"license\" \"meter\". Read Copilot service description, licensing options, overview and usage-based billing overview; no formula-completion meter was identified.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Office apps in web browsers support only the optional connected experiences privacy control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
-      "quote": "For those Office apps in web browsers, the following privacy controls are available: ... Allow the use of additional optional connected experiences in Office",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Administrators configure that Office for the web privacy control through Cloud Policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
-      "quote": "To configure this privacy control for your users that are using Office on the web, you need to use Cloud Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not identified formula completion as an optional connected experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Excel Copilot formula completion license Basic Premium pricing meter optional connected experiences'; opened Copilot privacy, Privacy controls available for Office products and Overview of optional connected experiences in Office; none classifies this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[0]; summary; Why it matters; Governance guidance; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no feature-specific tenant or per-user switch for formula completion, in the admin UI or by API.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Excel web Copilot formula completion turn off tenant user setting Cloud Policy Graph PowerShell' and 'Copilot Excel formula completion Set Microsoft Graph policy disable'; opened Office privacy controls and searched Supported Copilot resources for TCM; no formula-completion setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].ui",
+      "n": 31,
+      "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses reaches the user's licence controls.",
+      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses reaches user licence assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "In the admin center, go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
@@ -421,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[1].api",
+      "n": 32,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "The Microsoft Graph PowerShell command Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence.",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and empty RemoveLicenses assigns the specified licence through Microsoft Graph PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
       "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
@@ -432,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 33,
       "where": "controls[1].note; Scope: Admin role; Governance controls",
       "type": "role",
-      "claim": "Assigning licences requires at least the License Administrator or User Administrator role.",
+      "claim": "Assigning licences requires at least a License Administrator or User Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "You must be at least a License or User Administrator to assign licenses.",
@@ -443,29 +388,62 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 34,
       "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
       "type": "applicability",
-      "claim": "Licence assignment determines which users hold Microsoft 365 Copilot and can access features reserved for its licence holders.",
+      "claim": "Microsoft 365 Copilot licence assignment governs access to features reserved for Microsoft 365 Copilot licence holders.",
       "status": "supported",
-      "source": "https://support.microsoft.com/Microsoft-365-Copilot/how-copilot-chat-works-in-microsoft-365-apps",
-      "quote": "Whether you have a Copilot add-on license or not will determine what Copilot capabilities you have in the Microsoft 365 apps.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The mixed licensing model describes Copilot in Excel's Basic and add-on Premium access routes, without settling formula completion's entitlement.",
+      "n": 35,
+      "where": "controls[0]; summary; Why it matters; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant or per-user UI setting or automation specifically for turning Excel for the web formula completion on or off.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel). ... Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources, titled 'Microsoft Copilot overview', to substantiate the Basic versus add-on Premium distinction behind the mixed product-level model; retain the existing uncertainty about formula completion."
+      "source": null,
+      "quote": "Searched: Excel Copilot formula completion tenant admin Cloud Policy Graph PowerShell disable optional connected experiences. Read Copilot admin settings, privacy-control pages and turn-off support article; no feature-specific UI or automation switch found.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 41,
+      "n": 36,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Office privacy-controls page lists only the optional connected experiences control for Office apps in web browsers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
+      "quote": "For those Office apps in web browsers, the following privacy controls are available: ... Allow the use of additional optional connected experiences in Office",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Cloud Policy configures that privacy control for Office for the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
+      "quote": "To configure this privacy control for your users that are using Office on the web, you need to use Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not identified formula completion as an optional connected experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Excel\" \"formula completion\" \"optional connected\". Read optional connected experiences overview, Copilot privacy controls and Office privacy-control availability; none classifies formula completion as an optional connected experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Governance guidance: Before rollout, licence-check bullet",
       "type": "admin-path",
       "claim": "Microsoft 365 admin center > Users > Active users is the starting page for checking users' licences.",
@@ -473,22 +451,11 @@
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "In the admin center, go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section",
       "severity": "minor",
-      "fix": "Replace the parenthetical route in the licence-check bullet with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching controls[1].ui."
-    },
-    {
-      "n": 42,
-      "where": "Why it matters: first paragraph; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "AI-generated formula suggestions can be wrong and should be checked.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual. ... users should still use their judgment when reviewing the output before sending them to others.",
-      "severity": null,
-      "fix": null
+      "fix": "Replace the parenthetical route with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching controls[1].ui."
     }
   ],
   "precheck": {
-    "at": "2026-12-12T10:49:47.270Z",
+    "at": "2026-12-15T07:18:38.890Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -577,5 +544,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-12",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

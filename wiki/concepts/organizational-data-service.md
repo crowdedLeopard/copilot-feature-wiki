@@ -4,8 +4,8 @@ title: "Microsoft 365 Organizational Data Service: which HR data reaches Microso
 slug: "organizational-data-service"
 summary: "The service in the Microsoft 365 admin center that imports employee data from HR and business systems and distributes it to Microsoft 365 Profile, Copilot and Viva apps. Administrators use it to decide which apps get which attributes, who can see them, and whether HR or Entra ID values win."
 created: "2026-11-29"
-updated: "2026-11-29"
-version: 2
+updated: "2026-12-15"
+version: 3
 tags: ["organizational-data-service","hris-import","user-profiles","privacy","m365-admin-center","m365-copilot","viva-glint","viva-insights","entra-id"]
 covers: ["hris-import"]
 sources:
@@ -45,6 +45,12 @@ sources:
   - title: "Applications powered by Microsoft 365 Organizational Data Service"
     url: "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/applications"
     kind: "learn"
+  - title: "Understand how organizational data is used and retained in Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage"
+    kind: "learn"
+  - title: "Office 365 Data Subject Requests for the GDPR and CCPA"
+    url: "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365"
+    kind: "learn"
 related: ["m365-admin-center-organizational-data-granular-access-policy-controls-for-custom-attribute","microsoft-viva-import-hris-data-in-viva-glint-from-microsoft-admin-center","m365-copilot-workforce-insights-agent","m365-admin-center-data-quality-report-for-profile-data","viva-feature-access-management"]
 controls:
   - governs: "Who can upload, update, delete and export organisational data (Organizational Data Source Administrator role)"
@@ -57,12 +63,12 @@ controls:
       kind: "graph"
       call: "POST /v1.0/roleManagement/directory/roleAssignments"
       docs: "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0"
-    note: "Privileged Role Administrator is the least privileged role for both. Global Administrators can also upload data."
+    note: "Privileged Role Administrator is the least privileged role for both. Global Administrators can also upload data. Body: roleDefinitionId selects the role, principalId the assignee, directoryScopeId / for tenant-wide scope."
   - governs: "Which users see each custom attribute, for which population, and whether delegates inherit access (access policies)"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Setup > Migration and Imports > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies"
+      path: "Settings > Setup > Migration and Imports > tools to migrate or import data > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > policy > Edit access policy"
       docs: "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies"
     api: null
     note: "Applies in Microsoft 365, Copilot and Workforce Insights, not Insights or Viva Glint. Custom attributes default to Staging, released to no additional users by default; employees retain access to data describing themselves in Microsoft 365."
@@ -70,7 +76,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization"
+      path: "Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization > arrows in the table"
       docs: "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence"
     api:
       kind: "graph"
@@ -92,9 +98,9 @@ controls:
       path: "Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > New import > Start CSV import > Update current data > apps and services > Import locally > Set up CSV import settings > Turn on data staging"
       docs: "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata"
     api: null
-    note: "Data sharing must be approved within 48 hours, after which the ingestion is no longer available. Import locally is chosen on the Setup CSV import details page; upload the file before continuing to the staging setting."
+    note: "Data sharing must be approved within 48 hours, after which the ingestion is no longer available. Import locally is chosen on the Setup CSV import details page. For a first import, select Get started instead of New import."
 confidence: "medium"
-dependents: 7
+dependents: 16
 changes:
   - date: "2026-11-29"
     note: "New concept page: how the service imports HR data, who sees each attribute, data precedence against Entra ID, licensing by consuming app and five controls."
@@ -104,18 +110,22 @@ changes:
     note: "Corrected: Staging releases custom attributes to no additional users, while employees still see data about themselves; fuller wizard paths for app selection and data staging; removed an unsupported 'at once' and an audit-events question Microsoft already answers."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Corrected minor findings: added Microsoft's conflicting GDPR guidance on blank cells, fuller admin paths for access policies, data prioritization and data staging, the role-assignment request body, and the export-role source."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 2
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 107
-  confirmed: 107
+  claims: 100
+  confirmed: 100
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "ac43bca484398f6c9a6cfc4b277ebefa"
+  hash: "b47f0bc3280c37f36b95243743b3b02e"
 ---
 
 ## What it is
@@ -165,6 +175,7 @@ The page lists no separate licence, price or meter for the service itself. For a
 ## Risks and limits
 
 - **A blank cell does not delete.** New uploads merge with earlier data, and an included attribute left blank keeps its previous value. Deleting needs the documented conventions (for example `-1` for integers); otherwise stale HR data stays in profiles.
+- **Conflicting deletion guidance.** Microsoft's [GDPR/CCPA guidance](https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365#organizational-data-in-microsoft-365) says an empty included value deletes the current value, unlike the current CSV import guide; validate deletion behaviour before relying on blank cells.
 - **Full Viva Glint import marks people inactive.** With **Update the entire Viva Glint dataset** selected, anyone missing from the file is marked Inactive in Viva Glint, including active users supplied by other connectors.
 - **Staging expires.** With data staging on, data sharing must be approved within 48 hours or the ingestion is no longer available.
 - **Access policies do not govern Insights or Viva Glint.** Those apps grant access to specific users themselves, so a restrictive policy here does not limit what their analysts see.
@@ -181,11 +192,11 @@ The page lists no separate licence, price or meter for the service itself. For a
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can upload, update, delete and export organisational data (Organizational Data Source Administrator role)</strong><br><small>Tenant</small><br><small class="controls__note">Privileged Role Administrator is the least privileged role for both. Global Administrators can also upload data.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Identity › Roles &amp; admins › role › Add assignments <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users see each custom attribute, for which population, and whether delegates inherit access (access policies)</strong><br><small>Tenant</small><br><small class="controls__note">Applies in Microsoft 365, Copilot and Workforce Insights, not Insights or Viva Glint. Custom attributes default to Staging, released to no additional users by default; employees retain access to data describing themselves in Microsoft 365.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Setup › Migration and Imports › Microsoft 365 Organizational Data Service › Settings › Organization-wide access policy › Edit access policies <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Entra ID or Organizational Data Service values win in the Microsoft 365 User Profile (data precedence)</strong><br><small>Tenant</small><br><small class="controls__note">Admin centre: Global Administrator. Graph: PeopleSettings.ReadWrite.All, People Administrator least privileged; the request body sets prioritizedSourceUrls.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › Microsoft 365 Organizational Data Service › Settings › Data prioritization › Edit data prioritization <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId}</code> <a href="https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can upload, update, delete and export organisational data (Organizational Data Source Administrator role)</strong><br><small>Tenant</small><br><small class="controls__note">Privileged Role Administrator is the least privileged role for both. Global Administrators can also upload data. Body: roleDefinitionId selects the role, principalId the assignee, directoryScopeId / for tenant-wide scope.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Identity › Roles &amp; admins › role › Add assignments <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users see each custom attribute, for which population, and whether delegates inherit access (access policies)</strong><br><small>Tenant</small><br><small class="controls__note">Applies in Microsoft 365, Copilot and Workforce Insights, not Insights or Viva Glint. Custom attributes default to Staging, released to no additional users by default; employees retain access to data describing themselves in Microsoft 365.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Setup › Migration and Imports › tools to migrate or import data › Microsoft 365 Organizational Data Service › Settings › Organization-wide access policy › Edit access policies › policy › Edit access policy <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Entra ID or Organizational Data Service values win in the Microsoft 365 User Profile (data precedence)</strong><br><small>Tenant</small><br><small class="controls__note">Admin centre: Global Administrator. Graph: PeopleSettings.ReadWrite.All, People Administrator least privileged; the request body sets prioritizedSourceUrls.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › Microsoft 365 Organizational Data Service › Settings › Data prioritization › Edit data prioritization › arrows in the table <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId}</code> <a href="https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which apps receive app-specific and custom attributes from an import</strong><br><small>Tenant</small><br><small class="controls__note">A later step sets attribute access. Public reserved attributes are shared with all apps. Selections can be changed later in Settings.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › Microsoft 365 Organizational Data Service › Data connections › New import › Select connection type › Start CSV import › Update current data › apps and services <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether imported data is held for review before it is shared with apps (data staging)</strong><br><small>Tenant</small><br><small class="controls__note">Data sharing must be approved within 48 hours, after which the ingestion is no longer available. Import locally is chosen on the Setup CSV import details page; upload the file before continuing to the staging setting.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › Microsoft 365 Organizational Data Service › Data connections › New import › Start CSV import › Update current data › apps and services › Import locally › Set up CSV import settings › Turn on data staging <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether imported data is held for review before it is shared with apps (data staging)</strong><br><small>Tenant</small><br><small class="controls__note">Data sharing must be approved within 48 hours, after which the ingestion is no longer available. Import locally is chosen on the Setup CSV import details page. For a first import, select Get started instead of New import.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › Microsoft 365 Organizational Data Service › Data connections › New import › Start CSV import › Update current data › apps and services › Import locally › Set up CSV import settings › Turn on data staging <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -210,13 +221,8 @@ The page lists no separate licence, price or meter for the service itself. For a
 - Will Microsoft publish a Graph or PowerShell API for access policies and per-app attribute selection? Microsoft Learn documents none at the time of writing (November 2026).
 - How does the connector order under **Data prioritization** map to the Graph `prioritizedSourceUrls` order when Copilot connectors for people data are also configured?
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: A blank cell does not delete / behaviour: A blank or empty value in an included attribute preserves its previously uploaded value. | Found: If you include an attribute but leave the value blank or empty, the previously uploaded value will be used and the existing value won't be updated. | Fix: Add after this bullet: 'Microsoft's GDPR/CCPA guidance says an empty included value deletes the current value, unlike the current CSV import guide; validate deletion behaviour before relying on blank cells.' Cite https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365#organizational-data-in-microsoft-365, whose excerpt states: 'If you include an attribute in the file but leave the value empty for a user, the current value of that attribute for the user is deleted.' | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata
-- [supported, minor] controls[0].api / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a directory role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments "roleDefinitionId": "c2cf284d-6c41-4e6b-afac-4b80928c9034", "principalId": "f8ca5a85-489a-49a0-b555-0a6d81e56f0d", "directoryScopeId": "/" | Fix: Append to controls[0].note: 'The request body selects the role through roleDefinitionId, the assignee through principalId and tenant-wide scope through directoryScopeId set to /.' Keep the call unchanged. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
-- [supported, minor] controls[1].ui / admin-path: Access policies are reached through Settings > Setup > Migration and Imports > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies. | Found: Under the tools to migrate or import data table, select Microsoft 365 Organizational Data Service. On the Microsoft 365 Organizational Data Service page, select Settings. Under the Organization-wide access policy section, select Edit access policies. | Fix: Use 'Settings > Setup > Migration and Imports > tools to migrate or import data > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > policy > Edit access policy'. The existing route reaches the correct page but omits the table heading and the remaining route into a configurable policy. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies
-- [supported, minor] controls[2].ui / admin-path: Data prioritization is reached through Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization. | Found: On the left, select Settings. Under Data prioritization, select Edit data prioritization. Use the arrows in the table to re-order the list of connectors based on how you'd like to prioritize the data. | Fix: Append '> arrows in the table' to controls[2].ui.path. The current route reaches the correct page; get-started supports its Settings > Viva > Data management entry point, so the pre-check's missing words are not contradictions. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence
-- [supported, minor] controls[4].ui / admin-path: Turn on data staging is reached through the CSV import wizard after choosing apps, Import locally and Set up CSV import settings. | Found: On the Setup CSV import details page, choose between "Import from SharePoint" and "Import locally." On the Set up CSV import settings page ... select Turn on data staging. | Fix: Use 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > New import > Select connection type > Start CSV import > Update current data > apps and services > Setup CSV import details > Import locally > Set up CSV import settings > Turn on data staging'. The omitted wizard-page names do not omit a branching choice. Add to the note: 'For a first import, select Get started instead of New import.' | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata
-- [supported, minor] What to check: List who holds roles / role: Global Administrators can also export organizational data. | Found: Only users assigned the Global Administrator or Organizational Data Source Administrator role can initiate export actions. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage to sources, titled 'Understand how organizational data is used and retained in Microsoft 365'. Its export section supports Global Administrator export access; the already-cited CSV import guide supports Global Administrator update access. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage#export-data-from-microsoft-365-organizational-data-service
+- [supported, minor] controls[4].ui; controls[4].note; Governance controls table / admin-path: The printed data-staging route goes through CSV import, Update current data, app selection and Import locally to Set up CSV import settings > Turn on data staging. | Found: On the Select connection type page, select Start CSV import. On the Setup CSV import details page, choose between "Import from SharePoint" and "Import locally." On the Set up CSV import settings page | Fix: Add the omitted wizard-page headings to controls[4].ui.path and the matching rendered cell: 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections > New import > Select connection type > Start CSV import > Update current data > apps and services > Setup CSV import details > Import locally > Set up CSV import settings > Turn on data staging'. The existing choices and their order are correct; the omitted items are page headings, not missing branching choices. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata
 -->

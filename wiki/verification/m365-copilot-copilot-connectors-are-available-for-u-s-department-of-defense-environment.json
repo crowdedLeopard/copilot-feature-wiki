@@ -3,7 +3,7 @@
   "roadmapId": 512428,
   "title": "Microsoft 365 Copilot connectors: available in the US Department of Defense (DoD) cloud",
   "status": "verified",
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,51 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 63,
+    "confirmed": 63,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing's availability, licensing, default state and controls are supported by the roadmap and Microsoft documentation. It also preserves the documented disagreement about connector availability in Copilot Search for DoD rather than promising a uniform experience.",
+  "summary": "The briefing's availability, licensing, default state and controls are supported. The updated service description still says external connections and partner connectors are not enabled by default in government clouds, and the briefing correctly preserves the separate limitation on connectors in Copilot Search for DoD.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap products are Microsoft 365 admin center and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"products\": [\"Microsoft 365 admin center\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Copilot connectors are available for the US Department of Defense environment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Copilot (Microsoft 365): Copilot connectors are available for U.S. Department of Defense environment\", \"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -47,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap item covers the DoD cloud only.",
+      "claim": "This roadmap item lists DoD only.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"DoD\"]",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop as the platform.",
+      "claim": "The roadmap platform is Desktop.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\"]",
@@ -69,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -80,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -91,41 +113,52 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products, roadmapModified",
-      "type": "record",
-      "claim": "The listed products and roadmap modification timestamp match the record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365 admin center\", \"Microsoft Copilot (Microsoft 365)\"]; \"modified\": \"2026-07-13T23:07:14\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "Copilot connectors integrate external content into Microsoft Graph.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot connectors enable organizations to integrate content from  other external data sources into Microsoft Graph",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "summary; What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Indexed external content can surface in Copilot responses and Microsoft Search.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-07-13T23:07:14.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Synced connectors crawl and index content from external sources into Microsoft Graph. You can discover this indexed data in Copilot and Microsoft Search experiences.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-13T23:07:14\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Scope: Cloud",
+      "where": "summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Synced connectors bring content from external systems into Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
+      "quote": "Synced connectors crawl and index content from external sources into Microsoft Graph.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "Copilot can find, summarize and reason over ingested connector content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/overview-copilot-connector",
+      "quote": "Synced connectors ingest content into Microsoft Graph where the data is semantically indexed and made available to Copilot. Users can find, summarize, and learn from this content using natural language prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft Search can surface indexed external connector content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
+      "quote": "After connectors are set up, users discover external content through Microsoft Search across Office.com, SharePoint, Outlook, Teams, Bing (work account), and other apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope",
       "type": "availability",
       "claim": "The connectors overview lists commercial, GCC, GCC High and DoD availability.",
       "status": "supported",
@@ -135,21 +168,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 14,
       "where": "What's changing",
       "type": "availability",
       "claim": "The Microsoft Copilot service description marks Microsoft 365 Copilot Connectors as available in DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "| Microsoft 365 Copilot Connectors | Yes | Yes^9^ | Yes^9^ | Yes^9^ |",
+      "quote": "| Microsoft 365 Copilot Connectors | Yes | Yes^8^ | Yes^8^ | Yes^8^ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 15,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Synced connectors index external content into Microsoft Graph on a recurring schedule.",
+      "claim": "Synced connectors index external content on a recurring schedule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Synced connectors index content from an external data source into the Microsoft 365 substrate on a recurring schedule.",
@@ -157,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Federated connectors retrieve source data in real time through MCP.",
+      "claim": "Federated connectors query external content in real time through MCP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview-copilot-connector",
       "quote": "Federated connectors retrieve content in real time by using Model Context Protocol (MCP) without indexing data into Microsoft Graph.",
@@ -168,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Federated connectors do not index the external content into Microsoft Graph.",
@@ -179,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; Governance controls; rationale: risk",
       "type": "default",
-      "claim": "External connections and partner connectors are not enabled by default for government clouds.",
+      "claim": "External connections and partner connectors are off by default in government clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Microsoft 365 Copilot Connectors: External connections and partner connectors aren't enabled by default for government clouds.",
@@ -190,21 +223,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What's changing; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The service description does not describe how government-cloud external connections and partner connectors are enabled.",
+      "claim": "The service description does not describe how external connections and partner connectors are enabled in government clouds.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot connectors government clouds DoD enable external connections partner connectors. Read the full Copilot service description, deployment-overview and connector overviews; no government-cloud activation procedure was stated.",
+      "quote": "Searched: Copilot connectors government clouds external connections partner connectors enable DoD. Read the service description's availability table and connector footnote, plus deployment-overview; no government-cloud enablement procedure is stated in the service description.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; What's changing; Scope: Role; controls[0].note; Governance controls; rationales",
+      "n": 20,
+      "where": "summary; What's changing; Scope; controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Configuring and deploying connectors requires an AI administrator in the Microsoft 365 admin center.",
+      "claim": "Configuring and deploying Copilot connectors requires the AI administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
@@ -212,10 +245,21 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; controls[0].note; Governance guidance: At rollout",
+      "n": 21,
+      "where": "What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "Connector deployment is reached through Copilot > Connectors in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
+      "quote": "Sign in to the Microsoft 365 admin center. In the left pane, choose Copilot > Connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; controls[0].note; Governance guidance",
       "type": "behaviour",
-      "claim": "Connector deployment supports a subset of users for validation before broader rollout.",
+      "claim": "Connector setup supports deployment to a subset of users for validation before broader rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
       "quote": "Deploy the connector to a subset of users for validation before a broader rollout.",
@@ -223,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; controls[0].note; rationale: risk, impact",
+      "n": 23,
+      "where": "What's changing; controls[0].note; rationale: risk",
       "type": "behaviour",
-      "claim": "Choosing Create deploys the connection and starts indexing using default settings.",
+      "claim": "Choosing Create deploys the connection and begins indexing with default settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
       "quote": "Choose Create to deploy the connection. The connector begins indexing content using default settings.",
@@ -234,21 +278,43 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "n": 24,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "The Copilot Search overview still lists Connectors for DoD as unavailable, with estimated availability in 2026.",
+      "claim": "The Copilot Search overview still lists connectors as not yet available for DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
-      "quote": "the following features aren't available yet: ... | Connectors | DoD | 2026 |",
+      "quote": "Microsoft Copilot Search is available to users in US government cloud environments (GCC), but the following features aren't available yet: ... | Connectors | DoD | 2026 |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The Copilot Search overview gives 2026 as the estimated availability of connectors for DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "| Feature | Environment | Estimated availability | ... | Connectors | DoD | 2026 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "External data brought into Microsoft Online Services through connectors is Customer Data under Microsoft's terms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/terms-of-use",
+      "quote": "Data brought into your Microsoft Online Services using Microsoft Plugins will be considered \"Customer Data\" for purposes of the Product Terms, Data Protection Addendum, Microsoft's other data obligations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Indexed external content is stored in the Microsoft 365 tenant.",
+      "claim": "Indexed external connector content is stored in the Microsoft 365 tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
       "quote": "External content is stored securely in your tenant, and users only see what they're allowed to access.",
@@ -256,21 +322,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Data indexed into the tenant is Customer Data under Microsoft's terms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/terms-of-use",
-      "quote": "Data brought into your Microsoft Online Services using Microsoft Plugins will be considered \"Customer Data\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
+      "n": 28,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft's connector terms make the organisation responsible for indexing and provisioning its data as data controller.",
+      "claim": "The connectors terms make the organization responsible as data controller for indexing and provisioning its data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/terms-of-use",
       "quote": "You're responsible for the indexing and provisioning of data into your Microsoft 365 tenant, as the data controller for your data",
@@ -278,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 29,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The organisation is responsible for compliance with third-party rights, licences and obligations.",
+      "claim": "The organization is responsible for compliance with third-party rights, licences and obligations when using connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/terms-of-use",
       "quote": "You're responsible for ... using the Microsoft Plugins in compliance with any third-party rights, licenses, and obligations.",
@@ -289,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Why it matters; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Access Permissions offers Only users with access to the content and Everyone in the organization.",
+      "n": 30,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "The Users tab's Access Permissions setting chooses between source-restricted visibility and visibility to everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
       "quote": "On the Users tab, under Access Permissions, choose whether indexed data is visible to: Only users with access to the content; Everyone in the organization",
@@ -300,43 +355,43 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Risk assessment: Data exposure; Why it matters",
-      "type": "applicability",
-      "claim": "Choosing Everyone in the organization makes the indexed data visible to everyone in the organisation.",
+      "n": 31,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Selecting Everyone in the organization exposes the connection's indexed data to everyone in the organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
-      "quote": "choose whether indexed data is visible to: ... Everyone in the organization",
+      "quote": "On the Users tab, under Access Permissions, choose whether indexed data is visible to: ... Everyone in the organization",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Incremental crawls do not support permission updates.",
+      "claim": "Incremental crawls do not process permission updates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
-      "quote": "Incremental crawls don't support permission updates.",
+      "quote": "Incremental crawls don't currently process updates to permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Full crawls are needed to bring source permission changes into the connector index.",
+      "claim": "Full crawls update ACLs, including changes to source permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
-      "quote": "Incremental crawls don't support permission updates. Run full crawls periodically to maintain sync accuracy.",
+      "quote": "A full refresh processes and indexes all changed items, regardless of previous crawls. Use a full refresh in scenarios such as: ... Updating ACLs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Security & identity; Scope: Prerequisites",
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Scope",
       "type": "behaviour",
-      "claim": "Synced connector prerequisites include data-source credentials such as API keys or service account tokens.",
+      "claim": "Synced connector prerequisites include data-source credentials such as API keys or service-account tokens.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Data source authentication credentials, such as API keys or service account tokens.",
@@ -344,21 +399,21 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; Scope: Role",
+      "n": 35,
+      "where": "Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "Prebuilt synced connectors require admin access to the external service.",
+      "claim": "Prebuilt synced connectors require administrator access to the external service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "for prebuilt synced connectors (such as Google Drive, Confluence, ServiceNow), you must have admin access to the external service",
+      "quote": "For prebuilt synced connectors (such as Google Drive, Confluence, ServiceNow), you must have admin access to the external service (Google Workspace Super Admin, Confluence Admin).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "default",
-      "claim": "Default identity mapping matches users' email to UserPrincipalName or Mail in Microsoft Entra ID.",
+      "claim": "The default identity mapping matches source email to UserPrincipalName or Mail in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
       "quote": "By default, the system maps users by matching their email to UserPrincipalName or Mail in Microsoft Entra ID.",
@@ -366,32 +421,54 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The synced indexing mechanism reads external data on an administrator-configurable schedule.",
+      "claim": "Administrators can supply a custom identity-mapping formula.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
-      "quote": "On the Sync tab, you can configure how often data syncs between the source and the connector index.",
+      "quote": "In the Map Identities section, you can provide a custom mapping formula.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 38,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Connector terms authorise sending Customer Data to third-party services subject to configuration.",
+      "claim": "Synced indexing connectors have a one-way read data flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-servicecom",
+      "quote": "| Connectors | Plugins | ... | One way data flow (read) | Can support two-way data flow (read and write) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Administrators can configure the synced connector's crawl schedule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
+      "quote": "A default crawl schedule is selected based on the connector type, but you can change it during connection creation or by editing the connection after publishing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The terms authorize sending Customer Data to third-party services subject to configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/terms-of-use",
-      "quote": "You authorize Microsoft to, subject to your configurations: ... send your Customer Data and Personal Data ... to third-party services",
+      "quote": "You authorize Microsoft to, subject to your configurations: ... send your Customer Data and Personal Data, defined in and subject to your separate agreement with Microsoft, to third-party services",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 41,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Connector terms also authorise modifying data in third-party services subject to configuration.",
+      "claim": "The terms also authorize modifying third-party service data subject to configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/terms-of-use",
       "quote": "You authorize Microsoft to, subject to your configurations: ... 4) modify data in third-party services",
@@ -399,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 42,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The connector prerequisites require Microsoft 365 licences in the tenant.",
+      "claim": "The tenant must have Microsoft 365 licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Your tenant must have Microsoft 365 licenses.",
@@ -410,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; controls[2].note; Governance controls",
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[2].note; Governance controls",
       "type": "licensing",
-      "claim": "Any Microsoft 365 plan covers synced connectors in Microsoft Search without the Copilot add-on.",
+      "claim": "Any Microsoft 365 plan supports synced connectors in Microsoft Search without a Copilot add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
@@ -421,21 +498,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Cost and licensing",
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; controls[2].note",
       "type": "licensing",
-      "claim": "A Microsoft 365 plan alone does not provide synced connector Copilot grounding and agents or federated connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "| License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors | ... | Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; controls[2]; Governance guidance",
-      "type": "licensing",
-      "claim": "Microsoft 365 with the Microsoft 365 Copilot add-on covers Search, synced connector Copilot grounding and agents, and federated connectors.",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced connector grounding and agents as well as Search and federated connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |",
@@ -443,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 45,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 E7 also covers all three connector experience columns.",
+      "claim": "Microsoft 365 E7 supports synced connector Search, grounding and agents, and federated connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
@@ -454,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 with a Copilot Studio licence covers synced connector Search and agents but not Copilot grounding.",
+      "claim": "Microsoft 365 with a Copilot Studio licence supports synced connector Search and agents but not Copilot grounding or federated connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
@@ -465,21 +531,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Copilot Studio licences do not support federated connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "They aren't supported with Copilot Studio licenses or Microsoft 365 Copilot pay-as-you-go.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go covers synced connector Search and agents but not Copilot grounding.",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports synced connector Search and agents but not Copilot grounding or federated connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
@@ -487,21 +542,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go does not support federated connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "They aren't supported with Copilot Studio licenses or Microsoft 365 Copilot pay-as-you-go.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing: Charges; rationale: cost",
+      "n": 48,
+      "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
+      "claim": "Indexing synced connector data incurs no additional cost for tenants with Microsoft 365 licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
@@ -509,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing: Charges; rationale: cost",
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Connector grounding is included with Microsoft 365 Copilot licences without extra grounding charges.",
+      "claim": "Connector grounding is included without extra charges when the organization has Microsoft 365 Copilot licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
@@ -520,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Cost and licensing: Charges; controls[2].note",
+      "n": 50,
+      "where": "Cost and licensing; controls[2].note",
       "type": "licensing",
-      "claim": "Every user querying a federated source requires the Microsoft 365 Copilot add-on entitlement.",
+      "claim": "Each user querying a federated source requires Microsoft 365 Copilot entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "A Microsoft 365 Copilot add-on license for every user who queries the federated source.",
@@ -531,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing: Charges",
+      "n": 51,
+      "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The prerequisites page refers usage billing questions to Copilot Studio billing rates.",
+      "claim": "The prerequisites page directs readers to Copilot Studio billing rates for usage billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "For information about usage billing rates, see Billing rates and management.",
@@ -542,43 +586,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Connector entitlement is included in the applicable Microsoft 365 and Copilot licences named in the notes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope: Automation",
-      "type": "availability",
-      "claim": "The create externalConnection API is available in US Government L5 (DOD).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-external-post-connections?view=graph-rest-1.0",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | ... | ✅ | ✅ | ✅ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope: Automation",
-      "type": "availability",
-      "claim": "The create externalItem API is available in US Government L5 (DOD).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-put-items?view=graph-rest-1.0",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | ... | ✅ | ✅ | ✅ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 52,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Synced connector prerequisites include configuration of the external environment.",
+      "claim": "Synced connectors require configuration of the external environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Configuration of the external environment, such as a Google Cloud Project for Google Drive or a Confluence site URL.",
@@ -586,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 53,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Synced connectors need permission to access the content being indexed.",
+      "claim": "Synced connectors require permission to access content that will be indexed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Permissions to access the content you want indexed, such as wiki pages, catalog items, or meeting transcripts.",
@@ -597,21 +608,43 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[0].ui; What's changing; Governance guidance: At rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "The deployment route is Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > data source > Create.",
+      "n": 54,
+      "where": "Scope: Automation",
+      "type": "availability",
+      "claim": "The Graph create externalConnection API is available in US Government L5 (DOD).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
-      "quote": "choose Copilot > Connectors. ... On the Connectors tab ... choose Gallery, and select the data source ... Choose Create to deploy the connection.",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-external-post-connections?view=graph-rest-1.0",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | ... | ✅ | ✅ | ✅ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "n": 55,
+      "where": "Scope: Automation",
+      "type": "availability",
+      "claim": "The Graph create externalItem API is available in US Government L5 (DOD).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-put-items?view=graph-rest-1.0",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | ... | ✅ | ✅ | ✅ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The connection creation path is Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > data source > Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
+      "quote": "In the left pane, choose Copilot > Connectors. On the Connectors tab, in the left pane, choose Gallery, and select the data source you want to connect ... Choose Create to deploy the connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].api; controls[0].note; Governance controls",
       "type": "command",
-      "claim": "POST /v1.0/external/connections creates the connection object for a custom connector.",
+      "claim": "POST /v1.0/external/connections creates the external connection used by a custom connector.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/externalconnectors-external-post-connections?view=graph-rest-1.0",
       "quote": "Create a new externalConnection object. ... POST https://graph.microsoft.com/v1.0/external/connections",
@@ -619,51 +652,62 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls table",
+      "n": 58,
+      "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Gallery connector permissions are under Copilot > Connectors > Connectors > Gallery > data source > Custom setup > Users > Access Permissions.",
+      "claim": "Gallery connector visibility is set at Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > data source > Custom setup > Users > Access Permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
-      "quote": "On the connector page in the admin center, select Custom setup. ... On the Users tab, under Access Permissions, choose whether indexed data is visible to",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].api; controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "PUT /v1.0/external/connections/{connection-id}/items/{item-id} supplies an item's acl for a custom connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-put-items?view=graph-rest-1.0",
-      "quote": "PUT /external/connections/{connection-id}/items/{item-id} ... | acl | microsoft.graph.externalConnectors.acl collection | The access control list. Required. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "User licences are assigned through Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "The printed Set-MgUserLicense command assigns the specified SKU to the user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "quote": "On the connector page in the admin center, select Custom setup. This option includes three tabs: Users; Content; Sync. ... On the Users tab, under Access Permissions, choose whether indexed data is visible to",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
+      "where": "controls[1].api; controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "Custom connectors set an item's access control list through acl in PUT /v1.0/external/connections/{connection-id}/items/{item-id}.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-put-items?view=graph-rest-1.0",
+      "quote": "PUT /external/connections/{connection-id}/items/{item-id} ... acl ... The access control list. Required. ... PUT https://graph.microsoft.com/v1.0/external/connections/contosohr/items/TSP228082938",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "User licences are assigned through Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "Go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].api; Governance controls",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a user licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Connector entitlement is included in the applicable existing Microsoft 365 or Microsoft 365 Copilot licence, as qualified in the licensing notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) ... Microsoft 365 + Microsoft 365 Copilot add-on ... Microsoft 365 E7 ... If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "Governance controls",
       "type": "role",
       "claim": "Assigning user licences requires at least a License or User Administrator.",
@@ -672,43 +716,10 @@
       "quote": "You must be at least a License or User Administrator to assign licenses.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Users tab access setting is part of the gallery connector deployment workflow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
-      "quote": "choose Gallery, and select the data source ... On the connector page in the admin center, select Custom setup. ... On the Users tab, under Access Permissions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls; controls[1].note",
-      "type": "applicability",
-      "claim": "Custom connectors using the Graph API provide an access control list for each ingested item.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "It uses the Microsoft Graph connectors API to ingest items into the Microsoft Graph index. Each item includes content, metadata (like title and URL), and an access control list (ACL) that enforces permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Open questions: federated connectors in DoD",
-      "type": "absence",
-      "claim": "The briefing leaves federated connector availability in DoD unresolved rather than extending synced connector availability to that model.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: federated connectors DoD availability government cloud. Read plugins/overview-copilot-connector and federated-connectors-overview; synced availability names DoD, while federated availability varies by connector and no DoD-wide entitlement is stated.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T13:49:20.893Z",
+    "at": "2026-12-15T07:18:37.181Z",
     "summary": {
       "links": 13,
       "unreachable": 0,
@@ -887,6 +898,12 @@
       "date": "2026-12-13",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
+      "status": "verified",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

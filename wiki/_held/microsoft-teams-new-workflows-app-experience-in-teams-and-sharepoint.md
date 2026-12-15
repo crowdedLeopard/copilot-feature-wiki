@@ -110,18 +110,20 @@ changes:
     note: "Corrected connector licensing to the seeded-licence table, narrowed the data policy role to tenant-level, switched the PowerShell row to Set-DlpPolicy, extended the data policy path to Assign connectors, and removed the co-owner step and connection claim."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 61
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "c4c1c04f0f1a18fd31033753c6975602"
 ---
 
@@ -218,8 +220,11 @@ cost: Low. Microsoft 365 licences carry the right to create and run cloud flows 
 impact: Medium. Teams users who build or manage workflows see the redesigned app; SharePoint list and library users meet it when it reaches SharePoint.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing, second paragraph / absence: Microsoft Learn does not describe the redesigned experience yet. | Found: New Workflows app experience in Teams and SharePoint: The new Workflows app is to provide an experience that's both simpler and faster to enable everyday Teams and SharePoint users to create automations in three steps or less. | Fix: Replace the sentence with: 'Microsoft Learn's Teams admin release notes also describe the simpler, faster experience for creating automations in three steps or less; the rollout description here comes from the roadmap.' Cite https://learn.microsoft.com/officeupdates/teams-admin and add it to sources. | Source: https://learn.microsoft.com/officeupdates/teams-admin
+- [contradicted, blocker] Open questions, final bullet / absence: Whether Power Automate flows built from SharePoint lists and libraries use the default environment remains an open question. | Found: The Set-AdminPowerAppSharepointFormEnvironment cmdlet applies only to SharePoint forms customized by Power Apps. Power Automate flows created from SharePoint always use the default environment. | Fix: Remove the final Open questions bullet. In Scope, replace the Where flows live bullet with: '**Where flows live:** the organisation's default Power Platform environment. Microsoft also states that Power Automate flows created from SharePoint always use the default environment.' Cite https://learn.microsoft.com/power-platform/guidance/adoption/manage-default-environment and add it to sources. | Source: https://learn.microsoft.com/power-platform/guidance/adoption/manage-default-environment
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Why it matters; rationale: risk / behaviour: A newly created flow is owned by the person who built it. | Found: When a flow is created, the creator is automatically set as the flow owner. | Fix: Add https://learn.microsoft.com/power-automate/change-cloud-flow-owner to sources for the statement that a flow's creator becomes its owner. | Source: https://learn.microsoft.com/power-automate/change-cloud-flow-owner
 -->

@@ -2,39 +2,33 @@
   "slug": "whiteboard-existing-azure-board-migration",
   "roadmapId": 117394,
   "title": "Whiteboard: migration of existing Azure-stored boards to OneDrive",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-15",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-15",
-    "reasons": [
-      "1 blocking finding (claim 53)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 74,
-    "confirmed": 72,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 1,
-    "major": 1,
-    "minor": 3
+    "claims": 69,
+    "confirmed": 69,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 2
   },
-  "summary": "The deletion row reports no documented UI, but Microsoft documents deleting a whiteboard through its More menu, separately from deleting a OneDrive file. The roadmap details and management commands are supported, but Microsoft's device-storage pages disagree and the blanket assurance about autonomous actions is unverified.",
+  "summary": "The migration scope, roadmap details, controls and restoration window are supported. Two storage statements follow the cited data-management page, but Microsoft's sharing guidance describes newer Surface Hub and Teams Rooms boards differently; the briefing should acknowledge that disagreement.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans to migrate existing boards in the tenant's Azure storage to OneDrive for Business.",
+      "claim": "This migration moves existing Azure-stored whiteboards to OneDrive for Business, rather than boards already in OneDrive.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature will migrate boards that exist in your tenant's Azure storage to OneDrive for Business storage.",
@@ -45,7 +39,7 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says more information will follow.",
+      "claim": "The roadmap promises more information nearer release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "More information will follow as we near release.",
@@ -67,7 +61,7 @@
       "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -89,7 +83,7 @@
       "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop.",
+      "claim": "Desktop is a listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -100,7 +94,7 @@
       "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web.",
+      "claim": "Web is a listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -120,108 +114,64 @@
     },
     {
       "n": 9,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record gives no preview date.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether this migration runs without administrator action, so its default state is unknown.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "source": null,
+      "quote": "Searched: 'Whiteboard Azure migration automatic schedule opt out user notification 117394'; read the roadmap record, Manage data for Microsoft Whiteboard, Manage access to Microsoft Whiteboard, and the WhiteboardAdmin module and migration references; none states the migration default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on January 17, 2025.",
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The included licensing model rests on Whiteboard collaboration requiring Microsoft 365 with cloud-based Microsoft Entra ID.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2025-01-17T00:00:53\"",
+      "source": "https://learn.microsoft.com/surface-hub/whiteboard-collaboration",
+      "quote": "Whiteboard collaboration is supported only in a Microsoft 365 commercial environment and requires Microsoft 365 with cloud-based Microsoft Entra ID.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not stated whether this migration runs without administrator action or what happens if nobody acts.",
+      "claim": "No licence specific to the migration is published as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Whiteboard Azure OneDrive migration automatic schedule opt out pause tenant; \"Whiteboard\" \"migration\" \"automatically\". Read roadmap, Manage data, Manage access, WhiteboardAdmin, migration mapping and Restore-Whiteboard; no migration default stated.",
+      "quote": "Searched: 'Whiteboard Azure migration license pricing meter charge OneDrive' and 'Whiteboard migration pricing license Microsoft 365 Whiteboard included'; read Set up and use Microsoft Whiteboard, Microsoft 365 suite features, and the platform service description; no migration-specific licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is unknown.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter specific to this migration is published as of December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/surface-hub/whiteboard-collaboration",
-      "quote": "Whiteboard collaboration is supported only in a Microsoft 365 commercial environment and requires Microsoft 365 with cloud-based Microsoft Entra ID.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included' and begin its notes with 'Whiteboard collaboration requires Microsoft 365 with cloud-based Microsoft Entra ID.' Cite https://learn.microsoft.com/surface-hub/whiteboard-collaboration. Keep the narrower statement that migration-specific licensing is not published."
+      "source": null,
+      "quote": "Searched: 'Whiteboard Azure migration license pricing meter charge OneDrive'; read Manage data for Microsoft Whiteboard, WhiteboardAdmin references and Microsoft 365 service descriptions; reviewed storage-pricing search excerpts, which name storage meters but no migration-specific meter.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 13,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no licence specific to the migration as of December 2026.",
+      "claim": "No charge specific to performing this migration is published as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Whiteboard existing Azure board migration license price meter; Microsoft Whiteboard licensing eligible Microsoft 365 plans license requirements. Read Manage data, suite features, platform service description, Surface Hub requirements and Whiteboard product pricing/FAQ.",
+      "quote": "Searched: 'Whiteboard Azure migration license pricing meter charge OneDrive'; read Manage data for Microsoft Whiteboard, WhiteboardAdmin references and Microsoft 365 service descriptions; storage-pricing excerpts give storage charges, not a charge for performing this migration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to this migration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Whiteboard existing Azure board migration license price meter. Read Manage data, suite features, platform service description and the Whiteboard product page's Pricing and FAQ sections; no migration meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no charge specific to the migration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Whiteboard existing Azure board migration license price meter. Read Manage data, suite features, platform service description and Whiteboard product Pricing and FAQ; no migration-specific charge published.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The Microsoft 365 suite features service description describes Whiteboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-suite-features",
-      "quote": "Microsoft Whiteboard is a freeform, digital canvas where people, content, and ideas come together.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "The platform service description's plan tables do not list Whiteboard by plan.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Whiteboard licensing eligible Microsoft 365 plans license requirements. Read the complete platform service description, including Features available across all plans and Feature availability across some plans; neither table lists Whiteboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
       "where": "front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Boards stored in OneDrive are subject to OneDrive storage quota.",
+      "type": "applicability",
+      "claim": "Whiteboard files in OneDrive are subject to OneDrive storage quota.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "You can manage Whiteboard data using existing OneDrive controls. ... Data controls supported today: ... Quota",
@@ -229,21 +179,197 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "An average whiteboard might be between 50 KB and 1 MB.",
+      "n": 15,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Search > Whiteboard settings > Turn Whiteboard on or off for your entire organization reaches the tenant toggle.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
-      "quote": "An average whiteboard might be anywhere from 50 KB to 1 MB in size",
+      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-whiteboard-access-organizations",
+      "quote": "On the home page of the admin center, in the Search box on the top right, type Whiteboard. ... select Whiteboard settings. ... toggle Turn Whiteboard on or off for your entire organization to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "SharePoint Online PowerShell documents Set-SPOTenant -IsWBFluidEnabled $true to enable Fluid for Whiteboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-whiteboard-access-organizations",
+      "quote": "Connect to SharePoint Online PowerShell. ... Enable Fluid using the following Set-SPOTenant cmdlet: Set-SPOTenant -IsWBFluidEnabled $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "No administrator UI for inventorying Azure whiteboards is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Whiteboard admin center Azure board inventory migration mapping restore user interface'; opened Manage data for Microsoft Whiteboard, the WhiteboardAdmin module and Get-WhiteboardsForTenant; found PowerShell inventory documentation, not an admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api; Governance guidance: Before rollout and After rollout",
+      "type": "command",
+      "claim": "WhiteboardAdmin Get-WhiteboardsForTenant -Geography Worldwide inventories Azure whiteboards for that tenant geography.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardsfortenant",
+      "quote": "Gets all the whiteboards in Azure associated with a tenant in a specified geography. ... Get-WhiteboardsForTenant [-Geography] <String> ... Accepted values are Europe, Australia, or Worldwide",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "No administrator UI for the Azure-to-OneDrive board mapping report is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Whiteboard admin center Azure board inventory migration mapping restore user interface'; opened Manage data for Microsoft Whiteboard, WhiteboardAdmin and Get-WhiteboardMigrationMapping; found the mapping cmdlet, not an administrator UI.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "controls[2].api and note; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "WhiteboardAdmin Get-WhiteboardMigrationMapping -UserId <Guid> reports the relationship between a user's Azure boards and migrated OneDrive boards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
+      "quote": "Get-WhiteboardMigrationMapping [-UserId] <Guid> ... Returns mapping objects showing which Azure boards have been migrated, which migrated boards exist in OneDrive, and the relationship between them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[3].ui; Governance controls",
+      "type": "absence",
+      "claim": "No administrator UI for reversing this migration is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Whiteboard admin center Azure board inventory migration mapping restore user interface'; opened Manage data for Microsoft Whiteboard, WhiteboardAdmin and Restore-Whiteboard; found the restore cmdlet, not an administrator UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[3].api; What's changing; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "WhiteboardAdmin Restore-Whiteboard -WhiteboardId <Guid> reverses a board migration by restoring the Azure board.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/restore-whiteboard",
+      "quote": "Restores the specified Whiteboard by removing the mapping to the board migrated to ODB. ... Restore-Whiteboard [-WhiteboardId] <Guid>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[4].ui and note",
+      "type": "admin-path",
+      "claim": "The Whiteboard app offers More (...) > Delete for a chosen whiteboard; this is the in-app route rather than administrator access to another user's boards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/gdpr-requests",
+      "quote": "To delete a whiteboard, do the following steps: 1. Select the More (...) button for the whiteboard you want to delete. 2. Select Delete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[4].api; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "WhiteboardAdmin Remove-Whiteboard -UserId <Guid> -WhiteboardId <Guid> removes the specified board for that user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/remove-whiteboard",
+      "quote": "Deletes the specified whiteboard for the given user from the Microsoft Whiteboard service. ... Remove-Whiteboard [-UserId] <Guid> [-WhiteboardId] <Guid>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[5]; What's changing; Governance controls; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "No migration-specific UI or command to start, pause, schedule or opt out of this migration is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Whiteboard Azure migration automatic schedule opt out user notification 117394'; opened Manage data for Microsoft Whiteboard, Manage access to Microsoft Whiteboard, WhiteboardAdmin and Set-WhiteboardSettings; no migration start, pause, schedule or opt-out control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Whiteboard must be enabled globally in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-whiteboard-access-organizations",
+      "quote": "The following admin settings are required for Whiteboard: Whiteboard must be enabled globally in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "IsWBFluidEnabled must also be enabled for Whiteboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-whiteboard-access-organizations",
+      "quote": "The following admin settings are required for Whiteboard: ... The Set-SPOTenant -IsWBFluidEnabled cmdlet must be enabled using SharePoint Online PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Scope: Admin roles",
+      "type": "role",
+      "claim": "Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "The WhiteboardAdmin module can only be run by Global Administrator or SharePoint Administrator holders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/",
+      "quote": "The module can only be run by users with Global Administrator or SharePoint Administrator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls; Cost and licensing",
+      "type": "applicability",
+      "claim": "The WhiteboardAdmin module page describes management of Whiteboard content stored in Azure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/",
+      "quote": "The module described here is for Whiteboard content stored in Azure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "Get-WhiteboardMigrationMapping requires Graph scopes User.Read.All, Files.Read.All, Sites.Read.All and Sites.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
+      "quote": "This cmdlet requires connection to Microsoft Graph with the following scopes: User.Read.All, Files.Read.All, Sites.Read.All, Sites.ReadWrite.All.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "What's changing",
-      "type": "default",
-      "claim": "Manage data says OneDrive is the default storage for all new whiteboards.",
+      "type": "behaviour",
+      "claim": "The data-management page says OneDrive is the default storage for all new whiteboards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "OneDrive is the default storage for all new whiteboards.",
@@ -251,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 33,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Manage data says boards originally created in Azure are stored in Azure.",
+      "claim": "The data-management page says boards originally created in Azure remain stored in Azure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "Whiteboards that were originally created in Azure, and whiteboards that were initiated on a Surface Hub or a Microsoft Teams Rooms device, are stored in Azure.",
@@ -262,32 +388,32 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
+      "n": 34,
+      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Manage data says boards started on a Surface Hub are stored in Azure.",
+      "claim": "The cited data-management page says boards started on Surface Hub are stored in Azure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "The only exception is whiteboards started from a Surface Hub will be stored in Azure, though they'll be moved to OneDrive in the future.",
       "severity": "minor",
-      "fix": "After the attributed Surface Hub storage statement, add: 'Microsoft's Manage sharing page instead describes boards created on a Surface Hub running Windows 10 Team edition as local until a user signs in to save and share them to OneDrive for Business; the pages disagree.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations."
+      "fix": "Add after this statement: 'Microsoft's sharing guidance differs: it describes Surface Hub boards as local until sign-in saves them to OneDrive for Business.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations#create-and-share-in-whiteboard-native-clients."
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
+      "n": 35,
+      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Manage data says boards started on Teams Rooms devices are stored in Azure.",
+      "claim": "The cited data-management page says boards started on Microsoft Teams Rooms devices are stored in Azure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "Whiteboards that were originally created in Azure, and whiteboards that were initiated on a Surface Hub or a Microsoft Teams Rooms device, are stored in Azure.",
       "severity": "minor",
-      "fix": "After the attributed Teams Rooms storage statement, add: 'Microsoft's Manage sharing page instead describes Teams Rooms boards as temporary local content, saved to a non-Teams-Rooms in-tenant participant's OneDrive for Business when that participant joins the meeting; the pages disagree.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations."
+      "fix": "Add: 'Microsoft's sharing guidance instead describes Teams Rooms boards as temporary local content, saved to OneDrive for Business when a non-Teams Rooms in-tenant participant joins the meeting.' Cite https://learn.microsoft.com/microsoft-365/whiteboard/manage-sharing-organizations#share-in-teams-meetings. Qualify 'including Surface Hub and Teams Rooms boards' in After rollout as 'including any legacy Surface Hub and Teams Rooms boards still in Azure'."
     },
     {
-      "n": 24,
+      "n": 36,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Manage data says Azure-stored boards eventually need to be migrated to OneDrive or deleted.",
+      "claim": "Microsoft says Azure-stored boards eventually need migration to OneDrive or deletion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "Eventually, whiteboards stored in Azure need to be migrated to OneDrive or deleted.",
@@ -295,32 +421,21 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 37,
       "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "Manage data says Surface Hub boards will be moved to OneDrive in the future.",
+      "claim": "The cited data-management page describes a future move of Surface Hub boards to OneDrive without giving a date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
-      "quote": "whiteboards started from a Surface Hub will be stored in Azure, though they'll be moved to OneDrive in the future.",
+      "quote": "The only exception is whiteboards started from a Surface Hub will be stored in Azure, though they'll be moved to OneDrive in the future.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "Manage data supplies no date for the future Surface Hub move.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Surface Hub Teams Rooms existing Azure Whiteboard OneDrive migration date. Read Manage data and Manage sharing; Manage data says 'in the future' without dating this Surface Hub move.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 38,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The migration reference describes migrated boards as Fluid whiteboard files in the user's OneDrive.",
+      "claim": "Migrated whiteboards are Fluid board files in the user's OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
       "quote": "Gets all Azure whiteboards for a user and maps them with their migrated Fluid boards in SharePoint OneDrive. ... MigratedBoardName : Project Planning Board.whiteboard",
@@ -328,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 39,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Get-WhiteboardMigrationMapping retrieves migrated boards from the user's OneDrive Whiteboards/Migration folder.",
@@ -339,219 +454,21 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Get-WhiteboardMigrationMapping reports mappings rather than performing migration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
-      "quote": "Returns mapping objects showing which Azure boards have been migrated, which migrated boards exist in OneDrive, and the relationship between them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[2].note; Risk assessment: Security & identity; Governance controls",
-      "type": "role",
-      "claim": "The mapping cmdlet requires Microsoft Graph scopes User.Read.All, Files.Read.All, Sites.Read.All and Sites.ReadWrite.All.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
-      "quote": "This cmdlet requires connection to Microsoft Graph with the following scopes: User.Read.All, Files.Read.All, Sites.Read.All, Sites.ReadWrite.All.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The mapping report includes the status Fully Mapped.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
-      "quote": "\"Fully Mapped\" - Azure board has a corresponding migrated board in OneDrive",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The mapping report includes Migrated board not found for an Azure board with no corresponding migrated board found.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
-      "quote": "\"Migrated board not found\" - Azure board exists but no corresponding migrated board found",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The mapping report includes Azure board not found.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
-      "quote": "\"Azure board not found\" - Migrated board exists in OneDrive but no corresponding Azure board",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The tenant Whiteboard toggle is at Microsoft 365 admin center > Search > Whiteboard settings > Turn Whiteboard on or off for your entire organization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-whiteboard-access-organizations",
-      "quote": "in the Search box on the top right, type Whiteboard. ... select Whiteboard settings. ... toggle Turn Whiteboard on or off for your entire organization to On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[0].api; Scope; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "SharePoint Online PowerShell supports Set-SPOTenant -IsWBFluidEnabled $true to enable Whiteboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-whiteboard-access-organizations",
-      "quote": "Connect to SharePoint Online PowerShell. ... Enable Fluid using the following Set-SPOTenant cmdlet: Set-SPOTenant -IsWBFluidEnabled $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].note; Scope: Prerequisites; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Learn lists global Whiteboard enablement and IsWBFluidEnabled as required for Whiteboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-whiteboard-access-organizations",
-      "quote": "The following admin settings are required for Whiteboard: Whiteboard must be enabled globally in the Microsoft 365 admin center. The Set-SPOTenant -IsWBFluidEnabled cmdlet must be enabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[0].note; Scope: Admin roles",
-      "type": "role",
-      "claim": "A SharePoint Online administrator is required to run Set-SPOTenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; Risk assessment; Scope; Governance guidance; Governance controls",
-      "type": "role",
-      "claim": "The WhiteboardAdmin module can only be run by Global Administrator or SharePoint Administrator holders.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/",
-      "quote": "The module can only be run by users with Global Administrator or SharePoint Administrator roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance controls; Cost and licensing: Admin time",
-      "type": "applicability",
-      "claim": "The WhiteboardAdmin module is documented for managing Whiteboard content stored in Azure.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/",
-      "quote": "The module described here is for Whiteboard content stored in Azure.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 40,
-      "where": "controls[1].api; Governance guidance; Governance controls table",
-      "type": "command",
-      "claim": "Get-WhiteboardsForTenant -Geography Worldwide inventories tenant whiteboards in Azure for that geography.",
+      "where": "controls[3].note; What's changing",
+      "type": "behaviour",
+      "claim": "Restore-Whiteboard retains the migrated OneDrive board.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardsfortenant",
-      "quote": "Gets all the whiteboards in Azure associated with a tenant in a specified geography. ... Get-WhiteboardsForTenant [-Geography] <String> ... Accepted values are Europe, Australia, or Worldwide",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/restore-whiteboard",
+      "quote": "This will not delete the ODB board. ... The migrated onedrive board will be retained",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[1].note; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "The inventory geography values are Europe, Australia and Worldwide.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardsfortenant",
-      "quote": "Accepted values are Europe, Australia, or Worldwide (all boards not in Australia or Europe).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].note; Governance guidance: Before rollout",
+      "where": "controls[3].note; What's changing; Why it matters; Governance guidance: At rollout; Open questions",
       "type": "behaviour",
-      "claim": "Inventory data is pre-calculated approximately every two weeks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardsfortenant",
-      "quote": "The data is pre-calculated approximately every two weeks and is not realtime.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].ui; Governance controls",
-      "type": "absence",
-      "claim": "No administrator UI is documented for tenant-wide inventory of Azure whiteboards.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Whiteboard\" \"Azure\" \"inventory\" \"admin center\". Read Whiteboard introduction, Manage data, Manage access, WhiteboardAdmin and Get-WhiteboardsForTenant; found the inventory cmdlet, not a tenant inventory UI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[2].api; Governance guidance: At rollout; Governance controls table",
-      "type": "command",
-      "claim": "Get-WhiteboardMigrationMapping -UserId <Guid> reports the user's Azure-to-OneDrive board mappings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
-      "quote": "Get-WhiteboardMigrationMapping [-UserId] <Guid> ... Gets all Azure whiteboards for a user and maps them with their migrated Fluid boards in SharePoint OneDrive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[2].ui; Governance controls",
-      "type": "absence",
-      "claim": "No administrator UI is documented for the per-user Azure-to-OneDrive mapping report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Whiteboard\" \"migration mapping\" \"admin center\". Read Manage data, WhiteboardAdmin and Get-WhiteboardMigrationMapping; found the mapping cmdlet but no mapping-report UI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[3].api; What's changing; Governance guidance; Governance controls table",
-      "type": "command",
-      "claim": "Restore-Whiteboard -WhiteboardId <Guid> restores the Azure board by removing its mapping to the migrated board.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/restore-whiteboard",
-      "quote": "Restores the specified Whiteboard by removing the mapping to the board migrated to ODB. ... Restore-Whiteboard [-WhiteboardId] <Guid>",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[3].note; What's changing; Governance controls table",
-      "type": "behaviour",
-      "claim": "Restoring the Azure board keeps the migrated OneDrive board.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/restore-whiteboard",
-      "quote": "This will not delete the ODB board.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[3].note; What's changing; Why it matters; Governance guidance; Open questions",
-      "type": "date",
-      "claim": "Restoration is possible for approximately 90 days after migration while the original board is available.",
+      "claim": "Restoration is possible for approximately 90 days after migration while the original board is still available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/restore-whiteboard",
       "quote": "Restoration is only possible for approximately 90 days after migration, when the original board is still available.",
@@ -559,118 +476,8 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[3].ui; Governance controls",
-      "type": "absence",
-      "claim": "No UI is documented for reversing an Azure board's migration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Whiteboard\" \"restore\" \"migration\" \"UI\". Read Manage data, WhiteboardAdmin and Restore-Whiteboard; no migration-reversal UI found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[4].api; Governance guidance: Before rollout; Governance controls table",
-      "type": "command",
-      "claim": "Remove-Whiteboard -UserId <Guid> -WhiteboardId <Guid> removes the specified board for the specified user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/remove-whiteboard",
-      "quote": "Remove-Whiteboard [-UserId] <Guid> [-WhiteboardId] <Guid> ... Deletes the specified whiteboard for the given user from the Microsoft Whiteboard service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[4].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Remove-Whiteboard deletes the entire board when the specified user owns it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/remove-whiteboard",
-      "quote": "If the user is the owner of the whiteboard, the entire whiteboard will be deleted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[4].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Remove-Whiteboard removes a joined non-owner user without deleting the board.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/remove-whiteboard",
-      "quote": "If the user has joined the whiteboard but does not own it, they will be removed and the whiteboard will still be accessible by others.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[4].ui; Governance controls table",
-      "type": "absence",
-      "claim": "No UI is documented for deleting a whiteboard held in Azure.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/gdpr-requests",
-      "quote": "To delete a whiteboard, do the following steps: 1. Select the More (...) button for the whiteboard you want to delete. 2. Select Delete.",
-      "severity": "blocker",
-      "fix": "Replace controls[4].ui with surface 'Microsoft Whiteboard', path 'whiteboard > More (...) > Delete', docs 'https://learn.microsoft.com/microsoft-365/whiteboard/gdpr-requests', and render that existing row consistently. This is the documented in-app deletion route, not a tenant administrator's route to another user's boards; retain the existing PowerShell call for administrative deletion."
-    },
-    {
-      "n": 54,
-      "where": "controls[5].ui; controls[5].api; What's changing; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant setting or cmdlet to start, pause, schedule or opt out of this migration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Whiteboard Azure OneDrive migration automatic schedule opt out pause tenant. Read Manage data, Manage access, WhiteboardAdmin command list and Set-SPOTenant's IsWBFluidEnabled reference; no migration orchestration or opt-out control found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "The Whiteboard toggle and IsWBFluidEnabled are not documented as migration controls.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Whiteboard Azure OneDrive migration automatic schedule opt out pause tenant; Set-SPOTenant SharePoint Online administrator IsWBFluidEnabled. Read Manage access and the IsWBFluidEnabled parameter: they describe Whiteboard availability, not migration control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not stated how users are notified about this migration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Whiteboard\" \"migration\" \"notification\"; Whiteboard Azure OneDrive migration automatic schedule opt out pause notification sharing permissions license pricing. Read roadmap, Manage data, Manage sharing, mapping and restore references; no notification procedure found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not said whether people with access to an Azure board retain access after this migration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Whiteboard\" \"migration\" \"permissions\". Read Manage data, Manage sharing and Get-WhiteboardMigrationMapping; sharing guidance concerns new boards or moves within OneDrive, not preservation of Azure migration permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Manage data warns that share links and permissions might not move when Whiteboard files are moved within OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
-      "quote": "Whiteboard files can be moved in the same way as other content in OneDrive. However, share links and permissions might not move.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Why it matters; Risk assessment; rationale: risk",
+      "n": 42,
+      "where": "Why it matters; rationale: risk",
       "type": "applicability",
       "claim": "Whiteboard content in Azure does not support DLP.",
       "status": "supported",
@@ -680,8 +487,8 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Why it matters; Risk assessment; rationale: risk",
+      "n": 43,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "applicability",
       "claim": "Whiteboard content in Azure does not support eDiscovery.",
       "status": "supported",
@@ -691,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 44,
       "where": "Why it matters; rationale: risk",
       "type": "applicability",
       "claim": "Whiteboard content in Azure does not support retention policies.",
@@ -702,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "n": 45,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk",
       "type": "applicability",
-      "claim": "Existing OneDrive retention policies can manage Whiteboard files stored in OneDrive.",
+      "claim": "Existing OneDrive retention policies can manage Whiteboard files in OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "You can manage Whiteboard data using existing OneDrive controls. ... Data controls supported today: Retention policies",
@@ -713,8 +520,8 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "n": 46,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "applicability",
       "claim": "Legal hold is supported for Whiteboard files in OneDrive.",
       "status": "supported",
@@ -724,8 +531,8 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "n": 47,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk",
       "type": "applicability",
       "claim": "DLP is supported for Whiteboard files in OneDrive.",
       "status": "supported",
@@ -735,18 +542,18 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "n": 48,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "Basic eDiscovery supports .whiteboard files in OneDrive.",
+      "claim": "Basic eDiscovery is supported for Whiteboard files in OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
-      "quote": "Basic eDiscovery - The .whiteboard files are stored as files in the creator's OneDrive.",
+      "quote": "Basic eDiscovery - The .whiteboard files are stored as files in the creator's OneDrive. They're indexed for keyword and file type search.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
+      "n": 49,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Whiteboard files in OneDrive are indexed for keyword search.",
@@ -757,7 +564,7 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 50,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Whiteboard files in OneDrive are indexed for file type search.",
@@ -768,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 51,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Whiteboards in OneDrive are located wherever the tenant's OneDrive content resides.",
+      "claim": "Whiteboards stored in OneDrive reside wherever the user's OneDrive content resides.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "An average whiteboard might be anywhere from 50 KB to 1 MB in size and located wherever your OneDrive content resides.",
@@ -779,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 52,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Azure board storage locations can vary by country or region and when Whiteboard switched storage locations.",
+      "claim": "Azure Whiteboard storage locations may depend on country or region and when storage locations changed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "Data might be stored in different locations, depending on the country/region and when Whiteboard switched to storing new content in those locations.",
@@ -790,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 53,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Manage data lists sensitivity labels as planned for future releases rather than supported today.",
+      "claim": "The data-management page lists sensitivity labels as planned rather than currently supported Whiteboard controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "Data controls planned for future releases: Sensitivity labels",
@@ -801,10 +608,76 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 54,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether existing Azure-board collaborators keep access after this migration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Whiteboard Azure existing boards migration automatic schedule opt out pause admin notification sharing permissions OneDrive'; read Manage data for Microsoft Whiteboard, Manage sharing for Microsoft Whiteboard and migration references; no migration access-preservation rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The warning that sharing links and permissions might not move concerns moving Whiteboard files within OneDrive, not an explicit rule for this migration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
+      "quote": "Whiteboard files can be moved in the same way as other content in OneDrive. However, share links and permissions might not move.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The mapping report uses Fully Mapped when an Azure board has a corresponding migrated OneDrive board.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
+      "quote": "\"Fully Mapped\" - Azure board has a corresponding migrated board in OneDrive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The mapping report uses Migrated board not found when an Azure board has no corresponding migrated board found.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
+      "quote": "\"Migrated board not found\" - Azure board exists but no corresponding migrated board found",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The mapping report uses Azure board not found when a migrated OneDrive board has no corresponding Azure board.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
+      "quote": "\"Azure board not found\" - Migrated board exists in OneDrive but no corresponding Azure board",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Microsoft estimates that an average whiteboard might be 50 KB to 1 MB in size.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
+      "quote": "An average whiteboard might be anywhere from 50 KB to 1 MB in size",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
       "where": "Scope: Users",
       "type": "behaviour",
-      "claim": "Users without OneDrive provisioned cannot create new whiteboards under the documented OneDrive storage change.",
+      "claim": "The OneDrive storage change prevents users without OneDrive provisioned from creating new whiteboards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "Any users who don't have OneDrive provisioned are no longer able to create new whiteboards when this change is implemented.",
@@ -812,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 61,
       "where": "Scope: Users",
       "type": "behaviour",
-      "claim": "Users without OneDrive provisioned can still edit previously created boards.",
+      "claim": "Users without OneDrive provisioned can still edit their previously created boards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
       "quote": "However, they can still edit their previously created boards.",
@@ -823,64 +696,130 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 62,
+      "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The feature takes no actions of its own on users' behalf.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Whiteboard\" \"migration\" \"autonomous\"; Whiteboard Azure OneDrive migration shared permissions notification autonomous actions. Read roadmap, Manage data, Manage sharing, migration mapping and Restore-Whiteboard; none states this blanket assurance.",
-      "severity": "major",
-      "fix": "Replace the Autonomy & actions bullet with 'The roadmap describes a move of stored boards from Azure to OneDrive for Business.'"
+      "claim": "The Microsoft 365 suite features service description describes Whiteboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-suite-features",
+      "quote": "Microsoft Whiteboard is a freeform, digital canvas where people, content, and ideas come together.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 74,
-      "where": "rationale: impact",
-      "type": "record",
-      "claim": "Boards already created in OneDrive are not the boards this roadmap migration targets.",
+      "n": 63,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cited Microsoft 365 and Office 365 platform service-description plan tables do not list Whiteboard by plan.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature will migrate boards that exist in your tenant's Azure storage to OneDrive for Business storage.",
+      "source": null,
+      "quote": "Searched: 'Whiteboard migration pricing license Microsoft 365 Whiteboard included'; opened and read Microsoft 365 and Office 365 platform service description, including Features available across all plans and Feature availability across some plans; no Whiteboard row appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not stated how users are notified about this migration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Whiteboard Azure migration automatic schedule opt out user notification 117394'; read the roadmap record, Manage data for Microsoft Whiteboard, Manage access to Microsoft Whiteboard and WhiteboardAdmin migration references; no user-notification process for this migration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not document the general Whiteboard toggle or IsWBFluidEnabled as controls over the migration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Whiteboard Azure OneDrive migration sharing permissions retained automatic notification schedule opt-out Set-WhiteboardSettings'; read Manage access to Microsoft Whiteboard, Manage data for Microsoft Whiteboard, Set-WhiteboardSettings and the Set-SPOTenant IsWBFluidEnabled excerpt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[1].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Get-WhiteboardsForTenant data is pre-calculated approximately every two weeks rather than in real time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardsfortenant",
+      "quote": "The data is pre-calculated approximately every two weeks and is not realtime.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[1].note; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-WhiteboardsForTenant accepts Europe, Australia and Worldwide as geography values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardsfortenant",
+      "quote": "Accepted values are Europe, Australia, or Worldwide (all boards not in Australia or Europe).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "Remove-Whiteboard deletes the entire board when the specified user owns it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/remove-whiteboard",
+      "quote": "If the user is the owner of the whiteboard, the entire whiteboard will be deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "Remove-Whiteboard removes a joined non-owner's access without deleting the board for others.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/whiteboardadmin/remove-whiteboard",
+      "quote": "If the user has joined the whiteboard but does not own it, they will be removed and the whiteboard will still be accessible by others.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-15T05:49:33.527Z",
+    "at": "2026-12-15T07:18:31.308Z",
     "summary": {
-      "links": 11,
-      "unreachable": 9,
-      "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "links": 13,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 5,
-      "apiCallsNotOnPage": 5,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-data-organizations",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-whiteboard-access-organizations",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/whiteboardadmin/",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/whiteboardadmin/restore-whiteboard",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
@@ -889,28 +828,38 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-suite-features",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-platform-service-description",
-        "ok": false,
-        "status": 429
-      },
-      {
-        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=117394",
         "ok": true,
         "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardsfortenant",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/whiteboardadmin/remove-whiteboard",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/whiteboard/gdpr-requests",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/surface-hub/whiteboard-collaboration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=117394",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -919,62 +868,71 @@
         "side": "ui",
         "governs": "Whether Whiteboard is enabled for the whole organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-whiteboard-access-organizations",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Search",
           "Whiteboard settings",
           "Turn Whiteboard on or off for your entire organization"
         ],
-        "missing": [
-          "Search",
-          "Whiteboard settings",
-          "Turn Whiteboard on or off for your entire organization"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether Whiteboard is enabled for the whole organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/whiteboard/manage-whiteboard-access-organizations",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOTenant",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Inventory of whiteboards still stored in Azure",
         "docs": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardsfortenant",
-        "reachable": false,
+        "reachable": true,
         "token": "Get-WhiteboardsForTenant",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which of a user's Azure boards have a migrated copy in OneDrive",
         "docs": "https://learn.microsoft.com/powershell/module/whiteboardadmin/get-whiteboardmigrationmapping",
-        "reachable": false,
+        "reachable": true,
         "token": "Get-WhiteboardMigrationMapping",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Reversing the migration of one board",
         "docs": "https://learn.microsoft.com/powershell/module/whiteboardadmin/restore-whiteboard",
-        "reachable": false,
+        "reachable": true,
         "token": "Restore-Whiteboard",
-        "found": false
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Deleting a whiteboard held in Azure",
+        "docs": "https://learn.microsoft.com/microsoft-365/whiteboard/gdpr-requests",
+        "reachable": true,
+        "segments": [
+          "whiteboard",
+          "More",
+          "Delete"
+        ],
+        "missing": []
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Deleting a whiteboard held in Azure",
         "docs": "https://learn.microsoft.com/powershell/module/whiteboardadmin/remove-whiteboard",
-        "reachable": false,
+        "reachable": true,
         "token": "Remove-Whiteboard",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -983,6 +941,12 @@
     {
       "date": "2026-12-07",
       "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-15",
+      "status": "held",
       "version": 1,
       "model": "gpt-6.1-sol"
     }

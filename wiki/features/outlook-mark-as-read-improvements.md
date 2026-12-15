@@ -94,18 +94,22 @@ changes:
     note: "Corrected: removed the unsupported statement about an earlier target date (current roadmap target: January CY2027), and added a Microsoft source for marking a message unread by hand."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 41 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-15"
+    note: "Corrected the change history: the earlier note that the target moved from November CY2026 is not supported by the roadmap record. Current roadmap target: January CY2027. Page text unchanged."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
-  unconfirmed: 1
+  claims: 38
+  confirmed: 38
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
+  attempts: 0
   hash: "49645fa137864a84a90b7d5498805646"
 ---
 
@@ -200,10 +204,4 @@ Microsoft has not stated whether the change is on by default or how it arrives. 
 risk: Low. The roadmap describes an update to when messages are marked as read; the main concern is users relying on unread state to track unfinished work.
 cost: Low. Plan for time to brief users and answer helpdesk questions about read state. Microsoft has not published a meter or charge specific to this change.
 impact: Medium. People who triage mail with the Unread filter or open messages in popout windows in new Outlook and Outlook on the web will see mail marked as read differently.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: changes, first entry dated 2026-12-15 / date: The roadmap target moved from November CY2026 to January CY2027. | Found: Searched: '"577546" "November"' and '"Outlook" "Mark as read improvements" rollout default license pricing'; read the supplied roadmap record. It establishes January CY2027 only, without target history; no Microsoft passage establishing the November target was found. | Fix: In the first changes entry dated 2026-12-15, replace 'Target moved from November CY2026 to January CY2027;' with 'Current roadmap target: January CY2027;'. Leave the rest of that note unchanged.
 -->

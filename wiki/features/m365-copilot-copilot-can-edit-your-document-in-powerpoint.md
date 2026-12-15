@@ -106,15 +106,17 @@ changes:
     note: "Corrected the Anthropic admin path and its link, replaced the EU Data Boundary exclusion with Microsoft's 9 December 2026 change covering Claude Opus 5.5 and Sonnet 5.5, and updated the advice on the retired Anthropic option."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0

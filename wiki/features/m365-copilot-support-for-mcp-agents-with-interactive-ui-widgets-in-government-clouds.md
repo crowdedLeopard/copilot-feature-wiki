@@ -90,15 +90,17 @@ changes:
     note: "Correction: the widget host is now given as {hashed-mcp-domain}.widget-renderer.usercontent.microsoft, as the MCP apps page states, and the User access default carries its qualification."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0

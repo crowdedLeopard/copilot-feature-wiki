@@ -87,15 +87,17 @@ changes:
     note: "New briefing: SlimCore-based Teams media optimisation for Amazon WorkSpaces, with the Teams VDI policy and endpoint allow-list controls."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-15"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -194,8 +196,8 @@ cost: Low. The Teams service description makes the desktop client available on a
 impact: Medium. Teams users on Amazon WorkSpaces with the WorkSpaces Client for Windows notice the change in calls and meetings; other users are not affected.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The checklist names controls and monitoring checks that have no corresponding controls-table rows. | Found: Checklist: "Allow ID 11 and 12"; "Check whether endpoints set ... AppLocker or App Control for Business rules"; "Check the VDI Status Indicator"; "Watch for ... sessions". Table: VDI eligibility, policy assignment, non-optimised calls, and non-admin package installation. | Fix: The VM-network allow rules, AppLocker/App Control for Business exceptions, VDI Status Indicator and Teams admin center/CQD monitoring checks have no corresponding controls-table rows. Do not add rows in this correction; leave the verified checklist advice unchanged.
+- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist asks readers to set or check has a corresponding controls-table row. | Found: Checklist: "Allow ID 11 and 12"; "AppLocker or App Control for Business rules"; "Check the VDI Status Indicator"; "Watch for" TAC/CQD sessions. Table: VDI eligibility, policy assignment, non-optimised calls, and non-admin package installation. | Fix: The VM-network allow rules, AppLocker/App Control for Business exceptions, VDI Status Indicator and Teams admin center/CQD monitoring checks have no corresponding controls-table rows. Do not add rows in this correction; leave the verified checklist advice unchanged.
 -->

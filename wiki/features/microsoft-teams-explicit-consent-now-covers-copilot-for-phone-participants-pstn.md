@@ -14,8 +14,8 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "admin-opt-in"
-action: "review"
+defaultState: "on"
+action: "prepare"
 licensing:
   model: "mixed"
   notes: "Teams guides list an add-on Microsoft Copilot licence; Microsoft's licensing page says Microsoft Copilot comes with Microsoft 365 E7 or as an add-on. PSTN calls also need Teams Phone and a calling plan. Audio Conferencing is required per organiser or host: included in E5, an add-on for Business Standard, E1 or E3. Dial-in attendees need none."
@@ -148,19 +148,23 @@ changes:
     note: "Noted that the meeting-policy cmdlet reference lists only Enabled and EnabledWithTranscript for -Copilot, added the requirements page's statement that call content needs transcription or recording, and added MC1593027's rollout window and no-action statement."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-15"
+    note: "Default state is now On: per MC1593027 the extension applies automatically where Explicit Consent is already enabled; action moved to Prepare; Copilot-only coverage stated and its open question removed."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 68
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "37b08cc0041bcbc961a61f9dcaa057b7"
+  contradicted: 0
+  attempts: 0
+  hash: "fa9246d5f726c737c94b896fac859d0d"
 ---
 
 ## What's changing
@@ -169,7 +173,7 @@ Microsoft plans to extend Teams explicit consent so that people who join meeting
 
 The keypad controls already exist for recording and transcription. The [Audio Conferencing consent page](https://learn.microsoft.com/microsoftteams/conferencing-recording-consent) says that with the policy enabled all participants are muted once recording or transcription starts, and that 1 gives consent and unmutes while 2 denies and remains muted. The [Set-CsTeamsMeetingPolicy reference](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy) already describes ExplicitRecordingConsent as setting participant agreement and notification for Recording, Transcript and Copilot in Teams meetings; the January CY2027 roadmap plan specifically concerns phone participants.
 
-The consent setting is Off by default: with it off, participants are not asked for consent. So the new behaviour reaches only meetings and calls of users whose policy an administrator has turned on.
+Microsoft's notice MC1593027 explicitly includes Copilot-only scenarios, where recording and transcription are not used. The extension applies automatically wherever the relevant Explicit Consent policy is already enabled. The existing consent setting remains Off by default; disabled policies produce no prompt.
 
 The item is **In development**, targeted for **January CY2027**, for General Availability in Worldwide, GCC, GCC High and DoD, with Android and iOS listed as platforms. Learn currently lists PSTN endpoints in 1:1 calls as auto-consented for recording and transcription, while the roadmap describes one-on-one phone callers being prompted; the calling-policy cmdlet reference also marks its consent parameter as not yet released. Microsoft's notice MC1593027 says rollout will begin in mid-January 2027 and is expected to complete by late January 2027 (Worldwide) and by mid-February 2027 (GCC, GCC High, DoD); it sets no act-by date.
 
@@ -251,7 +255,6 @@ The Copilot settings decide whether Copilot can run without a transcript. When o
 
 ## Open questions
 
-- Does Copilot coverage apply to Copilot running **Only during the meeting** (no saved transcript) as well as with a transcript?
 - Will PSTN endpoints in 1:1 calls stop being auto-consented, and when will the calling-policy consent parameter be released? Watch the participant agreement page.
 - How is a consent decision triggered by Copilot recorded in the Purview audit log and the attendance report?
 - Why does the roadmap record list only Android and iOS for a phone-keypad feature?
@@ -260,13 +263,4 @@ The Copilot settings decide whether Copilot can run without a transcript. When o
 risk: Low. This extends a privacy control. At the default (Require participant agreement Off) phone participants are not asked for consent, so today's behaviour continues until an admin turns the policy on.
 cost: Low. Microsoft publishes no separate licence or charge for the consent prompt. Copilot is available with Microsoft 365 E7 or as an add-on for eligible Microsoft 365 plans, and Audio Conferencing licensing is required for each organiser or host (included in Microsoft 365 or Office 365 E5, an add-on for Business Standard, E1 or E3); the new cost is admin and communication time.
 impact: Low. Only phone participants in meetings and calls of users whose meeting or calling policy requires consent notice the prompt; in a tenant that has not turned consent on, nobody does.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: The Copilot consent extension arrives as admin-opt-in. | Found: No action is required. The consent experience applies automatically when the relevant Explicit Consent policy is enabled. | Fix: Set defaultState to "on" for the extension, and distinguish it from the existing policy default: "The extension applies automatically wherever the relevant Explicit Consent policy is already enabled. The existing consent setting remains Off by default; disabled policies produce no prompt." This is an automatic extension of an existing control, not a new opt-in.
-- [contradicted, blocker] Open questions: first bullet / absence: Whether consent covers Copilot without a saved transcript remains an open question. | Found: With this update, consent will also cover Copilot, including scenarios where Copilot is used without recording or transcription. | Fix: Remove the first Open questions bullet. Add to What's changing: "Microsoft's notice MC1593027 explicitly includes Copilot-only scenarios, where recording and transcription are not used."
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: Review is the appropriate action classification for this change. | Found: action: "review" The consent experience applies automatically when the relevant Explicit Consent policy is enabled. | Fix: Set action to "prepare": the extension arrives automatically for organisations already requiring consent, and the briefing recommends communication and support preparation. The standard reserves review for changes that do nothing until someone chooses them.
 -->

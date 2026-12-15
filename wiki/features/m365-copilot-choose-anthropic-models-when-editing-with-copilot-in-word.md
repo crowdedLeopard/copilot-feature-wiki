@@ -121,15 +121,17 @@ changes:
     note: "Corrected the Learn link for the EU, EFTA and UK access row to the Claude models page, noted the Copilot Studio page's differing EU/EFTA and UK default, cited the EU Data Boundary page, and shortened a Before rollout step."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-15"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -228,8 +230,8 @@ cost: Low. Microsoft documents no meter for this choice; the cost shown by the s
 impact: Medium. People who edit Word documents with Copilot see Anthropic models as an option in the model menu; others notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment; Governance guidance; rationale: risk / availability: Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. | Fix: After the EU Data Boundary explanation, add: "The Copilot Studio model-availability page still says Claude models are processed outside the EU Data Boundary, whereas the updated Anthropic page documents the Opus 5.5 and Sonnet 5.5 exception for eligible customers." Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability#eu-data-boundary alongside https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] Why it matters; Risk assessment; Governance guidance; rationale: risk / availability: Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 with processing within the boundary. | Found: As of December 9, 2026, eligible [EU Data Boundary](/en-us/privacy/eudb/eu-data-boundary-learn) customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. | Fix: After the EU Data Boundary explanation, add: "The Copilot Studio model-availability page still says Claude models are processed outside the EU Data Boundary, whereas the updated Anthropic page documents the Opus 5.5 and Sonnet 5.5 exception for eligible customers." Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability#eu-data-boundary alongside https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 -->
