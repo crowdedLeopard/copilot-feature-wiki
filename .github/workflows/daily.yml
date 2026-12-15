@@ -186,11 +186,13 @@ jobs:
           COMPILE_CONCEPTS: ${{ vars.COMPILE_CONCEPTS || '' }}
         run: node pipeline/compile-tasks.mjs
 
+      # The install is proved with `copilot --version` and retried: during a CLI release npm can deliver the main package
+      # without its platform package (run 181, 27 Nov 2026, lost the whole run). If every attempt fails the writer step
+      # below still runs, finds no CLI and explains it in the run summary, and the run carries on to lint, build and commit.
       - name: Install Copilot CLI
         if: steps.auth.outputs.mode == 'copilot' && steps.tasks.outputs.count != '0'
-        run: |
-          npm install -g @github/copilot
-          copilot --version
+        continue-on-error: true
+        run: bash .github/scripts/install-copilot-cli.sh
 
       # Billed in AI credits to the Copilot seat of the repository owner (GITHUB_TOKEN) or of the user who
       # made the COPILOT_GITHUB_TOKEN PAT. Caps: COMPILE_ITEM_MAX_CREDITS per briefing, COMPILE_MAX_CREDITS per run.
@@ -276,13 +278,16 @@ jobs:
           VERIFY_ONLY: ${{ github.event.inputs.verify_only || '' }}
         run: node pipeline/verify-tasks.mjs
 
+      # Same retried install as the writer's (usually already there from that step). With continue-on-error a failed
+      # install leaves the verify step to report the missing CLI; its pages are held as unverified, never published unchecked.
       - name: Install the verifier's CLI
         if: steps.verify_tasks.outputs.count != '0'
+        continue-on-error: true
         env:
           VERIFY_ENGINE: ${{ vars.VERIFY_ENGINE || 'copilot' }}
         run: |
           case "$VERIFY_ENGINE" in
-            copilot) command -v copilot >/dev/null || npm install -g @github/copilot; copilot --version ;;
+            copilot) bash .github/scripts/install-copilot-cli.sh ;;
             claude-code) command -v claude >/dev/null || npm install -g @anthropic-ai/claude-code; claude --version ;;
           esac
 
@@ -418,11 +423,24 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
+      # Pages can sit in "syncing_files" for a long time (run 278, 11 Dec 2026: ten minutes, until the action's default
+      # timeout cancelled the deployment and the run went red; the next run published). So each attempt waits up to
+      # 20 minutes, and a deployment that times out or errors is tried once more with the same artifact.
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          timeout: 1200000
+
+      - name: Deploy again after a timeout or error
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 1200000
 
       # The site is rebuilt and deployed even when the writer could not run. One failed writer run is a
       # warning in the run summary (Copilot can be busy, and the next run retries). Two in a row mark the
