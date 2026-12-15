@@ -72,16 +72,18 @@ changes:
     note: "Corrected: Microsoft Learn release notes of 28 August 2025 now cited, documenting from:, with:, in: and is:; removed the claims that Learn did not describe the feature or its command list."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 45 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
-  unconfirmed: 1
+  claims: 45
+  confirmed: 43
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "a8d0eafd46c55fdb388fa1d028242434"
@@ -170,8 +172,10 @@ cost: Low. No licence or meter specific to search filters is published; the filt
 impact: Low. Only users who type a filter command see different results; the roadmap describes an addition to the search bar, not a change to ordinary searches.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The commands take no action. | Found: Searched: Microsoft Teams search query language filter commands perform actions modify content. Opened the feature release notes and read the roadmap description; both describe filtering and retrieval, but neither explicitly states the broader absence of actions. | Fix: Replace 'No change: the commands filter search results and take no action.' with 'The roadmap describes commands that filter search results.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The commands take no action. | Found: Searched: Microsoft Teams search query language filter commands perform actions modify content ordinary searches unchanged. Opened feature release notes and read the roadmap; both describe filtering, neither states the broader absence of actions. | Fix: Replace 'No change: the commands filter search results and take no action.' with 'The roadmap describes commands that filter search results.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: impact / behaviour: Only users who type a filter command see different results, with no change to ordinary searches. | Found: Searched: Microsoft Teams search query language filter commands perform actions modify content ordinary searches unchanged. Opened feature release notes and read the roadmap; neither guarantees ordinary-search results are unchanged. | Fix: Replace the impact rationale with 'Low. The roadmap describes user-entered filter commands in the search bar.'
 -->

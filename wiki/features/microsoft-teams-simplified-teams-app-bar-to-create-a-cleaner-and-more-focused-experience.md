@@ -83,15 +83,17 @@ changes:
     note: "Corrected: default state is now Not stated; removed unsupported claims that hiding the bar hides admin pins and that the redesign touches no data or adds no automation; added the Manage apps page as a source."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 46
+  confirmed: 45
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -192,8 +194,8 @@ cost: Low. Part of the Teams desktop client, which the Teams service description
 impact: High. The roadmap describes a redesign of Teams desktop navigation, including a user choice to hide the app bar.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Security & identity / behaviour: Nothing in the redesign changes which apps a user is allowed to run or open. | Found: Searched: 'Teams app bar permissions redesign'; opened Teams admin release notes, app setup policies and Manage apps. These document the redesign and pinning safeguards, but do not state that the redesign changes no app-access permissions. | Fix: Remove 'Nothing in the redesign changes which apps a user is allowed to run.' from Why it matters and 'No change to what users can open.' from Security & identity. Retain the following sourced explanation that pinning respects governance controls.
+- [unsupported, major] Why it matters; Risk assessment: Security & identity / behaviour: Nothing in the redesign changes which apps a user is allowed to run or open. | Found: Searched: 'Teams app bar redesign changes permissions access'. Read Teams admin release notes, app setup policies and Manage apps. They describe the redesign and existing app governance, but do not state that the redesign changes no app-access permissions. | Fix: Remove 'Nothing in the redesign changes which apps a user is allowed to run.' from Why it matters and 'No change to what users can open.' from Security & identity. Retain the sourced explanation that pinning respects governance controls.
 -->

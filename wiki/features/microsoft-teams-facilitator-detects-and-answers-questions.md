@@ -125,15 +125,17 @@ changes:
     note: "Completed the Cloud Policy path to the Allow web search in Copilot policy, the Purview retention path to the Teams chats location, and the app-centric availability route; release phase now matches the roadmap record (General Availability)."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-15"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -246,8 +248,8 @@ cost: Low. The notice says a user with a Microsoft 365 Copilot (Premium) licence
 impact: Low. A licensed user has to add Facilitator to a meeting, so only those meetings see the answers, and the notice says responses typically occur less than once per meeting. Everyone in such a meeting sees them.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview retention route correctly reaches the Teams chats location but stops before the page that configures retention settings. | Found: If you chose Static: On the Choose locations to apply the policy page, select one or more locations: ... Teams chats ... For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content. | Fix: Append ' > Decide if you want to retain content, delete it, or both' to controls[2].ui.path and the corresponding rendered table path. The full route is Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats > Decide if you want to retain content, delete it, or both, as documented at https://learn.microsoft.com/purview/create-retention-policies. Keep the existing cited Facilitator page, which confirms the control's Teams chats location. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview route correctly reaches the Teams chats location but ends before the retention-configuration page. | Found: If you chose Static: On the Choose locations to apply the policy page, select one or more locations: Teams chats For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content. | Fix: Append ' > Decide if you want to retain content, delete it, or both' to controls[2].ui.path and its rendered table path. The full route is Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats > Decide if you want to retain content, delete it, or both, documented at https://learn.microsoft.com/purview/create-retention-policies. Keep the cited Facilitator page, which confirms the Teams chats location. | Source: https://learn.microsoft.com/purview/create-retention-policies
 -->

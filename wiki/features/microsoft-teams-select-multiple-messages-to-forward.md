@@ -78,15 +78,17 @@ changes:
     note: "Corrected: channel sensitivity label enforcement now states the container label and Teams client requirements; forwarding destinations narrowed to recipients; unsupported claims dropped from the risk and impact rationales."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0

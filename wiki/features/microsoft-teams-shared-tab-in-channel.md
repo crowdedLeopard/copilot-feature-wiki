@@ -81,15 +81,17 @@ changes:
     note: "Corrected the summary: it now says the roadmap marks the tab Launched with November CY2025 as its target date, rather than that it launched in November CY2025."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0

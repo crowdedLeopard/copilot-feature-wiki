@@ -143,9 +143,11 @@ changes:
     note: "Corrected Cost and licensing: event capabilities depend on licence and policy settings; the Attendee Capacity Pack rule now gives its thresholds and the pre-April 2026 Teams Premium exception; the eCDN setting is described as Microsoft documents it."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -229,8 +231,8 @@ Teams Administrator can manage everything in the Teams admin center and its asso
 - How does the events policy's `-AllowEngagementReport` interact with the meeting policy's **Attendance and engagement report** setting for events?
 - When will the `-Registration` setting take effect, and what will turning it off do to existing registrations?
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[6].api / command: Set-CsTeamsEventsPolicy -Identity <policy name> -TranscriptionForTownhall Disabled prohibits town hall transcription. | Found: Disabled: Prohibit transcriptions in events optimized for a large audience. | Fix: Keep the call. Add to the row's note: 'The cmdlet reference documents Enabled/Disabled, while https://learn.microsoft.com/microsoftteams/meeting-transcription-captions prints $true/$false in its PowerShell examples.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy
+- [supported, minor] controls[6].api / command: Set-CsTeamsEventsPolicy -Identity <policy name> -TranscriptionForTownhall Disabled prohibits town hall transcription. | Found: -TranscriptionForTownhall Determines whether transcriptions are allowed in a events optimized for a large audience. Disabled: Prohibit transcriptions in events optimized for a large audience. | Fix: Keep the call. Add to controls[6].note and its rendered note: 'The cmdlet reference documents Enabled/Disabled, while https://learn.microsoft.com/microsoftteams/meeting-transcription-captions prints $true/$false in its PowerShell examples.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy
 -->

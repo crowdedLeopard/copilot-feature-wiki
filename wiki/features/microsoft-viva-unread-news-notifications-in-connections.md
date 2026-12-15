@@ -90,15 +90,17 @@ changes:
     note: "New briefing: weekly unread-news notification in Viva Connections, the record's conflicting Launched and delayed wording, and the user-only notification controls."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-15"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 48
+  confirmed: 47
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -196,8 +198,8 @@ cost: Low. Viva Connections is available to all Microsoft 365 or Office 365 ente
 impact: High. The Viva Connections app is preinstalled for all Teams users, and the roadmap item says users will receive the notification weekly on desktop and mobile.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The notification only links to content and nothing is posted, changed or shared on the user's behalf. | Found: Searched: Viva Connections weekly unread news notification activity feed automatic posts shares actions; "Viva Connections" notification only links nothing posted shared. Opened the news reader and notification troubleshooting pages; neither guarantees no other actions. | Fix: Replace the bullet with: 'The roadmap describes a notification linking users to relevant SharePoint news.' The record does not establish that no other action or change occurs.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The notification only links to content and nothing is posted, changed or shared on the user's behalf. | Found: Searched: Viva Connections weekly notification automatic post share actions. Read the roadmap, news-reader and notification troubleshooting; they describe links and reading but do not guarantee that nothing else is posted, changed or shared. | Fix: Replace the bullet with: 'The roadmap describes a notification linking users to relevant SharePoint news.'
 -->

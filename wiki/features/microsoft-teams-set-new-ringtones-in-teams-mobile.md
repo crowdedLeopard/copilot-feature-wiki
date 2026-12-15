@@ -76,15 +76,17 @@ changes:
     note: "New briefing: per-call-type ringtones on Teams mobile, licensing from the Teams Calling features page, and the calling policy controls for delegation and forwarding."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 33 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 34 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-15"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 32
+  claims: 34
+  confirmed: 33
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -179,9 +181,9 @@ cost: Low. Microsoft lists distinctive ring alerts among the calling features of
 impact: Low. Only mobile users who choose new ringtones notice, most usefully managers and assistants who share calls through delegation or forwarding.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Member of call group or call delegation / licensing: The feature table marks answering a colleague's calls as a call group member or delegate as available with Microsoft Teams Enterprise. | Found: Lets users answer incoming calls for a colleague if they are designated as a member of that colleague's call group, or designated as a call delegate. | ![Image of a checkmark for yes](/en-us/office/media/icons/success-teams.png) | Fix: After this sentence add: 'Microsoft's Configure call forwarding and delegation settings page gives different guidance: in its manager-and-assistant example, both must have a Teams Phone licence (https://learn.microsoft.com/microsoftteams/user-call-settings).' | Source: https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system
-- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist instructs readers to inventory user delegation relationships through the Voice tab or Get-CsUserCallingSettings, but the controls table has no corresponding row. | Found: Identify managers and assistants who use call delegation on mobile, using the user's Voice tab in the Teams admin center or Get-CsUserCallingSettings, so that support staff know who will benefit. | Fix: Remove the first Before rollout bullet, which asks readers to inventory delegation relationships using a control not represented in the table.
+- [supported, minor] Cost and licensing: Member of call group or call delegation / licensing: The feature table marks answering a colleague's calls as a call group member or delegate as available with Microsoft Teams Enterprise. | Found: Lets users answer incoming calls for a colleague if they are designated as a member of that colleague's call group, or designated as a call delegate. | ![Image of a checkmark for yes] | Fix: After this sentence add: "Microsoft's Configure call forwarding and delegation settings page gives different guidance: in its manager-and-assistant example, both must have a Teams Phone licence (https://learn.microsoft.com/microsoftteams/user-call-settings)." | Source: https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system
+- [contradicted, minor] Governance guidance: Before rollout, first bullet; Governance controls / consistency: The checklist asks readers to inventory delegation relationships through the user's Voice tab or Get-CsUserCallingSettings, but the controls table contains no corresponding inventory row. | Found: Identify managers and assistants who use call delegation on mobile, using the user's Voice tab in the Teams admin center or Get-CsUserCallingSettings. The table instead lists a ringtone-policy gap, delegation permission and forwarding permission. | Fix: Remove the first Before rollout bullet, which asks readers to inventory delegation relationships using a control not represented in the table.
 -->

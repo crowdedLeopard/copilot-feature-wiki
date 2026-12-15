@@ -78,15 +78,17 @@ changes:
     note: "Corrected: cites Microsoft Support's published desktop transfer steps and its description of suggestions as frequently called contacts; narrowed the cost and impact rationales; completed the licence check route."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 33 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 33
+  claims: 32
+  confirmed: 32
   unconfirmed: 0
   contradicted: 0
   attempts: 0

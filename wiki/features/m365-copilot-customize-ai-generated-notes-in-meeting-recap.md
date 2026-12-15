@@ -122,15 +122,17 @@ changes:
     note: "Corrected: removed the outdated statement that AllowIntelligentRecap has no effect; the cmdlet reference says it is honored for newly created meetings that save a transcript."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-15"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0

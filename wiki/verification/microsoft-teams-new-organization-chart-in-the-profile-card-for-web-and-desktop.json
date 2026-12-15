@@ -3,7 +3,7 @@
   "roadmapId": 500696,
   "title": "Microsoft Teams: new organisation chart in the profile card on desktop, Mac and web",
   "status": "verified-with-gaps",
-  "date": "2026-12-11",
+  "date": "2026-12-15",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 43,
-    "confirmed": 41,
+    "claims": 47,
+    "confirmed": 45,
     "unconfirmed": 2,
     "contradicted": 0,
     "blocker": 0,
     "major": 2,
     "minor": 1
   },
-  "summary": "The briefing passes: its roadmap facts, licensing model, admin paths and automation calls are supported. Two absolute assurances about unchanged access and the absence of actions go beyond the published description and should be narrowed; the existing organisation-chart control should be described using its documented reach.",
+  "summary": "The roadmap details, administration paths, PowerShell command and Graph endpoint are supported. Two descriptive assurances remain unsubstantiated: that the redesign changes no access and that the chart cannot act on anything. The contact-card chart control is also described more tentatively than its reference warrants.",
   "claims": [
     {
       "n": 1,
@@ -37,7 +37,18 @@
     },
     {
       "n": 2,
-      "where": "front matter: platforms; title; What's changing; Scope; rationale: impact",
+      "where": "front matter: products; What's changing",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; front matter: platforms; What's changing; Scope; rationale: impact",
       "type": "record",
       "claim": "The roadmap lists Desktop, Mac and Web.",
       "status": "supported",
@@ -47,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes putting a person in organisational context.",
+      "claim": "The roadmap says the new chart helps users place a person in context.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With the new org chart users will not only be able to contextaulize a person",
@@ -58,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The new chart lets users scroll through visited profiles.",
+      "claim": "The roadmap says users can scroll through previously visited profiles.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "they will also be able to scroll through visited profiles",
@@ -69,10 +80,21 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "summary; What's changing; Risk assessment; rationale: impact",
+      "n": 6,
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: impact",
       "type": "record",
-      "claim": "The new chart shows a manager's report counts.",
+      "claim": "Users browsing the new chart can see a manager's report counts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "see a manager's reports counts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes further unspecified functionality as 'and more'.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "see a manager's reports counts, and more.",
@@ -80,18 +102,18 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: status; What's changing; Why it matters; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is March CY2026.",
@@ -102,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -113,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -124,7 +146,29 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap does not supply a preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-05-18T22:30:51.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-18T22:30:51\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "Scope: Users",
       "type": "record",
       "claim": "Mobile is not listed on this roadmap item.",
@@ -135,30 +179,19 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "Cost and licensing: Licence",
-      "type": "record",
-      "claim": "The roadmap item names no licence for the new org chart.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "With the new org chart users will not only be able to contextaulize a person, they will also be able to scroll through visited profiles, see a manager's reports counts, and more.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 15,
       "where": "What's changing: first paragraph",
       "type": "absence",
       "claim": "Microsoft Learn has no page specifically identifying this profile-card redesign.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"profile card\" \"org chart\"; Teams profile card new organization chart default rollout automatically. Opened Introducing Org Explorer, People relationships, Teams settings and Profile cards in Microsoft 365; none identifies this roadmap redesign.",
+      "quote": "Searched: Teams \"500696\" \"organization\"; Teams new organization chart profile card default rollout replaces Org Explorer. Read Introducing Org Explorer, People relationships and Enriching and customizing your organization's profile cards; none identifies this roadmap redesign.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "summary; What's changing; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "n": 16,
+      "where": "summary; What's changing; Scope: Data source; Risk assessment; rationale: risk",
       "type": "behaviour",
       "claim": "The Teams organisation hierarchy is defined in Microsoft Entra ID.",
       "status": "supported",
@@ -168,8 +201,8 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing: directory data",
+      "n": 17,
+      "where": "What's changing: second paragraph; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Microsoft 365 people experiences can surface manager relationships when manager data is available.",
       "status": "supported",
@@ -179,19 +212,19 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing: Org Explorer comparison",
+      "n": 18,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
       "claim": "Org Explorer shows report counts beside people.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/people-in-viva/introducing-org-explorer",
-      "quote": "The number of reports shown to the right of the person. Hover over the number to view both direct and indirect reports.",
+      "quote": "The manager chain shows all the managers above the person in focus. The number of reports shown to the right of the person. Hover over the number to view both direct and indirect reports.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: Org Explorer comparison",
+      "n": 19,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
       "claim": "Org Explorer navigation buttons move through the current session's browsing history.",
       "status": "supported",
@@ -201,8 +234,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing: Org Explorer comparison",
+      "n": 20,
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
       "claim": "Org Explorer can be viewed within a profile card.",
       "status": "supported",
@@ -212,274 +245,54 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Open questions: Org Explorer",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly identified the new roadmap chart as the Org Explorer view.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"profile card\" \"org chart\"; Teams profile card new organization chart default rollout automatically. Opened Introducing Org Explorer and Profile cards in Microsoft 365; they document Org Explorer in cards but do not identify the roadmap redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The new chart's arrival default is not stated, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams profile card new organization chart default rollout automatically. Read roadmap, Teams settings, Introducing Org Explorer and Profile cards in Microsoft 365; none states the redesign's arrival default. Existing tab defaults and Org Explorer app setup do not specify it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing: final sentence; Open questions: replacement",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the redesign replaces the previous chart for every user or offers a switch back.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams profile card new organization chart default rollout automatically. Opened Teams settings, Introducing Org Explorer and Profile cards in Microsoft 365; none gives replacement or switch-back mechanics for this redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 21,
-      "where": "controls[0].ui; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "The organisation-tab setting is at Teams admin center > Teams > Teams settings > Organization > Show organization tab for users.",
+      "where": "What's changing: second paragraph; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly identified this roadmap redesign as the Org Explorer view.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "Organization\nNavigation: Teams admin center > Teams > Teams settings\nShow organization tab for users | On | When On, users see the Organization tab in their personal chat in Teams.",
+      "source": null,
+      "quote": "Searched: Teams new organization chart profile card default rollout replaces Org Explorer; Teams \"500696\" \"organization\". Read Introducing Org Explorer and the roadmap; profile-card hosting is documented, but neither explicitly equates this redesign with Org Explorer.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsClientConfiguration -Identity Global -AllowOrganizationTab $false changes the tenant-wide organisation-chart setting.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The sources do not state how the new design arrives or whether it replaces the previous view for every user.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
-      "quote": "[-AllowOrganizationTab <Boolean>]\nWhen set to $true, users will be able to see the organizational chart icon other users' contact cards\nThe only valid input is Global - the tenant wide configuration.",
+      "source": null,
+      "quote": "Searched: Teams new organization chart profile card default rollout replaces Org Explorer. Read roadmap, Teams settings and policies reference and Introducing Org Explorer; none states this redesign's arrival or replacement default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "controls[0].note; Governance controls",
-      "type": "default",
-      "claim": "The existing Show organization tab for users setting defaults to On.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "Show organization tab for users | On | When On, users see the Organization tab in their personal chat in Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].scope; Governance controls: second bullet",
-      "type": "applicability",
-      "claim": "There is one effective Teams client configuration across the organisation, and Identity accepts only Global.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
-      "quote": "An organization can have only one effective Teams Client Configuration - these settings will apply across the entire organization for the particular features they control.\nThe only valid input is Global - the tenant wide configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Governance controls: second bullet",
-      "type": "absence",
-      "claim": "Microsoft documents no per-user or per-group policy for this Teams organisation-view setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"AllowOrganizationTab\" \"policy\". Opened Set-CsTeamsClientConfiguration and Teams settings and policies reference; both describe tenant-wide configuration. Search also returned Skype for Business client policies, not a Teams per-user equivalent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Governance controls: first bullet",
-      "type": "applicability",
-      "claim": "The documented organisation-chart control is presented as unconfirmed for the new profile-card chart because its documentation does not name the redesign.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
-      "quote": "When set to $true, users will be able to see the organizational chart icon other users' contact cards, and when clicked, this icon will display the detailed organizational chart.",
-      "severity": "minor",
-      "fix": "Replace the final sentence of controls[0].note with: 'AllowOrganizationTab controls the organisational chart icon on other users’ contact cards and the detailed chart it opens.' Use the same documented reach in the first Governance controls bullet rather than implying the documented contact-card chart is outside its reach. Retain the sensible test-account advice."
-    },
-    {
-      "n": 27,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "A user's manager can be edited at Microsoft Entra admin center > Entra ID > Users > user > Edit properties > Job information > Manager.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
-      "quote": "Browse to Entra ID > Users.\nSelect a user.\nEither select Edit properties from the top of the page or select Properties.\nJob information: Add any job-related information, such as the user's job title, department, or manager.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].note; Scope: Data source",
-      "type": "role",
-      "claim": "Editing user profile information in the Entra admin centre requires at least User Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
-      "quote": "Sign in to the Microsoft Entra admin center as at least a User Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "PUT /v1.0/users/{id}/manager/$ref assigns a user's manager.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-post-manager",
-      "quote": "Assign a user's manager.\nPUT /users/{id}/manager/$ref\nPUT https://graph.microsoft.com/v1.0/users/10f17b99-784c-4526-8747-aec8a3159d6a/manager/$ref",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].note; Governance controls: third bullet",
-      "type": "role",
-      "claim": "User.ReadWrite.All is the least-privileged Graph permission for assigning a manager.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-post-manager",
-      "quote": "Delegated (work or school account) | User.ReadWrite.All | AgentIdUser.ReadWrite.All, AgentIdUser.ReadWrite.IdentityParentedBy, Directory.ReadWrite.All\nApplication | User.ReadWrite.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[1].note",
-      "type": "command",
-      "claim": "The Assign manager request body sets @odata.id.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-post-manager",
-      "quote": "In the request body, supply a JSON object and pass an @odata.id parameter with the read URL of the directoryObject, user, or organizational contact object to be added.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[1].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Users whose source of authority is Windows Server Active Directory must have job information, including manager, updated there.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
-      "quote": "For users whose source of authority is Windows Server Active Directory, you must use Windows Server Active Directory to update their identity, contact info, or job info.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Updates to synchronised job information must wait for the next synchronisation cycle before taking effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
-      "quote": "After making updates, you must wait for the next synchronization cycle to complete before the changes take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The included licensing model rests on Teams being licensed through qualifying Microsoft 365 offerings or a standalone Teams SKU.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "summary; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licensing requirement specific to this redesigned Teams profile-card chart is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"organization chart\" \"license\"; Teams profile card organization chart licensing metered billing. Opened Teams service description and Introducing Org Explorer; neither names a licence specific to the redesigned Teams profile-card chart.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter or charge specific to this view is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"profile card\" \"org chart\" \"pricing\"; Teams profile card organization chart licensing metered billing. Opened Teams service description and Introducing Org Explorer; neither publishes a meter or charge for this view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Scope: Multitenant organisations",
-      "type": "availability",
-      "claim": "The org chart is available for multitenant-organisation users and can be viewed in Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/multitenant-org-faq",
-      "quote": "The org chart and profile picture are available for MTO users and can be viewed in Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Scope: Multitenant organisations",
-      "type": "behaviour",
-      "claim": "Microsoft recommends cross-tenant sync of user properties including manager for the MTO org chart.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/multitenant-org-faq",
-      "quote": "We do recommend using cross-tenant sync to sync all user properties including the manager attribute.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Data exposure; rationale: impact",
-      "type": "record",
-      "claim": "People browsing a manager in the new chart can see that manager's report counts.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "With the new org chart users will not only be able to contextaulize a person, they will also be able to scroll through visited profiles, see a manager's reports counts, and more.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "The redesign makes no change to access.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Teams profile card org chart access permissions actions read only. Read roadmap, Introducing Org Explorer, Teams settings and Profile cards in Microsoft 365; none establishes that this redesign leaves every access boundary unchanged.",
+      "quote": "Searched: Teams profile card organization chart access permissions read only actions. Read roadmap, Introducing Org Explorer, Teams settings and Enriching and customizing your organization's profile cards; none states that this redesign leaves every access boundary unchanged.",
       "severity": "major",
       "fix": "Replace the bullet with: 'The roadmap item describes profile browsing and report counts; it does not describe changes to access permissions.'"
     },
     {
-      "n": 41,
+      "n": 24,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The chart only displays data and acts on nothing.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Teams profile card org chart access permissions actions read only. Read roadmap, Introducing Org Explorer and Profile cards in Microsoft 365; none states that this redesigned chart supports only display or guarantees an absence of actions.",
+      "quote": "Searched: Teams profile card organization chart access permissions read only actions. Read roadmap, Introducing Org Explorer and Enriching and customizing your organization's profile cards; none guarantees display-only behaviour or the absence of actions in this redesigned chart.",
       "severity": "major",
       "fix": "Replace the bullet with: 'The roadmap describes viewing profiles and report counts, and does not describe autonomous actions.'"
     },
     {
-      "n": 42,
+      "n": 25,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Without manager relationship data in Entra ID, users cannot see the Org Explorer org chart.",
+      "claim": "Without manager relationship data in Microsoft Entra ID, users cannot see the org chart in Org Explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/people-in-viva/introducing-org-explorer",
       "quote": "If your org doesn't include manager relationship data in the Microsoft Entra ID, the user won't be able to see the org chart in Org Explorer.",
@@ -487,19 +300,250 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[1].governs; Governance controls: third bullet",
-      "type": "applicability",
-      "claim": "The manager control changes the recorded reporting relationship rather than chart visibility.",
+      "n": 26,
+      "where": "Risk assessment: Change & support; controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Manager job information for users mastered in Windows Server Active Directory must be updated there.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-post-manager",
-      "quote": "Assign a user's manager.\nIn the request body, supply a JSON object and pass an @odata.id parameter with the read URL of the directoryObject, user, or organizational contact object to be added.",
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+      "quote": "For users whose source of authority is Windows Server Active Directory, you must use Windows Server Active Directory to update their identity, contact info, or job info.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Changes to that synchronised information must wait for the next synchronisation cycle to complete.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+      "quote": "After making updates, you must wait for the next synchronization cycle to complete before the changes take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The new Teams view uses the product's included licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "summary; front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licensing change or licence specific to this redesigned chart is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams profile card organization chart licensing price meter; Microsoft Teams profile card new organization chart default licensing price AllowOrganizationTab access permissions. Read Teams service description, Org Explorer and roadmap; none names a licence specific to this redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or charge is published for this view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams profile card organization chart licensing price meter; Microsoft Teams profile card new organization chart default licensing price AllowOrganizationTab access permissions. Read Teams service description, Org Explorer and roadmap; none publishes a meter or charge for this view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Multitenant organisations",
+      "type": "availability",
+      "claim": "The multitenant organisation FAQ says org charts are available for MTO users and can be viewed in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/multitenant-org-faq",
+      "quote": "The org chart and profile picture are available for MTO users and can be viewed in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Multitenant organisations",
+      "type": "behaviour",
+      "claim": "Microsoft recommends cross-tenant sync for all user properties including manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/multitenant-org-faq",
+      "quote": "We do recommend using cross-tenant sync to sync all user properties including the manager attribute.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui; Governance controls: first row; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The Teams admin center path is Teams > Teams settings > Organization > Show organization tab for users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "Organization; Navigation: Teams admin center > Teams > Teams settings; Show organization tab for users | On",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "Set-CsTeamsClientConfiguration -Identity Global -AllowOrganizationTab $false changes the tenant's organisation-chart setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+      "quote": "Set-CsTeamsClientConfiguration; [-AllowOrganizationTab <Boolean>]; The only valid input is Global - the tenant wide configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Governance controls: first row",
+      "type": "default",
+      "claim": "Show organization tab for users defaults to On.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "Show organization tab for users | On | When On, users see the Organization tab in their personal chat in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Governance controls: first bullet",
+      "type": "applicability",
+      "claim": "The admin center reference describes the control as showing the Organization tab in personal chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "When On, users see the Organization tab in their personal chat in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls: first bullet; rationale: risk",
+      "type": "applicability",
+      "claim": "AllowOrganizationTab governs the organisational-chart icon on other users' contact cards and the detailed chart it opens.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+      "quote": "When set to $true, users will be able to see the organizational chart icon other users' contact cards, and when clicked, this icon will display the detailed organizational chart.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].scope; Governance controls: second bullet",
+      "type": "applicability",
+      "claim": "An organisation has one effective Teams client configuration applying across the whole organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+      "quote": "An organization can have only one effective Teams Client Configuration - these settings will apply across the entire organization for the particular features they control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: second bullet",
+      "type": "command",
+      "claim": "The cmdlet's Identity parameter accepts only Global.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+      "quote": "The only valid input is Global - the tenant wide configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: second bullet",
+      "type": "absence",
+      "claim": "No per-user or per-group policy is documented for AllowOrganizationTab.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: AllowOrganizationTab per-user per-group policy profile card. Read Set-CsTeamsClientConfiguration and Teams settings and policies reference; the configuration is organisation-wide and Identity accepts only Global, with no user/group alternative documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "A user's manager can be edited in Microsoft Entra admin center at Entra ID > Users > user > Edit properties > Job information > Manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+      "quote": "Browse to Entra ID > Users. Select a user. ... select Edit properties ... select a category from the top of the page. ... Job information: Add any job-related information, such as the user's job title, department, or manager.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "PUT /v1.0/users/{id}/manager/$ref assigns the user's manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-post-manager",
+      "quote": "Assign a user's manager. ... PUT /users/{id}/manager/$ref ... PUT https://graph.microsoft.com/v1.0/users/10f17b99-784c-4526-8747-aec8a3159d6a/manager/$ref",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; Scope: Data source; Governance controls: second row",
+      "type": "role",
+      "claim": "Editing profile job information in the Microsoft Entra admin center requires at least User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a User Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Governance controls: final bullet",
+      "type": "role",
+      "claim": "User.ReadWrite.All is the least privileged Graph permission for assigning a manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-post-manager",
+      "quote": "Delegated (work or school account) | User.ReadWrite.All ... Application | User.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; Governance controls: second row",
+      "type": "command",
+      "claim": "The manager assignment request body sets @odata.id.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-post-manager",
+      "quote": "In the request body, supply a JSON object and pass an @odata.id parameter with the read URL of the directoryObject, user, or organizational contact object to be added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note; Governance controls: first bullet; Open questions: first bullet",
+      "type": "applicability",
+      "claim": "The references do not name the new profile-card redesign, so the briefing presents the chart control's reach as unconfirmed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+      "quote": "When set to $true, users will be able to see the organizational chart icon other users' contact cards, and when clicked, this icon will display the detailed organizational chart.",
+      "severity": "minor",
+      "fix": "Replace the final sentence of controls[0].note with: 'AllowOrganizationTab controls the organisational chart icon on other users' contact cards and the detailed chart it opens.' In the first Governance controls bullet, replace the sentence beginning 'Neither page names' with: 'AllowOrganizationTab controls the contact-card chart; test the effect with one account before relying on it to hide the new view.'"
     }
   ],
   "precheck": {
-    "at": "2026-12-11T07:08:38.217Z",
+    "at": "2026-12-15T13:45:40.020Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -606,5 +650,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-11",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -139,9 +139,11 @@ changes:
     note: "Corrected after the independent check: the communities automation is now shown as not yet documented, and the Set-CsTeamsMessagingPolicy, nested-group, team-owner and two checklist statements are narrowed."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

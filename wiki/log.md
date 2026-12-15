@@ -2271,3 +2271,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-15 lint: 1940 briefings ok, 0 errors (0 quarantined), 32 warnings, 2926 notes; 2048 checked, 0 awaiting correction, 14 held
 - 2026-12-15 index: 1924 briefings, 16 archived, 108 concepts indexed
 - 2026-12-15 digest: 2026-w51 written (497 updated briefings)
+- 2026-12-15 message-center: 833 posts read (federated credential (GitHub Actions OIDC)), 565 in scope and published, 0 new, 0 changed, 243 outside the topics, 25 withheld by the tenant screen (13 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 6 guid); 759 in the ledger, 21 with an act-by date ahead (3s)
+- 2026-12-15 ingest: 2430 roadmap items fetched, 1880 in scope, 0 new, 0 changed, 9 queued for compile (copilot-studio 4, power-platform 2, governance 2, m365-copilot 0, modern-work 1; 0 review due; 0 refresh after a Message Center post), 262 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 55 briefed item(s) missing from the feed (1s)
+- 2026-12-15 source watch: 550 of 4524 Microsoft pages cited by 2032 live pages re-read in 136s (3974 read earlier today), 1 read for the first time, 3 changed (9 briefings queued for a re-check)
+- 2026-12-15 compile: 1 briefings written, 2 concept pages written, 0 rejected by schema, 0 not reached, 3 attempted (copilot, claude-opus-5.5, 283 AI credits)
+- 2026-12-15 verify: 27 checked (7 verified, 15 verified with gaps, 1 held, 4 not reached) on copilot gpt-6.1-sol; 13 page(s) held in total
+- 2026-12-15 spend: 1,523 AI credits this run (283 writing, 1,240 checking); 17,241 of 15,000 today over 6 runs; next run not started: today's budget of 15,000 AI credits is spent (COMPILE_DAILY_CREDITS)
+- 2026-12-15 lint: 1941 briefings ok, 0 errors (0 quarantined), 30 warnings, 2925 notes; 2049 checked, 0 awaiting correction, 13 held
+- 2026-12-15 index: 1925 briefings, 16 archived, 108 concepts indexed
+- 2026-12-15 digest: 2026-w51 written (498 updated briefings)

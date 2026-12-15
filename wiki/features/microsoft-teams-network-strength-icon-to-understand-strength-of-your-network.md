@@ -68,15 +68,17 @@ changes:
     note: "New briefing: network strength icon with bandwidth suggestions in Teams on desktop and Mac."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 37 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-15"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 37
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -166,7 +168,7 @@ cost: Low. The only cost the sources show is service desk and communication time
 impact: Medium. Users of the Teams desktop and Mac apps get a new icon, with suggestions when they have network problems, and the service desk may get questions about it; Microsoft has not stated whether it is shown by default.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Scope: Users / behaviour: The desktop client platforms discussed are Windows and Mac. | Found: This data represents Windows or Mac Teams desktop clients and not web or mobile clients, but some Room devices may also show up. | Fix: Add https://learn.microsoft.com/microsoftteams/teams-client-usage-report to sources to support the interpretation of Desktop and Mac as Windows and Mac desktop clients. | Source: https://learn.microsoft.com/microsoftteams/teams-client-usage-report#interpret-the-microsoft-teams-client-usage-report

@@ -5,7 +5,7 @@ slug: "outlook-mailbox-policies"
 summary: "Exchange Online policies that switch features on or off in Outlook on the web and new Outlook for Windows. One policy applies per mailbox; admins use them to decide whether a mailbox opens in new Outlook and to restrict inbox rules, signatures, added accounts, offline use and .pst files."
 created: "2026-12-11"
 updated: "2026-12-15"
-version: 3
+version: 4
 tags: ["outlook-mailbox-policies","exchange","outlook","new-outlook","powershell","inbox-rules","outlook-offline","outlook-data-files","email-signatures"]
 covers: ["outlook-web-app-mailbox-policy"]
 sources:
@@ -86,8 +86,8 @@ controls:
     scope: "user"
     ui:
       surface: "Exchange admin center"
-      path: "Outlook web app policies > policy > Features > Manage Features > User experience > Email signature"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management"
+      path: "Roles > Outlook web app policies > policy > Details > Features > Manage Features > User experience > Email signature"
+      docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
     api:
       kind: "powershell"
       call: "Set-OwaMailboxPolicy -Identity \"<Policy Name>\" -SignaturesEnabled $false"
@@ -148,18 +148,22 @@ changes:
     note: "Re-checked against Microsoft Learn: adds the control for whether a mailbox opens in new Outlook at all, the settings-account switch, how blocking Outlook on the web also blocks new Outlook, and where policy changes appear in the audit log."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-15"
+    note: "Corrected the Exchange admin center path for the email-signature setting, which starts at Roles > Outlook web app policies and runs through the policy's Details flyout."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-15"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 86
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bbc60be68a24335fcca21eb6e8f73977"
+  contradicted: 0
+  attempts: 0
+  hash: "9201d22d028cb901b67e1d93de6eaa4d"
 ---
 
 ## What it is
@@ -209,7 +213,7 @@ The clients they govern have their own licensing. To use Outlook for Windows, cl
 <tr><td data-label="Control"><strong>Creation of a separate policy for a group of users</strong><br><small>Tenant</small><br><small class="controls__note">Settings are then changed with Set-OwaMailboxPolicy.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › New OWA policy <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-OwaMailboxPolicy -Name &quot;&lt;Unique Name&gt;&quot;</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether mailboxes under the policy, shared mailboxes included, can be opened in new Outlook for Windows</strong><br><small>User</small><br><small class="controls__note">Blank ($null) by default, equivalent to $true. Set-CASMailbox has the same parameter for individual mailboxes.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;PolicyIdentity&gt; -OneWinNativeOutlookEnabled $false</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can create and edit inbox rules</strong><br><small>User</small><br><small class="controls__note">Default $true.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Details › Features › Manage features › Information management › Inbox Rules <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &quot;&lt;Policy Name&gt;&quot; -RulesEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can create their own email signatures</strong><br><small>User</small><br><small class="controls__note">Default $true.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Outlook web app policies › policy › Features › Manage Features › User experience › Email signature <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &quot;&lt;Policy Name&gt;&quot; -SignaturesEnabled $false</code> <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create their own email signatures</strong><br><small>User</small><br><small class="controls__note">Default $true.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Details › Features › Manage Features › User experience › Email signature <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &quot;&lt;Policy Name&gt;&quot; -SignaturesEnabled $false</code> <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can add personal email accounts to new Outlook</strong><br><small>User</small><br><small class="controls__note">Personal accounts already added are disabled when the policy is detected.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &quot;&lt;Policy Name&gt;&quot; -PersonalAccountsEnabled $false</code> <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which domains' work or school accounts users can add in new Outlook</strong><br><small>User</small><br><small class="controls__note">Blank ($null) by default, which allows any domain; an empty list blocks all.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &quot;&lt;Policy Name&gt;&quot; -AllowedOrganizationAccountDomains &lt;domains&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether new Outlook for Windows can be used offline</strong><br><small>User</small><br><small class="controls__note">Default $true. OfflineEnabledWeb is the equivalent for Outlook on the web.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &quot;&lt;Policy Name&gt;&quot; -OfflineEnabledWin $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -239,8 +243,10 @@ Check which policy a mailbox has (the first row) before changing any setting. Ac
 - Which parameter does the EAC's Offline access section set, and does it cover new Outlook for Windows as well as Outlook on the web?
 - Which settings apply to only one of the two clients, given Microsoft's pages say all in one place and most in another?
 
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[4].ui; Governance controls: Email signature row / admin-path: The email-signature path starts at Exchange admin center > Outlook web app policies > policy > Features > Manage Features > User experience > Email signature. | Found: In the EAC, go to Roles > Outlook web app policies. ... On the Outlook web app policies page, select the policy ... In the Details flyout that opens ... Features: Select Manage features. | Fix: In controls[4].ui.path and the rendered table, replace the path with 'Roles > Outlook web app policies > policy > Details > Features > Manage Features > User experience > Email signature'. The navigation is documented at https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties and the final setting at the existing Policy Management docs link. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui / admin-path: The EAC path through Recipients, Mailboxes and Manage email apps settings reaches Outlook web app mailbox policy. | Found: In the Manage settings for email apps flyout that opens, delete the existing value OwaMailboxPolicy-Default from the Outlook web app mailbox policy box. | Fix: In the front matter and rendered table, use 'Recipients > Mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy', including the intermediate flyout heading documented at the cited URL. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
+- [supported, minor] controls[3].ui / admin-path: The EAC policy's Manage features route reaches Information management > Inbox Rules. | Found: Features: Select Manage features. In the Edit features flyout that opens, the available settings are visible in the following expandable sections: | Fix: In the front matter and rendered table, use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules'. The cited properties page gives the flyout; the already-cited create-policy page lists Inbox Rules under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [supported, minor] controls[4].ui / admin-path: The EAC policy's Manage Features route reaches User experience > Email signature. | Found: click on the name of the policy > select Manage Features in the Features section > expand the User experience section > uncheck Email signature, and then select Save changes. | Fix: In the front matter and rendered table, use 'Roles > Outlook web app policies > policy > Details > Features > Manage Features > Edit features > User experience > Email signature'. The already-cited policy-properties page supplies the Edit features flyout, and policy-management supplies the final setting. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management
 -->

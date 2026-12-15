@@ -43,14 +43,14 @@ sources:
   - title: "Share a cloud flow"
     url: "https://learn.microsoft.com/power-automate/create-team-flows"
     kind: "learn"
+  - title: "App centric management to manage user access to Teams apps"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    kind: "learn"
-  - title: "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one) (Teams admin center)"
-    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
     kind: "learn"
   - title: "Which connectors workflows in the default environment may use and combine (data policy groups) (Power Platform admin center)"
     url: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
@@ -87,7 +87,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Availability changes take up to 24 hours to take effect; in rare cases, they might take up to six days to appear in the client."
+    note: "If your organisation has not migrated to unified app management, allow the app in both Teams admin center and the Integrated apps page in Microsoft 365 admin center; after migration, either admin centre can be used."
   - governs: "Which connectors workflows in the default environment may use and combine (data policy groups)"
     scope: "environment"
     ui:
@@ -101,7 +101,7 @@ controls:
     note: "Applies to Power Automate makers in the environments in the policy's scope, including the default environment where Workflows app flows are created."
 confidence: "medium"
 created: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-15"
 roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-12-12"
@@ -118,19 +118,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-15"
+    note: "Added that organisations not yet migrated to unified app management must also allow the Workflows app on the Integrated apps page in Microsoft 365 admin center."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c3076d568331e3d69df880b9ff7a650a"
+  contradicted: 0
+  attempts: 0
+  hash: "bbf3fbbc618a353a173494512f5cffc6"
 ---
 
 ## What's changing
@@ -182,7 +186,7 @@ No meter or spending control specific to this drafting experience is documented 
 ## Governance guidance
 
 ### Before rollout
-- Check whether the Workflows app is allowed and to whom it is available in the Teams admin center (Teams apps > Manage apps), since that is the documented boundary for who can build here.
+- Check whether the Workflows app is allowed and to whom it is available in the Teams admin center (Teams apps > Manage apps), since that is the documented boundary for who can build here. If your organisation has not migrated to unified app management, allow the app in both Teams admin center and the Integrated apps page in Microsoft 365 admin center; after migration, either admin centre can be used.
 - Confirm that a data policy covers the default environment and that the connectors holding sensitive data sit in the Business group, apart from consumer connectors.
 - Tell help desk and Power Platform champions that plain-language building is coming to the Workflows app, and that the Power Automate portal's Describe it to design it option has retired.
 
@@ -203,7 +207,7 @@ No meter or spending control specific to this drafting experience is documented 
 <tbody>
 <tr><td data-label="Control"><strong>Separate switch for natural-language building in the Workflows app</strong><br><small>Tenant</small><br><small class="controls__note">Not documented as of December 2026. Use the Workflows app and data policy controls below.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the Workflows app is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">Requires the Teams Administrator role. Acts on the whole Workflows app, not on natural-language building.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)</strong><br><small>User</small><br><small class="controls__note">Availability changes take up to 24 hours to take effect; in rare cases, they might take up to six days to appear in the client.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)</strong><br><small>User</small><br><small class="controls__note">If your organisation has not migrated to unified app management, allow the app in both Teams admin center and the Integrated apps page in Microsoft 365 admin center; after migration, either admin centre can be used.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which connectors workflows in the default environment may use and combine (data policy groups)</strong><br><small>Environment</small><br><small class="controls__note">Applies to Power Automate makers in the environments in the policy's scope, including the default environment where Workflows app flows are created.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › + New Policy › Policy name › Pre-built connectors › Assign connectors › connectors › Move to Business <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorToBusinessDataGroup -PolicyName &lt;policy name&gt; -ConnectorName &lt;connector name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectortobusinessdatagroup" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -221,10 +225,4 @@ Microsoft Learn documents no setting, in the Teams admin center or in PowerShell
 risk: Medium. AI will draft steps that run under configured connections in the default environment; the data policy on that environment and the Workflows app controls cover the result, but how the AI drafting is processed and governed is not yet documented.
 cost: Low. Microsoft Learn states there are no additional licensing requirements when you use Power Automate with Teams; whether the AI drafting carries any licence or meter of its own is not yet published.
 impact: Medium. Noticed by people who build their own workflows in the Teams Workflows app, and by the admins and help desk who support the flows they create.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui; Governance controls table; Governance guidance / admin-path: The Teams-only app availability route is presented without the prerequisite concerning Microsoft 365 admin center in tenants not yet using unified app management. | Found: If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Keep the printed Teams availability path, whose labels are supported, and add this qualification to controls[2].note and the app-availability guidance: 'If your organisation has not migrated to unified app management, allow the app in both Teams admin center and the Integrated apps page in Microsoft 365 admin center; after migration, either admin centre can be used.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 -->
