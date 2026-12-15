@@ -4,12 +4,12 @@ slug: "outlook-mark-as-read-improvements"
 roadmapId: 577546
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Microsoft plans to change when new Outlook for Windows and Outlook on the web mark mail as read: in the Unread filter, and always when a message opens in a popout. Tell users who triage by unread state."
+summary: "Microsoft plans to change when new Outlook for Windows and Outlook on the web mark mail as read: in the Unread filter, and always when a message opens in a popout. Target January CY2027. Tell users who triage by unread state."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Web"]
-targetDate: "November CY2026"
+targetDate: "January CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -37,17 +37,17 @@ sources:
   - title: "Use and configure the Reading Pane to preview messages in Outlook"
     url: "https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook"
     kind: "docs"
-  - title: "Organize your inbox"
-    url: "https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox"
-    kind: "docs"
+  - title: "Set-OwaMailboxPolicy"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps"
+    kind: "learn"
 videos: []
-related: ["outlook-choose-to-show-unread-or-total-count-for-each-folder","outlook-new-cloud-policy-controls"]
+related: ["outlook-choose-to-show-unread-or-total-count-for-each-folder"]
 controls:
   - governs: "When an item in the reading pane is marked as read for a mailbox (Delayed, OnSelectionChange or Never)"
     scope: "user"
     ui:
       surface: "New Outlook for Windows"
-      path: "Settings > Mail > Message handling > Mark as read"
+      path: "File > Settings > Mail > Message handling > Mark as read"
       docs: "https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook"
     api:
       kind: "powershell"
@@ -58,7 +58,7 @@ controls:
     scope: "user"
     ui:
       surface: "New Outlook for Windows"
-      path: "Settings > Mail > Message handling > Mark as read"
+      path: "File > Settings > Mail > Message handling > Mark as read"
       docs: "https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook"
     api:
       kind: "powershell"
@@ -72,8 +72,8 @@ controls:
     note: "The roadmap says popouts will mark items as read regardless of the reading pane setting."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-05"
-roadmapModified: "2026-10-22T22:58:40"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-12-05"
     note: "New briefing: planned mark as read changes for the Unread filter and popouts, with the per-mailbox reading pane cmdlet that governs part of it."
@@ -83,19 +83,23 @@ changes:
     note: "Corrected: added the new Outlook user path to the Mark as read setting in both reading pane rows, removed the unsupported 'no admin action is required' and 'no new data' statements, and reworded the risk and cost rationales."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
-version: 2
+  - date: "2026-12-15"
+    note: "Target moved from November CY2026 to January CY2027; the new Outlook path to Mark as read now starts at File, and users on the Popout only reading pane layout are called out."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 38 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 3
 verification:
-  status: "verified"
-  date: "2026-12-05"
-  version: 2
+  status: "held"
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 38
-  confirmed: 38
-  unconfirmed: 0
+  confirmed: 37
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
-  hash: "5a9dd4b6c68ab23d2dad692e03ec8c73"
+  attempts: 1
+  hash: "79cb08ab076d375cd9c567e63f59242d"
 ---
 
 ## What's changing
@@ -105,15 +109,15 @@ Microsoft plans to change when Outlook marks a message as read. The roadmap item
 - **Unread filter.** When a user works through mail with the Unread filter on, items "will also be marked as read in coherence with the existing 'Mark as read when using the reading pane' setting".
 - **Popout windows.** Opening an item in a popout "will now mark it as read regardless of that setting".
 
-Microsoft Learn does not describe this change yet, so what follows about its behaviour is the roadmap's description. The reading pane setting it refers to already exists: the Exchange Online reference for `Set-MailboxMessageConfiguration` describes `PreviewMarkAsReadBehavior` as "the options for marking an item as Read in the reading pane", with the values Delayed, OnSelectionChange and Never, and OnSelectionChange as the default.
+Microsoft Learn does not describe this change yet, so what follows about its behaviour is the roadmap's description. The reading pane setting it refers to already exists: the Exchange Online reference for `Set-MailboxMessageConfiguration` describes `PreviewMarkAsReadBehavior` as "the options for marking an item as Read in the reading pane", with the values Delayed, OnSelectionChange and Never, and OnSelectionChange as the default. In new Outlook, users reach the same choice under **File > Settings > Mail > Message handling > Mark as read**.
 
-The roadmap item is tagged for new Outlook for Windows and lists the Desktop and Web platforms. Its status is In development, with a target of November CY2026 for general availability in the Worldwide (Standard Multi-Tenant) cloud. Microsoft has not given a rollout window or stated whether the change arrives on by default.
+The roadmap item is tagged for new Outlook for Windows and lists the Desktop and Web platforms. Its status is In development, with a target of January CY2027 for general availability in the Worldwide (Standard Multi-Tenant) cloud; the target was previously November CY2026. Microsoft has not given a rollout window or stated whether the change arrives on by default.
 
 ## Why it matters
 
-Read state is how many people and teams track what still needs attention. Under the planned change, a user who has set reading pane marking to Never, to keep messages unread until they act on them, would still see a message marked as read when they open it in a popout. Expect helpdesk questions from users who find messages read that they believe they did not finish, and from teams that work a mailbox by its unread messages.
+Read state is how many people and teams track what still needs attention. Under the planned change, a user who has set reading pane marking to Never, to keep messages unread until they act on them, would still see a message marked as read when they open it in a popout. New Outlook also offers a **Popout only** reading pane layout, in which messages open in a separate window; expect users on that layout to find every message they open marked as read once the change ships. Expect helpdesk questions from users who find messages read that they believe they did not finish, and from teams that work a mailbox by its unread messages.
 
-Microsoft has not stated whether the change is on by default or how it arrives. The roadmap describes it as an update to existing behaviour, with no opt-in mentioned, so plan on users seeing it once it ships and brief them before then.
+Microsoft has not stated whether the change is on by default or how it arrives. The roadmap describes it as an update to existing behaviour, with no opt-in mentioned, so plan on users seeing it once it ships and brief them before then. With a January CY2027 target, that briefing is due within weeks.
 
 ## Risk assessment
 
@@ -141,14 +145,14 @@ Microsoft has not stated whether the change is on by default or how it arrives. 
 
 - **Clients:** the roadmap item is tagged for new Outlook for Windows and lists the Desktop and Web platforms. Classic Outlook for Windows is not mentioned.
 - **Cloud:** Worldwide (Standard Multi-Tenant), as the record lists it.
-- **Release phase:** General Availability, targeted for November CY2026; status In development.
+- **Release phase:** General Availability, targeted for January CY2027; status In development.
 - **Users:** licensing for new Outlook is as above; the licensing page says accounts with a Frontline licence cannot be added to new Outlook and use the web and mobile versions instead.
-- **Configuration:** the reading pane setting is per mailbox. Administrators can set it with `Set-MailboxMessageConfiguration` in Exchange Online PowerShell; the cmdlet page says permissions must be assigned before it can be run.
+- **Configuration:** the reading pane setting is per mailbox. Users change it in new Outlook under File > Settings > Mail > Message handling; administrators can set it with `Set-MailboxMessageConfiguration` in Exchange Online PowerShell, and the cmdlet page says permissions must be assigned before it can be run.
 
 ## Governance guidance
 
 ### Before rollout
-- Tell users who keep mail unread until they act on it that, under the planned change, opening a message in a popout marks it as read whatever their reading pane setting.
+- Tell users who keep mail unread until they act on it, including those on the Popout only reading pane layout, that under the planned change opening a message in a popout marks it as read whatever their reading pane setting.
 - Decide the `PreviewMarkAsReadBehavior` value for mailboxes that are worked by their unread items, and set it with `Set-MailboxMessageConfiguration` in Exchange Online PowerShell, since the roadmap says the Unread filter will follow it.
 - Brief the helpdesk that items marked as read in a popout or while using the Unread filter are the planned behaviour, not a fault.
 
@@ -167,8 +171,8 @@ Microsoft has not stated whether the change is on by default or how it arrives. 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>When an item in the reading pane is marked as read for a mailbox (Delayed, OnSelectionChange or Never)</strong><br><small>User</small><br><small class="controls__note">Default is OnSelectionChange. Per the roadmap, the Unread filter will follow this setting; popouts will mark items read regardless of it.</small></td><td data-label="Admin UI"><strong>New Outlook for Windows</strong><br>Settings › Mail › Message handling › Mark as read <a href="https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MailboxMessageConfiguration -Identity &lt;MailboxIdParameter&gt; -PreviewMarkAsReadBehavior &lt;Delayed | OnSelectionChange | Never&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Seconds to wait before an item in the reading pane is marked as read</strong><br><small>User</small><br><small class="controls__note">Default 5 seconds. Meaningful only when PreviewMarkAsReadBehavior is Delayed. Microsoft documents the user route to Mark as read options, but this support page does not enumerate their delay labels.</small></td><td data-label="Admin UI"><strong>New Outlook for Windows</strong><br>Settings › Mail › Message handling › Mark as read <a href="https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MailboxMessageConfiguration -Identity &lt;MailboxIdParameter&gt; -PreviewMarkAsReadDelaytime &lt;integer 0 to 30&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>When an item in the reading pane is marked as read for a mailbox (Delayed, OnSelectionChange or Never)</strong><br><small>User</small><br><small class="controls__note">Default is OnSelectionChange. Per the roadmap, the Unread filter will follow this setting; popouts will mark items read regardless of it.</small></td><td data-label="Admin UI"><strong>New Outlook for Windows</strong><br>File › Settings › Mail › Message handling › Mark as read <a href="https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MailboxMessageConfiguration -Identity &lt;MailboxIdParameter&gt; -PreviewMarkAsReadBehavior &lt;Delayed | OnSelectionChange | Never&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Seconds to wait before an item in the reading pane is marked as read</strong><br><small>User</small><br><small class="controls__note">Default 5 seconds. Meaningful only when PreviewMarkAsReadBehavior is Delayed. Microsoft documents the user route to Mark as read options, but this support page does not enumerate their delay labels.</small></td><td data-label="Admin UI"><strong>New Outlook for Windows</strong><br>File › Settings › Mail › Message handling › Mark as read <a href="https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MailboxMessageConfiguration -Identity &lt;MailboxIdParameter&gt; -PreviewMarkAsReadDelaytime &lt;integer 0 to 30&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether opening an item in a popout marks it as read</strong><br><small>Tenant</small><br><small class="controls__note">The roadmap says popouts will mark items as read regardless of the reading pane setting.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -189,4 +193,12 @@ Microsoft has not stated whether the change is on by default or how it arrives. 
 risk: Low. The roadmap describes an update to when messages are marked as read; the main concern is users relying on unread state to track unfinished work.
 cost: Low. Plan for time to brief users and answer helpdesk questions about read state. Microsoft has not published a meter or charge specific to this change.
 impact: Medium. People who triage mail with the Unread filter or open messages in popout windows in new Outlook and Outlook on the web will see mail marked as read differently.
+-->
+
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] What's changing; front matter: changes, 2026-12-15 / date: The target was previously November CY2026. | Found: Searched: '"577546" "November" "2026"' and 'Outlook "Mark as read improvements" "November"'. Read the supplied current roadmap record and new Outlook release notes; neither establishes a previous November CY2026 target. | Fix: Remove '; the target was previously November CY2026' from What's changing. In the December 15 change note, replace 'Target moved from November CY2026 to January CY2027' with 'Current roadmap target: January CY2027'.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: After rollout / behaviour: Users can manually mark an individual message unread again. | Found: Right-click an item in a folder, and then select Mark as Unread. This returns the individual message item to the unread status. | Fix: Add https://learn.microsoft.com/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read to sources to support the advice about manually marking a message unread. | Source: https://learn.microsoft.com/troubleshoot/outlook/user-interface/cannot-undo-changes-if-marking-all-messages-as-read
 -->

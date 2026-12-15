@@ -67,7 +67,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Roles and scopes > Role groups > role group > Edit > Choose users"
+      path: "Settings > Roles and scopes > Role groups > role group > Edit > Edit members of the role group > Choose users"
       docs: "https://learn.microsoft.com/purview/purview-permissions"
     api:
       kind: "powershell"
@@ -100,19 +100,23 @@ changes:
     note: "Corrected minor findings: action set to prepare, licensing model set to included under existing Audit licensing, role-group path extended to Choose users, removed an Entra-role checklist step without a control row; status now Launched per the roadmap."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-15"
+    note: "Corrected the open question on the Worldwide item: both items are Launched, with targets of October CY2026 here and September CY2026 for item 569363; added the Edit members of the role group step to the role-group path."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-15"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "77374e21dd2494e980cb95e27f15aad8"
+  contradicted: 0
+  attempts: 0
+  hash: "35cabfb1610539ebe73e157d28d717b2"
 ---
 
 ## What's changing
@@ -191,7 +195,7 @@ The indirect cost is admin time to review audit searches, reports and access-tro
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Searching the audit log for permission-check records</strong><br><small>Tenant</small><br><small class="controls__note">Operation names go in Activities - operations names. Run the cmdlet in Exchange Online PowerShell. Learn lists no operation names for this feature yet.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;start&gt; -EndDate &lt;end&gt; -Operations &lt;operation names&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchange/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who can search and export the audit log</strong><br><small>User</small><br><small class="controls__note">Audit Reader and Audit Manager hold the audit roles by default. Viewing role groups needs Global Administrator or the Role Management role.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Role groups › role group › Edit › Choose users <a href="https://learn.microsoft.com/purview/purview-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &lt;role group&gt; -Member &lt;user&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can search and export the audit log</strong><br><small>User</small><br><small class="controls__note">Audit Reader and Audit Manager hold the audit roles by default. Viewing role groups needs Global Administrator or the Role Management role.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Role groups › role group › Edit › Edit members of the role group › Choose users <a href="https://learn.microsoft.com/purview/purview-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &lt;role group&gt; -Member &lt;user&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the tenant records unified audit log activity</strong><br><small>Tenant</small><br><small class="controls__note">General audit control, not specific to this feature. The banner appears only if auditing is off. Needs the Audit Logs role in Exchange Online.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Start recording user and admin activity <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true</code> <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -205,7 +209,7 @@ Searching the audit log needs the *Audit Logs* or *View-Only Audit Logs* role in
 - Which operation names, fields and record type will carry the permission-check records, and when will Learn's Audit log activities page list them?
 - Are the records on by default in GCC, GCC High and DoD, or do they need configuration? Neither the roadmap nor Learn says.
 - Do restricted administrators scoped to administrative units see the new records, or only unrestricted administrators?
-- Does this rollout match the Worldwide item 569363 in content and timing, given the roadmap lists a different status and target for each?
+- Does this rollout match the Worldwide item 569363 in content and timing, given that both items are Launched but the roadmap gives October CY2026 for this item and September CY2026 for the Worldwide item?
 
 <!-- rationale
 risk: Low. The roadmap describes better audit visibility of permission decisions in the Purview portal, not a change to who can access what; no source says existing behaviour changes.
@@ -213,10 +217,8 @@ cost: Low. The only cost the sources show is admin time; no licence or meter spe
 impact: Low. The roadmap names administrators who troubleshoot access issues and monitor authorisation outcomes; it does not describe any change for ordinary users.
 -->
 
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: Worldwide comparison / consistency: The Government and Worldwide roadmap items have different statuses and targets. | Found: What's changing: "with status Launched and a target of September CY2026"; "Item 573447 has status Launched and a target of October CY2026." Open questions: "the roadmap lists a different status and target for each". | Fix: Replace the final Open questions bullet with: 'Does this rollout match the Worldwide item 569363 in content and timing, given that both items are Launched but the roadmap gives October CY2026 for this item and September CY2026 for the Worldwide item?' Both roadmap records support those statuses and targets.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Users are added through Settings > Roles and scopes > Role groups > role group > Edit > Choose users. | Found: Go to Settings > Roles and scopes ... Select Role groups. ... select a Microsoft Purview role group you want to add users to. Select Edit on the control bar. On Edit members of the role group, select Choose users or Choose groups. | Fix: Include the editor-page heading in both representations of controls[1].ui.path: 'Settings > Roles and scopes > Role groups > role group > Edit > Edit members of the role group > Choose users', as documented at https://learn.microsoft.com/purview/purview-permissions. | Source: https://learn.microsoft.com/purview/purview-permissions
+- [supported, minor] Scope: Prerequisite / default: Learn says general audit logging is on by default for Microsoft 365 organisations. | Found: Audit logging is on by default for Microsoft 365 organizations. ... Auditing isn't enabled by default for Small and Medium Business (SMB) licenses ... Additionally, unmanaged tenants that use free trials of enterprise licenses don't have auditing enabled by default. | Fix: Replace the first clause of the prerequisite with 'Learn says Audit (Standard) is enabled by default for most Microsoft 365 organisations; verify the auditing status for your tenant.' The cited enable/disable page gives exceptions for SMB licences and unmanaged enterprise-trial tenants, while https://learn.microsoft.com/purview/audit-get-started says 'most Microsoft 365 organizations'. Keep the separate statement that turning auditing off makes searches return no results. | Source: https://learn.microsoft.com/purview/audit-log-enable-disable
 -->

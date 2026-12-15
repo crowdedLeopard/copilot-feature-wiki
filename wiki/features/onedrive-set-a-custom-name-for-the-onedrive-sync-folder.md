@@ -92,15 +92,17 @@ changes:
     note: "Replaced the Intune open question: Microsoft's Intune release notes for the week of July 27, 2026 list this setting in the Windows settings catalog."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0

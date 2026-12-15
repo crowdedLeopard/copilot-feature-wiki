@@ -58,6 +58,12 @@ sources:
   - title: "Assign Microsoft Entra roles"
     url: "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal"
     kind: "learn"
+  - title: "Add-VivaModuleFeaturePolicy"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy"
+    kind: "learn"
+  - title: "Get-VivaModuleFeaturePolicy"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/get-vivamodulefeaturepolicy"
+    kind: "learn"
 videos: []
 related: ["viva-feature-access-management","microsoft-viva-copilot-analytics-identifiable-export-metrics-in-the-copilot-dashboard","microsoft-viva-interactive-insights-in-the-a365-business-analytics-app","microsoft-viva-copilot-analytics-agent-dashboard"]
 controls:
@@ -117,7 +123,7 @@ controls:
     note: "Planned for January CY2027. Learn documents an equivalent page for Agent 365 Business Analytics (Frontier preview), not for Copilot Analytics."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-26"
+updated: "2026-12-15"
 roadmapModified: "2026-11-26T00:16:54"
 changes:
   - date: "2026-11-26"
@@ -132,19 +138,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-15"
+    note: "Corrected the name of the default manager permission set in Agent 365 Business Analytics to Manager; added the Add- and Get-VivaModuleFeaturePolicy cmdlet references to sources."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-15"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 83
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a067a228b15c0e5fcfb08112ac43004e"
+  contradicted: 0
+  attempts: 0
+  hash: "cb667d00861e496539f8662867a7c896"
 ---
 
 ## What's changing
@@ -153,7 +163,7 @@ Microsoft plans to add an **Access Management** experience inside Viva Insights 
 
 Admins will create **access policies**, each combining a **permission set** (what users can do) with a **partition** (the population and datasets users can see). Policies can be assigned to individual users, Microsoft Entra security groups or, for group managers, organisational attributes. Microsoft has not stated the new control's default enforcement state; the roadmap separately says existing role assignments continue to work and users are moved automatically to system-defined access policies.
 
-Microsoft Learn already documents an Access management page built from the same three parts in [Agent 365 Business Analytics](https://learn.microsoft.com/a365-business-analytics/manage/access), a Frontier preview app. There, every tenant starts with system-defined Chief Officer, Group Manager and Analyst permission sets and access policies paired with a read-only Global partition, and a user's effective access is the combination of all their assignments. That page describes a different app in preview, so read it as a likely pattern, not as how Copilot Analytics will behave.
+Microsoft Learn already documents an Access management page built from the same three parts in [Agent 365 Business Analytics](https://learn.microsoft.com/a365-business-analytics/manage/access), a Frontier preview app. There, every tenant starts with system-defined Chief Officer, Manager and Analyst permission sets and access policies paired with a read-only Global partition, and a user's effective access is the combination of all their assignments. That page describes a different app in preview, so read it as a likely pattern, not as how Copilot Analytics will behave.
 
 The roadmap status is In development, targeted for general availability in January CY2027, for Worldwide (Standard Multi-Tenant) and GCC, on the web. No Message center post was supplied for the item at the time of writing (November 2026).
 
@@ -241,14 +251,8 @@ cost: Low. It sits inside Copilot Analytics; the introduction publishes a subscr
 impact: Medium. Admins, plus the leaders, managers and analysts who use Copilot Analytics and whose access the roadmap says moves to system-defined policies.
 -->
 
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: Agent 365 Business Analytics comparison / behaviour: The default manager permission set in Business Analytics is named Group Manager. | Found: Three permission sets are created for you, one for each default access policy: Chief Officer, Manager, and Analyst. | Fix: In the Business Analytics comparison paragraph, replace 'Chief Officer, Group Manager and Analyst permission sets' with 'Chief Officer, Manager and Analyst permission sets'. Keep the distinction between the Frontier preview and the planned Copilot Analytics experience. | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: The introduction's product-level subscription entitlement supports included licensing for a new screen, rather than a separately published Access Management licence. | Found: The Copilot Dashboard is available in the Viva Insights web app for any customer with a Microsoft 365 or Office 365 subscription for business or enterprise, who has an active Exchange Online account. | Fix: Keep the model and the entitlement's attribution to the introduction. Add: 'The environment requirements page separately says at least 50 assigned Viva Insights licences are required to access advanced analysis and the Copilot Dashboard; a combination of Copilot and Viva Insights licences can meet that threshold.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements to acknowledge the conflicting guidance. | Source: https://learn.microsoft.com/viva/insights/copilot-analytics-introduction
-- [supported, minor] controls[0].api; rendered controls table / command: The printed Add-VivaModuleFeaturePolicy call creates a tenant-wide policy disabling the Viva Insights web app. | Found: Example: Turn off the Viva Insights web app for all users in your tenant | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources. Its syntax supports ModuleId, FeatureId, Name, IsFeatureEnabled and Everyone, and its parameter descriptions support both printed calls in controls[0].api and controls[2].api. Keep the calls unchanged. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[0].note; Risk assessment: Security & identity / role: An AI Administrator can manage the Viva Insights web app control. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level | Fix: Keep the AI Administrator attribution to the feature-specific page. Add: 'The general VFAM feature table separately lists Global admin for the Viva Insights web app control.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management to acknowledge the conflicting role guidance. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[4].ui; rendered controls table / admin-path: Viva Insights web app > Settings > Partitions > Create new partition > Partition setup reaches the partition setup form. | Found: In the Viva Insights web app's admin experience, select Partitions under Settings. | Fix: Extend controls[4].ui.path and its rendered equivalent to 'Settings > Partitions > Create new partition > Partition setup > Add condition'. The printed route reaches the correct form but stops before its employee-filter control; keep the surface and note unchanged. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/partitions
-- [supported, minor] Governance guidance: Before rollout / command: Get-VivaModuleFeaturePolicy can be used to inventory existing Viva Insights feature policies. | Found: Use the Get-VivaModuleFeaturePolicy cmdlet to view the access policies for a specified feature in a Viva module in Viva. | Fix: Add https://learn.microsoft.com/powershell/module/exchange/get-vivamodulefeaturepolicy to sources for the existing policy-inventory advice. Keep the advice unchanged. | Source: https://learn.microsoft.com/powershell/module/exchange/get-vivamodulefeaturepolicy
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Copilot Analytics introduction says the Copilot Dashboard is available with a Microsoft 365 or Office 365 business or enterprise subscription. | Found: The Copilot Dashboard is available in the Viva Insights web app for any customer with a Microsoft 365 or Office 365 subscription for business or enterprise, who has an active Exchange Online account. | Fix: Keep the attributed introduction-page entitlement, but append to licensing.notes and Cost and licensing: 'Microsoft's environment requirements page separately says at least 50 assigned Viva Insights licences are required for the Copilot Dashboard, combining Microsoft Copilot and Viva Insights assignments.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements, which states 'At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.' Do not silently substitute one page's requirement for the other. | Source: https://learn.microsoft.com/viva/insights/copilot-analytics-introduction
 -->

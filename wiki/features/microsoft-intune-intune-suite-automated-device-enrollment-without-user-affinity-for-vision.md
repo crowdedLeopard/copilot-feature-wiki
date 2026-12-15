@@ -131,15 +131,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "verified-with-gaps"
+  date: "2026-12-15"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -239,4 +241,10 @@ On the Graph side, the depTvOSEnrollmentProfile reference says that type support
 risk: Low. Devices enrol only after an administrator creates and assigns a tvOS or visionOS enrollment policy, and Intune compliance policies are not supported on these devices, so plan how they are kept away from corporate data.
 cost: Medium. Microsoft Learn states that Microsoft Intune Plan 2 (an add-on to Plan 1, also included in the Intune Suite) is required for tvOS and visionOS device management.
 impact: Low. Endpoint administrators and the people using a small fleet of shared headsets or Apple TVs notice; other users see no change.
+-->
+
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: status paragraph / behaviour: The in-development page still says Intune will be adding this capability. | Found: Microsoft Intune will be adding support for userless automated device enrollment (ADE) for visionOS and tvOS devices, enabling you to enroll and manage Apple Vision Pro and Apple TV through Apple Business Manager or Apple School Manager. | Fix: The passage is supported by a Microsoft Learn search excerpt, but is no longer present in the fetched page. Delete the final clause beginning ', while the "In development for Microsoft Intune" page still says' from the status paragraph; retain the roadmap-versus-setup-documentation comparison. | Source: https://learn.microsoft.com/intune/whats-new/in-development#device-enrollment
 -->

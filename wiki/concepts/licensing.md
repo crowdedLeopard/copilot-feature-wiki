@@ -4,8 +4,8 @@ title: "Licensing and licence assignment: which users get which Microsoft 365 pr
 slug: "licensing"
 summary: "A licence is the per-user right to use a Microsoft cloud product and the service plans inside it. Administrators assign licences directly or by group to decide who gets a product, and its features, and how many licences are used."
 created: "2026-11-28"
-updated: "2026-11-28"
-version: 1
+updated: "2026-12-15"
+version: 2
 tags: ["licensing","m365-admin-center","admin-controls","powershell","microsoft-graph","cost-management","entra-id"]
 covers: []
 sources:
@@ -30,6 +30,27 @@ sources:
   - title: "Block unauthorized self-service sign-ups and purchases"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups"
     kind: "learn"
+  - title: "Understand subscriptions and licenses in Microsoft 365 for business"
+    url: "https://learn.microsoft.com/microsoft-365/commerce/licenses/subscriptions-and-licenses"
+    kind: "learn"
+  - title: "View Microsoft 365 licenses and services with PowerShell"
+    url: "https://learn.microsoft.com/microsoft-365/enterprise/view-licenses-and-services-with-microsoft-365-powershell"
+    kind: "learn"
+  - title: "Copilot Studio licensing and Copilot Credits"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management"
+    kind: "learn"
+  - title: "Copilot Pages and Notebooks admin configuration"
+    url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
+    kind: "learn"
+  - title: "Assign policies to users and groups in Microsoft Teams"
+    url: "https://learn.microsoft.com/MicrosoftTeams/teams-policies"
+    kind: "learn"
+  - title: "Manage groups in Microsoft Graph"
+    url: "https://learn.microsoft.com/graph/api/resources/groups-overview"
+    kind: "learn"
+  - title: "Step 5: License Users"
+    url: "https://learn.microsoft.com/microsoft-365/education/deploy/license-users"
+    kind: "learn"
 related: ["copilot-credits","teams-premium","usage-reports","m365-copilot-agent-mode-in-excel","m365-copilot-copilot-chat-agent-mode-in-excel","planner-task-hierarchy-for-unified-plans"]
 controls:
   - governs: "Which users hold a licence for a product (direct assignment)"
@@ -53,7 +74,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/groups/{id}/assignLicense"
       docs: "https://learn.microsoft.com/graph/api/group-assignlicense"
-    note: "Groups Administrator, License Administrator or User Administrator. Nested groups are not supported."
+    note: "Groups Administrator, License Administrator or User Administrator. Nested groups are not supported. The request body sets addLicenses to assignedLicense objects that specify the licences to add."
   - governs: "Which apps and services (service plans) within a licence are turned on"
     scope: "user"
     ui:
@@ -88,24 +109,28 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups"
     note: "Set per product. Global Administrator in the admin centre. Changes can take up to 72 hours."
 confidence: "high"
-dependents: 112
+dependents: 238
 changes:
   - date: "2026-11-28"
     note: "New page: how licences, service plans and direct or group-based assignment decide who gets a Microsoft 365 product, with the controls for each."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Corrected minor findings: noted the Graph restriction of group-based licensing to security-enabled groups, named the Products tab for self-service purchases, sharpened the open question on group-licensing prerequisites, removed an unbacked checklist item and added sources."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 1
+  date: "2026-12-15"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
+  claims: 70
   confirmed: 70
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "2e283ea9df1654bc10b61af720e1db26"
+  hash: "6fe56c3fdc8f8cab7776d296fae800b2"
 ---
 
 ## What it is
@@ -120,6 +145,8 @@ An organisation buys a **subscription** to a product (Microsoft 365 E5, for exam
 |---|---|---|
 | Direct | The licence is assigned to the user account | Immediately |
 | Group-based | The licence is assigned to a security group, mail-enabled group or Microsoft 365 group, and its members receive it | Later: the failure is recorded on the user object and surfaced in the admin portal |
+
+Microsoft's admin-center guidance lists security groups, mail-enabled groups and Microsoft 365 groups. Its [Graph group overview](https://learn.microsoft.com/graph/api/resources/groups-overview) restricts group-based licensing to security groups and Microsoft 365 groups with securityEnabled set to true.
 
 A user can hold licences by both routes at once. Before a licence can be assigned, the account needs a **usage location** (a country or region code), because some Microsoft 365 services aren't available in every country or region.
 
@@ -159,7 +186,7 @@ Self-service purchases require a payment method at sign-up and automatically ren
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users hold a licence for a product (direct assignment)</strong><br><small>User</small><br><small class="controls__note">At least License Administrator or User Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which groups' members receive a licence (group-based licensing)</strong><br><small>Group</small><br><small class="controls__note">Groups Administrator, License Administrator or User Administrator. Nested groups are not supported.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{id}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/group-assignlicense" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which groups' members receive a licence (group-based licensing)</strong><br><small>Group</small><br><small class="controls__note">Groups Administrator, License Administrator or User Administrator. Nested groups are not supported. The request body sets addLicenses to assignedLicense objects that specify the licences to add.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{id}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/group-assignlicense" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which apps and services (service plans) within a licence are turned on</strong><br><small>User</small><br><small class="controls__note">The request body sets disabledPlans on each assignedLicense in addLicenses.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses › Turn apps and services on or off <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id | userPrincipalName}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Usage location an account needs before a licence can be assigned</strong><br><small>User</small><br><small class="controls__note">An ISO 3166-1 alpha-2 country code. Under group-based licensing, users without one inherit the tenant location.</small></td><td data-label="Admin UI"><strong>Azure portal</strong><br>Active Directory › Users › user account › Profile › Contact info › Country or region <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MgUser -UserId $userUPN -UsageLocation $userLoc</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can buy or start a trial of a product themselves (self-service purchase)</strong><br><small>Tenant</small><br><small class="controls__note">Set per product. Global Administrator in the admin centre. Changes can take up to 72 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Services › Self-service trials and purchases › product › Allow, Allow for trials only or Do not allow <a href="https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId &lt;ProductId&gt; -Enabled $False</code> <a href="https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -170,29 +197,23 @@ Self-service purchases require a payment method at sign-up and automatically ren
 
 **How they interact.** The licence decides whether a product reaches a user; settings inside each product, such as Copilot or Teams policies, then decide what the user can do with it, and are covered on those products' pages.
 
-**Watching.** Each product's **Errors & Issues** tab under **Billing > Licenses** lists users who didn't receive a licence and why, and **Reprocess** retries the assignment. Self-service purchases are listed under **Billing > Your products**, filtered to **Self-service**.
+**Watching.** Each product's **Errors & Issues** tab under **Billing > Licenses** lists users who didn't receive a licence and why, and **Reprocess** retries the assignment. Self-service purchases are listed under **Billing > Your products > Products**, filtered to **Self-service**.
 
 ## What to check
 
 - Compare available and consumed licences for each product with `Get-MgSubscribedSku` before a licensed feature reaches users.
 - Review which users and groups hold each licence a pending feature depends on, under **Billing > Licenses**.
-- Open the **Errors & Issues** tab for each group-licensed product and reprocess users once the cause is fixed.
 - Find member accounts with no usage location and set one before relying on group-based licensing.
 - Check licensed groups for nested groups, whose members are not licensed.
 - Review the **Self-service trials and purchases** setting for each product you buy centrally.
 
 ## Open questions
 
-- Does group-based licensing carry a Microsoft Entra ID licence prerequisite? The Microsoft 365 admin center page on group licences does not give one.
+- Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article gives none, while Microsoft's [education deployment guidance](https://learn.microsoft.com/microsoft-365/education/deploy/license-users) lists a paid or trial Microsoft Entra Basic subscription or Office 365 Enterprise E3 or Office 365 A3 and above.
 - When Microsoft adds a feature to an existing product, does it arrive with its own service plan that can be turned off, or inside an existing plan? Microsoft documents no general rule.
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: POST /v1.0/groups/{id}/assignLicense assigns product licences to a group's members. | Found: POST https://graph.microsoft.com/v1.0/groups/1132b215-826f-42a9-8cfe-1643d19d17fd/assignLicense addLicenses ... objects that specify the licenses to add. | Fix: Keep the endpoint. Append to controls[1].note and its rendered row: 'The request body sets addLicenses to assignedLicense objects containing skuId.' The reference is https://learn.microsoft.com/graph/api/group-assignlicense. | Source: https://learn.microsoft.com/graph/api/group-assignlicense
-- [supported, minor] What it is: subscription / licensing: An organisation purchases a subscription with a number of licences and assigns those licences to people. | Found: When you buy a subscription, you specify the number of licenses that you need, based on how many people you have in your organization. After you buy a subscription, you create accounts for people in your organization, and then assign a license to each person. | Fix: Add the additional Microsoft pages supporting the definition, subscription costs, credit meter and product-policy examples to sources: https://learn.microsoft.com/microsoft-365/commerce/licenses/subscriptions-and-licenses; https://learn.microsoft.com/microsoft-365/enterprise/view-licenses-and-services-with-microsoft-365-powershell; https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management; https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration; https://learn.microsoft.com/MicrosoftTeams/teams-policies. Also add the two comparison sources used in the group-guidance corrections: https://learn.microsoft.com/graph/api/resources/groups-overview and https://learn.microsoft.com/microsoft-365/education/deploy/license-users. | Source: https://learn.microsoft.com/microsoft-365/commerce/licenses/subscriptions-and-licenses
-- [supported, minor] What it is: Two ways to assign / behaviour: Group-based licensing assigns licences to security groups, mail-enabled groups or Microsoft 365 groups, whose members receive them. | Found: If you have security groups, mail-enabled groups, or Microsoft 365 groups, you can assign or unassign licenses for those groups on the Licenses page in the Microsoft 365 admin center. | Fix: After the assignment table, add: 'Microsoft's admin-center guidance lists security groups, mail-enabled groups and Microsoft 365 groups. Its Graph group overview restricts group-based licensing to security groups and Microsoft 365 groups with securityEnabled set to true.' Cite https://learn.microsoft.com/graph/api/resources/groups-overview, which states that restriction. Preserve both sources rather than silently choosing one. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses
-- [supported, minor] Governance controls: Watching, self-service / admin-path: Self-service purchases can be viewed under Billing > Your products by filtering to Self-service. | Found: go to the Billing > Your products page. On the Products tab, select the filter icon, then select Self-service. | Fix: Replace the final Watching sentence with: 'Self-service purchases are listed under Billing > Your products > Products, filtered to Self-service.' The omitted Products tab lists the items being inspected; the existing route reaches the correct page. | Source: https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins
-- [supported, minor] Open questions: group-based licensing prerequisite / absence: The Microsoft 365 admin-center group-licensing page does not state a Microsoft Entra ID licensing prerequisite. | Found: Searched: group-based licensing Microsoft Entra ID license prerequisites; "group-based licensing" "prerequisites" "license". Read manage-group-licenses and entra/fundamentals/licensing; the admin-center article gives roles but no Entra licensing prerequisite. | Fix: Replace the first Open questions bullet with: 'Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article gives none, while Microsoft's education deployment guidance lists a paid or trial Microsoft Entra Basic subscription or Office 365 Enterprise E3 or Office 365 A3 and above.' Cite https://learn.microsoft.com/microsoft-365/education/deploy/license-users. This preserves the narrow, true absence while acknowledging the requirement stated on another Microsoft page.
-- [contradicted, minor] What to check: Errors & Issues and reprocessing / consistency: The checklist asks the reader to inspect assignment errors and reprocess users, but that control has no row in the controls table. | Found: Open the Errors & Issues tab for each group-licensed product and reprocess users once the cause is fixed. | The table contains direct assignment, group assignment, service plans, usage location and self-service purchase, but no error/reprocessing row. | Fix: Remove the Errors & Issues/reprocessing bullet from What to check. Keep the existing explanation in Watching; do not add a control row.
+- [supported, minor] Open questions: education deployment guidance / licensing: The cited education guidance lists a paid or trial Microsoft Entra Basic subscription as a group-based licensing prerequisite option. | Found: To use group-based licensing, you must have one of the following licenses: ... Paid or trial subscription for Microsoft Entra Basic | Fix: Replace the first Open questions bullet with: "Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article states none. Learn search excerpts for Microsoft's education deployment guidance list a paid or trial Microsoft Entra Basic subscription or Office 365 Enterprise E3 or Office 365 A3 and above, but the currently fetched education article states neither prerequisite." Retain both existing links: https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses and https://learn.microsoft.com/microsoft-365/education/deploy/license-users. | Source: https://learn.microsoft.com/microsoft-365/education/deploy/license-users
 -->

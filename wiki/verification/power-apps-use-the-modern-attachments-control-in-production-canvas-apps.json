@@ -1,0 +1,1008 @@
+{
+  "slug": "power-apps-use-the-modern-attachments-control-in-production-canvas-apps",
+  "roadmapId": 580453,
+  "title": "Power Apps: modern Attachments control for canvas apps reaches general availability",
+  "status": "held",
+  "date": "2026-12-15",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-15",
+    "reasons": [
+      "1 blocking finding (claim 68)"
+    ]
+  },
+  "counts": {
+    "claims": 76,
+    "confirmed": 73,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "Hold: the Dataverse upload-size guidance omits that its attachment limit applies to Base64-encoded size, which matters when choosing the control's file-size limit. The control paths and automation are supported, including the Dataverse PATCH operation flagged by the pre-check. The troubleshooting advice also attributes an upload-size cause to an error documented here for blocked file types.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap targets December CY2026 rather than committing to a release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The planned release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "This roadmap item concerns Power Apps.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Power Apps\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Mobile and Web as the platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Mobile\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; What's changing; Open questions",
+      "type": "availability",
+      "claim": "Learn already describes the modern Attachments control as generally available, unlike the roadmap status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "The modern Attachments control is generally available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The planned control provides a Fluent-styled attachment experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Makers can add, download, and remove files through a Fluent attachment experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "App users can add files with the control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "It lets users add, download, and remove files associated with a record, or select files for use outside a form.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "App users can download files with the control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "It lets users add, download, and remove files associated with a record",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "App users can remove record attachments with the control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "It lets users add, download, and remove files associated with a record",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Unlike the classic Attachments control, the modern control works outside a form.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Unlike the classic Attachments control, the modern control can work outside a form.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Its Attachments output can be passed directly to Patch for record attachments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "You can pass its Attachments output directly to Patch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Inside a form, SubmitForm saves the record and its attachments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Inside a form, use SubmitForm to save the record and its attachments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Adding a file stages it in the app rather than saving or sending it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Adding a file to the control stages it in the app. It doesn't save or send the file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The control can save SharePoint list item attachments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Use the control's Attachments output to update a SharePoint list item's attachments directly with Patch, without an intermediary form.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The control can manage attachments on Dataverse records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Use an edit form to manage multiple attachments on a Dataverse record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope: Data sources documented",
+      "type": "behaviour",
+      "claim": "Dataverse record attachments require attachments to be enabled on the table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Enable attachments on the Dataverse table, add at least one record, and connect the table to your app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "A standalone control can provide a file for saving into a Dataverse file column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "This example uploads a file to an existing record without a form. It uses a Dataverse table named 'Project Documents', a file column named 'Document File'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope: Data sources documented",
+      "type": "behaviour",
+      "claim": "A Dataverse file column accepts one file per record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Dataverse file columns accept one file per record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Newly selected files can be emailed through Office 365 Outlook without first saving them to SharePoint or Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Use a standalone control to select new files and send them with the Office 365 Outlook connector. You don't need to save the files to SharePoint or Dataverse first.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "A standalone control can pass a newly selected file directly to a Power Automate flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Use a separate standalone control so this example doesn't include attachments already saved to a record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Data sources documented",
+      "type": "behaviour",
+      "claim": "The documented flow example uses the Power Apps (V2) trigger.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Use the Power Apps (V2) trigger. Add one File input.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Makers configure the number of files the control accepts through MaxAttachments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "MaxAttachments | The maximum number of attachments the control accepts. This limit is separate from the size limit for each file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Makers configure the maximum size of each new file through MaxAttachmentSize.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "MaxAttachmentSize | The maximum size of each new attachment, in MB. The data source can also enforce its own limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Why it matters; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Makers configure accepted file extensions per control through AcceptedFileTypes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "AcceptedFileTypes | A single-column table of accepted file extensions, such as [\".pdf\", \".docx\"]. It doesn't invalidate existing saved attachments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Governance guidance",
+      "type": "applicability",
+      "claim": "Control file-type restrictions do not replace data-source validation or organisational file-security policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "File-type restrictions guide file selection; they don't replace data-source validation or your organization's file-security policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Control limits do not override the data source's file-size restrictions or file-type policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Control limits don't override the data source's file-size restrictions or file-type policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Drag and drop is available on the web rather than on mobile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Drag and drop is available on the web. On mobile, use the device's file picker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "On mobile, users select files with the device's file picker.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "On mobile, use the device's file picker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The Attachments documentation asks makers to enable modern controls and themes in the app before using its examples.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Before you begin, enable modern controls and themes in your canvas app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Learn examples use control version 1.5.0 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "They use the modern Attachments control version 1.5.0 or later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The Attachments output has a stable table schema starting with control version 1.5.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Starting with control version 1.5.0, Attachments has a stable table schema",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A saved attachment's content reference can be a data-source URL rather than inline file content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "A saved attachment's Value or AbsoluteUri can be a data-source URL rather than inline file content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Existing saved attachment content should be retrieved through its data-source connector before forwarding it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Retrieve its content with the data source's connector, such as SharePoint Get attachment content, before sending or copying an existing saved attachment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The flow example tells makers to configure connections and run-only permissions for the app's users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Configure the flow's connections, run-only permissions, and file limits for the app's users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Removing a saved attachment marks it for removal until changes are saved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "The file is marked for removal. Save the changes to delete it from the data source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "A same-name upload receives a suffix rather than replacing an existing attachment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "The control adds a suffix to avoid a name collision. Don't treat a same-name upload as a replacement of the saved file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Mobile file availability and download behaviour depend on the device and client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Mobile file availability and download behavior depend on the device and client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft asks makers to validate downloads on their target mobile devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Validate downloads on your target devices; file-size metadata might not be available for every file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The control responds to file-related user actions, with saving or sending performed by the app's formulas.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Use events to respond to user actions and outputs to save changes or show status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: defaultState; summary; Why it matters; Scope; rationale: impact",
+      "type": "default",
+      "claim": "The capability is user-opt-in: a maker chooses to enable modern controls and insert this control in an app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Before you begin, enable modern controls and themes in your canvas app. [...] Insert a modern Attachments control named FileUpload1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Makers enable modern controls through Settings > Updates > New > Modern controls and themes in the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls",
+      "quote": "On the command bar, select Settings > Updates. Select the New tab and then turn on Modern controls and themes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API or command for the per-app Modern controls and themes switch is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"modern controls and themes\" PowerShell \"Power Platform API\" \"pac\" enable'; '\"modern controls and themes\" \"enable\" automation'. Opened modern-controls overview, pac canvas reference and List tenant settings; none documents this switch's automation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1]; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "A tenant- or environment-wide UI or API switch for modern controls or modern Attachments is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"modern controls\" \"tenant\" \"environment\" disable Power Apps attachments admin settings'. Opened Manage feature settings, List tenant settings, modern-controls overview and pac canvas; no modern-controls or Attachments availability switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Connector classification is reached through Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Select Security in the navigation pane. [...] under Settings, select Data and privacy. [...] select the Data policy section. Select + New Policy. [...] In the Pre-built connectors page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-ConnectorsToPolicy accepts PolicyName, Connectors and Classification with General, Confidential or Blocked to classify connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
+      "quote": "Add-ConnectorsToPolicy [-PolicyName] <String> [-Classification] <String> [-Connectors] <Object[]> [...] Allowed values are 'General', 'Confidential', and 'Blocked'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Data policies govern connector use and combinations in the apps and flows in their environment scope, including this control's connector use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "The combined message size, including encoding overhead, must fit the connector and mailbox limits. Your organization's data policies also apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; Scope: Roles for the related controls",
+      "type": "role",
+      "claim": "Data policy administration requires Environment Admin or Power Platform admin permissions, subject to the Dataverse qualification stated in Scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "To create, edit, or delete data policies, you must have either Environment Admin or Power Platform admin permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Roles for the related controls",
+      "type": "role",
+      "claim": "Environment-level data policy administration in an environment with Dataverse requires the System Administrator role instead of Environment Admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "For environments with a Dataverse database, you need to be assigned the System Administrator role instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Dataverse blocked-extension setting is at Manage > Environments > environment > Settings > Product > Privacy + Security > Blocked attachments > Block these file extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-privacy-security",
+      "quote": "select Manage. [...] select Environments. [...] select an environment. [...] select Settings. Expand Product, and then select Privacy + Security. [...] Blocked attachments [...] Block these file extensions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].api; controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /api/data/v9.2/organizations(<organizationid>) can change blockedattachments on the organisation record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization?view=dataverse-latest",
+      "quote": "Entity set path: [organization URI]/api/data/v9.2/organizations [...] Primary key: organizationid [...] Operations supported: GETPATCH [...] blockedattachments | Edm.String | Prevent upload or download of certain attachment types",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].note; Scope: Roles for the related controls",
+      "type": "role",
+      "claim": "Updating Dataverse privacy and security settings requires System Administrator or equivalent permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-privacy-security",
+      "quote": "Make sure you have the System Administrator security role or equivalent permissions to update the settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].governs; controls[3].note; Why it matters; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Dataverse blocked extensions apply to its file columns, attachments and notes, not SharePoint list attachments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/files-images-overview",
+      "quote": "You can specify which types of files can't be saved in file columns, attachments and notes. [...] It's stored in the Organization.BlockedAttachments column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Environment admins cannot edit policies created by the tenant admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Environment admins can't edit policies created by the tenant admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Environment admins cannot delete policies created by the tenant admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Environment admins can't delete policies created by the tenant admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Environment-level data policies cannot override tenant-wide data policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Environment-level data policies can't override tenant-wide data policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The control is an option inside canvas apps covered by the app's existing product licensing, represented as included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation",
+      "quote": "The following table outlines the designations and which license an end user must have to access an app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The designation page defines a Standard app as one using only standard connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation",
+      "quote": "Standard | An app that only uses standard connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The designation page lists Power Apps for Office 365, per app or per user plans for Standard apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation",
+      "quote": "An end user must have a Power Apps for Office 365 plan, per app plan, or a per user plan to access this app.",
+      "severity": "minor",
+      "fix": "Keep the designation table's plan lists, but qualify the general requirement in licensing.notes and the Licence paragraph with: 'These are the designation page's plan-based requirements; Microsoft's pay-as-you-go documentation also allows authenticated users to access canvas apps through the Power Apps per-app meter without a Power Apps licence.' Cite https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters, which explicitly documents that alternative."
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The designation page defines Premium apps by use of a premium connector, custom connector or on-premises gateway.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation",
+      "quote": "Premium | An app that uses at least one premium connector, a custom connector, or an on-premises gateway.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The designation page lists per app or per user plans for Premium apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation",
+      "quote": "An end user must have a per app plan or per user plan to access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: Indirect costs; Governance guidance",
+      "type": "licensing",
+      "claim": "A premium connector in a flow connected to an app is not recognised by the app's licence designation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation",
+      "quote": "The use of a premium connector in a flow connected to an app isn't recognized by the app's license designation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "An app connected to a premium-connector flow can show Standard although its users require Premium use rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation",
+      "quote": "will have the license designation as Standard although it requires the app users to have Premium use rights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate licence, meter or charge specific to the modern Attachments control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"modern Attachments\" licensing price meter Power Apps'; '\"Attachments\" \"modern\" \"license\" control'. Opened Attachments, license-designation and pay-as-you-go meters pages; found app licensing and general meters, not a control-specific charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Files persisted through the control are stored at the data source targeted by the app's save operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+      "quote": "Run the app, select a record, choose a file, and select Save file. Check the record's Document File column to confirm the upload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: Before rollout; Governance controls: maximum upload size",
+      "type": "default",
+      "claim": "Dataverse's default attachment and note upload-size limit is 5 MB, given without an encoding qualification when advising comparison with MaxAttachmentSize.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/attachment-annotation-files",
+      "quote": "The maximum upload file size limit applies to the size of the file in Base64 encoding. A Base64 encoding produces a string that is larger than the original byte[] file data.",
+      "severity": "blocker",
+      "fix": "Append to the Before rollout upload-size bullet: 'For Dataverse attachments and notes, this limit applies to the Base64-encoded file size, which is larger than the original file data.' Add the same qualification after the default 5 MB and maximum 128 MB figures in Governance controls. The figures themselves are supported by https://learn.microsoft.com/power-apps/developer/data-platform/attachment-annotation-files#file-size-limits."
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: maximum upload size",
+      "type": "behaviour",
+      "claim": "The maximum configurable Dataverse attachment and note upload-size value is 128 MB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/attachment-annotation-files",
+      "quote": "The default size is 5 MB (5,242,880 bytes) and the maximum value is 128 MB (131,072,000 bytes).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls: maximum upload size",
+      "type": "admin-path",
+      "claim": "Organization.MaxUploadFileSize is configured in the environment's email settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/attachment-annotation-files",
+      "quote": "The Organization.MaxUploadFileSize column specifies the maximum allowed size [...] You can set this value in the email settings for the environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Uploading a Dataverse-blocked file type can produce 'The attachment is either not a valid type or is too large'.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/files-images-overview",
+      "quote": "When anyone tries to upload a file using one of the blocked types, the following error occurs: [...] The attachment is either not a valid type or is too large. It cannot be uploaded or downloaded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "That same error is documented as pointing to the Dataverse upload-size setting as well as blocked extensions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"The attachment is either not a valid type or is too large\" \"size\"'. Opened Files and images overview and Attachment and Note file-size limits; the former documents blocked types, while the latter gives 'Attachment file size is too big.' for oversize uploads.",
+      "severity": "major",
+      "fix": "Replace the After rollout bullet with: 'Watch support requests for the Dataverse error \"The attachment is either not a valid type or is too large\", which Microsoft documents for blocked file types.' Keep the citation to https://learn.microsoft.com/power-apps/developer/data-platform/files-images-overview; do not infer an upload-size cause from this error's wording."
+    },
+    {
+      "n": 73,
+      "where": "Governance guidance: Before rollout, data-policy path",
+      "type": "admin-path",
+      "claim": "Power Platform admin center > Security > Data and privacy > Data policy reaches the policy list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "In the Security pane, under Settings, select Data and privacy. In the Data protection and privacy screen, select the Data policy section.",
+      "severity": "minor",
+      "fix": "Use 'Power Platform admin center > Security > Settings > Data and privacy > Data policy' in the Before rollout bullet, restoring the Settings heading already present in controls[2].ui."
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist asks the administrator to check maximum upload file size, but that control has no controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm the Dataverse maximum upload file size suits the MaxAttachmentSize values makers plan to set; the default is 5 MB. [...] Controls rows cover modern controls, an availability-switch gap, data policies and blocked extensions.",
+      "severity": "minor",
+      "fix": "Remove the 'Confirm the Dataverse maximum upload file size' bullet from Before rollout: that checklist control has no controls-table row. Retain the independently documented size information in the prose, with its encoding qualification; do not add a row as part of this correction."
+    },
+    {
+      "n": 75,
+      "where": "Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "The sources do not state that this release automatically changes existing apps or replaces their classic Attachments controls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Apps modern Attachments control version existing apps automatic update 1.5.0'. Read the roadmap, Attachments page, modern-controls overview and modern-control-updates search excerpt; found maker insertion/update steps, not an automatic classic-control replacement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Open questions: rejected files",
+      "type": "applicability",
+      "claim": "Dataverse also supports blocking or allowing uploaded files by MIME type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/files-images-overview",
+      "quote": "You can block or allow upload of files based on MIME types. [...] It's stored in the Organization.BlockedMimeTypes and Organization.AllowedMimeTypes columns.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-15T04:05:07.466Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580453",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-attachments",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/maker/canvas-apps/license-designation",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/settings-privacy-security",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/files-images-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/attachment-annotation-files",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/settings-features",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization?view=dataverse-latest",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether modern controls and themes, including the modern Attachments control, are turned on in an app",
+        "docs": "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Updates",
+          "New",
+          "Modern controls and themes"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which connectors apps in an environment may use or combine (data policies)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "reachable": true,
+        "segments": [
+          "Security",
+          "Settings",
+          "Data and privacy",
+          "Data policy",
+          "+ New Policy",
+          "Pre-built connectors"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which connectors apps in an environment may use or combine (data policies)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
+        "reachable": true,
+        "token": "Add-ConnectorsToPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which file extensions Dataverse blocks in file columns, attachments and notes",
+        "docs": "https://learn.microsoft.com/power-platform/admin/settings-privacy-security",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Product",
+          "Privacy + Security",
+          "Blocked attachments",
+          "Block these file extensions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which file extensions Dataverse blocks in file columns, attachments and notes",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization?view=dataverse-latest",
+        "reachable": true,
+        "token": "PATCH /api/data/v9.2/organizations(<organizationid>)",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

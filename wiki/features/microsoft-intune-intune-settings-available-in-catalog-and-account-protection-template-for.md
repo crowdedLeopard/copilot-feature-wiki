@@ -87,15 +87,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 86
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -207,10 +209,8 @@ cost: Low. An Intune licence is required for devices that use Intune; the Learn 
 impact: Medium. People on devices that receive the policy approve every admin action interactively, and a reboot is required, so affected user groups notice; devices without the policy are not changed by the Intune settings.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Why it matters; Risk assessment: Security & identity; Scope; rationale: risk / default: Learn says Windows security baseline users get Administrator protection enabled by default with the October 2026 Windows security update, even without this Intune policy. | Found: If your organization uses Windows security baselines, Administrator protection becomes enabled by default with the October 2026 Windows security update. | Fix: Retain the attributed Windows-update statement, but add: 'Existing Intune security baseline profiles do not automatically update to the new version; Intune admins can create a new baseline profile or update an existing profile.' Cite https://learn.microsoft.com/intune/whats-new/#week-of-october-5,-2026. In the final open question, replace the Intune-versus-Windows question with: 'Microsoft says to use Microsoft Intune or Group Policy to manage Administrator protection enablement as part of the security baseline. Existing Intune security baseline profiles do not automatically update to the new version.' Also cite https://learn.microsoft.com/windows/release-health/windows-message-center#recent-announcements. | Source: https://learn.microsoft.com/windows/security/application-security/application-control/administrator-protection/
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Intune admin center path reaches User Account Control Type Of Admin Approval Mode through the settings catalog. | Found: create a Settings catalog policy, and use the settings listed under the category Local Policies Security Options: ... User Account Control Type Of Admin Approval Mode (enables the feature) | Fix: Set controls[0].ui.path and the rendered path to 'Devices > Manage devices > Configuration > Create > New policy > Windows 10 and later > Settings catalog > Create > Basics > Configuration settings > Add settings > Local Policies Security Options > User Account Control Type Of Admin Approval Mode'. The already-cited https://learn.microsoft.com/intune/device-configuration/settings-catalog/ documents the opening steps and wizard progression; the linked Administrator protection page documents the final category and setting. The pre-check's missing words are present on the catalog page. | Source: https://learn.microsoft.com/windows/security/application-security/application-control/administrator-protection/#configuration
-- [contradicted, minor] Governance guidance; Risk assessment: Security & identity; Governance controls: acknowledged table gap / consistency: Checklist instructions to review LAPS targeting and baselines, capture elevation events and review Intune policy status lack corresponding controls-table rows. | Found: The checklist's Intune LAPS targeting review, Windows security baseline check, elevation-event capture and Intune policy-status review have no corresponding row in the controls table. | Fix: Remove 'Check whether any Intune LAPS policy targets the same devices before assigning.' Remove the Before rollout bullet beginning 'Check whether your Windows security baselines already set', and the After rollout bullets beginning 'Capture elevation events 15031 and 15032' and 'Review Intune policy status'. Remove the paragraph acknowledging these missing rows. Retain the supported LAPS, baseline and elevation-event facts elsewhere; do not add controls-table rows.
+- [contradicted, minor] Governance guidance; Governance controls / consistency: The checklist tells administrators to review or monitor four controls that have no corresponding controls-table rows. | Found: The checklist's Intune LAPS targeting review, Windows security baseline check, elevation-event capture and Intune policy-status review have no corresponding row in the controls table. | Fix: The before-rollout Intune LAPS targeting review and Windows security baseline check, and the after-rollout elevation-event capture and Intune policy-status review, have no corresponding controls-table rows. The page already acknowledges this gap; do not add unverified rows as part of this correction.
 -->

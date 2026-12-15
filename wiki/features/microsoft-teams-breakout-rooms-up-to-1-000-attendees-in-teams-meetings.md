@@ -5,7 +5,7 @@ roadmapId: 560320
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Organisers can use breakout rooms in Teams meetings of up to 1,000 attendees, up from 300, with up to 100 rooms. It is on by default under existing meeting policies; no admin action is required beyond updating guidance."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Desktop","Mac"]
@@ -49,6 +49,9 @@ sources:
   - title: "Get-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmeetingpolicy"
     kind: "learn"
+  - title: "Supported Microsoft Teams resources for Tenant Configuration Management"
+    url: "https://learn.microsoft.com/graph/utcm-teams-resources#meetingpolicy-resource-type"
+    kind: "learn"
   - title: "Whether users with the meeting policy can use breakout rooms (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     kind: "learn"
@@ -70,8 +73,8 @@ controls:
     note: "Only the on/off AllowBreakoutRooms parameter is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
-roadmapModified: "2026-07-17T22:12:56"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-12-06"
     note: "New briefing: breakout rooms in Teams meetings rise from 300 to 1,000 attendees, on by default under the PowerShell-only AllowBreakoutRooms policy."
@@ -83,19 +86,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
-version: 2
+  - date: "2026-12-15"
+    note: "Corrected: replaced the open question on how AllowBreakoutRooms applies with the Teams resource reference wording (meetings created by users with the policy); status now reads Launched, matching the roadmap record."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-09"
-  version: 2
+  status: "verified"
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "b1dd49cc5ebfd8c3ceebeeadcddc82bf"
+  hash: "a7911212a8af4c1386580af876c94363"
 ---
 
 ## What's changing
@@ -104,7 +111,7 @@ Breakout rooms in Microsoft Teams meetings now work in meetings with up to 1,000
 
 The notice says the feature is enabled by default and respects existing Teams meeting policies, and that there is no change to the breakout room experience for meetings under the previous 300-attendee limit. Microsoft's [Meetings and events feature and capacity comparison](https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison) page now reads: "Users can use breakout rooms in meetings and events with up to 1,000 attendees. If the number of attendees increases to above 1,000, breakout rooms aren't supported." The [Limits and specifications for Microsoft Teams](https://learn.microsoft.com/microsoftteams/limits-specifications-teams) page additionally says that creating breakout rooms automatically limits meeting or event attendance to 1,000; Microsoft describes the threshold differently on these two pages.
 
-The roadmap item is **Rolling out** with a target of July CY2026, for General Availability and Targeted Release, on Desktop and Mac, in Worldwide, GCC, GCC High and DoD. MC1330891 (updated 3 November 2026) gives a later window: Targeted Release from early July 2026 to late July 2026, and General Availability (Worldwide, GCC, GCCH and DoD) from mid-August 2026 (previously July), expected to complete by end of November 2026 (previously end of October). The notice sets no act-by date.
+The roadmap item is **Launched** with a target of July CY2026, for General Availability and Targeted Release, on Desktop and Mac, in Worldwide, GCC, GCC High and DoD. MC1330891 (updated 3 November 2026) gives a later window: Targeted Release from early July 2026 to late July 2026, and General Availability (Worldwide, GCC, GCCH and DoD) from mid-August 2026 (previously July), expected to complete by end of November 2026 (previously end of October). The notice sets no act-by date.
 
 ## Why it matters
 
@@ -167,12 +174,11 @@ The support load is in the edge cases. Breakout rooms stop being supported once 
 </tbody>
 </table>
 
-The [Teams settings and policies reference](https://learn.microsoft.com/microsoftteams/settings-policies-reference) lists `AllowBreakoutRooms` (default True) under "PowerShell-only audio & video meeting policies", so it has no Teams admin center toggle. Microsoft's [Plan for Teams meetings](https://learn.microsoft.com/microsoftteams/plan-meetings) page, by contrast, describes breakout rooms as "No control" for admins; the two pages disagree, and the cmdlet reference documents the parameter. `AllowBreakoutRooms` turns breakout rooms on or off as a whole; Microsoft Learn documents no setting that limits breakout rooms by meeting size at the time of writing (December 2026). The parameter is set through the MicrosoftTeams PowerShell module.
+The [Teams settings and policies reference](https://learn.microsoft.com/microsoftteams/settings-policies-reference) lists `AllowBreakoutRooms` (default True) under "PowerShell-only audio & video meeting policies", so it has no Teams admin center toggle. Microsoft's [Plan for Teams meetings](https://learn.microsoft.com/microsoftteams/plan-meetings) page, by contrast, describes breakout rooms as "No control" for admins; the two pages disagree, and the cmdlet reference documents the parameter. `AllowBreakoutRooms` turns breakout rooms on or off as a whole; Microsoft Learn documents no setting that limits breakout rooms by meeting size at the time of writing (December 2026). The parameter is set through the MicrosoftTeams PowerShell module. Microsoft's [Teams resource reference](https://learn.microsoft.com/graph/utcm-teams-resources#meetingpolicy-resource-type) says `AllowBreakoutRooms` determines whether meetings created by users with this policy can use breakout rooms.
 
 ## Open questions
 
 - Does the 1,000-attendee breakout room limit apply to organisers on Business plans, whose interactive meeting capacity the comparison page gives as 300? Watch the comparison page.
-- Is `AllowBreakoutRooms` applied per organiser or per participant? The cmdlet reference does not say.
 - Will Microsoft add a setting to keep breakout rooms to smaller meetings, separate from switching them off? Watch Message center.
 - Will web and mobile clients get the larger capacity? The roadmap lists only Desktop and Mac.
 
@@ -180,10 +186,4 @@ The [Teams settings and policies reference](https://learn.microsoft.com/microsof
 risk: Low. The change raises a capacity limit on an existing feature, and Microsoft's notice MC1330891 says it respects existing Teams meeting policies, including the AllowBreakoutRooms setting that switches breakout rooms off.
 cost: Low. Breakout rooms are part of Teams meetings, which the Teams service description lists for Business and Enterprise plans; the cost the sources show is time to update training material and organiser guidance.
 impact: Medium. Organisers and trainers who run meetings of more than 300 people notice; meetings under the previous 300-attendee limit see no change to the breakout room experience.
--->
-
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: AllowBreakoutRooms policy implementation / absence: The cmdlet reference does not say whether AllowBreakoutRooms applies per organiser or per participant. | Found: Searched: AllowBreakoutRooms meetings created by users policy organizer participant utcm. Read Set-CsTeamsMeetingPolicy: no distinction. Read utcm-teams-resources: it explicitly governs meetings created by users with this policy. | Fix: Replace this open-question bullet with: 'Microsoft's Teams resource reference says AllowBreakoutRooms determines whether meetings created by users with this policy can use breakout rooms.' Cite https://learn.microsoft.com/graph/utcm-teams-resources#meetingpolicy-resource-type, which states: 'Determines whether or not meetings created by users with this policy are able to utilize the Breakout Rooms feature.'
 -->

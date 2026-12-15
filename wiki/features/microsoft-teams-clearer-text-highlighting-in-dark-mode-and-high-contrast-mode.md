@@ -4,8 +4,8 @@ slug: "microsoft-teams-clearer-text-highlighting-in-dark-mode-and-high-contrast-
 roadmapId: 566858
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams changes how highlighted text looks in the message compose box for users in dark mode or high contrast mode. Microsoft calls it a visual change only and says no admin action is required."
-status: "rolling-out"
+summary: "Teams has changed how highlighted text looks in the message compose box for users in dark mode or high contrast mode. Microsoft calls it a visual change only and says no admin action is required."
+status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Desktop","Mac","Teams and Surface Devices","Web"]
@@ -41,17 +41,17 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-add-alternate-text-to-images-shared-from-onedrive-and-sharepoint"]
+related: ["microsoft-teams-add-alternate-text-to-images-shared-from-onedrive-and-sharepoint","microsoft-teams-powerpoint-live-light-theme-support"]
 controls:
   - governs: "Whether the new highlighted-text rendering in dark and high contrast modes is applied"
     scope: "tenant"
     ui: null
     api: null
-    note: "MC1462470 states no action is required; Microsoft Learn documents no admin setting or cmdlet parameter for this change at the time of writing (November 2026)."
+    note: "MC1462470 states no action is required; Microsoft Learn documents no admin setting or cmdlet parameter for this change at the time of writing (December 2026)."
 confidence: "low"
 created: "2026-11-29"
-updated: "2026-11-29"
-roadmapModified: "2026-09-10T23:01:27"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-29"
     note: "New briefing: visual change to highlighted text in the Teams compose box in dark and high contrast modes, rolling out per MC1462470."
@@ -61,32 +61,36 @@ changes:
     note: "Corrected the Teams licence sentence to Microsoft's wording, including the anonymous meeting-join exception, and reworded the service desk step to describe MC1462470's scheduled rollout."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
-version: 2
+  - date: "2026-12-15"
+    note: "Status moved from Rolling out to Launched; rollout dates now given in the past tense and the documentation checks re-run for December 2026."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
+version: 3
 verification:
   status: "verified"
-  date: "2026-11-29"
-  version: 2
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 37
+  claims: 38
+  confirmed: 38
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "90dc7c7545d69222cdc7602695cec26f"
+  hash: "9fe73ec9fbce5739e0def41160858ffd"
 ---
 
 ## What's changing
 
-Microsoft Teams is changing how highlighted text appears while a user composes a message in dark mode or high contrast mode. The roadmap item says the aim is "a more consistent editing experience". Microsoft Learn does not describe this change at the time of writing (November 2026), so what follows about its behaviour comes from the roadmap item and Microsoft's notice to administrators.
+Microsoft Teams has changed how highlighted text appears while a user composes a message in dark mode or high contrast mode. The roadmap item says the aim is "a more consistent editing experience". Microsoft Learn does not describe this change at the time of writing (December 2026), so what follows about its behaviour comes from the roadmap item and Microsoft's notice to administrators.
 
 Microsoft's notice MC1462470 says highlighted text will display more consistently in dark mode and high contrast mode, and that users may notice improved readability. It calls this "a visual enhancement only" that "does not change existing text-highlighting functionality or user workflows". It names the affected users as those who compose messages using dark mode or high contrast mode. Microsoft's developer guidance states that Teams web and desktop support default (light), dark and high-contrast themes.
 
-The roadmap item's status is Rolling out, with a target of September CY2026, for Desktop, Mac, Teams and Surface Devices, and Web. MC1462470 gives the rollout window: Targeted Release (Worldwide) from mid-September 2026 to late September 2026, and General Availability (Worldwide, GCC, GCC High, DoD) from late September 2026, expected to be complete by early October 2026. The post sets no act-by date and states that no action is required.
+The roadmap item's status is Launched, with a target of September CY2026, for Desktop, Mac, Teams and Surface Devices, and Web. MC1462470 gave the rollout window: Targeted Release (Worldwide) from mid-September 2026, expected to be complete by late September 2026, and General Availability (Worldwide, GCC, GCC High, DoD) from late September 2026, expected to be complete by early October 2026. The post set no act-by date and states that no action is required.
 
 ## Why it matters
 
-For most tenants this is a change users will see rather than one administrators manage. It arrives with the normal Teams rollout and needs no configuration, according to MC1462470. Its value is to users who rely on high contrast mode or work in dark mode, for whom highlighted text in the compose box is meant to become easier to read.
+For most tenants this is a change users see rather than one administrators manage. It arrived with the normal Teams rollout and needs no configuration, according to MC1462470. Its value is to users who rely on high contrast mode or work in dark mode, for whom highlighted text in the compose box is meant to become easier to read.
 
 The practical effect for a service owner is on support: a user who notices highlighted text looking different in the compose box may report it as a fault. A short note to the service desk is enough. Organisations that track accessibility of their collaboration tools may want their accessibility lead to check the new rendering with the high contrast themes their users actually use.
 
@@ -103,7 +107,7 @@ The practical effect for a service owner is on support: a user who notices highl
 
 **Change & support**
 - Highlighted text in the compose box looks different for users in dark mode or high contrast mode. Expect occasional questions to the service desk; MC1462470 says existing highlighting functionality and workflows do not change.
-- Microsoft Learn documents no admin setting that turns this change on or off at the time of writing (November 2026), and MC1462470 asks administrators for no action.
+- Microsoft Learn documents no admin setting that turns this change on or off at the time of writing (December 2026), and MC1462470 asks administrators for no action.
 
 ## Cost and licensing
 
@@ -123,11 +127,10 @@ The indirect cost the notice points to is communication: MC1462470 suggests info
 ## Governance guidance
 
 ### Before rollout
-- Decide whether to include the change in your end-user update communications; MC1462470 says no action is required and suggests telling users only if your organisation communicates Microsoft 365 experience updates.
+- Decide whether to mention the change in your end-user update communications; MC1462470 says no action is required and suggests telling users only if your organisation communicates Microsoft 365 experience updates.
 
 ### At rollout
-- Tell service desk staff that MC1462470 scheduled the visual change to highlighted text in dark mode and high contrast mode from late September 2026; the notice says existing text-highlighting functionality and user workflows do not change.
-- Check MC1462470 in Message center for any update to the rollout window, which Microsoft expected to complete by early October 2026.
+- Tell service desk staff that MC1462470 scheduled the visual change to highlighted text in dark mode and high contrast mode from late September 2026, and that the roadmap item now shows it as Launched; the notice says existing text-highlighting functionality and user workflows do not change.
 
 ### After rollout
 - Ask your accessibility lead, or users who rely on high contrast mode, to check that highlighted text in the compose box is legible in the themes they use.
@@ -140,11 +143,11 @@ The indirect cost the notice points to is communication: MC1462470 suggests info
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the new highlighted-text rendering in dark and high contrast modes is applied</strong><br><small>Tenant</small><br><small class="controls__note">MC1462470 states no action is required; Microsoft Learn documents no admin setting or cmdlet parameter for this change at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether the new highlighted-text rendering in dark and high contrast modes is applied</strong><br><small>Tenant</small><br><small class="controls__note">MC1462470 states no action is required; Microsoft Learn documents no admin setting or cmdlet parameter for this change at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no tenant, policy or PowerShell setting for this change at the time of writing (November 2026). The Teams messaging policy reference (Set-CsTeamsMessagingPolicy) and the Accessibility guide for Microsoft Teams Admins list no option for highlighting or theme rendering.
+Microsoft Learn documents no tenant, policy or PowerShell setting for this change at the time of writing (December 2026). The Teams messaging policy reference (Set-CsTeamsMessagingPolicy) and the Accessibility guide for Microsoft Teams Admins list no option for highlighting or theme rendering.
 
 ## Open questions
 

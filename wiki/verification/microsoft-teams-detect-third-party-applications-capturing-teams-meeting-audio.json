@@ -1,0 +1,521 @@
+{
+  "slug": "microsoft-teams-detect-third-party-applications-capturing-teams-meeting-audio",
+  "roadmapId": 582982,
+  "title": "Microsoft Teams: detect third-party apps capturing meeting audio on participants' devices",
+  "status": "held",
+  "date": "2026-12-15",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-15",
+    "reasons": [
+      "5 blocking findings (claims 16, 18, 19, 20, 39)"
+    ]
+  },
+  "counts": {
+    "claims": 40,
+    "confirmed": 35,
+    "unconfirmed": 0,
+    "contradicted": 5,
+    "blocker": 5,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the cited PowerShell reference now explicitly describes external recording detection, including its switch, default and participant notifications. The briefing incorrectly says Microsoft has not documented that behaviour or identified the switch, and it overlooks published examples of applications that detection covers.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; changes",
+      "type": "record",
+      "claim": "Microsoft plans detection of third-party applications capturing Teams meeting audio on participants' devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams admins can enable detection of third-party applications capturing Teams meeting audio on participants' devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Scope: Who configures it",
+      "type": "record",
+      "claim": "Teams admins can enable this capability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams admins can enable detection of third-party applications capturing Teams meeting audio on participants' devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope: Who sees it; rationale: impact",
+      "type": "record",
+      "claim": "The capability helps meeting participants identify potential unauthorised audio capture.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This capability helps meeting participants identify potential unauthorized audio capture, improving awareness of meeting privacy risks and helping organizations protect sensitive meeting conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope: Release",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; summary; What's changing; Scope: Release; changes",
+      "type": "record",
+      "claim": "The roadmap target is March CY2027, not a committed release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2027\", \"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope: Release",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; summary; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-12-15T00:07:57.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-15T00:07:57\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Detection is admin-opt-in and does not run until enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "**$false**: External recording detection does not run. This is the default value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -EnableExternalRecordingDetection $true enables the policy's external recording detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "**$true**: The user's client runs external recording detection and participants are notified when a third-party application is detected capturing audio.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].scope; Governance guidance; Cost and licensing",
+      "type": "applicability",
+      "claim": "The setting belongs to a meeting policy that can be assigned to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies that can be assigned to particular users to control Teams features related to meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "command",
+      "claim": "EnableExternalRecordingDetection is a Boolean parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -EnableExternalRecordingDetection\nControls whether Teams detects third-party applications, such as screen recorders, audio recorders, and AI note-takers, capturing audio on the user's device during a meeting.\n| Type: | Boolean |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "default",
+      "claim": "EnableExternalRecordingDetection has a default value of False.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "**$false**: External recording detection does not run. This is the default value.\n| Default value: | False |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The Set-CsTeamsMeetingPolicy reference gives no description of EnableExternalRecordingDetection.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Controls whether Teams detects third-party applications, such as screen recorders, audio recorders, and AI note-takers, capturing audio on the user's device during a meeting.",
+      "severity": "blocker",
+      "fix": "Replace the no-description assertion wherever it appears with: 'The Set-CsTeamsMeetingPolicy reference describes EnableExternalRecordingDetection as controlling detection of third-party applications capturing audio on the user's device during a meeting.' Retain the existing reference citation."
+    },
+    {
+      "n": 17,
+      "where": "controls[0].governs; controls[0].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The row correctly exposes the meeting-policy control but labels its applicability to this detection unconfirmed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Controls whether Teams detects third-party applications, such as screen recorders, audio recorders, and AI note-takers, capturing audio on the user's device during a meeting.",
+      "severity": "minor",
+      "fix": "Set governs to 'Whether third-party applications capturing audio on the user's device during a meeting are detected'. Replace the note with 'Boolean, default False. When True, the user's client runs external recording detection and participants are notified when a third-party application is detected capturing audio.' Keep the existing API call and reference."
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance guidance: Before rollout; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not identified EnableExternalRecordingDetection as the switch for this capability, so it is only a name-based lead.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "**$true**: The user's client runs external recording detection and participants are notified when a third-party application is detected capturing audio.",
+      "severity": "blocker",
+      "fix": "Replace the prose saying the switch is unconfirmed or merely a name-based lead with: 'EnableExternalRecordingDetection controls external recording detection in a meeting policy; setting it to True runs detection on the user's client and notifies participants when an application is detected capturing audio.' Remove the instruction to wait for a parameter description. Narrow the first open question to 'Which Teams admin center setting, if any, exposes this control?'"
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this feature yet, so all its behaviour is known only from the roadmap.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Controls whether Teams detects third-party applications, such as screen recorders, audio recorders, and AI note-takers, capturing audio on the user's device during a meeting.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of the second paragraph with: 'The roadmap describes the planned capability; Microsoft Learn also documents its meeting-policy parameter, EnableExternalRecordingDetection, its False default, and participant notification when detection is enabled.' Keep the March CY2027 roadmap target and In development status."
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not said which applications count as third-party.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "third-party applications, such as screen recorders, audio recorders, and AI note-takers",
+      "severity": "blocker",
+      "fix": "Replace this clause with: 'The reference gives screen recorders, audio recorders and AI note-takers as examples of third-party applications.' Do not present these examples as an exhaustive list."
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not published the technical mechanism used to detect capture on the device.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams third-party audio capture detection'; 'EnableExternalRecordingDetection notifications remove device'. Opened Set-CsTeamsMeetingPolicy, meeting-recording and synthetic audio/video detection documentation; no device-detection algorithm is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "The notification's exact appearance and whether it names the application are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'EnableExternalRecordingDetection notifications remove device'; 'Teams external recording detection admin center'. Opened Set-CsTeamsMeetingPolicy and meeting-recording; the reference says participants are notified, without specifying the message or whether it names the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Who sees it; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not distinguish whether organisers, all participants or only the capturing user receive the notification.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'EnableExternalRecordingDetection notifications remove device'. Opened Set-CsTeamsMeetingPolicy and meeting-recording; 'participants are notified' does not specify those recipient distinctions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft does not document further automatic actions beyond notification for this detection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'EnableExternalRecordingDetection notifications remove device'; 'Teams external recording detection licensing pricing audit notifications'. Opened Set-CsTeamsMeetingPolicy, meeting-recording and the separate synthetic detection page; no further capture-detection action is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes awareness and identification of capture rather than promising to block it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This capability helps meeting participants identify potential unauthorized audio capture, improving awareness of meeting privacy risks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Applications on a participant's own device can capture meeting audio separately from Teams' own recording.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Controls whether Teams detects third-party applications, such as screen recorders, audio recorders, and AI note-takers, capturing audio on the user's device during a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes detection and awareness without specifying new data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams admins can enable detection of third-party applications capturing Teams meeting audio on participants' devices. This capability helps meeting participants identify potential unauthorized audio capture",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft does not specify the device data read by this detection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams third-party audio capture detection'; 'EnableExternalRecordingDetection notifications remove device'. Opened Set-CsTeamsMeetingPolicy and meeting-recording; client-side detection is stated but the device data it reads is not specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented where capture-detection events are recorded or reported.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams external recording detection licensing pricing audit notifications'. Opened Set-CsTeamsMeetingPolicy and Audit log activities; searched the audit reference for EnableExternalRecordingDetection, external recording detection and third-party audio capture; no matching event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Detection runs in the user's Teams client on their device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "**$true**: The user's client runs external recording detection and participants are notified when a third-party application is detected capturing audio.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "Other platforms are outside the roadmap's listed platforms, without an assertion that Microsoft excludes them.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft does not document organiser actions associated with an external recording detection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'EnableExternalRecordingDetection notifications remove device'. Opened Set-CsTeamsMeetingPolicy, meeting-recording and synthetic audio/video detection documentation; removal actions described for compliance recording and synthetic media do not establish actions for local capture detection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing is marked unknown because no feature-specific entitlement has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams external recording detection prerequisites license meter'. Opened Set-CsTeamsMeetingPolicy, Teams Premium licensing and Manage Teams licenses; no feature-specific entitlement found, but the last page states the general Teams licence requirement.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included' under the standard's product-level licence rule. Replace the licensing notes and opening licensing sentence with: 'Except for joining Teams meetings anonymously, each user in the organisation needs a Teams licence to use Teams. Microsoft has not published a licence requirement specific to external recording detection.' Cite and add https://learn.microsoft.com/microsoftteams/user-access. Keep the low cost rating and the caveat that feature-specific licensing is unpublished."
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams Premium advanced meeting protection comparison does not list detection of applications capturing meeting audio.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams external recording detection prerequisites license meter'. Opened and read Microsoft Teams Premium licensing, including the Advanced protection for meetings table; it lists screen capture prevention and sensitive content detection, not local audio capture detection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Prevent screen capture in meetings is listed as a Teams Premium feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "| Feature | Teams | Teams Premium |\n| Prevent screen capture in meetings |  | ![](/en-us/office/media/icons/success-teams.png) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented for external recording detection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams external recording detection licensing pricing audit notifications'; 'Teams external recording detection prerequisites license meter'. Opened Teams Premium licensing, Manage Teams licenses and Set-CsTeamsMeetingPolicy; none states a meter for this detection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Prerequisites and licence",
+      "type": "absence",
+      "claim": "Feature-specific prerequisites have not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams external recording detection prerequisites license meter'. Opened Set-CsTeamsMeetingPolicy, Teams settings and policies reference and Teams Premium licensing; no feature-specific prerequisite list found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].ui; Scope: Who configures it; Governance controls",
+      "type": "absence",
+      "claim": "No Teams admin center setting for external recording detection is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams external recording detection admin center'. Opened meeting-recording and Teams settings and policies reference; searched the latter for EnableExternalRecordingDetection, external recording detection and capturing audio. No setting or UI path found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Meeting recording setting in meeting policies controls whether users can record Teams meetings and events.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "Meetings and events each have their own recording policies that you can manage.\nIn the left navigation of the Teams admin center, go to **Meetings** &gt; **Events policies**.",
+      "severity": "blocker",
+      "fix": "Replace the sentence with: 'The Meeting recording setting in meeting policies controls whether users can record Teams meetings.' Keep the next sentence distinguishing other software on participants' devices. The cited meeting-recording page documents separate events policies for event recording."
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not describe the Meeting recording setting as controlling other recording software on the participant's device.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams external recording detection admin center'; 'Teams third-party audio capture detection'. Opened meeting-recording and Set-CsTeamsMeetingPolicy; AllowCloudRecording governs Teams recording, while a separate EnableExternalRecordingDetection parameter describes local capture detection.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-15T04:05:13.824Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582982",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether EnableExternalRecordingDetection is on in a meeting policy (link to this feature unconfirmed)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

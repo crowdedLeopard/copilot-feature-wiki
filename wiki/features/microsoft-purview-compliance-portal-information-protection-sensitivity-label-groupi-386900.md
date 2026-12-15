@@ -92,7 +92,7 @@ controls:
     note: "Use an Information Protection role group, or a custom group with Sensitivity Label Administrator. The portal steps need the Role management role."
 confidence: "high"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-15"
 roadmapModified: "2026-06-04T23:15:54"
 changes:
   - date: "2026-11-27"
@@ -101,19 +101,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-15"
+    note: "Corrected the status of the GCC, GCC High and DoD item 386901 to Launched, and removed three checklist steps that had no matching control row."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-15"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 70
+  claims: 78
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "835299fdfbe5a7b8f96e07927e75b201"
+  contradicted: 1
+  attempts: 0
+  hash: "621152f2daf450690220d06f4dab8e1a"
 ---
 
 ## What's changing
@@ -124,7 +128,7 @@ Microsoft Learn says label groups are now replacing parent labels. They look and
 
 Existing parent labels are converted by a migration. Learn says migration is automatic for a new tenant beginning October 1, 2025, and where migration of parent labels won't create a new sublabel with the same name. Otherwise an admin starts it from a **Migrate to the modern label scheme** banner on the **Sensitivity labels** page; Learn says migration is gradually rolling out, so the banner might not yet be available for a tenant. Learn describes the migration as irreversible.
 
-This item covers Worldwide (Standard Multi-Tenant) on the web. Its roadmap status is Launched, with a preview date of July CY2025 and a target of December CY2025, and its release phases are Preview and General Availability. Microsoft lists the same feature for GCC, GCC High and DoD under roadmap item 386901, with status In development and a target of November CY2026.
+This item covers Worldwide (Standard Multi-Tenant) on the web. Its roadmap status is Launched, with a preview date of July CY2025 and a target of December CY2025, and its release phases are Preview and General Availability. Microsoft lists the same feature for GCC, GCC High and DoD under roadmap item 386901, with status Launched and a target of November CY2026.
 
 ## Why it matters
 
@@ -166,8 +170,6 @@ Microsoft publishes no separate licence, meter or price for label groups or for 
 
 ### Before rollout
 - Open the **Migrate to the modern label scheme** banner, select **Review new scheme** and download the **New label scheme** CSV to list which parent labels will create same-name sublabels.
-- Remove label actions such as encryption or content marking from parent labels never used on their own, then restart the migration review to confirm fewer same-name sublabels.
-- Rename any sublabel that shares its parent label's name, as the **New label scheme** page requires.
 - Run the migration first in a test tenant with the same label configuration, as Learn recommends.
 - Run Script One from the migration page in Security & Compliance PowerShell if you plan to unpublish same-name sublabels automatically, and keep the session open.
 
@@ -177,7 +179,6 @@ Microsoft publishes no separate licence, meter or price for label groups or for 
 
 ### After rollout
 - Run Script Two, or edit each publishing policy, to unpublish the same-name sublabels you decided to withdraw.
-- Check advanced settings and integrations that referenced parent labels by GUID, since the sublabel kept the parent's GUID and the group has a new one.
 - Tell label admins to create groups with **+ Create** > **Label group** and to use **Move into group** rather than sublabels.
 
 ## Governance controls
@@ -209,10 +210,8 @@ cost: Low. Sensitivity labels already need per-user licences; Microsoft publishe
 impact: Low. Learn says label groups look and behave the same to users; the people who notice are the admins who configure labels and label policies.
 -->
 
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / record: Roadmap item 386901 has status In development. | Found: "id": 386901; "status": "Launched"; "statusKey": "launched"; "modified": "2026-12-15T00:07:57" | Fix: In the last sentence of What's changing, replace 'with status In development and a target of November CY2026' with 'with status Launched and a target of November CY2026'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist directs admins to edit label actions, rename sublabels and check advanced settings, but these controls have no matching table row. | Found: Remove label actions such as encryption or content marking ... Rename any sublabel ... Check advanced settings ... The table covers migration, group creation, publishing policies and role-group membership. | Fix: Remove the Before rollout bullets beginning 'Remove label actions' and 'Rename any sublabel', and the After rollout bullet beginning 'Check advanced settings': these checklist controls have no matching controls-table row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist's instruction to use Move into group has a matching control row. | Found: After rollout: "use Move into group rather than sublabels." The table covers migration, creating a label group, publishing labels and role-group membership, but not moving labels into groups. | Fix: Remove 'and to use **Move into group** rather than sublabels' from the last After rollout bullet. Retain the instruction to create groups with **+ Create** > **Label group**; do not add a control row.
 -->

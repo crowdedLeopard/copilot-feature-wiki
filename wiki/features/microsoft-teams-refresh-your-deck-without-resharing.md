@@ -4,11 +4,11 @@ slug: "microsoft-teams-refresh-your-deck-without-resharing"
 roadmapId: 582951
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Presenters using PowerPoint Live in Teams meetings get a Refresh option that pulls in edits made to the deck while presenting. Targeted for January CY2027 on desktop and Mac; no admin action is announced."
+summary: "Presenters using PowerPoint Live in Teams meetings get a Refresh option that pulls in edits made to the deck while presenting. Targeted for January CY2027 on desktop, Mac and web; no admin action is announced."
 status: "in-development"
 releasePhase: ["General Availability"]
-clouds: ["Worldwide (Standard Multi-Tenant)"]
-platforms: ["Desktop","Mac"]
+clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
+platforms: ["Desktop","Mac","Web"]
 targetDate: "January CY2027"
 previewDate: null
 risk: "low"
@@ -20,7 +20,7 @@ licensing:
   model: "included"
   notes: "The Microsoft Teams service description lists \"Screen sharing PowerPoint Audio/Video Desktop\" as available in Teams Business and Enterprise plans. Nothing specific to the Refresh option is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
-tags: ["teams","powerpoint","meeting-policy","screen-sharing","user-experience"]
+tags: ["teams","powerpoint","meeting-policy","screen-sharing","user-experience","gcc","gcc-high","dod"]
 sources:
   - title: "Microsoft 365 Roadmap 582951"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=582951"
@@ -55,26 +55,30 @@ controls:
     note: "Microsoft Learn documents no setting specific to Refresh at the time of writing (December 2026)."
 confidence: "low"
 created: "2026-12-12"
-updated: "2026-12-12"
-roadmapModified: "2026-12-11T23:02:19"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-12-12"
     note: "New briefing for roadmap item 582951: Refresh option for PowerPoint Live decks in Teams meetings, targeted for January CY2027."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 31 statements not yet confirmed"
-version: 1
+  - date: "2026-12-15"
+    note: "Corrected the Before rollout path to the full PowerPoint Live route and reworded the impact rationale; platforms and clouds now match the roadmap record (Desktop, Mac and Web; Worldwide, GCC, GCC High and DoD)."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 30 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
-  version: 1
+  status: "verified"
+  date: "2026-12-15"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
+  claims: 30
   confirmed: 30
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "1e5a01c46ccf0604f0d9c80653cd7b5b"
+  hash: "3204f086d7026599572ca5ffdd4b5fbd"
 ---
 
 ## What's changing
@@ -83,7 +87,7 @@ Presenters sharing a deck through PowerPoint Live in a Teams meeting will be abl
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. Microsoft has not stated whether the option appears for every PowerPoint Live presenter on arrival, whether attendees see anything before the presenter refreshes, or whether it works for decks that are not stored in the cloud.
 
-The roadmap item is **In development**, with a General Availability target of **January CY2027**, for the Desktop and Mac platforms in the Worldwide (Standard Multi-Tenant) cloud.
+The roadmap item is **In development**, with a General Availability target of **January CY2027**, for the Desktop, Mac and Web platforms in the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds.
 
 ## Why it matters
 
@@ -103,7 +107,7 @@ The one thing worth a moment's thought is that whatever co-authors put into the 
 - No change: the roadmap describes the presenter clicking Refresh, not an automatic update.
 
 **Change & support**
-- Expect questions from presenters on web or mobile clients, which the roadmap item does not list (it lists Desktop and Mac), and from attendees who notice slides changing mid-meeting.
+- Expect questions from presenters on mobile clients, which the roadmap item does not list (it lists Desktop, Mac and Web), and from attendees who notice slides changing mid-meeting.
 
 ## Cost and licensing
 
@@ -112,20 +116,20 @@ The Microsoft Teams service description lists "Screen sharing PowerPoint Audio/V
 ## Scope
 
 - **Who:** presenters who share decks through PowerPoint Live in Teams meetings, and the attendees of those meetings. The PowerPoint Live setting is a per-user policy; external participants, including anonymous, guest and external access users, inherit the meeting organiser's policy.
-- **Platforms:** Desktop and Mac, as the roadmap item lists them.
-- **Clouds:** Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap item.
+- **Platforms:** Desktop, Mac and Web, as the roadmap item lists them.
+- **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap item lists them.
 - **Rollout:** In development, targeted for January CY2027 (General Availability).
 - **Prerequisites:** not stated beyond presenting in PowerPoint Live.
 
 ## Governance guidance
 
 ### Before rollout
-- Check which meeting policies have **PowerPoint Live** turned on (Teams admin center > Meetings > Meeting policies), since that decides who can present a deck that can be refreshed.
+- Check which meeting policies have **PowerPoint Live** turned on (Teams admin center > Meetings > Meeting policies > policy > Content sharing > PowerPoint Live), since that decides who can present a deck that can be refreshed.
 - Tell regular presenters and event teams that co-authors' edits can be pulled into a live presentation, and to check the deck before clicking Refresh in meetings with external attendees.
 
 ### At rollout
 - Watch Message center for a post on this roadmap item that states the default and any new meeting policy setting.
-- Try Refresh on a Desktop and a Mac client with a co-author editing the deck, and note what attendees see before and after.
+- Try Refresh on Desktop, Mac and Web clients with a co-author editing the deck, and note what attendees see before and after.
 
 ### After rollout
 - Update presenter guidance and support scripts to cover the Refresh option and the clients that lack it.
@@ -149,17 +153,10 @@ The **PowerPoint Live** setting governs whether a user can share PowerPoint pres
 - Will the Refresh option be on for every PowerPoint Live presenter when it arrives, or tied to a meeting policy setting? Watch Message center and the content sharing policy page.
 - Does Refresh work for decks shared from a local file, or only for decks stored in OneDrive or SharePoint?
 - Do attendees who move through slides privately see the refreshed deck, and do they see edits before the presenter clicks Refresh?
-- Will Teams on the web and mobile clients get the option, given the roadmap lists Desktop and Mac only?
+- Will Teams mobile clients get the option, given the roadmap lists Desktop, Mac and Web only?
 
 <!-- rationale
 risk: Low. The change shows attendees a newer version of a deck the presenter is already sharing; who may share through PowerPoint Live stays under the existing meeting policy setting.
 cost: Low. The Teams service description lists PowerPoint sharing in Teams Business and Enterprise plans; the only cost the sources show is telling presenters about the new option.
-impact: Low. Only presenters who share through PowerPoint Live, and the attendees watching them, notice it, and only when the presenter clicks Refresh.
--->
-
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / admin-path: Teams admin center > Meetings > Meeting policies is the starting location for checking which policies enable PowerPoint Live. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit. ... Go to the Content sharing section. | Fix: In the Before rollout checklist, replace 'Teams admin center > Meetings > Meeting policies' with 'Teams admin center > Meetings > Meeting policies > policy > Content sharing > PowerPoint Live'. The existing controls[0].ui path is already complete. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
-- [unsupported, minor] rationale: impact / behaviour: Presenters and attendees notice the change only when the presenter clicks Refresh. | Found: Searched: '"PowerPoint Live" "Refresh" "default"'; read roadmap and PowerPoint Live support article. Neither states that nothing is noticeable before the click or excludes earlier attendee updates. | Fix: Replace the impact rationale with 'Low. The change concerns presenters who share through PowerPoint Live and the attendees watching them; the roadmap describes the presenter clicking Refresh to update the shared deck.'
+impact: Low. The change concerns presenters who share through PowerPoint Live and the attendees watching them; the roadmap describes the presenter clicking Refresh to update the shared deck.
 -->

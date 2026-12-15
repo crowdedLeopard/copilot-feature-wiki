@@ -88,7 +88,7 @@ controls:
       path: "Copilot > Settings > All Settings > Access to usage-based billing experiences > Choose who can request a spending policy"
       docs: "https://learn.microsoft.com/copilot/implement/request-access-usage-based-billing-experiences"
     api: null
-    note: "Needs the Global administrator role. Changes can take up to 24 hours to apply. It does not complete usage-based billing setup by itself."
+    note: "Needs the Global administrator or AI Administrator role. Changes can take up to 24 hours to apply. It does not complete usage-based billing setup by itself."
   - governs: "Which users may use Anthropic (Claude) models"
     scope: "user"
     ui:
@@ -99,7 +99,7 @@ controls:
     note: "Needs the AI Administrator or Global Administrator role. Applies to Anthropic models, not to GPT-6 Astra."
 confidence: "medium"
 created: "2026-11-13"
-updated: "2026-12-12"
+updated: "2026-12-15"
 roadmapModified: "2026-11-04T23:59:50"
 changes:
   - date: "2026-11-13"
@@ -148,19 +148,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 123 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 119 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 8
+  - date: "2026-12-15"
+    note: "Corrected after verification: the access-request control now names the Global administrator or AI Administrator role, as the Learn page states."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 114 statements confirmed"
+version: 9
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 119
-  confirmed: 118
+  claims: 114
+  confirmed: 114
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6b7df97955df00df7b2e6da8a9f078a8"
+  contradicted: 0
+  attempts: 0
+  hash: "430e1630ea62c7b0b0b65ed0447d496c"
 ---
 
 ## What's changing
@@ -234,7 +238,7 @@ Service owners should treat this as a budget feature first: decide who gets UBB 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Usage-based billing, spending policies, limits and alerts</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit for policy and per-user monthly limits; this call does not configure alerts. Beta APIs can change and are unsupported in production.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who can request access to usage-based billing experiences</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Global administrator role. Changes can take up to 24 hours to apply. It does not complete usage-based billing setup by itself.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › All Settings › Access to usage-based billing experiences › Choose who can request a spending policy <a href="https://learn.microsoft.com/copilot/implement/request-access-usage-based-billing-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can request access to usage-based billing experiences</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Global administrator or AI Administrator role. Changes can take up to 24 hours to apply. It does not complete usage-based billing setup by itself.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › All Settings › Access to usage-based billing experiences › Choose who can request a spending policy <a href="https://learn.microsoft.com/copilot/implement/request-access-usage-based-billing-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users may use Anthropic (Claude) models</strong><br><small>User</small><br><small class="controls__note">Needs the AI Administrator or Global Administrator role. Applies to Anthropic models, not to GPT-6 Astra.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose which users can access Anthropic models <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#enable-the-use-claude-models" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -258,10 +262,4 @@ Azure Cost Management shows pay-as-you-go charges and P3 purchase or amortized c
 risk: Medium. This adds a user-driven spend path, and the terms differ by model: Claude Fable 5.1 is not yet covered by the EU Data Boundary processing commitment and some Claude models are covered by Anthropic's own terms. Exposure depends on who has usage-based billing enabled.
 cost: Variable. The meter is Copilot Credits, consumed per interaction under usage-based billing on top of the Microsoft 365 Copilot user subscription licence. Per-model credit rates are not yet published.
 impact: Medium. Licensed users with usage-based billing enabled and credits gain extra model choices; users already under a spending policy with Auto-apply new services on get them with no new enablement action. Others have no access until it is enabled.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Governance controls: second row / role: Configuring access requests needs the Global administrator role. | Found: To configure the setting in the Microsoft 365 admin center, you need to be assigned to the Global administrator or AI Administrator role. | Fix: Replace 'Needs the Global administrator role.' with 'Needs the Global administrator or AI Administrator role.' in controls[1].note and the rendered second-row note, as documented at https://learn.microsoft.com/copilot/implement/request-access-usage-based-billing-experiences. | Source: https://learn.microsoft.com/copilot/implement/request-access-usage-based-billing-experiences
 -->

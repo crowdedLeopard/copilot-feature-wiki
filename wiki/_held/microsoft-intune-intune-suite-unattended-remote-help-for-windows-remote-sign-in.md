@@ -159,18 +159,20 @@ changes:
     note: "Corrected the licensing note and cost rationale: Remote Help is also available as a standalone add-on or in the Intune Suite, rather than required for every plan outside Microsoft 365 E3, E5 and E7."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 98 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 107
-  confirmed: 107
+  claims: 98
+  confirmed: 97
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "7dcca0057c28be8f7eab2e8f9ce3ecb1"
 ---
 
@@ -277,8 +279,10 @@ cost: Medium. Helpers and sharers need a Remote Help licence: included in Micros
 impact: Low. Only helpers given the custom role and the users of the Windows devices scoped to it notice; users see a notification and a locked screen during a session.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Change & support; Scope: Devices / availability: The device eligibility guidance presents physical, corporate-owned, managed x64 Windows devices meeting join and deployment prerequisites as eligible without excluding Windows Education editions. | Found: Windows Education and Windows Pro Education editions aren't supported for unattended control. | Fix: Add to both the Change & support device-support bullet and Scope's Devices bullet: 'Windows Education and Windows Pro Education editions are not supported for unattended control.' Source: https://learn.microsoft.com/intune/remote-help/plan#supported-platforms. | Source: https://learn.microsoft.com/intune/remote-help/plan
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Why it matters / behaviour: Learn documents Windows unattended remote sign-in without requiring an end user to be present or accept the connection. | Found: Allows an authorized helper to sign in to a corporate Windows device with their own credentials and troubleshoot without requiring an end user to be present or signed in. | Fix: Add: 'The Intune for Education comparison table still marks unattended access and file transfer as unsupported (https://learn.microsoft.com/intune-education/remote-assist-mobile-devices); the current Windows unattended procedure explicitly documents both (https://learn.microsoft.com/intune/remote-help/start-session#provide-help).' | Source: https://learn.microsoft.com/intune/remote-help/
+- [supported, minor] title; summary; What's changing; Why it matters / behaviour: Remote Help permits an authorized helper to sign in to a corporate Windows device without an end user present or accepting the connection. | Found: Allows an authorized helper to sign in to a corporate Windows device with their own credentials and troubleshoot without requiring an end user to be present or signed in. | Fix: Add: 'The Intune for Education comparison table still marks unattended access and file transfer as unsupported (https://learn.microsoft.com/intune-education/remote-assist-mobile-devices); the Windows unattended procedure explicitly documents both (https://learn.microsoft.com/intune/remote-help/start-session#provide-help).' | Source: https://learn.microsoft.com/intune/remote-help/
 -->

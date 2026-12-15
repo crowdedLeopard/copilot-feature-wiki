@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "January CY2027"
 previewDate: null
 risk: "medium"
 cost: "low"
@@ -44,7 +44,7 @@ sources:
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
 videos: []
-related: ["sharepoint-copilot-search-in-sharepoint-and-onedrive","m365-admin-center-authoritative-content-management-for-m365-copilot-search"]
+related: ["restricted-content-discovery","oversharing","ocr"]
 controls:
   - governs: "Whether this feature matches text inside images"
     scope: "tenant"
@@ -64,8 +64,8 @@ controls:
     note: "Does not change permissions. Applies to organization-wide search and Microsoft Copilot discovery scenarios; it is not a dedicated switch for image-text matching."
 confidence: "low"
 created: "2026-11-22"
-updated: "2026-11-22"
-roadmapModified: "2026-11-17T00:31:56"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-22"
     note: "First briefing: roadmap-only feature with no Learn page, no documented switch, and no stated default or licence."
@@ -83,19 +83,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
-version: 2
+  - date: "2026-12-15"
+    note: "Correction: removed an unsupported claim that text in embedded images is the least-reviewed content in a tenant; target date updated to January CY2027 to match the roadmap record."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
-  version: 2
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
-  unconfirmed: 1
+  claims: 47
+  confirmed: 47
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "b433a4bdf30ad987becc7a7ef6b6c3af"
+  hash: "d8805b223820165613817f343e692d5d"
 ---
 
 ## What's changing
@@ -104,13 +108,13 @@ The roadmap item says Copilot Chat will better match search results from text th
 
 The roadmap item is the only description of the feature. At the time of writing (November 2026), the Microsoft 365 Copilot release notes on Microsoft Learn do not list it, and Learn has no page for it. The roadmap does not say which service reads the image text, which file locations are covered, or whether anything is on by default.
 
-The roadmap record lists the status as In development, with a target date of December CY2026, release phase General Availability, platform Web and the Worldwide (Standard Multi-Tenant) cloud. These are Microsoft's targets, not a launch.
+The roadmap record lists the status as In development, with a target date of January CY2027, release phase General Availability, platform Web and the Worldwide (Standard Multi-Tenant) cloud. These are Microsoft's targets, not a launch.
 
 ## Why it matters
 
-Text inside embedded images is often the least-reviewed content in a tenant: scanned contracts pasted into Word, screenshots of tables, photographed slides. If Copilot Chat can match on it, files whose contents were effectively hidden may start to appear in answers to people who already have access to them. That makes any existing oversharing on the sites holding those files more visible.
+If Copilot Chat can match on text inside embedded images, files whose contents were effectively hidden may start to appear in answers to people who already have access to them. That makes any existing oversharing on the sites holding those files more visible.
 
-Microsoft has not stated what happens on arrival, so base planning on the roadmap's target of December CY2026 and the assumption that Copilot Chat search results change without an administrator acting. Treat it as a communication and access-review task, not a configuration task.
+Microsoft has not stated what happens on arrival, so base planning on the roadmap's target of January CY2027 and the assumption that Copilot Chat search results change without an administrator acting. Treat it as a communication and access-review task, not a configuration task.
 
 ## Risk assessment
 
@@ -133,7 +137,7 @@ SharePoint's separate optical character recognition (OCR) service is documented 
 - **Clouds**: The roadmap record lists Worldwide (Standard Multi-Tenant) only. That is a record fact, not a statement that other clouds are excluded.
 - **Platforms**: The roadmap record lists Web.
 - **Files**: Word and PowerPoint files with embedded images, per the roadmap item.
-- **Rollout**: Status In development, target December CY2026. No rollout mechanics, release channel or prerequisites are published.
+- **Rollout**: Status In development, target January CY2027. No rollout mechanics, release channel or prerequisites are published.
 
 ## Governance guidance
 
@@ -183,10 +187,8 @@ cost: Low. The only cost the sources show is admin time to review file access an
 impact: Medium. Anyone who searches work files through Copilot Chat on the web could see different matches, but the roadmap names no change to how the chat itself works.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: Text inside embedded images is often the least-reviewed content in a tenant. | Found: Searched: "Copilot Chat" "least-reviewed" "scanned". Read Copilot overview, Restricted Content Discovery and OCR overview; none establishes comparative review frequency for embedded-image content. | Fix: Remove the sentence 'Text inside embedded images is often the least-reviewed content in a tenant: scanned contracts pasted into Word, screenshots of tables, photographed slides.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].governs and note; Risk assessment: Data exposure; Governance controls / applicability: Restricted Content Discovery limits discovery of selected SharePoint sites in organization-wide search and Microsoft Copilot discovery scenarios. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Append: 'Microsoft documentation differs on recently interacted content: the Restricted Content Discovery page says it restricts recently interacted files, while Manage Microsoft Copilot Search describes an exception when a user owns or has recently interacted with content on a restricted site.' Cite https://learn.microsoft.com/sharepoint/restricted-content-discovery and https://learn.microsoft.com/copilot/manage/copilot-search-manage. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[1].note; Risk assessment: Data exposure; Governance controls / applicability: Restricted Content Discovery limits selected SharePoint sites in organization-wide search and Microsoft Copilot discovery scenarios. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add: 'Microsoft's Restricted Content Discovery page includes recently interacted files in the restriction, while Manage Microsoft Copilot Search says content a user owns or recently interacted with can still appear; the Microsoft guidance differs.' Link the latter statement to https://learn.microsoft.com/copilot/manage/copilot-search-manage. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

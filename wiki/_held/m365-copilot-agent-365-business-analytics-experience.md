@@ -31,7 +31,7 @@ sources:
   - title: "Introduction to the Admin section in Agent 365 Business Analytics (Frontier)"
     url: "https://learn.microsoft.com/a365-business-analytics/manage/introduction"
     kind: "learn"
-  - title: "Manage access in Agent 365 Business Analytics (Frontier)"
+  - title: "Set up roles and access in Agent 365 Business Analytics (Frontier)"
     url: "https://learn.microsoft.com/a365-business-analytics/manage/access"
     kind: "learn"
   - title: "How to make configurations in Agent 365 Business Analytics (Frontier)"
@@ -68,13 +68,13 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
     kind: "learn"
 videos: []
-related: ["copilot-credits","spending-policies","microsoft-viva-access-management-for-copilot-analytics","viva-feature-access-management","microsoft-viva-interactive-insights-in-the-a365-business-analytics-app"]
+related: ["copilot-credits","spending-policies","viva-feature-access-management","microsoft-viva-interactive-insights-in-the-a365-business-analytics-app"]
 controls:
-  - governs: "Which dashboards users can open, and whether they can export or view identifiable data in the app"
+  - governs: "Whether users can export user-level data and view identifiable employee information"
     scope: "user"
     ui:
       surface: "Business Analytics (Agent 365)"
-      path: "Manage > Access management > Permission sets > Manage > permission set > Export or Identification"
+      path: "Manage > Access management > Permission sets > Manage > System-defined permission sets > permission set > Edit permission set > User-level export and insights or Identifiability"
       docs: "https://learn.microsoft.com/a365-business-analytics/manage/access"
     api: null
     note: "Global, AI or Viva Insights administrator. Preview documentation. Changes apply to every access policy that uses the permission set."
@@ -88,7 +88,7 @@ controls:
       kind: "powershell"
       call: "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone"
       docs: "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard"
-    note: "Select the Viva Insights web app feature. AI admin per the settings page; the Viva feature table lists Global admin. Applies to Business Analytics where applicable, Microsoft says. Not in GCC High or DoD."
+    note: "Select the Viva Insights web app feature. AI admin per the settings page; the Viva feature table lists Global admin. Master switch for Business Analytics, per the access guide. Not in GCC High or DoD."
   - governs: "Spending limits for Copilot Credits that the app reports on"
     scope: "tenant"
     ui:
@@ -118,7 +118,7 @@ controls:
     note: "Value of at least 5. Does not apply to user-level insights that are not aggregated. Also applies to Advanced Analysis in Viva Insights."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-12-14"
+updated: "2026-12-15"
 roadmapModified: "2026-12-14T17:59:32"
 changes:
   - date: "2026-11-17"
@@ -179,19 +179,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 119 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 7 of 112 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 11
+  - date: "2026-12-15"
+    note: "Correction after verification: permission-set names and settings (Manager, User-level export and insights, Identifiability) and the row 1 path corrected; AutoCxoIdentification and the Viva Insights web app master switch now stated."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 121 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 12
 verification:
   status: "held"
   date: "2026-12-15"
-  version: 11
+  version: 12
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 112
-  confirmed: 105
+  claims: 121
+  confirmed: 119
   unconfirmed: 0
-  contradicted: 7
-  attempts: 1
-  hash: "dae8000d8ad87da86726ec1c601a110e"
+  contradicted: 2
+  attempts: 2
+  hash: "a3ea624e6271dac89630a1ef0bc18c07"
 ---
 
 ## What's changing
@@ -213,8 +217,8 @@ The app reports spend; it does not enforce it. Copilot Credits limits are set in
 ## Risk assessment
 
 **Data exposure**
-- Default access goes to leaders in the top three layers (tenant-level access), managers whose teams meet the minimum team size of 10 people (insights for their own organisation, cost insights included) and global admins. Consumption insights are on by default for GMs; for business leaders, an admin must turn them on.
-- The system-defined Chief Officer, Group Manager and Analyst access policies each pair the permission set of the same name with the Global partition, which includes the full eligible employee population. The **Identification** capability in a permission set decides whether users see named individuals or de-identified data, and **Export** whether they can export (row 1).
+- Default access goes to leaders in the top three layers (tenant-level access), managers whose teams meet the minimum team size of 10 people (insights for their own organisation) and global admins. Consumption insights are on by default for GMs; for business leaders, an admin must turn them on. The updated access guide says an administrator must turn on Cost insights for managers using the Manager access policy ([Set up roles and access](https://learn.microsoft.com/a365-business-analytics/manage/access#turn-on-cost-insights-for-managers-teams)).
+- The system-defined Chief Officer access, Manager access and Analyst access policies each pair their own permission set (Chief Officer, Manager or Analyst) with the Global partition, which includes the full eligible employee population. The **Identifiability** setting in a permission set decides whether users see identifiable employee information, such as names, where privacy settings allow it, or de-identified data, and **User-level export and insights** whether they can export user-level data and see user-level insights (row 1).
 - The Users tab on Cost & forecast lists people who have an assigned usage limit, with their cost and limit, when the viewer's role permits.
 
 **Security & identity**
@@ -247,9 +251,9 @@ Access, as the preview documentation states: leaders in the top three layers get
 
 ### Before rollout
 - Count the Copilot licences assigned in the tenant against the stated preview prerequisite of at least 50.
-- Review the Chief Officer, Group Manager and Analyst permission sets for **Export** and **Identification**, and decide who should see named users (row 1).
+- Review the Chief Officer, Manager and Analyst permission sets for **User-level export and insights** and **Identifiability**, and decide who should see named users (row 1).
 - Confirm Copilot Credits spending policies exist and billing is turned on, or the usage-based pages will be empty (row 3).
-- Confirm with Microsoft whether a Viva Insights web app policy also switches off Business Analytics before relying on it (row 2).
+- Decide who should have the Viva Insights web app, the master switch for Business Analytics: if it is off for someone, no access policy, role or delegation can give them access (row 2).
 
 ### At rollout
 - Set the minimum group size at least as high as your privacy policy requires (row 5).
@@ -267,8 +271,8 @@ Access, as the preview documentation states: leaders in the top three layers get
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which dashboards users can open, and whether they can export or view identifiable data in the app</strong><br><small>User</small><br><small class="controls__note">Global, AI or Viva Insights administrator. Preview documentation. Changes apply to every access policy that uses the permission set.</small></td><td data-label="Admin UI"><strong>Business Analytics (Agent 365)</strong><br>Manage › Access management › Permission sets › Manage › permission set › Export or Identification <a href="https://learn.microsoft.com/a365-business-analytics/manage/access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the Viva Insights web app is on, for the tenant, groups or users</strong><br><small>Tenant</small><br><small class="controls__note">Select the Viva Insights web app feature. AI admin per the settings page; the Viva feature table lists Global admin. Applies to Business Analytics where applicable, Microsoft says. Not in GCC High or DoD.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › app › feature › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can export user-level data and view identifiable employee information</strong><br><small>User</small><br><small class="controls__note">Global, AI or Viva Insights administrator. Preview documentation. Changes apply to every access policy that uses the permission set.</small></td><td data-label="Admin UI"><strong>Business Analytics (Agent 365)</strong><br>Manage › Access management › Permission sets › Manage › System-defined permission sets › permission set › Edit permission set › User-level export and insights or Identifiability <a href="https://learn.microsoft.com/a365-business-analytics/manage/access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether the Viva Insights web app is on, for the tenant, groups or users</strong><br><small>Tenant</small><br><small class="controls__note">Select the Viva Insights web app feature. AI admin per the settings page; the Viva feature table lists Global admin. Master switch for Business Analytics, per the access guide. Not in GCC High or DoD.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › app › feature › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Spending limits for Copilot Credits that the app reports on</strong><br><small>Tenant</small><br><small class="controls__note">Not a control over the app. Global or Billing administrator. Beta API. The request body sets periodLimit and perUserLimit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Get Started › Activate the default spending policy for your organization › Set the monthly spending limit for this policy › Limit monthly spending <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether AI value metrics for Cowork are displayed</strong><br><small>Tenant</small><br><small class="controls__note">Off by default; applies across the tenant. Viva Insights admins can configure Cowork value metrics. Preview documentation.</small></td><td data-label="Admin UI"><strong>Business Analytics (Agent 365)</strong><br>Manage › Configurations › Metric calculators › Cowork assisted hours and value › Edit calculator › Value calculator › Value metrics <a href="https://learn.microsoft.com/a365-business-analytics/manage/configurations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Minimum group size below which aggregated insights are hidden</strong><br><small>Tenant</small><br><small class="controls__note">Value of at least 5. Does not apply to user-level insights that are not aggregated. Also applies to Advanced Analysis in Viva Insights.</small></td><td data-label="Admin UI"><strong>Business Analytics (Agent 365)</strong><br>Manage › Configurations › Privacy › Minimum group size <a href="https://learn.microsoft.com/a365-business-analytics/manage/configurations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -279,20 +283,19 @@ Business Analytics does not enforce spend: Copilot Credits limits come from spen
 
 Global administrators, AI administrators and Viva Insights administrators manage access policies, permission sets and partitions, and a change to a permission set applies to every access policy that uses it. System-defined policies cannot be renamed, deleted or given another permission set or partition; to change what their users can do, edit the underlying permission set. Viva Insights admins can configure Cowork value metrics; Copilot value metrics need both the Viva Insights admin and Chief officer roles, or Global admin.
 
-Row 2 is the general Viva feature access control for the Viva Insights web app, which is on by default and, when turned off, disables the entire app. Microsoft's Business Analytics admin page points to Viva Feature Access Management for turning the app on or off, and the Viva pages say their settings also apply to Business Analytics where applicable, but the Viva feature table names no Business Analytics feature at the time of writing (December 2026). The same settings page documents a tenant-level auto-enablement control for the dashboard (FeatureId AutoCxoIdentification), enabled by default; Microsoft has not said whether it stops automatic access to Business Analytics.
+Row 2 is the general Viva feature access control for the Viva Insights web app, which is on by default and, when turned off, disables the entire app. The Viva Insights web app is the master switch for Business Analytics. If it is off for someone, no access policy, role or delegation can give them access ([Set up roles and access in Agent 365 Business Analytics](https://learn.microsoft.com/a365-business-analytics/manage/access)). The Viva settings page also documents a tenant-level auto-enablement control (FeatureId AutoCxoIdentification), enabled by default. AutoCxoIdentification controls automatic chief officer identification in Business Analytics at tenant level. Turning it off stops automatic chief officer assignment; manually added people keep their access.
 
-Microsoft also governs identification with a dedicated VFAM policy that a Global Administrator or AI Administrator sets in the Microsoft 365 admin center or with Add-VivaModuleFeaturePolicy ([Identification in Copilot Analytics](https://learn.microsoft.com/viva/insights/identification-copilot-analytics)). That page lists Consumption Dashboard, Copilot Dashboard and Agent Dashboard features and gives no feature ID. Microsoft Learn documents no PowerShell or API for Business Analytics access policies, permission sets, calculators or privacy settings at the time of writing (December 2026).
+The older [Identification in Copilot Analytics](https://learn.microsoft.com/viva/insights/identification-copilot-analytics) page says Microsoft governs identification with a dedicated VFAM policy that a Global Administrator or AI Administrator sets in the Microsoft 365 admin center or with Add-VivaModuleFeaturePolicy; it lists Consumption Dashboard, Copilot Dashboard and Agent Dashboard features and gives no feature ID. The updated Business Analytics access guide says the earlier IdentifiableOutput VFAM control now has a matching setting in permission sets, Identifiability ([Understand controls that moved to permission sets](https://learn.microsoft.com/a365-business-analytics/manage/access#understand-controls-that-moved-to-permission-sets)). Microsoft Learn documents no PowerShell or API for Business Analytics access policies, permission sets, calculators or privacy settings at the time of writing (December 2026).
 
 ## Open questions
 
 - What changes at general availability, now that the roadmap targets January CY2027 while Learn still describes a Frontier preview? Watch the Learn introduction and Message center.
 - Will the app reach GCC, which the roadmap lists but the Agent 365 service description marks as unavailable for the preview capabilities?
 - Will the prerequisites (50 assigned Copilot licences; an Agent 365 licence for third-party agent data) change at general availability?
-- Which Viva feature ID, if any, switches Business Analytics off or governs its identification, and does the dashboard auto-enablement control stop automatic access to it?
 - Will Microsoft document automation (PowerShell or Graph) for Business Analytics access policies, calculators and privacy settings?
 
 <!-- rationale
-risk: Medium. In the preview, leaders and managers get AI cost and usage by service, model and group by default, with export and identification set by permission sets an admin has to review; the app itself enforces no spend.
+risk: Medium. Qualifying leaders and managers get app access and usage insights by default; the updated access guide requires an admin to turn on Cost insights. Admins should review user-level export and identifiability in permission sets; reporting budget targets enforce no spending limit.
 cost: Medium. The preview needs at least 50 assigned Copilot licences, and viewing third-party agent data needs an Agent 365 licence; the cost it reports comes from Copilot Credits spending policies, which the app does not set.
 impact: Medium. Executives, general managers, managers whose teams meet the minimum team size of 10 people, and global admins are the audience, not most users.
 -->
@@ -300,15 +303,8 @@ impact: Medium. Executives, general managers, managers whose teams meet the mini
 <!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Governance guidance: Before rollout / admin-path: The system-defined policies and permission sets are named Chief Officer, Group Manager and Analyst. | Found: Three permission sets are created for you, one for each default access policy: Chief Officer, Manager, and Analyst. | Fix: Replace 'Group Manager' with 'Manager' when naming the permission set. Replace the policy names in Data exposure with 'Chief Officer access, Manager access and Analyst access'. Apply the permission-set name correction in the Before rollout checklist. | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
-- [contradicted, blocker] Risk assessment: Data exposure; Governance guidance: Before rollout / admin-path: The permission-set control for named rather than de-identified employees is labelled Identification. | Found: Identifiability | See identifiable employee information, such as names, where your privacy settings allow it. When it's off, people see de-identified data. | Fix: Replace the bold permission-set setting name 'Identification' with 'Identifiability' in Data exposure and the Before rollout checklist. Keep the qualification 'where privacy settings allow it' when describing named employee information. | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
-- [contradicted, blocker] Risk assessment: Data exposure; Governance guidance: Before rollout / admin-path: The permission-set export setting is labelled Export. | Found: User-level export and insights | Export user-level data, and see user-level insights on specific cards and in Interactive insights. When it's off, the export option is unavailable. | Fix: Replace the bold permission-set setting name 'Export' with 'User-level export and insights' in Data exposure and the Before rollout checklist; describe it as controlling user-level export and insights. | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
-- [contradicted, blocker] controls[0].governs; Governance controls: row 1 / applicability: Editing permission sets decides which dashboards users can open. | Found: Dashboards and reports | View dashboards and one-click reports. Always on. | Fix: Change controls[0].governs and its rendered row heading to 'Whether users can export user-level data and view identifiable employee information'. Remove 'Which dashboards users can open' from that row. | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
-- [contradicted, blocker] controls[0].ui; Governance controls: row 1 / admin-path: The route is Manage > Access management > Permission sets > Manage > permission set > Export or Identification. | Found: Under System-defined permission sets, next to Chief Officer, select Edit permission set. Turn on or off User-level export and insights, Identifiability, or the Report settings. | Fix: Replace controls[0].ui.path and the rendered route with 'Manage > Access management > Permission sets > Manage > System-defined permission sets > permission set > Edit permission set > User-level export and insights or Identifiability'. Keep Business Analytics as the surface and the existing access documentation URL. | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
-- [contradicted, blocker] Governance controls; Open questions / absence: Microsoft has not said whether AutoCxoIdentification stops automatic access to Business Analytics. | Found: Automatic identification is on by default and is controlled in VFAM by the Copilot Dashboard Auto Enablement control (feature ID AutoCxoIdentification). When it's off, you choose every chief officer yourself. People you already added manually keep their access. | Fix: Replace the absence sentence with: 'AutoCxoIdentification controls automatic chief officer identification in Business Analytics at tenant level. Turning it off stops automatic chief officer assignment; manually added people keep their access.' Remove the corresponding automatic-access question from Open questions. | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
+- [contradicted, blocker] What's changing; Risk assessment: Data exposure; Scope; rationale: impact / licensing: Managers whose teams meet the minimum team size of 10 people get access, without a manager-specific service-plan qualification. | Found: If a manager says they can't see their team, check three things in this order: 1. They're selected on the Manager access policy 2. Their team ... meets the minimum team size 3. They have a Viva Insights service plan | Fix: In What's changing, Risk assessment, Scope and the impact rationale, qualify the manager-access wording with 'and who have a Viva Insights service plan'. The access guide requires this plan as well as policy selection and sufficient team size: https://learn.microsoft.com/a365-business-analytics/manage/access#verify-access-for-a-specific-manager. | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / default: Consumption insights are on by default for GMs. | Found: Consumption insights are on by default for GMs. | Fix: Retain the attribution to the introduction, but add: 'The updated access guide says an administrator must turn on Cost insights for managers using the Manager access policy.' Cite https://learn.microsoft.com/a365-business-analytics/manage/access#turn-on-cost-insights-for-managers-teams alongside it. | Source: https://learn.microsoft.com/a365-business-analytics/introduction
-- [supported, minor] controls[1].note; Governance guidance: Before rollout; Governance controls; Open questions / applicability: The Viva pages say the web-app access setting applies to Business Analytics where applicable, leaving its applicability qualified. | Found: The settings described below also apply to Agent 365 Business Analytics (Frontier preview) where applicable. | Fix: Replace the qualified applicability note and the request to confirm whether this switches off Business Analytics with: 'The Viva Insights web app is the master switch for Business Analytics. If it is off for someone, no access policy, role or delegation can give them access.' The updated cited access guide states this explicitly; remove the corresponding open question about which feature switches the app off. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] Governance controls: identification paragraph / applicability: The identification page describes a dedicated VFAM policy for identified outputs. | Found: Access is governed by a dedicated Viva Feature Access Management (VFAM) policy, so administrators decide exactly who in the organization can identify users and view identified outputs. | Fix: Attribute this explicitly to the older identification page and add: 'The updated Business Analytics access guide says the earlier IdentifiableOutput VFAM control is replaced by the Identifiability permission-set setting.' Cite https://learn.microsoft.com/a365-business-analytics/manage/access#understand-controls-that-moved-to-permission-sets. | Source: https://learn.microsoft.com/viva/insights/identification-copilot-analytics
-- [contradicted, minor] rationale: risk / default: Leaders and managers get AI cost and usage by service, model and group by default. | Found: Usage insights are on for chief officers by default. Company-wide cost (spend and billing measures for usage-based billing services) is turned on by an admin. | Fix: Replace the risk rationale with: 'Medium. Qualifying leaders and managers get app access and usage insights by default; the updated access guide requires an admin to turn on Cost insights. Admins should review user-level export and identifiability in permission sets; reporting budget targets enforce no spending limit.' | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
+- [supported, minor] Scope / role: Insights analysts, Insights admins and leaders or GMs not detected automatically need a Global admin to assign access. | Found: Access assigned by a Global admin | - Insights analysts - Insights admins - Other leaders or GMs who aren't detected automatically | Fix: After this sentence add: 'For manually added chief officers, the access guide also permits an AI administrator.' The introduction gives Global admin, but https://learn.microsoft.com/a365-business-analytics/manage/access#add-a-chief-officer-manually permits Global administrator or AI administrator. | Source: https://learn.microsoft.com/a365-business-analytics/introduction
+- [contradicted, minor] Governance guidance: After rollout, second bullet / consistency: The checklist's instruction to review custom access policies and security-group assignments is covered by row 1. | Found: Review custom access policies and security-group assignments in Access management ... (row 1). / Row 1: Whether users can export user-level data and view identifiable employee information; Permission sets > Manage | Fix: The After rollout instruction to review custom access policies and security-group assignments has no corresponding controls row: row 1 edits permission sets, not policy assignments. Remove that checklist bullet; do not add a control row as part of this correction.
 -->

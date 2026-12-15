@@ -14,7 +14,7 @@ previewDate: "October CY2026"
 risk: "medium"
 cost: "variable"
 impact: "medium"
-defaultState: "unknown"
+defaultState: "on"
 action: "act-now"
 licensing:
   model: "mixed"
@@ -106,7 +106,7 @@ controls:
     note: "Import the Microsoft Copilot ADMX templates first. Device policy for local sessions only; it does not affect Copilot Code cloud agent sessions. Configure Code Tab outbound network access mode in the same Code Tab policy location."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-12-11"
+updated: "2026-12-15"
 roadmapModified: "2026-11-17T18:36:41"
 changes:
   - date: "2026-11-18"
@@ -153,26 +153,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 112 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 116 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 8
+  - date: "2026-12-15"
+    note: "Default state is now On (cloud-only execution for users covered by a spending policy that includes Code, which Auto-apply can provide); corrected publishing: the first build publishes automatically; replaced the Auto-apply open question with documented behaviour."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 125 statements confirmed"
+version: 9
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 116
-  confirmed: 113
+  claims: 125
+  confirmed: 125
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "65d1c22b0499ed7f2ceef136d68c5cb8"
+  contradicted: 0
+  attempts: 0
+  hash: "427d46a0309b96efecb4df39caa45395"
 ---
 
 ## What's changing
 
 Copilot Code is a **Code** tab in Microsoft Copilot where a person describes the software they want and Copilot Code builds it, shows a live preview and iterates with them. Microsoft Learn lists dashboards, internal tools, static websites, data transforms and scripts as examples. With a work account and applicable policies enabled, it can use Microsoft 365 documents, emails, meetings and calendar as context, which the roadmap item describes as grounding by Work IQ (see [Work IQ](/concepts/work-iq/)).
 
-Apps can be published to Copilot Managed Runtime and shared with people in the organisation. Learn says building does not publish an app: publishing is a separate step that happens only when the user asks for it. Connecting GitHub is optional; once connected, Copilot Code can create branches and commits, push changes and open draft pull requests.
+Apps can be published to Copilot Managed Runtime and shared with people in the organisation. The first time Code builds an app, it is published automatically. Subsequent changes stay private until the user selects Publish or asks Code to publish again. Connecting GitHub is optional; once connected, Copilot Code can create branches and commits, push changes and open draft pull requests.
 
 The roadmap item is "In development", with a preview target of October CY2026 and a General Availability target of December CY2026, for Worldwide (Standard Multi-Tenant) on Android, Desktop, iOS, Mac and Web. Microsoft's notice MC1587361 says Copilot Code is reaching general availability, expanding access beyond Frontier to more eligible Microsoft 365 Copilot customers. It gives a phased Standard Release rollout beginning in mid-December 2026 and a Deferred Release rollout beginning in mid-January 2027, says not all eligible customers will receive access at the start of each rollout, and sets no act-by date. It asks organisations using local plugins to configure the separate plugins policy before the transition, as existing local plugin functionality may otherwise be interrupted.
 
@@ -180,7 +184,7 @@ The roadmap item is "In development", with a preview target of October CY2026 an
 
 Copilot Code puts a coding agent in the hands of people who do not usually build software, and it can reach Microsoft 365 content, the local file system, the network and GitHub. The spend is also new: Learn states that Copilot Code is a usage-based billing feature that requires a spending policy, so the first decision is who goes in that policy and with what limit.
 
-Microsoft Learn says work accounts need an eligible Microsoft 365 Copilot licence and coverage under an enabled spending policy that includes Copilot Code, and that there is no separate "enable the Code tab" prerequisite. A spending policy is required, but that does not necessarily mean a new Copilot Code opt-in: existing spending policies have Auto-apply new services selected by default and can automatically include Code. Review existing policy coverage before assuming users cannot build. Microsoft has not stated which existing policies will include Code when general availability reaches a tenant.
+Microsoft Learn says work accounts need an eligible Microsoft 365 Copilot licence and coverage under an enabled spending policy that includes Copilot Code, and that there is no separate "enable the Code tab" prerequisite. For eligible work accounts covered by an enabled spending policy that includes Code, the documented default execution location is cloud only. Spending policies have Auto-apply new services enabled by default, so existing policies can provide that coverage. Existing spending policies with Auto-apply new services turned on automatically include newly supported services as they become available; policies with it turned off require an administrator to add them. Review existing policy coverage before assuming users cannot build.
 
 ## Risk assessment
 
@@ -228,11 +232,12 @@ Microsoft Learn says work accounts need an eligible Microsoft 365 Copilot licenc
 ### Before rollout
 
 - Create a spending policy for Copilot Code that covers only a pilot group and sets a per-user limit (controls table, row 1); Learn says only users included in one can build apps.
+- Review the Auto-apply new services toggle and the selected agents and services in each existing spending policy (controls table, row 1); policies with it turned on automatically include newly supported services as they become available, and policies with it turned off require an administrator to add them.
 
 ### At rollout
 
 - Set the sandbox policies on Windows through the Copilot policy templates or on macOS through the com.microsoft.Copilot domain (controls table, row 2).
-- Tell pilot makers that publishing is a separate step and that each person running a shared app needs Power Apps Premium or Managed Runtime spending policy coverage.
+- Tell pilot makers that the first build publishes automatically, while later changes require publishing again, and that each person running a shared app needs Power Apps Premium or Managed Runtime spending policy coverage.
 - Brief makers on the permission prompts and on **Always allow**, which stays on until disabled.
 
 ### After rollout
@@ -260,7 +265,6 @@ Learn says audit logs exist, but the page read gives no location or event names.
 ## Open questions
 
 - Where in the Microsoft 365 admin center, or by which API, are the Copilot Code policy settings such as GitHub connection and Work IQ data in local Code sessions configured? Watch the [Manage Copilot Code for your organization](https://learn.microsoft.com/copilot/code/code-admin) page.
-- Which existing spending policies will include Code automatically when the general availability rollout in MC1587361 reaches the tenant?
 - What credit rate applies to building with Copilot Code, and can an alert or cap act on build usage separately from running apps?
 - Where are the Copilot Code audit logs read, and which event names do they use?
 
@@ -268,14 +272,4 @@ Learn says audit logs exist, but the page read gives no location or event names.
 risk: Medium. Copilot Code can run commands, use Microsoft 365 content as context and push to GitHub, but Microsoft Learn documents consent prompts, a sandbox for local sessions and admin policies over each.
 cost: Variable. Usage is metered in Copilot Credits through a spending policy, on top of the Microsoft 365 Copilot licence; a credit rate for building with Copilot Code is not yet published.
 impact: Medium. Makers and developers who are included notice it; Microsoft Learn says only users in a spending policy for Copilot Code can build apps, so other users are not reached until included.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: Microsoft has not stated Copilot Code's default state. | Found: Copilot Code execution location | On (cloud only) | This policy setting controls where Copilot Code can run agent sessions: on the user's device, in the cloud, or both. Admins can restrict this to manage cost or data residency, On if the admin has configured billing for Copilot Code. | Fix: Set defaultState to 'on' and state: 'For eligible work accounts covered by an enabled spending policy that includes Code, the documented default execution location is cloud only. Spending policies have Auto-apply new services enabled by default, so existing policies can provide that coverage.' Cite https://learn.microsoft.com/copilot/code/code-admin and https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits. | Source: https://learn.microsoft.com/copilot/code/code-admin
-- [contradicted, blocker] What's changing: paragraph 2; Governance guidance: At rollout / behaviour: Building does not publish an app, and publishing happens only when the user asks for it. | Found: Your app saves automatically as you work. The first time Code builds your app, it's published automatically. After that, your changes stay private to you until you publish again. | Fix: Replace the publishing statement with: 'The first time Code builds an app, it is published automatically. Subsequent changes stay private until the user selects Publish or asks Code to publish again.' In Governance guidance, replace 'publishing is a separate step' with 'the first build publishes automatically, while later changes require publishing again'. Cite https://learn.microsoft.com/copilot/code/use-code#publish-your-app. | Source: https://learn.microsoft.com/copilot/code/use-code
-- [contradicted, blocker] Why it matters: paragraph 2; Open questions: existing spending policies / absence: Microsoft has not stated which existing spending policies will include Code when general availability arrives. | Found: When a spending policy has Auto-apply new services turned on, newly supported Microsoft Copilot services and agents are automatically added to the policy as they become available. | Fix: Replace the absence with: 'Existing spending policies with Auto-apply new services turned on automatically include newly supported services as they become available; policies with it turned off require an administrator to add them.' Replace the corresponding open question with advice to review that toggle and the policy's selected services. Cite https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#select-agents-and-services and https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits, which lists Code as supported. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / applicability: Apps on Copilot Managed Runtime inherit the default environment group's connector, sharing and external-content settings. | Found: Every app inherits the default environment group settings, which control what it can connect to, who it can be shared with, and what external content it can load. | Fix: Add: 'The detailed security and governance page qualifies this for existing Power Platform customers: apps preserve existing environment routing, environment groups and advanced connector policies. The Microsoft-managed default environment group applies where there is no existing routing configuration.' Cite https://learn.microsoft.com/copilot/managed-runtime/managed-runtime-security-governance#route-app-creators-to-governed-environments. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/
 -->

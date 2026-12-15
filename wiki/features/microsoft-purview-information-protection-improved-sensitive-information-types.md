@@ -49,7 +49,7 @@ sources:
   - title: "What's new in Microsoft Purview"
     url: "https://learn.microsoft.com/purview/whats-new"
     kind: "learn"
-  - title: "Which classifiers exist, their classified item counts and how many policies use each (PowerShell)"
+  - title: "Which sensitive information types exist (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/get-dlpsensitiveinformationtype?view=exchange-ps"
     kind: "learn"
   - title: "Custom copies of built-in sensitive information types (PowerShell)"
@@ -58,7 +58,7 @@ sources:
 videos: []
 related: ["classifiers","sensitive-information-types","microsoft-purview-unified-classification-management-experience","auto-labeling","microsoft-purview-data-loss-prevention-file-testing-against-sensitive-information-c-557554"]
 controls:
-  - governs: "Which classifiers exist, their classified item counts and how many policies use each"
+  - governs: "Which sensitive information types exist"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
@@ -104,19 +104,23 @@ changes:
     note: "Roadmap retitled to built-in classifiers, with one target of January CY2027 and no separate preview date; page now covers pretrained trainable classifiers and the preview Classifiers page that shows which policies use each classifier."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-15"
+    note: "Corrected after verification: the encryption limit now applies to trainable classifiers only, the custom-copy bullet states only what Learn documents, and the first control row is renamed to sensitive information types."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-15"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 64
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "e6125598b1fe283fa46e26ee449a6119"
+  claims: 63
+  confirmed: 63
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "dec73bf3845c399e57eac8cf54eceb29"
 ---
 
 ## What's changing
@@ -137,7 +141,7 @@ Microsoft has not stated what happens on arrival, or whether existing policies p
 
 **Data exposure**
 - Built-in SITs and pretrained trainable classifiers are referenced by DLP, labelling, retention and other policies. If improved definitions match differently, the items those policies block, label or retain can change, and the roadmap does not say whether matches increase or decrease.
-- Learn says classifiers only work with items that aren't encrypted, so the improvements are not a reason to expect new detection in encrypted content.
+- Learn says [trainable classifiers](https://learn.microsoft.com/purview/trainable-classifiers-learn-about) only work with items that are not encrypted.
 
 **Security & identity**
 - No change is described: the roadmap names no new permission, identity or connection.
@@ -146,7 +150,7 @@ Microsoft has not stated what happens on arrival, or whether existing policies p
 - A classifier detects; what happens next comes from the policy that uses it. A shift in matches changes how often those policies fire, with no change to the policies themselves.
 
 **Change & support**
-- Built-in SITs can't be edited, so an organisation that wants to keep a detection exactly as it is has to rely on a custom copy, and Learn lists SITs that can't be copied.
+- Built-in SITs cannot be edited. Learn documents creating custom copies of supported SITs and lists SITs that cannot be copied.
 - Learn states that Microsoft Customer Service & Support can't assist with creating custom classifications or regular expression patterns, which matters if the response to changed matching is to build custom copies.
 
 ## Cost and licensing
@@ -183,7 +187,7 @@ Which classifiers are in scope and whether the improvements reach tenants automa
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which classifiers exist, their classified item counts and how many policies use each</strong><br><small>Tenant</small><br><small class="controls__note">The new Classifiers page is in preview. The cmdlet runs in Security &amp; Compliance PowerShell, lists sensitive information types only and changes nothing.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Protection › Classifiers <a href="https://learn.microsoft.com/purview/data-classification-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-DlpSensitiveInformationType -Identity &quot;Credit Card Number&quot; | Format-List</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/get-dlpsensitiveinformationtype?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which sensitive information types exist</strong><br><small>Tenant</small><br><small class="controls__note">The new Classifiers page is in preview. The cmdlet runs in Security &amp; Compliance PowerShell, lists sensitive information types only and changes nothing.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Protection › Classifiers <a href="https://learn.microsoft.com/purview/data-classification-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-DlpSensitiveInformationType -Identity &quot;Credit Card Number&quot; | Format-List</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/get-dlpsensitiveinformationtype?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Custom copies of built-in sensitive information types</strong><br><small>Tenant</small><br><small class="controls__note">Creates a custom SIT you own; it does not edit the built-in one. Some SITs can't be copied, and named entity SITs can't be edited or copied.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Protection › Classifiers › Sensitive info types › sensitive information type › Copy <a href="https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpSensitiveInformationTypeRulePackage -FileData ([System.IO.File]::ReadAllBytes('PathToUnicodeXMLFile'))</code> <a href="https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Opting in to, opting out of or delaying the improved built-in classifiers</strong><br><small>Tenant</small><br><small class="controls__note">No setting is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -205,12 +209,4 @@ Microsoft Learn documents no setting to opt in to, opt out of or delay these imp
 risk: Medium. Built-in classifiers feed DLP, labelling, retention and other policies, so a change in what they match can change which items those policies act on; Microsoft has not said how the improvements reach existing policies.
 cost: Low. The only cost the sources show is admin time to retest policies; a licence or meter specific to the improvements is not yet published.
 impact: Low. Compliance and security admins would notice match counts shift; the roadmap item describes no end-user screen or setting.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure, second bullet / behaviour: Classifiers in general only work with unencrypted items. | Found: SharePoint and OneDrive recognize the label and can now process the contents of the encrypted file. ... eDiscovery supports full-text search for these files and data loss prevention (DLP) policies support content in these files. | Fix: Replace the entire second Data exposure bullet with: 'Learn says trainable classifiers only work with items that are not encrypted.' Keep the citation to https://learn.microsoft.com/purview/trainable-classifiers-learn-about. That page's limitation must not be extended to SITs or all Purview classification. | Source: https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files
-- [unsupported, major] Risk assessment: Change & support, first bullet / behaviour: A custom copy is a way to keep a built-in SIT's detection exactly as it is. | Found: Searched: 'Purview custom copy built in sensitive information type functions Microsoft updates definitions preserved'. Read SIT creation, customization and PowerShell creation pages; they document copies and references to built-in functions, not an exact-detection preservation guarantee. | Fix: Replace the first Change & support bullet with: 'Built-in SITs cannot be edited. Learn documents creating custom copies of supported SITs and lists SITs that cannot be copied.' This is supported by https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type and https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about.
-- [unsupported, blocker] controls[0].api; Governance controls table, first row / command: The displayed Get-DlpSensitiveInformationType call automates the first row's inventory, classified-item counts and policy-usage counts. | Found: Searched: 'Get-DlpSensitiveInformationType classified items count policies count properties'. Read its complete command reference and classifiers overview; the command documents SIT definitions and properties, not classified-item or policy-usage counts. | Fix: Change controls[0].governs and its rendered table heading to 'Which sensitive information types exist'. Keep the existing command and its SIT-only note. Retain the prose about classified-item counts and policy dependencies, which correctly directs readers to the Classifiers page rather than this command.
 -->

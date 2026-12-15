@@ -4,8 +4,8 @@ slug: "microsoft-purview-compliance-portal-information-protection-sensitivity-la
 roadmapId: 386901
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Microsoft plans to replace parent labels with label groups in GCC, GCC High and DoD (target November CY2026). Label admins should plan for the migration, which Learn describes as irreversible."
-status: "in-development"
+summary: "Label groups replacing parent labels are marked Launched for GCC, GCC High and DoD. Label admins should review the migration, which Learn calls irreversible, before running it."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Web"]
@@ -22,12 +22,6 @@ licensing:
 audiences: ["compliance","security","m365-admin"]
 tags: ["purview","information-protection","sensitivity-labels","governance","gcc","gcc-high","dod"]
 sources:
-  - title: "Microsoft 365 Roadmap 386901"
-    url: "https://www.microsoft.com/microsoft-365/roadmap?id=386901"
-    kind: "roadmap"
-  - title: "Microsoft 365 Roadmap 386900"
-    url: "https://www.microsoft.com/microsoft-365/roadmap?id=386900"
-    kind: "roadmap"
   - title: "Migrate parent sensitivity labels to label groups"
     url: "https://learn.microsoft.com/purview/migrate-sensitivity-label-scheme"
     kind: "learn"
@@ -46,8 +40,11 @@ sources:
   - title: "Set-PolicyConfig"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig"
     kind: "learn"
+  - title: "Microsoft 365 Roadmap 386900"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=386900"
+    kind: "roadmap"
 videos: []
-related: ["sensitivity-labels"]
+related: ["microsoft-purview-compliance-portal-information-protection-sensitivity-label-groupi-386900","sensitivity-labels","role-groups"]
 controls:
   - governs: "Migration of parent labels to label groups"
     scope: "tenant"
@@ -78,8 +75,8 @@ controls:
     note: "The migration page uses this command to unpublish the new sublabels. Security & Compliance PowerShell."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-22"
-roadmapModified: "2026-09-28T22:58:08"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-21"
     note: "First briefing for roadmap item 386901, the GCC, GCC High and DoD entry for label groups replacing parent labels."
@@ -95,11 +92,15 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
-version: 3
+  - date: "2026-12-15"
+    note: "Roadmap status moved from In development to Launched for GCC, GCC High and DoD; text and open questions updated, controls re-checked against Learn."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+version: 4
 verification:
   status: "verified"
-  date: "2026-11-29"
-  version: 3
+  date: "2026-12-15"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 80
@@ -107,24 +108,24 @@ verification:
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "575338da1530094d0e2817797bf4b982"
+  hash: "54be8869160af4b6d156502d50b8c25f"
 ---
 
 ## What's changing
 
-The roadmap item states that the sensitivity labelling scheme will be simplified to consist of labels and label groupings. These groupings let admins organise and categorise their labels, which was previously done with parent labels. This item covers GCC, GCC High and DoD on the web, as General Availability. The roadmap status is In development with a target of November CY2026, and Microsoft's target is not a launch date.
+The roadmap item states that the sensitivity labelling scheme will be simplified to consist of labels and label groupings. These groupings let admins organise and categorise their labels, which was previously done with parent labels. This item covers GCC, GCC High and DoD on the web, as General Availability. The roadmap status is now Launched, with a target of November CY2026.
 
-Microsoft Learn already describes the replacement without naming a cloud. It says label groups are now replacing parent labels, that label groups have configuration options only for name, description, colour and priority, and that you can't publish label groups themselves, only the labels within them. Migrating converts existing parent labels into label groups. Learn calls the migration irreversible.
+Microsoft Learn describes the replacement without naming a cloud. It says label groups are now replacing parent labels, that label groups have configuration options only for name, description, colour and priority, and that you can't publish label groups themselves, only the labels within them. Migrating converts existing parent labels into label groups. Learn calls the migration irreversible.
 
 Where a parent label is configured for encryption, content marking, auto-labelling or PowerShell advanced settings, is included in a different publishing policy from its sublabels, or has a sublabel configured for a scope the parent does not have, or, within the same label policy, has a scope not configured for any of its sublabels, migration also creates a sublabel with the same name, GUID and settings as the parent. The new label group receives a new GUID. Learn says that, without reconfiguration, this sublabel is available to select in a policy where the parent label couldn't be selected before.
 
-Learn says migration is automatic for tenants created on or after October 1, 2025, or where migration would not create a new same-name sublabel. Otherwise an admin starts it from a banner on the Sensitivity labels page, and the page says migration is gradually rolling out. Microsoft has not stated how this applies in GCC, GCC High and DoD. Microsoft also lists the feature under roadmap item 386900 for Worldwide (Standard Multi-Tenant), with status Launched and a target of December CY2025.
+Learn says migration is automatic for tenants created on or after October 1, 2025, or where migration of parent labels won't create a new sublabel with the same name. Otherwise an admin starts it from a banner on the Sensitivity labels page, and the page says migration is gradually rolling out. Microsoft has not stated how this applies in GCC, GCC High and DoD. Microsoft also lists the feature under roadmap item 386900 for Worldwide (Standard Multi-Tenant), with status Launched and a target of December CY2025.
 
 ## Why it matters
 
-The practical exposure is the same-name sublabels. A parent label that was never meant to be applied by itself, but carries encryption or content markings, can turn into a label users may choose once a policy publishes it. Plan the decision, to unpublish or to edit, before migration runs, because Learn says the migration cannot be reversed.
+The practical exposure is the same-name sublabels. A parent label that was never meant to be applied by itself, but carries encryption or content markings, can turn into a label users may choose once a policy publishes it. With the item now marked Launched for these clouds, decide whether to unpublish or edit those sublabels before anyone selects Migrate, because Learn says the migration cannot be reversed.
 
-Microsoft has not stated what happens on arrival in GCC, GCC High and DoD. No source says existing label behaviour changes before an admin acts, but Learn does describe automatic migration for tenants that have no applicable parent labels, so treat the change as one that may arrive without a click and prepare now.
+Microsoft has not stated what happens on arrival in GCC, GCC High and DoD. No source says existing label behaviour changes before an admin acts, but Learn does describe automatic migration for tenants where migration would not create a same-name sublabel, so treat the change as one that may arrive without a click and prepare now.
 
 ## Risk assessment
 
@@ -146,11 +147,11 @@ Microsoft has not stated what happens on arrival in GCC, GCC High and DoD. No so
 
 Learn's Get started with sensitivity labels page says per-user subscriptions support sensitivity labels for Microsoft 365 apps and services, that the requirements depend on the features used, and that admins also need a licence to manage labels. It points to the Microsoft Purview service description for feature-level licensing.
 
-No licence, meter or price specific to label groups or to the migration is published at the time of writing (November 2026). The indirect cost is admin time to review the new label scheme, resolve naming conflicts, test in a non-production tenant and unpublish or edit same-name sublabels.
+No licence, meter or price specific to label groups or to the migration is published at the time of writing (December 2026). The indirect cost is admin time to review the new label scheme, resolve naming conflicts, test in a non-production tenant and unpublish or edit same-name sublabels.
 
 ## Scope
 
-The roadmap record lists GCC, GCC High and DoD, the web platform and General Availability. Learn's overview says that for US Government tenants sensitivity labels are supported for all platforms. Neither Learn page on label groups or migration states which clouds the modern label scheme covers, so treat availability in these clouds as following the roadmap target until Microsoft says otherwise.
+The roadmap record lists GCC, GCC High and DoD, the web platform and General Availability, with status Launched. Learn's overview says that for US Government tenants sensitivity labels are supported for all platforms. Neither Learn page on label groups or migration states which clouds the modern label scheme covers.
 
 The audience is anyone who manages sensitivity labels. Learn lists the Information Protection role groups, the Sensitivity Label Administrator role added to a new role group, and the Compliance Data Administrator, Compliance Administrator and Security Administrator role groups as ways to get the needed permissions. The migration page tells admins to hold permissions to create and manage sensitivity labels first.
 
@@ -184,13 +185,13 @@ The audience is anyone who manages sensitivity labels. Learn lists the Informati
 </tbody>
 </table>
 
-Creating and managing labels needs the Information Protection role groups or the other roles listed on the get-started page. The Set-PolicyConfig reference lists the -MigrateLabelScheme switch and the New-Label reference lists -IsLabelGroup, but neither documents its effect, so no verified migration or label-group creation call is given here; use the portal.
+Creating and managing labels needs the Information Protection role groups or the other roles listed on the get-started page. The Set-PolicyConfig reference lists the -MigrateLabelScheme switch and the New-Label reference lists -IsLabelGroup, but neither documents its effect at the time of writing (December 2026), so no verified migration or label-group creation call is given here; use the portal.
 
 Unpublishing a same-name sublabel is done in the label policy, not on the label. Learn says you can't publish label groups themselves, only the labels within them.
 
 ## Open questions
 
-- Will the modern label scheme and the migration banner reach GCC, GCC High and DoD tenants in November CY2026, and will migration run automatically for tenants with no applicable parent labels? Watch roadmap item 386901 and the migration page on Learn.
+- Has the migration banner reached GCC, GCC High and DoD tenants now that the item is marked Launched, and does migration run automatically there for tenants where it would not create a same-name sublabel? Watch roadmap item 386901 and the migration page on Learn.
 - Does the Learn migration guidance, including the 24-hour allowance, apply unchanged in the US Government clouds?
 - What does Set-PolicyConfig -MigrateLabelScheme do, and is it a supported way to script migration?
 - Will Microsoft publish any licence requirement specific to label groups, beyond the existing sensitivity labels licensing?

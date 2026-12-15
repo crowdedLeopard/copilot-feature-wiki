@@ -5,7 +5,7 @@ roadmapId: 567467
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Event organisers and producers can drag and resize the presenter panel in Manage what attendees see to view more presenters at once. It is on automatically; Microsoft says no admin action is required."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Android","Desktop","iOS","Mac"]
@@ -40,6 +40,9 @@ sources:
   - title: "Set-CsTeamsEventsPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy"
     kind: "learn"
+  - title: "Manage what attendees see in Microsoft Teams"
+    url: "https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams"
+    kind: "docs"
 videos: []
 related: ["microsoft-teams-specify-who-has-control-of-production-tools-in-teams-meetings-and-events","microsoft-teams-preloaded-video-for-teams-events-and-meetings","microsoft-teams-upload-custom-backgrounds-for-teams-events","microsoft-teams-new-layout-when-sharing-content-for-teams-events"]
 controls:
@@ -72,8 +75,8 @@ controls:
     note: "Existing control. Decides who can create webinars at all; it does not govern the presenter panel. The Set-CsTeamsEventsPolicy reference marks this policy as preview."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
-roadmapModified: "2026-08-14T21:56:10"
+updated: "2026-12-15"
+roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-29"
     note: "New briefing: resizable presenter panel in Manage what attendees see, rolling out with General Availability expected to complete by end of November 2026."
@@ -83,19 +86,23 @@ changes:
     note: "Corrected: Why it matters now says only that the notice names no change to attendee capabilities; events policies are described as governing event creation only; the events policy rows note that the cmdlet reference marks the policy as preview."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
-version: 2
+  - date: "2026-12-15"
+    note: "Status updated to Launched to match the roadmap record; added Microsoft's Manage what attendees see support article as the source for producers choosing by hand who appears on screen."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 2
+  date: "2026-12-15"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "680316d8a11e82e95a7b26c85fd8160a"
+  hash: "ac25b98da6c52a53e52330be3fb1b1de"
 ---
 
 ## What's changing
@@ -104,7 +111,7 @@ Event organisers and producers can now drag and resize the presenter panel in **
 
 Microsoft states that the change is enabled automatically and does not require configuration. Microsoft Learn does not describe the resizable panel itself yet, so what follows about its behaviour is the roadmap item's and the notice's description; Learn covers the Manage what attendees see feature it extends.
 
-The roadmap item is **Rolling out**, with a target of August CY2026, for General Availability and Targeted Release. MC1443518 (updated 3 November 2026) gives the rollout as: Targeted Release beginning mid-August 2026 and expected to complete by late August 2026; General Availability (Worldwide, GCC, GCC High, DoD) beginning late August 2026 and expected to complete by end of November 2026 (previously end of October). The notice sets no act-by date.
+The roadmap item is **Launched**, with a target of August CY2026, for General Availability and Targeted Release. MC1443518 (updated 3 November 2026) gives the rollout as: Targeted Release beginning mid-August 2026 and expected to complete by late August 2026; General Availability (Worldwide, GCC, GCC High, DoD) beginning late August 2026 and expected to complete by end of November 2026 (previously end of October). The notice sets no act-by date.
 
 ## Why it matters
 
@@ -184,8 +191,8 @@ cost: None. Manage what attendees see is listed among the Advanced event feature
 impact: Low. Only the people who run event production (organisers and producers using Manage what attendees see) notice; attendees are not named as affected.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Producers continue to choose manually which presenters to show on screen. | Found: Turn the Bring participant on screen toggle that appears over their video feed or profile picture on or off to bring them on or off screen. | Fix: Add https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams to sources, titled 'Manage what attendees see in Microsoft Teams', to support the manual presenter-control statement. | Source: https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams
+- [supported, minor] front matter: platforms; Scope; Open questions / record: The roadmap lists Android, Desktop, iOS and Mac. | Found: "platforms": ["Android", "Desktop", "iOS", "Mac"] | Fix: Keep the roadmap platform list. Add to Scope: 'The roadmap lists Android, Desktop, iOS and Mac; Microsoft's Manage what attendees see support article currently states that presenter view is supported only in Teams for desktop and web.' Cite https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams. Replace the first Open questions bullet with 'How does the roadmap mobile platform listing relate to the support article's desktop-and-web-only presenter view restriction?'
 -->
