@@ -63,15 +63,17 @@ changes:
     note: "Corrected: default state is now Not stated; data exposure, autonomy and risk rationale reworded to what the roadmap describes; removed the claim that the change needs no admin action."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -168,8 +170,8 @@ cost: Low. The only cost the sources show is communication and helpdesk time; li
 impact: Medium. Windows users who have set a Teams file open preference may see links in classic Outlook, Word, Excel and PowerPoint open somewhere other than before.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: Licensing specific to the extension is unpublished, represented by the unknown licensing model. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included. Add 'Teams users require a Teams licence' to licensing.notes and Cost and licensing, citing https://learn.microsoft.com/microsoftteams/user-access and adding that page to sources. Retain the narrower statement that no licence specific to this extension is published and the separately documented Desktop app prerequisites. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: Licensing is represented as unknown because licensing specific to the extension is unpublished. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included. Add 'Teams users require a Teams licence' to licensing.notes and Cost and licensing, citing https://learn.microsoft.com/microsoftteams/user-access and adding it to sources. Retain the statement that licensing specific to this extension is unpublished and the separate Desktop app prerequisites. | Source: https://learn.microsoft.com/microsoftteams/user-access
 -->

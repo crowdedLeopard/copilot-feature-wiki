@@ -3,7 +3,7 @@
   "roadmapId": 558544,
   "title": "Microsoft Teams: create workflows with slash commands from the compose box",
   "status": "verified-with-gaps",
-  "date": "2026-12-10",
+  "date": "2026-12-15",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,7 +22,7 @@
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the roadmap facts and documented app controls are supported, and the uncertainties about the slash command are explicit. Minor corrections should complete the data-policy route and acknowledge differing Microsoft licensing guidance.",
+  "summary": "The briefing passes: the roadmap facts and documented app and data-policy controls are supported. Two minor corrections remain: complete the route to connector classification, and acknowledge Microsoft's differing guidance on premium connectors in Dataverse for Teams.",
   "claims": [
     {
       "n": 1,
@@ -42,7 +42,7 @@
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
@@ -61,40 +61,62 @@
       "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: platforms; summary; What's changing; Scope; Open questions; rationale: impact",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Mac, not web or mobile.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Desktop\",\n    \"Mac\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Desktop\",\n    \"Mac\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -102,40 +124,7 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "Scope: Users",
-      "type": "record",
-      "claim": "The roadmap item names no licence or role.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Now you can create workflows quickly and easily using slash commands directly from the Teams compose box.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Message Center post was supplied for this item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: supplied pre-check, roadmap record and writer output for Message Center evidence; no Message Center post or message_center_post block was supplied.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the workflow-creation slash-command entry point.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams create workflows slash commands compose box Workflows app default environment admin disable; read teams-app-create and install-teams-app. Results describe other creation routes and generic app slash commands, not this entry point.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Power Automate app in Teams is now called Workflows.",
@@ -146,24 +135,35 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 11,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Workflows automates Teams activities and connects Teams to other apps and services.",
+      "claim": "The Workflows app creates Power Automate flows in Teams.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
-      "quote": "The Workflows app lets you automate your Microsoft Teams activities or and connect Microsoft Teams to other apps and services.",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "Workflows app: You can use the Workflows app to create flows from a template or from scratch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Flows created within the Workflows app are always created in the organization's default environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "When you create flows from within the Workflows app in Microsoft Teams, they're always created in your organization's default environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Why it matters; controls[2].note; Open questions",
-      "type": "behaviour",
-      "claim": "Flows created within the Workflows app are always created in the organisation's default environment.",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the workflow-creation slash-command entry point or its specific command choices.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
-      "quote": "When you create flows from within the Workflows app in Microsoft Teams, they're always created in your organization's default environment.",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"workflow\" \"slash\" \"command\"; opened /power-automate/teams/teams-app-create and /power-automate/teams/install-teams-app. Read agent-slash-commands search excerpts; they describe app and agent commands, not this workflow-creation feature.",
       "severity": null,
       "fix": null
     },
@@ -174,70 +174,26 @@
       "claim": "The environment used by workflows created through the slash command is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams create workflows slash commands compose box Workflows app default environment admin disable; opened teams-app-create and install-teams-app. Their default-environment statements address Workflows app creation, not the slash command.",
+      "quote": "Searched: \"Teams\" \"slash\" \"workflows\" \"environment\"; opened /power-automate/teams/teams-app-create and /power-automate/teams/install-teams-app. Both specify the Workflows app's default environment, without identifying this slash-command entry point.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "controls[0].note; Governance controls; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether the slash command depends on Workflows app availability.",
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The capability is user-opt-in: each user chooses whether to create a workflow with a slash command.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams create workflows slash commands compose box Workflows app default environment admin disable; read teams-app-create, install-teams-app and manage-apps. No passage establishes this slash command's dependency on the app.",
+      "quote": "Searched: \"Teams\" \"slash\" \"policy\" \"Workflows\"; read Set-CsTeamsMessagingPolicy parameter names and Teams app-management pages. No dedicated admin switch found. The roadmap says users \"can create workflows\" with slash commands, matching the schema's user-opt-in definition.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No price specific to creating workflows with slash commands is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams workflow slash commands licensing pricing meter Power Automate; read teams/overview and deep-dive-on-specific-license and search excerpts for billing-questions and pay-as-you-go-meters. No separate slash-command price was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter specific to creating workflows with slash commands is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams workflow slash commands licensing pricing meter Power Automate; read teams/overview, deep-dive-on-specific-license and pay-as-you-go-meters search excerpt. No meter specifically for the creation entry point was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licence specific to the workflow-creation slash command is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams workflow slash commands licensing pricing meter Power Automate; read teams/overview, create-flows-power-apps-app, deep-dive-on-specific-license and licensing FAQ. Found product licensing, not a licence specific to this entry point.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The capability is user-opt-in: each user chooses whether to create a workflow this way.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Now you can create workflows quickly and easily using slash commands directly from the Teams compose box. Searched: Teams slash commands workflows policy PowerShell Set-CsTeamsMessagingPolicy disable; no specific admin switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The new creation entry point is included under existing product licensing rather than requiring its own add-on.",
+      "claim": "The licensing model is included, with the published Power Automate and Teams entitlements described in the notes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/overview",
       "quote": "There are no additional licensing requirements when you use Power Automate with Microsoft Teams.",
@@ -245,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 17,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Learn states that using Power Automate with Teams has no additional licensing requirements.",
@@ -256,18 +212,18 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 18,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft 365 seeded licences entitle users to create and run cloud flows with standard connectors.",
+      "claim": "Microsoft 365 seeded licenses entitle users to create and run cloud flows with standard connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license",
-      "quote": "Microsoft 365 (formerly Office 365) / Dynamics 365 Enterprise / Dynamics 365 Professional / Dynamics 365 Team Member ... Those licenses entitle the user to create and run cloud flows with standard connectors.",
+      "quote": "Microsoft 365 (formerly Office 365) / Dynamics 365 Enterprise / Dynamics 365 Professional / Dynamics 365 Team Member\nThose licenses entitle the user to create and run cloud flows with standard connectors.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 19,
       "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
       "claim": "Premium connectors require Power Automate licensing beyond Microsoft 365 standard-connector entitlements.",
@@ -275,32 +231,65 @@
       "source": "https://learn.microsoft.com/power-automate/teams/create-flows-power-apps-app",
       "quote": "You need a Power Automate license to access all Power Automate connectors, including the premium connectors. Users with a Microsoft 365 license can use all standard connectors.",
       "severity": "minor",
-      "fix": "Keep the cited requirement, but append in Cost and licensing: 'Microsoft's Power Automate licensing FAQ separately lists premium connectors under Office 365 as included only in Dataverse for Teams environments; that exception does not establish which environment the slash command uses.' Cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs#office-365-license-questions, whose table says 'Premium connectors | Only in Dataverse for Teams environments'."
+      "fix": "Keep the cited requirement, but append in Cost and licensing: \"Microsoft's Power Automate licensing FAQ separately lists premium connectors under Office 365 as included only in Dataverse for Teams environments; that exception does not establish which environment the slash command uses.\" Cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs#office-365-license-questions, whose table says \"Premium connectors | Only in Dataverse for Teams environments\"."
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No license specific to creating workflows with slash commands is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"slash\" \"workflows\" \"license\"; opened Teams flows overview, create-flows-power-apps-app, Power Automate deep-dive-on-specific-license and licensing/faqs. General entitlements are documented; no separate slash-command entitlement was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to creating workflows with slash commands is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"slash\" \"workflows\" \"license\" and \"Teams create workflows slash commands compose box admin policy licensing default environment\"; opened Teams flows overview and Power Automate licensing deep-dive and FAQ. No separate slash-command price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter specific to creating workflows with slash commands is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"slash\" \"workflows\" \"license\" and \"Teams create workflows slash commands compose box admin policy licensing default environment\"; opened Teams flows overview and Power Automate licensing deep-dive and FAQ. No slash-command-specific meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].ui; Governance controls; Governance guidance",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls organization-wide app status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps.\nSelect the app on the Manage apps page and select Allow or Block option.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 24,
-      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls the app's organisation-wide status.",
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes app state.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. ... Select the app on the Manage apps page and select Allow or Block option.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]\n-IsBlocked\nThe state of the app in the tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes the app's tenant state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "This cmdlet updates app state and app available values for the Microsoft Teams app. ... -Id: Application ID of Microsoft Teams app. ... -IsBlocked: The state of the app in the tenant. ... Type: Boolean",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
       "where": "controls[0].note; Governance controls",
       "type": "role",
       "claim": "The Teams admin center controls require the Teams Administrator role.",
@@ -311,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[0].note; Scope: Prerequisite",
+      "n": 26,
+      "where": "controls[0].note; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The Workflows app must be enabled in the Teams admin center for the documented Teams flow-creation functionality to work.",
+      "claim": "Learn requires the Workflows app to be enabled in Teams admin center for its flow-creation functionality to work.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "The Workflows app must be enabled in the Microsoft Teams admin center in order for this functionality to work.",
@@ -322,40 +311,40 @@
       "fix": null
     },
     {
+      "n": 27,
+      "where": "controls[0].note; Governance controls; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "The effect of Workflows app blocking or availability restrictions on the workflow slash command is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"slash\" \"policy\" \"Workflows\" and \"Teams\" \"workflow\" \"slash\" \"command\"; opened teams-app-create, install-teams-app, manage-apps and app-centric-management. None identifies this workflow-creation command's app dependency.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 28,
       "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The printed Teams admin center path through Manage apps, Users and groups, Availability and Edit availability reaches Available to.",
+      "claim": "The stated Manage apps > app > Users and groups > Availability > Edit availability > Available to route sets access for everyone, specific users or groups, or no one.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Select the Users and groups tab. ... Under Select to manage who this app is installed for or available to in your organization, select Availability. ... Select Edit availability. ... Select the required option from Available to menu.",
+      "quote": "Select the Users and groups tab.\nUnder Select to manage who this app is installed for or available to in your organization, select Availability.\nSelect Edit availability.\nSelect the required option from Available to menu.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[1].governs; Governance controls; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "App-centric management can make an app available to Everyone, Specific users or groups, or No one.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Everyone | Available to all org users, new users, and guests. ... Specific users or groups | Only the users and groups that you select can use the app. ... No one | Not available to any user",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
       "where": "controls[1].api; Governance controls",
       "type": "command",
       "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets app availability to Everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone ... Updates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\nUpdates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "App availability changes take up to 24 hours to take effect.",
@@ -366,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 31,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "In rare cases, app availability changes take up to six days to reflect in the client.",
@@ -377,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 32,
       "where": "Governance controls",
       "type": "availability",
-      "claim": "Guests cannot use an app whose availability is Specific users or groups.",
+      "claim": "Guests cannot use an app whose availability is set to specific users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Guests can't use the app if this option is selected and even if guests are assigned to the app.",
@@ -388,32 +377,32 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 33,
       "where": "controls[2].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Power Platform admin center > Security > Settings > Data and privacy > Data policy is the route to connector data-policy controls.",
+      "claim": "Power Platform admin center > Security > Settings > Data and privacy > Data policy reaches the connector data-policy controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-      "quote": "Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. ... From the list of data policies, select a policy, and then select Edit Policy.",
+      "quote": "Select Security in the navigation pane.\nIn the Security pane, under Settings, select Data and privacy.\nIn the Data protection and privacy screen, select the Data policy section.",
       "severity": "minor",
-      "fix": "The path correctly reaches the policy list but stops before the connector control. Replace it with 'Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Prebuilt connectors > connector > Move to Business', following https://learn.microsoft.com/power-platform/admin/prevent-data-loss. This matches the Business-group operation already shown in the API column."
+      "fix": "The path reaches the policy list but stops before connector classification. Replace it with \"Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Prebuilt connectors > connector > Move to Business\", following https://learn.microsoft.com/power-platform/admin/prevent-data-loss. This matches the Business-group operation in the API column."
     },
     {
-      "n": 35,
+      "n": 34,
       "where": "controls[2].api; Governance controls",
       "type": "command",
-      "claim": "Add-ConnectorToBusinessDataGroup -PolicyName <policy name> -ConnectorName <connector name> sets a connector's Business data group.",
+      "claim": "Add-ConnectorToBusinessDataGroup -PolicyName <policy name> -ConnectorName <connector name> puts a connector in a data policy's Business group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectortobusinessdatagroup",
-      "quote": "Sets a connector to the business data group of a data loss policy. ... Add-ConnectorToBusinessDataGroup -PolicyName e25a94b2-3111-468e-9125-3d3db3938f13 -ConnectorName shared_office365users",
+      "quote": "Sets a connector to the business data group of a data loss policy.\nAdd-ConnectorToBusinessDataGroup\n    [-PolicyName] <String>\n    [-ConnectorName] <String>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[2].note; Why it matters; Risk assessment: Data exposure",
+      "n": 35,
+      "where": "controls[2].note; Why it matters; Risk assessment",
       "type": "applicability",
-      "claim": "Data policies govern Power Apps and Power Automate resources in the environments in their scope, including the default environment when included.",
+      "claim": "A data policy governs Power Apps and Power Automate resources in environments within its scope, including the default environment when included.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "Exclude test environments from the scope of this policy and apply the policy to the remaining environments, such as the default environment and production environments in the tenant.",
@@ -421,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Data exposure; Why it matters",
+      "n": 36,
+      "where": "Risk assessment: Data exposure; Governance guidance",
       "type": "behaviour",
-      "claim": "Data-policy connector groups prevent combining Business connectors with Non-business or Blocked connectors.",
+      "claim": "Data policies classify connectors into Business, Non-business and Blocked groups and prevent combining connectors across those groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "By moving the Salesforce and SharePoint connectors to the Business data group, you're preventing users from creating flows and apps that combine these two connectors with any of the connectors in the Non-business or Blocked groups.",
@@ -432,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 37,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Without a data policy, flows can combine any set of connectors their creator can authenticate to.",
+      "claim": "Without a data policy, flows can combine any set of connectors their creator can use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "Because no data policy is applied to test environments, apps and flows can use any set of connectors together in these environments.",
@@ -443,43 +432,43 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The data-policy connector groups are Business, Non-business and Blocked.",
+      "n": 38,
+      "where": "controls[3].ui; controls[3].api; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No dedicated tenant or policy switch for workflow creation with slash commands is documented on the admin UI or automation surface.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-      "quote": "Business | Connectors for sensitive data. ... Non-business/Default | Connectors for non-sensitive data. ... Blocked | Blocked connectors can't be used where this policy is applied.",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"slash\" \"policy\" \"Workflows\"; read manage-apps, app-centric-management, teams-app-create and Set-CsTeamsMessagingPolicy parameter names. No setting or parameter specific to workflow-creation slash commands was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Teams messaging policy has no parameter specific to the workflow slash command.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"slash\" \"policy\" \"Workflows\"; opened https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy and searched its parameter names and text for slash, workflow and command. No matching workflow-slash-command parameter appears.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[3].ui; controls[3].api; summary; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No tenant or policy switch specific to workflow creation through slash commands is documented on either admin UI or automation surfaces.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Workflows connect Teams with other apps and services to automate activities.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams create workflows slash commands compose box Workflows app default environment admin disable; Teams slash commands workflows policy PowerShell Set-CsTeamsMessagingPolicy disable. Read teams-app-create, manage-apps and Set-CsTeamsMessagingPolicy; no specific switch found.",
+      "source": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
+      "quote": "The Workflows app lets you automate your Microsoft Teams activities or and connect Microsoft Teams to other apps and services.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Teams messaging-policy reference has no parameter for the workflow slash-command entry point.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams slash commands workflows policy PowerShell Set-CsTeamsMessagingPolicy disable; fetched the Set-CsTeamsMessagingPolicy reference and searched its full text for slash, workflow and command and inspected parameter headings; no such parameter appears.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Teams performs a token exchange with Power Automate when users access Power Automate flows from within Teams.",
+      "claim": "Teams performs a token exchange with Power Automate when users access flows from Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "When users access Power Automate flows from within Microsoft Teams, Teams performs a token exchange with the Power Automate service.",
@@ -487,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 42,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
       "claim": "Conditional Access requirements must be consistent between Teams and Power Automate.",
@@ -498,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 43,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Differing Conditional Access requirements targeting individual apps cause authentication errors when users view or run flows from Teams.",
+      "claim": "Differing Conditional Access requirements targeting individual apps cause authentication errors when viewing or running flows from Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "If you target individual applications in your CA policy and the requirements differ, users see an authentication error when they try to view or run flows from Teams.",
@@ -509,21 +498,32 @@
       "fix": null
     },
     {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The workflow's behavior is configured through the template or customized flow steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "If you want full control over the flow that you create, select Create a flow from the top right side of the screen, instead of using a template.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 45,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The resulting workflow's behaviour is configured through the chosen template or designer and connections to apps and services.",
+      "claim": "Flow creation requires signing in to the apps and services used by its connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
-      "quote": "When you select a template, a new dialog opens. Name the flow, and then sign into the apps and services the flow uses ... This opens the full Power Automate designer experience within Microsoft Teams where you can create a fully customized flow.",
+      "quote": "Name the flow, and then sign into the apps and services the flow uses (if you aren't already signed into them).\nYou must log in to all connectors so that your flow can run successfully.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "Workflows are linked to individual owners, not to a Teams team or channel.",
+      "claim": "Workflows are linked to specific users as owners, not to a Teams team or channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using",
       "quote": "Workflows are linked only to specific users (referred to as owners of the workflow) and not to a Teams team or channel.",
@@ -532,9 +532,9 @@
     },
     {
       "n": 47,
-      "where": "Risk assessment: Change & support",
+      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "Workflows can become orphan flows in the absence of an owner if no co-owners are assigned.",
+      "claim": "Workflows can become orphan flows when no owner or co-owner remains.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using",
       "quote": "Workflows can become orphan flows in the absence of an owner if no co-owners assigned.",
@@ -556,7 +556,7 @@
       "n": 49,
       "where": "Scope: Users",
       "type": "availability",
-      "claim": "The documented Workflows app prerequisite is an account with access to Teams.",
+      "claim": "Learn lists an account with access to Teams as the Workflows app prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "To use the Workflows app, you need an account with access to Microsoft Teams.",
@@ -576,18 +576,18 @@
     },
     {
       "n": 51,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The creation shortcut itself has only indirect administration costs under existing licensing, while premium-connector licensing remains separate.",
+      "where": "Scope: Users",
+      "type": "record",
+      "claim": "The roadmap item names no license or role requirement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/teams/overview",
-      "quote": "There are no additional licensing requirements when you use Power Automate with Microsoft Teams.",
+      "source": "roadmap record",
+      "quote": "\"description\": \"Now you can create workflows quickly and easily using slash commands directly from the Teams compose box.\"",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-10T20:16:33.214Z",
+    "at": "2026-12-15T14:46:24.475Z",
     "summary": {
       "links": 13,
       "unreachable": 0,
@@ -744,6 +744,12 @@
       "date": "2026-12-10",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-10",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

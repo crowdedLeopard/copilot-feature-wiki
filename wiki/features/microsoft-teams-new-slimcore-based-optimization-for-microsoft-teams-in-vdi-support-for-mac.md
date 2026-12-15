@@ -76,17 +76,19 @@ changes:
     note: "New briefing: SlimCore-based Teams VDI optimisation on Mac for Citrix and Azure Virtual Desktop/Windows 365, now generally available, with the Teams VDI policy controls."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 85 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-15"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 80
+  confirmed: 78
   unconfirmed: 1
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "2c3288ce12be1e47b50b228ff4dc6dd6"
 ---
@@ -186,10 +188,11 @@ cost: Low. The Teams service description makes all supported plans eligible for 
 impact: Medium. Users who open Teams in a Citrix, Azure Virtual Desktop or Windows 365 desktop from a Mac notice a different media stack, new features and some unsupported ones.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no autonomy change: the engine processes media only for calls and meetings the user starts or joins. | Found: Searched: 'Microsoft Teams SlimCore media engine only calls meetings user starts joins background processing'; read vdi-2 networking, installation and user-profile text. These describe call processing but do not state this exclusive limit or the asserted absence of change. | Fix: Remove 'No change: the engine processes media only for calls and meetings the user starts or joins.' No passage establishes that exclusive behaviour.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no autonomy change: the engine processes media only for calls and meetings the user starts or joins. | Found: Searched: Teams SlimCore only calls meetings background; read vdi-2 networking, user-profile and installation sections and Learn results on Teams VDI and Silent Testing. No passage establishes this exclusive limit. | Fix: Remove 'No change: the engine processes media only for calls and meetings the user starts or joins.' Microsoft documentation read in this run does not establish that exclusive behaviour.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout / admin-path: Teams Settings > About can be used to verify the new optimisation. | Found: Also, users can select the ellipsis (three dots ...) on the top bar, then selecting Settings > About. The Teams and client versions are listed there. | Fix: Replace 'Settings > About on pilot Macs' with 'the Teams top-bar ellipsis (...) > Settings > About on pilot Macs', following https://learn.microsoft.com/microsoftteams/vdi-2#verifying-that-the-endpoint-is-optimized. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
+- [supported, minor] Governance guidance: After rollout / admin-path: Settings > About on pilot Macs can be used to check Teams media optimisation. | Found: Also, users can select the ellipsis (three dots ...) on the top bar, then selecting Settings > About. The Teams and client versions are listed there. | Fix: Replace 'Settings > About on pilot Macs' with 'the Teams top-bar ellipsis (...) > Settings > About on pilot Macs', following https://learn.microsoft.com/microsoftteams/vdi-2#verifying-that-the-endpoint-is-optimized. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
+- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist asks readers to set or check appears in the controls table. | Found: Checklist: 'allow the Mac endpoints UDP and TCP access'; 'Check the VDI Status Indicator'; 'Watch the VDI optimisation failure errors ... and ... Call Quality Dashboard reports.' The table contains only VDI policy settings and assignment. | Fix: The Before rollout firewall allow-list step and the After rollout optimisation-status, Teams client health and Call Quality Dashboard monitoring steps have no matching controls-table rows. This finding does not request additional rows.
 -->

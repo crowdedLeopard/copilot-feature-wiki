@@ -61,15 +61,17 @@ changes:
     note: "Corrected: the autonomy bullet now says the roadmap describes no automated action, and the controls notes no longer say guidance is the only governance; they name Microsoft Purview DLP for Teams chats and channels."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0

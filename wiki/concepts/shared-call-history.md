@@ -124,14 +124,16 @@ changes:
     note: "Call queue assignment row now notes shared call history is unavailable when a Teams channel sets queue membership; What it is notes the Shared Voicemail page's 'future update' wording for auto attendants; dropped the licence checklist item."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-15"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,9 +219,9 @@ The Queues app itself can be switched off (Teams apps > Manage apps > Actions > 
 - What happens to existing history when a queue's template is changed to None or removed: is it hidden or deleted?
 - Which of the two documented places (General info tab or Templates step) does the Teams admin center now use for existing call queues?
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui / admin-path: Call queue authorised users are added through Teams admin center > Voice > Call queues > Add > Authorized users > Add. | Found: Advanced setup is for organizations with more complex routing requirements, or organizations looking to add functionality to call queues that were created through Quick setup. | Fix: Include the Advanced setup heading to distinguish the documented eight-step route from Quick setup. Change controls[4].ui.path and the corresponding rendered path to 'Voice > Call queues > Add > Advanced setup > Authorized users > Add', as documented at https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue
-- [supported, minor] What to check: first bullet / admin-path: Shared Call History templates can be listed at Voice > Templates and resources > Templates. | Found: In the Teams admin center, go to Voice > Templates and resources. Select Templates. Select Shared call history as the template type. | Fix: Finish the checklist path at the documented template-type selection: 'Voice > Templates and resources > Templates > Shared call history'. The existing path stops on the right page but does not identify the type to select. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history
+- [supported, minor] controls[4].ui / admin-path: Call queue authorised users are added at Teams admin center > Voice > Call queues > Add > Authorized users > Add. | Found: ### Advanced setup **Step 1 - General info (expand to see instructions)** | Fix: Include the Advanced setup heading that distinguishes this route from Quick setup. Change the front-matter and rendered path to 'Voice > Call queues > Add > Advanced setup > Authorized users > Add', as documented at https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue
+- [supported, minor] What to check: first bullet / admin-path: Shared Call History templates can be listed at Voice > Templates and resources > Templates. | Found: go to **Voice** > **Templates and resources**. 2. Select **Templates**. 3. Select **Shared call history** as the template type. | Fix: Finish the checklist path at the documented template-type selection: 'Voice > Templates and resources > Templates > Shared call history'. The current path stops on the right page but omits the template type. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history
 -->

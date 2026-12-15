@@ -54,16 +54,18 @@ changes:
     note: "First briefing for roadmap item 562413: searchable keyboard shortcuts dialog in Teams, with no admin setting documented."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 29 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 32 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-10"
+  status: "verified-with-gaps"
+  date: "2026-12-15"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 29
-  confirmed: 29
-  unconfirmed: 0
+  claims: 32
+  confirmed: 31
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "bea495af21a25c55a183ffe2a484db89"
@@ -149,4 +151,10 @@ Microsoft Learn documents no Teams admin center setting and no MicrosoftTeams Po
 risk: Low. The search looks up shortcuts inside an existing Teams dialog; the roadmap describes no new data access, permission or automated action.
 cost: Low. The Teams service description says all supported Teams subscription plans can use the Teams clients, and nothing specific to this search is published; the only cost shown is updating user guidance.
 impact: Low. Only users who open the keyboard shortcuts dialog notice the change, mostly people who work from the keyboard or with a screen reader.
+-->
+
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Cost and licensing: Licence / behaviour: The support article documents reaching the keyboard shortcuts dialog from all the previously named apps, including mobile apps. | Found: Searched: 'Teams keyboard shortcuts dialog mobile iPad show keyboard shortcuts'. Opened the cited keyboard shortcuts support article: its dialog-opening instructions cover Desktop and Web; its iPad table does not document opening that dialog. | Fix: Replace 'The keyboard shortcuts dialog is reached from within those apps, according to Microsoft's support article.' with 'Microsoft's support article documents opening the keyboard shortcuts dialog in the desktop and web apps.'
 -->

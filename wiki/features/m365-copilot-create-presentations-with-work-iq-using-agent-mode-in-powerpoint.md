@@ -89,15 +89,17 @@ changes:
     note: "Corrected the licence statement: Microsoft 365 Copilot (Basic) users can use Copilot in PowerPoint without the add-on, while Copilot Chat (Basic) users have no in-app access; Change & support now names the Basic tier."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-15"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -118,15 +118,17 @@ changes:
     note: "Replaced the claim that no admin setting removes archived content from search: no dedicated tenant-wide Archived-filter switch is documented, and Restricted Content Discovery's documented reach is now stated."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-15"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -224,9 +226,11 @@ cost: Low. Microsoft publishes no charge for searching archived content. The cos
 impact: Medium. SharePoint and OneDrive web users in tenants that archive content gain an Archived filter, and SharePoint administrators handle the site reactivation requests it leads to.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; controls[1].ui/api; Why it matters; Governance controls; Open questions / absence: No dedicated tenant-wide Archived-filter switch is documented as of December 2026. | Found: Searched: 'Microsoft 365 Archive Archived filter search disable tenant admin switch Set-SPOTenant includeHiddenContent'; read Archive search overview, setup, manage, Search API and Restricted Content Discovery. No dedicated tenant-wide Archived-filter switch found. | Fix: In the summary, replace 'No admin switch is documented' with 'No dedicated tenant-wide Archived-filter switch is documented as of December 2026'. The body already distinguishes this gap from Restricted Content Discovery and Archive enablement.
-- [supported, minor] controls[2].note; Governance controls / behaviour: Admin-defined policies can still archive eligible files automatically when manual file archiving is disabled. | Found: Automatically archive inactive files (preview) ... Admin-defined policies can still archive eligible files automatically. | Fix: Append 'Automatic file archive policies are currently in preview.' to controls[2].note and the corresponding Governance controls explanation, as stated at https://learn.microsoft.com/microsoft-365/archive/archive-manage. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-manage
+- [supported, minor] summary; controls[1].ui/api; Why it matters; Governance controls; Open questions / absence: No dedicated tenant-wide Archived-filter switch is documented as of December 2026. | Found: Searched: Microsoft 365 Archive search Archived filter tenant disable admin switch Set-SPOTenant; read Archive search overview, setup, manage, Search API and Restricted Content Discovery. No dedicated tenant-wide filter switch found. | Fix: In the summary replace 'No admin switch is documented' with 'No dedicated tenant-wide Archived-filter switch is documented as of December 2026'. Archive enablement and Restricted Content Discovery are documented administrative controls, distinguished correctly in the body.
+- [supported, minor] controls[0].ui; Governance controls; Governance guidance: Before rollout / admin-path: Archive enablement uses Microsoft 365 admin center > Billing > Pay-as-you-go > Services > Microsoft 365 Archive > Connect a policy > Connection status. | Found: In the Microsoft 365 admin center, go to Billing > Pay-as-you-go. ... go to the Services tab and find Microsoft 365 Archive. Select Connect a policy, turn on the Connection status toggle for the billing policy, and then select Save. | Fix: Keep the cited setup path. Add: 'The Archive overview instead says to enable SharePoint Site Archive from the Settings page after connecting the billing policy; the setup page says connecting the policy turns Archive on.' Cite https://learn.microsoft.com/microsoft-365/archive/archive-overview. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-setup
+- [supported, minor] controls[2].note; Governance controls / behaviour: Admin-defined policies can still archive eligible files automatically when manual file archiving is disabled. | Found: Automatically archive inactive files (preview) SharePoint Advanced Management inactive files policies automatically archive eligible files ... Admin-defined policies can still archive eligible files automatically. | Fix: Append 'Automatic file archive policies are currently in preview.' to controls[2].note and the corresponding Governance controls explanation, citing https://learn.microsoft.com/microsoft-365/archive/archive-manage. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-manage
+- [supported, minor] controls[3].ui; Governance controls; Governance guidance: After rollout / admin-path: The manage page gives SharePoint admin center > Active sites > site > Archive > Reactivate for site reactivation. | Found: In the SharePoint admin center, go to Active sites ... In the left column, select a site that needs to be reactivated. ... On the command bar, select Archive. ... On the Archive pane, select Reactivate. | Fix: Keep the path supported by the cited manage page. Add: 'Microsoft's site attestation guidance gives a different route: SharePoint admin center > Sites > Archived sites > site > Reactivate.' Cite https://learn.microsoft.com/sharepoint/request-site-attestations. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-manage
 -->

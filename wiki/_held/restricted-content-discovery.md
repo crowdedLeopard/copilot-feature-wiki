@@ -4,8 +4,8 @@ title: "Restricted Content Discovery: how do you keep a SharePoint site out of C
 slug: "restricted-content-discovery"
 summary: "A per-site SharePoint setting that limits discovery of a site's content in organisation-wide search and Microsoft Copilot responses and removes AI entry points from the site. It changes discoverability, not permissions."
 created: "2026-11-22"
-updated: "2026-11-22"
-version: 1
+updated: "2026-12-15"
+version: 2
 tags: ["restricted-content-discovery","sharepoint","sharepoint-advanced-management","m365-copilot","oversharing","copilot-search","copilot-in-sharepoint","data-governance"]
 covers: []
 sources:
@@ -21,10 +21,10 @@ sources:
   - title: "Set-SPOTenant"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps"
     kind: "learn"
-  - title: "Get ready for Microsoft 365 Copilot and agents with SharePoint Advanced Management"
-    url: "https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management"
+  - title: "Restrict SharePoint site access with Microsoft 365 groups and Microsoft Entra security groups"
+    url: "https://learn.microsoft.com/sharepoint/restricted-access-control"
     kind: "learn"
-related: ["sharepoint-copilot-search-in-sharepoint-and-onedrive","sharepoint-html-pages","sharepoint-sharepoint-agents-in-teams-mobile","sensitivity-labels","auditing","ediscovery","declarative-agents"]
+related: ["sharepoint-copilot-search-in-sharepoint-and-onedrive","sharepoint-html-pages","sensitivity-labels","auditing","ediscovery","declarative-agents"]
 controls:
   - governs: "Whether a site's content is hidden from organisation-wide search and Copilot discovery, and AI entry points removed"
     scope: "site"
@@ -54,7 +54,7 @@ controls:
       docs: "https://learn.microsoft.com/sharepoint/restricted-content-discovery"
     note: "View status and download with Get-SPORestrictedContentDiscoverabilityReport."
 confidence: "high"
-dependents: 11
+dependents: 57
 changes:
   - date: "2026-11-22"
     note: "New concept page explaining Restricted Content Discovery, its licensing prerequisites and its site, tenant and reporting controls."
@@ -64,18 +64,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 72 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Corrected the 'Temporary by design' risk to Microsoft's wording that the restriction can be removed after review, and removed two checklist items that had no matching control."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
-  version: 1
+  status: "held"
+  date: "2026-12-15"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 69
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 0
-  hash: "5abc372d5859c57a62a13946bd83f5aa"
+  claims: 61
+  confirmed: 60
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 1
+  hash: "fdef40130d8a0262c1d295c56c4932a3"
 ---
 
 ## What it is
@@ -117,7 +121,7 @@ The Restricted Content Discovery page publishes no separate price or meter for t
 - **Site-context searches still return the content.** Searches started from site context and experiences such as Microsoft 365 Feed and Recommendations are not affected.
 - **OneDrive is out of scope.** Microsoft says the setting is not supported for OneDrive sites, so files kept there are outside it.
 - **Delegation shifts the control.** When site administrators are allowed to manage the setting, they can manage it for their own sites, and Microsoft says they must give a justification for a change.
-- **Temporary by design.** A restriction left in place after the review hides the site from Copilot indefinitely.
+- **Temporary by design.** After the review is complete, you can remove the restriction and allow the sites to become discoverable again.
 
 ## Governance controls
 
@@ -141,8 +145,6 @@ Check a single site with `Get-SPOSite -Identity <site-url> | Select RestrictCont
 - Run the report from the table below to list every site where the setting is on, and compare it with the sites you meant to restrict.
 - Confirm which of your sites carry the Restricted tag and whether each is still under review.
 - Check whether tenant delegation is on, and who can therefore manage the setting.
-- Review the permissions on each restricted site, because the setting does not change them.
-- Search the Purview audit log for the enable, disable and justification events.
 - Test after a change on large sites, allowing for index propagation before judging the result.
 
 ## Open questions
@@ -151,15 +153,12 @@ Check a single site with `Get-SPOSite -Identity <site-url> | Select RestrictCont
 - What are the exact names of the Purview audit events? The page lists enabling, disabling and justifications but no event names.
 - Is there a Microsoft Graph or REST equivalent of the per-site setting? None is documented at the time of writing.
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risks and limits: Temporary by design / behaviour: A restriction left in place after the review hides the site from Copilot indefinitely. | Found: Searched: SharePoint Restricted Content Discovery policy expiration automatically duration indefinite; "Restricted Content Discovery" "expire" price meter. Read RCD and catalog management in full and agent-access guidance; none states indefinite duration. | Fix: Replace the sentence with: 'After the review is complete, you can remove the restriction and allow the sites to become discoverable again.' This is stated at https://learn.microsoft.com/sharepoint/restricted-content-discovery.
+- [contradicted, blocker] Why it matters, comparison with Restricted Access Control; Risks and limits, Discovery is hidden / applicability: Restricted Access Control stops users outside a named group from accessing the site at all. | Found: For shared channel sites, restricted access control applies only to internal users in the resource tenant. External participants accessing the shared channel from another tenant aren't evaluated against the restricted access control policy. | Fix: In the comparison sentence, replace 'users outside a named group' with 'internal users outside the configured access-control groups'. Qualify the recommendation in Risks and limits by adding: 'On shared channel sites, Restricted Access Control does not evaluate external participants from other tenants.' The exception is documented at https://learn.microsoft.com/sharepoint/restricted-access-control#shared-and-private-channel-sites. | Source: https://learn.microsoft.com/sharepoint/restricted-access-control
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: including recently interacted files / behaviour: The discovery restriction includes recently interacted files. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place. | Fix: Add: 'The Restricted Content Discovery guide includes recently interacted files, but Microsoft's Copilot Search guide describes an exception for content a user owns or recently interacted with, and its SAM licensing feature table describes a recent-interaction exception for Copilot Business Chat.' These differing descriptions are at https://learn.microsoft.com/copilot/manage/copilot-search-manage and https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [supported, minor] Cost and licensing: Copilot licence price; sources / cost: Microsoft directs readers to Copilot pricing and licensing resources rather than publishing Copilot licence prices on the Restricted Content Discovery page. | Found: Before you purchase or assign licenses, confirm eligibility in the Microsoft Product Terms, and Microsoft Copilot pricing and plans. | Fix: Add these Microsoft pages relied on but missing from sources: https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing, https://learn.microsoft.com/copilot/manage/copilot-search-manage and https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license. The first directs readers to pricing and plans; the latter two document exceptions to discovery restrictions. | Source: https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The setting is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand **Sites** and select **Active sites**. 2. Select the site you want to configure. 3. Open the **Settings** tab, and then turn **Restrict content from Microsoft Copilot** on. | Fix: Keep the path. Add to controls[0].note: 'The Copilot readiness guide instead labels the setting Restrict content discovery > On on the same Settings tab.' That differing label is documented at https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [supported, minor] controls[0].api; Governance controls: first row / command: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables the site's restriction. | Found: ### Use PowerShell Open PowerShell as an administrator and run the following command: ```powershell Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true ``` | Fix: Keep the command. Add to controls[0].note: 'The Set-SPOSite reference lists RestrictContentOrgWideSearch as Boolean but omits it from its list of valid parameters for Groups site collections; the Restricted Content Discovery guide gives this command without that qualification.' Both https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps and https://learn.microsoft.com/sharepoint/restricted-content-discovery were read. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [contradicted, minor] What to check: review permissions / consistency: The permissions-review control named in What to check has a corresponding controls-table row. | Found: Review the permissions on each restricted site, because the setting does not change them. The table contains only the site restriction, tenant delegation and the restricted-site inventory report. | Fix: Remove the checklist bullet 'Review the permissions on each restricted site, because the setting does not change them.' Keep the permissions warning in the body; do not add a row.
-- [contradicted, minor] What to check: search Purview audit log / consistency: The audit-log search control named in What to check has a corresponding controls-table row. | Found: Search the Purview audit log for the enable, disable and justification events. The table contains only the site restriction, tenant delegation and the restricted-site inventory report. | Fix: Remove the checklist bullet 'Search the Purview audit log for the enable, disable and justification events.' Keep the auditing guidance in the body; do not add a row.
+- [supported, minor] What it is, opening paragraph / behaviour: The restriction limits discovery of site content, including recently interacted files, in organization-wide search and Copilot responses. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place. | Fix: Keep the cited feature page's description, and append: 'Microsoft documentation differs here: Manage Microsoft Copilot Search says the restriction has an exception when a user owns or has recently interacted with the content.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites, which says 'unless a user owns or has recently interacted with content on those sites'. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] Cost and licensing, second paragraph / licensing: Copilot licence pricing is referred to Microsoft's licensing pages rather than published on the Restricted Content Discovery page. | Found: Before you purchase or assign licenses, confirm eligibility in the Microsoft Product Terms, and Microsoft Copilot pricing and plans. | Fix: Add the supporting licensing page to sources: https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing. It links readers to Microsoft's Copilot pricing and plans. | Source: https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-licensing
+- [supported, minor] controls[0].ui / admin-path: The UI path is SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the path supported by the feature page. Add to its note: 'Microsoft's Copilot readiness guide labels the setting Restrict content discovery > On instead.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which says 'Under Restrict content discovery, select On.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

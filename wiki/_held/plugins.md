@@ -5,7 +5,7 @@ slug: "plugins"
 summary: "A plugin is an installable package of skills, MCP servers and connectors that extends Copilot and agents. Administrators decide which publishers, users and individual packages are allowed, installed or blocked."
 created: "2026-11-23"
 updated: "2026-12-15"
-version: 3
+version: 4
 tags: ["plugins","m365-copilot","cowork","agent-and-plugin-access","tools","skills","mcp","m365-admin-center","admin-controls","agent-365"]
 covers: ["agent-and-plugin-access"]
 sources:
@@ -56,6 +56,9 @@ sources:
     kind: "learn"
   - title: "Create configurationMonitor"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    kind: "learn"
+  - title: "Microsoft Agent 365"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"
     kind: "learn"
 related: ["mcp","app-management","declarative-agents","spending-policies","copilot-credits","cloud-policy","word-legal-plugins-in-copilot","microsoft-copilot-studio-discover-and-add-skills-from-the-skill-catalog"]
 controls:
@@ -113,7 +116,7 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    note: "Beta; needs Agent 365 licence. Unblocking the package restores access to its agents."
+    note: "Beta; needs Agent 365 licence. Unblocking the plugin package restores access to its associated agents only if any underlying MCP server it requires is also unblocked."
   - governs: "Whether the legal plugin is available in Copilot in Word desktop"
     scope: "group"
     ui:
@@ -141,18 +144,22 @@ changes:
     note: "Corrected after verification: extended the publisher-category and per-plugin availability paths to the final choice, and limited the Purview audit statements to worldwide tenants, since Purview features are not yet supported for Cowork in GCC."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 118 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-15"
+    note: "Corrected after verification: unblocking a plugin restores its agents only once any MCP server it needs is unblocked; open question on Tools Registry licensing narrowed using the Agent 365 service description."
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 121 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
   status: "held"
   date: "2026-12-15"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 118
-  confirmed: 117
+  claims: 121
+  confirmed: 119
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a1e8c37665327a6bb9afc55f77609bd2"
+  contradicted: 2
+  attempts: 2
+  hash: "b138aa6afff77b262fdbe0a03721350d"
 ---
 
 ## What it is
@@ -205,7 +212,7 @@ Microsoft's plugin cost page says costs vary by product and distribution route, 
 <tr><td data-label="Control"><strong>Whether users can access agents and plugins at all, or only selected users and groups</strong><br><small>Tenant</small><br><small class="controls__note">UI options: All users (the default), No users, Specific users or groups. API is the TCM preview (applyOnce, resourceType microsoft.agent.useraccess): everyone or noOne only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups can use an individual plugin</strong><br><small>App</small><br><small class="controls__note">Beta; needs Agent 365 licence. Request body sets availableTo and allowedUsersAndGroups.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Plugins › plugin › Users › availability option <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups have a plugin installed for them</strong><br><small>App</small><br><small class="controls__note">Beta. Request body sets deployedTo and acquireUsersAndGroups. In the installation pane, choose All users or Specific users or groups, then select Next and Install.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › plugin › Install <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a plugin package is blocked for all users and agents</strong><br><small>App</small><br><small class="controls__note">Beta; needs Agent 365 licence. Unblocking the package restores access to its agents.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Plugins › plugin › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a plugin package is blocked for all users and agents</strong><br><small>App</small><br><small class="controls__note">Beta; needs Agent 365 licence. Unblocking the plugin package restores access to its associated agents only if any underlying MCP server it requires is also unblocked.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Plugins › plugin › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the legal plugin is available in Copilot in Word desktop</strong><br><small>Group</small><br><small class="controls__note">Setting name from the Manage Copilot for legal page; the Cowork legal plugin is governed on the Tools page.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Legal Skills in M365 Copilot in Word <a href="https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-for-legal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -229,7 +236,7 @@ Administrator-installed plugins can't be removed by target users, who can only t
 
 ## Open questions
 
-- Does the Tools page in the admin centre need a Microsoft Agent 365 licence? The pages read state the licence requirement only for the Package Management API.
+- Microsoft's Agent 365 service description lists viewing plugins, skills and MCP servers in Tools Registry as a core capability included with a Microsoft cloud subscription. The Package Management API separately requires Microsoft Agent 365.
 - What is the default for **Agent and plugin access**? Its page doesn't state one.
 - TCM preview documents automation for publisher categories and all-users/no-users access; its useraccess schema does not document specific-user or group assignment.
 - The Cowork page words availability as available to all users, specific users or groups, or Block, while the Agent 365 page words it as All users, No users or Specific users and groups. Which labels does the current portal show?
@@ -238,7 +245,8 @@ Administrator-installed plugins can't be removed by target users, who can only t
 <!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[4].note / behaviour: Unblocking the plugin package restores access to its agents. | Found: Unblock Plugin: Requires the underlying MCP server to be unblocked before the plugin becomes usable. | Fix: Replace the final sentence of controls[4].note and its rendered table note with: "Unblocking the plugin package restores access to its associated agents only if any underlying MCP server it requires is also unblocked." | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [contradicted, blocker] Risks and limits: Some plugins sit outside the Tools page / default: The Dynamics 365 Customer Service plugin for Cowork is on by default. | Found: The plugin is turned off by default, so each user enables it before its skills and connectors become available in their Cowork conversations. ... Dynamics 365 Customer Service and Sales integrations are enabled by default | Fix: Replace 'Dynamics 365 Customer Service and Sales plugins for Cowork are on by default' with 'Dynamics 365 Customer Service and Sales integrations are enabled by default; installed Cowork plugins are initially turned off, and each user enables them.' The cited Cowork management page distinguishes integration enablement from plugin activation. | Source: https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins
+- [contradicted, blocker] Risks and limits: Some plugins sit outside the Tools page / default: The Dynamics 365 Sales plugin for Cowork is on by default. | Found: Enable the Sales plugin in Cowork ... Turn on the toggle for **Sales** to enable the plugin for Dynamics 365 Sales. | Fix: Apply the same sentence replacement as for Customer Service: 'Dynamics 365 Customer Service and Sales integrations are enabled by default; installed Cowork plugins are initially turned off, and each user enables them.' This wording is supported by https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins. | Source: https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: Tools-page licensing / absence: The cited management pages state an Agent 365 licence requirement only for the Package Management API, leaving Tools-page licensing as an open question. | Found: Core capability included with Microsoft cloud subscription View Microsoft, third-party and custom plugins, skills and MCP servers in one registry (Tools Registry) | Microsoft 365 admin center | Yes | Yes | No | Fix: The uncertainty is accurate for the cited management pages but can now be narrowed. Replace the first Open questions bullet with: "Microsoft's Agent 365 service description lists viewing plugins, skills and MCP servers in Tools Registry as a core capability included with a Microsoft cloud subscription. The Package Management API separately requires Microsoft Agent 365." Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
+- [supported, minor] Governance controls: TCM preview / availability: TCM is available only in the global service. | Found: TCM is available only in the global service, not in national clouds. | Fix: Replace 'TCM is available only in the global service' with 'The TCM remediation and applyOnce preview resource page says TCM is global-service only; the Create configurationMonitor reference instead lists Global service, US Government L4 and US Government L5 as available.' Cite https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta alongside the existing resource-page citation. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
 -->

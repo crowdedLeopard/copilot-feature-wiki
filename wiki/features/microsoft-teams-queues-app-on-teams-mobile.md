@@ -125,10 +125,12 @@ changes:
     note: "Corrected: removed the unqualified statement about when a queue's No Agents Opted/Logged In handling applies, and the checklist step that relied on it."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-15"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-15"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -232,8 +234,8 @@ cost: Medium. Microsoft's Queues app page requires both a Teams Phone and a Team
 impact: Medium. Call queue representatives and supervisor leads who already hold the Queues app licences notice it; other Teams users do not get the app.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's verified launched status, default-on availability and medium cost. | Found: action: "prepare"; status: "launched"; defaultState: "on"; cost: "medium". The action scale specifies act-now for a launched, automatic change with a decision to take and medium-or-higher risk or cost. | Fix: Change action from "prepare" to "act-now": the feature is launched, reaches eligible users without admin action, and the briefing rates its cost medium and asks administrators to review existing permissions.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's launched, default-on change with medium cost and administrative decisions to take. | Found: action: "prepare"; status: "launched"; defaultState: "on"; cost: "medium". The action scale specifies act-now for a launched automatic change with a control or decision and medium-or-higher risk or cost. | Fix: Change action from "prepare" to "act-now": the change is launched, reaches eligible users without administrator action, and the briefing rates cost medium while asking administrators to review queue and policy permissions.
 -->
