@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "February CY2027"
+targetDate: "March CY2027"
 previewDate: "January CY2027"
 risk: "medium"
 cost: "low"
@@ -78,8 +78,8 @@ controls:
     note: "Requires the Audit Logs or View-Only Audit Logs role. Run the cmdlet in Exchange Online PowerShell."
 confidence: "medium"
 created: "2026-12-12"
-updated: "2026-12-12"
-roadmapModified: "2026-12-11T23:02:19"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T00:09:13"
 changes:
   - date: "2026-12-12"
     note: "New briefing: planned DLP checks on files uploaded, referenced or attached in Cowork prompts, with today's prompt-text-only coverage and licensing."
@@ -93,19 +93,23 @@ changes:
     note: "Corrected: Why it matters no longer says tenants without a Copilot DLP policy have no file protection at all; it now says not to assume the planned file checks cover users outside a policy's scope."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
-version: 3
+  - date: "2026-12-16"
+    note: "Corrected: Why it matters now says Copilot-location DLP does not scan files uploaded into Cowork prompts, rather than that no DLP policy reads them; general availability target updated to March CY2027 to match the roadmap."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
-  version: 3
+  status: "verified"
+  date: "2026-12-16"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "6a747723187255f82c8d0d840f7aca53"
+  hash: "008dc9dfb9212f036581190d6d329184"
 ---
 
 ## What's changing
@@ -116,11 +120,11 @@ According to the roadmap, this covers local uploads, OneDrive and SharePoint fil
 
 It changes what Learn documents today. The Copilot DLP page says that "DLP can't scan the contents of files that you upload directly into prompts" and that DLP checks only the text typed into the prompt; its SIT conditions for prompts and web search detect text entered directly into a Copilot or Cowork prompt. Policies already use the location **Microsoft Copilot, Copilot Chat, and Copilot Cowork**.
 
-The roadmap status is In development, with preview targeted for January CY2027 and general availability for February CY2027, on the web, in the Worldwide (Standard Multi-Tenant) cloud.
+The roadmap status is In development, with preview targeted for January CY2027 and general availability for March CY2027, on the web, in the Worldwide (Standard Multi-Tenant) cloud.
 
 ## Why it matters
 
-Today a user can drop a spreadsheet of customer card numbers into a Cowork prompt and no DLP policy reads it, even where the same numbers typed into the prompt would be blocked by the prompt-text protection, which Learn marks as preview and rolling out; check availability in the tenant. This change closes that gap with the SITs already chosen for Copilot policies, so the quality of those policies decides what gets blocked: a broad SIT that is tolerable on short prompts may block many everyday files.
+Today, Copilot-location DLP does not scan a spreadsheet of customer card numbers uploaded into a Cowork prompt, even where the same numbers typed into the prompt would be blocked by the prompt-text protection, which Learn marks as preview and rolling out; check availability in the tenant. This change closes that gap with the SITs already chosen for Copilot policies, so the quality of those policies decides what gets blocked: a broad SIT that is tolerable on short prompts may block many everyday files.
 
 Microsoft has not stated whether existing Copilot DLP policies start evaluating files automatically when this arrives, or whether an administrator must opt in. The roadmap's wording that existing setup is reused suggests existing rules will matter, so expect user-facing blocks and help desk questions if broad rules are in place, and do not assume the planned Copilot DLP file checks protect users outside the scope of a Copilot DLP policy.
 
@@ -155,7 +159,7 @@ No meter is documented for this feature at the time of writing (December 2026). 
 - **Classifiers:** built-in and custom SITs (roadmap). Sensitivity labels are a separate condition.
 - **Roles:** Learn lists Microsoft Entra AI Admin, Purview Data Security AI Admin, the Purview Data Security AI Admins group, Purview Compliance Administrator, Compliance Data Administrator, Information Protection, Information Protection Admin, Security Administrator and Microsoft Entra Global Admin as able to create or edit policies for this location.
 - **Cloud and platform:** Worldwide (Standard Multi-Tenant); web.
-- **Rollout:** preview targeted January CY2027, general availability February CY2027.
+- **Rollout:** preview targeted January CY2027, general availability March CY2027.
 
 ## Governance guidance
 
@@ -200,10 +204,4 @@ The roadmap says file checking reuses existing Copilot DLP policies, and Learn d
 risk: Medium. Today Learn says DLP does not scan files uploaded into Cowork prompts; the roadmap says existing Copilot DLP policies will start checking files, so users may meet new blocks, and Microsoft has not stated whether that happens without admin action.
 cost: Low. The known cost is admin time to review Copilot DLP policies and their sensitive information types; which licence covers checking files in Cowork prompts is not yet published, and Learn already requires E5 for the web-search action.
 impact: Medium. Cowork users in tenants with Copilot DLP policies notice when a file they upload or attach is blocked; compliance teams see new matches in audit and Activity explorer.
--->
-
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters: first sentence; Risk assessment: Data exposure; rationale: risk / behaviour: Today's Copilot DLP documentation says uploaded prompt file contents are not scanned; Why it matters describes this as no DLP policy reading the spreadsheet. | Found: DLP can't scan the contents of files that you upload directly into prompts, so evaluation of the uploaded file for sensitive data doesn't occur. | Fix: Replace the first sentence of Why it matters with: "Today, Copilot-location DLP does not scan a spreadsheet of customer card numbers uploaded into a Cowork prompt, even where the same numbers typed into the prompt would be blocked by the prompt-text protection, which Learn marks as preview and rolling out; check availability in the tenant." This limits the claim to the documented prompt-processing gap rather than suggesting that no other DLP protection can inspect an upload. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

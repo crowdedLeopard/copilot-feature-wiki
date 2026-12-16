@@ -86,10 +86,12 @@ changes:
     note: "Corrected: the data exposure and autonomy bullets now say only what the release notes describe, and the controls notes now say what the two cookie policies govern; added Learn sources for policy enforcement, Teams cookie issues and controlled rollout."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -183,8 +185,8 @@ cost: Low. The only cost the sources show is helpdesk and admin time to update g
 impact: Low. Only users who open the Cookies page in Edge Settings see the new wording; no source says cookie behaviour itself changes.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls table / behaviour: CookiesAllowedForUrls does not support recommended configuration. | Found: Can be recommended: No GP path (Recommended): N/A | Fix: Append to controls[1].note: "The Teams troubleshooting article at https://learn.microsoft.com/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop describes a mandatory or recommended policy, but the CookiesAllowedForUrls reference explicitly lists 'Can be recommended: No'." | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls
+- [supported, minor] controls[1].note; Governance controls table / behaviour: CookiesAllowedForUrls supports mandatory configuration only, with no recommended path. | Found: Can be mandatory: Yes Can be recommended: No GP path (Recommended): N/A | Fix: Append to controls[1].note and its rendered table note: "The Teams troubleshooting article at https://learn.microsoft.com/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop describes a mandatory or recommended policy, but the CookiesAllowedForUrls reference explicitly lists 'Can be recommended: No'." | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/cookiesallowedforurls
 -->

@@ -4,8 +4,8 @@ title: "Teams events policy: who can create webinars and town halls, and who can
 slug: "events-policy"
 summary: "The Teams events policy is a per-user Teams policy that decides whether organisers can create webinars, town halls and immersive events, who can attend them, and whether those events can be recorded and transcribed."
 created: "2026-12-11"
-updated: "2026-12-12"
-version: 2
+updated: "2026-12-16"
+version: 3
 tags: ["events-policy","teams","teams-events","immersive-events","admin-controls","powershell","policy"]
 covers: []
 sources:
@@ -120,7 +120,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsEventsPolicy -Identity <policy name> -TranscriptionForTownhall Disabled"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy"
-    note: "On by default. For events up to 1,000 attendees use -TranscriptionForWebinar."
+    note: "On by default. For events up to 1,000 attendees use -TranscriptionForWebinar. The cmdlet reference documents Enabled/Disabled; the transcription admin page prints $true/$false in its PowerShell examples."
   - governs: "Whether organisers can schedule immersive events"
     scope: "user"
     ui:
@@ -133,7 +133,7 @@ controls:
       docs: "https://learn.microsoft.com/microsoftteams/immersive-events"
     note: "Immersive events retire on April 2, 2027."
 confidence: "high"
-dependents: 4
+dependents: 10
 changes:
   - date: "2026-12-11"
     note: "New page: what the Teams events policy controls, its defaults, how it is assigned and where each setting lives."
@@ -145,18 +145,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Corrected the town hall transcription control's note: the cmdlet reference documents Enabled/Disabled values, while the transcription admin page's PowerShell examples use $true/$false."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
-  version: 2
+  status: "verified"
+  date: "2026-12-16"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "c3dcca56fc4c12d1d67855649fca9e30"
+  hash: "b8b72015b4989cae32a3fbbeb482334c"
 ---
 
 ## What it is
@@ -209,7 +213,7 @@ The events policy pages publish no separate licence or charge for the policy its
 <tr><td data-label="Control"><strong>Who can attend events optimised for a large audience</strong><br><small>User</small><br><small class="controls__note">Default is Everyone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Who can attend events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which events policy applies to which users and groups</strong><br><small>Group</small><br><small class="controls__note">Groups are assigned on the Group policy assignment tab. Direct assignment beats group; users with neither get the global policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Manage users › Assign users <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Grant-CsTeamsEventsPolicy -Group &lt;group&gt; -Rank &lt;rank&gt; -Policy &lt;policy name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamseventspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether events optimised for a large audience can be recorded</strong><br><small>User</small><br><small class="controls__note">For events up to 1,000 attendees use Record events up to 1k attendees or -RecordingForWebinar.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Recording &amp; transcription › Record events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -RecordingForTownhall Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether transcription is allowed in events optimised for a large audience</strong><br><small>User</small><br><small class="controls__note">On by default. For events up to 1,000 attendees use -TranscriptionForWebinar.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Transcription for events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -TranscriptionForTownhall Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether transcription is allowed in events optimised for a large audience</strong><br><small>User</small><br><small class="controls__note">On by default. For events up to 1,000 attendees use -TranscriptionForWebinar. The cmdlet reference documents Enabled/Disabled; the transcription admin page prints $true/$false in its PowerShell examples.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Transcription for events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -TranscriptionForTownhall Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether organisers can schedule immersive events</strong><br><small>User</small><br><small class="controls__note">Immersive events retire on April 2, 2027.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Immersive events <a href="https://learn.microsoft.com/microsoftteams/immersive-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -ImmersiveEvents Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/immersive-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -230,9 +234,3 @@ Teams Administrator can manage everything in the Teams admin center and its asso
 - When will Microsoft drop the preview note from the `Set-CsTeamsEventsPolicy` and `Grant-CsTeamsEventsPolicy` references, and does it mean any behaviour may still change?
 - How does the events policy's `-AllowEngagementReport` interact with the meeting policy's **Attendance and engagement report** setting for events?
 - When will the `-Registration` setting take effect, and what will turning it off do to existing registrations?
-
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[6].api / command: Set-CsTeamsEventsPolicy -Identity <policy name> -TranscriptionForTownhall Disabled prohibits town hall transcription. | Found: -TranscriptionForTownhall Determines whether transcriptions are allowed in a events optimized for a large audience. Disabled: Prohibit transcriptions in events optimized for a large audience. | Fix: Keep the call. Add to controls[6].note and its rendered note: 'The cmdlet reference documents Enabled/Disabled, while https://learn.microsoft.com/microsoftteams/meeting-transcription-captions prints $true/$false in its PowerShell examples.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy
--->

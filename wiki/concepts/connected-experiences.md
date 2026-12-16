@@ -149,14 +149,16 @@ changes:
     note: "Corrected: the Group Policy path now ends at the policy setting to select, and the Intune route now also gives the path in Microsoft's Intune article, Apps > Policies for Microsoft 365 > Create."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 99 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 99
+  confirmed: 99
   unconfirmed: 0
   contradicted: 0
   attempts: 0

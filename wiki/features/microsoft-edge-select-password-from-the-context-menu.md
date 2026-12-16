@@ -115,10 +115,12 @@ changes:
     note: "Correction: the page now cites the Stable release notes listing Select Password under Version 159.0.4402.55 (December 10, 2026) as a controlled feature rollout, updates the rollout open question, and refines two control notes."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"

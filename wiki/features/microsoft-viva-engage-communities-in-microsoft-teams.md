@@ -34,8 +34,8 @@ sources:
   - title: "Manage Viva Engage Core user licenses in Microsoft 365"
     url: "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365"
     kind: "learn"
-  - title: "Set-CsTeamsMessagingPolicy"
-    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy"
+  - title: "Set-CsTeamsMessagingConfiguration"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration"
     kind: "learn"
   - title: "Update servicePrincipal"
     url: "https://learn.microsoft.com/graph/api/serviceprincipal-update"
@@ -43,14 +43,17 @@ sources:
 videos: []
 related: ["microsoft-viva-engage-community-membership-management-in-teams-for-ios-and-android","microsoft-viva-engage-pinned-resources-and-related-communities-in-teams-for-ios","microsoft-viva-experts-and-verified-answers-in-communities-in-engage-and-teams-for-ios-and","microsoft-viva-engage-more-for-you-feed-when-opening-posts","content-moderation"]
 controls:
-  - governs: "Whether Viva Engage communities appear in Teams for the organisation or for users and groups"
+  - governs: "Whether Viva Engage communities appear in Teams for the organisation"
     scope: "tenant"
     ui:
       surface: "Teams admin center"
-      path: "Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage > communities in Teams"
+      path: "Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams"
       docs: "https://learn.microsoft.com/microsoftteams/teams-viva-experiences"
-    api: null
-    note: "Enabled by default. Custom policies for users & groups can be used in place of the org-wide default. Also controls community content in What's happening across your organization."
+    api:
+      kind: "powershell"
+      call: "Set-CsTeamsMessagingConfiguration -Communities Disabled"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration"
+    note: "Enabled by default. Also controls community content in What's happening across your organization. The PowerShell reference warns the feature is not fully released, so -Communities has no effect yet."
   - governs: "Whether users can sign in to the Viva Engage enterprise application, a prerequisite for Engage in Teams"
     scope: "tenant"
     ui:
@@ -64,7 +67,7 @@ controls:
     note: "The request body sets accountEnabled. Affects Viva Engage sign-in generally, not only communities in Teams."
 confidence: "high"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-16"
 roadmapModified: "2026-07-28T22:43:45"
 changes:
   - date: "2026-12-10"
@@ -73,19 +76,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 71 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-16"
+    note: "Corrected: removed custom-policy targeting and the public preview claim; added the documented Set-CsTeamsMessagingConfiguration -Communities parameter with Microsoft's warning that it has no effect yet; completed the admin path."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-15"
-  version: 1
+  status: "verified"
+  date: "2026-12-16"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 69
-  unconfirmed: 4
-  contradicted: 1
-  attempts: 1
-  hash: "19e5f6904cb42334f3ec72349be61ff1"
+  claims: 71
+  confirmed: 71
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "bc02ab3a80492afa2f424806dccd58f7"
 ---
 
 ## What's changing
@@ -96,7 +103,7 @@ Inside Teams, users can browse and join communities, read the community feed, po
 
 Microsoft's admin page states that communities and storylines in Teams are both enabled by default across the organisation, and each can be turned off separately in the Teams admin center.
 
-The roadmap item is marked Launched, with a preview date of February CY2026 and a target date of June CY2026, across General Availability, Preview and Targeted Release phases. The Microsoft Learn admin page still describes the communities experience in Teams as public preview at the time of writing (December 2026), while describing storylines in Teams as generally available.
+The roadmap item is marked Launched, with a preview date of February CY2026 and a target date of June CY2026, across General Availability, Preview and Targeted Release phases. The Microsoft Learn admin page describes storylines in Teams as generally available.
 
 ## Why it matters
 
@@ -114,10 +121,10 @@ If nobody acts, communities appear in Teams for users. Expect questions from use
 - The Teams experience depends on the Viva Engage enterprise application in Microsoft Entra ID being enabled for user sign-in.
 
 **Autonomy & actions**
-- No change: the experience adds no automated actions. Delegated posting in Teams relies on delegates already set up in Viva Engage.
+- Delegated posting in Teams relies on delegates already set up in Viva Engage.
 
 **Change & support**
-- On by default, so users meet a new section in Teams navigation without notice. The Teams messaging setting for **communities in Teams** turns it off for the organisation or for users and groups under a custom policy.
+- On by default, so users meet a new section in Teams navigation. The Teams messaging setting for **communities in Teams** turns it off for the organisation.
 - Several Engage features are only in the Engage app or web experience, and the admin page lists several right-rail features, such as community campaigns and events, as not yet supported. Expect support questions from community admins.
 
 ## Cost and licensing
@@ -138,7 +145,7 @@ Community analytics inside Teams requires a premium Viva Engage licence. The set
 ## Governance guidance
 
 ### Before rollout
-- Decide whether communities should appear in Teams for everyone, for some users and groups, or for no one, and set **communities in Teams** in the Teams admin center messaging settings to match.
+- Decide whether communities should appear in Teams for the organisation, and set **communities in Teams** in the Teams admin center messaging settings to match.
 - Check that the Viva Engage enterprise application in the Microsoft Entra admin center has **Enabled for users to sign-in?** set to **Yes**, if communities are to appear in Teams.
 - Confirm whether your Engage network uses segmentation or is a spoke tenant in a multi-tenant organisation, since the admin page states the experience is not usable or does not show MTO communities there.
 
@@ -148,7 +155,6 @@ Community analytics inside Teams requires a premium Viva Engage licence. The set
 
 ### After rollout
 - Review public communities whose content is now easier to discover from Teams, with their community admins.
-- Recheck the Microsoft Learn admin page for the move of the communities experience in Teams from public preview to general availability.
 
 ## Governance controls
 
@@ -157,17 +163,16 @@ Community analytics inside Teams requires a premium Viva Engage licence. The set
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Viva Engage communities appear in Teams for the organisation or for users and groups</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default. Custom policies for users &amp; groups can be used in place of the org-wide default. Also controls community content in What's happening across your organization.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Settings &amp; policies › Global (Org-wide default) settings › Messaging › Viva Engage › communities in Teams <a href="https://learn.microsoft.com/microsoftteams/teams-viva-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Viva Engage communities appear in Teams for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default. Also controls community content in What's happening across your organization. The PowerShell reference warns the feature is not fully released, so -Communities has no effect yet.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Settings &amp; policies › Global (Org-wide default) settings › Messaging › Messaging settings › Viva Engage › communities in Teams <a href="https://learn.microsoft.com/microsoftteams/teams-viva-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingConfiguration -Communities Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can sign in to the Viva Engage enterprise application, a prerequisite for Engage in Teams</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets accountEnabled. Affects Viva Engage sign-in generally, not only communities in Teams.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Identity › Applications › Enterprise Applications › Viva Engage › Properties › Enabled for users to sign-in? <a href="https://learn.microsoft.com/microsoftteams/teams-viva-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/servicePrincipals/{id}</code> <a href="https://learn.microsoft.com/graph/api/serviceprincipal-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The **communities in Teams** toggle sits in Teams messaging settings and can be set in the org-wide default or in custom policies for users and groups. It also governs community content in the **What's happening across your organization** section, which has no separate setting. The **storylines in Teams** toggle is a separate setting, set independently. The Microsoft Entra sign-in setting for the Viva Engage enterprise application is a prerequisite for Engage experiences in Teams, not a setting specific to communities.
+The **communities in Teams** toggle sits in the Teams admin center's org-wide messaging settings. It also governs community content in the **What's happening across your organization** section, which has no separate setting. The **storylines in Teams** toggle is a separate setting, set independently. Microsoft documents Set-CsTeamsMessagingConfiguration -Communities (Enabled or Disabled) for the whole tenant, but warns that the setting currently has no effect, so it is not a working replacement for the admin centre toggle. The Microsoft Entra sign-in setting for the Viva Engage enterprise application is a prerequisite for Engage experiences in Teams, not a setting specific to communities.
 
 ## Open questions
 
-- Will the Microsoft Learn admin page move the communities experience in Teams from public preview to general availability, to match the roadmap's Launched status? Watch the Teams admin page.
-- Will a Set-CsTeamsMessagingPolicy parameter for communities in Teams be documented? Watch the MicrosoftTeams PowerShell reference.
+- When will the documented Set-CsTeamsMessagingConfiguration -Communities setting take effect? Watch the MicrosoftTeams PowerShell reference.
 - Do Microsoft Entra B2B guests who are members of Engage communities see those communities in Teams? Watch the Teams admin page and Message center.
 - When will the right-rail features listed as not yet supported, such as community campaigns and events, arrive in Teams?
 
@@ -175,16 +180,4 @@ The **communities in Teams** toggle sits in Teams messaging settings and can be 
 risk: Medium. Engage communities become visible in Teams for everyone by default; the content is existing Engage content under Engage's own compliance standards, but it reaches a much wider audience and needs a deliberate decision on the messaging setting.
 cost: Low. Users on bundled Microsoft 365 plans such as Microsoft 365 Enterprise receive a Viva Engage Core licence; the cost is admin time and communications. Community analytics in Teams needs a premium Viva Engage licence.
 impact: High. Communities appear in the Teams navigation pane for users by default, changing what most Teams users see in Chat or Teams and Channels.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].governs and note; Risk assessment: Change & support; Governance guidance; Governance controls / applicability: The communities setting can be targeted to users and groups through custom policies instead of the org-wide default. | Found: Searched: '"communities in Teams" "Custom policies"'. Read teams-viva-experiences, unified-policy search excerpts and Set-CsTeamsMessagingConfiguration; no feature-specific custom-policy support. | Fix: Remove the claims about targeting communities through custom policies for users and groups. Use 'Whether Viva Engage communities appear in Teams for the organisation' for controls[0].governs and the table heading. Replace the first Before rollout bullet with 'Decide whether communities should appear in Teams for the organisation, and set communities in Teams in the Teams admin center messaging settings to match.' Elsewhere retain only the documented organisation-wide control.
-- [contradicted, blocker] controls[0].api; Governance controls table; Open questions: PowerShell / absence: Microsoft has not documented automation for the communities-in-Teams setting. | Found: This setting enables/disables Viva Engage Communities integration across the whole tenant. ... This feature has not been fully released yet, so the setting will have no effect. | Fix: Replace the blanket 'Not yet documented' statement with 'Microsoft documents Set-CsTeamsMessagingConfiguration -Identity Global -Communities <Enabled|Disabled> for the whole tenant, but warns that the setting currently has no effect.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration and preserve that warning wherever the command is shown; do not present it as an effective replacement for the admin UI. Replace the PowerShell open question with 'When will the documented Set-CsTeamsMessagingConfiguration -Communities setting take effect?' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration
-- [unsupported, blocker] What's changing; Governance guidance: After rollout; Open questions: public preview / availability: The Microsoft Learn admin page still describes communities in Teams as public preview in December 2026. | Found: Searched: '"communities in Teams" "public preview"'; '"teams-viva-experiences" "preview"'. Read teams-viva-experiences in full and relevant search excerpts; its current note no longer labels communities public preview. | Fix: Remove the statement that the admin page still describes communities as public preview, and remove that premise from After rollout and the first Open questions bullet. Retain the roadmap's Launched status and the supported statement that the admin page describes storylines as generally available.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The experience adds no automated actions. | Found: Searched: '"communities in Teams" "automated actions" "notice"'. Read teams-viva-experiences, including Rich Engagement Features, and relevant returned excerpts; none establishes the blanket absence of automated actions. | Fix: Remove 'No change: the experience adds no automated actions.' Retain the separately supported sentence about delegated posting.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Users encounter the new navigation section without notice. | Found: Searched: 'Viva Engage communities Teams rollout user notification notice'. Read teams-viva-experiences and the returned Viva Engage service-description communication excerpt; no feature-specific passage establishes that users receive no notice. | Fix: Replace 'On by default, so users meet a new section in Teams navigation without notice.' with 'On by default, so users meet a new section in Teams navigation.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Teams admin center path is Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage > communities in Teams. | Found: Select Global (Org-wide default) settings. ... Scroll to the Messaging section and select Messaging. ... On the Messaging settings page, find the Viva Engage section. | Fix: Use 'Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams' in controls[0].ui.path and the table. The pre-check's missing 'Global settings' warning is a false positive; only the Messaging settings page label is omitted. | Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences
 -->

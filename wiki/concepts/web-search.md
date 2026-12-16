@@ -101,14 +101,16 @@ changes:
     note: "Corrected the Purview DLP licensing: the Performing Web Searches action needs an E5 licence on the tenant. Removed the '(not Chat)' qualifier on document-informed queries and added the Copilot overview as a source."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 89 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
   contradicted: 0
   attempts: 0

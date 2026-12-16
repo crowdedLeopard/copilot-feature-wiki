@@ -1,0 +1,856 @@
+{
+  "slug": "m365-copilot-learning-agent-personalization-updates",
+  "roadmapId": 579904,
+  "title": "Microsoft 365 Copilot: Learning agent personalises its homepage from Copilot memory",
+  "status": "verified-with-gaps",
+  "date": "2026-12-16",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 63,
+    "confirmed": 63,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The roadmap facts, control paths, API operations and quoted licensing requirements are supported. Minor corrections should flag the memory-control API as beta, cite the licensing basis for the admin-centre alternative, and clarify that eDiscovery cannot discover custom instructions.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans a personalised homepage and learning experience for each Learning agent user based on memory.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Learning Agent now personalizes learning for each user. Based on the memory across Teams, chats, emails, meeting transcripts, it provides a personalized homepage and learning experience in the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes memory across Teams, chats, emails and meeting transcripts as the basis of personalisation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Based on the memory across Teams, chats, emails, meeting transcripts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The item is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "General availability is targeted for December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "Preview is targeted for November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether this update reaches existing Learning agent users without administrator action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Learning agent personalization homepage memory update default automatic rollout license price meter; \"Learning agent\" \"memory\" \"personalization\" homepage. Read roadmap, Learning agent FAQ, overview and setup; none specifies this update's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the roadmap's memory-based homepage update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Learning agent\" \"memory\" \"personalization\" homepage. Opened Learning agent overview, setup, FAQ and Responsible AI FAQ; they describe existing personalisation but not this memory-based homepage update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Learning agent is a Microsoft-built learning agent in Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps",
+      "quote": "The Learning agent is Microsoft’s AI-powered solution designed to help enterprise users build both technical and soft skills through personalized learning experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Learning agent offers learning recommendations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview",
+      "quote": "Users can discover role specific Copilot and AI learning recommendations and skill based learning from enterprise content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Learning agent offers learning paths.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps",
+      "quote": "Learning agent delivers tailored learning recommendations, curated learning paths, and interactive role-play exercises",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Learning agent offers role play.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview",
+      "quote": "AI-powered role play to practice workplace conversations in guided scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Learning agent offers assessments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview",
+      "quote": "Assessments to check your knowledge and identify skill gaps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Learn describes existing personalisation through role information, skills signals and task inferencing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview",
+      "quote": "The experiences are personalized through role information, skills signals, and task inferencing, helping surface learning that is more relevant to the user’s work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Enhanced personalization processes Microsoft 365 data, including Teams chats, Outlook emails and meeting transcripts, to generate memory for Copilot and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+      "quote": "Microsoft processes user data connected to Microsoft 365 to generate memory that helps Copilot and agents understand individual users, their preferences, and how they work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Only data accessible to the user is processed for this memory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+      "quote": "Only data accessible to the user is processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Generated memory is not shared with other users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+      "quote": "Generated memory remains confidential and is not shared with other users, ensuring user privacy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Enhanced personalization is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "By default, Enhanced personalization is turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].governs; Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Enhanced personalization governs organisational consent to the data processing that generates memory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+      "quote": "The enhanced personalization control governs the organization's consent to the data processing required to generate memory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "A Global Administrator can disable Enhanced personalization for the organisation or specific groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+      "quote": "Tenant administrators, such as the Global Administrator role, can disable enhanced personalization for their organization or specific groups of users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Risk assessment; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "People Administrator is the least privileged role for delegated Graph updates to Enhanced personalization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Risk assessment; Governance guidance; rationale: risk",
+      "type": "absence",
+      "claim": "The Enhanced personalization page does not name the Learning agent among its dependent features.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Learning agent\" \"memory\" \"personalization\" homepage; Learning agent personalization memory tenant settings API Graph Viva feature access policy. Read Enhanced personalization control in full: dependent features name Memory in Work IQ and Personalized recommendations, not Learning agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "applicability",
+      "claim": "Enhanced personalization does not by itself determine agent access to memory through Work IQ MCP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+      "quote": "It does not, by itself, determine which agents can access memory through Work IQ MCP. Such access can be subject to additional organizational policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot memories are stored in a hidden folder in the user's Exchange mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Memories, which include saved memories, details inferred from chat history and custom instructions, are stored in the user's Exchange mailbox in a hidden folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Purview retention policies and retention labels do not apply to Copilot memory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Retention policies and retention labels configured in Purview by organization admins don't apply to Copilot memory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a homepage and learning experience, not new actions performed on the user's behalf.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Learning Agent now personalizes learning for each user. Based on the memory across Teams, chats, emails, meeting transcripts, it provides a personalized homepage and learning experience in the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Memory and personalisation actions do not generate Purview audit log entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Memory and personalization actions don't generate audit log entries in Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Administrators cannot restrict the type of information added to Copilot memory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "No, admins can't restrict what type of information is added to Copilot memory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects Microsoft Copilot licensing plus different Viva Learning and seeded entitlements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps",
+      "quote": "A Microsoft Copilot license is mandatory for full functionality. Viva Learning Premium unlocks advanced features like custom academies and assignments, while seeded licenses provide limited access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Private Preview FAQ requires a Microsoft Copilot licence for full Learning agent functionality.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps",
+      "quote": "Q - What licenses are required for Private Preview? A - A Microsoft Copilot license is mandatory for full functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Viva Learning Premium unlocks advanced features such as custom academies and assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps",
+      "quote": "Viva Learning Premium unlocks advanced features like custom academies and assignments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Seeded licences provide limited access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps",
+      "quote": "while seeded licenses provide limited access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Learning agent page lists Viva Suite or Viva Premium as not mandatory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps",
+      "quote": "Viva Suite license / Viva Premium (not mandatory – If enabled Learning agent will access -Viva Learning capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The setup page says capabilities depend on assigned licences and refers readers to a licensing matrix.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-setup",
+      "quote": "Capabilities are enabled based on assigned licenses, with some features available broadly and others requiring specific subscriptions. For detailed information, refer to the licensing matrix and individual feature documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A price specific to the personalisation update is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Learning agent\" \"personalization\" \"license\" price; Learning agent licensing personalization memory pricing Viva Learning Microsoft Copilot. Read agent FAQ and setup; results state general entitlements but no update-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A meter specific to the personalisation update is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Learning agent personalization homepage memory update default automatic rollout license price meter; \"Learning agent\" \"personalization\" \"license\" price. Read FAQ and setup; no meter for this update was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "A licence specific to the personalisation update is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Learning agent\" \"personalization\" \"license\" price; Learning agent licensing personalization memory pricing Viva Learning Microsoft Copilot. Opened agent FAQ and setup; these publish agent-level licences, not a separate entitlement for this update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; controls[2].note; Cost and licensing; Governance controls",
+      "type": "licensing",
+      "claim": "The package block and deployment APIs require a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; Governance controls",
+      "type": "licensing",
+      "claim": "Admin-centre deployment and blocking are alternatives that do not require the separate Agent 365 licence needed for the APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "Admin agent governance actions (publish, deploy, block, delete, approve, assign, reassign owner, pin, etc.) | Microsoft 365 admin center | Yes | Yes | Yes",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources for the statement that admin-centre deployment and blocking are core capabilities included with a Microsoft cloud subscription."
+    },
+    {
+      "n": 42,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "Learn lists English (en US) as the supported language.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps",
+      "quote": "Supported languages\nEnglish (en US)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note; Scope: Roles",
+      "type": "role",
+      "claim": "The setup page assigns tenant-level Learning agent deployment and governance to Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-setup",
+      "quote": "Global Administrator Responsible for deploying and governing Learning agent at the tenant level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Knowledge Administrator manages learning-specific configuration, including content sources and feature settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-setup",
+      "quote": "Knowledge Administrator Manages learning-specific configuration, including content sources and feature settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Clouds and platforms",
+      "type": "availability",
+      "claim": "The setup page lists Microsoft Copilot on web and desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-setup",
+      "quote": "Microsoft Copilot (web and desktop).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Clouds and platforms",
+      "type": "availability",
+      "claim": "The setup page lists Microsoft Teams on web and desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-setup",
+      "quote": "Microsoft Teams (web and desktop).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Maturity; Cost and licensing",
+      "type": "availability",
+      "claim": "The older Learning agent page describes Private Preview through Frontier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps",
+      "quote": "Learning agent is currently available to authorized users in Private Preview exclusively through the Frontier program.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Maturity",
+      "type": "availability",
+      "claim": "Copilot personalisation and memory are documented as in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Copilot personalization and memory are in preview and subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin-centre setting for the organisational Enhanced personalization control is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Enhanced personalization control Microsoft 365 admin center user interface turn off organization memory. Opened Manage Copilot personalization and memory and Enhanced personalization control; they point admins to Graph, not an admin-centre path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/settings/people/enhancedpersonalization updates isEnabledInOrganization and disabledForGroup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization\nContent-Type: application/json\n{\n  \"isEnabledInOrganization\": true,\n  \"disabledForGroup\": \"edbfe4fb-ec70-4300-928f-dbb2ae86c981\"\n}",
+      "severity": "minor",
+      "fix": "Prefix controls[0].note with 'Beta API; use in production applications is not supported.' The reference explicitly marks this operation beta, as the page already explains for the package APIs."
+    },
+    {
+      "n": 51,
+      "where": "controls[1].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block blocks the selected agent for the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents.\nIn the All agents page, select an agent from the list of agents.\nIn the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "The beta package block operation is POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Agents > All agents > Registry > Status > Available > agent > Install > Deploy agent to selected users reaches deployment scope selection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "In the All agents page, make sure Registry is selected. Select the Status filter and then select Available.\nIn the Deploy agent to selected users pane, decide whether to install the agent to all users or to specific users or groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} sets package deployment through deployedTo and acquireUsersAndGroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}\nacquireUsersAndGroups: Users/groups for whom the package is deployed.\ndeployedTo: Enum value indicating the deployment scope of the package. Required if updating acquireUsersAndGroups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3]; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "A separate tenant UI or API control specifically for the Learning agent's memory personalisation is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Learning agent\" \"personalization\" \"settings\" Graph API; Learning agent personalization memory tenant settings API Graph Viva feature access policy. Read setup, Viva feature table and Enhanced personalization API; no agent-specific memory toggle was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Enhanced personalization stops applying saved memories without removing them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Saved memories control is turned off at the end-user level, Copilot is stopped from applying saved memories to the chat, but doesn't remove saved memories.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Enhanced personalization stops applying custom instructions without removing them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Custom instruction control is turned off at the end-user level, Copilot is stopped from applying custom instructions, but doesn't remove those custom instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "When Enhanced personalization is disabled, details from chat history are deleted after 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Chat history control is turned off at the end-user level, then all details from chat history are deleted after 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators can search users' memory through Purview eDiscovery or Content Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions.",
+      "severity": "minor",
+      "fix": "Append 'Custom instructions are not yet discoverable in these solutions.' to the data subject request sentence. The search operation is correct, but the same source explicitly excludes this category of memory."
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The item class used to search Copilot memory is IPM.Contact.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "For Copilot memory, you need to search the item class <IPM.Contact>.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Viva feature access management feature table has no Learning agent entry.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Learning agent personalization memory tenant settings API Graph Viva feature access policy. Opened Control access to features in Microsoft 365 and read the complete feature table; no Learning agent feature is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The Learning agent FAQ says it uses organisational role and learning preferences but does not access private files or Teams chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps",
+      "quote": "It uses organizational role and learning preferences from Microsoft’s learning ecosystem but doesn't access private files or Teams chats.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Responsible AI FAQ says Learning Agent does not access or use customer content within Teams, Word, Excel and PowerPoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/transparency-note",
+      "quote": "Enable users to access Learning Agent within Microsoft 365 apps such as Teams, Word, Excel, and PowerPoint. Learning Agent does not access or use customer content within those apps.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-16T02:18:58.315Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=579904",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/learning/learning-agent-overview-deployment-steps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/learning/learning-agent-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/learning/learning-agent-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/learning/transparency-note",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot memory is generated for the organisation, with an optional Entra group it is disabled for",
+        "docs": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/copilot/settings",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether the Learning agent is blocked for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "All agents",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether the Learning agent is blocked for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users or groups the Learning agent is deployed to",
+        "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "All agents",
+          "Registry",
+          "Status",
+          "Available",
+          "Install",
+          "Deploy agent to selected users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users or groups the Learning agent is deployed to",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

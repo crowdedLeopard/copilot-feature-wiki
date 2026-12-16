@@ -4,12 +4,12 @@ slug: "microsoft-viva-glint-teams-notification-customization"
 roadmapId: 577175
 topic: "modern-work"
 products: ["Microsoft Viva"]
-summary: "Viva Glint admins are due to edit the title, message and button label of Teams survey notifications in each language, with a live preview. Roadmap target is January CY2027; Learn now documents the editing and no default is stated."
-status: "in-development"
+summary: "Viva Glint admins are due to edit the title, message and button label of Teams survey notifications in each language, with a live preview. The roadmap lists Rolling out, target December CY2026; Learn documents the editing and no default is stated."
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "January CY2027"
+targetDate: "December CY2026"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -67,8 +67,8 @@ controls:
     note: "Enable before the survey launches; enabling it after a survey is live sends no Teams notifications. Not available for Always-On surveys."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-14"
-roadmapModified: "2026-10-21T23:02:10"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T00:11:29"
 changes:
   - date: "2026-11-20"
     note: "First briefing: the roadmap plans editable Teams survey notifications for Viva Glint, but Learn still says edits are not supported."
@@ -86,30 +86,34 @@ changes:
     note: "Corrected: Learn now documents Teams notification editing (where it sits, per-type scope, per-language editing, fallback); replaced the role gap with the Service Admin role and removed resolved open questions."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
-version: 3
+  - date: "2026-12-16"
+    note: "Corrected the description of the customisation article (no claim about its former contents) and updated status and target to the roadmap's Rolling out, December CY2026."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 68 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-14"
-  version: 3
+  status: "held"
+  date: "2026-12-16"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
-  unconfirmed: 1
+  claims: 68
+  confirmed: 66
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
-  hash: "9aec2deed00561b6a80927a34231475e"
+  attempts: 1
+  hash: "a0f2243884671f8b7e9dbe1c39e9d2a5"
 ---
 
 ## What's changing
 
 The roadmap item says Viva Glint admins will be able to customise the Microsoft Teams notifications sent for surveys. Admins would edit the title, message and button label in each survey language and see their changes in a live preview. The roadmap's stated aim is to keep Teams and email messages consistent and in your organisation's voice, so that more employees see the survey and take part.
 
-Microsoft Learn now documents Teams notification customisation in [Customize Microsoft Teams survey notifications in Viva Glint](https://learn.microsoft.com/viva/glint/setup/glint-teams-previews), while the roadmap still lists In development with a January CY2027 target. The [Teams setup page](https://learn.microsoft.com/viva/glint/setup/glint-teams) documents prerequisites and channel settings; the customisation article documents editing. The former preview article now documents editing on the Teams tab as well as previewing notifications. Changes apply to the selected notification type, not to other notification types or survey programs. Email content for invites, reminders and results notifications can already be edited, in the Communications section of a survey program's Program Summary ([Customize Viva Glint survey email content](https://learn.microsoft.com/viva/glint/setup/email-content-customization)).
+Microsoft Learn now documents Teams notification customisation in [Customize Microsoft Teams survey notifications in Viva Glint](https://learn.microsoft.com/viva/glint/setup/glint-teams-previews), and the roadmap lists Rolling out with a December CY2026 target. The [Teams setup page](https://learn.microsoft.com/viva/glint/setup/glint-teams) documents prerequisites and channel settings; the customisation article documents editing. The customisation article documents editing on the Teams tab as well as previewing notifications. Changes apply to the selected notification type, not to other notification types or survey programs. Email content for invites, reminders and results notifications can already be edited, in the Communications section of a survey program's Program Summary ([Customize Viva Glint survey email content](https://learn.microsoft.com/viva/glint/setup/email-content-customization)).
 
 Teams notifications are only sent where admins have enabled Teams in Viva Glint General Settings and in the survey program. Learn says Teams notifications are sent in each user's configured Viva Glint survey language, and in English (en-US) where that language is not supported for Teams notifications. The customisation article refers to [Localized Teams notifications](https://learn.microsoft.com/viva/glint/setup/glint-teams#localized-teams-notifications) for language selection and fallback. Admins use the **Language** dropdown to edit each survey program language; custom content is not automatically translated.
 
-The roadmap record lists the item as In development, with a target date of January CY2027, for Worldwide (Standard Multi-Tenant), on Web, at General Availability. The target is Microsoft's plan, not a commitment.
+The roadmap record lists the item as Rolling out, with a target date of December CY2026, for Worldwide (Standard Multi-Tenant), on Web, at General Availability. The target is Microsoft's plan, not a commitment.
 
 ## Why it matters
 
@@ -189,7 +193,7 @@ Microsoft Learn documents no API for these Viva Glint settings at the time of wr
 ## Open questions
 
 - Is the editing available by default when it arrives, or does an admin have to switch it on? Microsoft has not stated the default; watch the Roadmap item and the Viva Glint Learn pages.
-- Will the roadmap's January CY2027 target hold for Worldwide, and will Teams notifications and this editing become available in GCC, where Learn currently says Teams notifications are not supported?
+- Will the roadmap's December CY2026 target hold for Worldwide, and will Teams notifications and this editing become available in GCC, where Learn currently says Teams notifications are not supported?
 
 <!-- rationale
 risk: Low. This changes the wording of notifications that Viva Glint already sends where admins enable Teams, and the roadmap describes no new data access. The default is not stated, so this rates today's behaviour continuing.
@@ -197,8 +201,9 @@ cost: Low. Viva Glint needs a Viva Suite or Viva Glint subscription, and Microso
 impact: Medium. Recipients of surveys that have Teams notifications enabled would see the new wording, and the admins who run those survey programs do the editing.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: former preview article / behaviour: The customisation article was formerly a preview article before it documented editing. | Found: Searched: "Viva Glint" "Teams" "preview" "not supported" edit notifications. Opened glint-teams-previews and glint-teams; current text describes editing and previewing but does not state the article's former contents. | Fix: Replace 'The former preview article now documents editing on the Teams tab as well as previewing notifications.' with 'The customisation article documents editing on the Teams tab as well as previewing notifications.'
+- [unsupported, major] Why it matters / behaviour: A mistake in custom wording reaches every recipient of that survey at once. | Found: Searched: Viva Glint Teams survey notifications delivery all recipients simultaneously reminders timing. Read glint-teams-previews, glint-teams and program-summary-communications; none states simultaneous delivery to every survey recipient. | Fix: Replace 'and a mistake in it reaches every recipient of that survey at once' with 'so review the wording before saving it'.
+- [unsupported, blocker] controls[0].note; Governance controls table / applicability: The organisation-wide Microsoft Teams notification switch does not govern the new editing. | Found: Searched: Viva Glint Teams notification customization General Settings Microsoft Teams toggle editing disabled. Read glint-teams and glint-teams-previews; setup is required before customising, but independence of editing from this switch is not stated. | Fix: Remove 'It does not govern the new editing.' from controls[0].note and the corresponding rendered table note. Retain the supported description that this switch makes Teams a notification option overall and each program has its own Teams channel setting.
 -->

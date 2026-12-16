@@ -187,15 +187,17 @@ changes:
     note: "Correction after verification: manager access now also requires a Viva Insights service plan, and the After rollout item on reviewing access-policy assignments, which had no matching control row, was removed."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 115 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 120 statements confirmed"
 version: 13
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-16"
   version: 13
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 115
-  confirmed: 115
+  claims: 120
+  confirmed: 120
   unconfirmed: 0
   contradicted: 0
   attempts: 0

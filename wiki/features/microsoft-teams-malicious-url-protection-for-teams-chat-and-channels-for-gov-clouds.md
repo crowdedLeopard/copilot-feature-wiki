@@ -34,6 +34,9 @@ sources:
   - title: "Security detections report in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report"
     kind: "learn"
+  - title: "Microsoft Teams analytics and reporting"
+    url: "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference"
+    kind: "learn"
   - title: "Safe Links in Microsoft Defender for Office 365"
     url: "https://learn.microsoft.com/defender-office-365/safe-links-about"
     kind: "learn"
@@ -61,10 +64,10 @@ controls:
       path: "Analytics & reports > Protection reports > View reports > Report > Security detections"
       docs: "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report"
     api: null
-    note: "Lists Impersonation, Malicious URL and Weaponizable File detections; table export to CSV adds Sender MRI, Recipient email, Recipient ID and Thread ID."
+    note: "Lists Impersonation, Malicious URL and Weaponizable File detections; CSV export adds Sender MRI, Recipient email, Recipient ID and Thread ID. The Security detections report is available in Public cloud, not GCC, GCC High or DoD."
 confidence: "high"
 created: "2026-12-07"
-updated: "2026-12-08"
+updated: "2026-12-16"
 roadmapModified: "2026-10-01T23:00:07"
 changes:
   - date: "2026-12-07"
@@ -77,19 +80,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected: Microsoft lists the Security detections report as unavailable in GCC, GCC High and DoD, so the report is no longer offered as a benefit or a checklist step for these clouds."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-15"
-  version: 2
+  status: "verified"
+  date: "2026-12-16"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0e243b2386c3690e7d7a4ea5a2fb877f"
+  contradicted: 0
+  attempts: 0
+  hash: "bca3d05554ad61f51dca50b176ab0d43"
 ---
 
 ## What's changing
@@ -106,7 +113,7 @@ The roadmap item is **Rolling out**, with a target of October CY2026, for Genera
 
 Because the protection is enabled by default, users in a US Government tenant will see warnings on flagged links without an administrator doing anything. That is a gain for phishing defence, but it also means users will meet a new warning on messages, and some will ask the help desk whether a flagged link from a colleague is safe. Brief support staff before users start asking.
 
-The warning is advice, not a block: a recipient can still proceed. Tenants that need links blocked at the time of click still need Safe Links for Teams, a separate Defender for Office 365 feature. Admins also gain a record of detections in the Teams admin center's Security detections report, which helps trace who shared a flagged link and in which conversation.
+The warning is advice, not a block: a recipient can still proceed. Tenants that need links blocked at the time of click still need Safe Links for Teams, a separate Defender for Office 365 feature.
 
 ## Risk assessment
 
@@ -129,7 +136,7 @@ Microsoft's page [Malicious URL protection in Microsoft Teams](https://learn.mic
 
 The same page says Safe Links and zero-hour auto purge (ZAP) for Teams each require a Microsoft Defender for Office 365 Plan 1 or Plan 2 license. Those are separate features; a tenant that wants link blocking on click rather than warnings budgets for them.
 
-The indirect cost is admin and support time: checking the setting, briefing the help desk and reviewing the Security detections report.
+The indirect cost is admin and support time: checking the setting and briefing the help desk.
 
 ## Scope
 
@@ -149,11 +156,8 @@ The indirect cost is admin and support time: checking the setting, briefing the 
 
 ### At rollout
 - Tell users what the warning looks like and that proceeding past it is their decision, with a route for asking the security team.
-- Run the Security detections report in the Teams admin center for the last 7 days to confirm that Malicious URL detections appear.
 
 ### After rollout
-- Review the Security detections report on a schedule, looking for entries whose Detection type is Malicious URL.
-- Export the table to CSV when investigating, and use the Thread ID to locate the conversation, for example in Microsoft Purview eDiscovery.
 - Record who may turn the toggle off, and note that warnings still appear in external conversations where another organisation has the protection on.
 
 ## Governance controls
@@ -164,7 +168,7 @@ The indirect cost is admin and support time: checking the setting, briefing the 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Teams scans URLs in messages and shows malicious URL warnings for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Tenant-level setting, enabled by default for GCC, GCC High and DoD. UrlReputationCheck accepts Enabled or Disabled; default Enabled.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging › Messaging settings › Messaging safety › Malicious URL protection <a href="https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingConfiguration -UrlReputationCheck Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Review of malicious URL detections in Teams conversations</strong><br><small>Tenant</small><br><small class="controls__note">Lists Impersonation, Malicious URL and Weaponizable File detections; table export to CSV adds Sender MRI, Recipient email, Recipient ID and Thread ID.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Analytics &amp; reports › Protection reports › View reports › Report › Security detections <a href="https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Review of malicious URL detections in Teams conversations</strong><br><small>Tenant</small><br><small class="controls__note">Lists Impersonation, Malicious URL and Weaponizable File detections; CSV export adds Sender MRI, Recipient email, Recipient ID and Thread ID. The Security detections report is available in Public cloud, not GCC, GCC High or DoD.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Analytics &amp; reports › Protection reports › View reports › Report › Security detections <a href="https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -176,7 +180,7 @@ Safe Links for Teams and zero-hour auto purge are separate Defender for Office 3
 
 ## Open questions
 
-- Is the Security detections report available in the Teams admin center for GCC, GCC High and DoD tenants? The report page does not name the clouds; watch the Learn page.
+- [Microsoft lists the Security detections report as unavailable in GCC, GCC High and DoD](https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference). Will it reach these clouds? Watch the Teams reporting reference.
 - How can users in US Government clouds flag a warning they believe is wrong, given that the Set-CsTeamsMessagingConfiguration reference marks ReportIncorrectSecurityDetections as not available in GCC, GCCH and DOD?
 - Can an admin exempt specific URLs or domains from the warning without turning off the protection for the whole tenant? Watch the malicious URL protection page.
 - Will Microsoft offer per-user or per-group scoping of this protection, or will it stay a tenant-wide setting? Watch Message center and the Learn page.
@@ -185,10 +189,4 @@ Safe Links for Teams and zero-hour auto purge are separate Defender for Office 3
 risk: Low. The feature adds warnings and is enabled by default for GCC, GCC High and DoD tenants; it does not block links.
 cost: None. Microsoft's Teams page says malicious URL protection is available for all Teams users as baseline protection and doesn't require an additional licence.
 impact: High. It is a tenant-wide change to default behaviour: any user who sends or receives a flagged link in a chat, channel or meeting conversation sees a warning.
--->
-
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; controls[1]; Cost and licensing; Governance guidance; Open questions / availability: Government-cloud administrators gain the Security detections report and should run, review and export it, with its government availability treated as an open question. | Found: | Report | Public | GCC | GCCH | DoD | What's measured? | | Security detections report | Yes | No | No | No | | Fix: Add to controls[1].note and its rendered note: 'The Security detections report is available in Public cloud, not GCC, GCC High or DoD.' Remove the report-benefit sentence from Why it matters, the report-review activity from Cost and licensing, and the run, review and export report bullets from Governance guidance. Replace the first Open questions bullet with: 'Microsoft lists the Security detections report as unavailable in GCC, GCC High and DoD.' Cite https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference for this qualification. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference
 -->

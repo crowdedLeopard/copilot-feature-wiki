@@ -131,10 +131,12 @@ changes:
     note: "Corrected licensing: the feature article requires an E5 licence for the Performing Web Searches action. Extended both admin paths to the control, moved the Graph request body to the note, and cited the classifier accuracy page."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
 version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-14"
+  status: "verified"
+  date: "2026-12-16"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -227,10 +229,4 @@ DLP policies can be created in Security & Compliance PowerShell as well as the p
 risk: Low. A restrictive control that reduces data leaving the tenant; opt-in.
 cost: Low. For tenants already meeting the documented E5 requirement, the cost is admin time for policy design, testing and tuning.
 impact: Medium. Affects which prompts get web-grounded answers for users in scope.
--->
-
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / behaviour: The feature article states that DLP notifications are supported. | Found: DLP alerts and DLP notifications are supported. | Fix: After the sentence about supported notifications, add: 'Microsoft's general DLP policy reference still lists user notifications and policy tips as not supported for Microsoft 365 Copilot (preview), in conflict with the feature article.' Link this clause to https://learn.microsoft.com/purview/dlp-policy-reference#user-notifications-and-policy-tips, whose table says 'Microsoft 365 Copilot (preview) | - Not supported'. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

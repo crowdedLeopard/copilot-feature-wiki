@@ -4,8 +4,8 @@ title: "Microsoft Purview role groups: who can run which compliance and data gov
 slug: "role-groups"
 summary: "Role groups are the sets of Microsoft Purview roles that administrators assign users and security groups to. They decide who can configure, investigate and view each Purview solution, for how long, and over which administrative units."
 created: "2026-11-25"
-updated: "2026-11-26"
-version: 3
+updated: "2026-12-16"
+version: 4
 tags: ["role-groups","purview","admin-controls","least-privilege","administrative-units","powershell","insider-risk-management","governance"]
 covers: []
 sources:
@@ -93,7 +93,7 @@ controls:
     api: null
     note: "Just-in-time access works through security groups under PIM for Groups assigned to the role group."
 confidence: "high"
-dependents: 13
+dependents: 92
 changes:
   - date: "2026-11-25"
     note: "New concept page explaining Microsoft Purview role groups, their expiry and administrative-unit scoping, and where they are managed."
@@ -109,18 +109,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Added the custom role group route (Name the role group > Edit roles of the role group > Edit members of the role group) for the member, expiry and admin-unit controls."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-14"
-  version: 3
+  status: "verified"
+  date: "2026-12-16"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 99
-  confirmed: 99
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "b91f920b384f5ca9fc04a4659b80aa56"
+  hash: "00565e8c710c61e5a87a4c69c9326b95"
 ---
 
 ## What it is
@@ -177,6 +181,8 @@ Scoping role groups to administrative units has its own prerequisites: Microsoft
 
 Every control in the portal needs the *Role Management* role; in PowerShell, a user who is not in a role group's ManagedBy property needs Organization Management membership or the Role Management role to use `-BypassSecurityGroupManagerCheck`. The cmdlets run in Security & Compliance PowerShell, where the `-WhatIf` switch does not work. Microsoft's [PIM walkthrough](https://learn.microsoft.com/defender-office-365/pim-in-mdo-configure) separately documents Add-RoleGroupMember in Security & Compliance PowerShell with a Microsoft Entra security group, so these Microsoft pages disagree on plain security-group support.
 
+For a custom role group, **Edit** opens the wizard at **Name the role group**, so the member, expiry and admin-unit controls above are reached through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Edit members of the role group, then **Choose users** or **Choose groups**, or a user or group > **Edit expiration** or **Assign admin units**.
+
 Administrative units themselves are created in Microsoft Entra ID, and their user and group membership is managed there rather than in Purview; see the [administrative units page](https://learn.microsoft.com/purview/purview-admin-units). Entra roles shown under **Roles and scopes** are managed in Microsoft Entra.
 
 The unified audit log records role group definitions being created, updated and deleted, user assignments being added and removed, and expiry dates being updated; see [Microsoft Purview Audit](/concepts/auditing/).
@@ -193,11 +199,3 @@ The unified audit log records role group definitions being created, updated and 
 - Does Microsoft plan a PowerShell or API way to set expiry dates and administrative-unit scoping on role group assignments?
 - Will automatic expiry be extended to the eDiscovery Administrator and eDiscovery Manager role groups?
 - When security groups will be supported as members outside Microsoft 365 commercial cloud organisations is not published.
-
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Role group membership is managed through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users or Choose groups. | Found: On Edit members of the role group, select Choose users or Choose groups | Fix: Keep the printed route for built-in groups. Add this note for custom groups: 'Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Edit members of the role group > Choose users or Choose groups.' The intervening wizard pages are documented at https://learn.microsoft.com/purview/purview-permissions. | Source: https://learn.microsoft.com/purview/purview-permissions
-- [supported, minor] controls[3].ui / admin-path: Assignment expiry is managed through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > user or group > Edit expiration. | Found: To change the expiration for the selected users or groups, select any of the currently assigned user or groups and select Edit expiration. | Fix: Keep the printed route for built-in groups. Add this note for custom groups: 'Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Edit members of the role group > user or group > Edit expiration.' The intervening wizard pages are documented at https://learn.microsoft.com/purview/purview-permissions. | Source: https://learn.microsoft.com/purview/purview-permissions
-- [supported, minor] controls[4].ui / admin-path: Assignment scope is managed through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > user or group > Assign admin units. | Found: To update the administrative units for users or groups, select any of the currently assigned user or groups and select Assign admin units. | Fix: Keep the printed route for built-in groups. Add this note for custom groups: 'Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Edit members of the role group > user or group > Assign admin units.' The intervening wizard pages are documented at https://learn.microsoft.com/purview/purview-permissions. | Source: https://learn.microsoft.com/purview/purview-permissions
--->

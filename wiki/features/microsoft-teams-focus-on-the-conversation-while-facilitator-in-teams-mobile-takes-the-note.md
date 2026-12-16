@@ -5,7 +5,7 @@ roadmapId: 579864
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Facilitator in Teams on Android and iOS will transcribe in-person conversations and attribute speakers. Microsoft says it reaches Microsoft 365 Copilot users automatically from mid-December 2026; decide who should have Facilitator first."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","iOS"]
@@ -72,8 +72,8 @@ controls:
     note: "Not yet documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-12-03"
-roadmapModified: "2026-11-19T00:35:27"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T00:11:24"
 changes:
   - date: "2026-11-19"
     note: "First briefing: roadmap-only for speaker attribution on mobile; Learn documents Facilitator licensing and availability controls but nothing mobile-specific."
@@ -93,19 +93,23 @@ changes:
     note: "Added Message center notice MC1577158: rollout from mid-December 2026, on automatically for Microsoft 365 Copilot users with no admin action; default now on and action act-now; added the Manage apps Allow or Block row."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
-version: 4
+  - date: "2026-12-16"
+    note: "Corrected the After rollout step on retention and discovery so it no longer names Purview controls without table rows; the roadmap status in the text now reads Rolling out, as the record does."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
-  version: 4
+  date: "2026-12-16"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "c2c2e9046f3db20d710dcd300cae5bd3"
+  hash: "2ff080a7e623dda8e79e5ae5d0077504"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ Facilitator, the AI note-taking agent in Teams, gains speaker attribution when a
 
 MC1577158 says no admin action or configuration changes are required and that the feature will be available automatically to all users with a Microsoft 365 Copilot licence. Microsoft Learn's Facilitator setup page already lists "Mobile capture of ad-hoc discussions and action items" as generally available, but does not yet describe speaker attribution on mobile, so what follows about that behaviour is Microsoft's description in the roadmap item and the notice.
 
-The roadmap item (status In development, release phase General Availability) targets December CY2026 for Android and iOS in the Worldwide (Standard Multi-Tenant) cloud. MC1577158 gives the rollout as beginning mid-December 2026 and completing by mid-December 2026. The notice sets no act-by date.
+The roadmap item (status Rolling out, release phase General Availability) targets December CY2026 for Android and iOS in the Worldwide (Standard Multi-Tenant) cloud. MC1577158 gives the rollout as beginning mid-December 2026 and completing by mid-December 2026. The notice sets no act-by date.
 
 ## Why it matters
 
@@ -162,7 +166,7 @@ Availability is set by a Teams administrator in the Teams admin center (see the 
 - Watch Message center for updates to MC1577158 and the Facilitator setup page for a mobile-specific setting.
 
 ### After rollout
-- Check whether your Purview retention policies and eDiscovery searches reach the notes found in the pilot, and adjust them or Facilitator's availability if they do not.
+- Record whether the pilot notes meet your compliance team's retention and discovery requirements, and narrow Facilitator's availability if they do not.
 - Review whether follow-up actions created from in-person conversations reach anyone outside the user who started capture.
 
 ## Governance controls
@@ -197,8 +201,8 @@ cost: Low. Learn states Facilitator is included with a Microsoft Copilot licence
 impact: Medium. Copilot-licensed users on Teams mobile get it automatically, and colleagues in the conversation are transcribed without using Teams themselves.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control that the governance checklist asks readers to check or adjust has a controls-table row. | Found: Check whether your Purview retention policies and eDiscovery searches reach the notes found in the pilot, and adjust them or Facilitator's availability if they do not. ... Table rows cover Facilitator availability, Allow or Block, and a mobile-specific switch. | Fix: The After rollout step names Purview retention policies and eDiscovery searches without table rows. Without adding rows, replace that bullet with: 'Record whether the pilot notes meet your compliance team's retention and discovery requirements, and narrow Facilitator's availability if they do not.'
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The Facilitator setup page documents Teams admin center > Teams apps > Manage apps > Facilitator > Allow or Block. | Found: In the left rail navigation, select Teams apps > Manage apps. 3. In the apps list's search box, search for Facilitator. 4. Select Facilitator from the app list. 5. In the actions menu, select Allow or Block. | Fix: In controls[1].ui.path and the corresponding rendered table cell, include the intervening menu heading: 'Teams apps > Manage apps > Facilitator > actions menu > Allow or Block', as described at https://learn.microsoft.com/microsoftteams/facilitator-teams. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
 -->

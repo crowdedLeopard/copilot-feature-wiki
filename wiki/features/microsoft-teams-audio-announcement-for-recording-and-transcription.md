@@ -5,7 +5,7 @@ roadmapId: 559609
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Teams meeting and calling policies gain a setting that plays an audio announcement when recording or transcription starts. Microsoft says it is off by default and no admin action is required."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "admin-opt-in"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. Microsoft's notice MC1556096 and the cmdlet reference pages name no licence, add-on or meter for this setting."
+  model: "included"
+  notes: "Except when joining meetings anonymously, users need a Microsoft Teams licence to use Teams. Microsoft has not published a licence, add-on or meter specific to this announcement setting."
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["teams","meeting-policy","meeting-transcripts","powershell","admin-controls","privacy","gcc","gcc-high","dod"]
 sources:
@@ -36,6 +36,12 @@ sources:
     kind: "learn"
   - title: "Manage Teams recording policies for meetings and events"
     url: "https://learn.microsoft.com/microsoftteams/meeting-recording"
+    kind: "learn"
+  - title: "Manage Microsoft Teams meeting recording and transcription options for sensitive meetings"
+    url: "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options"
+    kind: "learn"
+  - title: "Manage Teams licenses"
+    url: "https://learn.microsoft.com/microsoftteams/user-access"
     kind: "learn"
 videos: []
 related: ["microsoft-teams-tenant-policy-controls-who-can-record-and-transcribe","microsoft-teams-automatic-recording-and-transcription-choices-align-with-admin-policies","microsoft-teams-automatic-recording-indicator-for-call-queue-calls-on-mobile"]
@@ -66,11 +72,11 @@ controls:
       kind: "powershell"
       call: "Grant-CsTeamsMeetingPolicy -Group \"<group ID>\" -PolicyName \"<policy name>\""
       docs: "https://learn.microsoft.com/microsoftteams/meeting-recording"
-    note: "General meeting policy assignment, read on the meeting recording page; it is not specific to this setting."
+    note: "General meeting policy assignment, read on the meeting recording page. Microsoft's configuration guidance says to assign custom policies to enable announcements for specific groups."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-17"
-roadmapModified: "2026-10-21T23:02:10"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T00:24:35"
 changes:
   - date: "2026-11-17"
     note: "First briefing: documents the audio announcement setting, its PowerShell parameter on meeting and calling policies, and the rollout windows in MC1556096."
@@ -82,19 +88,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
-version: 1
+  - date: "2026-12-16"
+    note: "Corrected licensing to the Teams licence, added Microsoft's configuration guidance on enabling announcements and assigning custom policies, removed an unsupported data-access claim, and updated the roadmap status to Rolling out."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
-  version: 1
+  date: "2026-12-16"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
-  unconfirmed: 1
-  contradicted: 0
+  claims: 61
+  confirmed: 60
+  unconfirmed: 0
+  contradicted: 1
   attempts: 0
-  hash: "20469e1b4e08598190e771ca163d42b3"
+  hash: "1511f3d88a2fd7a757a43f83ee8eb442"
 ---
 
 ## What's changing
@@ -103,7 +113,7 @@ Microsoft Teams is adding a policy setting that plays an audio announcement when
 
 Microsoft's notice says the default audio announcement policy is off and can be turned on as needed. The notice words the audience as allowed participants who are permitted by policy; the roadmap item says all participants. The Set-CsTeamsMeetingPolicy and Set-CsTeamsCallingPolicy reference pages describe a `-RecordingAndTranscriptionAudioNotification` parameter with the values Enabled and Disabled, default Disabled. They say it applies only to Teams client users in VoIP calls, and that it does not control the audio announcements Teams already plays by default for PSTN users or for one-to-one calls between Teams and PSTN.
 
-The roadmap record lists the item as In development with a target of December CY2026, for Worldwide, GCC, GCC High and DoD, on Android, desktop, iOS, Mac and web. MC1556096, published 2026-11-16, gives a different picture of rollout: public preview in Worldwide began in early May 2026 and is expected to finish by mid-December 2026; general availability begins in mid-December 2026 and is expected to finish by early January 2027 in Worldwide and by late January 2027 in GCC, GCC High and DoD. The notice sets no act-by date. The cmdlet reference pages carry a note that the feature has not been fully released yet, so the setting has no effect.
+The roadmap record lists the item as Rolling out with a target of December CY2026, for Worldwide, GCC, GCC High and DoD, on Android, desktop, iOS, Mac and web. MC1556096, published 2026-11-16, gives a different picture of rollout: public preview in Worldwide began in early May 2026 and is expected to finish by mid-December 2026; general availability begins in mid-December 2026 and is expected to finish by early January 2027 in Worldwide and by late January 2027 in GCC, GCC High and DoD. The notice sets no act-by date. The cmdlet reference pages carry a note that the feature has not been fully released yet, so the setting has no effect. Microsoft's [configuration guidance](https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options#audio-announcements-for-recording-and-transcription) describes enabling the announcements and does not repeat the no-effect warning.
 
 ## Why it matters
 
@@ -134,7 +144,7 @@ The decision touches more than one policy. The setting exists in both the meetin
 
 ## Cost and licensing
 
-No licence, add-on or meter for this setting is stated in Microsoft's notice MC1556096 or in the Set-CsTeamsMeetingPolicy and Set-CsTeamsCallingPolicy reference pages, so licensing is not yet published. The cost the sources show is admin time to set the policy and assign it, and communication time to tell users to expect the announcement.
+Except when joining meetings anonymously, users need a Microsoft Teams licence to use Teams. Microsoft has not published a licence, add-on or meter specific to this announcement setting. The cost the sources show is admin time to set the policy and assign it, and communication time to tell users to expect the announcement.
 
 No price or consumption rate is published for this setting at the time of writing (November 2026).
 
@@ -159,7 +169,7 @@ No price or consumption rate is published for this setting at the time of writin
 ### At rollout
 
 - Set `-RecordingAndTranscriptionAudioNotification Enabled` on a pilot meeting policy and calling policy and assign them to a test group.
-- Confirm the tenant has reached general availability before judging the result, because the reference pages say the setting has no effect until the feature is fully released.
+- Check rollout status and test the pilot: the cmdlet references warn that the setting has no effect while the feature is not fully released, whereas Microsoft's configuration guidance describes enabling it.
 - Tell pilot users what the announcement sounds like and that it plays when recording or transcription starts.
 
 ### After rollout
@@ -177,32 +187,28 @@ No price or consumption rate is published for this setting at the time of writin
 <tbody>
 <tr><td data-label="Control"><strong>Whether an audio announcement plays when recording or transcription starts in meetings</strong><br><small>Tenant</small><br><small class="controls__note">Default Disabled. Applies to Teams client users in VoIP calls only. The page notes the feature is not fully released, so the setting has no effect yet.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether an audio announcement plays when recording or transcription starts in calls</strong><br><small>Tenant</small><br><small class="controls__note">Default Disabled. Does not control announcements for PSTN users or one-to-one Teams to PSTN calls. The page notes the feature is not fully released.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which groups receive a meeting policy that has the setting enabled</strong><br><small>Group</small><br><small class="controls__note">General meeting policy assignment, read on the meeting recording page; it is not specific to this setting.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › Group policy assignment › Add <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Grant-CsTeamsMeetingPolicy -Group &quot;&lt;group ID&gt;&quot; -PolicyName &quot;&lt;policy name&gt;&quot;</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which groups receive a meeting policy that has the setting enabled</strong><br><small>Group</small><br><small class="controls__note">General meeting policy assignment, read on the meeting recording page. Microsoft's configuration guidance says to assign custom policies to enable announcements for specific groups.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › Group policy assignment › Add <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Grant-CsTeamsMeetingPolicy -Group &quot;&lt;group ID&gt;&quot; -PolicyName &quot;&lt;policy name&gt;&quot;</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The setting has a PowerShell parameter on both policy types. Microsoft Learn documents no Teams admin center path for the setting itself at the time of writing (November 2026), although MC1556096 says it appears in the meeting policy and the calling policy. Group assignment of a meeting policy is a separate, general control documented on the meeting recording page.
+The setting has a PowerShell parameter on both policy types. Microsoft Learn documents no Teams admin center path for the setting itself at the time of writing (November 2026), although MC1556096 says it appears in the meeting policy and the calling policy. Group assignment of a meeting policy is a separate, general control documented on the meeting recording page. Microsoft's [configuration guidance](https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options#audio-announcements-for-recording-and-transcription) says that to enable announcements for specific users or groups, administrators configure custom meeting and calling policies and assign those policies to the users or groups.
 
 The meeting policy and calling policy are separate objects, so enabling one does not enable the other. The reference pages say the setting does not change the announcements played to PSTN users and in one-to-one Teams to PSTN calls.
 
 ## Open questions
 
 - Where in the Teams admin center does an administrator turn the setting on in the meeting policy and the calling policy, and what is the label? Watch the Teams meeting recording and call recording Learn pages.
-- What licence, if any, does the setting need? Microsoft has not published licensing; watch MC1556096 and the Learn pages.
 - Does the announcement reach every participant, or only the allowed participants who are permitted by policy that the notice mentions? The roadmap item says all participants.
-- When does the not-fully-released note come off the cmdlet pages, given that the roadmap still lists the item as In development with a December CY2026 target and the notice says preview began in May 2026?
+- When does the not-fully-released note come off the cmdlet pages, given that the roadmap lists the item as Rolling out with a December CY2026 target and the notice says preview began in May 2026?
 
 <!-- rationale
-risk: Low. Microsoft's notice says the audio announcement policy is off by default, so nothing is announced until an administrator turns the setting on, and the feature adds no new data access.
-cost: Low. The only cost the sources show is admin time to set and assign the policy; Microsoft's notice and the cmdlet reference name no licence or meter, and licensing is not yet published.
+risk: Low. Microsoft's notice says the audio announcement policy is off by default, so nothing is announced until an administrator turns the setting on.
+cost: Low. Except when joining meetings anonymously, users need a Microsoft Teams licence to use Teams. Microsoft has not published a licence, add-on or meter specific to this announcement setting. The only cost the sources show is admin time to set and assign the policy.
 impact: Low. With the setting off by default, nobody notices until an administrator enables it; once enabled, people on affected calls and meetings hear the announcement when recording or transcription starts.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; controls[1].note; What's changing; Risk assessment; Governance guidance; Open questions / behaviour: Both cmdlet references warn that the feature has not been fully released and the setting has no effect. | Found: This feature has not been fully released yet, so the setting will have no effect. | Fix: Keep the attributed warning, but add: 'Microsoft's configuration guidance describes enabling the announcements and does not repeat the no-effect warning.' Cite https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options#audio-announcements-for-recording-and-transcription. Replace the At rollout bullet about confirming general availability with: 'Check rollout status and test the pilot: the cmdlet references warn that the setting has no effect while the feature is not fully released, whereas Microsoft's configuration guidance describes enabling it.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
-- [supported, minor] controls[2].governs; controls[2].note; Governance guidance; Governance controls / applicability: Assigning a custom meeting policy to groups selects which groups receive its enabled announcement setting. | Found: To enable announcements for specific users or groups instead, configure custom meeting and calling policies and assign those policies to the users or groups. | Fix: Add https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options to sources and cite its Audio announcements for recording and transcription section for the connection between this setting and custom policy assignment. Keep the existing group-assignment UI and API documentation links. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options
-- [supported, minor] front matter: licensing.model; Cost and licensing; Open questions; rationale: cost / licensing: The licensing model is unknown because licensing for the announcement setting is not yet published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included and add https://learn.microsoft.com/microsoftteams/user-access to sources. Replace broad licensing-unknown statements with: 'Except when joining meetings anonymously, users need a Microsoft Teams license to use Teams. Microsoft has not published a licence, add-on or meter specific to this announcement setting.' Use that wording in licensing.notes and the cost rationale; keep cost low. | Source: https://learn.microsoft.com/microsoftteams/user-access
-- [unsupported, minor] rationale: risk / behaviour: The feature adds no new data access. | Found: Searched: "Teams" "audio announcements" "data access". Read the roadmap, MC1556096, both announcement parameter sections and manage-meeting-recording-options; none explicitly states that no new data access is introduced. | Fix: Remove 'and the feature adds no new data access' from the risk rationale. Keep the supported explanation that the policy is off by default and an administrator must enable it.
+- [contradicted, minor] Governance guidance: At rollout, first bullet; Governance controls / consistency: The checklist asks administrators to assign a calling policy to a test group, but the controls table has no calling-policy assignment row. | Found: Set -RecordingAndTranscriptionAudioNotification Enabled on a pilot meeting policy and calling policy and assign them to a test group. ... Which groups receive a meeting policy that has the setting enabled | Fix: Replace the first At rollout bullet with: 'Set `-RecordingAndTranscriptionAudioNotification Enabled` on a pilot meeting policy and calling policy; assign the meeting policy to a test group.' This retains the documented controls without asking for calling-policy assignment that has no table row.
 -->

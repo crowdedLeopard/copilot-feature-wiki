@@ -4,8 +4,8 @@ slug: "m365-copilot-enhanced-prompt-categories-for-m365-copilot"
 roadmapId: 581736
 topic: "m365-copilot"
 products: ["Microsoft Viva","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans to classify Copilot Chat prompts by Microsoft 365 Copilot licence holders into 13 categories and 41 subcategories in the Copilot Dashboard, replacing four legacy categories. Admins should brief dashboard viewers and check access."
-status: "in-development"
+summary: "Microsoft is rolling out classification of Copilot Chat prompts by Microsoft 365 Copilot licence holders into 13 categories and 41 subcategories in the Copilot Dashboard, replacing four legacy categories. Admins should brief dashboard viewers and check access."
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -69,8 +69,8 @@ controls:
     note: "No setting to keep the legacy categories is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-05"
-roadmapModified: "2026-11-30T23:56:15"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T00:04:06"
 changes:
   - date: "2026-12-01"
     note: "New briefing: Copilot Dashboard plans 13 prompt categories and 41 subcategories in place of the four legacy Copilot Chat categories."
@@ -90,19 +90,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
-version: 3
+  - date: "2026-12-16"
+    note: "Status moved to Rolling out; the access-review step now gives the full path to Remove selected users and says to select the users from the list first."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-10"
-  version: 3
+  status: "verified"
+  date: "2026-12-16"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "eaade31dd53a6134cb4943b2ae67976c"
+  hash: "2af6b9e25935d180e44a24b21d2bf3e9"
 ---
 
 ## What's changing
@@ -111,7 +115,7 @@ The Microsoft Copilot Dashboard in Viva Insights will sort Copilot Chat prompts 
 
 Today those four appear as Copilot Dashboard metrics, such as "Copilot Chat \"Ask and find\" prompts submitted", which Microsoft defines as "the number of times users prompted Copilot Chat to find documents or information", with "Other" covering prompts that fit none of the three. Microsoft Learn does not describe the enhanced categories yet, so what follows about them is the roadmap's description. The names of the 13 categories and 41 subcategories, and whether existing history is reclassified, are not yet documented.
 
-The roadmap item is In development, targeted for December CY2026, for General Availability in the Worldwide (Standard Multi-Tenant) cloud on the web. Microsoft has not stated whether the change needs any admin action or arrives for every tenant at once.
+The roadmap item is Rolling out, targeted for December CY2026, for General Availability in the Worldwide (Standard Multi-Tenant) cloud on the web. Microsoft has not stated whether the change needs any admin action or arrives for every tenant at once.
 
 ## Why it matters
 
@@ -152,7 +156,7 @@ No meter is documented for the dashboard on that page, and no licence, price or 
 
 ### Before rollout
 - List the reports, slides and targets that use the four legacy prompt categories, and tell their owners the labels are being replaced.
-- Check who can open the Copilot Dashboard (Microsoft 365 admin center > Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard), and remove anyone who should not see a breakdown of what colleagues ask Copilot.
+- Check who can open the Copilot Dashboard (Microsoft 365 admin center > Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Remove selected users): select from the list anyone who should not see a breakdown of what colleagues ask Copilot, then choose Remove selected users.
 - Confirm the minimum group size suits a more detailed view; raise it above the default of 10 if your privacy agreements need it.
 - Brief your works council or privacy team that prompt intent will be reported in 41 subcategories.
 
@@ -193,10 +197,4 @@ The minimum group size path shown applies to tenants without a Viva Insights lic
 risk: Low. The change re-labels prompt counts inside an existing dashboard whose access, minimum group size and exclusion list administrators already control; the finer breakdown of what people ask is the point to check with privacy stakeholders.
 cost: Low. The Copilot Dashboard comes with Microsoft 365 or Office 365 business and enterprise subscriptions, and no separate licence or meter is published for the new categories; the cost is admin time to brief report readers.
 impact: Low. Only people with access to the Copilot Dashboard (leaders, analysts, AI and Viva Insights administrators) see the new categories.
--->
-
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, access-review bullet / admin-path: The shortened access-review path reaches the settings page from which dashboard users can be reviewed and removed. | Found: To remove access for individual users, at the top, select Users. ... Select the users or groups from the list for whom you'd like to remove access. ... Select Remove selected users or Remove selected groups. | Fix: Extend the parenthesized path to 'Microsoft 365 admin center > Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Remove selected users', and state that the users to remove are selected from the list before choosing Remove selected users. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

@@ -5,7 +5,7 @@ roadmapId: 580452
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Microsoft plans a chat for organisers, co-organisers and presenters, separate from attendees, in Teams webinars and structured meetings in GCC High and DoD, targeted for December CY2026. No admin action is stated."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["GCC High","DoD"]
 platforms: ["Desktop","Mac"]
@@ -30,6 +30,9 @@ sources:
     kind: "learn"
   - title: "Manage chat in Microsoft Teams meetings"
     url: "https://learn.microsoft.com/microsoftteams/manage-meeting-chat"
+    kind: "learn"
+  - title: "Set-CsTeamsMeetingPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps"
     kind: "learn"
   - title: "Teams events licensing overview"
     url: "https://learn.microsoft.com/microsoftteams/events-licensing"
@@ -58,11 +61,11 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/manage-meeting-chat"
-    note: "General control for webinars and meetings; Learn does not say whether it governs the separate event group chat. Disabled turns meeting chat off for all participants."
+    note: "General control; Learn does not say whether it governs the separate event group chat. The PowerShell reference says setting MeetingChatEnabledType to Disabled also requires -LobbyChat Disabled; the meeting-chat guidance omits it."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-27"
-roadmapModified: "2026-11-13T23:01:18"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T00:10:48"
 changes:
   - date: "2026-11-27"
     note: "New briefing: private organiser and presenter chat for Teams webinars and structured meetings in GCC High and DoD, targeted for December CY2026."
@@ -76,19 +79,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
-version: 2
+  - date: "2026-12-16"
+    note: "Status moved to Rolling out; the Meeting chat control note now says the PowerShell reference requires -LobbyChat Disabled when setting MeetingChatEnabledType to Disabled."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-13"
-  version: 2
+  status: "held"
+  date: "2026-12-16"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 54
-  confirmed: 54
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "d7d7a75a4dbb042b92406dd2d2c6b53b"
+  contradicted: 1
+  attempts: 1
+  hash: "07fdbb543d949073a8ee7caaf95e9db8"
 ---
 
 ## What's changing
@@ -97,7 +104,7 @@ Microsoft plans to give organisers, co-organisers and presenters in Teams struct
 
 Microsoft Learn already describes this chat, which it calls the event group chat, for events optimised for large audiences (town halls): organisers, co-organisers and presenters chat with each other in it, it is available before, during and after the event, and it is "a separate experience from the chat with attendees" ([Manage chat for Teams events](https://learn.microsoft.com/microsoftteams/manage-event-chat)). Learn does not yet describe the event group chat for webinars or structured meetings, or specifically for GCC High and DoD, so what follows about its behaviour there is the roadmap's description. The same Learn page lists, among its limits on attendee meeting chat in town halls, that "Chat isn't available on the GCC, GCCH, and DoD government clouds at this time"; that line is about attendee chat in town halls, not about this feature.
 
-Microsoft has not stated whether the chat appears automatically for every webinar and structured meeting, or whether organisers or administrators can turn it off. The roadmap status is In development, with General Availability targeted for December CY2026.
+Microsoft has not stated whether the chat appears automatically for every webinar and structured meeting, or whether organisers or administrators can turn it off. The roadmap status is Rolling out, with General Availability targeted for December CY2026.
 
 ## Why it matters
 
@@ -131,7 +138,7 @@ Indirect costs are admin and communications time: briefing organisers and confir
 - **Who:** organisers, co-organisers and presenters of Teams webinars and structured meetings, as the roadmap item states.
 - **Clouds:** GCC High and DoD, as the roadmap record lists them.
 - **Platforms:** Teams desktop and Mac.
-- **Release phase:** General Availability, targeted for December CY2026; status In development.
+- **Release phase:** General Availability, targeted for December CY2026; status Rolling out.
 - **Configuration role:** the Meeting chat policy is set in the Teams admin center; Learn names no role or setting specific to the event group chat.
 - **Out of scope:** attendees, who keep the separate meeting chat.
 
@@ -157,7 +164,7 @@ Indirect costs are admin and communications time: briefing organisers and confir
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or policy switch for the event group chat itself</strong><br><small>Tenant</small><br><small class="controls__note">Learn documents no setting specific to the event group chat at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether participants in meetings and events with up to 1,000 attendees can read and send chat (Meeting chat policy)</strong><br><small>User</small><br><small class="controls__note">General control for webinars and meetings; Learn does not say whether it governs the separate event group chat. Disabled turns meeting chat off for all participants.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting engagement › Meeting chat <a href="https://learn.microsoft.com/microsoftteams/manage-meeting-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -MeetingChatEnabledType Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-meeting-chat" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether participants in meetings and events with up to 1,000 attendees can read and send chat (Meeting chat policy)</strong><br><small>User</small><br><small class="controls__note">General control; Learn does not say whether it governs the separate event group chat. The PowerShell reference says setting MeetingChatEnabledType to Disabled also requires -LobbyChat Disabled; the meeting-chat guidance omits it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting engagement › Meeting chat <a href="https://learn.microsoft.com/microsoftteams/manage-meeting-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -MeetingChatEnabledType Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-meeting-chat" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -177,8 +184,8 @@ cost: Low. Microsoft's events licensing page says eligible Teams licences includ
 impact: Low. Only organisers, co-organisers and presenters of webinars and structured meetings on Teams desktop and Mac would notice; attendees are not part of this chat.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled turns off meeting chat. | Found: To turn off meeting chat for users with this assigned policy, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled | Fix: Keep the cited command, but add this sentence to controls[1].note and the rendered row note, and cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps: 'The PowerShell reference additionally says that setting MeetingChatEnabledType to Disabled requires -LobbyChat Disabled; the meeting-chat guidance omits that parameter.' | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-chat
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing, second paragraph / absence: Microsoft Learn does not yet describe event group chat for webinars or structured meetings. | Found: Organizers, co-organizers, and presenters can now access the private Event Group chat for event management from Teams Rooms on Android during structured meetings and webinars. | Fix: Replace the sentence beginning 'Learn does not yet describe' with: 'The cited Manage chat for Teams events page does not yet describe the event group chat for webinars or structured meetings, or specifically for GCC High and DoD, so the description of this desktop and Mac rollout below rests on the roadmap.' This narrows the absence to the page actually checked; the December 02, 2026 release note at https://learn.microsoft.com/officeupdates/teams-admin documents the webinar and structured-meeting chat on Teams Rooms on Android, not this GCC High/DoD desktop and Mac rollout. | Source: https://learn.microsoft.com/officeupdates/teams-admin
 -->

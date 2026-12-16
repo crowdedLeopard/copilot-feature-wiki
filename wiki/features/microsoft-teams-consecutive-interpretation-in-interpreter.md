@@ -5,7 +5,7 @@ roadmapId: 557180
 topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
 summary: "Eligible meeting organisers can turn on turn-by-turn spoken interpretation for everyone in a Teams meeting, billed in Copilot Credits. Admins must cover it in a spending policy before anyone can use it."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac"]
@@ -43,32 +43,26 @@ sources:
   - title: "Copilot Credits Licensing Guidance"
     url: "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide"
     kind: "docs"
-  - title: "Set-CsTeamsMeetingPolicy"
-    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
-    kind: "learn"
   - title: "spendingPolicy resource type"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicy"
     kind: "learn"
   - title: "spendingPolicyServiceSetting resource type"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting"
     kind: "learn"
+  - title: "Microsoft 365 Copilot Cost Management API overview"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview"
+    kind: "learn"
   - title: "Whether a spending policy covers Teams: Consecutive interpretation (Microsoft Graph)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create"
-    kind: "learn"
-  - title: "Which users and groups a spending policy applies to (Microsoft Graph)"
-    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview"
     kind: "learn"
   - title: "Monthly credit limit for the policy and for each user (Microsoft Graph)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
     kind: "learn"
-  - title: "Add assignedGroup"
-    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/selectedgroupsspendingpolicy-post-assignedgroups"
-    kind: "learn"
-  - title: "Update costManagementAlertSetting"
+  - title: "Policy usage alerts (Microsoft Graph)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementalertsetting-update"
     kind: "learn"
 videos: []
-related: ["copilot-credits","spending-policies","meeting-policy","microsoft-teams-ai-interpreter-for-teams-events","microsoft-teams-interpreter-agent-support-in-teams-rooms-on-android"]
+related: ["interpreter-agent","copilot-credits","spending-policies","meeting-policy","microsoft-teams-ai-interpreter-for-teams-events"]
 controls:
   - governs: "Whether users can use Interpreter, in both simultaneous and consecutive modes, in meetings"
     scope: "user"
@@ -99,7 +93,7 @@ controls:
       kind: "graph"
       call: "POST /beta/copilot/costManagement/spendingPolicies/{id}/microsoft.graph.selectedGroupsSpendingPolicy/assignedGroups/$ref"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview"
-    note: "Specific users are added through security groups. Beta API. The request body sets @odata.id to the group reference URL."
+    note: "Specific users are added through security groups. Beta API."
   - governs: "Monthly credit limit for the policy and for each user"
     scope: "group"
     ui:
@@ -120,8 +114,8 @@ controls:
     api:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}/emailThresholdSettings"
-      docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview"
-    note: "Alerts notify only; they do not stop use. Beta API. The request body sets isEnabled and thresholds. This call configures alerts, not recipients; use the admin UI to manage recipients."
+      docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementalertsetting-update"
+    note: "Alerts notify only; they do not stop use. Beta API. The request body sets isEnabled and thresholds. Recipients are managed through the separate Add recipient and Remove recipient $ref endpoints."
   - governs: "Whether a spending policy picks up newly supported services automatically"
     scope: "group"
     ui:
@@ -137,8 +131,8 @@ controls:
     note: "The meeting policy switch covers both modes. Use spending policy coverage to decide who can use consecutive interpretation."
 confidence: "high"
 created: "2026-11-28"
-updated: "2026-12-13"
-roadmapModified: "2026-05-01T21:45:13"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T00:24:48"
 changes:
   - date: "2026-11-28"
     note: "New briefing: consecutive interpretation in Teams Interpreter, its Copilot Credits billing and the spending policy and meeting policy controls."
@@ -158,19 +152,23 @@ changes:
     note: "Qualified the organiser licence as Microsoft Copilot (Premium) on Learn and Microsoft Copilot USL in the Copilot Credits Guide, noted the public preview before General Availability, qualified the License administrator role and renamed the separate-switch control row."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 106 statements confirmed"
-version: 3
+  - date: "2026-12-16"
+    note: "Status moved to Launched; the alerts row now points to the alert settings reference and its separate recipient endpoints, and the page notes that moving an organiser between groups does not reset their consumption."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 110 statements confirmed"
+version: 4
 verification:
   status: "verified"
-  date: "2026-12-13"
-  version: 3
+  date: "2026-12-16"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 106
-  confirmed: 106
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "28976733c8b000f7d2e40a777cf63d8b"
+  hash: "73d4dc137befa0e8f64cf51e5bdc391b"
 ---
 
 ## What's changing
@@ -179,7 +177,7 @@ Interpreter in Teams meetings gains a second mode, consecutive interpretation. W
 
 Unlike simultaneous interpretation, this mode is billed in Copilot Credits. Microsoft Learn says it is a distinct mode, billed separately, charged to the eligible meeting organiser's applicable billing policy, and that once activated it gives interpreted audio to all participants whether or not they have a Microsoft Copilot licence. MC1239927 says administrators will need to set up spending policies to enable it, and that usage charges can begin after an administrator configures a spending policy and an eligible organiser turns it on. Simultaneous interpretation is unchanged.
 
-The roadmap item is **Rolling out**, with a target of May CY2026, for Targeted Release and General Availability in the Worldwide cloud. MC1239927, updated in November 2026, gives the later dates: Targeted Release rollout began in early May 2026 and was expected to complete by late May 2026; General Availability (Worldwide) rollout begins in mid-November 2026 and is expected to complete by early December 2026. MC1239927 describes consecutive interpretation as currently in public preview ahead of its General Availability rollout. The post sets no act-by date.
+The roadmap item is now **Launched**, with a target of May CY2026, for Targeted Release and General Availability in the Worldwide cloud. MC1239927, updated in November 2026, gives the later dates: Targeted Release rollout began in early May 2026 and was expected to complete by late May 2026; General Availability (Worldwide) rollout begins in mid-November 2026 and is expected to complete by early December 2026. The post describes consecutive interpretation as in public preview ahead of that General Availability rollout, and sets no act-by date.
 
 ## Why it matters
 
@@ -201,13 +199,14 @@ There is also a meeting-experience change: everyone in the meeting, including ex
 
 **Change & support**
 - MC1239927 says spending policies must be set up to enable the mode, and the manage page says users who hit a policy limit lose access to agents and services for the rest of the month. Expect helpdesk questions from organisers who are not covered or have used their allowance.
+- The manage page says moving a user between groups or spending policies does not reset their consumption, so moving an organiser to a different group does not give them a fresh allowance.
 - Microsoft's sources disagree on who can turn it on (organiser only, or organisers and co-organisers) and on platforms; see Scope.
 
 ## Cost and licensing
 
 **Licence.** The Learn page ([Manage Interpreter agent for your organization](https://learn.microsoft.com/microsoftteams/interpreter-agent-teams)) lists, for organisers who activate consecutive interpretation, an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence, and explicitly says the organiser requires Microsoft Copilot (Premium), with Copilot Credits usage-based billing enabled through the applicable spending policy. The Copilot Credits Guide instead names Microsoft Copilot USL. The 20 hours a month included with a Copilot licence belong to simultaneous interpretation; consecutive interpretation is billed separately.
 
-**Meter.** Copilot Credits, charged to the organiser's applicable billing policy; the Copilot Credits Guide says attendees are not billed and that credits are consumed while consecutive interpretation is active, primarily based on the duration of the interpreted meeting. Its planning estimates: 160 to 260 credits for a 30-minute meeting, 190 to 320 for 45 minutes and 300 to 400 for 60 minutes, which it calls rough estimates. For how credits are bought and priced, see [/concepts/copilot-credits/](/concepts/copilot-credits/).
+**Meter.** Copilot Credits, charged to the organiser's applicable billing policy; the Copilot Credits Guide says attendees are not billed and that credits are consumed while consecutive interpretation is active, primarily based on the duration of the interpreted meeting. Its planning estimates: 160 to 260 credits for a 30-minute meeting, 190 to 320 for 45 minutes and 300 to 400 for 60 minutes, which it calls rough planning estimates. For how credits are bought and priced, see [/concepts/copilot-credits/](/concepts/copilot-credits/).
 
 **Limits.** Spending policies set a monthly limit for the policy and an optional monthly limit per user (controls table). The manage page asks for a per-user limit of at least 2,000 credits a month. As an example built from the guide's estimates, 2,000 credits covers roughly five to six 60-minute interpreted meetings for one organiser, if nothing else in the policy draws on that user's limit. Policies use prepaid credits first and then pay-as-you-go on the policy's billing method.
 
@@ -247,17 +246,17 @@ There is also a meeting-experience change: everyone in the meeting, including ex
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can use Interpreter, in both simultaneous and consecutive modes, in meetings</strong><br><small>User</small><br><small class="controls__note">Enabled by default. Does not replace the licence and spending policy prerequisites. Turning it off also removes simultaneous interpretation.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AIInterpreter Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a spending policy covers Teams: Consecutive interpretation</strong><br><small>Group</small><br><small class="controls__note">The request body sets serviceId and state. The serviceId for consecutive interpretation is not given in the reference. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Agents and services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups a spending policy applies to</strong><br><small>Group</small><br><small class="controls__note">Specific users are added through security groups. Beta API. The request body sets @odata.id to the group reference URL.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Scope <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/microsoft.graph.selectedGroupsSpendingPolicy/assignedGroups/$ref</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups a spending policy applies to</strong><br><small>Group</small><br><small class="controls__note">Specific users are added through security groups. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Scope <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/microsoft.graph.selectedGroupsSpendingPolicy/assignedGroups/$ref</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Monthly credit limit for the policy and for each user</strong><br><small>Group</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Users who hit the limit lose access until credits reset on the first of the month.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Policy usage alerts</strong><br><small>Group</small><br><small class="controls__note">Alerts notify only; they do not stop use. Beta API. The request body sets isEnabled and thresholds. This call configures alerts, not recipients; use the admin UI to manage recipients.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Alerts, and Email alert settings <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}/emailThresholdSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Policy usage alerts</strong><br><small>Group</small><br><small class="controls__note">Alerts notify only; they do not stop use. Beta API. The request body sets isEnabled and thresholds. Recipients are managed through the separate Add recipient and Remove recipient $ref endpoints.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Alerts, and Email alert settings <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}/emailThresholdSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementalertsetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a spending policy picks up newly supported services automatically</strong><br><small>Group</small><br><small class="controls__note">On by default for spending policies.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Define the policy scope › Identity › Select agents and services › Auto-apply new services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Separate meeting-policy switch for consecutive interpretation</strong><br><small>Tenant</small><br><small class="controls__note">The meeting policy switch covers both modes. Use spending policy coverage to decide who can use consecutive interpretation.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The spending policy is the gate: the Learn page says turning Interpreter on through the meeting policy does not replace the licensing and spending policy prerequisites. The `-AIInterpreter` meeting policy setting is the switch the page documents for turning Interpreter on or off in meetings; it covers both modes, and the page says PowerShell must be used to manage Interpreter for the organisation. Microsoft Learn documents no setting that disables consecutive interpretation while leaving simultaneous interpretation on (November 2026).
+The spending policy is the gate: the Learn page says turning Interpreter on through the meeting policy does not replace the licensing and spending policy prerequisites. The `-AIInterpreter` meeting policy setting is the switch the page documents for turning Interpreter on or off in meetings; it covers both modes, and the page says PowerShell must be used to manage Interpreter for the organisation. Microsoft Learn documents no setting that disables consecutive interpretation while leaving simultaneous interpretation on (December 2026).
 
-A user in more than one policy for the same service is assigned one policy (highest per-user limit first), and that policy applies in full. Creating a spending policy needs Global administrator or Billing administrator; AI administrator and License administrator can edit existing policies; the setup page also lists License Administrator among read-only roles that cannot change spending policies, limits or alerts, so confirm effective permissions before relying on this role to edit them. The Cost Management API is in beta, and its service settings take a `serviceId`; the reference names `cowork` and `workIQ` as examples but not the value for consecutive interpretation.
+A user in more than one policy for the same service is assigned one policy (highest per-user limit first), and that policy applies in full. Creating a spending policy needs Global administrator or Billing administrator; AI administrator and License administrator can edit existing policies; the setup page also lists License Administrator among read-only roles that cannot change spending policies, limits or alerts, so confirm effective permissions before relying on this role to edit them. The Cost Management API is in beta, and its service settings take a `serviceId`; the reference names `cowork` and `workIQ` as examples but not the value for consecutive interpretation. The spendingPolicy resource lists no property for **Auto-apply new services** at the time of writing (December 2026).
 
 ## Open questions
 

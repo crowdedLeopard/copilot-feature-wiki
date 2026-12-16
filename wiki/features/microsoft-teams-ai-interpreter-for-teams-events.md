@@ -70,7 +70,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled"
       docs: "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams"
-    note: "Enabled (Simulate my voice) is the default. Learn documents it for meetings; MC1584666 says admins can use PowerShell to configure the default voice option."
+    note: "The Interpreter guide states Enabled (Simulate my voice) is the default; the Set-CsTeamsMeetingPolicy reference lists Enabled (default) under possible values but Disabled in its Default value table. MC1584666 gives the event default."
   - governs: "A separate events setting for AI Interpreter, apart from the meeting policy"
     scope: "tenant"
     ui: null
@@ -100,7 +100,7 @@ controls:
     note: "Blunt fallback: stops webinars for organisers with this policy, not interpretation alone. The Set-CsTeamsEventsPolicy reference labels this policy as currently still in preview."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-12-12"
+updated: "2026-12-16"
 roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-26"
@@ -119,19 +119,23 @@ changes:
     note: "Added the May 20, 2026 Teams admin release note that Traditional Chinese is supported for Interpreter; release phase now General Availability only, as on the roadmap record."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
-version: 4
+  - date: "2026-12-16"
+    note: "Corrected the default voice note: the Interpreter guide gives Enabled as the default, while the Set-CsTeamsMeetingPolicy reference lists Enabled (default) but Disabled in its Default value table."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
-  version: 4
+  status: "verified"
+  date: "2026-12-16"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "123bcdfb0ada55606fa901197dccfc5e"
+  hash: "39c736c68bf1784272d8f3dce01e03d8"
 ---
 
 ## What's changing
@@ -210,7 +214,7 @@ Because MC1584666 says Interpreter is on by default, organisers will be able to 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can use Interpreter in Teams meetings, and per MC1584666 in events</strong><br><small>User</small><br><small class="controls__note">Enabled by default. Learn documents this for meetings and lists Teams events as not supported; MC1584666 says events use the existing Interpreter admin controls.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AIInterpreter Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Default voice option for Interpreter, and whether Simulate my voice can be chosen</strong><br><small>User</small><br><small class="controls__note">Enabled (Simulate my voice) is the default. Learn documents it for meetings; MC1584666 says admins can use PowerShell to configure the default voice option.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -VoiceSimulationInInterpreter VoiceSimulationDisabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Default voice option for Interpreter, and whether Simulate my voice can be chosen</strong><br><small>User</small><br><small class="controls__note">The Interpreter guide states Enabled (Simulate my voice) is the default; the Set-CsTeamsMeetingPolicy reference lists Enabled (default) under possible values but Disabled in its Default value table. MC1584666 gives the event default.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -VoiceSimulationInInterpreter VoiceSimulationDisabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A separate events setting for AI Interpreter, apart from the meeting policy</strong><br><small>Tenant</small><br><small class="controls__note">MC1584666 states that events use the existing Interpreter admin controls and that there is no new policy.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether organisers can create events optimised for a large audience (town halls)</strong><br><small>User</small><br><small class="controls__note">Blunt fallback: stops town halls for organisers with this policy, not interpretation alone. The Set-CsTeamsEventsPolicy reference labels this policy as currently still in preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether organisers can create events with up to 1,000 attendees (webinars)</strong><br><small>User</small><br><small class="controls__note">Blunt fallback: stops webinars for organisers with this policy, not interpretation alone. The Set-CsTeamsEventsPolicy reference labels this policy as currently still in preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events up to 1k attendees <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowWebinars Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -230,10 +234,4 @@ MC1584666 states that events use the existing Interpreter admin controls and tha
 risk: Medium. MC1584666 says Interpreter is on by default for town halls and webinars, with the speaker's simulated voice as the default option; the existing Interpreter PowerShell settings govern it, but Learn does not yet document them for events.
 cost: Low. Licensing specific to events is not yet published, so the only known cost is admin and organiser time. MC1584666 names organisations with a Microsoft Copilot licence as those affected.
 impact: Medium. Town hall and webinar organisers and their attendees notice it, in events where an organiser sets up interpretation languages.
--->
-
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls table / default: Enabled is the documented default for the meeting-policy VoiceSimulationInInterpreter setting. | Found: ### -VoiceSimulationInInterpreter Possible Values: - Enabled (default) - Disabled - VoiceSimulationDisabled ... | Default value: | Disabled | | Fix: Append to controls[1].note: "The Interpreter guide states Enabled is the default; the Set-CsTeamsMeetingPolicy reference is internally inconsistent, listing Enabled (default) under possible values but Disabled in its Default value table." Keep the event default attributed to MC1584666. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 -->

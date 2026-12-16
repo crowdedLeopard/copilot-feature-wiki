@@ -5,7 +5,7 @@ roadmapId: 472031
 topic: "governance"
 products: ["Microsoft Purview"]
 summary: "Planned for September CY2027: DLP admins in GCC, GCC High and DoD could ask Security Copilot to summarise how selected DLP policies are set up. It needs a Security Copilot licence; nothing is stated about arrival."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Web"]
@@ -70,7 +70,7 @@ controls:
     note: "Owner role. Settings apply to standalone and embedded experiences; Learn warns that restricting access is immediate for all users. On that page, manage preinstalled plugin availability and choose All users or Owners only."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-22"
+updated: "2026-12-16"
 roadmapModified: "2026-09-09T22:36:54"
 changes:
   - date: "2026-11-21"
@@ -83,6 +83,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-16"
+  lastSeen: "2026-12-16"
 version: 2
 verification:
   status: "verified-with-gaps"

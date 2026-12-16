@@ -4,8 +4,8 @@ slug: "m365-copilot-copilot-code"
 roadmapId: 571887
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
-summary: "Copilot Code is a Code tab in Microsoft Copilot that builds software from plain-language prompts and can publish apps to Copilot Managed Runtime. It needs a spending policy; MC1587361 gives a general availability rollout from mid-December 2026."
-status: "in-development"
+summary: "Copilot Code, a Code tab in Microsoft Copilot that builds software and publishes apps, is rolling out to general availability from mid-December 2026 (MC1587361). Usage is billed in Copilot Credits through spending policies, so check policy coverage now."
+status: "rolling-out"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "mixed"
-  notes: "An eligible Microsoft 365 Copilot licence is required for work accounts, and Copilot Code usage is billed in Copilot Credits through a spending policy. Running a published app needs Power Apps Premium or a Copilot Managed Runtime spending policy."
+  notes: "Work accounts need an eligible Microsoft 365 Copilot licence and coverage under an enabled spending policy that includes Copilot Code, with usage billed in Copilot Credits. Running a published app needs Power Apps Premium or a spending policy that includes Copilot Managed Runtime."
 audiences: ["m365-admin","security","finops","maker"]
 tags: ["copilot","copilot-code","coding-agents","github","copilot-credits","spending-policies","usage-based-billing","work-iq","frontier-program","copilot-managed-runtime"]
 sources:
@@ -28,86 +28,76 @@ sources:
   - title: "MC1587361: Microsoft Copilot Code is now rolling out"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1587361"
     kind: "message-center"
-  - title: "Copilot Code"
-    url: "https://learn.microsoft.com/copilot/code/"
-    kind: "learn"
-  - title: "Use Copilot Code (Frontier)"
-    url: "https://learn.microsoft.com/copilot/code/use-code"
-    kind: "learn"
-  - title: "Work with GitHub in Copilot Code (Frontier)"
-    url: "https://learn.microsoft.com/copilot/code/code-github"
-    kind: "learn"
   - title: "Manage Copilot Code for your organization"
     url: "https://learn.microsoft.com/copilot/code/code-admin"
-    kind: "learn"
-  - title: "Sandbox in Copilot Code (Frontier)"
-    url: "https://learn.microsoft.com/copilot/code/code-secure-local-execution"
     kind: "learn"
   - title: "Copilot Code requirements"
     url: "https://learn.microsoft.com/copilot/code/code-requirements"
     kind: "learn"
-  - title: "Configure Microsoft Copilot policies"
-    url: "https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies"
+  - title: "Use Copilot Code"
+    url: "https://learn.microsoft.com/copilot/code/use-code"
     kind: "learn"
-  - title: "Microsoft Copilot Managed Runtime overview for admins"
-    url: "https://learn.microsoft.com/microsoft-365/admin/manage/apps/"
-    kind: "learn"
-  - title: "Manage licensing and Copilot Credits for apps on Copilot Managed Runtime"
-    url: "https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits"
-    kind: "learn"
-  - title: "Security and governance in the Copilot Managed Runtime"
-    url: "https://learn.microsoft.com/copilot/managed-runtime/managed-runtime-security-governance"
-    kind: "learn"
-  - title: "FAQ about Microsoft Copilot Managed Runtime"
-    url: "https://learn.microsoft.com/microsoft-365/admin/manage/apps/faq-about-apps"
-    kind: "learn"
-  - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
-    url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
-    kind: "learn"
-  - title: "Create spendingPolicy"
-    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create"
+  - title: "Work with GitHub in Copilot Code"
+    url: "https://learn.microsoft.com/copilot/code/code-github"
     kind: "learn"
   - title: "Managing AI experiences enabled by usage-based billing"
     url: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     kind: "learn"
+  - title: "Understand usage-based billing and cost management for Copilot Credits"
+    url: "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits"
+    kind: "learn"
+  - title: "Manage licensing and Copilot Credits for apps on Copilot Managed Runtime"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits"
+    kind: "learn"
+  - title: "Create spendingPolicy"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create"
+    kind: "learn"
+  - title: "spendingPolicyServiceSetting resource type"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting"
+    kind: "learn"
+  - title: "Configure Microsoft Copilot policies"
+    url: "https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies"
+    kind: "learn"
   - title: "Import custom ADMX and ADML administrative templates into Microsoft Intune (public preview)"
     url: "https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates"
     kind: "learn"
-  - title: "Usage-Based Billing and Cost Management for Copilot Credits"
-    url: "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits"
-    kind: "learn"
-  - title: "What is Microsoft Copilot?"
-    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
+  - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
+    url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
 videos: []
-related: ["copilot-credits","work-iq","managed-environments","mcp","copilot-studio-cost-management-m365-admin-center"]
+related: ["spending-policies","copilot-credits","work-iq","frontier-program","plugins"]
 controls:
-  - governs: "Who can use and build with Copilot Code, and their monthly spend limit"
+  - governs: "Who can use and build with Copilot Code, and their monthly Copilot Credits limit"
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost management > Configuration > + Add spending policy > Define the policy scope > Identity > Specific groups > Select agents and services > Copilot Code > Set limits and alerts"
+      path: "Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Specific groups > Select agents and services > Copilot Code > Set limits and alerts"
       docs: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     api:
       kind: "graph"
       call: "POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create"
-    note: "Beta API. Body sets periodLimit, perUserLimit, serviceSettings; displayName and @odata.type required. Created disabled. Example shows serviceId cowork and workIQ, not Copilot Code. Delegated: Billing Administrator or Global Administrator."
-  - governs: "Whether the local sandbox is required and what outbound network access it allows"
-    scope: "tenant"
+    note: "Beta API. Body requires displayName, periodLimit, perUserLimit and serviceSettings with a concrete @odata.type; created disabled. No Copilot Code serviceId is documented. Delegated: Billing Administrator or Global Administrator."
+  - governs: "Whether the local sandbox is required for Copilot Code Local sessions, and its outbound network access"
+    scope: "user"
     ui:
-      surface: "Microsoft Intune (Microsoft Copilot ADMX templates)"
+      surface: "Microsoft Intune admin center"
       path: "Devices > Manage devices > Configuration > Create > New policy > Windows 10 and later > Templates > Imported Administrative templates (Preview) > Create > Configuration settings > Microsoft Copilot > Code Tab > Code Tab sandbox required"
       docs: "https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies"
     api:
       kind: "other"
-      call: "macOS: set CopilotSandboxRequired and CopilotSandboxOutboundNetworkAccessMode in domain com.microsoft.Copilot"
+      call: "macOS: set CopilotSandboxRequired in domain com.microsoft.Copilot"
       docs: "https://learn.microsoft.com/copilot/code/code-admin"
-    note: "Import the Microsoft Copilot ADMX templates first. Device policy for local sessions only; it does not affect Copilot Code cloud agent sessions. Configure Code Tab outbound network access mode in the same Code Tab policy location."
-confidence: "medium"
+    note: "Import the Microsoft Copilot ADMX templates first. Not configured: required, Allowlist only. Code Tab outbound network access mode is in the same location. No effect on Cloud sessions. Windows page key: CopilotDeviceCodeTabSandbox."
+  - governs: "Execution location, GitHub connections, auto-approve, and Work IQ and plugin data in local Code sessions"
+    scope: "tenant"
+    ui: null
+    api: null
+    note: "Settings and defaults are named on Manage Copilot Code for your organization without a path. MC1587361 says execution location and Sandbox settings are becoming Microsoft Copilot controls."
+confidence: "high"
 created: "2026-11-18"
-updated: "2026-12-15"
-roadmapModified: "2026-11-17T18:36:41"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T00:12:30"
 changes:
   - date: "2026-11-18"
     note: "New briefing: Copilot Code, documented on Learn as a Frontier preview that needs a spending policy, with the roadmap's In development status and December CY2026 target."
@@ -157,92 +147,102 @@ changes:
     note: "Default state is now On (cloud-only execution for users covered by a spending policy that includes Code, which Auto-apply can provide); corrected publishing: the first build publishes automatically; replaced the Auto-apply open question with documented behaviour."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 125 statements confirmed"
-version: 9
+  - date: "2026-12-16"
+    note: "Status moved to Rolling out with the MC1587361 general availability rollout; GitHub settings renamed to match Learn, added the outbound network default, the 2,000-credit per-user minimum and a row for Code settings with no documented path yet."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
+version: 10
 verification:
-  status: "verified"
-  date: "2026-12-15"
-  version: 9
+  status: "verified-with-gaps"
+  date: "2026-12-16"
+  version: 10
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 125
-  confirmed: 125
+  claims: 122
+  confirmed: 122
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "427d46a0309b96efecb4df39caa45395"
+  hash: "e5d008a31a193f093fc33439368ca165"
 ---
 
 ## What's changing
 
-Copilot Code is a **Code** tab in Microsoft Copilot where a person describes the software they want and Copilot Code builds it, shows a live preview and iterates with them. Microsoft Learn lists dashboards, internal tools, static websites, data transforms and scripts as examples. With a work account and applicable policies enabled, it can use Microsoft 365 documents, emails, meetings and calendar as context, which the roadmap item describes as grounding by Work IQ (see [Work IQ](/concepts/work-iq/)).
+Copilot Code is a **Code** tab in Microsoft Copilot where a person describes the software they want and Copilot Code builds it, shows a live preview and iterates with them. Microsoft Learn lists apps and interactive tools, dashboards, static websites, data transforms and scripts, and internal tools as examples. With a work account, and when the applicable policies allow it, Copilot Code can use the user's Microsoft 365 documents, emails, meetings and calendar as context, which the roadmap item describes as grounding by Work IQ (see [Work IQ](/concepts/work-iq/)). Sessions run Local (on the user's device) or Cloud.
 
-Apps can be published to Copilot Managed Runtime and shared with people in the organisation. The first time Code builds an app, it is published automatically. Subsequent changes stay private until the user selects Publish or asks Code to publish again. Connecting GitHub is optional; once connected, Copilot Code can create branches and commits, push changes and open draft pull requests.
+In a Cloud session, apps can be published to Copilot Managed Runtime and shared with people or groups in the organisation, or with everyone if the IT admin allows it. The first time Code builds an app it is published automatically; later changes stay private until the user publishes again. Connecting GitHub is optional; once connected, users can work with existing repositories, ask questions about the code and make changes through pull requests.
 
-The roadmap item is "In development", with a preview target of October CY2026 and a General Availability target of December CY2026, for Worldwide (Standard Multi-Tenant) on Android, Desktop, iOS, Mac and Web. Microsoft's notice MC1587361 says Copilot Code is reaching general availability, expanding access beyond Frontier to more eligible Microsoft 365 Copilot customers. It gives a phased Standard Release rollout beginning in mid-December 2026 and a Deferred Release rollout beginning in mid-January 2027, says not all eligible customers will receive access at the start of each rollout, and sets no act-by date. It asks organisations using local plugins to configure the separate plugins policy before the transition, as existing local plugin functionality may otherwise be interrupted.
+The roadmap item is now **Rolling out**, with a preview target of October CY2026 and a General Availability target of December CY2026, for Worldwide (Standard Multi-Tenant) on Android, Desktop, iOS, Mac and Web. Microsoft's notice MC1587361 says Copilot Code is reaching general availability, expanding access beyond Frontier to more eligible Microsoft 365 Copilot customers, with a phased Standard Release rollout beginning in mid-December 2026 and a Deferred Release rollout beginning in mid-January 2027; not all eligible customers receive access at the start of each rollout. It sets no act-by date.
+
+The notice also says Code-specific execution location, automatic approval in local session and Sandbox settings will become Microsoft Copilot controls, that Work IQ is enabled by default for cloud coding sessions, and that organisations using local plugins must configure the separate plugins policy before the transition or existing local plugin functionality may be interrupted.
 
 ## Why it matters
 
-Copilot Code puts a coding agent in the hands of people who do not usually build software, and it can reach Microsoft 365 content, the local file system, the network and GitHub. The spend is also new: Learn states that Copilot Code is a usage-based billing feature that requires a spending policy, so the first decision is who goes in that policy and with what limit.
+Copilot Code puts a coding agent in front of people who do not usually build software, and it can reach Microsoft 365 content, files on the device, the network and GitHub. The spend is new as well: Code is listed among the services managed by usage-based billing, and the Copilot licence does not include Code usage, so the first decision is who is covered by a spending policy that includes Code, and with what limit.
 
-Microsoft Learn says work accounts need an eligible Microsoft 365 Copilot licence and coverage under an enabled spending policy that includes Copilot Code, and that there is no separate "enable the Code tab" prerequisite. For eligible work accounts covered by an enabled spending policy that includes Code, the documented default execution location is cloud only. Spending policies have Auto-apply new services enabled by default, so existing policies can provide that coverage. Existing spending policies with Auto-apply new services turned on automatically include newly supported services as they become available; policies with it turned off require an administrator to add them. Review existing policy coverage before assuming users cannot build.
+What happens on arrival depends on existing spending policies. Microsoft Learn says there is no separate "enable the Code tab" prerequisite, and documents the default execution location as cloud only once billing for Copilot Code is configured. Spending policies have **Auto-apply new services** selected by default, which adds newly supported services to them automatically, so an existing policy can already cover Code. Review every existing policy before assuming users cannot build.
 
 ## Risk assessment
 
 **Data exposure**
 
-- With a work account and applicable policies enabled, Copilot Code uses Microsoft 365 documents, emails, meetings and calendar as context. Microsoft's notice MC1587361 says Work IQ is enabled by default for cloud coding sessions and that local Work IQ access requires additional administrator consent; the Learn admin page lists the "Work IQ data in local Code sessions" setting as On by default.
-- Sharing a published app does not share its underlying data: by default, apps use each user's own connection and source permissions, and people may be asked to approve a connection; makers can instead configure a supported shared connection that uses shared credentials. Apps on Copilot Managed Runtime inherit the default environment group settings for connectors, sharing and external content.
+- Copilot Code can use Microsoft 365 documents, emails, meetings and calendar as context when policies allow it. MC1587361 says Work IQ is enabled by default for cloud coding sessions; the Learn admin page lists **Work IQ data in local Code sessions** as On by default and **Plugin data in local Code sessions** as Off.
+- Sharing a published app gives access to it, not to its data: each person running it also needs permissions and connections for the app's underlying data.
 
 **Security & identity**
 
-- For work accounts, a Microsoft Entra work account is the default and only required sign-in. The GitHub connection policy is documented as off by default, and Learn says the administrator must enable GitHub in Copilot Code. Once on, code can be pushed to GitHub, so settle which GitHub services and accounts are allowed first (the "Allowed Github Connections list" defaults to Both).
+- For work accounts, a Microsoft Entra work account is the default and only required sign-in. **GitHub account connection in Code** is Off by default; once enabled, code can go to GitHub repositories. **GitHub connection options** defaults to Both (GitHub.com and GHE.com), and both connection types are for GitHub Enterprise Cloud, limited to enterprises or hostnames the admin lists.
 
 **Autonomy & actions**
 
-- By default, Copilot Code asks before certain actions, such as running a command, connecting to the network, or accessing files outside your Local project. The "Auto-approve setting" is documented as on by default and lets users approve actions without confirming each one, and **Always allow** stays on until the user turns it off.
-- For local sessions on managed devices, the sandbox is required if the sandbox policy is not configured. It does not apply to cloud agent sessions, and it does not restrict an app a user runs outside a Copilot Code session.
+- By default, Copilot Code asks before certain actions, such as running a command, connecting to the network or accessing files outside the Local project. The **Auto-approve setting** is On by default, so users can turn on **Always allow**, which stays on across sessions until they turn it off; it does not override admin policy or Sandbox restrictions.
+- On managed devices with no policy set, the local sandbox is required and outbound access is limited to approved hosts. It does not apply to Cloud sessions, and it does not restrict an app a user runs outside a Copilot Code session.
 
 **Change & support**
 
-- Learn lists base Sandbox support on Windows 11 versions 24H2, 25H2, 26H2 and 26H1; on Mac, local availability depends on the macOS version, architecture and device-management policy. Windows 10 is not supported, and users on unsupported devices can use Cloud only if their work account and organisation policy permit Cloud sessions.
-- A published app is not usable by everyone it is shared with: each person running it needs Power Apps Premium or coverage in a Copilot Managed Runtime spending policy, so expect support requests from users who open a shared app and cannot run it.
+- Learn lists base Sandbox support on Windows 11 versions 24H2, 25H2, 26H2 and 26H1; Windows 10 is not supported. Users on unsupported devices can use Cloud only if their work account and organisation policy permit Cloud sessions.
+- Expect support requests from people who open a shared app and cannot run it: Microsoft Learn says Power Apps use rights included with Microsoft 365 or Dynamics 365 don't cover Copilot Managed Runtime.
 
 ## Cost and licensing
 
-**Licence.** For a work account, Microsoft Learn lists an eligible Microsoft 365 Copilot license and coverage under an enabled Copilot Credits spending policy that includes Copilot Code as the requirement ([Copilot Code requirements](https://learn.microsoft.com/copilot/code/code-requirements)). The Copilot Managed Runtime licensing page says the licence does not include Cowork or Code usage, which is billed in Copilot Credits.
+**Licence.** For a work account, [Copilot Code requirements](https://learn.microsoft.com/copilot/code/code-requirements) lists an eligible Microsoft 365 Copilot license and coverage under an enabled Copilot Credits spending policy that includes Copilot Code. The [Copilot Managed Runtime licensing page](https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits) says the licence doesn't include Code usage, which is billed through Copilot Credits.
 
-**Meter.** Copilot Code is a usage-based billing feature and requires a spending policy. You create it in the Microsoft 365 admin center under Copilot > Cost management > Configuration > + Add spending policy, choose Identity as the scope, select Copilot Code under Select agents and services, and can set a per-user limit under Set limits and alerts. Spending policies are limits, not purchases: a policy does not reserve credits, and you pay for what is consumed. See [Copilot Credits](/concepts/copilot-credits/). The same page says building is the most credit-intensive part of the app lifecycle and advises sizing build limits separately from run limits.
+**Meter.** Building is billed in Copilot Credits through the spending policy (controls table, row 1; see [Copilot Credits](/concepts/copilot-credits/) and [Spending policies](/concepts/spending-policies/)). When users hit a policy's limit, they lose access to its agents and services for the rest of the month until credits reset on the first of the month. The policy uses prepaid credits first, through capacity packs or pre-purchase plans, before moving to pay-as-you-go. Spending policies are limit-based controls and don't reserve or allocate credits. The spending policy page asks for a monthly budget limit for users of at least 2,000 credits per user per month. The licensing page says building is the most credit-intensive part of the app lifecycle, so size build limits separately from runtime limits.
 
-**Running published apps.** Running an app requires Power Apps Premium or Copilot Credits through a spending policy that includes Copilot Managed Runtime. The licensing page gives 0.1 Copilot Credits per API call the app makes, with specialised services such as Work IQ APIs charged separately at their own rates.
+**Running published apps.** Each person running an app needs a Power Apps Premium license or Copilot Credits through a spending policy that includes Copilot Managed Runtime, billed at 0.1 Copilot Credits per API call. Apps that use specialised services such as Work IQ APIs are charged separately at their own rates.
 
-**Not yet published.** A credit rate for building with Copilot Code is not on the pages read at the time of writing (November 2026), and nothing there says what the roadmap's General Availability date changes about licensing.
+**Not yet published.** Microsoft Learn publishes no Copilot Credits rate for building with Copilot Code at the time of writing (December 2026); the usage-based billing overview refers readers to the Copilot Credits Guide for licensing details.
 
 ## Scope
 
-**Users and licences.** Work accounts need an eligible Microsoft 365 Copilot licence and coverage under an enabled spending policy that includes Copilot Code. Learn also documents personal Microsoft accounts on an eligible personal plan, for desktop Local sessions only, in Preview. Microsoft's notice MC1587361 says general availability expands access beyond Frontier to more eligible Microsoft 365 Copilot customers.
+**Users and licences.** Work accounts with an eligible Microsoft 365 Copilot licence and coverage under an enabled spending policy that includes Copilot Code. Personal Microsoft accounts on an eligible personal plan get desktop Local sessions only, without Cloud sessions, plugins, data connectors or app publishing. MC1587361 says general availability expands access beyond Frontier.
 
-**Platforms.** The record lists Android, Desktop, iOS, Mac and Web. Learn lists Windows (x64 and Arm) and Mac in the Microsoft Copilot desktop app, the web at https://copilot.cloud.microsoft for Cloud sessions, and iOS, iPadOS and Android for cloud sessions only; local sessions are not available on mobile.
+**Platforms.** The record lists Android, Desktop, iOS, Mac and Web. Learn lists Windows desktop (x64 and Arm) for Local and Cloud sessions, Mac desktop for Cloud sessions with Local depending on device support and policy, the web at https://copilot.cloud.microsoft for Cloud sessions, and iOS, iPadOS and Android for Cloud sessions only. Intune app protection policies for the Microsoft Copilot app apply to Code.
 
 **Clouds.** The record lists Worldwide (Standard Multi-Tenant) only.
 
-**Apps.** Each Managed Runtime app appears in the Microsoft 365 admin center.
+**Rollout.** Standard Release from mid-December 2026 and Deferred Release from mid-January 2027, phased, per MC1587361.
+
+**Prerequisites.** Learn asks admins to add Copilot Code to the Copilot allow list and make Microsoft 365 services reachable to Copilot.
 
 ## Governance guidance
 
 ### Before rollout
 
-- Create a spending policy for Copilot Code that covers only a pilot group and sets a per-user limit (controls table, row 1); Learn says only users included in one can build apps.
-- Review the Auto-apply new services toggle and the selected agents and services in each existing spending policy (controls table, row 1); policies with it turned on automatically include newly supported services as they become available, and policies with it turned off require an administrator to add them.
+- Open every existing spending policy in Copilot > Cost Management > Configuration and check its selected agents and services and its **Auto-apply new services** toggle (controls table, row 1); policies with it on include newly supported services automatically.
+- Create a spending policy for Copilot Code scoped to a pilot security group, select Copilot Code, and set a monthly per-user limit and policy alerts (row 1).
+- Decide whether pilot users who share apps will be covered for running them through Power Apps Premium or a spending policy that includes Copilot Managed Runtime.
 
 ### At rollout
 
-- Set the sandbox policies on Windows through the Copilot policy templates or on macOS through the com.microsoft.Copilot domain (controls table, row 2).
-- Tell pilot makers that the first build publishes automatically, while later changes require publishing again, and that each person running a shared app needs Power Apps Premium or Managed Runtime spending policy coverage.
-- Brief makers on the permission prompts and on **Always allow**, which stays on until disabled.
+- Deploy the Code Tab sandbox policies through Intune on Windows, or in the com.microsoft.Copilot domain on macOS, if the defaults (sandbox required, allowlist-only network) do not fit (row 2).
+- Tell pilot makers that the first build publishes automatically, that later changes need publishing again, and that people they share with need run coverage.
+- Brief makers on the permission prompts and on **Always allow**, which stays on across sessions until they turn it off.
 
 ### After rollout
 
-- Size build limits separately from run limits.
+- Compare build consumption with run consumption and size build limits separately from runtime limits (row 1).
+- Check the Copilot Code settings in the Microsoft Copilot controls as MC1587361 moves them there, starting with execution location and Work IQ data in local Code sessions (row 3).
 
 ## Governance controls
 
@@ -251,25 +251,37 @@ Microsoft Learn says work accounts need an eligible Microsoft 365 Copilot licenc
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can use and build with Copilot Code, and their monthly spend limit</strong><br><small>User</small><br><small class="controls__note">Beta API. Body sets periodLimit, perUserLimit, serviceSettings; displayName and @odata.type required. Created disabled. Example shows serviceId cowork and workIQ, not Copilot Code. Delegated: Billing Administrator or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Configuration › + Add spending policy › Define the policy scope › Identity › Specific groups › Select agents and services › Copilot Code › Set limits and alerts <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the local sandbox is required and what outbound network access it allows</strong><br><small>Tenant</small><br><small class="controls__note">Import the Microsoft Copilot ADMX templates first. Device policy for local sessions only; it does not affect Copilot Code cloud agent sessions. Configure Code Tab outbound network access mode in the same Code Tab policy location.</small></td><td data-label="Admin UI"><strong>Microsoft Intune (Microsoft Copilot ADMX templates)</strong><br>Devices › Manage devices › Configuration › Create › New policy › Windows 10 and later › Templates › Imported Administrative templates (Preview) › Create › Configuration settings › Microsoft Copilot › Code Tab › Code Tab sandbox required <a href="https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>macOS: set CopilotSandboxRequired and CopilotSandboxOutboundNetworkAccessMode in domain com.microsoft.Copilot</code> <a href="https://learn.microsoft.com/copilot/code/code-admin" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can use and build with Copilot Code, and their monthly Copilot Credits limit</strong><br><small>User</small><br><small class="controls__note">Beta API. Body requires displayName, periodLimit, perUserLimit and serviceSettings with a concrete @odata.type; created disabled. No Copilot Code serviceId is documented. Delegated: Billing Administrator or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Define the policy scope › Identity › Specific groups › Select agents and services › Copilot Code › Set limits and alerts <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the local sandbox is required for Copilot Code Local sessions, and its outbound network access</strong><br><small>User</small><br><small class="controls__note">Import the Microsoft Copilot ADMX templates first. Not configured: required, Allowlist only. Code Tab outbound network access mode is in the same location. No effect on Cloud sessions. Windows page key: CopilotDeviceCodeTabSandbox.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › Windows 10 and later › Templates › Imported Administrative templates (Preview) › Create › Configuration settings › Microsoft Copilot › Code Tab › Code Tab sandbox required <a href="https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>macOS: set CopilotSandboxRequired in domain com.microsoft.Copilot</code> <a href="https://learn.microsoft.com/copilot/code/code-admin" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Execution location, GitHub connections, auto-approve, and Work IQ and plugin data in local Code sessions</strong><br><small>Tenant</small><br><small class="controls__note">Settings and defaults are named on Manage Copilot Code for your organization without a path. MC1587361 says execution location and Sandbox settings are becoming Microsoft Copilot controls.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn names the Copilot Code policy settings (Auto-approve setting, Copilot Code execution location, GitHub connection, Allowed Github Connections list, Work IQ data in local Code sessions, Plugin data in local Code sessions) and their defaults, but at the time of writing (December 2026) it gives no admin centre path or API for them, so they are not in the table. Only the Windows and macOS device policies for the sandbox and preinstall have a documented location.
+The Copilot Code admin page names further policy settings and their defaults: **Copilot Code execution location** (On, cloud only), **Auto-approve setting** (On), **GitHub account connection in Code** (Off), **GitHub connection options** (Both), **Work IQ data in local Code sessions** (On) and **Plugin data in local Code sessions** (Off). At the time of writing (December 2026) Microsoft Learn gives no admin centre path or API for them, and the Copilot settings page in the Microsoft 365 admin center lists no Code setting; MC1587361 says execution location and Sandbox settings are becoming Microsoft Copilot controls.
 
-On Windows, the Microsoft Copilot ADMX and ADML policy templates must first be imported into Intune before the Code Tab policies appear. Microsoft documentation disagrees on the macOS keys for the sandbox policies: [Manage Copilot Code for your organization](https://learn.microsoft.com/copilot/code/code-admin) names CopilotSandboxRequired and CopilotSandboxOutboundNetworkAccessMode, while [Configure Microsoft Copilot policies](https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies) names CopilotDeviceCodeTabSandbox (Boolean) and CopilotDeviceCodeTabOutboundNetworkAccessMode. The Copilot Code admin page also says the sandbox policies cover local code execution in Cowork and Autopilot, not only Copilot Code. For delegated Microsoft Graph access, the signed-in user needs the Billing Administrator or Global Administrator directory role to create a spending policy. Application calls instead must pass the application authorization checks. The sandbox policies do not affect cloud agent sessions, so cloud sessions are limited through the spending policy and the execution location setting instead.
+On Windows, import the Microsoft Copilot policy templates (copilotapp.admx) into Intune before the Code Tab policies appear. Microsoft's pages disagree on the policy keys: [Manage Copilot Code for your organization](https://learn.microsoft.com/copilot/code/code-admin) names CopilotSandboxRequired and CopilotSandboxOutboundNetworkAccessMode, while [Configure Microsoft Copilot policies](https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies) names CopilotDeviceCodeTabSandbox and CopilotDeviceCodeTabOutboundNetworkAccessMode. The admin page says the sandbox policies cover local code execution in Copilot Code, Cowork and Autopilot. None of the sandbox policies affects Cloud sessions, which are governed through the spending policy and the execution location setting.
 
-Learn says audit logs exist, but the page read gives no location or event names.
+For the Graph call, delegated access needs the Billing Administrator or Global Administrator directory role; application calls must pass the application authorization checks. The Graph reference documents no serviceId value for Copilot Code at the time of writing; its examples use cowork and workIQ.
+
+Learn says IT administrators can access audit logs of generated code, commands run and files read or written, but gives no location or event names.
 
 ## Open questions
 
-- Where in the Microsoft 365 admin center, or by which API, are the Copilot Code policy settings such as GitHub connection and Work IQ data in local Code sessions configured? Watch the [Manage Copilot Code for your organization](https://learn.microsoft.com/copilot/code/code-admin) page.
-- What credit rate applies to building with Copilot Code, and can an alert or cap act on build usage separately from running apps?
-- Where are the Copilot Code audit logs read, and which event names do they use?
+- Where in the Microsoft 365 admin center, and by which API, will execution location, GitHub, Work IQ and plugin settings for Copilot Code be configured once MC1587361's move to Microsoft Copilot controls lands? Watch [Manage Copilot Code for your organization](https://learn.microsoft.com/copilot/code/code-admin).
+- What Copilot Credits rate applies to building with Copilot Code, and which serviceId represents Code in the spending policy API?
+- Which macOS and registry keys are current for the sandbox policies, given the two Learn pages name different ones?
+- Where are Copilot Code audit logs read, and which event names do they use?
 
 <!-- rationale
-risk: Medium. Copilot Code can run commands, use Microsoft 365 content as context and push to GitHub, but Microsoft Learn documents consent prompts, a sandbox for local sessions and admin policies over each.
-cost: Variable. Usage is metered in Copilot Credits through a spending policy, on top of the Microsoft 365 Copilot licence; a credit rate for building with Copilot Code is not yet published.
-impact: Medium. Makers and developers who are included notice it; Microsoft Learn says only users in a spending policy for Copilot Code can build apps, so other users are not reached until included.
+risk: Medium. Copilot Code can run commands, use Microsoft 365 content as context and work with GitHub repositories, but Microsoft documents permission prompts, a local sandbox that is required by default, and organisation policies over each.
+cost: Variable. Building is billed in Copilot Credits through a spending policy that includes Copilot Code, on top of an eligible Microsoft 365 Copilot licence; running shared apps uses Power Apps Premium or Copilot Credits at 0.1 per API call.
+impact: Medium. Makers covered by a spending policy that includes Code notice it, and anyone who opens an app they share needs Power Apps Premium or Copilot Managed Runtime spending policy coverage to run it.
+-->
+
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The printed spending-policy wizard path reaches the page for setting Code users' credit limits. | Found: In the Microsoft 365 admin center, go to Copilot > Cost Management. Select the Configuration tab and then select + Add spending policy. Select monthly budget limits for users (optional). | Fix: Finish the path at the per-user control: 'Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Specific groups > Select agents and services > Copilot Code > Set limits and alerts > Monthly budget limits for users'. The Code selection is corroborated by the already-cited https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] Cost and licensing: Meter / cost: The spending-policy page specifies a minimum monthly user budget of 2,000 credits per user. | Found: Monthly budget limit for users: Set at least 2,000 credits per user per month | Fix: Keep the attributed 2,000-credit statement, then add: 'Microsoft's Copilot Managed Runtime licensing page separately recommends a runtime baseline of 100 credits per user per month; its runtime guidance differs from the general spending-policy minimum.' Cite the already-listed https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits, under Key steps for admins and Step 2. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] Scope: Users and licences / availability: Personal-account Code supports desktop Local sessions only. | Found: Personal accounts support desktop Local sessions only. | Fix: Change the start of the sentence to 'Personal-account Code is in preview and, on an eligible personal plan, supports desktop Local sessions only'. Add https://learn.microsoft.com/copilot/code/overview to sources: its Build locally or in the cloud table says 'Desktop only, in preview.' Keep the existing capability exclusions. | Source: https://learn.microsoft.com/copilot/code/code-requirements
 -->

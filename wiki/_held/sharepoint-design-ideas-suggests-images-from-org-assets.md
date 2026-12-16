@@ -63,7 +63,7 @@ controls:
     note: "At least SharePoint Administrator. Listed on the organisation assets library page under related commands."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-16"
 roadmapModified: "2025-03-06T22:45:53"
 changes:
   - date: "2026-12-10"
@@ -76,19 +76,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected: the data exposure bullet and risk rationale no longer say every organisation asset image is readable by everyone; library and file permissions can be customised."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
-  date: "2026-12-15"
-  version: 2
+  date: "2026-12-16"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 41
+  confirmed: 40
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "5d34af04ee6e5e80512c71ac23952180"
+  attempts: 2
+  hash: "9179a18cd5b20450811fffe2e481ad82"
 ---
 
 ## What's changing
@@ -108,7 +112,7 @@ The roadmap does not describe an admin switch, and Microsoft documents none for 
 ## Risk assessment
 
 **Data exposure**
-- The images come from libraries an administrator has already opened to the organisation: Microsoft's setup steps require adding "Everyone except external users" as visitors. The change surfaces them in a new place.
+- Microsoft requires adding "Everyone except external users" as visitors to the organisation assets site, but allows customised library permissions and customised permissions for up to 100 files and folders. Do not assume every image is organisation-wide readable.
 - Confirm whether an organisation image placed through Design ideas is visible to all page readers, including guests on externally shared sites. Confirm how Design ideas places an organisation image on a page before relying on library permissions to limit who sees it.
 
 **Security & identity**
@@ -173,13 +177,13 @@ Microsoft Learn documents no admin centre setting, Set-SPOTenant parameter or Mi
 - When will the roadmap status move on from In development, now that the March CY2025 target has passed?
 
 <!-- rationale
-risk: Low. The suggestions draw on organisation asset libraries that an administrator designated and that Microsoft requires to be readable by everyone except external users, so no new data is reached.
+risk: Low. Suggestions draw on administrator-designated organization asset libraries. Confirm how Design ideas handles customized library and file permissions before relying on them to limit image visibility.
 cost: Low. The SharePoint service description lists Pages and the Organization assets library among features in all plans that include SharePoint; the only cost shown is admin time to review the image libraries.
 impact: Low. Only page authors who use Design ideas in a tenant with an organisation image library notice, and only the first three ideas change.
 -->
 
-<!-- verifier-findings (2026-12-15, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; rationale: risk / behaviour: Microsoft requires organization asset libraries themselves to be readable by everyone except external users, establishing that suggested images are already open to the organization. | Found: Adding "Everyone except external users" as visitors is required. If necessary, customize the permissions for the library. You can customize the permissions of up to 100 files and folders in the library. | Fix: Replace the first Data exposure bullet with: 'Microsoft requires adding "Everyone except external users" as visitors to the organization assets site, but allows customized library permissions and customized permissions for up to 100 files and folders. Do not assume every image is organization-wide readable.' Replace the risk rationale with: 'Low. Suggestions draw on administrator-designated organization asset libraries. Confirm how Design ideas handles customized library and file permissions before relying on them to limit image visibility.' | Source: https://learn.microsoft.com/sharepoint/organization-assets-library
+- [contradicted, blocker] What's changing / absence: Microsoft Learn does not describe Design ideas itself at the time of writing. | Found: Design Ideas: Color combinations are reflected in suggested layouts and visual enhancements. | Fix: Replace the sentence with: "Microsoft Learn does not describe this organisation-asset image suggestion change at the time of writing (December 2026), so what follows about its behaviour is the roadmap's description." Remove the broader words "or Design ideas itself"; https://learn.microsoft.com/sharepoint/site-theme documents an aspect of Design Ideas. | Source: https://learn.microsoft.com/sharepoint/site-theme
 -->

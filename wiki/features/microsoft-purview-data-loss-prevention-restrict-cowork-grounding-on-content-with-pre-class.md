@@ -4,12 +4,12 @@ slug: "microsoft-purview-data-loss-prevention-restrict-cowork-grounding-on-conte
 roadmapId: 582559
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "A planned DLP condition lets admins stop Copilot Cowork using files and emails already classified with chosen sensitive information types, even unlabelled ones. Microsoft has not stated its arrival default; target January CY2027."
+summary: "A planned DLP condition lets admins stop Copilot Cowork using files and emails already classified with chosen sensitive information types, even unlabelled ones. Arrival default not stated; preview targeted January CY2027."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "January CY2027"
+targetDate: "February CY2027"
 previewDate: "January CY2027"
 risk: "low"
 cost: "low"
@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "The Microsoft Purview service description lists DLP to restrict Copilot from processing files and emails as included in Microsoft 365 E5/A5, Microsoft Purview Suite, Microsoft 365 E5/A5/F5 Information Protection and Governance and Office 365 E5/A5, and not included in E3 or Business plans. Nothing specific to this condition is published."
+  notes: "The Microsoft Purview service description lists DLP to restrict Copilot from processing files and emails as included in Microsoft 365 E5/A5, Purview Suite plans, E5/A5/F5 Information Protection and Governance and Office 365 E5/A5, and not included in E3 or Business plans."
 audiences: ["compliance","security","m365-admin"]
 tags: ["purview","dlp","cowork","sensitive-information-types","sensitivity-labels","m365-copilot"]
 sources:
@@ -31,20 +31,14 @@ sources:
   - title: "Microsoft Purview service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
-  - title: "Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot Cowork"
-    url: "https://learn.microsoft.com/purview/ai-copilot-cowork"
-    kind: "learn"
   - title: "New-DlpComplianceRule"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule"
     kind: "docs"
-  - title: "Whether a DLP policy applies to Copilot and Cowork interactions, and for which users (PowerShell)"
+  - title: "New-DlpCompliancePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
-    kind: "learn"
-  - title: "Learn about sensitive information types"
-    url: "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about"
-    kind: "learn"
+    kind: "docs"
 videos: []
-related: ["microsoft-purview-data-loss-prevention-for-microsoft-cowork","microsoft-purview-data-loss-prevention-to-prevent-m365-copilot-processing-content-with-sen","sensitive-information-types","sensitivity-labels","microsoft-purview-data-loss-prevention-admin-units-support-for-copilot-and-cowork-dlp"]
+related: ["microsoft-purview-data-loss-prevention-for-microsoft-cowork","microsoft-purview-data-loss-prevention-protect-sensitive-files-in-cowork-prompts-and-web-s","sensitive-information-types","sensitivity-labels","microsoft-purview-data-loss-prevention-admin-units-support-for-copilot-and-cowork-dlp"]
 controls:
   - governs: "Whether a DLP policy applies to Copilot and Cowork interactions, and for which users"
     scope: "user"
@@ -61,7 +55,7 @@ controls:
     scope: "user"
     ui: null
     api: null
-    note: "Planned by the roadmap item for January CY2027. Learn documents the SIT condition for this location only for prompt text at the time of writing."
+    note: "Planned by the roadmap item (preview January CY2027). Learn documents the SIT condition for this location only for prompt text at the time of writing."
   - governs: "Excluding files and emails with chosen sensitivity labels from Copilot and Cowork processing"
     scope: "user"
     ui:
@@ -72,11 +66,11 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
-    note: "Today's alternative; covers labelled items only. The action is Prevent Copilot and Cowork from processing content. $advRule names the label GUID."
+    note: "Today's alternative; covers labelled items only. The action is Prevent Copilot and Cowork from processing content. $advRule names the label GUID. Needs an E5 tenant licence."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-11"
-roadmapModified: "2026-12-04T00:17:04"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T00:03:07"
 changes:
   - date: "2026-12-04"
     note: "New briefing: planned DLP condition to exclude SIT-matched files and emails from Cowork grounding, with today's label-based alternative and licensing."
@@ -92,73 +86,77 @@ changes:
     note: "Corrected What's changing: for Cowork, the Copilot and Cowork DLP location documents file and email exclusion by sensitivity label; the wording no longer says label is the only documented exclusion."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
-version: 3
+  - date: "2026-12-16"
+    note: "General availability target moved from January to February CY2027 (preview still January CY2027); added Learn's E5 tenant licence requirement for label rules and the PowerShell reference's statement that SIT rules here support only the prompt setting."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+version: 4
 verification:
-  status: "verified"
-  date: "2026-12-11"
-  version: 3
+  status: "verified-with-gaps"
+  date: "2026-12-16"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "4fd1c537417f89c1b8e0276ca8f815c0"
+  hash: "60209797540a74424a6bf3548ddf67e7"
 ---
 
 ## What's changing
 
-Microsoft plans to let a Microsoft Purview Data Loss Prevention (DLP) policy keep Copilot Cowork from grounding its responses on files and emails that contain chosen sensitive information types (SITs, the patterns Purview uses to recognise data such as card or passport numbers). Microsoft Learn does not describe this capability yet, so what follows about its behaviour is the roadmap's description.
+Microsoft plans to let a Microsoft Purview Data Loss Prevention (DLP) policy keep Copilot Cowork from grounding its responses on files and emails that contain chosen sensitive information types (SITs, the patterns Purview uses to recognise data such as credit card or passport numbers). Microsoft Learn does not describe this capability yet, so what follows about its behaviour is the roadmap's description.
 
 The roadmap item states that admins add the **Content contains sensitive information types** condition to a Copilot & Cowork DLP policy and choose the **Restrict Copilot from processing content** action. Content already classified with matching SITs is then excluded from Cowork grounding, even when it carries no sensitivity label. The item says the user's access to the content and its discoverability in search do not change, and that the condition can be combined with existing sensitivity label conditions.
 
-Today's Learn page for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location documents the SIT condition only for text typed into a prompt, and, for Cowork, documents file and email exclusion by sensitivity label. It also states that sensitive info types and sensitivity labels conditions cannot be used in the same rule, though each can have its own rule in the same policy. How the roadmap's "combined" will work against that rule is not yet documented.
+Today's Learn page for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location documents the SIT condition only for text entered directly into a prompt, and documents file and email exclusion by sensitivity label. Its supported-actions table names the action **Prevent Copilot and Cowork from processing content**, where the roadmap says "Restrict Copilot from processing content". The page also states that the sensitive info types and sensitivity labels conditions cannot be used in the same rule, though each can have its own rule in the same policy. How the roadmap's "combined" will work against that rule is not yet documented.
 
-The item is **In development**, with preview and general availability both targeted for January CY2027, for the Worldwide (Standard Multi-Tenant) cloud on the Web platform.
+The item is **In development**, with preview targeted for January CY2027 and general availability for February CY2027, for the Worldwide (Standard Multi-Tenant) cloud on the Web platform.
 
 ## Why it matters
 
-Microsoft Learn documents file and email exclusion for this location by sensitivity label; the roadmap plans to extend exclusion to pre-classified SIT matches, including unlabelled content. This condition is aimed at that gap: tenants with patchy labelling can protect content by what it contains rather than by whether someone labelled it.
+For files and emails, the exclusion Learn documents for this location today works by sensitivity label, so unlabelled content that holds sensitive data stays available to Cowork. This condition is aimed at that gap: tenants with patchy labelling could protect content by what it contains rather than by whether someone labelled it.
 
-Microsoft has not stated what happens on arrival; no source says existing behaviour changes. Cowork remains subject to existing permissions and applicable DLP policies. The practical risk is in configuration: a broad SIT selection could quietly remove large amounts of useful content from Cowork answers.
+Microsoft has not stated what happens on arrival; no source says existing behaviour changes. The practical risk is in configuration: a broad SIT selection could quietly remove large amounts of useful content from Cowork answers.
 
 ## Risk assessment
 
 **Data exposure**
-- Copilot and Cowork prompts run in the security context of the user, so this condition narrows what Cowork uses, not what users can open; the roadmap states access and search discoverability are unchanged.
-- For sensitivity-label rules Learn says excluded items can still appear in citations; whether SIT-matched items behave the same way is not yet documented.
-- Learn states DLP cannot scan files uploaded directly into a prompt, so expect files a user uploads to Cowork to fall outside this condition unless Microsoft documents otherwise.
+- Microsoft 365 Copilot prompts run in the security context of the user who initiates them, so this condition narrows what Cowork uses, not what users can open; the roadmap states access and search discoverability are unchanged.
+- For sensitivity-label rules, Learn says identified items still appear in response citations while their content is not used; whether SIT-matched items behave the same way is not yet documented.
+- Learn states DLP can't scan the contents of files uploaded directly into prompts, so expect files a user uploads to Cowork to fall outside this condition unless Microsoft documents otherwise.
 
 **Security & identity**
-- Policy scope follows the user who submits the prompt, not the content owner, so a policy scoped to one group protects content only in that group's Cowork sessions.
+- Policy scoping is based on the user who submits the prompt, not the content owner, so a policy scoped to one group protects content only in that group's Cowork sessions.
 
 **Autonomy & actions**
 - No change: the condition restricts what Cowork reads and adds no new action.
 
 **Change & support**
-- DLP policy updates can take up to four hours to reach Copilot and Cowork, so expect a lag between saving a rule and seeing its effect.
-- Over-broad SIT choices will reduce answer quality without an obvious cause; expect help desk queries.
+- Updates to a DLP policy can take up to four hours to reach Copilot and Cowork, so expect a lag between saving a rule and seeing its effect.
+- Over-broad SIT choices will reduce answer quality without an obvious cause to the user; expect help desk queries.
 
 ## Cost and licensing
 
-The Microsoft Purview service description lists **Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails** as included in Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW, Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance, and Office 365 E5/A5. It is listed as not included in Microsoft 365 Business Basic/Standard/Premium, Microsoft 365 E3/A3/A1/G3/F3/F1 or Office 365 E3/E1/A3/A1/G3/G1/F3.
+The Microsoft Purview service description lists **Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails** as included in Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance, and Office 365 E5/A5. It is listed as not included in Microsoft 365 Business Basic/Standard/Premium, Microsoft 365 E3/A3/A1/G3/F3/F1 or Office 365 E3/E1/A3/A1/G3/G1/F3. The DLP for Copilot Learn page adds that the tenant must have an E5 licence to configure the **Content contains** > **Sensitivity labels** control for this location.
 
-No meter is documented for this capability at the time of writing (December 2026). Indirect costs are admin time to choose SITs, run the policy in simulation and handle user queries. Licensing specific to the SIT condition for content is not yet published.
+The service description publishes no meter for DLP for Microsoft Copilot at the time of writing (December 2026). Indirect costs are admin time to choose SITs, trial the policy in simulation and handle user queries.
 
 ## Scope
 
 - **Users:** those in the scope of a DLP policy that uses the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location; scoping is by the user who submits the prompt.
-- **Content:** files and emails already classified with matching SITs, per the roadmap. Which classification results count, and whether the email date limit for label rules (emails sent on or after January 1, 2025) applies, is not yet documented.
+- **Content:** files and emails already classified with matching SITs, per the roadmap. Which classification results count, and whether the email limit Learn gives for label rules (emails sent on or after January 1, 2025) applies, is not yet documented.
 - **Roles:** Learn lists Microsoft Entra AI Admin, Purview Data Security AI Admin, the Purview Data Security AI Admins role group, Purview Compliance Administrator, Purview Compliance Data Administrator, Purview Information Protection, Purview Information Protection Admin, Purview Security Administrator and Microsoft Entra Global Admin as able to create or edit policies for this location.
 - **Clouds and platforms:** Worldwide (Standard Multi-Tenant); Web, as the roadmap record lists them.
-- **Policy template:** the location is available only in the **Custom** policy template, and selecting it disables all other locations for that policy.
+- **Policy template:** the location is only available in the **Custom** policy template, and selecting it disables all other locations for that policy.
 
 ## Governance guidance
 
 ### Before rollout
 - Decide which SITs mark content that Cowork must not ground on, starting from the SITs your existing Exchange, SharePoint and OneDrive DLP policies already detect.
-- Check that the tenant's licences include DLP to restrict Copilot from processing files and emails (E5-level plans) for the users in scope.
+- Check that the tenant holds an E5-level licence that includes DLP to restrict Copilot from processing files and emails for the users in scope.
 - Review existing Copilot and Cowork DLP policies and their label rules, planning separate rules for SIT and label conditions until Microsoft documents how they combine.
 
 ### At rollout
@@ -178,12 +176,12 @@ No meter is documented for this capability at the time of writing (December 2026
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a DLP policy applies to Copilot and Cowork interactions, and for which users</strong><br><small>User</small><br><small class="controls__note">$loc holds the Microsoft 365 Copilot location (470f2276-e011-4e9d-a6ec-20768be3a4b0) with inclusions and exclusions. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPCompliancePolicy -Name &quot;Copilot Policy&quot; -Locations $loc -EnforcementPlanes @(&quot;CopilotExperiences&quot;)</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Excluding unlabelled files and emails that match chosen SITs from Cowork grounding</strong><br><small>User</small><br><small class="controls__note">Planned by the roadmap item for January CY2027. Learn documents the SIT condition for this location only for prompt text at the time of writing.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Excluding files and emails with chosen sensitivity labels from Copilot and Cowork processing</strong><br><small>User</small><br><small class="controls__note">Today's alternative; covers labelled items only. The action is Prevent Copilot and Cowork from processing content. $advRule names the label GUID.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › Content contains › Sensitivity labels <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Excluding unlabelled files and emails that match chosen SITs from Cowork grounding</strong><br><small>User</small><br><small class="controls__note">Planned by the roadmap item (preview January CY2027). Learn documents the SIT condition for this location only for prompt text at the time of writing.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Excluding files and emails with chosen sensitivity labels from Copilot and Cowork processing</strong><br><small>User</small><br><small class="controls__note">Today's alternative; covers labelled items only. The action is Prevent Copilot and Cowork from processing content. $advRule names the label GUID. Needs an E5 tenant licence.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › Content contains › Sensitivity labels <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The roles listed under Scope can create or edit policies for this location; Purview Data Security AI Admin does not have access to read prompts and responses. Learn states policy simulation mode is available for Microsoft 365 Copilot and Cowork, which is how to trial a rule before enforcing it. The PowerShell route is in Security & Compliance PowerShell; the documented example builds the policy with `New-DLPCompliancePolicy` and the label rule with `New-DLPComplianceRule`, and Microsoft Learn documents no parameter value for a SIT-based content restriction for this location at the time of writing (December 2026). The sensitivity-label rule in the table is the exclusion Learn documents for files and emails today, and it acts on labelled items.
+The roles listed under Scope can create or edit policies for this location; Purview Data Security AI Admin doesn't have access to read prompts and responses of AI interactions. Learn states policy simulation mode is available for Microsoft 365 Copilot and Cowork, which is how to trial a rule before enforcing it. The PowerShell route is Security & Compliance PowerShell: the documented example builds the policy with `New-DLPCompliancePolicy` and the label rule with `New-DLPComplianceRule`. The `New-DlpComplianceRule` reference states that in a rule that uses sensitive information types, `UploadText` (prompts) is the only `RestrictAccess` setting supported for this location, so Microsoft documents no parameter value for a SIT-based restriction on files and emails at the time of writing (December 2026). The sensitivity-label rule in the table is the exclusion Learn documents for files and emails today, and it acts on labelled items only.
 
 ## Open questions
 
@@ -191,10 +189,16 @@ The roles listed under Scope can create or edit policies for this location; Purv
 - Will SIT-matched items still appear in Cowork citations, as labelled items do?
 - Which classification counts as "pre-classified", and how soon after content is created or edited does a match take effect?
 - Does the condition apply to Microsoft 365 Copilot and Copilot Chat as well as Cowork, and to emails sent before January 1, 2025?
-- Will Security & Compliance PowerShell gain a documented value for this restriction? Watch the New-DlpComplianceRule reference.
+- Will Security & Compliance PowerShell gain a `RestrictAccess` setting for this restriction? Watch the New-DlpComplianceRule reference.
 
 <!-- rationale
-risk: Low. With the arrival default unstated, this assessment assumes today's behaviour continues; Microsoft has not described a change to existing policies. Cowork remains subject to existing permissions and applicable DLP policies.
-cost: Low. DLP that restricts Copilot from processing files and emails is included in Microsoft 365 E5/A5, Office 365 E5/A5 and the Purview Suite plans; E3 and Business plans do not include it. Otherwise the cost is admin time.
-impact: Low. Compliance and security admins configure it; users notice only where a policy excludes content from their Cowork responses.
+risk: Low. Microsoft has not stated the arrival default, so this rating assumes today's behaviour continues. The roadmap item describes a condition that narrows what Cowork grounds on and leaves users' access to content unchanged.
+cost: Low. The Purview service description lists DLP to restrict Copilot from processing files and emails as included in Microsoft 365 E5/A5, Office 365 E5/A5 and the Purview Suite plans, not E3 or Business. Otherwise the cost is admin time.
+impact: Low. Compliance and security admins configure it; users notice only where a policy keeps content out of their Cowork responses.
+-->
+
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: definition of SITs / behaviour: Sensitive information types are the patterns Purview uses to recognise sensitive data. | Found: Sensitive information types (SITs) are pattern-based classifiers. They detect sensitive information like social security, credit card, or bank account numbers to identify sensitive items | Fix: Add https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about to sources to support the definition of sensitive information types. | Source: https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about
 -->

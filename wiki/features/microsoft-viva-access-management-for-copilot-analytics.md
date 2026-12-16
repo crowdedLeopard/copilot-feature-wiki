@@ -142,15 +142,17 @@ changes:
     note: "Corrected the name of the default manager permission set in Agent 365 Business Analytics to Manager; added the Add- and Get-VivaModuleFeaturePolicy cmdlet references to sources."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -251,8 +253,8 @@ cost: Low. It sits inside Copilot Analytics; the introduction publishes a subscr
 impact: Medium. Admins, plus the leaders, managers and analysts who use Copilot Analytics and whose access the roadmap says moves to system-defined policies.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Copilot Analytics introduction says the Copilot Dashboard is available with a Microsoft 365 or Office 365 business or enterprise subscription. | Found: The Copilot Dashboard is available in the Viva Insights web app for any customer with a Microsoft 365 or Office 365 subscription for business or enterprise, who has an active Exchange Online account. | Fix: Keep the attributed introduction-page entitlement, but append to licensing.notes and Cost and licensing: 'Microsoft's environment requirements page separately says at least 50 assigned Viva Insights licences are required for the Copilot Dashboard, combining Microsoft Copilot and Viva Insights assignments.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements, which states 'At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.' Do not silently substitute one page's requirement for the other. | Source: https://learn.microsoft.com/viva/insights/copilot-analytics-introduction
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Copilot Analytics introduction gives a Microsoft 365 or Office 365 business or enterprise subscription as the Copilot Dashboard entitlement. | Found: The Copilot Dashboard is available in the Viva Insights web app for any customer with a Microsoft 365 or Office 365 subscription for business or enterprise, who has an active Exchange Online account. | Fix: Keep the attributed introduction-page entitlement. Append to licensing.notes and Cost and licensing: "Microsoft's environment requirements page separately says at least 50 assigned Viva Insights licences are required for the Copilot Dashboard; this threshold can combine Microsoft Copilot and Viva Insights licences." Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements, which states "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard." Report both pages rather than silently choosing one. | Source: https://learn.microsoft.com/viva/insights/copilot-analytics-introduction
 -->
