@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "The roadmap item says the feature is for organisers with a Teams Premium licence. Microsoft's Teams events licensing page lists Manage what attendees see among advanced event features (Office 365 E1, E3, E5; Microsoft 365 E3, E5, E7). Teams Premium bought before April 1, 2026 keeps its former features until it expires; Teams Premium bought after April 2026 doesn't directly provide them."
+  notes: "Roadmap: Teams Premium. The events licensing page lists Manage what attendees see in advanced event features (Office 365 E1, E3, E5; Microsoft 365 E3, E5, E7), which need the Microsoft Teams Events service plan enabled. Teams Premium bought before April 1, 2026 keeps its former features until it expires; Teams Premium bought after April 2026 doesn't directly provide them."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","teams-events","teams-premium","licensing"]
 sources:
@@ -109,7 +109,7 @@ controls:
     note: "The roadmap names Teams Premium; Microsoft's events licensing page lists Manage what attendees see under advanced event features instead."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-16"
 roadmapModified: "2025-10-21T23:15:01"
 changes:
   - date: "2026-12-07"
@@ -126,19 +126,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-16"
+    note: "Added that the Microsoft Teams Events service plan must be enabled to use advanced event features; removed the description of On with preview."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0b058953f8db54a071797077a4b6a16a"
+  contradicted: 0
+  attempts: 0
+  hash: "55616ab06955da2bd989ec5661c9b5b2"
 ---
 
 ## What's changing
@@ -152,7 +156,7 @@ The options the article lists are:
 - **Backgrounds**: a Microsoft background, a background provided by your organisation, one the producer uploads, or none.
 - **Name tags**: on or off, with a custom colour picked from a colour wheel.
 
-The roadmap description also mentions theme colours. In a town hall, Manage what attendees see is **On** by default, and organisers can set it to **Off**, **On** or **On with preview** (which lets producers queue changes before attendees see them). The customisations are applied only when a producer selects them.
+The roadmap description also mentions theme colours. In a town hall, Manage what attendees see is **On** by default, and organisers can set it to **Off**, **On** or **On with preview**. The customisations are applied only when a producer selects them.
 
 The roadmap item is **Rolling out** (General Availability), with a target of October CY2025, for Desktop in the Worldwide (Standard Multi-Tenant) cloud. It states that the feature is available to organisers with a Teams Premium licence.
 
@@ -182,7 +186,7 @@ If nobody acts, producers in town halls whose organiser holds the required licen
 
 **Licence.** The roadmap item says the feature is available to organisers with a Teams Premium licence. The [Microsoft Teams Premium licensing](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams) page says Teams Premium is licensed on a per-user subscription basis, that users need both a Teams licence and a Teams Premium licence, and that from April 1, 2026 Teams Premium continues to offer branding and personalisation.
 
-The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists **Manage what attendees see** among advanced event features, which come with licences including Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, and says event features previously in Teams Premium moved to Teams Enterprise in April 2026. The roadmap names Teams Premium, while the current events licensing overview says Advanced event features licences provide the full Teams events feature set, including customization and production controls, and lists Manage what attendees see in that category. Teams Premium licences purchased before April 1, 2026 keep the previously included Teams Premium features until they expire; Teams Premium licences purchased after April 2026 don't directly provide these event capabilities.
+The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists **Manage what attendees see** among advanced event features, which come with licences including Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, and says event features previously in Teams Premium moved to Teams Enterprise in April 2026. The roadmap names Teams Premium, while the current events licensing overview says Advanced event features licences provide the full Teams events feature set, including customization and production controls, and lists Manage what attendees see in that category. To use advanced event features, the Microsoft Teams Events service plan must be enabled. Teams Premium licences purchased before April 1, 2026 keep the previously included Teams Premium features until they expire; Teams Premium licences purchased after April 2026 don't directly provide these event capabilities.
 
 **Organisation backgrounds.** The [custom meeting backgrounds](https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds) page says only Teams Premium licensed users assigned the policy can use the backgrounds an admin uploads.
 
@@ -246,10 +250,9 @@ cost: Medium. The roadmap ties the feature to a Teams Premium licence for organi
 impact: Low. Town hall organisers, co-organisers and presenters with production tools see new options; attendees see a different stage only when a producer chooses a customisation.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: advanced event features paragraph / licensing: Advanced event features licences provide the full Teams events feature set, without stating the required service-plan qualification. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Add 'To use advanced event features, the Microsoft Teams Events service plan must be enabled.' to licensing.notes and to the Cost and licensing paragraph describing the advanced event features licences. Keep the existing licence list and legacy Teams Premium qualifications. Source: https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: On with preview parenthesis / behaviour: On with preview lets producers queue changes before attendees see them. | Found: Use Preview to arrange presenter videos and shared content without showing attendees each change as you make it. | Fix: Replace '(which lets producers queue changes before attendees see them)' with '(which lets producers queue presenter videos and shared content before sending the arrangement live)'. Preview describes those arrangements, not the screen customisations that apply automatically when selected. | Source: https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16
+- [supported, minor] Governance guidance: Before rollout, organisation backgrounds bullet / admin-path: Teams admin center > Meetings > Customization policies is the route given for uploading organisation backgrounds. | Found: Customization Policies to select an existing policy ... Within your chosen policy, navigate to the Meeting Backgrounds section. ... When you toggle Use background images from my organization to On, an +Add button appears. | Fix: Expand this abbreviated route to 'Teams admin center > Meetings > Customization policies > policy > Meeting backgrounds > Use background images from my organization > +Add' as documented at https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds. | Source: https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds
+- [supported, minor] Governance guidance: Before rollout, events policy bullet / admin-path: Teams admin center > Meetings > Events policies is the route given for checking town hall creation and attendance settings. | Found: go to Meetings > Events policies. ... Select an existing policy or create a new one. ... Events optimized for a large audience ... Who can attend events optimized for a large audience | Fix: Expand the route to 'Teams admin center > Meetings > Events policies > policy', then name the settings 'Events optimized for a large audience' and 'Who can attend events optimized for a large audience', as documented at https://learn.microsoft.com/microsoftteams/set-up-events. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
 -->

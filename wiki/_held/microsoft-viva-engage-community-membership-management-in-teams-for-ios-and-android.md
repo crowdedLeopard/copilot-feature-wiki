@@ -106,18 +106,20 @@ changes:
     note: "Corrected: removed the claim that community admins previously needed a desktop or browser, narrowed the autonomy statement, completed the Make Admin path and cited the Viva Engage limits page."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 62 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
-  unconfirmed: 1
+  claims: 62
+  confirmed: 60
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "5e398b8b713ac28f78c6d4afe1ec53a3"
 ---
 
@@ -212,10 +214,12 @@ cost: None. Microsoft Learn lists a Microsoft 365 licence, a Teams licence and a
 impact: Low. Only community admins see the new options. Members notice only when an admin adds or removes them.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing; Risk assessment: Change & support; Open questions / availability: At the time of writing in December 2026, the Teams article says the Engage communities experience in Teams is in public preview. | Found: Searched: "teams-viva-experiences" "public preview"; read the current Teams article and its linked Getting started with Viva Engage Communities in Microsoft Teams page. Neither states that communities in Teams is in public preview. | Fix: Remove the sentence saying the Teams page calls communities a public preview and the open question about dropping that note. Replace 'The two Learn pages disagree with that' with 'The PowerShell reference still says its communities setting has no effect because the feature has not been fully released.' In the release-disagreement sentences in Why it matters and Change & support, name the PowerShell reference rather than the Learn pages collectively.
+- [unsupported, blocker] Governance controls prose / applicability: The Teams article offers the communities setting under custom policies for users and groups as well as global settings. | Found: Searched: "Viva Engage" "communities" "custom policies"; "Communities" "CsTeamsMessagingPolicy". Read teams-viva-experiences and Set-CsTeamsMessagingConfiguration: global UI settings and whole-tenant automation, with no custom-policy route found. | Fix: Replace 'The Teams page offers this setting under the global settings and under custom policies for users and groups' with 'The Teams page documents this setting under Global (Org-wide default) settings.' Keep the following sentence that the PowerShell reference describes it as tenant-wide. Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/groups/{groupId}/members/$ref adds a member to the connected group and its community. | Found: POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref; When using the POST /groups/{group-id}/members/$ref syntax, supply a JSON object that contains an @odata.id property with a reference by ID to a supported group member object type. | Fix: Keep the call unchanged. Add 'The request body sets @odata.id to the user reference.' to controls[1].note and its rendered note, and cite https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0 in sources. | Source: https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0
-- [supported, minor] controls[2].api; Governance controls table / command: POST /v1.0/groups/{groupId}/owners/$ref adds a user as group owner and community admin. | Found: POST https://graph.microsoft.com/v1.0/groups/{id}/owners/$ref; In the request body, supply a JSON representation with the @odata.id of a user or servicePrincipal object to be added | Fix: Keep the call unchanged. Add 'The request body sets @odata.id to the user reference.' to controls[2].note and its rendered note, and cite https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0 in sources. | Source: https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0
-- [unsupported, minor] rationale: impact / behaviour: Members notice the change only when an admin adds or removes them. | Found: Searched: Viva Engage Teams community admins add remove members notifications members notice membership management; read teams-viva-experiences, administrator roles, Graph overview and connected-groups documentation; none establishes this exclusive effect on members. | Fix: Remove 'Members notice only when an admin adds or removes them.' from the impact rationale; keep the low rating and the supported sentence 'Only community admins see the new options.'
+- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/groups/{groupId}/members/$ref adds a member to the connected Microsoft 365 group and its community. | Found: POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref; When using the POST /groups/{group-id}/members/$ref syntax, supply a JSON object that contains an @odata.id property with a reference by ID to a supported group member object type. | Fix: Keep the call and its existing overview docs link. Add 'The request body sets @odata.id to the user reference.' to controls[1].note and the rendered note, and add https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0 to sources. | Source: https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0
+- [supported, minor] controls[2].api; Governance controls table / command: POST /v1.0/groups/{groupId}/owners/$ref adds a user as an owner of the connected group and an admin of its community. | Found: POST https://graph.microsoft.com/v1.0/groups/{id}/owners/$ref; In the request body, supply a JSON representation with the @odata.id of a user or servicePrincipal object to be added | Fix: Keep the call and its existing overview docs link. Add 'The request body sets @odata.id to the user reference.' to controls[2].note and the rendered note, and add https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0 to sources. | Source: https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0
 -->

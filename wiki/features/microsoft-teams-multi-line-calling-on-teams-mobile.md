@@ -51,7 +51,7 @@ controls:
       docs: "https://learn.microsoft.com/microsoftteams/multi-line"
     api:
       kind: "powershell"
-      call: "Set-CsPhoneNumberAssignment -Identity <user> -TelephoneNumber <number> -NumberType <type> -AssignmentCategory Alternate"
+      call: "Set-CsPhoneNumberAssignment -Identity <user> -PhoneNumber <number> -PhoneNumberType <type> -AssignmentCategory Alternate"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment"
     note: "Teams Administrator, Teams Communications Administrator or Teams Telephony Administrator. User needs a primary line first. Module 7.6.0 or later."
   - governs: "Caller ID, dial-out restriction, voice routing and emergency policies on each alternate number"
@@ -83,7 +83,7 @@ controls:
     note: "Per-user alternate-line assignment is today's control."
 confidence: "medium"
 created: "2026-12-08"
-updated: "2026-12-10"
+updated: "2026-12-16"
 roadmapModified: "2026-09-02T22:56:59"
 changes:
   - date: "2026-12-08"
@@ -100,19 +100,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected the alternate-line assignment command to use -PhoneNumber and -PhoneNumberType, the parameter names that work from Teams PowerShell 7.6.0; -TelephoneNumber and -NumberType arrived in 7.9.0."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 77
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "31d2cd7f5ec332b035cec59bfb474bce"
+  contradicted: 0
+  attempts: 0
+  hash: "03f2409c72cb2d95eb157356f7328007"
 ---
 
 ## What's changing
@@ -185,7 +189,7 @@ Nobody gets the capability until an administrator assigns alternate lines. For u
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a user has alternate phone lines, and which numbers</strong><br><small>User</small><br><small class="controls__note">Teams Administrator, Teams Communications Administrator or Teams Telephony Administrator. User needs a primary line first. Module 7.6.0 or later.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › Manage users › user › Account › Assigned phone number › Assign alternate phone number <a href="https://learn.microsoft.com/microsoftteams/multi-line" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsPhoneNumberAssignment -Identity &lt;user&gt; -TelephoneNumber &lt;number&gt; -NumberType &lt;type&gt; -AssignmentCategory Alternate</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a user has alternate phone lines, and which numbers</strong><br><small>User</small><br><small class="controls__note">Teams Administrator, Teams Communications Administrator or Teams Telephony Administrator. User needs a primary line first. Module 7.6.0 or later.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › Manage users › user › Account › Assigned phone number › Assign alternate phone number <a href="https://learn.microsoft.com/microsoftteams/multi-line" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsPhoneNumberAssignment -Identity &lt;user&gt; -PhoneNumber &lt;number&gt; -PhoneNumberType &lt;type&gt; -AssignmentCategory Alternate</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Caller ID, dial-out restriction, voice routing and emergency policies on each alternate number</strong><br><small class="controls__note">Policies do not fall back to the user's. OnlineDialOutPolicy and Shared Call Routing are PowerShell only. Cmdlet documented for commercial cloud only.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › Manage users › user › Account › Assigned phone number › alternate number › Policies › Assign policy <a href="https://learn.microsoft.com/microsoftteams/multi-line" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsPhoneNumberPolicyAssignment -TelephoneNumber &lt;number&gt; -PolicyType &lt;policy type&gt; -PolicyName &lt;policy name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberpolicyassignment" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Inventory of numbers assigned as alternate lines</strong><br><small>Tenant</small><br><small class="controls__note">Monitoring only: shows the assignment category (Primary, Alternate, Private) of each number.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Phone Numbers › Assigned as <a href="https://learn.microsoft.com/microsoftteams/multi-line" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-CsPhoneNumberAssignment -AssignedPstnTargetId &lt;user&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/multi-line" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide or mobile-only switch for multi-line on Teams mobile</strong><br><small>Tenant</small><br><small class="controls__note">Per-user alternate-line assignment is today's control.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -208,10 +212,4 @@ Configuration needs the Teams Administrator, Teams Communications Administrator 
 risk: Medium. Mobile users gain outbound calls on alternate lines, and those lines follow their own number-level policies (caller ID, dial-out restriction, voice routing), which do not fall back to the user's policies.
 cost: Low. Alternate lines carry the same Teams Phone licensing as the user's primary number and no mobile-specific charge is published. Expect admin time to review per-number policies.
 impact: Low. Only users an administrator has given alternate phone numbers notice the change, in the Teams iOS and Android apps.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; controls[0].note; Governance controls table / command: Set-CsPhoneNumberAssignment -Identity <user> -TelephoneNumber <number> -NumberType <type> -AssignmentCategory Alternate is usable with the row's stated module minimum of 7.6.0. | Found: Version 7.9.0 (and 7.8.1-preview) introduced the newer names and kept the earlier names as aliases. | Fix: Keep the 7.6.0 alternate-assignment minimum, but replace controls[0].api.call and its rendered table call with 'Set-CsPhoneNumberAssignment -Identity <user> -PhoneNumber <number> -PhoneNumberType <type> -AssignmentCategory Alternate'. The cited reference identifies -PhoneNumber and -PhoneNumberType as the earlier names retained as aliases; -TelephoneNumber and -NumberType were introduced in 7.9.0 (7.8.1-preview). | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment
 -->

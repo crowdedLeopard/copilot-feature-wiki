@@ -111,15 +111,17 @@ changes:
     note: "Corrected: turning off a meeting theme applies to in-progress meetings only after a restart; removed an unsupported claim about meeting content; added the high-contrast exception and fuller admin paths."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -222,8 +224,8 @@ cost: Medium. Organisers need a Teams Premium add-on licence on top of their Tea
 impact: Low. No one notices until an admin uploads reactions; after that, participants in meetings run by organisers under that customization policy see the branded images.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: The checklist's licence check, theme activation and image removal instructions are not each represented by a controls-table row. | Found: Check which organisers hold Teams Premium ... switching the theme's Currently active toggle to On ... Revert or delete reaction images ... Table rows govern image upload, policy assignment, two overrides and the reactions default. | Fix: The checklist steps 'Check which organisers hold Teams Premium', set 'Currently active' to 'On', and 'Revert or delete reaction images' have no corresponding control rows; activation and Revert appear only in the upload row's note. Do not add rows as part of this correction.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist asks readers to check has a corresponding controls-table row. | Found: Check which organisers hold Teams Premium, since only they can run themed meetings. ... Table rows govern reaction images, customization-policy assignment, two organiser overrides and the reactions default. | Fix: Remove the Before rollout bullet 'Check which organisers hold Teams Premium, since only they can run themed meetings.' It has no corresponding licence-check control row; retain the licensing requirement elsewhere and do not add a row as part of this correction.
 -->

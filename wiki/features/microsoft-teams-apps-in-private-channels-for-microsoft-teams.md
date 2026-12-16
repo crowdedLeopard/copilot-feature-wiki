@@ -134,15 +134,17 @@ changes:
     note: "Corrected after the independent check: the app availability path now states that it requires app centric management, and the org-wide app setting sync step was removed from the checklist (it remains in the control notes)."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0

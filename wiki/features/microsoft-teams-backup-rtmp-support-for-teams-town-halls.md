@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Each user needs a Teams licence to use Teams. The Teams events licensing page lists RTMP-In as an Advanced event feature (for example Office 365 E1, E3, E5; Microsoft 365 E3, E5, E7; Teams Premium Legacy). A licence specific to the backup stream is not yet published."
+  notes: "Each user needs a Teams licence to use Teams. The Teams events licensing page lists RTMP-In as an Advanced event feature (for example Office 365 E1, E3, E5; Microsoft 365 E3, E5, E7; Teams Premium Legacy). To use advanced event features, the Microsoft Teams Events service plan must be enabled. A licence specific to the backup stream is not yet published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","teams-events","meeting-policy","powershell","resilience","gcc"]
 sources:
@@ -70,7 +70,7 @@ controls:
     note: "MC1261595 says the feature is available by default and no admin configuration is required."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-07"
+updated: "2026-12-16"
 roadmapModified: "2026-04-22T23:30:25"
 changes:
   - date: "2026-12-06"
@@ -85,19 +85,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected: the licensing notes, cost rationale and Licence paragraph now state that the Microsoft Teams Events service plan must be enabled to use advanced event features such as RTMP-In."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
+  claims: 59
   confirmed: 59
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "abc3d38c3e88206dae0f6cabd23caaa1"
+  contradicted: 0
+  attempts: 0
+  hash: "7ae68ebe71d543c5a6fdba72dfd14557"
 ---
 
 ## What's changing
@@ -132,7 +136,7 @@ If nobody acts, expect organisers who already use RTMP-In to find the backup opt
 
 ## Cost and licensing
 
-**Licence.** Learn's [Manage Teams licenses](https://learn.microsoft.com/microsoftteams/user-access) page says each user must have a Teams licence before they can use Teams, except for joining meetings anonymously. The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists RTMP-In among the Advanced event features, which come with licences such as Office 365 E1, E3, E5, Microsoft 365 E3, E5, E7, Office 365 and Microsoft 365 A3 and A5 for Faculty, and Teams Premium Legacy. The backup stream does not appear separately on that page, so a licence specific to it is not yet published.
+**Licence.** Learn's [Manage Teams licenses](https://learn.microsoft.com/microsoftteams/user-access) page says each user must have a Teams licence before they can use Teams, except for joining meetings anonymously. The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists RTMP-In among the Advanced event features, which come with licences such as Office 365 E1, E3, E5, Microsoft 365 E3, E5, E7, Office 365 and Microsoft 365 A3 and A5 for Faculty, and Teams Premium Legacy. To use advanced event features, the Microsoft Teams Events service plan must be enabled. The backup stream does not appear separately on that page, so a licence specific to it is not yet published.
 
 **Meter.** Microsoft documents no meter for RTMP-In or the backup stream at the time of writing (December 2026).
 
@@ -183,14 +187,12 @@ Microsoft Learn documents no admin setting specific to the backup stream at the 
 
 <!-- rationale
 risk: Low. The backup stream adds resilience to an existing RTMP-In workflow; Microsoft's notice says attendees see no change, and RTMP-In itself is still allowed per meeting policy.
-cost: Low. RTMP-In is listed as an Advanced event feature of licences such as Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7; the visible cost is admin and firewall time. A licence specific to the backup stream is not yet published.
+cost: Low. RTMP-In is listed as an Advanced event feature of licences such as Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7; the visible cost is admin and firewall time. To use advanced event features, the Microsoft Teams Events service plan must be enabled. A licence specific to the backup stream is not yet published.
 impact: Low. Organisers and producers who run town halls from an external RTMP encoder notice it; MC1261595 says there is no change to the attendee experience.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: Advanced event features such as RTMP-In come with the listed Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 licences, without stating the required service-plan qualification. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Keep the licence names and included model. Append to licensing.notes and the Licence paragraph in Cost and licensing: 'To use advanced event features, the Microsoft Teams Events service plan must be enabled.' The requirement is stated at https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Risk assessment: Autonomy & actions / record: MC1261595 says Teams automatically fails over to the backup stream if the primary stream fails, without manual intervention. | Found: If the primary RTMP stream fails, Teams will automatically fail over to the backup stream with no manual intervention. | Fix: Keep the notice attribution and add: 'Microsoft Support clarifies that failover occurs only when the primary RTMP-In source completely drops from the meeting or event, not for streaming quality issues.' Add https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f to sources; it states: 'An additional RTMP-In source will only failover when the primary RTMP-In source completely drops from the meeting or event. It will not failover in the event of streaming quality issues.'
+- [supported, minor] summary; What's changing; Risk assessment: Autonomy & actions / record: Teams automatically fails over to the backup stream if the primary stream fails, without manual intervention. | Found: If the primary RTMP stream fails, Teams will automatically fail over to the backup stream with no manual intervention. | Fix: After the failover description in What's changing, add: 'Microsoft Support specifies that failover occurs only when the primary RTMP-In source completely drops from the meeting or event, not when it has streaming quality issues.' Cite and add to sources https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f, which states: 'An additional RTMP-In source will only failover when the primary RTMP-In source completely drops from the meeting or event. It will not failover in the event of streaming quality issues.'
 -->

@@ -78,15 +78,17 @@ changes:
     note: "Corrected: the roles line now says Microsoft documents no admin role for the link format, the autonomy line rests on the roadmap item, an unsupported open question was removed, and the Azure Communication Services join page was added as a source."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 35 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 34
+  claims: 44
+  confirmed: 43
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -182,8 +184,8 @@ cost: Low. Teams meetings come with the Teams licence; the cost is developer and
 impact: Medium. Most users simply click the link; the people who notice are those who copy and share links, and the owners of apps and scripts that read Teams join links.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks administrators to check mail-flow, web-filter and link-scanning rules, but the controls table has no row for those controls. | Found: Check mail-flow, web-filter and link-scanning rules written for the long `teams.microsoft.com/l/meetup-join/` pattern and confirm the short format passes them. Controls table: Which format Teams uses for meeting join links; Footer text added to Teams meeting invitations. | Fix: Remove the Before rollout bullet beginning 'Check mail-flow, web-filter and link-scanning rules'; these checklist controls have no table row. Do not add control rows as part of this correction.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The filtering-rule checks in the governance checklist have matching controls-table rows. | Found: Check mail-flow, web-filter and link-scanning rules written for the long `teams.microsoft.com/l/meetup-join/` pattern and confirm the short format passes them. Table rows: Which format Teams uses for meeting join links; Footer text added to Teams meeting invitations. | Fix: Remove the Before rollout bullet beginning 'Check mail-flow, web-filter and link-scanning rules'; those checklist controls have no table row. Do not add control rows as part of this correction.
 -->

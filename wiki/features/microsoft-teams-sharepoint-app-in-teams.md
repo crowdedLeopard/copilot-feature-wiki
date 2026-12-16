@@ -13,7 +13,7 @@ targetDate: "November CY2026"
 previewDate: null
 risk: "low"
 cost: "low"
-impact: "medium"
+impact: "high"
 defaultState: "on"
 action: "prepare"
 licensing:
@@ -42,6 +42,9 @@ sources:
     kind: "learn"
   - title: "Use app centric management to manage access to apps"
     url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
+  - title: "App Protection Policies Overview"
+    url: "https://learn.microsoft.com/intune/app-management/protection/overview"
     kind: "learn"
   - title: "Whether the SharePoint app in Teams is allowed or blocked for the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
@@ -74,14 +77,17 @@ controls:
       call: "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     note: "Changes take up to 24 hours; rarely up to six days to reach the client. Before migration to unified app management, also allow in Integrated apps. -AppAssignmentType also accepts UsersandGroups and Noone."
-  - governs: "Whether SharePoint page and news links in Teams mobile open in the SharePoint app or the browser"
-    scope: "tenant"
+  - governs: "Browser choice for links in Teams Mobile"
+    scope: "user"
     ui: null
-    api: null
-    note: "No setting specific to this change is documented at the time of writing (December 2026)."
+    api:
+      kind: "powershell"
+      call: "Set-CsTeamsMobilityPolicy -Identity <policy> -LinksInTeams UseUserDefaults"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy"
+    note: "UseUserDefaults opens links using the user's system default browser settings; OfferBrowserOptions offers browser choices in Teams Mobile settings and when tapping links."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-16"
 roadmapModified: "2026-11-03T00:14:11"
 changes:
   - date: "2026-12-07"
@@ -94,19 +100,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected: the Teams mobility policy's LinksInTeams setting is now listed as the documented browser-choice control for Teams Mobile links, replacing the no-control statements; impact raised to high; Intune app protection source added."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "1d60fa29b53c4a71c65f271004a0de9e"
+  contradicted: 0
+  attempts: 0
+  hash: "400eebe83f9c2e1d76270c940c1a2f23"
 ---
 
 ## What's changing
@@ -135,7 +145,7 @@ If nobody acts, the roadmap's behaviour applies to everyone who has access to th
 - No change: the feature only changes where a link a user taps is opened.
 
 **Change & support**
-- Users lose the browser view for these links by default. Microsoft Learn documents no tenant setting at the time of writing (December 2026) that sends SharePoint page and news links back to the browser while keeping the app available.
+- Users lose the browser view for these links by default. The Teams mobility policy's LinksInTeams parameter controls browser choice in Teams Mobile. Microsoft documents that UseUserDefaults opens links using the user's system default browser settings.
 - Frontline users who see the tailored apps experience have the app pinned first in the Teams app bar, so they are the group most likely to meet this.
 
 ## Cost and licensing
@@ -177,34 +187,24 @@ The roadmap item names no separate licence or charge for this link change, and M
 <tbody>
 <tr><td data-label="Control"><strong>Whether the SharePoint app in Teams is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Removes the whole app, not only the link behaviour. Before unified app management migration, allow it here and in Integrated apps (Microsoft 365 admin center); after, either admin centre can manage availability.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups can use the SharePoint app in Teams (Everyone, Specific users or groups, No one)</strong><br><small>App</small><br><small class="controls__note">Changes take up to 24 hours; rarely up to six days to reach the client. Before migration to unified app management, also allow in Integrated apps. -AppAssignmentType also accepts UsersandGroups and Noone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether SharePoint page and news links in Teams mobile open in the SharePoint app or the browser</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to this change is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Browser choice for links in Teams Mobile</strong><br><small>User</small><br><small class="controls__note">UseUserDefaults opens links using the user's system default browser settings; OfferBrowserOptions offers browser choices in Teams Mobile settings and when tapping links.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMobilityPolicy -Identity &lt;policy&gt; -LinksInTeams UseUserDefaults</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to appear in the client. Blocking or narrowing the SharePoint app in Teams removes the whole app for those users, not just the link behaviour, so it is a blunt instrument for this change.
 
-The Teams mobility policy has a LinksInTeams parameter (Set-CsTeamsMobilityPolicy) that controls the availability of browser choice options in Teams Mobile; its reference does not mention the SharePoint app in Teams, so it is not a documented control over this change.
+The Teams mobility policy's LinksInTeams parameter controls browser choice in Teams Mobile. Microsoft documents that UseUserDefaults opens links using the user's system default browser settings.
 
 Microsoft's setup page names Teams administrator permissions for pinning the app in the Teams admin center.
 
 ## Open questions
 
-- Is there, or will there be, a tenant or policy setting that keeps SharePoint page and news links opening in the mobile browser? Watch Message center and the SharePoint app in Teams pages on Microsoft Learn.
-- Does the LinksInTeams setting in the Teams mobility policy have any effect on SharePoint links once this change lands?
+- Test the documented LinksInTeams browser policy with SharePoint page and news links during rollout.
 - Which SharePoint link types count as page or news links, and do links to files, lists or other sites keep their current behaviour?
 - How does the change behave on devices with Intune app protection policies that steer links to a protected browser?
 
 <!-- rationale
 risk: Low. The link opens the same SharePoint page in a different place; the SharePoint app in Teams inherits its security from Microsoft 365, SharePoint and Teams, so nobody reaches content they could not open before.
 cost: Low. The SharePoint app in Teams comes with Enterprise, Frontline or Academic licences for one experience; the only cost the sources show is communication and helpdesk time.
-impact: Medium. Teams mobile users who tap SharePoint page or news links in chats and channels see them open inside Teams rather than in their browser.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2]; Risk assessment: Change & support; Governance controls; Open questions / absence: Microsoft documents no policy control for keeping these Teams mobile links opening in the browser while the app remains available. | Found: When set to UseUserDefaults, links open using the user's system default browser settings. Possible values are: OfferBrowserOptions, UseUserDefaults. | Fix: Replace the no-control assertions and the claim that LinksInTeams is not a documented control with: "The Teams mobility policy's LinksInTeams parameter controls browser choice in Teams Mobile. Microsoft documents that UseUserDefaults opens links using the user's system default browser settings." In the existing controls[2] row, set api to {"kind":"powershell","call":"Set-CsTeamsMobilityPolicy -Identity <policy> -LinksInTeams UseUserDefaults","docs":"https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy"}, set governs to "Browser choice for links in Teams Mobile", set scope to "user", and replace its note with "UseUserDefaults opens links using the user's system default browser settings; OfferBrowserOptions offers browser choices in Teams Mobile settings and when tapping links." Keep ui null. Replace the first two Open questions bullets with the advice "Test the documented LinksInTeams browser policy with SharePoint page and news links during rollout." The reference describes links generally and does not exclude SharePoint links; lack of the app's name is not evidence that the general control is inapplicable. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: Intune app protection policies / applicability: Intune app protection policies can steer web links from managed apps to a protected browser. | Found: The IT administrator can require all web links in Intune-managed apps to be opened using Microsoft Edge. | Fix: Add https://learn.microsoft.com/intune/app-management/protection/overview to sources for the protected-browser premise; retain the question about interaction with the new in-Teams routing. | Source: https://learn.microsoft.com/intune/app-management/protection/overview
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits the standard for this change in default link-opening behaviour. | Found: impact: "medium"; rationale: "see them open inside Teams rather than in their browser." The standard defines high as "most users, or a change to default behaviour" and medium as "specific roles such as makers, analysts or one business unit". | Fix: Set impact to "high" and replace its rationale with "High. The default opening behaviour for SharePoint page and news links changes for Teams mobile users who have access to the SharePoint app in Teams."
+impact: High. The default opening behaviour for SharePoint page and news links changes for Teams mobile users who have access to the SharePoint app in Teams.
 -->

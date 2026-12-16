@@ -100,15 +100,17 @@ changes:
     note: "Corrected the print-volume pool wording (Student Use Benefit exception), added Microsoft's compliance requirement for overage, limited add-on prices to commercial and government, and reworded the portal switch and personal-device statements."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 87
+  claims: 93
+  confirmed: 92
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -213,8 +215,8 @@ cost: Low. Microsoft states all Universal Print features are included with every
 impact: Medium. Users who release held jobs at printers by scanning a QR code notice the change; people printing to shares that print immediately do not.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: The checklist names governance controls not represented by rows in the controls table. | Found: Check that proxy and allowlist rules permit; Deploy a browser to the Android work profile; Update printer name and location properties; Investigate blocked users in Microsoft Entra ID > Monitoring & health > Sign-in logs. | Fix: The checklist's network allowlisting, Android work-profile browser deployment, printer name/location maintenance and sign-in-log inspection have no corresponding controls-table rows. Do not add rows in this correction; the existing holding-jobs and printer-share access review steps do have rows.
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: The governance checklist names controls that are not represented by controls-table rows. | Found: Checklist: "Check that proxy and allowlist rules permit"; "Deploy a browser"; "Update printer name and location properties"; "Investigate blocked users". Table rows: holding jobs, share access, separate-app Conditional Access, tenant portal switch. | Fix: The checklist's network allowlisting, Android work-profile browser deployment, printer name/location maintenance and sign-in-log inspection have no corresponding controls-table rows. Do not add rows in this correction; the holding-jobs and printer-share access review steps already have rows.
 -->

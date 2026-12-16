@@ -95,18 +95,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 73 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 88 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 88
+  confirmed: 85
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "b228d659f693cf966fe4fcf9ba91b167"
 ---
 
@@ -203,12 +205,14 @@ cost: Low. Alternate lines have the same licensing requirements as the user's pr
 impact: Low. Only users an administrator gives alternate lines, and who use a Teams Phone Android device, notice a change.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Multi-line makes no change to data reach. | Found: Searched: Teams Phone multi-line alternate lines data exposure access unified voicemail call history. Opened https://learn.microsoft.com/microsoftteams/multi-line and https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system; neither states unchanged data reach. | Fix: Remove 'No change to data reach:' from the Data exposure bullet; retain the documented shared call-history and voicemail statement.
+- [contradicted, blocker] controls[0].api; Governance controls: first table row; controls[0].note / command: The displayed alternate-assignment command using -TelephoneNumber and -NumberType works with the advertised Teams PowerShell 7.6.0-or-later minimum. | Found: In Microsoft Teams PowerShell 7.5.0 and other releases before the parameter rename, use `-PhoneNumber` instead of `-TelephoneNumber` and `-PhoneNumberType` instead of `-NumberType`. Version 7.9.0 (and 7.8.1-preview) introduced the newer names and kept the earlier names as aliases. | Fix: Preserve the 7.6.0 minimum and replace controls[0].api.call and its rendered-table copy with 'Set-CsPhoneNumberAssignment -Identity <user> -PhoneNumber <number> -PhoneNumberType <DirectRouting|CallingPlan|OperatorConnect> -AssignmentCategory Alternate'. The reference retains these names as aliases in newer releases. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment
+- [contradicted, blocker] controls[2].api; Governance controls: third table row; Scope: Tooling / command: The displayed location-update command using -TelephoneNumber works throughout the recommended Teams PowerShell 7.6.0-or-later environment. | Found: In Microsoft Teams PowerShell 7.5.0 and other releases before the parameter rename, use `-PhoneNumber` instead of `-TelephoneNumber` and `-PhoneNumberType` instead of `-NumberType`. Version 7.9.0 (and 7.8.1-preview) introduced the newer names and kept the earlier names as aliases. | Fix: Replace controls[2].api.call and its rendered-table copy with 'Set-CsPhoneNumberAssignment -PhoneNumber <number> -LocationId <LocationId>' so the command also works before the 7.9.0 parameter rename. The current -TelephoneNumber form is valid on newer releases, but not across the briefing's stated minimum. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Multi-line makes no change to data reach. | Found: Searched: Teams Phone multi-line alternate lines data exposure access unified voicemail call history Graph API management separate price. Opened Microsoft Learn multi-line and here-s-what-you-get-with-phone-system; neither states unchanged data reach. | Fix: Remove 'No change to data reach:' from the Data exposure bullet. Retain the documented shared call-history and voicemail statements.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Tooling; Governance controls / availability: Microsoft Graph does not yet support multi-line management, so automation is through Teams PowerShell. | Found: **Not yet Supported.** Multi-line management via Graph API isn't yet available; admins must use PowerShell or TAC to manage alternate phone numbers. | Fix: Replace both categorical Graph statements with: 'The multi-line Learn page says Graph management is not yet supported. However, the Graph v1.0 assignNumber reference documents assignmentCategory, whose enumeration includes alternate; Microsoft documentation therefore disagrees about alternate-number assignment through Graph.' Cite https://learn.microsoft.com/graph/api/teamsadministration-numberassignment-assignnumber?view=graph-rest-1.0 and https://learn.microsoft.com/graph/api/resources/enums-teamsadministration?view=graph-rest-1.0. Do not extend this statement to policy management. | Source: https://learn.microsoft.com/microsoftteams/multi-line
+- [supported, minor] Scope: Tooling; Governance controls / availability: Microsoft Graph does not yet support multi-line management, so automation is through Teams PowerShell. | Found: Multi-line management via Graph API isn't yet available; admins must use PowerShell or TAC to manage alternate phone numbers. | Fix: Replace both categorical Graph statements with: 'The multi-line Learn page says Graph management is not yet supported. However, the Graph v1.0 assignNumber reference documents assignmentCategory, whose enumeration includes alternate; Microsoft documentation therefore disagrees about alternate-number assignment through Graph.' Cite https://learn.microsoft.com/graph/api/teamsadministration-numberassignment-assignnumber?view=graph-rest-1.0 and https://learn.microsoft.com/graph/api/resources/enums-teamsadministration?view=graph-rest-1.0. Do not extend this statement to policy management. | Source: https://learn.microsoft.com/microsoftteams/multi-line
 - [supported, minor] Cost and licensing; rationale: cost / cost: Number acquisition through the chosen connectivity provider is a cost consideration alongside administrator time. | Found: Calling Plans are Microsoft licenses that can be tailored to the calling behavior of your user base. ... This option requires a contract with a third-party service provider and a session border controller solution. | Fix: Cite https://learn.microsoft.com/microsoftteams/pstn-connectivity and replace the indirect-cost sentence with: 'Plan for administrator time and review the chosen provider's number costs: Calling Plan requires Microsoft licensing, while Operator Connect, Teams Phone Mobile and Direct Routing require a third-party service agreement.' | Source: https://learn.microsoft.com/microsoftteams/pstn-connectivity
-- [supported, minor] Governance guidance: At rollout / admin-path: Users > Manage users is the Teams admin center page named by the checklist for assigning alternate numbers. | Found: From the Teams admin center, go to **Users** > **Manage users**. ... From the user's Account tab, under Assigned phone number, select **Assign alternate phone number**. | Fix: Expand the checklist's parenthetical path to 'Users > Manage users > user > Account tab > Assigned phone number > Assign alternate phone number', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoftteams/multi-line
+- [supported, minor] Governance guidance: At rollout / admin-path: Users > Manage users is the Teams admin center page named by the checklist for assigning alternate numbers. | Found: From the Teams admin center, go to Users > Manage users. 2. Select a user. 3. From the user's Account tab, under Assigned phone number, select Assign alternate phone number. | Fix: Expand the checklist's parenthetical path to 'Users > Manage users > user > Account tab > Assigned phone number > Assign alternate phone number', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoftteams/multi-line
 -->

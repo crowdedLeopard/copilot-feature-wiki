@@ -4,8 +4,8 @@ title: "Encryption with Azure Rights Management: who can open protected content,
 slug: "encryption"
 summary: "Azure Rights Management is the Microsoft Purview service that encrypts files and emails and grants usage rights to the people allowed to open them. Administrators use it to decide who can encrypt, what readers and Copilot may do with protected content, and who can recover it."
 created: "2026-11-30"
-updated: "2026-11-30"
-version: 2
+updated: "2026-12-16"
+version: 3
 tags: ["encryption","sensitivity-labels","information-protection","purview","m365-copilot","ediscovery","powershell","customer-key"]
 covers: []
 sources:
@@ -97,24 +97,24 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Solutions > Information Protection > Sensitivity labels > + Create a label > Define the scope for this label > Files & other data assets > Control access > Access control > Configure access control settings"
+      path: "Sensitivity labels > + Create a label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now"
       docs: "https://learn.microsoft.com/purview/encryption-sensitivity-labels"
     api:
       kind: "powershell"
       call: "Set-Label -Identity <label> -EncryptionEnabled $true -EncryptionRightsDefinitions <EncryptionRightsDefinitionsParameter>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps"
-    note: "Select Control access on the Choose protection settings for the types of items you selected page. Modern label scheme: + Create and then Label. Then choose Assign permissions now or Let users assign permissions."
+    note: "Start at Solutions > Information Protection; choose Files & other data assets as the label scope. Modern label scheme: + Create and then Label. Under Assign permissions now, choose permissions; or choose Let users assign permissions."
   - governs: "How long users can open a label's encrypted content without reconnecting"
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Solutions > Information Protection > Sensitivity labels > label > Edit label > Control access > Access control > Configure access control settings > Assign permissions now > Allow offline access"
+      path: "Sensitivity labels > label > Edit label > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Allow offline access"
       docs: "https://learn.microsoft.com/purview/encryption-sensitivity-labels"
     api:
       kind: "powershell"
       call: "Set-Label -Identity <label> -EncryptionOfflineAccessDays <days>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps"
-    note: "Select Control access on the Choose protection settings for the types of items you selected page. Only labels that assign permissions now take their own value; others use the tenant use licence validity period, 30 days by default."
+    note: "Start at Solutions > Information Protection. Only labels that assign permissions now take their own value; others use the tenant use licence validity period, 30 days by default."
   - governs: "Whether super users can decrypt all content the tenant protected"
     scope: "tenant"
     ui: null
@@ -143,7 +143,7 @@ controls:
       docs: "https://learn.microsoft.com/purview/sensitivity-labels-coauthoring"
     note: "Learn gives the PowerShell command for turning the setting off, which the portal cannot do. Allow 24 hours for the setting to replicate."
 confidence: "medium"
-dependents: 20
+dependents: 26
 changes:
   - date: "2026-11-30"
     note: "New concept page: how Azure Rights Management encryption works, what it needs in licences, how Copilot treats encrypted content, and where activation, onboarding, label permissions, super users and co-authoring are controlled."
@@ -155,18 +155,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 120 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Corrected: the label encryption and offline-access paths now include the Choose protection settings for the types of items you selected page and end at Assign permissions now."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
-  version: 2
+  date: "2026-12-16"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 120
-  confirmed: 120
+  claims: 113
+  confirmed: 113
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "a0e54dbd2ca1abc7f1492f57d8e0b885"
+  hash: "6f4f97a44bb4a4a04d0d14507a817bc0"
 ---
 
 ## What it is
@@ -223,8 +227,8 @@ The service also gives the organisation a way back in. The super user feature le
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Azure Rights Management service is active for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">AIPService module. Get-AipService returns Enabled or Disabled. Subscriptions obtained from late February 2018 are activated automatically.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Enable-AipService</code> <a href="https://learn.microsoft.com/purview/activate-rights-management-service" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users can apply encryption (onboarding controls)</strong><br><small>Tenant</small><br><small class="controls__note">Takes a security group, not individual users. -UseRmsUserLicense $True limits encryption to licensed users. Does not stop anyone opening protected content.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AipServiceOnboardingControlPolicy -UseRmsUserLicense $False -SecurityGroupObjectId &lt;group object id&gt;</code> <a href="https://learn.microsoft.com/powershell/module/aipservice/set-aipserviceonboardingcontrolpolicy?view=azureipps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who gets which usage rights to content a sensitivity label encrypts</strong><br><small class="controls__note">Select Control access on the Choose protection settings for the types of items you selected page. Modern label scheme: + Create and then Label. Then choose Assign permissions now or Let users assign permissions.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › + Create a label › Define the scope for this label › Files &amp; other data assets › Control access › Access control › Configure access control settings <a href="https://learn.microsoft.com/purview/encryption-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label&gt; -EncryptionEnabled $true -EncryptionRightsDefinitions &lt;EncryptionRightsDefinitionsParameter&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>How long users can open a label's encrypted content without reconnecting</strong><br><small class="controls__note">Select Control access on the Choose protection settings for the types of items you selected page. Only labels that assign permissions now take their own value; others use the tenant use licence validity period, 30 days by default.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › label › Edit label › Control access › Access control › Configure access control settings › Assign permissions now › Allow offline access <a href="https://learn.microsoft.com/purview/encryption-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label&gt; -EncryptionOfflineAccessDays &lt;days&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who gets which usage rights to content a sensitivity label encrypts</strong><br><small class="controls__note">Start at Solutions &gt; Information Protection; choose Files &amp; other data assets as the label scope. Modern label scheme: + Create and then Label. Under Assign permissions now, choose permissions; or choose Let users assign permissions.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Sensitivity labels › + Create a label › Files &amp; other data assets › Choose protection settings for the types of items you selected › Control access › Access control › Configure access control settings › Assign permissions now <a href="https://learn.microsoft.com/purview/encryption-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label&gt; -EncryptionEnabled $true -EncryptionRightsDefinitions &lt;EncryptionRightsDefinitionsParameter&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>How long users can open a label's encrypted content without reconnecting</strong><br><small class="controls__note">Start at Solutions &gt; Information Protection. Only labels that assign permissions now take their own value; others use the tenant use licence validity period, 30 days by default.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Sensitivity labels › label › Edit label › Choose protection settings for the types of items you selected › Control access › Access control › Configure access control settings › Assign permissions now › Allow offline access <a href="https://learn.microsoft.com/purview/encryption-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label&gt; -EncryptionOfflineAccessDays &lt;days&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether super users can decrypt all content the tenant protected</strong><br><small>Tenant</small><br><small class="controls__note">Off by default. Microsoft recommends enabling it as needed. It is enabled automatically if you configure the Rights Management connector for Exchange.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Enable-AipServiceSuperUserFeature</code> <a href="https://learn.microsoft.com/powershell/module/aipservice/enable-aipservicesuperuserfeature?view=azureipps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which accounts are super users</strong><br><small>Tenant</small><br><small class="controls__note">Set-AipServiceSuperUserGroup assigns a group instead. Group membership is cached, so add urgent super users individually.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-AipServiceSuperUser -EmailAddress &lt;email address&gt;</code> <a href="https://learn.microsoft.com/powershell/module/aipservice/add-aipservicesuperuser?view=azureipps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Office desktop apps can co-author and AutoSave files encrypted with sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Learn gives the PowerShell command for turning the setting off, which the portal cannot do. Allow 24 hours for the setting to replicate.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Solution settings › Information Protection › Co-authoring for files with sensitivity labels › Turn on co-authoring for files with sensitivity labels <a href="https://learn.microsoft.com/purview/sensitivity-labels-coauthoring" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PolicyConfig -EnableLabelCoauth:$false</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-coauthoring" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -250,9 +254,9 @@ The service also gives the organisation a way back in. The super user feature le
 - How long does a tenant remain able to open encrypted content after its subscription expires? Microsoft says only "an extended period".
 - How will usage rights such as EXTRACT be honoured by apps that Microsoft documents only as varying in their implementation, beyond Office and Copilot?
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed classic Purview label creation route reaches Configure access control settings. | Found: on the Choose protection settings for the types of items you selected page, make sure you select Control access. On the Access control page, select one of the following options: | Fix: Complete the classic path as 'Solutions > Information Protection > Sensitivity labels > + Create a label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Choose permissions'. The existing cited create-sensitivity-labels page documents the entry route; encryption-sensitivity-labels documents the protection heading and permissions settings. Retain the modern '+ Create > Label' alternative. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Editing a Purview label and choosing Configure access control settings and Assign permissions now exposes Allow offline access. | Found: Allow offline access never, always, or for a specific number of days after the label is applied. | Fix: Complete the path as 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Allow offline access'. The already-cited create-sensitivity-labels page supplies the entry and Edit label steps; encryption-sensitivity-labels supplies the omitted wizard page heading. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[2].ui / admin-path: The printed creation route, together with its starting-navigation note, reaches the label's Assign permissions now control. | Found: Then, on the Choose protection settings for the types of items you selected page, make sure you select Control access. | Fix: Put the note's starting navigation and the omitted scope-page heading into the classic-scheme path: Solutions > Information Protection > Sensitivity labels > + Create a label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now. Keep the existing modern-scheme alternative. The initial steps are documented at https://learn.microsoft.com/purview/create-sensitivity-labels, already cited. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] controls[3].ui / admin-path: The printed edit route, together with its starting-navigation note, reaches Allow offline access under Assign permissions now. | Found: Allow offline access never, always, or for a specific number of days after the label is applied. | Fix: Put the note's starting navigation into the path: Solutions > Information Protection > Sensitivity labels > label > Edit label > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Allow offline access. The starting navigation and Edit label are documented at https://learn.microsoft.com/purview/create-sensitivity-labels, already cited. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

@@ -101,18 +101,20 @@ changes:
     note: "Corrected after the independent check: the Copilot requirements page is now quoted as saying Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 8 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 50
+  confirmed: 42
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 8
+  attempts: 1
   hash: "c7c8ffdb78f87654dcbdf4bb2c60a64c"
 ---
 
@@ -203,4 +205,17 @@ Licence assignment requires at least the License Administrator or User Administr
 risk: Medium. The feature turns spoken offline discussions into structured, searchable content, and Microsoft has not yet published where voice-note recordings and feature-specific saved artifacts are kept or which controls cover them.
 cost: Medium. Voice notes require the Microsoft 365 Copilot entitlement, available through an add-on or Microsoft 365 E7. Tenants that already hold the required entitlement mainly face licence-assignment and communication time; no separate voice-notes price or meter is published.
 impact: Medium. Licensed users on Android and iOS notice it, and the roadmap record does not say whether it arrives for them automatically or by choice.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; What's changing; Governance guidance: After rollout / absence: Microsoft Learn has no documentation of this feature, so its documented behavior is limited to the roadmap description. | Found: With a Microsoft 365 Copilot license, users can use Record in the Microsoft 365 Copilot mobile app to capture in-person conversations or voice notes and get an AI-generated transcript and summary in Copilot Chat. | Fix: Replace the documentation-gap assertion with: 'Microsoft's December 15, 2026 release notes document this capability as Record in the Microsoft 365 Copilot mobile app.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes and remove the instruction to wait for documentation of the already-published recording, output and storage details. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [contradicted, blocker] What's changing: second paragraph / absence: How a voice note is recorded is not stated. | Found: Users can access Record from the plus (+) menu in the Copilot Chat prompt box or by long-pressing the Dictate button. | Fix: Replace with: 'Users start Record from the plus (+) menu in the Copilot Chat prompt box or by long-pressing the Dictate button.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [contradicted, blocker] What's changing: second paragraph / absence: What Copilot produces from a recording is not stated. | Found: Stop the recording to get a transcript and summary in Copilot Chat | Fix: Replace with: 'Stopping the recording produces an AI-generated transcript and summary in Copilot Chat.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [contradicted, blocker] What's changing; Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk / absence: Where recordings and the resulting output are stored is not documented. | Found: Recordings are uploaded to the user's OneDrive for Business before Copilot generates a transcript and summary in Copilot Chat. | Fix: Replace the storage-gap statements and the corresponding open question with: 'Recordings are uploaded to the user's OneDrive for Business, and Copilot generates a transcript and summary in Copilot Chat.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes. Remove storage location as an unpublished premise from the risk rationale and rollout guidance. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Governance guidance; Open questions; rationale: risk / absence: Microsoft has not documented retention handling that covers voice-note recordings. | Found: All files stored in SharePoint (and SharePoint Embedded) or OneDrive sites can be retained by applying a retention policy or retention label. | Fix: Replace this retention gap with: 'Recordings are uploaded to the user's OneDrive for Business. Microsoft documents that all files in OneDrive sites can be retained with a retention policy or retention label.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes and https://learn.microsoft.com/purview/retention-policies-sharepoint. Remove the suggestion that administrators must wait to learn whether OneDrive retention reaches the recordings; do not add a control row. | Source: https://learn.microsoft.com/purview/retention-policies-sharepoint
+- [contradicted, blocker] front matter: defaultState; summary; Why it matters; Open questions; rationale: impact / default: The default state is unknown because Microsoft has not said whether users choose to use voice notes. | Found: Record is available in the Microsoft 365 Copilot mobile app through the plus (+) menu in the Copilot Chat prompt box or by long-pressing the Dictate button. | Fix: Set defaultState to 'user-opt-in' under the schema's definition of an available capability a user chooses to use. Replace the uncertainty about user choice with: 'Users choose Record from the plus (+) menu in the Copilot Chat prompt box or by long-pressing Dictate.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes. Remove the corresponding default-state open question and unknown-default premise from the impact rationale; do not claim a separate activation switch. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [contradicted, blocker] Cost and licensing: final paragraph / absence: Whether storing voice notes consumes storage or other capacity is not stated. | Found: For most subscription plans, the default storage space for each user's OneDrive is 1 TB. ... If you decrease the storage limit and a user is over the new limit, their OneDrive will become read-only. | Fix: Replace with: 'Recordings are uploaded to the user's OneDrive for Business and use that account's storage allocation.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes and https://learn.microsoft.com/sharepoint/set-default-storage-space. Do not add a storage amount or claim additional metered capacity. | Source: https://learn.microsoft.com/sharepoint/set-default-storage-space
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk / absence: Retention handling of the feature's saved output remains undocumented. | Found: A hidden folder in the user's mailbox stores user prompts and Copilot responses. You can search this content by using eDiscovery, monitor it by using Communication Compliance, and manage it by using retention policies. | Fix: Replace the blanket saved-output governance gap with: 'Record generates a transcript and summary in Copilot Chat; Microsoft documents retention policies and eDiscovery for Copilot prompts and responses.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes and https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing. Remove the claim that all feature output awaits retention documentation; keep only the narrower unanswered sharing and feature-specific sensitivity-label questions. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
 -->

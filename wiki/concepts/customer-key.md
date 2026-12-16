@@ -5,7 +5,7 @@ slug: "customer-key"
 summary: "Microsoft Purview Customer Key lets an organisation supply, from its own Azure Key Vault, the root keys that encrypt Microsoft 365 data at rest. Administrators use it to decide which workloads and mailboxes are encrypted under keys they control, and how they exit."
 created: "2026-12-16"
 updated: "2026-12-16"
-version: 1
+version: 2
 tags: ["customer-key","purview","encryption","azure-key-vault","exchange","sharepoint","teams","windows-365","powershell","ediscovery"]
 covers: []
 sources:
@@ -35,6 +35,9 @@ sources:
     kind: "learn"
   - title: "Manage your customer-managed encryption key"
     url: "https://learn.microsoft.com/power-platform/admin/customer-managed-key"
+    kind: "learn"
+  - title: "Learn about the Azure Rights Management encryption service"
+    url: "https://learn.microsoft.com/purview/azure-rights-management-learn-about"
     kind: "learn"
 related: ["encryption","auditing","ediscovery","managed-environments","microsoft-dataverse-support-customer-managed-key-cmk-in-sovereign-clouds","microsoft-purview-ediscovery-cmk-customer-managed-key-for-ediscovery-direct-export","microsoft-purview-compliance-portal-ediscovery-premium-cmk-customer-managed-keys-encryptio"]
 controls:
@@ -104,23 +107,27 @@ changes:
     note: "New concept page: what Customer Key encrypts under each data encryption policy type, how it is licensed, and the PowerShell and Azure controls that onboard, assign, roll back and purge it."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 114 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-16"
+    note: "Corrected: key revocation fails user requests only when both keys return access-denied errors; data is under Microsoft-managed keys before a DEP is assigned; the Windows 365 3 to 4 hours is for the Intune update. Clarified Key Vault role guidance and trimmed the checklist."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 129 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 114
-  confirmed: 110
+  claims: 129
+  confirmed: 129
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "0613d42dcd863997bc171b19c24f6ab6"
+  contradicted: 0
+  attempts: 0
+  hash: "7f56fb5b6186c5bc18b6a90750f7699f"
 ---
 
 ## What it is
 
-**Customer Key** is a Microsoft Purview feature that lets an organisation supply the root encryption keys Microsoft 365 uses to encrypt its data at rest in Microsoft's datacentres. It is an added layer: Microsoft 365 data is always encrypted at rest with BitLocker and Distributed Key Manager, and Customer Key sits on top at the application level.
+**Customer Key** is a Microsoft Purview feature that lets an organisation supply the root encryption keys Microsoft 365 uses to encrypt its data at rest in Microsoft's datacentres. It is an added layer: Microsoft 365 provides baseline encryption through BitLocker and Distributed Key Manager, Windows 365 Cloud PC disks use Azure Storage server-side encryption instead, and Customer Key adds application-level protection.
 
 ### How it works
 
@@ -138,7 +145,7 @@ No administrator can reach the availability key; only Microsoft 365 service code
 
 ## Why it matters
 
-Customer Key puts a technical control over Microsoft 365 data in the organisation's hands: Microsoft describes it as a control you can use to terminate service or remove data so that no one, including Microsoft, can access or process it. The same control is the main risk. Whoever administers the two key vaults can make mail, chat and files unavailable: when a key is deleted or its permissions are removed, user requests fail with an error and do not fall back to the availability key.
+Customer Key puts a technical control over Microsoft 365 data in the organisation's hands: Microsoft describes it as a control you can use to terminate service or remove data so that no one, including Microsoft, can access or process it. The same control is the main risk. For Exchange and multi-workload DEPs, if both Customer Keys fail with access-denied errors, such as deleted keys or removed permissions, user requests fail without falling back to the availability key.
 
 Where no DEP is assigned, data stays under Microsoft-managed encryption; Exchange mailboxes are encrypted with Microsoft-managed keys by default. Customer Key also depends on licences staying in place, because Microsoft periodically validates them and reverts to default service encryption where they fall short.
 
@@ -179,9 +186,9 @@ The keys live in Azure, so the organisation also pays for Azure Key Vault or Man
 </tbody>
 </table>
 
-**Roles.** Creating and viewing multi-workload DEPs needs Compliance Administrator permissions in Exchange Online PowerShell; mailbox DEPs need Exchange admin permissions. The onboarding account needs service principal registration permissions and the Reader role on each key vault. In Azure, Microsoft calls for both Key Vault Administrators, for daily key management, and Key Vault Contributors, for permission and role assignment; by design, Administrators cannot delete keys.
+**Roles.** Creating and viewing multi-workload DEPs needs Compliance Administrator permissions in Exchange Online PowerShell; mailbox DEPs need Exchange admin permissions. The onboarding account needs service principal registration permissions and the Reader role on each key vault. The Customer Key setup guide calls for both Key Vault Administrators, for daily key management, and Key Vault Contributors, for permission and role assignment, but the Azure RBAC guide requires Microsoft.Authorization/roleAssignments/write and delete, for example through Key Vault Data Access Administrator, User Access Administrator or Owner. The Customer Key setup guide says Administrators cannot delete keys, but the Azure RBAC guide describes Key Vault Administrator as able to perform all data-plane operations on the vault and its keys; it cannot manage vault resources or role assignments.
 
-**Order.** Keys and vault permissions come first, then onboarding, then a DEP assignment; nothing is encrypted until a DEP is assigned; GCC High and DoD tenants request onboarding from Microsoft Support. Assign the Key Vault Crypto Service Encryption User role to M365DataAtRestEncryption (multiple workloads), Office 365 Exchange Online (Exchange) or Office 365 SharePoint Online (SharePoint and OneDrive); Managed HSM uses the Managed HSM Crypto Service Encryption User role. For Windows 365, existing Cloud PCs are encrypted from the Intune admin center 3 to 4 hours after the multi-workload DEP is assigned.
+**Order.** Keys and vault permissions come first, then onboarding, then a DEP assignment; Customer Key encryption begins after a DEP is assigned, and data is already encrypted with Microsoft-managed keys before then; GCC High and DoD tenants request onboarding from Microsoft Support. Assign the Key Vault Crypto Service Encryption User role to M365DataAtRestEncryption (multiple workloads), Office 365 Exchange Online (Exchange) or Office 365 SharePoint Online (SharePoint and OneDrive); Managed HSM uses the Managed HSM Crypto Service Encryption User role. For Windows 365, allow 3 to 4 hours after assigning the multi-workload DEP for the Intune admin center to reflect the update; then follow the admin center steps to encrypt existing Cloud PCs.
 
 **Watching it.** Microsoft documents status checks in PowerShell: Get-M365DataAtRestEncryptionPolicyAssignment for the tenant's multi-workload DEP, Get-SPODataEncryptionPolicy for SharePoint (Unregistered, Registering, Registered, Rolling), and DataEncryptionPolicyID from Get-MailboxStatistics for a mailbox. A fallback to the availability key writes a unified audit log entry with record type CustomerKeyServiceEncryption and activity Fallback to availability key; automated background processing does not generate customer-visible logs. See [Audit](/concepts/auditing/).
 
@@ -189,11 +196,7 @@ The keys live in Azure, so the organisation also pays for Azure Key Vault or Man
 
 - Run Get-M365DataAtRestEncryptionPolicyAssignment to see which multi-workload DEP, if any, the tenant uses.
 - Run Get-SPODataEncryptionPolicy and confirm the status is Registered.
-- Compare Customer Key licence counts with the users assigned Exchange, Teams and SharePoint licences.
-- Confirm soft delete and purge protection on every vault and the Key Vault Crypto Service Encryption User assignment for each Microsoft 365 app.
-- Review who holds Key Vault Administrator and Key Vault Contributor in each of the two subscriptions.
-- Check that no key version tied to a current or past DEP is set to expire, be disabled or be deleted.
-- Search the audit log for CustomerKeyServiceEncryption events.
+- Confirm the Key Vault Crypto Service Encryption User assignment for each Microsoft 365 app on every vault.
 
 ## Open questions
 
@@ -201,18 +204,8 @@ The keys live in Azure, so the organisation also pays for Azure Key Vault or Man
 - How long does a multi-workload DEP take to finish encrypting existing Exchange data after assignment? Not yet documented.
 - Which eDiscovery data, such as review sets and exports, falls under a Customer Key DEP today, and which DEP type governs it?
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: key-revocation sentence / behaviour: When a key is deleted or its permissions are removed, user requests fail without availability-key fallback. | Found: If unwrap fails with one Customer Key, the service tries the second. If both fail with system errors, it falls back to the availability key. Access denied errors don't trigger fallback for user actions. | Fix: Replace the sentence beginning 'Whoever administers' with: 'For Exchange and multi-workload DEPs, if both Customer Keys fail with access-denied errors, such as deleted keys or removed permissions, user requests fail without falling back to the availability key.' One failed key alone is insufficient because the service tries the other key. | Source: https://learn.microsoft.com/purview/customer-key-availability-key-understand
-- [contradicted, blocker] Governance controls: Order / default: Nothing is encrypted until a DEP is assigned. | Found: Microsoft-managed keys provide default service encryption unless you decide to onboard using Customer Key. | Fix: Replace 'nothing is encrypted until a DEP is assigned' with 'Customer Key encryption begins after a DEP is assigned; data is already encrypted with Microsoft-managed keys before then'. This also resolves the conflict with the page's opening statement that data is always encrypted at rest. | Source: https://learn.microsoft.com/purview/microsoft-365-service-encryption
-- [contradicted, blocker] Governance controls: Order, Windows 365 sentence / behaviour: Existing Windows 365 Cloud PCs are encrypted from the Intune admin center 3 to 4 hours after multi-workload DEP assignment. | Found: After assigning the policy, allow 3–4 hours for the Intune admin center to reflect the update. After the update, follow the steps in the admin center to encrypt existing Cloud PCs. | Fix: Replace the sentence with: 'For Windows 365, allow 3 to 4 hours after assigning the multi-workload DEP for the Intune admin center to reflect the update; then follow the admin center steps to encrypt existing Cloud PCs.' The documented interval is for the configuration update, not completed encryption. | Source: https://learn.microsoft.com/purview/customer-key-manage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui / admin-path: Azure portal > Key Vault > Access control (IAM) > Add > Add role assignment reaches key-vault role assignment. | Found: Go to Key Vault > Access control (IAM) tab 2. Select **Add** > **Add role assignment** to open the Add role assignment page. | Fix: The path reaches the right wizard but stops before the role and application choices. Extend it to 'Key Vault > vault > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Job function roles > Key Vault Crypto Service Encryption User > Members > User, group, or service principal > Select members > app', as documented by https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal together with the existing Customer Key setup reference. | Source: https://learn.microsoft.com/azure/key-vault/general/rbac-guide
-- [supported, minor] What it is: opening paragraph / behaviour: Microsoft 365 data is always encrypted at rest with BitLocker and Distributed Key Manager. | Found: Your Microsoft 365 data is always encrypted at rest using BitLocker and Distributed Key Manager (DKM). | Fix: Carry the same page's Windows 365 qualification into this cross-workload explanation: 'Microsoft 365 provides baseline encryption through BitLocker and Distributed Key Manager; Windows 365 Cloud PC disks use Azure Storage server-side encryption instead. Customer Key adds application-level protection.' | Source: https://learn.microsoft.com/purview/customer-key-overview
-- [supported, minor] What it is: Azure Rights Management comparison; sources / behaviour: Azure Rights Management encryption is a separate encryption layer from Microsoft 365 encryption at rest. | Found: These encryption technologies are complementary and using them requires enabling and configuring them independently. | Fix: Add the Microsoft pages used for otherwise uncited supporting facts and the completed role-assignment path to sources: https://learn.microsoft.com/purview/azure-rights-management-learn-about, https://learn.microsoft.com/azure/security/fundamentals/key-management, and https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal. | Source: https://learn.microsoft.com/purview/azure-rights-management-learn-about#frequently-asked-questions
-- [supported, minor] Risks and limits: Old key versions; What to check / behaviour: Microsoft says not to delete or disable any key version that is or was associated with an Exchange, multi-workload or SharePoint DEP. | Found: **Do not delete or disable any keys**, including older versions, that are or were associated with **Exchange**, **Multi-workload**, or **SharePoint** encryption policies. | Fix: Retain the general caution but add: 'The same rotation page's replacement procedure separately says to keep old keys accessible until replacement completes, wait 24 hours before disabling old keys, and another 24-48 hours before purging; its instructions therefore need to be read in the context of the specific operation.' The checked page is https://learn.microsoft.com/purview/customer-key-availability-key-roll. | Source: https://learn.microsoft.com/purview/customer-key-availability-key-roll
-- [supported, minor] Governance controls: Roles / role: The Customer Key setup guide calls for Key Vault Contributors for permission and role assignment. | Found: **Key Vault Contributors** (for permission and role assignment). | Fix: Report the documentation disagreement rather than presenting Contributor as sufficient: 'The Customer Key setup guide calls for Key Vault Contributors for permission and role assignment, but the Azure RBAC guide requires Microsoft.Authorization/roleAssignments/write and delete, for example through Key Vault Data Access Administrator, User Access Administrator or Owner.' Cite the already-listed https://learn.microsoft.com/azure/key-vault/general/rbac-guide. | Source: https://learn.microsoft.com/purview/customer-key-set-up
-- [supported, minor] Governance controls: Roles / role: By design, Key Vault Administrators cannot delete keys. | Found: By design, Administrators can't delete keys to prevent data loss. | Fix: Report the documentation disagreement: 'The Customer Key setup guide says Administrators cannot delete keys, but the Azure RBAC guide describes Key Vault Administrator as able to perform all data-plane operations on the vault and its keys; it cannot manage vault resources or role assignments.' Both https://learn.microsoft.com/purview/customer-key-set-up and https://learn.microsoft.com/azure/key-vault/general/rbac-guide are already cited. | Source: https://learn.microsoft.com/purview/customer-key-set-up
-- [contradicted, minor] What to check: licence counts, vault protection, administrator roles, key versions and audit events / consistency: Every control that What to check asks readers to review has a corresponding controls-table row. | Found: Checklist: 'Compare Customer Key licence counts'; 'Confirm soft delete and purge protection'; 'Review who holds Key Vault Administrator and Key Vault Contributor'; 'Check that no key version ...'; 'Search the audit log'. The table covers onboarding, DEP assignment, app access, disabling and purge. | Fix: The checklist steps for licence counts, soft delete/purge protection, administrator-role holders, key-version lifecycle and audit searching have no corresponding control rows. Remove those checklist steps, retaining the already-sourced explanatory prose; do not add control rows as part of this correction. In the combined vault-check bullet, retain only the application role-assignment check, which does have a row.
+- [supported, minor] Cost and licensing: Azure costs / cost: The organisation pays Azure charges for the Key Vault or Managed HSM resources holding its keys. | Found: Azure Key Vault standard and premium tiers bill on a transactional basis, with an extra monthly per-key charge for premium hardware-backed keys. ... Azure Key Vault Managed HSM, Azure Cloud HSM, and Azure Payment HSM ... bill at a fixed hourly rate. | Fix: Add https://learn.microsoft.com/azure/security/fundamentals/key-management to sources to support the Azure charges for Managed HSM; the existing Customer Key setup source already supports Key Vault operation and HSM-protected-key charges. | Source: https://learn.microsoft.com/azure/security/fundamentals/key-management
 -->

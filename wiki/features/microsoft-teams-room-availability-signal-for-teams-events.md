@@ -87,15 +87,17 @@ changes:
     note: "Corrected licensing: Education faculty plans sit under Advanced event features, so the open licensing question now covers only foundational Business, Frontline and Education student licences. Removed the room-resource check from the rollout checklist."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-06"
+  status: "verified-with-gaps"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,4 +185,10 @@ Microsoft Learn documents no admin setting or PowerShell parameter for the room 
 risk: Low. The roadmap item describes a yes-or-no availability signal for the room the organiser has already chosen, inside an app organisers already use.
 cost: None. The roadmap item states the feature is available to any Teams event organiser with a Teams Enterprise licence; no separate charge or meter is described.
 impact: Medium. Event organisers notice it; the roadmap item describes no change for attendees or other users.
+-->
+
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing / licensing: The licensing overview lists Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7 in the Enterprise row under Advanced event features. | Found: | Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 | The Microsoft Teams Events service plan must be enabled to use advanced event features. | Fix: Qualify the existing table description by replacing 'under Advanced event features' with 'under Advanced event features, which require the Microsoft Teams Events service plan to be enabled', as stated at https://learn.microsoft.com/microsoftteams/events-licensing. Do not infer that the room signal is itself classified as advanced: that page does not list it. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

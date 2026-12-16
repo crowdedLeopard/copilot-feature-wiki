@@ -132,15 +132,17 @@ changes:
     note: "Corrected: deletion now described as recycle bin then 93-day purge; Copilot Pages licence qualification added; Notebook chat loss narrowed to this workflow; OneDrive delegation qualified; retention-policy scope stated; unsupported checklist step and open question removed."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -238,8 +240,8 @@ cost: Low. The cost shown is admin time for a manual offboarding step, and retai
 impact: Low. SharePoint Embedded administrators and the custodians they nominate (typically a departed user's manager) are the people who notice.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; title; summary; Scope; Why it matters / behaviour: Each user has one SharePoint Embedded container holding their Copilot Pages, Copilot Notebooks and Loop My workspace. | Found: User-owned: A single container per user that holds their Copilot Pages, Copilot Notebooks, and Loop My workspace content. | Fix: Acknowledge the disagreement with the already-cited https://learn.microsoft.com/microsoft-365/loop/cpcn-storage: 'The grant-access and Loop articles describe Pages and Notebooks in the shared personal container. The Copilot storage article instead says current Pages and Notebooks are in OneDrive for Business; only those created before November 2025 remain in SharePoint Embedded. This briefing covers content in the user-owned container.' Narrow the title, summary and Scope to container-held content, and qualify the general Pages/Notebooks statements about manual handoff, rebuilding and SharePoint quota with that same scope. | Source: https://learn.microsoft.com/microsoft-365/loop/grant-access
+- [supported, minor] What's changing; title; summary; Scope; Why it matters / behaviour: Each user has one SharePoint Embedded container holding their Copilot Pages, Copilot Notebooks and Loop My workspace. | Found: User-owned: A single container per user that holds their Copilot Pages, Copilot Notebooks, and Loop My workspace content. | Fix: Acknowledge the disagreement with the already-cited https://learn.microsoft.com/microsoft-365/loop/cpcn-storage: 'The grant-access, requirements and Loop storage articles describe Pages and Notebooks in the shared personal container. The Copilot storage article instead says current Pages and Notebooks are in OneDrive for Business; only those created before November 2025 remain in SharePoint Embedded. This briefing covers content in the user-owned container.' Change the title to 'Microsoft Loop: departed-user handoff for content in user-owned containers'. Start the summary 'For content in a departed user’s user-owned Loop container, the OneDrive deletion schedule applies, but access and notification require a manual handoff.' Qualify Scope as 'container-held Copilot Pages, Copilot Notebooks and Loop My workspace', and qualify the general Pages/Notebooks statements about manual handoff, rebuilding and SharePoint quota with that same container-held scope. | Source: https://learn.microsoft.com/microsoft-365/loop/grant-access
 -->

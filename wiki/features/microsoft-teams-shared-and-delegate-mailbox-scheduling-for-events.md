@@ -136,15 +136,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 58
+  confirmed: 57
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -246,10 +248,10 @@ cost: Medium. Microsoft Learn says webinars and town halls are unsupported for u
 impact: Medium. Executive assistants, chiefs of staff and other delegates who run events notice the change, as do the people who receive invites from shared or leaders' mailboxes.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: In most tenants, mailbox delegation was granted for email and calendar work rather than event hosting. | Found: Searched: Exchange most tenants delegate permissions granted email calendar rather than event hosting. Read shared-mailboxes and search excerpts on Exchange calendar delegation and EWS; none establishes the reasons most tenants granted permissions. | Fix: Remove the sentence 'In most tenants the delegate permissions on those mailboxes were granted for email and calendar work, not with event hosting in mind.'
+- [unsupported, major] Why it matters / behaviour: In most tenants mailbox delegation was granted for email and calendar work rather than event hosting. | Found: Searched: most tenants delegate permissions email calendar event hosting. Read shared-mailboxes and search excerpts on calendar permissions, Graph delegation and EWS delegate permissions; none establishes why most tenants granted access. | Fix: Remove the sentence 'In most tenants the delegate permissions on those mailboxes were granted for email and calendar work, not with event hosting in mind.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Full Access is granted through Exchange admin center > Recipients > Mailboxes > shared mailbox > Manage mailbox delegation > Full Access (Read and manage) > Edit > Add permissions. | Found: go to Recipients > Mailboxes. Select the shared mailbox, and then click Manage mailbox delegation ... To grant or remove Full Access (Read and manage) and Send As permissions, click Edit next to the permission type ... grant the permission by clicking Add permissions | Fix: Keep the Full Access and Send As paths. Add: 'The Create a shared mailbox article instead describes Recipients > Mailboxes > shared mailbox > Edit > Mailbox permissions > Manage mailbox delegation, followed by Add or Remove.' Cite https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox. | Source: https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Full Access is configured through EAC > Recipients > Mailboxes > shared mailbox > Manage mailbox delegation > Full Access (Read and manage) > Edit > Add permissions. | Found: go to Recipients > Mailboxes. Select the shared mailbox, and then click Manage mailbox delegation ... To grant or remove Full Access (Read and manage) and Send As permissions, click Edit next to the permission type. ... grant the permission by clicking Add permissions | Fix: Keep the Full Access and Send As paths. Add: 'The Create a shared mailbox article instead describes Recipients > Mailboxes > shared mailbox > Edit > Mailbox permissions > Manage mailbox delegation, followed by Add or Remove.' Cite https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox. | Source: https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes
 -->
