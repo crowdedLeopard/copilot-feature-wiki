@@ -105,15 +105,17 @@ changes:
     note: "Corrected the default: enrolment is enabled by default except in Education tenants, where it is disabled. Removed an unsupported autonomy statement and the dashboard checklist steps; noted PassiveVoiceEnrollment's inherited state."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0

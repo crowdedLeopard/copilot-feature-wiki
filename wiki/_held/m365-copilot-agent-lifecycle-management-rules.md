@@ -185,18 +185,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 98 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 9
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-16"
   version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 98
-  confirmed: 98
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  confirmed: 95
+  unconfirmed: 2
+  contradicted: 1
+  attempts: 1
   hash: "d3bf0b76bff2c57d9f713a4801bae39f"
 ---
 
@@ -288,9 +290,15 @@ cost: Medium. Conditions-based lifecycle rules are a premium Agent 365 capabilit
 impact: Medium. Users can lose agents; managers inherit ownership.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; controls[0].note; Governance controls table / behaviour: The current Agent settings page lists five rule-based bulk actions, including applying a template. | Found: - Install Microsoft agents - Reassign ownerless agents created with Agent Builder to manager - Block ownerless agents without usage - Reject agent publish requests older than a specified number of days | Fix: Change 'five rule-based bulk actions' to 'four rule-based bulk actions' and remove 'apply a template to agents' from that list. Remove 'applying a template (one-time)' from controls[0].note and the corresponding rendered table note. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings
+- [unsupported, major] What's changing / behaviour: Apply template is a one-time bulk operation rather than a scheduled rule. | Found: Searched: "Agent management rules" "template" notifications scope; site:learn.microsoft.com/microsoft-agent-365 "Apply template" "one-time". Opened agent-settings and policy-template; neither documents this one-time bulk operation. | Fix: Remove 'Apply template is a one-time bulk operation, not a scheduled rule.' Current documentation does not establish that operation.
+- [unsupported, blocker] controls[0].ui; Governance controls table / admin-path: The lifecycle-rule route is Agents > Settings > Agent management rules > Add rule. | Found: Searched: "Agent management rules" "Add rule"; site:learn.microsoft.com/microsoft-agent-365/admin/agent-settings "rule". Read agent-settings and exercise-use-rules. Neither documents an Add rule step. | Fix: Replace the UI path and rendered path with 'Agents > Settings > Agent management rules', ending on the documented control page. Cite https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules for that route; do not retain the unsupported Add rule label.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can configure agent user access. | Found: applies a desired-state baseline once in applyOnce mode. ... mode ... defaults to monitorOnly. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call and permission note. Append to controls[2].note and the rendered row: 'Preview; production use unsupported. Set mode to applyOnce and supply baseline.resources with resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne.' The setting schema is documented at https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type, already cited by the briefing. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [supported, minor] Risk assessment: Security & identity / behaviour: The registry surfaces risk information from Microsoft Entra, Defender and Purview. | Found: Dynamic agent risk (preview) combines correlated signals from Microsoft Entra ID Protection, Microsoft Defender, and Microsoft Purview with an agent's exposure and blast radius to assess overall risk. | Fix: In Risk assessment, add '(Dynamic agent risk, preview)' immediately after 'the agent registry shows risk signals'. The changed registry documentation explicitly labels this capability preview. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
+- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: Agent management rules are under Agents > Settings > Agent management rules in the Microsoft 365 admin center. | Found: In the navigation pane, select **Agents** > **Settings** > **Agent management rules**. | Fix: Add https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules to sources for the documented route to Agent management rules. | Source: https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules
+- [supported, minor] What's changing: final paragraph / admin-path: Agent settings also provides security templates. | Found: In the navigation pane, expand **Agents**. 3. Select **Settings** > **Templates** > **Add a New Template**. | Fix: Cite https://learn.microsoft.com/microsoft-agent-365/admin/policy-template for security templates, which the current Agent settings article no longer lists in its overview. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/policy-template
+- [supported, minor] Risk assessment: Security & identity / behaviour: The registry surfaces risk signals from Microsoft Purview, Microsoft Entra and Microsoft Defender. | Found: Dynamic agent risk (preview) combines correlated signals from Microsoft Entra ID Protection, Microsoft Defender, and Microsoft Purview | Fix: Add '(Dynamic agent risk, preview)' after 'the agent registry shows risk signals' so the briefing preserves the source's preview qualification. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
+- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can configure agent user access. | Found: applies a desired-state baseline once in `applyOnce` mode. ... mode ... defaults to `monitorOnly`. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call. Append to controls[2].note and its rendered note: 'Preview; production use unsupported. Set mode to applyOnce and supply baseline.resources with resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne.' The setting schema is at the already cited https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

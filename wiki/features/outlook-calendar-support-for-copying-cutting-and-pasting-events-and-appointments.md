@@ -72,10 +72,12 @@ changes:
     note: "Corrected: removed the CalendarEnabled PowerShell call, which its reference says is functional only in on-premises Exchange, and removed unsupported statements about data access and the only admin lever."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

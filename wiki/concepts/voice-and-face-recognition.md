@@ -129,14 +129,16 @@ changes:
     note: "Noted that voice and face enrolment is disabled for tenants with Education licences, and limited the enrolment-default statements to tenants without them."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -88,15 +88,17 @@ changes:
     note: "Corrected: the concealed-names setting is now described as applying to Teams admin center usage reports; added the Report step to the report path and the live events support date."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,8 +190,8 @@ cost: Low. The only cost the sources show is administrator time to learn the rep
 impact: Low. Only Teams administrators who run usage reports notice; organisers, presenters and attendees see no change.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents the policy's organizers from creating large-audience events. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: ```powershell Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled ``` | Fix: Add to this row's note: 'The Set-CsTeamsEventsPolicy reference still labels the policy as preview.' Cite https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy, which says 'Note that this policy is currently still in preview.' This qualification concerns the policy, not the usage report. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
+- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents the policy's organisers from creating large-audience events. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Add to controls[1].note and the rendered row note: 'The Set-CsTeamsEventsPolicy reference still describes this policy as preview.' Cite https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy, which states 'Note that this policy is currently still in preview.' This qualification is about the policy, not the usage report. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
 -->

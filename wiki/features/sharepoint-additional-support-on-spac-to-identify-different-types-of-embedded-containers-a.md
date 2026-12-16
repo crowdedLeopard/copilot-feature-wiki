@@ -140,15 +140,17 @@ changes:
     note: "Corrected: a custodian added as owner must copy content before deletion; role assignment permissions separated from container management; licensing set to included with the SharePoint licence prerequisite."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -108,18 +108,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 88
+  confirmed: 87
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "bd0a2aa37b90cfb74866cedd11286775"
 ---
 
@@ -223,4 +225,10 @@ The minimum group size path is the one Microsoft gives for tenants without a Viv
 risk: Medium. Group-level and analyst-level data on Copilot usage and impact reaches government tenants, and existing privacy thresholds and feature access policies mostly cover it but need checking per cloud.
 cost: Medium. Access rests on Microsoft 365 Copilot or Viva Insights licences, and GCC High tenants also need a Microsoft 365 G5 licence until the date Microsoft's page gives.
 impact: Medium. Analysts, leaders and Insights admins in GCC and GCC High tenants with eligible licences notice most; the roadmap also says eligible users see updated Insights app features.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Scope; Governance guidance: Before rollout; rationale: cost / licensing: GCC High still needs an additional Microsoft 365 G5 licence for Copilot Analytics for now, so administrators should confirm it is held. | Found: After mid-November through early December 2026, your tenant won't need a G5 license and will only need standalone Copilot functionality. | Fix: As of 2026-12-16, Microsoft's stated removal window has passed. Replace 'GCC High also needs a G5 licence for now.' in licensing.notes with 'Microsoft dates removal of the additional GCC High G5 requirement to mid-November through early December 2026.' Use that same replacement sentence for the G5 bullet under Security & identity. Remove the Before rollout bullet requiring administrators to confirm G5 is held and the final Scope sentence asserting G5 is needed. In the cost rationale remove ', and GCC High tenants also need a Microsoft 365 G5 licence until the date Microsoft's page gives'. Keep the attributed description of the former requirement and its transition window in Cost and licensing. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments
 -->

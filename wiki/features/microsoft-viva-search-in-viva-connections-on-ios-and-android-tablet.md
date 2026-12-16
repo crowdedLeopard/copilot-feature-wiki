@@ -86,15 +86,17 @@ changes:
     note: "Corrected: removed the claim that a configured home site is a prerequisite, and qualified app blocking: tenants not migrated to unified app management block in both the Teams and Microsoft 365 admin centres."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0

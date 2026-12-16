@@ -80,15 +80,17 @@ changes:
     note: "New briefing: web links as Copilot Notebook references, with the notebook-wide Cloud Policy control and its preview Graph route."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-16"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
+  claims: 53
+  confirmed: 51
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -183,11 +185,11 @@ cost: Low. Web links are a reference type inside Copilot Notebooks, which the re
 impact: Medium. Noticed by people who use Copilot Notebooks on the web and choose to add a link, plus the administrators and security staff who answer for what Copilot is grounded on.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: At rollout / behaviour: A linked web page's content is outside the organisation's control. | Found: Searched: 'Copilot Notebooks web link reference retrieval Bing URL prompt authenticated sign-in supported links'; read release-notes and grant-access. Neither says that every linked website is outside the organisation's control. | Fix: Replace the first At rollout bullet with: 'Tell notebook users that a linked web page becomes context for Copilot.'
+- [unsupported, major] Governance guidance: At rollout / behaviour: A linked web page's content is outside the organisation's control. | Found: Searched: "Copilot Notebooks" "web links" "outside" "control"; read release-notes and grant-access. Neither says that every linked website is outside the organisation's control. | Fix: Replace the first At rollout bullet with: 'Tell notebook users that a linked web page becomes context for Copilot.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors applies the notebook policy with mode applyOnce and a baseline resource microsoft.copilot.copilotpagesnotebooks. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[0].note and its rendered counterpart: 'The baseline resource sets properties.value to "0" to disable or "1" to enable.' The deciding property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: Every control the governance checklist tells readers to check is represented in the controls table. | Found: After rollout: 'Search Purview audit for notebook activity (`.pod` files)'. The controls table lists only notebook creation/viewing and a separate switch for web-link references. | Fix: Remove the After rollout bullet beginning 'Search Purview audit for notebook activity'; this checklist step has no corresponding controls-table row.
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors applies the notebook policy with mode applyOnce and a microsoft.copilot.copilotpagesnotebooks baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[0].note and its rendered counterpart: 'The baseline resource sets properties.value to "0" to disable or "1" to enable.' The deciding property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The audit control the governance checklist asks readers to use is represented in the controls table. | Found: After rollout: 'Search Purview audit for notebook activity (`.pod` files)'. The controls table lists only notebook creation/viewing and a separate switch for web-link references. | Fix: Remove the After rollout bullet beginning 'Search Purview audit for notebook activity'; this checklist step has no corresponding controls-table row.
 -->

@@ -25,6 +25,12 @@ sources:
   - title: "Microsoft 365 Roadmap item 577173"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=577173"
     kind: "roadmap"
+  - title: "Microsoft 365 Copilot release notes"
+    url: "https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026"
+    kind: "learn"
+  - title: "Configure Microsoft Copilot security for education"
+    url: "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/configure-microsoft-copilot-security-education"
+    kind: "learn"
   - title: "Enable Copilot Chat for learners"
     url: "https://learn.microsoft.com/microsoft-365/education/guide/1-reference/enable-copilot-chat-for-learners"
     kind: "learn"
@@ -87,9 +93,9 @@ controls:
       call: "Set-CsTeamsEducationConfiguration -EduGenerativeAIEnhancements Disabled"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseducationconfiguration"
     note: "On by default. Teams Service Administrator for the cmdlet. Its pages do not say it covers starter prompts."
-confidence: "low"
+confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-16"
 roadmapModified: "2026-11-20T23:20:27"
 changes:
   - date: "2026-12-04"
@@ -98,26 +104,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-16"
+    note: "Corrected What's changing: the December 15, 2026 Microsoft 365 Copilot release notes now describe this feature, so that sentence replaces the claim that Learn did not, and confidence moves to medium. Added two Learn sources."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 54
-  confirmed: 53
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "28f13835f554ba91f918867bcc12d364"
+  contradicted: 0
+  attempts: 0
+  hash: "0fa0f8329704805d5b8de7d4b0a61a3b"
 ---
 
 ## What's changing
 
 Educators can add a Copilot starter prompt, taken from Student AI Guidelines, to an assignment in Teams Assignments or in LMS Assignments. When a student opens Copilot from the assignment, the educator's prompt is already in the chat, so the student starts from instructions written for that piece of work.
 
-Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The roadmap does not say how Student AI Guidelines are set, which Copilot experience the student lands in, or whether the student can edit the prompt before sending it.
+Microsoft Learn's [December 15, 2026 release notes](https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026) also describe educators adding a prompt from Student AI Guidelines to an assignment and students opening Copilot with that prompt ready in chat. The roadmap does not say how Student AI Guidelines are set, which Copilot experience the student lands in, or whether the student can edit the prompt before sending it.
 
 The roadmap item lists the feature as Launched, in General Availability, with a preview target of October CY2026 and a release target of November CY2026. It lists the Worldwide (Standard Multi-Tenant) cloud and Android, Desktop, iOS, Mac and Web.
 
@@ -200,12 +210,4 @@ Microsoft Learn documents no tenant or policy setting for starter prompts or Stu
 risk: Low. The feature pre-fills a prompt an educator chooses; student access to Microsoft Copilot in education tenants is still decided by the tenant identifier and each student's age group.
 cost: Low. No licence or meter specific to starter prompts is published; the known cost is admin time to confirm which students can use Copilot Chat and to brief educators.
 impact: Medium. Educators who set assignments and the students in their classes notice it; other users in the tenant do not.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: Microsoft Learn does not describe this feature yet / absence: Microsoft Learn does not describe this feature yet, so its behaviour is known only from the roadmap. | Found: What changed: Educators can now provide a Copilot starter prompt from Student AI Guidelines in Teams and Learning Management System (LMS) Assignments. When students open Copilot, the educator's prompt is already available in the chat. | Fix: Replace the sentence with: "Microsoft Learn's December 15, 2026 release notes also describe educators adding a prompt from Student AI Guidelines to an assignment and students opening Copilot with that prompt ready in chat." Add https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026 to sources and cite it for this sentence. | Source: https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / applicability: The student's conversation follows the existing rules of the Copilot experience being used. | Found: Copilot respects your existing Microsoft 365 data permissions and policies - no new data access is granted. | Fix: Add https://learn.microsoft.com/microsoft-365/education/guide/1-reference/configure-microsoft-copilot-security-education to sources and cite it for the sentence about the student's conversation following the rules of the Copilot experience. | Source: https://learn.microsoft.com/microsoft-365/education/guide/1-reference/configure-microsoft-copilot-security-education
 -->

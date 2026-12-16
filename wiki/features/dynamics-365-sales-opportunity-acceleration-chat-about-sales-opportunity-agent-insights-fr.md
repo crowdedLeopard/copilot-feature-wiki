@@ -97,15 +97,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 86
+  confirmed: 85
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -202,8 +204,8 @@ cost: Low. Sales agent needs the licences Learn lists, and Sales Opportunity Age
 impact: Medium. Sellers who use Sales agent in Microsoft 365 Copilot notice it; admins are affected only through access settings, licensing and agent capacity.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance controls: feature-specific switch absence / consistency: The prose reports an undocumented feature-specific switch, but the controls table has no row representing that absence. | Found: Learn documents no switch specific to opportunity research in chat ... Table rows: Which users and apps can use Sales agent; Whether Sales Chat is available in a CRM environment. | Fix: Remove the sentence 'Learn documents no switch specific to opportunity research in chat, so these existing Sales agent settings are what an admin has today.' Keep the narrower switch question in Open questions; do not add a control row during correction.
+- [contradicted, minor] Governance controls: feature-specific switch absence / consistency: The prose reports a missing feature-specific switch, but the controls table does not represent that absence as the standard requires. | Found: Learn documents no switch specific to opportunity research in chat ... Table rows: Which users and apps can use Sales agent; Whether Sales Chat is available in a CRM environment. | Fix: Remove the sentence 'Learn documents no switch specific to opportunity research in chat, so these existing Sales agent settings are what an admin has today.' Retain the narrower question in Open questions; do not add a control row.
 -->

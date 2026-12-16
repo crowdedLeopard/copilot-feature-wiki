@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Raise hand is among the event features of the organiser's Teams licence (Advanced event features include Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7). Events above 3,000 engaged attendees need an Attendee Capacity Pack add-on assigned to the organiser."
+  notes: "Raise hand is among the event features of the organiser's Teams licence (Advanced event features include Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7). The Microsoft Teams Events service plan must be enabled to use advanced event features. Events above 3,000 engaged attendees need an Attendee Capacity Pack add-on assigned to the organiser."
 audiences: ["m365-admin","service-owner","change-adoption","finops"]
 tags: ["teams","teams-events","meeting-policy","teams-premium","licensing","attendee-capacity-pack"]
 sources:
@@ -113,7 +113,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/users/{id}/assignLicense"
       docs: "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0"
-    note: "UI needs Global Administrator; Teams Administrator is read-only. One pack per organiser. Graph call is general user-licence assignment: addLicenses specifies the licences to add; removeLicenses the skuIds to remove."
+    note: "UI needs Global Administrator; Teams Administrator is read-only. One pack per organiser. The Microsoft Teams Events service plan must also be enabled for users assigned an attendee pack."
   - governs: "Default value of Reactions in organisers' Meeting options"
     scope: "user"
     ui:
@@ -127,7 +127,7 @@ controls:
     note: "Sets a default only; organisers can change it for each meeting and event. Learn notes that turning reactions off disables hand raise. Plan for Teams events lists no admin control for attendee reactions in large-audience events."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-12-04"
+updated: "2026-12-16"
 roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-11-26"
@@ -158,19 +158,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-16"
+    note: "Corrected: added that the Microsoft Teams Events service plan must be enabled to use advanced event features and for users assigned an attendee pack."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c1bbb07468069e2a0f28095b67149e28"
+  contradicted: 0
+  attempts: 0
+  hash: "39d0ae81ceb2e84f45e675bb4987b2de"
 ---
 
 ## What's changing
@@ -206,9 +210,9 @@ Microsoft has not stated what happens on arrival: whether raise hand appears in 
 
 ## Cost and licensing
 
-**Licence.** The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists attendee reactions, raise hand and polls among the Advanced event features, which come with Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, among others. With these, organisers can host events with engagement features for up to 3,000 attendees.
+**Licence.** The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists attendee reactions, raise hand and polls among the Advanced event features, which come with Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, among others. With these, organisers can host events with engagement features for up to 3,000 attendees. The Microsoft Teams Events service plan must be enabled to use advanced event features.
 
-**Add-on.** To host events with more than 3,000 attendees with engagement capabilities, including raise hand, "organizations must purchase Attendee Capacity Pack add-on licenses and assign them to organizers". Packs come in 5,000, 10,000, 20,000, 35,000, 50,000, 75,000 and 100,000 sizes; each organiser can be assigned one pack, and Teams Enterprise and pack capacities are not combined ([Attendee Capacity Pack for Teams events](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack)). Because raise hand already works up to 20,000, this change matters to organisers with a 35K, 50K, 75K or 100K pack. The same page states that packs "don't unlock any other feature capabilities". An organisation can host up to 50 concurrent events across all organisers.
+**Add-on.** To host events with more than 3,000 attendees with engagement capabilities, including raise hand, "organizations must purchase Attendee Capacity Pack add-on licenses and assign them to organizers". The Microsoft Teams Events service plan must also be enabled for users assigned an attendee pack ([Manage Attendee Capacity Pack add-on licenses for Teams events](https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage#prerequisites)). Packs come in 5,000, 10,000, 20,000, 35,000, 50,000, 75,000 and 100,000 sizes; each organiser can be assigned one pack, and Teams Enterprise and pack capacities are not combined ([Attendee Capacity Pack for Teams events](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack)). Because raise hand already works up to 20,000, this change matters to organisers with a 35K, 50K, 75K or 100K pack. The same page states that packs "don't unlock any other feature capabilities". An organisation can host up to 50 concurrent events across all organisers.
 
 **Teams Premium.** Organisers with an active Teams Premium licence bought before April 1, 2026 can keep hosting events for up to 100,000 attendees until their current Teams Premium term ends.
 
@@ -248,7 +252,7 @@ Microsoft has not stated what happens on arrival: whether raise hand appears in 
 <tr><td data-label="Control"><strong>Admin setting to allow or block raise hand and bringing attendees on screen in large events</strong><br><small>User</small><br><small class="controls__note">The Events policies settings and the Set-CsTeamsEventsPolicy syntax list no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users can create events optimised for a large audience (town halls)</strong><br><small>User</small><br><small class="controls__note">Blunt fallback: removes large events for organisers with the policy, not raise hand alone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can attend events optimised for a large audience</strong><br><small>User</small><br><small class="controls__note">Default is Everyone. Applies to large events created by organisers with this policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Who can attend events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which organisers can host events above 3,000 attendees, and up to what size (Attendee Capacity Pack)</strong><br><small>User</small><br><small class="controls__note">UI needs Global Administrator; Teams Administrator is read-only. One pack per organiser. Graph call is general user-licence assignment: addLicenses specifies the licences to add; removeLicenses the skuIds to remove.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Add-on Licenses › Teams Events › Licenses › Attendee pack <a href="https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which organisers can host events above 3,000 attendees, and up to what size (Attendee Capacity Pack)</strong><br><small>User</small><br><small class="controls__note">UI needs Global Administrator; Teams Administrator is read-only. One pack per organiser. The Microsoft Teams Events service plan must also be enabled for users assigned an attendee pack.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Add-on Licenses › Teams Events › Licenses › Attendee pack <a href="https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Default value of Reactions in organisers' Meeting options</strong><br><small>User</small><br><small class="controls__note">Sets a default only; organisers can change it for each meeting and event. Learn notes that turning reactions off disables hand raise. Plan for Teams events lists no admin control for attendee reactions in large-audience events.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting engagement › Reactions <a href="https://learn.microsoft.com/microsoftteams/manage-reactions-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowMeetingReactions Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-reactions-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -257,7 +261,7 @@ Microsoft Learn documents no admin setting for raise hand or for bringing attend
 
 Turning **Events optimized for a large audience** off is blunt: it stops affected organisers creating large events, and if it is turned off after an event is scheduled, the organiser can't run or start it. The [Set-CsTeamsEventsPolicy reference](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy) still labels this policy as preview; that covers both events policy commands in the table.
 
-The Manage Attendee Capacity Pack page describes the Teams admin center workflow; general Teams add-on licence assignment is also documented through Microsoft Graph ([Assign Teams add-on licenses to users](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses)). Assigning packs needs Global Administrator; Teams Administrator has read-only access to that section.
+The Manage Attendee Capacity Pack page describes the Teams admin center workflow; general Teams add-on licence assignment is also documented through Microsoft Graph ([Assign Teams add-on licenses to users](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses)). The Graph call is general user-licence assignment: addLicenses specifies the licences to add; removeLicenses the skuIds to remove. Assigning packs needs Global Administrator; Teams Administrator has read-only access to that section.
 
 The meeting policy **Reactions** setting only sets the default in organisers' **Meeting options**; organisers can change it for each meeting and event. The reactions how-to prints Disabled, but the [cmdlet reference](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps) defines AllowMeetingReactions as Boolean and says to set it to false; confirm the accepted value against the installed module before scripting.
 
@@ -275,8 +279,8 @@ cost: Medium. Events above 3,000 attendees with engagement features need an Atte
 impact: Medium. Noticed by the organisers, producers and audiences of events above 20,000 attendees, such as all-company town halls, rather than by most users.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence; front matter: licensing.notes; controls[3].note / licensing: The named Advanced event features licences let organizers host engaged events up to 3,000 attendees, and assigning an attendee pack enables larger events, without stating the service-plan prerequisite. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Qualify the Licence paragraph and licensing.notes with: 'The Microsoft Teams Events service plan must be enabled to use advanced event features.' Qualify the attendee-pack guidance and controls[3].note with: 'The Microsoft Teams Events service plan must also be enabled for users assigned an attendee pack.' The latter prerequisite is stated at https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage#prerequisites. Keep the existing licence names and capacity figures. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[3].api / command: POST /v1.0/users/{id}/assignLicense is the general Microsoft Graph operation for assigning user licences, including the pack licence. | Found: Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings that the company has licenses to. ... POST /users/{id | userPrincipalName}/assignLicense | Fix: Append to controls[3].note: 'The request body uses addLicenses to specify licences to add and removeLicenses to specify skuIds to remove.' These properties are documented at https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0 and are already explained in the prose. | Source: https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0
 -->

@@ -95,10 +95,12 @@ changes:
     note: "Corrected the web search default: when Allow web search in Copilot is unconfigured, web search is available unless optional connected experiences in Office is set to Disabled."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -200,8 +202,8 @@ cost: None. Microsoft's Copilot Search FAQ says Copilot Search has no additional
 impact: Medium. Only users with an eligible Microsoft Copilot licence who use Copilot Search see the pane; unlicensed users keep the classic Microsoft Search experience.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].governs; Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: Restricted Content Discovery keeps selected SharePoint sites out of organisation-wide search and Copilot responses. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place. | Fix: After the Restricted Content Discovery description, add: 'Microsoft's documentation differs on recently interacted content: the Copilot Search FAQ describes an exception for recent interactions, while the Restricted Content Discovery page explicitly includes recently interacted files.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq and https://learn.microsoft.com/sharepoint/restricted-content-discovery. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[2].governs; Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: Restricted Content Discovery keeps selected SharePoint sites out of organisation-wide search and Copilot responses. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place. | Fix: After the Restricted Content Discovery description, add: "Microsoft's documentation differs on recently interacted content: the Copilot Search FAQ describes an exception for recent interactions, while the Restricted Content Discovery page explicitly includes recently interacted files." Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq and https://learn.microsoft.com/sharepoint/restricted-content-discovery. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

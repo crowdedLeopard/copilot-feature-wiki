@@ -34,6 +34,9 @@ sources:
   - title: "New-CsTeamsCallingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy"
     kind: "learn"
+  - title: "Grant-CsTeamsCallingPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy"
+    kind: "learn"
   - title: "Calling policies in Teams"
     url: "https://learn.microsoft.com/microsoftteams/teams-calling-policy"
     kind: "learn"
@@ -42,6 +45,9 @@ sources:
     kind: "learn"
   - title: "End user reporting for Teams Calling (Preview)"
     url: "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling"
+    kind: "learn"
+  - title: "User reported settings in Microsoft Teams"
+    url: "https://learn.microsoft.com/defender-office-365/submissions-teams"
     kind: "learn"
   - title: "Teams settings and policies reference"
     url: "https://learn.microsoft.com/microsoftteams/settings-policies-reference"
@@ -102,19 +108,23 @@ changes:
     note: "MC1584670 updated on 16 December 2026: Public Preview moved to mid-January to late January 2027 (was December 2026); General Availability still early to mid February 2027."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 60 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 8
+  - date: "2026-12-16"
+    note: "Corrected the audit-record checklist step to MC1584670's own wording; added the Plan 1 requirement and Calling settings route from User reported settings, and cited Grant-CsTeamsCallingPolicy for group assignment."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 9
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
-  unconfirmed: 1
+  claims: 61
+  confirmed: 61
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "9f63e6a4d730313ae6b3a0491837677d"
+  attempts: 0
+  hash: "49cb0d8d4df21cc824787c101cd01955"
 ---
 
 ## What's changing
@@ -142,7 +152,7 @@ For a security team the value is a warning at the moment of the call, aimed at t
 **Security & identity**
 
 - This is a detection and alerting feature, and MC1584670 says the warning does not end or restrict the call. Detection can miss an attack or flag a legitimate caller, so it supports rather than replaces user training.
-- Separate user reporting of calls exists. The [End user reporting for Teams Calling (Preview)](https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling) page says that in organisations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report suspicious calls, using **Report call** in a calling policy (Voice > Calling policies), and that reporting must also be on in the Microsoft Defender portal for reported calls to show up correctly. The same page says users can report a call incorrectly flagged as "Scam Suspected" as not a security concern. Microsoft has not stated whether voice phishing detection produces that flag.
+- Separate user reporting of calls exists. The [End user reporting for Teams Calling (Preview)](https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling) page says that in organisations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report suspicious calls, using **Report call** in a calling policy (Voice > Calling policies), and that reporting must also be on in the Microsoft Defender portal for reported calls to show up correctly. The [User reported settings in Microsoft Teams](https://learn.microsoft.com/defender-office-365/submissions-teams) page also lists Microsoft Defender for Office 365 Plan 1 for call reporting, and instead documents Calling settings > General > Report a call in the Teams admin center, at https://admin.teams.microsoft.com/one-policy/settings/calling. The End user reporting page says users can report a call incorrectly flagged as "Scam Suspected" as not a security concern. Microsoft has not stated whether voice phishing detection produces that flag.
 
 **Autonomy & actions**
 
@@ -162,7 +172,7 @@ The cost the sources show is indirect: admin time to set calling policies and us
 ## Scope
 
 - **Users:** users who receive inbound one-to-one Teams VoIP calls from people outside their organisation, when an admin has enabled the feature, per MC1584670.
-- **Policy:** the setting is a parameter of the Teams calling policy, which controls which calling and call forwarding features are available to users. Learn says a calling policy can be assigned directly to users or to a group they are members of.
+- **Policy:** the setting is a parameter of the Teams calling policy, which controls which calling and call forwarding features are available to users. The [Grant-CsTeamsCallingPolicy](https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy) reference says admins can grant calling policies to individual users, to members of a group, or to the Global policy instance.
 - **Clouds:** the roadmap lists Worldwide (Standard Multi-Tenant). That is a record fact, not a statement that other clouds are excluded.
 - **Platforms:** Android, Desktop, iOS, Mac and Mobile, per the roadmap record.
 - **Rollout:** Public Preview from mid-January 2027 and General Availability from early February 2027, per MC1584670. Until then the Learn reference says the setting has no effect.
@@ -173,7 +183,7 @@ The cost the sources show is indirect: admin time to set calling policies and us
 
 - Decide which user groups should get warnings and which value each gets (BannerAndAudio, Banner or Audio), and record why, for example Banner for open-plan or customer-facing roles.
 - Ask your privacy or compliance lead to review AI evaluation of external call transcripts, noting that Microsoft has not yet published where transcripts are processed or what is retained.
-- Treat any VoicePhishingDetection change from BannerAndAudio to None in audit records between November 9 and November 13, 2026 as the Microsoft change MC1584670 describes, not an admin action.
+- Note that MC1584670 says audit records between November 9 and November 13, 2026 may show VoicePhishingDetection changing from BannerAndAudio to None even if no administrator changed it. Microsoft made this change to prepare for the opt-in experience and says no action is needed for that Microsoft change.
 - Move any pilot planned for December 2026 to the mid-January 2027 preview window.
 
 ### At rollout
@@ -213,14 +223,4 @@ Microsoft Learn describes no tenant-wide switch for the feature apart from the c
 risk: Low. Microsoft's notice MC1584670 says the feature is off by default and the warning does not end or restrict the call; once enabled, Microsoft has not described where call transcripts are processed.
 cost: Low. Users need the Teams licence they already need for Teams; the only other cost the sources show is admin time and user communication, and no licence or meter specific to this feature is published.
 impact: Medium. Once an admin enables it, users who take inbound one-to-one Teams VoIP calls from outside the organisation may see or hear warnings during the call.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: Before rollout, audit-record bullet / behaviour: Any VoicePhishingDetection change from BannerAndAudio to None recorded between November 9 and November 13, 2026 should be attributed to Microsoft, not an administrator. | Found: Searched: VoicePhishingDetection audit BannerAndAudio None November 2026. Read MC1584670: records 'may show' this change 'even if no admin' changed it. It does not establish that every matching record excludes an actual administrator action. | Fix: Replace the bullet with: 'MC1584670 says audit records between November 9 and November 13, 2026 may show VoicePhishingDetection changing from BannerAndAudio to None even if no administrator changed it. Microsoft made this change to prepare for the opt-in experience and says no action is needed for that Microsoft change.' Do not instruct readers to attribute every matching record to Microsoft.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Cost and licensing / licensing: The cited calling-reporting page describes reporting for organisations with Defender for Office 365 Plan 2 or Defender XDR. | Found: In organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report malicious or suspicious calls in Microsoft Teams. | Fix: After the attributed requirement, add: 'The User reported settings in Microsoft Teams page also lists Microsoft Defender for Office 365 Plan 1 for call reporting.' Cite https://learn.microsoft.com/defender-office-365/submissions-teams and add it to sources; that page lists Plan 1 or Plan 2, or Defender XDR. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
-- [supported, minor] Risk assessment: Security & identity / admin-path: The cited calling-reporting page places Report call in a Teams admin center calling policy reached through Voice > Calling policies. | Found: In the left navigation of the Teams Admin Center, go to Voice > Calling policies. Select a policy. Turn on the setting: Report call. | Fix: Keep the attributed calling-policy route and add: 'The User reported settings page instead documents Calling settings > General > Report a call in the Teams admin center, at https://admin.teams.microsoft.com/one-policy/settings/calling.' Cite https://learn.microsoft.com/defender-office-365/submissions-teams and add it to sources so both documented routes are reported. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
-- [supported, minor] Scope: Policy / behaviour: A calling policy can be assigned to a group of which the users are members. | Found: This cmdlet allows admins to grant user level policies to individual users, to members of a group, or to set the Global policy instance. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy to sources and cite it for group assignment. It explicitly confirms calling-policy group assignment, whereas the currently cited overview qualifies group assignment with 'if supported for the policy type'. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy?view=teams-ps
 -->

@@ -138,14 +138,16 @@ changes:
     note: "Corrected: the default is now stated with its exception (Teams trial-only tenants are blocked); the policy control path ends at Manage external domains for this policy; the Defender licensing prerequisite is attributed to the Teams admin page and contrasted with the Defender instructions."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "verified-with-gaps"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -226,3 +228,9 @@ Changes made by a Teams admin through the admin centre or PowerShell are logged 
 - Which default should administrators rely on for the Global external access policy, given that the Teams admin page and the `Set-CsExternalAccessPolicy` reference describe it differently?
 - When does the Defender portal option for managing Teams blocked domains leave public preview, and does its licensing prerequisite change?
 - Does the External collaboration section in the Teams admin center replace the Users > External access path for these settings?
+
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What to check / command: Get-CsExternalAccessPolicy returns the Global and custom external access policies and exposes EnableFederationAccess. | Found: Calling the Get-CsExternalAccessPolicy cmdlet without any additional parameters always returns the complete collection of external access policies. [...] Get-CsExternalAccessPolicy | Where-Object {$_.EnableFederationAccess -eq $True} | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy to sources to support the policy-inspection command in What to check. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy
+-->

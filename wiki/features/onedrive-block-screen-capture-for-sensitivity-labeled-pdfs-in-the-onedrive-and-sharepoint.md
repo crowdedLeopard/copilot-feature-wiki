@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Sensitivity labelling follows the Microsoft Purview service description: administrators and end users need the appropriate licences for the plans it lists. No licence or price specific to this PDF viewer behaviour is published."
+  notes: "Microsoft 365 E5 includes manual sensitivity labelling, among the plans listed in the Microsoft Purview service description. Administrators and end users need the appropriate licences. No licence or price specific to this PDF viewer behaviour is published."
 audiences: ["m365-admin","compliance","security","change-adoption"]
 tags: ["onedrive","sharepoint","sensitivity-labels","pdf-viewer","microsoft-edge","information-protection","purview","encryption","gcc","gcc-high","dod"]
 sources:
@@ -56,13 +56,13 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Solutions > Information Protection > Sensitivity labels > label > Edit label > Files & other data assets > Control access > Access control > Configure access control settings > Assign permissions now > Choose permissions"
+      path: "Solutions > Information Protection > Sensitivity labels > label > Edit label > Files & other data assets > Control access > Access control > Configure access control settings > Assign permissions now > Assign permissions"
       docs: "https://learn.microsoft.com/purview/encryption-sensitivity-labels"
     api:
       kind: "powershell"
       call: "Set-Label -Identity <label> -EncryptionRightsDefinitions <Identity1:Rights1,Rights2>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label"
-    note: "Copy (EXTRACT) is the right the item names. The parameter applies when EncryptionEnabled is set and EncryptionProtectionType is Template, per the reference. Security & Compliance PowerShell."
+    note: "On the Assign permissions pane, select Add specific email addresses or domains, then Choose permissions to set each user or group's rights, including Copy (EXTRACT). Set-Label needs EncryptionEnabled and EncryptionProtectionType Template."
   - governs: "Whether SharePoint and OneDrive support sensitivity labels on PDFs"
     scope: "tenant"
     ui:
@@ -98,19 +98,23 @@ changes:
     note: "Updated the status to Launched and the release phase to General Availability to match the roadmap record; re-checked the Purview path for the Copy (EXTRACT) label-permissions control against Learn."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-16"
+    note: "Corrected the Purview path for the Copy (EXTRACT) label-permissions control to include the Assign permissions pane and the steps to Choose permissions, and named Microsoft 365 E5 as a plan that includes manual sensitivity labelling."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0e188cf0e4ed244a88f2869a345d2ac0"
+  contradicted: 0
+  attempts: 0
+  hash: "ccba6eb4a49ffb123b7c26f5fded023a"
 ---
 
 ## What's changing
@@ -151,7 +155,7 @@ For service owners the cost is support load: people who capture PDFs for tickets
 
 No meter or charge is documented for this behaviour. The roadmap item names no licence, and the Learn pages read for this briefing give none specific to the PDF viewer.
 
-Sensitivity labels are covered by the Microsoft Purview service description, which says the administrator creating and managing Information Protection features must have the appropriate licences for the plans it lists, and that end users also need the appropriate licences. Check that page for the plans that include the labelling features you use. A licence rate or entitlement specific to this feature is not yet published.
+Sensitivity labels are covered by the Microsoft Purview service description, which says the administrator creating and managing Information Protection features must have the appropriate licences for the plans it lists, and that end users also need the appropriate licences. Microsoft 365 E5 includes manual sensitivity labelling, among the plans that page lists. Check that page for the plans that include the labelling features you use. A licence rate or entitlement specific to this feature is not yet published.
 
 Indirect cost is admin time to review which labels withhold Copy, plus user communication and help desk time.
 
@@ -187,7 +191,7 @@ The trigger is a sensitivity label on the PDF without the Copy (EXTRACT) permiss
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a sensitivity label grants the Copy (EXTRACT) permission</strong><br><small class="controls__note">Copy (EXTRACT) is the right the item names. The parameter applies when EncryptionEnabled is set and EncryptionProtectionType is Template, per the reference. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › label › Edit label › Files &amp; other data assets › Control access › Access control › Configure access control settings › Assign permissions now › Choose permissions <a href="https://learn.microsoft.com/purview/encryption-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label&gt; -EncryptionRightsDefinitions &lt;Identity1:Rights1,Rights2&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a sensitivity label grants the Copy (EXTRACT) permission</strong><br><small class="controls__note">On the Assign permissions pane, select Add specific email addresses or domains, then Choose permissions to set each user or group's rights, including Copy (EXTRACT). Set-Label needs EncryptionEnabled and EncryptionProtectionType Template.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › label › Edit label › Files &amp; other data assets › Control access › Access control › Configure access control settings › Assign permissions now › Assign permissions <a href="https://learn.microsoft.com/purview/encryption-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label&gt; -EncryptionRightsDefinitions &lt;Identity1:Rights1,Rights2&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether SharePoint and OneDrive support sensitivity labels on PDFs</strong><br><small>Tenant</small><br><small class="controls__note">Existing tenant setting. Microsoft has not said whether the new screen capture block depends on it.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › Policies › Auto-labeling policies › Protect PDFs with Auto-labeling <a href="https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableSensitivityLabelforPDF $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A switch for the PDF viewer's screen capture block</strong><br><small>Tenant</small><br><small class="controls__note">No setting is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -211,10 +215,8 @@ cost: Low. The only cost the sources show is admin and help desk time; no meter 
 impact: Medium. People who open label-protected PDFs without the Copy permission in the web viewer in Edge are the ones who notice; unlabelled files are outside the item's description.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls: first row / admin-path: The printed Purview route reaches Choose permissions directly after Assign permissions now. | Found: 2. Select **Assign permissions**. 3. On the **Assign permissions** pane, select **Add specific email addresses or domains**. 4. In the text box, enter the email address of the first user (or group) to add, and then select **Add**. 5. Select **Choose permissions**. | Fix: Replace controls[0].ui.path and its rendered table path with 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Assign permissions > Add specific email addresses or domains > Choose permissions'. The existing create-sensitivity-labels source confirms the navigation and Edit label; the cited encryption page confirms the remaining route. Enter the target user or group and select Add before Choose permissions; this field-entry instruction can stay outside the path. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing / licensing: The licensing model is included under existing sensitivity-labeling licences, with the notes referring readers to the Purview service description. | Found: Sensitivity labeling, including automatic or policy-based labeling, requires a Microsoft 365 E5 license or Microsoft 365 Information Protection and Governance (IPG). | Fix: Keep licensing.model as included, but name an included plan in licensing.notes and the licensing paragraph: 'Microsoft 365 E5 includes manual sensitivity labelling, among the plans listed in the Microsoft Purview service description. Administrators and end users need the appropriate licences. No licence or price specific to this PDF viewer behaviour is published.' The cited service description's Manual Sensitivity Labeling table includes Microsoft 365 E5. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] controls[0].ui; Governance controls: first row and note / admin-path: The printed Purview route reaches the label's Assign permissions pane, with the note describing the subsequent permission-selection steps. | Found: Select **Assign permissions**. 3. On the **Assign permissions** pane, select **Add specific email addresses or domains**. | Fix: Extend controls[0].ui.path and the matching table path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Assign permissions > Add specific email addresses or domains > Choose permissions'. The existing route is correct but stops on the right pane before its control; the omitted route is documented at https://learn.microsoft.com/purview/encryption-sensitivity-labels, with the navigation and Edit label step at the already-cited https://learn.microsoft.com/purview/create-sensitivity-labels. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

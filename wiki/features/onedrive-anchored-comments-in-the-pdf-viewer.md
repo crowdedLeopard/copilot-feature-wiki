@@ -67,19 +67,23 @@ changes:
     note: "Correction: impact raised to high because the feature is on by default; status and release phase updated to Launched and General Availability to match the roadmap record."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-16"
+    note: "Correction: Why it matters now names the documented tenant-wide control, Set-SPOTenant -CommentsOnFilesDisabled, in place of the statement that no admin switch is described."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "acaedc4780eb1bdaaad01b6b20711242"
+  contradicted: 0
+  attempts: 0
+  hash: "8d423398705b51df267a63e222dd37f0"
 ---
 
 ## What's changing
@@ -94,7 +98,7 @@ The roadmap record shows the status as Launched with a target of October CY2026,
 
 If nobody acts, the roadmap says the feature arrives on by default, so people who review PDFs in OneDrive and SharePoint on the web will gain a new way to comment on them. Expect questions from users about where PDF comments live, who can see them and whether they replace annotations they already use.
 
-The wiki's view is that this is a communication task more than a configuration task: no admin switch is described for it, and the main decision is whether your organisation's existing rules on commenting on files should be checked against the PDF viewer before users start relying on it.
+The wiki's view is that this is a communication task more than a configuration task: the documented control is the tenant-wide file-commenting parameter `Set-SPOTenant -CommentsOnFilesDisabled`, and the main decision is whether your organisation's existing rules on commenting on files should be checked against the PDF viewer before users start relying on it.
 
 ## Risk assessment
 
@@ -175,8 +179,8 @@ cost: Low. The roadmap names no licence or meter, so the only cost the sources s
 impact: High. It is on by default, so users who review PDFs in OneDrive and SharePoint on the web will see commenting and @mentions without any admin step.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: second paragraph / absence: No admin switch is described for this commenting feature. | Found: ### -CommentsOnFilesDisabled Disables or enables commenting functionality on the files. PARAMVALUE: True | False | Fix: Replace 'no admin switch is described for it' with 'the documented control is the tenant-wide file-commenting parameter `Set-SPOTenant -CommentsOnFilesDisabled`'. The cited reference covers commenting on files, the class this PDF feature belongs to; retain the pilot-testing advice without asserting that no admin control is described. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure / behaviour: @mentions name colleagues in comments. | Found: When users comment on an Office document and use the **@** sign with someone's name, the person mentioned receives mail with a link to the comment. | Fix: Add https://learn.microsoft.com/sharepoint/intro-to-file-collaboration#key-features to sources for the general explanation that @mentions name people in comments; do not extend the PDF claim to email behaviour. | Source: https://learn.microsoft.com/sharepoint/intro-to-file-collaboration#key-features
 -->

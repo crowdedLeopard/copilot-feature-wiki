@@ -4,7 +4,7 @@ slug: "m365-copilot-scatter-image-effect-in-m365-copilot"
 roadmapId: 537288
 topic: "m365-copilot"
 products: ["Microsoft 365","Microsoft Copilot (Microsoft 365)"]
-summary: "The image editor in Copilot Chat and the Create module in the Microsoft 365 Copilot app now offers a Scatter effect for AI-generated or uploaded images. It is launched, Microsoft documents no setting for the effect itself, and the main task is telling users."
+summary: "The image editor in Copilot Chat and the Create module in the Microsoft Copilot app now offers a Scatter effect for AI-generated or uploaded images. It is launched, Microsoft documents no setting for the effect itself, and the main task is telling users."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "none"
 licensing:
   model: "included"
-  notes: "The Microsoft 365 Copilot service description says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot licence. Microsoft has not published a licence requirement specific to the Scatter effect, including in the Copilot Chat image editor."
+  notes: "The Microsoft 365 Copilot service description says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot licence; Microsoft's Create support guide says work or school accounts without a Microsoft Copilot license can still use Create. Neither names a Scatter-specific licence."
 audiences: ["m365-admin","service-owner","end-user"]
 tags: ["m365-copilot","copilot-chat","copilot-create","image-generation"]
 sources:
@@ -37,11 +37,23 @@ sources:
   - title: "Microsoft 365 Roadmap item 537288"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=537288"
     kind: "roadmap"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type"
+    kind: "learn"
+  - title: "Supported resources for remediation and applyOnce (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
+    kind: "learn"
+  - title: "Get started with Create in the Microsoft Copilot app"
+    url: "https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app"
+    kind: "docs"
   - title: "Whether users can use supported Copilot image-generation experiences (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-copilot-actions"
     kind: "learn"
+  - title: "Whether users can use supported Copilot image-generation experiences (Microsoft Graph)"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    kind: "learn"
 videos: []
-related: ["m365-copilot-copilot-chat-apply-your-brand-kit-and-style-to-visual-creations","m365-copilot-copilot-chat-apply-your-brand-kit-and-style-to-visual-creations-506755"]
+related: ["m365-copilot-copilot-chat-apply-your-brand-kit-and-style-to-visual-creations","m365-copilot-copilot-chat-apply-your-brand-kit-and-style-to-visual-creations-506755","m365-copilot-image-effects-in-m365-copilot","image-generation"]
 controls:
   - governs: "Whether users can use the Scatter effect or other individual built-in Create features"
     scope: "tenant"
@@ -54,11 +66,14 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Copilot > Settings > Copilot actions > Copilot image generation"
       docs: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-copilot-actions"
-    api: null
-    note: "Allows or prevents supported image-generation experiences; not documented to cover editor effects such as Scatter on uploaded images. Role: AI Administrator, for example."
+    api:
+      kind: "graph"
+      call: "POST /beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "Not documented to cover Scatter. API: preview TCM applyOnce on the OCPS microsoft.copilot.imagegeneration resource (tenant-level policies only), not documented as the same toggle; see notes. Role: AI Administrator."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-16"
 roadmapModified: "2026-03-19T23:30:43"
 changes:
   - date: "2026-12-04"
@@ -69,19 +84,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-16"
+    note: "Corrected the image-generation row: added its preview Microsoft Graph automation (Tenant Configuration Management applyOnce); named the Microsoft Copilot app; added the Create support guide's licence note."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "1dc89c25aebbfbe4c1278c8353fdd9e5"
+  contradicted: 0
+  attempts: 0
+  hash: "46b1261f58dc92e5e5a5d6f03d8e8d48"
 ---
 
 ## What's changing
@@ -114,13 +133,13 @@ If nobody acts, the effect is there for users of the image editor to apply or ig
 
 ## Cost and licensing
 
-- **Licence:** the Microsoft 365 Copilot service description says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot licence. Whether the Scatter effect counts as one of those features, and whether Copilot Chat users without that licence see it in the image editor, is not yet published.
+- **Licence:** the Microsoft 365 Copilot service description says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot licence. Microsoft's Create support guide also says work or school accounts without a Microsoft Copilot license can still use Create, although quality and performance might vary with service availability; its account table lists Edit an image as available to work or school accounts. The pages differ on general Create entitlement, and neither names a Scatter-specific licence. Whether the Scatter effect counts as one of those features, and whether Copilot Chat users without that licence see it in the image editor, is not yet published.
 - **Meter:** Microsoft publishes no meter or credit rate for the Scatter effect.
 - **Indirect cost:** a short note to users and the service desk.
 
 ## Scope
 
-- **Users:** users of the image editor in Copilot Chat and of the Create module in the Microsoft 365 Copilot app, subject to the licence note under Cost and licensing.
+- **Users:** users of the image editor in Copilot Chat and of the Create module in the Microsoft Copilot app, subject to the licence note under Cost and licensing.
 - **Platforms:** the roadmap item lists Android, Desktop, iOS, Mac and Web; the release notes list Android, Windows, iOS, Mac and Web.
 - **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant) only.
 - **Roles:** the Copilot settings page names AI Administrator as an appropriate role for Copilot settings in the Microsoft 365 admin center; Global Reader can view but not change them.
@@ -146,11 +165,13 @@ If nobody acts, the effect is there for users of the image editor to apply or ig
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can use the Scatter effect or other individual built-in Create features</strong><br><small>Tenant</small><br><small class="controls__note">The Copilot settings page says built-in Create features aren't configured individually.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users can use supported Copilot image-generation experiences</strong><br><small>Tenant</small><br><small class="controls__note">Allows or prevents supported image-generation experiences; not documented to cover editor effects such as Scatter on uploaded images. Role: AI Administrator, for example.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › Copilot actions › Copilot image generation <a href="https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-copilot-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can use supported Copilot image-generation experiences</strong><br><small>Tenant</small><br><small class="controls__note">Not documented to cover Scatter. API: preview TCM applyOnce on the OCPS microsoft.copilot.imagegeneration resource (tenant-level policies only), not documented as the same toggle; see notes. Role: AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › Copilot actions › Copilot image generation <a href="https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-copilot-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Changing Copilot settings in the Microsoft 365 admin center needs an appropriate admin role such as AI Administrator; Global Reader can view but not change them. The Copilot image generation setting is a general control: its page says it allows or prevents supported image-generation experiences, and it does not say whether that includes editor effects such as Scatter applied to uploaded images.
+
+The automation in the image-generation row is Tenant Configuration Management (TCM), in preview through Microsoft Graph beta. A configuration monitor created with mode set to applyOnce and a baseline whose resources include resourceType microsoft.copilot.imagegeneration, resourceVersion 1, sets properties.value: the string "1" blocks tenant access to Designer Image Generation and "0" retains it. That resource is an Office Cloud Policy Service (OCPS) setting, which TCM supports only in tenant-level policies in the Microsoft 365 Apps admin center; it fails if the setting is configured in a group-level policy there. Its page describes it as controlling tenant access to Designer Image Generation in AppChat, BizChat, Copilot Visual Creator and compliant web Copilot experiences, and does not mention the Copilot actions toggle or image-editor effects such as Scatter. TCM is available only in the global service, not in national clouds. The calling app needs the delegated ConfigurationMonitoring.ReadWrite.All permission, the TCM service principal needs the delegated CopilotPolicySettings.ReadWrite permission, and AI Administrator is the least-privileged role for the signed-in user.
 
 ## Open questions
 
@@ -164,11 +185,8 @@ cost: Low. Microsoft publishes no separate licence or meter for the Scatter effe
 impact: Low. Only users who open the image editor in Copilot Chat or work in the Create module see the new effect, and they choose whether to use it.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; Governance controls: image-generation row, API and automation / absence: Microsoft has not documented automation for controlling supported Copilot image-generation experiences. | Found: Controls tenant access to Designer Image Generation in AppChat, BizChat, Copilot Visual Creator, and compliant web Copilot experiences. | Fix: Replace the automation absence with graph call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Add to the existing row's note: 'TCM automation is preview and applies only to tenant-level Office Cloud Policy Service image-generation policies in the Microsoft 365 Apps admin center, with this setting absent from group-level policies. Set mode to applyOnce and baseline.resources to resourceType microsoft.copilot.imagegeneration, resourceVersion 1, with properties.value as string 1 to block or 0 to retain access. This documents the OCPS policy, not equivalence to the Copilot-actions toggle or coverage of Scatter editing. TCM remediation/applyOnce is global-service only; the calling app requires delegated ConfigurationMonitoring.ReadWrite.All, the TCM service principal requires delegated CopilotPolicySettings.ReadWrite, and the signed-in user requires AI Administrator.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources alongside the operati… | Source: https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Scope: Users / behaviour: The app containing Create is named the Microsoft 365 Copilot app. | Found: ### Microsoft 365 Copilot app - **Scatter image effect** [Android, Windows, iOS, Mac, Web] | Fix: Use 'Microsoft Copilot app' when naming the current app in the summary, What's changing and Scope: Users. The already-cited https://learn.microsoft.com/copilot/plan/copilot-overview says: 'The Microsoft 365 Copilot app is now called Microsoft Copilot.' Retain historical roadmap and release-note titles. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The service description says AI-powered Create features are only available with a Microsoft 365 Copilot licence. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Keep the attributed service-description statement, but append to licensing.notes and the Licence bullet: 'Microsoft's Create support guide also says work or school accounts without a Microsoft Copilot license can still use Create, although quality and performance might vary with service availability; its account table lists Edit an image as available to work or school accounts. The pages differ on general Create entitlement, and neither names a Scatter-specific licence.' Add https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app to sources. Keep the Scatter-specific question rather than resolving the conflicting guidance by inference. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] controls[1].api / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the imagegeneration resource through an applyOnce baseline. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Append this sentence to controls[1].note and the matching rendered table note: 'The request body sets mode to applyOnce and baseline.resources[].properties.value to "1" (block) or "0" (retain), using resourceType microsoft.copilot.imagegeneration and resourceVersion 1.' These properties are already correctly explained below the table. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->
