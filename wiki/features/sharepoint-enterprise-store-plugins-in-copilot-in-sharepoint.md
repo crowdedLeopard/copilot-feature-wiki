@@ -52,6 +52,9 @@ sources:
   - title: "Whether Copilot in SharePoint and AI actions appear on a site (SharePoint admin center)"
     url: "https://learn.microsoft.com/sharepoint/restricted-content-discovery"
     kind: "learn"
+  - title: "Microsoft 365 Copilot release notes"
+    url: "https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026"
+    kind: "learn"
 videos: []
 related: ["plugins","m365-copilot-copilot-in-sharepoint","mcp","restricted-content-discovery","sharepoint-site-skills-in-copilot-in-sharepoint"]
 controls:
@@ -95,7 +98,7 @@ controls:
     note: "Plugin availability and blocking apply across Copilot experiences; no SharePoint-specific setting is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-12-11"
+updated: "2026-12-16"
 roadmapModified: "2026-12-11T00:12:13"
 changes:
   - date: "2026-11-29"
@@ -108,26 +111,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected: Microsoft Learn's December 15, 2026 release notes now describe plugins in Copilot in SharePoint, replacing the statement that Learn did not describe them."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "923ff1c62499d0123ad2728e7cee1bc4"
+  contradicted: 0
+  attempts: 0
+  hash: "fa4980c38058f0bbaa4116bb86d7d071"
 ---
 
 ## What's changing
 
 The roadmap item states that Copilot in SharePoint now supports plugins from the organisation's enterprise store. The roadmap item describes a plugin as a bundle of skills, MCP (Model Context Protocol) servers and other capabilities that extend what Copilot can do. It states that any plugin made available to the organisation, whether installed tenant-wide by an admin or added by a user, works directly in Copilot in SharePoint, governed by the Microsoft 365 admin. Its example is a company-wide accessibility plugin published once and used across agentic products.
 
-Microsoft Learn does not describe plugins in Copilot in SharePoint yet, so what follows about the feature's behaviour is the roadmap's description. Learn does document the plugin controls themselves: administrators install, block and scope plugin packages in the Microsoft 365 admin center under **Agents > Tools**, and choose under **Agents > Settings > Agent and plugin access** which publisher categories users can install from ([Manage plugins, skills, and MCP servers](https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers)).
+Microsoft Learn's [December 15, 2026 release notes](https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026) also describe plugins in Copilot in SharePoint: users can turn on an installed plugin from the Plugins panel, and plugins remain governed by Microsoft 365 admin controls. Learn does document the plugin controls themselves: administrators install, block and scope plugin packages in the Microsoft 365 admin center under **Agents > Tools**, and choose under **Agents > Settings > Agent and plugin access** which publisher categories users can install from ([Manage plugins, skills, and MCP servers](https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers)).
 
 The roadmap item is **Launched**, with a preview date of August CY2026 and a general availability target of December CY2026, for the Worldwide (Standard Multi-Tenant) cloud on the web. The [Copilot in SharePoint getting-started page](https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started) still calls the product public preview, while giving September 30, 2026 as the start of general availability rollout and warning that capabilities can appear later as rollout progresses.
 
@@ -219,10 +226,4 @@ If nobody acts, the roadmap states that any plugin made available to the organis
 risk: Medium. Plugins already allowed in the tenant, including third-party ones that bundle MCP servers, are planned to work in Copilot in SharePoint without a new decision; the existing plugin availability and block controls in the Microsoft 365 admin center cover them.
 cost: Low. Copilot in SharePoint already needs a Microsoft 365 Copilot licence. Whether plugin use counts as advanced work billed in Copilot Credits is not yet published, so the known cost is admin review time.
 impact: Medium. Copilot in SharePoint users who have access to plugins see them on SharePoint sites, and administrators who manage plugins need to review which ones reach SharePoint.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe plugins in Copilot in SharePoint yet. | Found: If you've already installed a plugin in Copilot or Copilot Cowork, you can turn it on in Copilot in SharePoint from the Plugins panel. | Fix: Replace the first sentence of the second paragraph with: "Microsoft Learn's December 15, 2026 release notes also describe plugins in Copilot in SharePoint: users can turn on an installed plugin from the Plugins panel, and plugins remain governed by Microsoft 365 admin controls." Cite https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026 and add that URL to sources. | Source: https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026
 -->

@@ -52,6 +52,9 @@ sources:
   - title: "Set-CsTeamsEventsPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy"
     kind: "learn"
+  - title: "New-CsEdgeAllowList"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/new-csedgeallowlist"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-chat-for-organizers-and-presenters-in-structured-meetings-and-webinars-on","microsoft-teams-external-presenters-can-access-production-controls-for-teams-events"]
 controls:
@@ -63,9 +66,9 @@ controls:
       docs: "https://learn.microsoft.com/microsoftteams/manage-external-access"
     api:
       kind: "powershell"
-      call: "Set-CsTenantFederationConfiguration -AllowFederatedUsers $true"
+      call: "Set-CsTenantFederationConfiguration -AllowFederatedUsers $true -AllowedDomains <domain object>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration"
-    note: "Existing setting. MC1528011 names external user collaboration as a prerequisite and labels it External collaboration; Learn places the External access page inside that section."
+    note: "Existing setting; MC1528011 calls it External collaboration. For an allow list, supply a domain object created with New-CsEdgeAllowList; enabling federation alone does not set the allowed domains."
   - governs: "Which users may chat and meet with people outside the organisation"
     scope: "user"
     ui:
@@ -95,7 +98,7 @@ controls:
     note: "Learn's events planning page lists \"No control\" for admins over event group chat."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-11"
+updated: "2026-12-16"
 roadmapModified: "2026-12-11T00:06:18"
 changes:
   - date: "2026-11-16"
@@ -130,19 +133,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 8
+  - date: "2026-12-16"
+    note: "Corrected the tenant federation PowerShell call to include -AllowedDomains with a domain object from New-CsEdgeAllowList, since enabling federation alone does not set the allowed domains."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 9
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 60
-  confirmed: 59
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9481012f17a66acefc9e70b72fb91339"
+  contradicted: 0
+  attempts: 0
+  hash: "8b9a4e4eb1a34a747e044cc80659f4cd"
 ---
 
 ## What's changing
@@ -224,7 +231,7 @@ The cost that is known is indirect: administrator time to check external access 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which external organisations your users can chat and meet with</strong><br><small>Tenant</small><br><small class="controls__note">Existing setting. MC1528011 names external user collaboration as a prerequisite and labels it External collaboration; Learn places the External access page inside that section.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Allow only specific external domains › Add external domains <a href="https://learn.microsoft.com/microsoftteams/manage-external-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowFederatedUsers $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which external organisations your users can chat and meet with</strong><br><small>Tenant</small><br><small class="controls__note">Existing setting; MC1528011 calls it External collaboration. For an allow list, supply a domain object created with New-CsEdgeAllowList; enabling federation alone does not set the allowed domains.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Allow only specific external domains › Add external domains <a href="https://learn.microsoft.com/microsoftteams/manage-external-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowFederatedUsers $true -AllowedDomains &lt;domain object&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users may chat and meet with people outside the organisation</strong><br><small>User</small><br><small class="controls__note">Existing policy; the default policy is Org-wide default settings. Learn says organisation settings can override it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Policies › policy › Manage external domains for this policy <a href="https://learn.microsoft.com/microsoftteams/manage-external-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsExternalAccessPolicy -EnableFederationAccess $true</code> <a href="https://learn.microsoft.com/microsoftteams/manage-external-access" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether external presenters must verify their identity before joining an event</strong><br><small>User</small><br><small class="controls__note">The join-verification how-to documents this command; the Set-CsTeamsEventsPolicy reference marks the policy as preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Verify external presenters before joining an event <a href="https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -ExternalPresenterJoinVerification EOTP</code> <a href="https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for external presenters in event group chat</strong><br><small>Tenant</small><br><small class="controls__note">Learn's events planning page lists &quot;No control&quot; for admins over event group chat.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -249,10 +256,4 @@ Learn's events planning page lists "No control" for admins over event group chat
 risk: Medium. Federated external presenters will be able to read and post in the event group chat, including earlier messages if the thread shows history, and Learn lists no admin control for that chat itself.
 cost: Low. Teams events use the organiser's eligible Teams licence, and no licence, price or meter specific to this change is yet published; the known added cost is admin time to check settings and brief organisers.
 impact: Medium. Organisers, co-organisers and presenters in Teams events and structured meetings with the green room enabled will notice; attendees do not use this chat.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; rendered controls table / command: Set-CsTenantFederationConfiguration -AllowFederatedUsers $true is the automation equivalent of configuring which external domains are allowed in this row's admin path. | Found: Allow or prevent meetings and chat with other Teams organizations and Skype for Business | -AllowFederatedUsers Specify allowed domains | -AllowedDomains | Fix: Replace controls[0].api.call and the rendered call with 'Set-CsTenantFederationConfiguration -AllowFederatedUsers $true -AllowedDomains <domain object>'. Keep its existing reference URL. Add to the row note: 'For an allow list, supply a domain object created with New-CsEdgeAllowList; enabling federation alone does not set the allowed domains.' The existing cmdlet reference documents both parameters and the domain-object requirement. | Source: https://learn.microsoft.com/microsoftteams/manage-external-access
 -->

@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Microsoft's Teams events licensing overview lists Manage what attendees see as an Advanced event feature, available to organisers with licences such as Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7. Nothing specific to the resizable panel is published."
+  notes: "Microsoft's Teams events licensing overview lists Manage what attendees see as an Advanced event feature, available to organisers with licences such as Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7. Nothing specific to the resizable panel is published. The Microsoft Teams Events service plan must be enabled to use these advanced event features."
 audiences: ["service-owner","change-adoption","m365-admin"]
 tags: ["teams","teams-events","user-experience","adoption","gcc","gcc-high","dod"]
 sources:
@@ -75,7 +75,7 @@ controls:
     note: "Existing control. Decides who can create webinars at all; it does not govern the presenter panel. The Set-CsTeamsEventsPolicy reference marks this policy as preview."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-12-15"
+updated: "2026-12-16"
 roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-11-29"
@@ -92,19 +92,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-16"
+    note: "Corrected: Scope, Cost and licensing and the licensing notes now state that the Microsoft Teams Events service plan must be enabled to use advanced event features, including Manage what attendees see."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ac25b98da6c52a53e52330be3fb1b1de"
+  contradicted: 0
+  attempts: 0
+  hash: "a39db82f82c353b50cfd2641caae6d85"
 ---
 
 ## What's changing
@@ -137,7 +141,7 @@ There is nothing to switch on or off. Microsoft's Plan for Teams events page lis
 
 ## Cost and licensing
 
-**Licence.** Microsoft's [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists **Manage what attendees see** among the Advanced event features. It says event capabilities vary based on the organiser's licence, and lists the Advanced event features category as including Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 (plus Office 365 and Microsoft 365 A3 and A5 for Faculty, and Teams Premium Legacy). Microsoft 365 Business Basic, Business Standard and Business Premium are listed under Foundational event features only.
+**Licence.** Microsoft's [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists **Manage what attendees see** among the Advanced event features. It says event capabilities vary based on the organiser's licence, and lists the Advanced event features category as including Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 (plus Office 365 and Microsoft 365 A3 and A5 for Faculty, and Teams Premium Legacy). Microsoft 365 Business Basic, Business Standard and Business Premium are listed under Foundational event features only. The Microsoft Teams Events service plan must be enabled to use these advanced event features.
 
 **Meter.** No meter or separate price for the resizable panel is published.
 
@@ -150,7 +154,7 @@ There is nothing to switch on or off. Microsoft's Plan for Teams events page lis
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
 - **Platforms:** Android, Desktop, iOS and Mac, as the roadmap record lists them.
 - **Rollout:** Targeted Release first, then General Availability, expected to complete by end of November 2026 according to MC1443518.
-- **Prerequisites:** none stated; Microsoft says the change does not require configuration.
+- **Prerequisites:** the Microsoft Teams Events service plan must be enabled to use advanced event features, including Manage what attendees see. Microsoft says the presenter-panel change itself does not require configuration.
 
 ## Governance guidance
 
@@ -191,12 +195,4 @@ Microsoft's Plan for Teams events page lists admin control over **Manage what at
 risk: Low. Microsoft's notice describes a layout change to an existing production view for organisers and producers; it names no new data, permission or setting.
 cost: None. Manage what attendees see is listed among the Advanced event features that come with licences such as Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7; no separate charge for the larger panel is published.
 impact: Low. Only the people who run event production (organisers and producers using Manage what attendees see) notice; attendees are not named as affected.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Prerequisites; front matter: licensing.notes; Cost and licensing / licensing: No prerequisites are stated for use of the feature beyond the licences described in the briefing. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Replace the Scope prerequisites bullet with 'Prerequisites: the Microsoft Teams Events service plan must be enabled to use advanced event features, including Manage what attendees see. Microsoft says the presenter-panel change itself does not require configuration.' Append 'The Microsoft Teams Events service plan must be enabled to use these advanced event features.' to licensing.notes and the Licence paragraph. Cite https://learn.microsoft.com/microsoftteams/events-licensing. Keep defaultState on and the notice's no-configuration statement: those concern the panel update, not entitlement to the underlying feature. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: platforms; Scope; Open questions / record: The roadmap lists Android, Desktop, iOS and Mac. | Found: "platforms": ["Android", "Desktop", "iOS", "Mac"] | Fix: Keep the roadmap platform list. Add to Scope: 'The roadmap lists Android, Desktop, iOS and Mac; Microsoft's Manage what attendees see support article currently states that presenter view is supported only in Teams for desktop and web.' Cite https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams, which says 'Presenter view is currently only supported in Teams for desktop and web.' Replace the first Open questions bullet with 'How does the roadmap mobile platform listing relate to the support article's desktop-and-web-only presenter view restriction?'
 -->

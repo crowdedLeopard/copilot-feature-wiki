@@ -78,15 +78,17 @@ changes:
     note: "Corrected the impact rationale to say only what MC1009930 states (organizer role email, separate presenter invites), and updated the roadmap dates and release phase to the record (Preview and General Availability, February CY2027)."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0

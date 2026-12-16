@@ -75,16 +75,18 @@ changes:
     note: "Corrected: URL previews is now described by its documented reach (automatic URL previewing in messages); the card's audience is stated as the roadmap describes it, without claiming every recipient sees it."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "verified-with-gaps"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
-  unconfirmed: 0
+  claims: 44
+  confirmed: 43
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "d264067afeaf2e42fb3954d09eeaba67"
@@ -174,4 +176,10 @@ The nearest existing control is the **URL previews** setting in Teams messaging 
 risk: Low. The roadmap describes a change to how a shared SharePoint page link is displayed; Microsoft has not documented whether the card shows anything to people who cannot open the page, which is worth confirming.
 cost: Low. Microsoft publishes no licence or meter specific to this feature; the cost is admin time to check the URL previews messaging policy setting and to brief SharePoint page authors.
 impact: Medium. The roadmap describes new preview cards for SharePoint page links shared in Teams; intranet and news authors notice most, because their page thumbnail and description now appear in Teams.
+-->
+
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing: first paragraph / behaviour: The SharePoint page card appears in both Teams chats and channels. | Found: Searched: "Teams" "SharePoint pages" "previews" "chat" "channel". Read roadmap record and Teams/SharePoint integration search excerpts. The record says previews appear directly in Teams; no passage found explicitly establishing both conversation surfaces for this feature. | Fix: Replace 'so people in a chat or channel can see what the page is before they open it' with 'making it easier to understand shared SharePoint content directly in Teams', matching the roadmap description.
 -->

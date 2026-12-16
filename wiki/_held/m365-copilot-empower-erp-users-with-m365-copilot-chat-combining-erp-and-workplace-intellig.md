@@ -118,18 +118,20 @@ changes:
     note: "Corrected: the MCP meter now reflects Microsoft's January 2027 move of ERP MCP tools to usage-based billing (cost now variable, risk now low); added the Data management ImportFromPackage API for both finance and operations controls."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 92 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 83
+  claims: 92
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "7d9d462ad07b17bc0634191bcca2a162"
 ---
 
@@ -237,10 +239,12 @@ cost: Variable. The 10 December 2026 announcement says ERP MCP calls move to usa
 impact: Medium. Finance and operations users who are given access notice a new Copilot switcher and pane; other Microsoft 365 users are not affected unless the agent is deployed to them.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: Rollout; Governance guidance: At rollout / availability: The preview rollout instructions enable M365 Copilot Chat in an environment without restricting that rollout to sandbox environments. | Found: Copilot in Dynamics 365 ERP apps is a preview feature. Use it only in sandbox environments, not in production environments. | Fix: Replace the At rollout instruction 'Enable M365 Copilot Chat in Feature management and ask users to refresh their browser' with 'Enable M365 Copilot Chat in Feature management only in a sandbox environment, not production, and ask users to refresh their browser.' Add https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-for-finance-operations#the-copilot-button to sources. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-for-finance-operations#the-copilot-button
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage can import the Feature management configuration package to set the pane feature. | Found: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage ... string packageUrl ... The URL of the data package ... bool execute ... Set this parameter to True to run the target step. | Fix: Append to controls[1].note: 'The request body sets packageUrl to the prepared Feature management package and execute to true.' The existing prose and cited Feature management entity documentation supply the package's purpose. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
-- [supported, minor] controls[3].api; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage imports a prepared security configuration package for pane access. | Found: Use the ImportFromPackage API to start an import from the data package you upload ... POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage | Fix: Append to controls[3].note: 'The request body sets packageUrl to the prepared security configuration package and execute to true.' The existing prose and cited security customization documentation supply the package's purpose. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
-- [contradicted, minor] Governance guidance: Before rollout, ERP security-role review / consistency: Every checklist control has a corresponding controls-table row. | Found: Review the finance and operations security roles of pilot users ... Table: Which finance and operations users can open the M365 Copilot pane | Fix: The Before rollout instruction to review pilot users' underlying ERP security roles has no corresponding control row. The SysM365CopilotChatView row covers pane access, not permissions to ERP records, fields and actions.
+- [supported, minor] controls[1].api; Governance controls table and prose / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage imports a prepared Feature management package to configure the pane feature. | Found: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage ... string packageUrl ... The URL of the data package ... bool execute ... Set this parameter to True to run the target step. | Fix: Append to controls[1].note: 'The request body sets packageUrl to the prepared Feature management package and execute to true.' The existing cited Feature management entity documentation supports the package's purpose. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
+- [supported, minor] controls[3].api; Governance controls table and prose / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage imports a prepared security configuration package for pane access. | Found: Use the ImportFromPackage API to start an import from the data package you upload ... POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage | Fix: Append to controls[3].note: 'The request body sets packageUrl to the prepared security configuration package and execute to true.' The existing cited security customization documentation supports the package's purpose. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
+- [contradicted, minor] Governance guidance: Before rollout, ERP security-role review / consistency: The checklist's instruction to review pilot users' underlying ERP security roles has a corresponding controls-table row. | Found: Review the finance and operations security roles of pilot users, since Copilot can create, update and delete supported records and fields within those roles' permissions. ... Which finance and operations users can open the M365 Copilot pane | Fix: The Before rollout step reviewing pilot users' underlying ERP record, field and action permissions has no corresponding row: the SysM365CopilotChatView row controls pane access, not underlying ERP permissions. Remove that checklist step to resolve the checklist/table mismatch without adding a control row.
 -->

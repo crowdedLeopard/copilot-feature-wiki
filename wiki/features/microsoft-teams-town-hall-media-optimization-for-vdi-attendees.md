@@ -80,15 +80,17 @@ changes:
     note: "Corrected the Get-CsTeamsVdiPolicy checklist step, which lists VDI policies rather than users, and removed two monitoring checks that had no control rows."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 62
+  confirmed: 61
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -188,10 +190,10 @@ cost: Low. Town halls and the Teams desktop clients come with all supported Team
 impact: Medium. Only people who attend town halls from Teams in a virtual desktop on a Windows endpoint notice it: playback moves to their device and the virtual desktop does less work.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action of its own beyond playing the stream the user chose to join. | Found: Searched: Teams town hall VDI offloading autonomous actions stream user joins. Opened vdi-2 and eCDN VDI documentation. They describe media processing, automatic installation and networking, but do not state the absolute no-autonomous-action guarantee. | Fix: Replace 'No change: the feature plays a stream the user chose to join and takes no action of its own.' with 'The roadmap describes a change to audio and video offloading for town hall attendees.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature only plays the stream the user chose to join and takes no action of its own. | Found: Searched: Teams town hall VDI optimization autonomous actions stream user joins. Opened New VDI solution for Teams and VDI support for Microsoft eCDN; neither states this absolute guarantee. | Fix: Replace 'No change: the feature plays a stream the user chose to join and takes no action of its own.' with 'The roadmap describes a change to audio and video offloading for town hall attendees.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] front matter: licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: The service description lists town halls across Business, Enterprise, GCC, GCC High, DoD and Education plan categories. | Found: | Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education | | Town halls (Teams events) | Yes | Yes | Yes | Yes | Yes | Yes | | Fix: In rationale: cost, replace 'Town halls and the Teams desktop clients come with all supported Teams plans' with 'The Teams service description lists town halls across its plan categories and makes desktop clients available to all supported subscription plans'. The table describes plan categories, not an unrestricted entitlement for every individual SKU. | Source: https://learn.microsoft.com/office365/servicedescriptions/teams-service-description
 -->

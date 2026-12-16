@@ -81,15 +81,17 @@ changes:
     note: "Removed the Scope sentence saying Microsoft had not stated whether the classic designer offers the view."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 32 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-14"
+  status: "verified-with-gaps"
+  date: "2026-12-16"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 36
+  claims: 32
+  confirmed: 32
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -178,4 +180,10 @@ Microsoft Learn documents no administrator setting or API for this view at the t
 risk: Low. It changes how makers view values they can already open in the designer; the roadmap says the side pane stays the default and makers choose when to switch.
 cost: Low. The only cost the sources show is maker time to learn the view; no licence or meter is stated for this feature, and the roadmap record states none.
 impact: Low. Only makers who author or debug cloud flows in the new designer will notice it, and only if they switch the view on.
+-->
+
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: defaultState; summary; What's changing; Why it matters; rationale: risk and impact / default: The feature is user-opt-in: the side pane remains the default until a maker switches views. | Found: You can choose which experience you prefer. The current side pane experience remains the default. You can switch to the inline view whenever you want and switch back at any time. | Fix: After the roadmap-default paragraph, add: "Microsoft Learn's older indexed release-plan excerpt lists February 2026 and says 'The feature shows all that information inline by default'; its feature URL now opens an archived release-plan overview. This briefing follows the supplied roadmap record's June CY2026 target and side-pane default." Cite https://learn.microsoft.com/power-platform/release-plan/2025wave2/power-automate/view-property-value-expanded-inline-new-cloud-designer. The differing text was read in Learn search excerpts during this check; opening the URL returned the overview marked archived as of October 2026.
 -->

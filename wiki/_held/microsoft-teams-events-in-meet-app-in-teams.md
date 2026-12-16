@@ -106,18 +106,20 @@ changes:
     note: "Corrected: qualified the Attendee Capacity Pack requirement for pre-April 2026 Teams Premium licences, and described which events appear in Discover and the organiser's discoverability toggle."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-10"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d938ddfc620b9af214e8421d5ee9eb23"
 ---
 
@@ -210,4 +212,10 @@ These are the existing Teams events policy settings, which Learn says continue t
 risk: Medium. The app reaches every Teams user, and on an events policy left at its defaults any user can attend the events organisers create from it; the events policies cover this but need checking.
 cost: Low. Microsoft's events licensing overview says all eligible Teams licences include the foundational event capabilities; the cost shown is admin time and communication. Attendee Capacity Packs are an add-on only for larger events.
 impact: High. Learn says the Events app is preinstalled for all Teams users, so every user meets the new name and organisers meet a new creation flow.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Licence / licensing: Advanced licences raise events with engagement capabilities to 3,000 attendees. | Found: They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity. To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Replace the final sentence of the Licence paragraph with: "Advanced licences (for example Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7) raise events with engagement capabilities to 3,000 attendees when the Microsoft Teams Events service plan is enabled." Keep the citation to https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

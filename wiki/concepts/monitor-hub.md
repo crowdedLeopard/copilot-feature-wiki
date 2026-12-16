@@ -107,14 +107,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 111
-  confirmed: 110
+  claims: 109
+  confirmed: 108
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -208,9 +210,9 @@ Recommendations, custom alerts and the metrics export all need a managed environ
 - Will predefined alerts gain an off switch, and will alert rules gain a documented API?
 - Which Power Platform API permission does the export endpoint require, and will environment admins be able to call it?
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Microsoft 365 admin center paragraph / admin-path: The Microsoft 365 admin center has Monitor under Apps for Copilot Managed Runtime apps. | Found: Go to the Monitor page under Apps in the Microsoft 365 admin center. ... | App open success rate | A percentage that describes how often end users can successfully open the app. | Preview | | Fix: Replace the paragraph's first sentence with: 'The Microsoft 365 admin center has its own Monitor tab under Apps for apps built with Copilot Managed Runtime; its health metrics and app alerts are in preview and use the same daily/hourly metric and threshold-alert model.' Keep the following sentence. | Source: https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring
-- [contradicted, minor] What to check: managed-environment inventory; Governance controls table / consistency: The managed-environment status inventory instruction has a corresponding row in the controls table. | Found: List which business-critical apps, flows and agents sit outside a managed environment ... The controls table covers analytics, alert creation, alert management, connector routing and export, but has no managed-environment status control. | Fix: Remove the What to check bullet beginning 'List which business-critical apps, flows and agents sit outside a managed environment': it asks the reader to take stock of managed-environment status without a corresponding control row. Do not add a row in this correction.
+- [supported, minor] What it is: Microsoft 365 admin center paragraph / admin-path: Microsoft 365 admin center has a Monitor page under Apps for Copilot Managed Runtime app health metrics. | Found: go to the Monitor page under Apps in the Microsoft 365 admin center. ... | App open success rate | A percentage that describes how often end users can successfully open the app. | Preview | | Fix: Replace the paragraph's first sentence with: 'The Microsoft 365 admin center has its own Monitor tab under Apps for apps built with Copilot Managed Runtime; its health metrics and app alerts are in preview and use the same daily/hourly metric and threshold-alert model.' Keep the following sentence. | Source: https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring
+- [contradicted, minor] What to check: managed-environment inventory; Governance controls table / consistency: The managed-environment status inventory checklist instruction has a corresponding control row. | Found: List which business-critical apps, flows and agents sit outside a managed environment ... The table covers analytics, alert creation, alert management, connector routing and export, but has no managed-environment status control. | Fix: Remove the What to check bullet beginning 'List which business-critical apps, flows and agents sit outside a managed environment': it asks the reader to take stock of managed-environment status without a corresponding control row. Do not add a row in this correction.
 -->

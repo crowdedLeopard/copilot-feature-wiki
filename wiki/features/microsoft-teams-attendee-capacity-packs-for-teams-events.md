@@ -73,7 +73,7 @@ controls:
     note: "The pack returns to inventory. Upcoming events may no longer run at their scheduled capacity; Teams warns the admin and emails the organiser. Graph: removeLicenses is the collection of skuIds to remove."
 confidence: "high"
 created: "2026-12-11"
-updated: "2026-12-12"
+updated: "2026-12-16"
 roadmapModified: "2026-04-07T23:15:03"
 changes:
   - date: "2026-12-11"
@@ -90,19 +90,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-16"
+    note: "Added the Microsoft Teams Events service plan prerequisite to the licence and scope sections, and reworded the after-rollout step on removing or reassigning a pack."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 48
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "a20d8a09b1ec248294fea652fcabceb3"
+  contradicted: 1
+  attempts: 0
+  hash: "cb685434a64d4ffc8513eec5fc1ae0b2"
 ---
 
 ## What's changing
@@ -139,7 +143,7 @@ Expect the operational detail to matter: capacity is enforced when attendees joi
 
 ## Cost and licensing
 
-**Licence.** Attendee Capacity Packs are add-on licences for Teams Enterprise (Attendee Capacity Pack for Teams events page). The Teams events licensing overview lists the 100,000-attendee capability, via a pack, under the Advanced event features category, which covers Office 365 E1, E3 and E5, Microsoft 365 E3, E5 and E7, Office 365 and Microsoft 365 A3 and A5 for Faculty, and Teams Premium Legacy.
+**Licence.** Attendee Capacity Packs are add-on licences for Teams Enterprise (Attendee Capacity Pack for Teams events page). The Teams events licensing overview lists the 100,000-attendee capability, via a pack, under the Advanced event features category, which covers Office 365 E1, E3 and E5, Microsoft 365 E3, E5 and E7, Office 365 and Microsoft 365 A3 and A5 for Faculty, and Teams Premium Legacy. The Microsoft Teams Events service plan must also be enabled for users assigned an attendee pack.
 
 **How it is bought.** Packs are bought by size; an organisation can buy several of different sizes, but each organiser holds one. If no pack is active, the Teams Events page in the Teams admin center redirects to purchase packs in the Microsoft 365 admin center. A pack can be removed from one organiser and reassigned to another.
 
@@ -156,7 +160,7 @@ Expect the operational detail to matter: capacity is enforced when attendees joi
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant). The Learn page says packs are available in commercial, worldwide public sector, EDU, GCC, GCC High, DoD and nonprofit environments.
 - **Platforms:** desktop, per the roadmap record.
 - **Release:** General Availability and Targeted Release; status Rolling out, target April CY2026.
-- **Prerequisite:** the organisation has bought Attendee Capacity Pack add-on licences.
+- **Prerequisite:** the organisation has bought Attendee Capacity Pack add-on licences. The Microsoft Teams Events service plan must also be enabled for users assigned an attendee pack.
 - **Transition:** organisers with Teams Premium bought before 1 April 2026 keep 100,000-attendee events until that term ends.
 
 ## Governance guidance
@@ -172,7 +176,7 @@ Expect the operational detail to matter: capacity is enforced when attendees joi
 - Brief organisers that the attendee limit counts people in the event at the same time.
 
 ### After rollout
-- Review the event inventory before removing or reassigning a pack, and act on the affected-events warning.
+- Act on the affected-events warning before confirming removal or reassignment of a pack.
 - Reassign packs that sit idle.
 - Watch the number of concurrent events against the 50-event organisation limit around company-wide announcements.
 
@@ -202,10 +206,9 @@ cost: Medium. Attendee Capacity Packs are add-on licences bought per pack size a
 impact: Medium. Event organisers who run town halls or webinars above 3,000 attendees, and their audiences, notice; other users do not.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence; Scope: Prerequisite / licensing: The listed Advanced event features licences and purchase of an attendee pack are presented without an additional service-plan prerequisite. | Found: Your organization enabled the Microsoft Teams Events service plan for users who are assigned an attendee pack. | Fix: Keep the existing licence list and purchase prerequisite, but append to the Licence paragraph and the Scope prerequisite bullet: 'The Microsoft Teams Events service plan must also be enabled for users assigned an attendee pack.' Both https://learn.microsoft.com/microsoftteams/events-licensing and https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage now state this requirement. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist instruction to review event inventory is represented in the controls table. | Found: Checklist: "Review the event inventory before removing or reassigning a pack". Table rows: "Which organisers hold an attendee pack, and of what size" and "Removal of an attendee pack from an organiser". | Fix: Replace the checklist bullet with 'Act on the affected-events warning before confirming removal or reassignment of a pack.' The event-inventory review instruction has no matching control row.
+- [supported, minor] controls[0].ui; Governance guidance: At rollout; Governance controls table / admin-path: The assignment route is Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > Attendee pack. | Found: In the Search for a user field, search for and select the organizer or organizers you want to assign the pack to. For each individual user, select the pack size that you want to assign in the Attendee pack column. | Fix: Include the organiser selection in both printed assignment routes: 'Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > organizer > Attendee pack'. Select the organiser using the Search for a user field before choosing the pack size, as documented at https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instructs readers to monitor concurrent events without a corresponding monitoring control row. | Found: 'Watch the number of concurrent events against the 50-event organisation limit' has no matching row; the table covers only 'Which organisers hold an attendee pack, and of what size' and 'Removal of an attendee pack from an organiser'. | Fix: Remove the checklist bullet 'Watch the number of concurrent events against the 50-event organisation limit around company-wide announcements.' Keep the documented 50-event limit in Risk assessment.
 -->

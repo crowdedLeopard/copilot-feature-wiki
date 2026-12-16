@@ -110,17 +110,19 @@ changes:
     note: "Corrected the Graph permissions note: only the block and update calls are beta and need delegated ReadWrite; the list call is v1.0 and accepts Read.All. Removed an unsupported checklist item and cited the Business skills and People Skills pages."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-10"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 84
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "0e89432414daa5839264c3f048964023"
 ---
 
@@ -203,8 +205,11 @@ Controls sit in two places. Packaged skills (standalone skill packages, and skil
 - Does the Agent and plugin access publisher setting apply to standalone skill packages as well as plugins?
 - Is there an admin control for skills that users upload to Copilot Chat or save in Cowork?
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What it is, second paragraph; Cost and licensing / licensing: In Copilot Chat, users can pick an installed skill, without a stated restriction to Premium users. | Found: Skills in Copilot Chat are currently available only to users with Microsoft Copilot (Premium). They aren't available to Copilot Chat (Basic) users. | Fix: Qualify the Copilot Chat description with: 'Skills in Copilot Chat are available only to users with Microsoft Copilot (Premium); they are not available to Copilot Chat (Basic) users.' Cite https://learn.microsoft.com/plugins/build-copilot-chat-skills. Retain the separate statement about checking each host's licence. | Source: https://learn.microsoft.com/plugins/build-copilot-chat-skills
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Where skills live, Copilot Cowork skill / behaviour: Cowork skills live in the user's OneDrive /Documents/Cowork/skills/ folder. | Found: Create custom skills You can create custom skills in three ways: through the guided New skill page, by asking Cowork to build a skill for you in chat, or by adding a `SKILL.md` file in your OneDrive folder. | Fix: In the Where skills live table, change the Kind cell 'Copilot Cowork skill' to 'Copilot Cowork custom skill'. The cited page documents /Documents/Cowork/skills/ for custom skills, not every built-in or plugin skill. | Source: https://learn.microsoft.com/copilot/cowork/use-cowork
+- [supported, minor] What it is: Where skills live, Copilot Cowork skill / behaviour: Copilot Cowork skills live in the user's OneDrive /Documents/Cowork/skills/ folder. | Found: Cowork saves the skill to your OneDrive `/Documents/Cowork/skills/` folder, where it becomes available in your next session. | Fix: Change the table's Kind cell from 'Copilot Cowork skill' to 'Copilot Cowork custom skill'. The cited storage instructions describe custom skills, not every built-in or plugin skill. | Source: https://learn.microsoft.com/copilot/cowork/use-cowork
+- [contradicted, minor] What to check, Information Barriers bullet / consistency: The checklist tells readers to check their tenant's Information Barriers configuration, but the controls table has no Information Barriers row. | Found: Checklist: 'Check whether your tenant uses Information Barriers before planning Copilot Chat skills.' The five controls rows cover package blocking, availability, installation, inventory and site skill enablement only. | Fix: Remove the final What to check bullet about checking Information Barriers. Keep the documented Information Barriers restriction in Risks and limits; no additional control row is requested.
 -->

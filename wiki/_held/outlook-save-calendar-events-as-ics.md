@@ -69,18 +69,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 54
-  confirmed: 54
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "88814802492a47d020efaef6bb2b8c0e"
 ---
 
@@ -165,4 +167,12 @@ Microsoft Learn documents no admin setting or Exchange Online PowerShell paramet
 risk: Low. A user saves a copy of an event they can already see; new Outlook already lets users export whole mailboxes, calendars included, to .pst files.
 cost: Low. The feature sits inside new Outlook for Windows, which needs a plan with the desktop apps; no separate charge is published, so the only cost is communication and support time.
 impact: Low. Users meet the option only when they choose to save an event; the roadmap describes no change to existing events or calendars.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Risk assessment: Data exposure; Open questions / absence: Microsoft has not said whether attendee details are written into the exported file. | Found: Outlook exports the ATTENDEE property for participants and non-participants. On import, Outlook treats all ATTENDEE properties as participants or non-participants. | Fix: Replace the attendee-documentation absence in What's changing, Data exposure and Open questions with: "Microsoft's Open Specifications, which include new Outlook, say Outlook exports the ATTENDEE property for participants and non-participants; the feature-specific save workflow is not documented." Cite https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/b8c8be8f-df32-460c-9f90-580857a51c6e. | Source: https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/b8c8be8f-df32-460c-9f90-580857a51c6e
+- [contradicted, blocker] What's changing; Risk assessment: Data exposure; Open questions / absence: Microsoft has not said whether attachments are written into the exported file. | Found: On export, Outlook exports the VALUE, ENCODING, and X-FILENAME parameters on the ATTACH property. | Fix: Replace the blanket attachment-documentation absence with: "Microsoft's Open Specifications, which include new Outlook, document ATTACH export within VEVENT components; which attachments this particular save option includes remains unconfirmed." Apply in What's changing, Data exposure and Open questions, and cite https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/242285ff-e1a2-46c4-ae02-7bb5dfcfbd17. | Source: https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/242285ff-e1a2-46c4-ae02-7bb5dfcfbd17
+- [contradicted, blocker] Risk assessment: Data exposure; Why it matters; Open questions / absence: Microsoft has not documented whether event body information is exported. | Found: Outlook can export at most one DESCRIPTION property on a VEVENT component. | Fix: Narrow the body/documentation absence in Data exposure, Why it matters and Open questions to: "Microsoft's Open Specifications, which include new Outlook, document export of at most one DESCRIPTION property per VEVENT; exactly which body details this save option preserves remains unconfirmed." Cite https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/efd19294-8045-4859-9760-f6706cb8c77c. | Source: https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/efd19294-8045-4859-9760-f6706cb8c77c
 -->

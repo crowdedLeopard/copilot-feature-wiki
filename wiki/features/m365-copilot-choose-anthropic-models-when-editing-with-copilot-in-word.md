@@ -14,7 +14,7 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "user-opt-in"
+defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
@@ -98,7 +98,7 @@ controls:
     note: "The app-scoped option Microsoft documented covered Excel, PowerPoint and Word together, and was removed on 9 December 2026."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-12"
+updated: "2026-12-16"
 roadmapModified: "2026-06-02T23:00:40"
 changes:
   - date: "2026-12-04"
@@ -125,26 +125,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 62 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-16"
+    note: "Corrected the default state to on: the August 25, 2026 Word [Web] release notes say Sonnet 5 is the default for higher reasoning tasks in Word."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0b8a46d2c1ce9db6cd3c81857b0657c7"
+  contradicted: 0
+  attempts: 0
+  hash: "26e6439983aa8eb22f3bd28ca1752b2a"
 ---
 
 ## What's changing
 
 When someone edits a Word document with Copilot, they can now choose an Anthropic (Claude) model instead of an OpenAI model. Microsoft's Anthropic page says that in capabilities such as Edit with Copilot in Microsoft 365 apps, users can select **Claude**, and the Microsoft 365 Copilot release notes describe choosing Anthropic models from the model selection menu after launching Copilot in a Word document.
 
-Whether Claude appears depends on the tenant's **AI providers operating as Microsoft subprocessors** setting. Microsoft enables Claude models by default for most customers in commercial cloud. Since December 9, 2026, EU, EFTA and UK tenants that previously made no selection or selected All users for Microsoft 365 apps only are set to All users. Other existing selections, including No users, are unchanged; check the actual tenant setting. Microsoft's [Copilot Studio model-availability page](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability#ai-model-providers-and-data-processing) still lists the Anthropic subprocessor setting as not on by default in EU/EFTA and the UK, whereas the [retirement notice](https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps) says previously unselected tenants moved to All users on December 9, 2026; check the actual tenant setting. Each user then decides whether to pick Claude for an edit.
+Whether Claude appears depends on the tenant's **AI providers operating as Microsoft subprocessors** setting. Microsoft enables Claude models by default for most customers in commercial cloud. Since December 9, 2026, EU, EFTA and UK tenants that previously made no selection or selected All users for Microsoft 365 apps only are set to All users. Other existing selections, including No users, are unchanged; check the actual tenant setting. Microsoft's [Copilot Studio model-availability page](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability#ai-model-providers-and-data-processing) still lists the Anthropic subprocessor setting as not on by default in EU/EFTA and the UK, whereas the [retirement notice](https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps) says previously unselected tenants moved to All users on December 9, 2026; check the actual tenant setting. Users can choose a model, but the August 25, 2026 [release notes](https://learn.microsoft.com/microsoft-365/copilot/release-notes) for Word [Web] say Sonnet 5 is the default for higher reasoning tasks.
 
 The roadmap item is **Launched** and **General Availability**, with a target of May CY2026, for Worldwide (Standard Multi-Tenant) on Desktop, Mac and Web. The release notes for August 11, 2026 list the Word change for **[Web]** only, so desktop and Mac availability is worth checking in your own tenant.
 
@@ -154,7 +158,7 @@ For EU, EFTA and UK tenants, Microsoft changed the Anthropic setting on **Decemb
 
 This puts a second AI provider behind a routine task: rewriting and editing documents, which often contain the organisation's most sensitive drafts. Anthropic processes that content as a Microsoft subprocessor under the Microsoft Product Terms and Data Protection Addendum. Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 with processing within the boundary. Other Claude models are not covered. For all processing to remain inside the boundary, select **Models hosted within the EU** and disable flex routing. UK tenants and customers that purchased Multi-Geo Capabilities are not in scope for the EU Data Boundary. Organisations that rely on the EU Data Boundary, or that have told staff which AI providers they use, need to decide whether Claude is in scope.
 
-If nobody acts, users in most commercial regions already have Claude available and can choose it in Word. In the EU, EFTA and UK, tenants that never made a selection were set to All users on December 9, 2026. The former All users for Microsoft 365 apps only option was removed on December 9, 2026; tenants that selected it were changed to All users.
+If nobody acts, users in most commercial regions already have Claude available; the Word [Web] release notes also describe Sonnet 5 as the default for higher reasoning tasks. In the EU, EFTA and UK, tenants that never made a selection were set to All users on December 9, 2026. The former All users for Microsoft 365 apps only option was removed on December 9, 2026; tenants that selected it were changed to All users.
 
 ## Risk assessment
 
@@ -230,12 +234,4 @@ The Anthropic setting is a provider-level control: it decides access to Claude a
 risk: Medium. Document content sent to Claude is processed by Anthropic as a Microsoft subprocessor; for eligible EU Data Boundary customers, Claude Opus 5.5 and Sonnet 5.5 are the models processed within the boundary since December 9, 2026. The provider-level access setting covers it.
 cost: Low. Microsoft documents no meter for this choice; the cost shown by the sources is admin time and user communication. Microsoft's service description lists Edit with Copilot in Word as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence.
 impact: Medium. People who edit Word documents with Copilot see Anthropic models as an option in the model menu; others notice nothing.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters / default: Claude use in Word is user-opt-in, with each user deciding whether to pick Claude for an edit. | Found: Sonnet 5 is now available in the Copilot models menu in Word and set as the default for higher reasoning tasks. | Fix: Set defaultState to on. Replace 'Each user then decides whether to pick Claude for an edit' with 'Users can choose a model, but the August 25, 2026 release notes for Word [Web] say Sonnet 5 is the default for higher reasoning tasks.' In Why it matters, replace 'already have Claude available and can choose it in Word' with 'already have Claude available; the Word [Web] release notes also describe Sonnet 5 as the default for higher reasoning tasks'. Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes. Do not describe Claude processing as dependent on an explicit model selection. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment; Governance guidance; rationale: risk / availability: Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 with processing within the boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. | Fix: After the EU Data Boundary explanation, add: 'The Copilot Studio model-availability page still says Claude models are processed outside the EU Data Boundary, whereas the Anthropic page documents the Opus 5.5 and Sonnet 5.5 exception for eligible customers.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability#eu-data-boundary alongside https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 -->

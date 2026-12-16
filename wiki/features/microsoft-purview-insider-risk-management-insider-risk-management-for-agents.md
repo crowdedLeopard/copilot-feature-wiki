@@ -55,6 +55,12 @@ sources:
   - title: "Manage pay-as-you-go and per-user licensing usage"
     url: "https://learn.microsoft.com/purview/purview-billing-usage"
     kind: "learn"
+  - title: "Use Microsoft Purview to manage data security & compliance for Microsoft Agent 365"
+    url: "https://learn.microsoft.com/purview/ai-agent-365"
+    kind: "learn"
+  - title: "Microsoft Agent 365"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"
+    kind: "learn"
 videos: []
 related: ["auditing","microsoft-purview-insider-risk-management-ds-triage-agent-for-irm-available-in-defender","microsoft-purview-insider-risk-management-policy-recommendation-panel-in-irm","microsoft-purview-introducing-irm-alert-classification"]
 controls:
@@ -79,7 +85,7 @@ controls:
     note: "Prerequisite, not agent-specific. Needs the Audit Logs role in Exchange Online; run in Exchange Online PowerShell."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-13"
+updated: "2026-12-16"
 roadmapModified: "2026-11-04T00:02:09"
 changes:
   - date: "2026-11-20"
@@ -108,19 +114,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-16"
+    note: "Corrected after the independent check: the agent-score gap now names only the unpublished scoring formula, as Learn shows IRM-derived agent risk levels on the AI observability page; added the Agent 365 service description's GCC and premium-capability entries."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 77
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f9de7223b28e18a980a218205cff915e"
+  contradicted: 0
+  attempts: 0
+  hash: "143c8ca6678e55169eeeb2415d4f0512"
 ---
 
 ## What's changing
@@ -129,7 +139,7 @@ Microsoft Purview Insider Risk Management is being extended from users to AI age
 
 Microsoft Learn documents the capability in "Monitoring agents in Insider Risk Management". It describes a Risky Agents policy that detects risky prompts, agents generating sensitive responses, agents accessing sensitive data and accessing risky websites. The policy templates page adds agents sharing SharePoint files with people outside the organisation and activity above the agent's baseline for the day. Supported agents are Copilot Studio agents, Microsoft Foundry agents and agents built using the P4AI SDK. Alerts go through the standard Insider Risk Management alert workflow, and agent risk calculated in Insider Risk Management is shared with Data Security Posture Management for AI and the Microsoft 365 admin center.
 
-The record gives status Launched, release phase General Availability, platform Web and target date October CY2026. Learn still labels the Risky Agents policy "preview" at the time of writing (November 2026). The roadmap and Learn therefore differ on maturity, and this page does not pick a side. The Learn pages do not describe the agent risk score itself or name a cloud.
+The record gives status Launched, release phase General Availability, platform Web and target date October CY2026. Learn still labels the Risky Agents policy "preview" at the time of writing (November 2026). The roadmap and Learn therefore differ on maturity, and this page does not pick a side. The monitoring page names no cloud and does not explain an IRM-specific agent scoring formula.
 
 ## Why it matters
 
@@ -158,11 +168,11 @@ The practical decision is who will see and act on agent alerts, and whether the 
 
 Learn's Insider Risk Management setup page says administrators need to verify their organisation has a supported subscription and assign the appropriate licences to users; it points to a subscription requirements page and suggests Microsoft 365 Enterprise E5 for organisations that want to try the solution. The agent monitoring page points to that same section for licensing and says the policy is available by default to organisations with supported licences.
 
-The setup page also says some Insider Risk Management indicators are only available with pay-as-you-go billing, and that the feature uses pay-as-you-go billing or per-user licensing for Microsoft Purview capabilities or both, with the preview Usage center in the Microsoft Purview portal showing usage. The Purview service description says security and compliance capabilities for agents on Microsoft Foundry and Entra-connected AI apps will be supported by Microsoft 365 E7 and Agent365 SKUs; it describes that support in future tense. A rate or meter specific to Risky Agents monitoring is not yet published, so budget analyst time and confirm in the Usage center whether any meter accrues. Roadmap record: no licence information.
+The setup page also says some Insider Risk Management indicators are only available with pay-as-you-go billing, and that the feature uses pay-as-you-go billing or per-user licensing for Microsoft Purview capabilities or both, with the preview Usage center in the Microsoft Purview portal showing usage. The Purview service description says security and compliance capabilities for agents on Microsoft Foundry and Entra-connected AI apps will be supported by Microsoft 365 E7 and Agent365 SKUs; it describes that support in future tense. The [Microsoft Agent 365 service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365) now lists extending Insider Risk Management to agents as a premium capability and says Agent 365 is available as a stand-alone subscription or included with Microsoft 365 E7. A rate or meter specific to Risky Agents monitoring is not yet published, so budget analyst time and confirm in the Usage center whether any meter accrues. Roadmap record: no licence information.
 
 ## Scope
 
-- **Clouds:** the roadmap item lists GCC, GCC High and DoD. Learn's Risky Agents page names no cloud, so cloud availability beyond the record is not stated there.
+- **Clouds:** the roadmap item lists GCC, GCC High and DoD. Learn's Risky Agents page names no cloud, so cloud availability beyond the record is not stated there. The [Microsoft Agent 365 service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365) separately lists GCC availability as No for extending Insider Risk Management to agents; this differs from roadmap item 545063.
 - **Platform and phase:** Web; General Availability; status Launched; target date October CY2026.
 - **Agents:** Copilot Studio agents, Microsoft Foundry agents and agents built using the P4AI SDK.
 - **Prerequisites:** complete the steps in Get started with Insider Risk Management, including a supported subscription. Insider Risk Management uses the Microsoft 365 audit log, which Learn says is on by default for Microsoft 365 organisations. The auditing reference notes exceptions for Microsoft 365 Business Basic, Business Standard and Business Premium and unmanaged tenants using free enterprise trials.
@@ -201,7 +211,7 @@ The Insider Risk Management role groups decide who can configure policies and wh
 ## Open questions
 
 - When does Learn drop the preview label for the Risky Agents policy? Watch the Monitoring agents in Insider Risk Management page.
-- How is the insider risk score for an agent calculated and shown, given the roadmap says it is built for agents? Learn's agent pages do not describe it at the time of writing.
+- How is an agent-specific Insider Risk Management score calculated? Learn documents IRM-derived risk levels on the DSPM AI observability page and in an agent's activities, but does not publish an IRM-specific scoring formula.
 - Does monitoring agents add a pay-as-you-go meter beyond the Insider Risk Management subscription? Watch the Purview billing and licensing pages.
 - Can the default Risky Agents policy be turned off or scoped to specific agents, and is there an API for it?
 
@@ -209,13 +219,4 @@ The Insider Risk Management role groups decide who can configure policies and wh
 risk: Medium. Agent prompts, responses and file access become inputs to Insider Risk Management alerts, and Learn says the Risky Agents policy is present by default; role groups decide who can investigate them.
 cost: Low. Budget admin and analyst time; the service description also names future Microsoft 365 E7 and Agent365 support for Foundry and Entra-connected agent workloads; no meter specific to agent monitoring is documented, though some Insider Risk Management indicators need pay-as-you-go billing.
 impact: Low. Insider risk analysts, compliance administrators and the owners of monitored agents notice it; ordinary users and agent users see no change that the sources describe.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: how the agent score is shown; What's changing: score documentation / absence: Learn's agent pages do not describe how Insider Risk Management agent risk is shown. | Found: From the AI observability page: - Review the overview of all agents in your organization with activities in the last 30 days, prioritized with the highest risk level determined by Insider Risk Management. | Fix: Replace the agent-score Open questions bullet with: 'How is an agent-specific Insider Risk Management score calculated? Learn documents IRM-derived risk levels on the DSPM AI observability page and in an agent's activities, but does not publish an IRM-specific scoring formula.' Replace the last sentence of What's changing with: 'The monitoring page names no cloud and does not explain an IRM-specific agent scoring formula.' Add https://learn.microsoft.com/purview/ai-agent-365 to sources. Do not equate an unpublished numeric scoring formula with an undocumented risk-level display. | Source: https://learn.microsoft.com/purview/ai-agent-365
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; front matter: clouds; What's changing; Scope / record: Roadmap item 545063 lists GCC, GCC High and DoD. | Found: "clouds": ["GCC", "GCC High", "DoD"] | Fix: Keep the roadmap cloud list. Add to Scope: 'The Microsoft Agent 365 service description separately lists GCC availability as No for extending Insider Risk Management to agents; this differs from roadmap item 545063.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365, whose Feature availability table gives that entry. Do not infer a GCC High or DoD exclusion from that table.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Purview service description describes future Microsoft 365 E7 and Agent365 support for Foundry and Entra-connected agent capabilities. | Found: Microsoft Purview security and compliance capabilities for agents on Microsoft Foundry and Entra-connected AI apps will be supported by Microsoft 365 E7 and Agent365 SKUs. | Fix: Keep the attribution to the Purview service description's future-tense statement, but add: 'The Microsoft Agent 365 service description now lists extending Insider Risk Management to agents as a premium capability and says Agent 365 is available as a stand-alone subscription or included with Microsoft 365 E7.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365. Do not describe that second source as future-tense support. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

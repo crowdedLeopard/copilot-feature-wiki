@@ -68,15 +68,17 @@ changes:
     note: "New briefing: town hall producers can restart a live event; no admin setting for restart is documented."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-16"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 36
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -170,8 +172,9 @@ cost: Low. Microsoft documents no meter or add-on for restart; the known cost is
 impact: Low. Town hall producers notice it, and attendees only when a producer restarts an event they are watching.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with that policy creating town halls. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Append to controls[0].note: 'The Set-CsTeamsEventsPolicy reference labels this policy as preview.' The reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy states: 'Note that this policy is currently still in preview.' Keep the documented command unchanged. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
+- [supported, minor] controls[0].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with that policy creating town halls. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Append to controls[0].note and its rendered counterpart: 'The Set-CsTeamsEventsPolicy reference labels this policy as preview.' https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy states, 'Note that this policy is currently still in preview.' Keep the command unchanged. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft places production controls in the Advanced event features category. | Found: They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity. To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: After the sentence describing the Advanced event features category in Cost and licensing, add: 'To use advanced event features, the Microsoft Teams Events service plan must be enabled.' Keep the statement that restart's classification is not yet published; the source does not identify restart as an advanced feature. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

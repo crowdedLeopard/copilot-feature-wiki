@@ -3,7 +3,7 @@
   "roadmapId": 497544,
   "title": "Word: third-party citation providers in the References tab",
   "status": "verified",
-  "date": "2026-12-09",
+  "date": "2026-12-16",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 48,
-    "confirmed": 48,
+    "claims": 55,
+    "confirmed": 55,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the roadmap plan and the existing Office Add-in controls. It clearly distinguishes those controls from the undocumented References-tab integration and leaves its default, provider details and specific licensing unresolved.",
+  "summary": "The briefing accurately reports the roadmap plan and the existing Office Add-in controls. The current Microsoft documentation supports its licensing and provider-fee statements; feature-specific defaults and controls remain undocumented in the searches performed.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans to integrate third-party citation providers into Word's References tab to help users complete reference lists.",
+      "claim": "Microsoft plans to integrate popular third-party citation providers into Word's References tab to help users complete reference lists.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This integrates popular third-party citation providers under the Word Reference tab, helping users efficiently complete their reference lists.",
@@ -37,6 +37,28 @@
     },
     {
       "n": 2,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap includes the Desktop platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap includes the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: products",
       "type": "record",
       "claim": "The roadmap lists Microsoft 365 app and Word as products.",
@@ -47,18 +69,7 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: platforms; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop and Web for this Word feature.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
+      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -69,21 +80,21 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is July CY2025, which has passed as of the December 2026 run.",
+      "claim": "The roadmap target is July CY2025, a past target as of the December 2026 run rather than a confirmed delivery date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"July CY2025\"",
+      "quote": "\"targetDate\": \"July CY2025\", \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -91,8 +102,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: clouds; Scope; Open questions",
+      "n": 8,
+      "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC, GCC High and DoD.",
       "status": "supported",
@@ -102,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "What's changing",
       "type": "record",
-      "claim": "The record was created on 23 July 2025.",
+      "claim": "The roadmap record was created on 23 July 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"created\": \"2025-07-23T23:00:18\"",
@@ -124,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
       "claim": "The supplied record's modification timestamp is unchanged from its creation timestamp.",
@@ -135,8 +146,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Scope; Open questions",
+      "n": 12,
+      "where": "What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap does not name the citation providers.",
       "status": "supported",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing",
+      "n": 13,
+      "where": "What's changing; Governance controls",
       "type": "record",
-      "claim": "The roadmap does not say whether each provider arrives as an Office Add-in that users or administrators install.",
+      "claim": "The roadmap does not say whether each provider arrives as an Office Add-in installed by a user or administrator.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This integrates popular third-party citation providers under the Word Reference tab, helping users efficiently complete their reference lists.",
@@ -157,219 +168,32 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap does not specify which Word or Microsoft 365 plans include the integration.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365 app\", \"Word\"], \"moreInfoLink\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated the integration's default state or what happens on arrival.",
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The integration's default state and what happens automatically on arrival are not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Word References third party citation providers admin default licensing; Word citation licensing default version. Read roadmap, manage-addins-in-the-admin-center and manage-privacy-controls; none states this integration's default.",
+      "quote": "Searched: Word third-party citation References tab default enabled; Word third-party citation providers References tab 497544 admin controls licensing default authentication. Read roadmap, manage-addins-in-the-admin-center and optional-connected-experiences; no integration default found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this integration or say that it changes existing behaviour.",
+      "claim": "Microsoft Learn does not yet describe this specific References-tab integration.",
       "status": "supported",
       "source": null,
-      "quote": "Searched via Learn search API: Word citation References; citation providers; Word citation integration switch. Opened Manage add-ins, Deploy Office Add-ins, centralized deployment and privacy controls; found background controls, not this integration.",
+      "quote": "Searched: \"Word\" \"citation\" \"References\" add-ins policy; Word third-party citation providers References tab 497544 admin controls licensing default authentication. Opened citation-management, manage-addins-in-the-admin-center and optional-connected-experiences; no feature description found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Licensing specific to this integration is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word References third party citation providers admin default licensing; Word citation licensing default version. Opened overview-licensing-activation-microsoft-365-apps and centralized-deployment-of-add-ins; no integration-specific entitlement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Scope: Not stated",
-      "type": "absence",
-      "claim": "Microsoft has not stated which users get this integration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word References third party citation providers admin default licensing; Word citation licensing default version. Read roadmap, Manage add-ins and Microsoft 365 Apps licensing overview; no integration-specific user eligibility found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Scope: Not stated; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published a minimum Word version for the integration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word citation licensing default version; Word citation References. Read roadmap and centralized-deployment-of-add-ins; the latter gives existing add-in client requirements, not requirements for this integration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Microsoft has not described what the References-tab integration sends to providers.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word citation providers privacy authentication. Read roadmap, Manage add-ins, Deploy Office Add-ins and optional-connected-experiences; no integration-specific data-transfer description found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft has not described how the integration authenticates to providers.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word citation providers privacy authentication. Read roadmap, Manage add-ins, Deploy Office Add-ins and centralized-deployment-of-add-ins; no integration-specific provider authentication mechanism found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft has not described which account the integration uses.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word citation providers privacy authentication. Read roadmap, Manage add-ins, Deploy Office Add-ins and optional-connected-experiences; no account or identity for this integration is specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].note; Governance controls; rationale: risk; Open questions",
-      "type": "absence",
-      "claim": "It is not confirmed that existing Office Store and deployment controls govern the new entry point because its delivery as an Office Store add-in is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word References third party citation providers admin default licensing; Word citation integration switch. Read Manage add-ins, Deploy Office Add-ins and manage-privacy-controls; their stated add-in reach does not establish this integration's delivery type.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].ui; Governance controls: row 1; Governance guidance",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Settings > Org settings > Services > User owned apps and services > Let users access the Office Store controls users' acquisition of Marketplace add-ins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
-      "quote": "Under Settings, select Org settings. ... make sure Services is selected, and then select User owned apps and services. ... Select Let users access the Office Store to give users access to the Microsoft Marketplace and allow users to download.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].api; controls[0].note; Governance controls: row 1",
-      "type": "command",
-      "claim": "PATCH /beta/admin/appsAndServices changes the Office Store setting through the isOfficeStoreEnabled request-body property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminappsandservices-update?view=graph-rest-beta",
-      "quote": "PATCH https://graph.microsoft.com/beta/admin/appsAndServices\nContent-Type: application/json\n\n{\n  \"@odata.type\": \"#microsoft.graph.adminAppsAndServices\",\n  \"settings\": {\n    \"@odata.type\": \"microsoft.graph.appsAndServicesSettings\",\n    \"isOfficeStoreEnabled\": false,",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].note; Why it matters; Governance controls: row 1",
-      "type": "default",
-      "claim": "Let users access the Office Store is on by default and allows users to acquire add-ins themselves.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
-      "quote": "Select Let users access the Office Store to give users access to the Microsoft Marketplace and allow users to download. This setting is the default setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Governance controls: row 1",
-      "type": "behaviour",
-      "claim": "The Graph operation shown in row 1 is a beta API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminappsandservices-update?view=graph-rest-beta",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note; Governance controls: Government clouds",
-      "type": "availability",
-      "claim": "The Graph API is listed for the global service, not US Government L4, US Government L5 (DOD), or China operated by 21Vianet.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminappsandservices-update?view=graph-rest-beta",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].ui; Governance controls: row 2",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Settings > Integrated apps > add-in > Users > Assigned users manages access to a deployed add-in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
-      "quote": "Under Settings, select Integrated apps. ... select the deployed add-in that you want to edit. ... select Users. ... Under Assigned users, add or remove users who should have access to the add-in, and then select Update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].api; Governance controls: row 2",
-      "type": "command",
-      "claim": "Set-OrganizationAddInAssignments -ProductId <ProductId> -Add -Members <users or groups> adds users and groups to a deployed add-in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/use-the-centralized-deployment-powershell-cmdlets-to-manage-add-ins",
-      "quote": "To add users and groups to a specific add-in, run the Set-OrganizationAddInAssignments cmdlet with the ProductId, Add, and Members parameters. Separate the email addresses of members with a comma.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].note; Governance controls: row 2",
-      "type": "command",
-      "claim": "The centralized deployment cmdlets use the O365CentralizedAddInDeployment module.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/use-the-centralized-deployment-powershell-cmdlets-to-manage-add-ins",
-      "quote": "Install-Module -Name O365CentralizedAddInDeployment",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].ui; controls[2].api; Governance controls: row 3; Open questions",
-      "type": "absence",
-      "claim": "No tenant-wide UI or API switch specific to the References-tab citation integration is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word citation admin policy PowerShell Graph; Word citation integration switch. Read Manage add-ins, privacy controls, Centralized Deployment PowerShell, adminAppsAndServices update and appsAndServicesSettings; found no integration-specific switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Existing citation Office Add-ins can expose ribbon commands such as Search Citation.",
+      "claim": "Citation tools already exist as Office Add-ins with ribbon commands such as Search Citation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
       "quote": "Some add-ins support commands that appear in the ribbon. For example, the Citations add-in shows the command Search Citation in the ribbon:",
@@ -377,7 +201,18 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 17,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The planned citation providers are third parties.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This integrates popular third-party citation providers under the Word Reference tab",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Governance guidance",
       "type": "licensing",
       "claim": "Add-ins downloaded through the Office Store are covered by the add-in provider's terms of use.",
@@ -388,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 19,
       "where": "Why it matters",
       "type": "licensing",
-      "claim": "Those optional experiences are not covered by the organization's licence agreement with Microsoft.",
+      "claim": "These optional services are not covered by the organisation's Microsoft licence agreement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/optional-connected-experiences",
       "quote": "It's important to know that these optional cloud-backed services aren't covered by your organization's license with Microsoft. Instead, they're licensed directly to you.",
@@ -399,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 20,
       "where": "front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Some Office Store add-in providers may charge a usage fee.",
@@ -410,29 +245,84 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Cost and licensing: Third-party charges",
-      "type": "licensing",
-      "claim": "Whether a provider requires a separate subscription depends on that provider's terms rather than a universal Microsoft entitlement stated here.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/optional-connected-experiences",
-      "quote": "You need to check the permissions, privacy statement, and license terms of each add-in to know which terms apply and decide if you want to agree to the terms of use that organization offers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "Users who try to access the Office Store when it is blocked see a message that the organization has disabled access.",
+      "n": 21,
+      "where": "controls[0].note; Why it matters",
+      "type": "default",
+      "claim": "Let users access the Office Store is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
-      "quote": "When you disable access to the Microsoft Marketplace, a user who tries to access it sees the following message: Office store not available. Unfortunately, your organization has disabled access to the Office Store.",
+      "quote": "Select Let users access the Office Store to give users access to the Microsoft Marketplace and allow users to download. This setting is the default setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 22,
+      "where": "controls[0].governs; Why it matters; Governance guidance",
+      "type": "applicability",
+      "claim": "The tenant Office Store setting controls whether users can acquire add-ins themselves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
+      "quote": "The Let users access the Office Store setting in the Microsoft 365 admin center controls all users' ability to acquire the following add-ins from Microsoft Marketplace:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not described what the References-tab integration sends to providers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word citation providers authentication data sent licensing; Word third-party citation providers References tab 497544 admin controls licensing default authentication. Read roadmap, optional-connected-experiences, manage-deployment-of-add-ins and citation-management; no integration data flow found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described how this integration authenticates to citation providers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word citation providers authentication data sent licensing. Read roadmap, citation-management and optional-connected-experiences; the sample's optional SSO guidance does not describe this integration's authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not identified which account this integration uses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word citation providers authentication data sent licensing; Word third-party citation providers References tab 497544 admin controls licensing default authentication. Read roadmap, citation-management and optional-connected-experiences; no integration account identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes helping users complete references and does not describe autonomous actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This integrates popular third-party citation providers under the Word Reference tab, helping users efficiently complete their reference lists.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users attempting to access a blocked Office Store see an organisation-disabled-store message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
+      "quote": "Office store not available. Unfortunately, your organization has disabled access to the Office Store. Please contact your administrator to get access to the store.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft 365 Apps users need an appropriate Microsoft 365 Apps licence.",
@@ -443,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 29,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The included licensing model uses the existing Microsoft 365 Apps product licence while explicitly leaving integration-specific licensing unpublished.",
+      "claim": "The licensing model is included on the basis of the existing Microsoft 365 Apps product licence, while feature-specific licensing is not published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps",
       "quote": "To use Microsoft 365 Apps, your users need the appropriate license.",
@@ -454,10 +344,32 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Licensing specific to this integration has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"citation\" \"integration\" licensing default; Word citation providers authentication data sent licensing. Read Microsoft 365 Apps licensing overview, optional-connected-experiences and roadmap; no integration-specific entitlement or price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap record does not identify which Word or Microsoft 365 plans include the integration.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365 app\", \"Word\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Scope: Who configures add-ins; Governance controls: Roles",
       "type": "role",
-      "claim": "The centralized deployment documentation requires an Exchange admin to deploy an add-in.",
+      "claim": "The centralized deployment page requires an Exchange admin to deploy an add-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/centralized-deployment-of-add-ins",
       "quote": "To deploy an add-in through centralized deployment, you need to be an Exchange admin in the organization.",
@@ -465,10 +377,21 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 33,
+      "where": "Scope: Who configures add-ins",
+      "type": "availability",
+      "claim": "The centralized deployment article directs sovereign and government cloud customers, including GCC, GCC-H and DoD, to use its guidance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/centralized-deployment-of-add-ins",
+      "quote": "However, if the integrated apps portal isn't available to you, or if you're a customer in a sovereign or government cloud (GCC, GCC-H, DoD, AirGap, or Gallatin), use this article as guidance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Scope: Who configures add-ins; Governance controls: Roles",
       "type": "role",
-      "claim": "The same documentation says an Exchange admin can deploy an add-in by adding Application Administrator or setting App Registrations to true in Microsoft Entra admin center.",
+      "claim": "The centralized deployment page says an Exchange admin can deploy an add-in with the additional Application Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/centralized-deployment-of-add-ins",
       "quote": "An Exchange admin can deploy an add-in if they add the Application Administrator role or set the App Registrations property to true in Microsoft Entra admin center",
@@ -476,40 +399,183 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope: Who configures add-ins",
-      "type": "availability",
-      "claim": "Microsoft directs sovereign and government cloud customers, including GCC, GCC-H and DoD, to the centralized deployment article.",
+      "n": 35,
+      "where": "Scope: Who configures add-ins; Governance controls: Roles",
+      "type": "role",
+      "claim": "The same page gives setting App Registrations to true in Microsoft Entra admin center as the alternative to adding Application Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/centralized-deployment-of-add-ins",
-      "quote": "if you're a customer in a sovereign or government cloud (GCC, GCC-H, DoD, AirGap, or Gallatin), use this article as guidance.",
+      "quote": "An Exchange admin can deploy an add-in if they add the Application Administrator role or set the App Registrations property to true in Microsoft Entra admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Not stated; Open questions",
+      "type": "absence",
+      "claim": "A minimum Word version specific to this integration is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"citation\" \"References\" add-ins policy; Word third-party citation References tab default enabled. Read roadmap, manage-addins-in-the-admin-center and centralized-deployment-of-add-ins; general add-in versions do not specify this integration's minimum.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Not stated",
+      "type": "absence",
+      "claim": "The users entitled to receive this specific integration are not identified.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word third-party citation providers References tab 497544 admin controls licensing default authentication; \"Word\" \"citation\" \"integration\" licensing default. Read roadmap and Microsoft 365 Apps licensing overview; no integration-specific user eligibility found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].ui; Governance controls row 1",
+      "type": "admin-path",
+      "claim": "The Office Store acquisition control is in Microsoft 365 admin center > Settings > Org settings > Services > User owned apps and services > Let users access the Office Store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
+      "quote": "Under Settings, select Org settings. In the Org settings page, make sure Services is selected, and then select User owned apps and services. ... Select Let users access the Office Store",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].api; Governance controls row 1",
+      "type": "command",
+      "claim": "PATCH /beta/admin/appsAndServices updates the tenant apps and services settings, including Office Store access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminappsandservices-update?view=graph-rest-beta",
+      "quote": "PATCH https://graph.microsoft.com/beta/admin/appsAndServices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The request body sets isOfficeStoreEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminappsandservices-update?view=graph-rest-beta",
+      "quote": "\"settings\": {\n    \"@odata.type\": \"microsoft.graph.appsAndServicesSettings\",\n    \"isOfficeStoreEnabled\": false,",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Governance controls: Government clouds",
+      "type": "availability",
+      "claim": "This is a beta Graph API listed for the global service only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminappsandservices-update?view=graph-rest-beta",
+      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. ... | Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: Government clouds",
+      "type": "availability",
+      "claim": "The Graph reference does not list this API as available in US Government L4.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminappsandservices-update?view=graph-rest-beta",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "The Centralized Deployment PowerShell article instructs readers to connect using Global Admin credentials.",
+      "where": "Governance controls: Government clouds",
+      "type": "availability",
+      "claim": "The Graph reference does not list this API as available in US Government L5 (DOD).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/use-the-centralized-deployment-powershell-cmdlets-to-manage-add-ins",
-      "quote": "Connect to PowerShell by using your Global Admin credentials.",
+      "source": "https://learn.microsoft.com/graph/api/adminappsandservices-update?view=graph-rest-beta",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "The PowerShell article also advises limiting Global Administrator to emergency scenarios.",
+      "where": "controls[1].ui; Governance controls row 2",
+      "type": "admin-path",
+      "claim": "Deployed add-in assignments can be edited in Microsoft 365 admin center > Settings > Integrated apps > add-in > Users > Assigned users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/use-the-centralized-deployment-powershell-cmdlets-to-manage-add-ins",
-      "quote": "Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
+      "quote": "Under Settings, select Integrated apps. ... select the deployed add-in that you want to edit. ... select Users. ... Under Assigned users, add or remove users who should have access to the add-in",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
+      "where": "controls[1].api; Governance controls row 2",
+      "type": "command",
+      "claim": "Set-OrganizationAddInAssignments -ProductId <ProductId> -Add -Members <users or groups> adds users and groups to a specific add-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/use-the-centralized-deployment-powershell-cmdlets-to-manage-add-ins",
+      "quote": "To add users and groups to a specific add-in, run the Set-OrganizationAddInAssignments cmdlet with the ProductId, Add, and Members parameters. Separate the email addresses of members with a comma.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The Centralized Deployment cmdlets use the O365CentralizedAddInDeployment module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/use-the-centralized-deployment-powershell-cmdlets-to-manage-add-ins",
+      "quote": "Install-Module -Name O365CentralizedAddInDeployment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].governs; controls[1].note; Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The assignment control governs users and groups receiving an add-in already deployed by an administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
+      "quote": "An admin can centrally manage add-ins that are deployed to users and groups via the Microsoft 365 admin center. ... Change which users or groups have access to add-ins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].ui; controls[2].api; Governance controls row 3",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch specific to the References-tab citation integration is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"citation\" \"References tab\" admin Graph PowerShell; Word citation providers admin control policy Graph PowerShell. Read manage-addins-in-the-admin-center, manage-privacy-controls, Graph appsAndServices references and Centralized Deployment PowerShell; no integration-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed that Office Store acquisition and centralized add-in controls govern the new References-tab entry point.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"citation\" \"References\" add-ins policy; Word citation providers admin control policy Graph PowerShell. Read roadmap, manage-addins-in-the-admin-center and manage-privacy-controls; none establishes that these providers are installed Office Add-ins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Group membership controls access to a centrally deployed add-in assigned to that group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-deployment-of-add-ins",
+      "quote": "If you assign an add-in to a group, users who are added to the group are automatically assigned the add-in. When a user is removed from a group, the user loses access to the add-in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Governance controls: Turning off a deployed add-in",
       "type": "command",
       "claim": "Set-OrganizationAddIn -ProductId <ProductId> -Enabled $false removes access for assigned users and groups.",
@@ -520,41 +586,52 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 52,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can remove or reassign centrally deployed add-ins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
+      "quote": "An admin can centrally manage add-ins that are deployed to users and groups via the Microsoft 365 admin center. ... Change which users or groups have access to add-ins. Remove add-ins that are no longer used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "The Centralized Deployment PowerShell page instructs connecting with Global Admin credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/use-the-centralized-deployment-powershell-cmdlets-to-manage-add-ins",
+      "quote": "Connect to PowerShell by using your Global Admin credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "That page says Global Administrator should be limited to emergency scenarios.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/use-the-centralized-deployment-powershell-cmdlets-to-manage-add-ins",
+      "quote": "Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "Governance controls: Outlook",
       "type": "applicability",
-      "claim": "The Office Store access setting does not apply to Outlook add-ins.",
+      "claim": "The Office Store acquisition setting does not apply to Outlook add-ins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center",
       "quote": "Access to the Microsoft Marketplace doesn't apply to Microsoft Outlook add-ins.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Governance guidance: At rollout; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Group membership controls assignment of a centrally deployed add-in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-deployment-of-add-ins",
-      "quote": "If you assign an add-in to a group, users who are added to the group are automatically assigned the add-in. When a user is removed from a group, the user loses access to the add-in.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes helping users complete references and does not describe autonomous action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This integrates popular third-party citation providers under the Word Reference tab, helping users efficiently complete their reference lists.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-09T20:17:04.521Z",
+    "at": "2026-12-16T07:12:21.085Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -673,6 +750,12 @@
       "date": "2026-12-09",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-09",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

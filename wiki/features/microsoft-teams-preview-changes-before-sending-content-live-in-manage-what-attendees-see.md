@@ -4,7 +4,7 @@ slug: "microsoft-teams-preview-changes-before-sending-content-live-in-manage-wha
 roadmapId: 500871
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Town hall producers can queue presenters and content in a private Preview feed and push them to attendees with Send live. Organisers choose it per event; Microsoft documents no admin control, so administrators need only brief event teams."
+summary: "Town hall producers can queue presenters and content in a private Preview feed and push them to attendees with Send live. Organisers choose it per event; Microsoft documents no admin control."
 status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["GCC High","DoD"]
@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's Teams events licensing overview lists Manage what attendees see among Advanced event features, which come with licences including Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, and Teams Premium Legacy. Nothing specific to the preview mode is published."
+  notes: "Microsoft's Teams events licensing overview lists Manage what attendees see among Advanced event features, which come with licences including Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, and Teams Premium Legacy. To use Advanced event features, including Manage what attendees see, the Microsoft Teams Events service plan must be enabled. Nothing specific to the preview mode is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","teams-events","events-policy","meeting-controls","licensing","gcc-high","dod"]
 sources:
@@ -72,7 +72,7 @@ controls:
     note: "Default is Everyone. Decides who sees whatever a producer sends live."
 confidence: "high"
 created: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-16"
 roadmapModified: "2025-09-22T23:00:43"
 changes:
   - date: "2026-12-12"
@@ -85,19 +85,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected licensing: Advanced event features, including Manage what attendees see, also need the Microsoft Teams Events service plan enabled; the summary no longer says administrators need only brief event teams."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
+  claims: 49
   confirmed: 49
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "d5c74edd7a28c73a67d3ef3c9e27d124"
+  contradicted: 0
+  attempts: 0
+  hash: "edc2b49e56b602b36f059cffe0b1fccd"
 ---
 
 ## What's changing
@@ -132,7 +136,7 @@ The exposure is on air rather than in data. The article warns that audio from un
 
 ## Cost and licensing
 
-**Licence.** The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says event capabilities vary based on the organiser's licence and lists **Manage what attendees see** among **Advanced event features**. The licences in that category are Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 (Enterprise), Office 365 and Microsoft 365 A3 and A5 for Faculty (EDU), and Teams Premium Legacy. Customers who bought Teams Premium before April 1, 2026 keep its previously included features until those licences expire; Teams Premium bought after April 2026 does not directly provide these event capabilities. The preview mode is part of Manage what attendees see, and Microsoft publishes no licensing specific to it.
+**Licence.** The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says event capabilities vary based on the organiser's licence and lists **Manage what attendees see** among **Advanced event features**. The licences in that category are Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 (Enterprise), Office 365 and Microsoft 365 A3 and A5 for Faculty (EDU), and Teams Premium Legacy. To use Advanced event features, including Manage what attendees see, the Microsoft Teams Events service plan must be enabled. Customers who bought Teams Premium before April 1, 2026 keep its previously included features until those licences expire; Teams Premium bought after April 2026 does not directly provide these event capabilities. The preview mode is part of Manage what attendees see, and Microsoft publishes no licensing specific to it.
 
 **US Government clouds.** The roadmap lists GCC High and DoD, but the licensing overview's table names no US Government plans, so which government plans carry Advanced event features is not yet published.
 
@@ -141,7 +145,7 @@ The exposure is on air rather than in data. The article warns that audio from un
 ## Scope
 
 - **Who uses it**: organisers, co-organisers and presenters with control of production tools in a town hall, when the organiser sets **Manage what attendees see** to **On with preview**.
-- **Licence**: the organiser's licence must be in the Advanced event features category (see Cost and licensing).
+- **Licence**: The organiser must hold a licence in the Advanced event features category, and the Microsoft Teams Events service plan must be enabled.
 - **Prerequisite**: the organiser's events policy must allow **Events optimized for a large audience**, which is **On** by default.
 - **Platforms**: Desktop, per the roadmap item.
 - **Clouds**: GCC High and DoD, per the roadmap item.
@@ -187,10 +191,4 @@ Microsoft documents no tenant or policy setting for Manage what attendees see or
 risk: Low. The preview mode applies only when an organiser picks On with preview for a town hall, and nothing reaches attendees until a producer selects Send live; the one caveat is that unmuted presenters in Preview can be heard while off screen.
 cost: Low. Manage what attendees see sits in Microsoft's Advanced event features licence category (Office 365 E1, E3, E5; Microsoft 365 E3, E5, E7 among others); no separate price for the preview mode is published, so the known cost is producer briefing time.
 impact: Low. Only town hall organisers, co-organisers and presenters with control of production tools notice it, and only when they choose On with preview; attendees see fewer on-screen transitions.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence; Scope: Licence; front matter: licensing.notes; summary / licensing: The briefing presents an Advanced event features licence as the entitlement prerequisite without qualifying it by required service-plan enablement. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Keep licensing.model as included. Add 'To use Advanced event features, including Manage what attendees see, the Microsoft Teams Events service plan must be enabled.' to licensing.notes and the Licence paragraph. Replace the Scope licence bullet with 'The organiser must hold a licence in the Advanced event features category, and the Microsoft Teams Events service plan must be enabled.' Remove 'so administrators need only brief event teams' from the summary. Source: https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

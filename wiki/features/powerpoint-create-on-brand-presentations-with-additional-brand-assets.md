@@ -99,15 +99,17 @@ changes:
     note: "Corrected: the controls are now described as governing Brand Images and brand kits, not this item; licensing set to the Microsoft 365 Apps licence; noted the Private CDN deprecation; dropped the CDN origin removal step."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,8 +214,8 @@ cost: Low. The only costs the sources show are curation and admin time. PowerPoi
 impact: Medium. Presentation authors notice it, along with the brand and communications teams who must keep the asset library and brand kits current.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: opening paragraph / behaviour: Brand kits are an existing brand-asset mechanism used in PowerPoint, alongside Brand Images. | Found: Copilot in PowerPoint can create on-brand presentations using images from your organization's Brand Kits. | Fix: Add https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot to sources to support the statement that PowerPoint already uses brand kits. Retain the distinction from this particular roadmap item's unconfirmed implementation. | Source: https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot
+- [supported, minor] What's changing: opening paragraph / behaviour: Brand kits are an existing brand-asset mechanism used in PowerPoint alongside Brand Images. | Found: Copilot in PowerPoint can create on-brand presentations using images from your organization's Brand Kits. | Fix: Add https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot to sources to support PowerPoint's existing brand-kit integration. Retain the distinction from this particular roadmap item's unconfirmed implementation. | Source: https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot
 -->

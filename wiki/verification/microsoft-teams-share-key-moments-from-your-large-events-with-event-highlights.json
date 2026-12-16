@@ -3,7 +3,7 @@
   "roadmapId": 581727,
   "title": "Microsoft Teams: AI-generated Event Highlights for events optimised for large audiences",
   "status": "verified-with-gaps",
-  "date": "2026-12-09",
+  "date": "2026-12-16",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,35 +22,35 @@
     "major": 1,
     "minor": 2
   },
-  "summary": "The roadmap facts and the documented governance paths and commands are supported. Corrections are needed to distinguish disabling a scheduling option from hiding it, acknowledge the published base Teams licensing requirement, and note conflicting transcription examples in Microsoft's documentation.",
+  "summary": "The briefing passes: its roadmap facts and six documented control paths and commands are supported. One description overstates disabling an option as removing it; licensing should distinguish the published Teams requirement from unpublished Event Highlights eligibility, and the transcription command needs a note about conflicting Microsoft examples.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "Microsoft plans AI-generated Event Highlights drawn from the event transcript to help people catch up.",
+      "claim": "Event Highlights is a planned Microsoft Teams capability for large events.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Help people quickly catch up on what mattered after your large events in Teams. Event Highlights is coming soon for eligible users and uses AI to create highlights from the transcript of events optimized for scale (previously called town halls).",
+      "quote": "Microsoft Teams: Share key moments from your large events with Event Highlights",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes eligible users without defining their eligibility.",
+      "claim": "Event Highlights uses AI to generate highlights from the event transcript.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Event Highlights is coming soon for eligible users",
+      "quote": "uses AI to create highlights from the transcript of events optimized for scale",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; summary; Scope",
+      "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The planned feature concerns events optimized for scale, previously called town halls.",
+      "claim": "The roadmap describes events optimised for scale as previously called town halls.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "events optimized for scale (previously called town halls)",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing; summary; Scope; Governance guidance",
+      "where": "What's changing; Scope: Where",
       "type": "record",
-      "claim": "After an event ends, its details in the Events app are where highlights are created and published.",
+      "claim": "Highlights are created after the event ends.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "After your event ends, go back to its details in the Events app to create and publish highlights.",
@@ -70,9 +70,20 @@
     },
     {
       "n": 5,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance; rationale: impact",
+      "where": "summary; What's changing; Scope: Where; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The planned workflow has the event organiser choose to create and publish highlights rather than describing automatic publication.",
+      "claim": "The organiser returns to the event's details in the Events app to create highlights.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "go back to its details in the Events app to create and publish highlights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes an organiser choosing to publish highlights.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "After your event ends, go back to its details in the Events app to create and publish highlights.",
@@ -80,21 +91,32 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: status; What's changing; Scope",
+      "n": 7,
+      "where": "licensing.notes; Cost and licensing; Scope: Who; rationale: cost",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap says eligible users without defining eligibility.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "Event Highlights is coming soon for eligible users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "n": 8,
+      "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The roadmap target is January CY2027, presented as a target rather than a committed release date.",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -102,43 +124,43 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Desktop\",\n    \"Mac\",\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -146,32 +168,109 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-12-09T00:12:07.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-12-09T00:12:07\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; front matter: confidence",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe Event Highlights itself, so the feature description rests on the roadmap.",
+      "n": 14,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether Event Highlights is available on arrival or requires admin enablement.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"Event Highlights\"; Teams Event Highlights large events highlights licensing admin policy transcript. Opened plan-events, events-licensing, set-up-events, meeting-transcription-captions and Set-CsTeamsEventsPolicy; none describes this feature.",
+      "quote": "Searched: \"Event Highlights\" \"default\" \"Teams\"; \"Event Highlights\" Teams policy admin enable transcription storage editing. Read roadmap, plan-events, set-up-events and Set-CsTeamsEventsPolicy; none states a highlights default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe Event Highlights itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"Event Highlights\" licensing admin policy default storage edit publish meter; \"Event Highlights\" Teams license pricing. Opened plan-events, events-licensing and set-up-events; results describe surrounding events features, not Event Highlights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.model; summary; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing is unknown because Event Highlights-specific eligibility is not published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included under the standard's product-level licensing rule. Cite https://learn.microsoft.com/microsoftteams/user-access and replace the unqualified licensing gap with: 'Organisers need a Microsoft Teams licence to use Teams. Event Highlights-specific eligibility and any additional licensing requirement are not yet published.'"
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Teams events licensing overview categorises capabilities as foundational and advanced by licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "For Teams events, licenses fall into two categories: ... **Foundational event features** ... **Advanced event features**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams events licensing overview does not list Event Highlights in December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Event Highlights\" Teams license pricing. Opened and read https://learn.microsoft.com/microsoftteams/events-licensing, including both feature tables; Event Highlights is not listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Plan for Teams events labels existing intelligent recap as Teams Premium and Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Intelligent recap (Teams Premium and Microsoft Copilot)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing",
+      "type": "availability",
+      "claim": "The planning page says attendees do not have access to intelligent recap for events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Organizers, co-organizers, and presenters can access intelligent recap after the event ends. Attendees don't have access to intelligent recap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing; Scope: Who; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published whether Event Highlights follows intelligent recap licensing or another eligibility model.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Event Highlights\" Teams license pricing. Read events-licensing, plan-events and user-access; none identifies Event Highlights-specific eligibility or equates it with intelligent recap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented specifically for Event Highlights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"Event Highlights\" licensing admin policy default storage edit publish meter; \"Event Highlights\" Teams license pricing. Read events-licensing, plan-events and licensing search results; none states a highlights meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Events app in Teams provides a way to create and manage events.",
+      "claim": "The Events app in Teams lets users create and manage events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/plan-events",
       "quote": "The Events app (formerly the Meet app) in Teams provides a centralized way for users in your organization to create, discover, and manage digital and hybrid events.",
@@ -179,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 24,
       "where": "What's changing",
       "type": "availability",
       "claim": "The Events app is preinstalled for all Teams users.",
@@ -190,186 +289,109 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 25,
       "where": "What's changing; Scope: Policy",
       "type": "applicability",
       "claim": "Events with Optimize for large audience on use town hall settings in the Teams events policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "When Optimize for large audience is on, the event respects all town hall settings in Teams events policy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated whether Event Highlights is available on arrival or requires administrator enablement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Event Highlights\" default admin enable audience storage edit transcription publish; \"Event Highlights\" \"Set-CsTeamsEventsPolicy\". Opened plan-events, set-up-events and Set-CsTeamsEventsPolicy; the roadmap and these pages state no arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.model; summary; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is unknown because no feature-specific eligibility is published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": "minor",
-      "fix": "Set licensing.model to included under the standard's product-level licensing rule. Add and cite https://learn.microsoft.com/microsoftteams/user-access: 'Organisers need a Microsoft Teams licence to use Teams. Event Highlights-specific eligibility and any additional licensing requirement are not yet published.' Retain the uncertainty about additional eligibility rather than implying all licensing is unknown."
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published which additional eligibility or feature-specific licence Event Highlights requires.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Event Highlights\" licensing meter price eligible users; Teams Event Highlights transcript admin setting pricing license. Opened events-licensing and plan-events; neither names Event Highlights. The roadmap says only 'eligible users'.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Teams events licensing overview categorises capabilities as foundational or advanced by licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Event capabilities and attendee capacity vary based on the organizer's license. For Teams events, licenses fall into two categories:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "The Teams events licensing overview does not list Event Highlights.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Event Highlights\" licensing meter price eligible users. Opened and read https://learn.microsoft.com/microsoftteams/events-licensing, including both feature tables; Event Highlights is not listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "For comparison, Plan for Teams events labels existing intelligent recap as Teams Premium and Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "Intelligent recap (Teams Premium and Microsoft Copilot)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Cost and licensing",
-      "type": "availability",
-      "claim": "The planning page says attendees do not have access to existing intelligent recap for events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "Organizers, co-organizers, and presenters can access intelligent recap after the event ends. Attendees don't have access to intelligent recap.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is documented specifically for Event Highlights.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Event Highlights\" licensing meter price eligible users; Teams Event Highlights transcript admin setting pricing license. Opened events-licensing and plan-events; neither publishes an Event Highlights meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0]; summary; Risk assessment: Change & support; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft documents neither an admin UI setting nor an events-policy parameter specific to enabling Event Highlights.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Event Highlights\" \"Set-CsTeamsEventsPolicy\"; Teams Event Highlights transcript admin setting pricing license. Opened set-up-events, plan-events and the Set-CsTeamsEventsPolicy syntax and parameters; no Event Highlights control was found.",
+      "quote": "When **Optimize for large audience** is on, the event respects all town hall settings in Teams events policy",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[1].ui; Governance controls: transcription row",
-      "type": "admin-path",
-      "claim": "The transcription control is in Teams admin center > Meetings > Events policies > policy > Transcription for events optimized for a large audience.",
+      "where": "controls[0]; summary; Risk assessment: Change & support; rationale: risk",
+      "type": "absence",
+      "claim": "No Event Highlights-specific admin UI setting or events policy parameter is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "go to Meetings > Events policies. ... Select the policy that you want to edit or create a new one. ... Turn the Transcription for events optimized for a large audience toggle On or Off.",
+      "source": null,
+      "quote": "Searched: \"Event Highlights\" Teams policy admin enable transcription storage editing; \"Event Highlights\" \"Set-CsTeamsEventsPolicy\". Read plan-events, set-up-events and the full Set-CsTeamsEventsPolicy reference; no highlights setting or parameter appears.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[1].api; Governance controls: transcription row",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TranscriptionForTownhall Disabled prohibits transcription for large-audience events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
-      "quote": "### -TranscriptionForTownhall ... Determines whether transcriptions are allowed in a events optimized for a large audience. ... Disabled: Prohibit transcriptions in events optimized for a large audience.",
-      "severity": "minor",
-      "fix": "Keep the command and its reference. Add to the transcription row's note: 'The cmdlet reference documents Enabled/Disabled string values, while https://learn.microsoft.com/microsoftteams/meeting-transcription-captions shows $true/$false in its PowerShell examples.'"
-    },
-    {
-      "n": 28,
-      "where": "controls[1].note; Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "Transcription for events optimized for a large audience is On by default.",
+      "where": "controls[1].ui; Governance controls: transcription row",
+      "type": "admin-path",
+      "claim": "Transcription is configured in Teams admin center > Meetings > Events policies > policy > Transcription for events optimized for a large audience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Turn the Transcription for events optimized for a large audience toggle On or Off. This setting is On by default.",
+      "quote": "go to **Meetings** > **Events policies**. ... Select the policy that you want to edit or create a new one. ... Turn the **Transcription for events optimized for a large audience** toggle **On** or **Off**.",
       "severity": null,
       "fix": null
     },
     {
+      "n": 28,
+      "where": "controls[1].api; Governance controls: transcription row",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TranscriptionForTownhall Disabled prohibits large-audience event transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "### -TranscriptionForTownhall ... **Disabled**: Prohibit transcriptions in events optimized for a large audience.",
+      "severity": "minor",
+      "fix": "Keep the command. Add to the row note: 'The cmdlet reference documents Enabled/Disabled string values, while https://learn.microsoft.com/microsoftteams/meeting-transcription-captions shows $true/$false in its PowerShell examples.'"
+    },
+    {
       "n": 29,
-      "where": "controls[1].governs; controls[1].scope; Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "This user policy controls whether transcription can be enabled in the user's large-audience events and whether the user can start it.",
+      "where": "controls[1].note; Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Transcription for events optimised for a large audience is On by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "For events optimized for large audiences, such as town halls, this policy controls whether users can start transcription when attending these events and whether transcription can be enabled for the events they organize.",
+      "quote": "Turn the **Transcription for events optimized for a large audience** toggle **On** or **Off**. This setting is **On** by default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[2].ui; Governance controls: event creation row",
-      "type": "admin-path",
-      "claim": "The large-audience event creation setting is in Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "where": "controls[1].governs; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The existing town hall transcription policy governs transcription for these large-audience events.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "go to Meetings > Events policies. ... Select an existing policy or create a new one. ... turn the Events optimized for a large audience toggle On or Off.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "this policy controls whether users can start transcription when attending these events and whether transcription can be enabled for the events they organize.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[2].api; Governance controls: event creation row",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents assigned organisers from creating large-audience events.",
+      "where": "controls[1].note; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how transcription or attendee settings interact with Event Highlights itself.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "source": null,
+      "quote": "Searched: \"Event Highlights\" Teams policy admin enable transcription storage editing. Read meeting-transcription-captions, set-up-events, plan-events and Set-CsTeamsEventsPolicy; none states highlights behaviour under transcription or attendee restrictions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[2].governs; controls[2].note; Governance guidance",
+      "where": "controls[2].ui; Governance controls: event creation row",
+      "type": "admin-path",
+      "claim": "Event creation is controlled in Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to **Meetings** > **Events policies**. ... Select an existing policy or create a new one. ... turn the **Events optimized for a large audience** toggle **On** or **Off**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].api; Governance controls: event creation row",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with that policy creating large-audience events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].governs; controls[2].note; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "The existing large-audience event setting controls whether organisers assigned the policy can create that event type.",
+      "claim": "The existing large-audience event setting controls creation of the event type described by the roadmap.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
@@ -377,43 +399,87 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[3].ui; Governance controls: attendee access row",
-      "type": "admin-path",
-      "claim": "Attendee access is in Teams admin center > Meetings > Events policies > policy > Who can attend events optimized for a large audience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "go to Meetings > Events policies. ... Select an existing policy or create a new one. ... in the Who can attend events optimized for a large audience dropdown list, select one of the following",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[3].api; Governance controls: attendee access row",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests limits attendance to organisation users and guests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "To only allow users in your organization and guests to attend events optimized for large audiences created by organizers with this policy, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 35,
-      "where": "controls[3].note; Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "default",
-      "claim": "Large-audience event attendance defaults to Everyone, permitting any user to attend.",
+      "where": "controls[3].ui; Governance controls: attendance row",
+      "type": "admin-path",
+      "claim": "Attendance is controlled in Teams admin center > Meetings > Events policies > policy > Who can attend events optimized for a large audience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "By default, both settings are set to Everyone. When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
+      "quote": "go to **Meetings** > **Events policies**. ... Select an existing policy or create a new one. ... in the **Who can attend events optimized for a large audience**dropdown list, select one of the following:",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[1..3].scope; Scope: Policy; Governance controls: closing paragraph",
+      "where": "controls[3].api; Governance controls: attendance row",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests restricts large-audience event attendance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].note; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "default",
+      "claim": "The large-audience event attendance policy defaults to Everyone, permitting any user to attend.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "By default, both settings are set to **Everyone**. When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; controls[3].note; Risk assessment; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not stated who can see published Event Highlights or whether their audience matches event attendance.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Event Highlights\" \"publish\" \"edit\" \"audience\" \"storage\"; \"Event Highlights\" Teams policy admin enable transcription storage editing. Read roadmap, plan-events and set-up-events; none identifies the highlights audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated where Event Highlights are stored.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Event Highlights\" \"publish\" \"edit\" \"audience\" \"storage\". Read roadmap, plan-events and meeting-transcription-captions; transcript storage is described, but no Event Highlights storage is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described whether organisers can edit AI highlights before publishing or withdraw them later.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Event Highlights\" \"publish\" \"edit\" \"audience\" \"storage\"; Teams \"Event Highlights\" licensing admin policy default storage edit publish meter. Read roadmap and plan-events; neither describes editing or withdrawal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, connector or permission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Event Highlights is coming soon for eligible users and uses AI to create highlights from the transcript of events optimized for scale (previously called town halls).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Policy; controls[1-3].scope; Governance controls: closing paragraph",
       "type": "applicability",
-      "claim": "Teams events policy is user-level rather than a policy configured separately on individual events.",
+      "claim": "These settings belong to a user-level events policy assigned to organisers, rather than a policy configured separately on each event.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
       "quote": "User-level policy for tenant admin to configure options for customizing Teams events experiences. Use this cmdlet to update an existing policy.",
@@ -421,90 +487,24 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 43,
       "where": "Governance controls: closing paragraph",
       "type": "behaviour",
       "claim": "Turning off Events optimized for a large audience removes the Optimize for large audience option for assigned organisers.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Teams AllowTownhalls Disabled \"Optimize for large audience\" removed hidden. Opened set-up-events and Set-CsTeamsEventsPolicy. They document disabling the option, not its removal or visibility.",
+      "quote": "Searched: Teams AllowTownhalls Disabled \"Optimize for large audience\" removes hidden. Read set-up-events and Set-CsTeamsEventsPolicy; they say the option is off and cannot be turned on, or disabled, not that it is removed.",
       "severity": "major",
       "fix": "Replace the sentence with: 'Turning off Events optimized for a large audience disables the Optimize for large audience option for those organisers.' This is the documented wording at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy."
     },
     {
-      "n": 38,
+      "n": 44,
       "where": "Governance controls: closing paragraph",
       "type": "behaviour",
-      "claim": "The Set-CsTeamsEventsPolicy reference still describes the policy as in preview.",
+      "claim": "The Set-CsTeamsEventsPolicy reference says the policy is still in preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
-      "quote": "This cmdlet allows you to configure options for customizing Teams events experiences. Note that this policy is currently still in preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing; Risk assessment; controls[3].note; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented who can view published Event Highlights or whether event attendance policy determines that audience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Event Highlights edit withdraw storage published audience. Read plan-events, set-up-events and the manage-vod-publishing search excerpt. The last covers published recordings, not Event Highlights; no highlights audience or attendance-policy interaction was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented where Event Highlights are stored.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Event Highlights edit withdraw storage published audience. Read plan-events and the manage-vod-publishing excerpt; the latter names recording storage but does not identify Event Highlights storage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described whether organisers can edit the AI-generated Event Highlights before publishing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Event Highlights edit withdraw storage published audience; \"Event Highlights\" default admin enable audience storage edit transcription publish. Read plan-events and set-up-events; no Event Highlights editing workflow was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "Whether published Event Highlights can be withdrawn remains an open question.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Event Highlights edit withdraw storage published audience. Read plan-events and the manage-vod-publishing excerpt; recording deletion is not documentation of withdrawing Event Highlights.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Why it matters; controls[1].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether disabling town hall transcription prevents Event Highlights creation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Event Highlights\" default admin enable audience storage edit transcription publish; Teams Event Highlights transcript admin setting pricing license. Read meeting-transcription-captions and Set-CsTeamsEventsPolicy; neither describes an Event Highlights dependency.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap describes no new sign-in, connector or permission.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Event Highlights is coming soon for eligible users and uses AI to create highlights from the transcript of events optimized for scale (previously called town halls). After your event ends, go back to its details in the Events app to create and publish highlights.",
+      "quote": "Note that this policy is currently still in preview.",
       "severity": null,
       "fix": null
     },
@@ -512,23 +512,23 @@
       "n": 45,
       "where": "Why it matters",
       "type": "absence",
-      "claim": "No source reviewed says existing events change automatically when Event Highlights arrives.",
+      "claim": "No source says Event Highlights changes existing events without someone choosing to use it.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Event Highlights\" default admin enable audience storage edit transcription publish. Read the roadmap, plan-events and set-up-events; none states that Event Highlights automatically changes existing events.",
+      "quote": "Searched: \"Event Highlights\" \"default\" \"Teams\"; Teams \"Event Highlights\" licensing admin policy default storage edit publish meter. Read roadmap and plan-events; no automatic change to existing events is stated.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-09T02:12:49.384Z",
+    "at": "2026-12-16T07:12:20.679Z",
     "summary": {
       "links": 6,
-      "unreachable": 2,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -549,8 +549,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
@@ -559,8 +559,8 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -582,61 +582,53 @@
         "side": "api",
         "governs": "Whether transcription, the roadmap's source for highlights, is allowed in events optimised for a large audience",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether organisers can create events optimised for a large audience (town halls)",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Events policies",
           "Events optimized for a large audience"
         ],
-        "missing": [
-          "Meetings",
-          "Events policies",
-          "Events optimized for a large audience"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether organisers can create events optimised for a large audience (town halls)",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Who can attend events optimised for a large audience",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Events policies",
           "Who can attend events optimized for a large audience"
         ],
-        "missing": [
-          "Meetings",
-          "Events policies",
-          "Who can attend events optimized for a large audience"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Who can attend events optimised for a large audience",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -646,6 +638,12 @@
       "date": "2026-12-02",
       "status": "verified-with-gaps",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-09",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

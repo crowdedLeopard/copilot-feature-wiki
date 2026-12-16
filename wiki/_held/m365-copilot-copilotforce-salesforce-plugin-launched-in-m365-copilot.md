@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Users need Salesforce licences and Microsoft 365 Copilot access; the federated connectors overview lists a Microsoft 365 Copilot licence among the conditions for seeing any federated connector. No separate price or meter for the connector is published."
+  notes: "Users need Salesforce licences, the Salesforce in Microsoft Copilot User permission set and Microsoft 365 Copilot licences; the federated connectors overview lists a Microsoft 365 Copilot licence among the conditions for seeing any federated connector. No separate price or meter for the connector is published."
 audiences: ["m365-admin","security","service-owner","change-adoption"]
 tags: ["m365-copilot","copilot-chat","cowork","copilot-connectors","federated-connectors","salesforce","mcp","write-actions","third-party-apps","skills"]
 sources:
@@ -106,7 +106,7 @@ controls:
     note: "A setting on an individual connector takes precedence. Learn does not state which publisher type the Salesforce connector is listed under. Graph (preview): mode applyOnce, microsoft.agent.allowedagenttypes."
 confidence: "high"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-16"
 roadmapModified: "2026-12-11T00:02:46"
 changes:
   - date: "2026-12-11"
@@ -119,26 +119,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 105 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected the user prerequisites (Salesforce in Microsoft Copilot User permission set and Microsoft 365 Copilot licences), the Salesforce Go set-up of the External Client App, the MCP server's name and the risk rationale; removed two checklist steps."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 102 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 105
-  confirmed: 98
-  unconfirmed: 3
-  contradicted: 4
-  attempts: 1
-  hash: "11388c34e339b827e9559af8fd578d47"
+  claims: 102
+  confirmed: 100
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 2
+  hash: "e3c236aefbdc2e75a34bcb6086a43209"
 ---
 
 ## What's changing
 
-A Salesforce connector, also called Copilotforce, brings live Salesforce CRM data and Salesforce-built skills into Microsoft 365 Copilot. It is an admin-published federated connector: an administrator creates it in the Microsoft 365 admin center from a Microsoft-provided template, supplies the client ID and secret of an External Client App that a Salesforce administrator creates, and chooses the audience. The Learn page says Microsoft and Salesforce jointly maintain the connector, and applies it to Microsoft 365 Copilot Chat and Copilot Cowork.
+A Salesforce connector, also called Copilotforce, brings live Salesforce CRM data and Salesforce-built skills into Microsoft 365 Copilot. It is an admin-published federated connector: an administrator creates it in the Microsoft 365 admin center from a Microsoft-provided template, supplies the client ID and secret of an External Client App created through Salesforce Go, or manually if Salesforce Go is unavailable, and chooses the audience. The Learn page says Microsoft and Salesforce jointly maintain the connector, and applies it to Microsoft 365 Copilot Chat and Copilot Cowork.
 
-The connector uses the Salesforce beta Model Context Protocol (MCP) server, part of Salesforce Headless 360. Copilot discovers Salesforce operations at runtime through four tools (Discover, Describe, Dispatch and Dispatch (Read-Only)), and the Learn page says the available actions can change as Salesforce adds capabilities. Depending on the user's Salesforce permissions, users can work with records, create, deactivate or freeze Salesforce users and assign permission sets, read, write and deploy Apex triggers, configure named credentials and manage Commerce Cloud orders. Salesforce skills add guided sales workflows such as account planning, pipeline reviews and outreach drafts, and some of them also draw on the user's email, calendar, Teams chats and files.
+The connector uses Salesforce Hosted MCP Servers (Beta), using Model Context Protocol (MCP). Copilot discovers Salesforce operations at runtime through four tools (Discover, Describe, Dispatch and Dispatch (Read-Only)), and the Learn page says the available actions can change as Salesforce adds capabilities. Depending on the user's Salesforce permissions, users can work with records, create, deactivate or freeze Salesforce users and assign permission sets, read, write and deploy Apex triggers, configure named credentials and manage Commerce Cloud orders. Salesforce skills add guided sales workflows such as account planning, pipeline reviews and outreach drafts, and some of them also draw on the user's email, calendar, Teams chats and files.
 
 Each user signs in with their own Salesforce credentials the first time they ask a Salesforce question, and every action runs as that signed-in user. Data is retrieved at query time and is not indexed or stored permanently. This connector does not replace the Salesforce CRM synced connector, which indexes content for search.
 
@@ -158,7 +162,7 @@ Nothing reaches users until an admin creates the connector, so a tenant that doe
 - The agent settings page warns that data processed by non-Microsoft services is not subject to Microsoft agreements, and the preview is subject to the Salesforce Beta Services Agreement.
 
 **Security & identity**
-- Every action runs as the signed-in Salesforce user and Salesforce records it in its own audit trail under that user. The External Client App grants the `mcp_api` scope and **Perform requests at any time (refresh_token, offline_access)**; confirm with the Salesforce administrator how those tokens are revoked.
+- Every action runs as the signed-in Salesforce user and Salesforce records it in its own audit trail under that user. An External Client App created manually grants the `mcp_api` scope and **Perform requests at any time (refresh_token, offline_access)**; confirm with the Salesforce administrator how those tokens are revoked.
 - The Microsoft 365 admin center decides who gets the connector; what each user can do through it is limited by that user's Salesforce permissions.
 
 **Autonomy & actions**
@@ -171,27 +175,25 @@ Nothing reaches users until an admin creates the connector, so a tenant that doe
 
 ## Cost and licensing
 
-**Licence.** The Salesforce connector page lists "Salesforce licenses and Microsoft 365 Copilot access for the users who use the connector" as a prerequisite, along with a Salesforce organisation on a supported edition with the Salesforce MCP server enabled. The federated connectors overview lists a Microsoft 365 Copilot licence among the conditions for a user to see any federated connector.
+**Licence.** The Salesforce connector page lists "Salesforce licenses, the Salesforce in Microsoft Copilot User permission set, and Microsoft 365 Copilot licenses for the users who use the connector" as a prerequisite, along with a Salesforce organisation on a supported edition. The federated connectors overview lists a Microsoft 365 Copilot licence among the conditions for a user to see any federated connector.
 
 **Meter.** The connector page publishes no price or meter of its own for the connector.
 
-**Indirect costs.** Admin time in two systems: a Salesforce administrator creates and maintains the External Client App and permission sets, and a Microsoft 365 administrator creates the connector and manages its audience. The list of Salesforce editions that support the MCP server is not given on the Learn page.
+**Indirect costs.** Admin time in two systems: a Salesforce administrator prepares the External Client App through Salesforce Go, or creates it manually if Salesforce Go is unavailable, and maintains it and the permission sets, and a Microsoft 365 administrator creates the connector and manages its audience. The list of Salesforce editions that support the MCP server is not given on the Learn page.
 
 ## Scope
 
-- **Users:** people in the audience the admin chooses (selected users or groups, or the whole organisation) who also hold Salesforce licences and Microsoft 365 Copilot access, and who sign in to Salesforce through the connector.
+- **Users:** people in the audience the admin chooses (selected users or groups, or the whole organisation) who also hold Salesforce licences, the Salesforce in Microsoft Copilot User permission set and Microsoft 365 Copilot licences, and who sign in to Salesforce through the connector.
 - **Experiences:** the Salesforce page applies to Microsoft 365 Copilot Chat and Copilot Cowork. The Researcher agent keeps federated connectors read-only.
-- **Admin roles:** the federated connector management page names Global Administrator or Search Administrator; the staged rollout page says an AI administrator is needed for staged rollout. A Salesforce administrator creates the External Client App.
+- **Admin roles:** the federated connector management page names Global Administrator or Search Administrator; the staged rollout page says an AI administrator is needed for staged rollout. A Salesforce administrator sets up the External Client App through Salesforce Go, or manually if Salesforce Go is unavailable.
 - **Clouds and platforms:** the roadmap item lists Worldwide (Standard Multi-Tenant) and Web.
 - **Rollout:** after creation the connector is typically ready to test within 30 minutes; changes to availability settings can take up to 10 minutes to take effect.
 
 ## Governance guidance
 
 ### Before rollout
-- Decide with the Salesforce administrator which Salesforce profiles and permission sets the pilot users hold, since user administration and Apex deployment are available to anyone Salesforce allows.
 - Review the Salesforce Beta Services Agreement with legal or procurement before creating the connector during preview.
 - Check **Agents > Settings > User access** and **Agent and plugin access** so you know the ceiling the connector's audience will sit under.
-- Have the Salesforce administrator create the External Client App with the callback URL, scopes, PKCE and JWT settings the Learn page lists, and test in a Salesforce sandbox or developer organisation first.
 
 ### At rollout
 - Create the connector from **Copilot > Connectors** with a pilot group as the audience rather than the whole organisation.
@@ -200,7 +202,6 @@ Nothing reaches users until an admin creates the connector, so a tenant that doe
 
 ### After rollout
 - Widen or narrow the audience through the connection's **Staged Rollout** setting as the pilot findings come in.
-- Review Salesforce's audit trail for actions made through the connector, and Copilot activity in Microsoft Purview.
 - Re-check the connector page when Microsoft announces general availability, as preview behaviour may change.
 
 ## Governance controls
@@ -235,23 +236,17 @@ Nothing reaches users until an admin creates the connector, so a tenant that doe
 - Which Microsoft Purview audit events record actions made through this connector?
 
 <!-- rationale
-risk: Medium. Nothing happens until an admin creates the connector, but once published it can create, update and delete Salesforce records, users and Apex triggers as the signed-in user, gated by per-user approval prompts and Salesforce permissions.
-cost: Low. Users need Salesforce licences and Microsoft 365 Copilot access; the connector page publishes no separate price or meter, so the known cost is admin time in Microsoft 365 and Salesforce.
+risk: Medium. Nothing happens until an admin creates the connector, but once published it can create, update and delete Salesforce records, create, deactivate or freeze users, and read, write and deploy Apex triggers as the signed-in user, gated by per-user approval prompts and Salesforce permissions.
+cost: Low. Users need Salesforce licences, the Salesforce in Microsoft Copilot User permission set and Microsoft 365 Copilot licences; the connector page publishes no separate price or meter, so the known cost is admin time in Microsoft 365 and Salesforce.
 impact: Medium. Only users an admin places in the connector's audience see it, typically sales and account teams who already hold Salesforce and Microsoft 365 Copilot licences.
 -->
 
 <!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: second paragraph / behaviour: The Salesforce beta MCP server is part of Salesforce Headless 360. | Found: Searched: 'Salesforce connector Headless 360'; read Salesforce connector and admin-published federated connectors. The latter prints a headless-360 endpoint, but neither states this product relationship; the current name is Salesforce Hosted MCP Servers (Beta). | Fix: Replace 'The connector uses the Salesforce beta Model Context Protocol (MCP) server, part of Salesforce Headless 360' with 'The connector uses Salesforce Hosted MCP Servers (Beta), using Model Context Protocol (MCP)'.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Users / licensing: The quoted user prerequisites identify Salesforce licences and Microsoft 365 Copilot access without the required named Salesforce permission set. | Found: Salesforce licenses, the **Salesforce in Microsoft Copilot User** permission set, and Microsoft 365 Copilot licenses for the users who use the connector. Salesforce doesn't provide Microsoft 365 Copilot licenses. | Fix: Replace the obsolete prerequisite quotation with 'Salesforce licenses, the Salesforce in Microsoft Copilot User permission set, and Microsoft 365 Copilot licenses for the users who use the connector.' Mirror these three prerequisites in licensing.notes and Scope: Users; retain the audience and sign-in conditions. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector
-- [contradicted, blocker] Governance guidance: Before rollout; What's changing; Cost and licensing: Indirect costs / behaviour: Salesforce app setup is presented as manually creating an External Client App with callback, scopes, PKCE and JWT settings, without the Salesforce Go fallback condition. | Found: Salesforce Go creates the External Client App that Copilot uses for OAuth 2.0 sign-in, so you don't need to configure it manually. | Fix: Replace 'an External Client App that a Salesforce administrator creates' with 'an External Client App created through Salesforce Go, or manually if Salesforce Go is unavailable'. Qualify the manual-creation reference in Indirect costs the same way. Remove the Before rollout bullet directing manual app creation: that is now a conditional fallback and has no Salesforce-side control row. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector
+- [contradicted, blocker] controls[1].api; Governance controls: Automation / absence: No Microsoft Graph operation is documented for pausing or allowing use of the published Salesforce connector. | Found: Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block | Fix: Replace controls[1].api with kind 'graph', call 'POST /beta/copilot/admin/catalog/packages/{id}/block', docs 'https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block'. Add to its note: 'Equivalent usage blocking through the Package Management API; unblock uses POST /beta/copilot/admin/catalog/packages/{id}/unblock. Requires Microsoft Agent 365 and delegated CopilotPackages.ReadWrite.All; this is package block status, not the Your connections enable flag.' The Package Management overview covers MCP servers and plugins, the management page includes federated connectors delivered as app packages, and the custom federated connector FAQ explicitly says Block has the same effect as Disable. In Automation, replace the absence sentence with 'Microsoft Learn documents no Microsoft Graph or PowerShell operation for creating this Salesforce connector at the time of writing (December 2026).' Retain the existing package-blocking explanation. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block
+- [contradicted, blocker] controls[2].api; Governance controls: Automation / absence: No Microsoft Graph operation is documented for changing the published connector's user and group availability audience. | Found: allowedUsersAndGroups | packageAccessEntity collection | Users/groups for whom the package is available. availableTo | packageAllowStatus | Enum value specifying which users or groups within the tenant can access this package. Required if updating allowedUsersAndGroups. | Fix: Replace controls[2].api with kind 'graph', call 'PATCH /beta/copilot/admin/catalog/packages/{id}', docs 'https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update'. Append to its note: 'For the connector package, set allowedUsersAndGroups and availableTo; the documented selected-audience value is allowedForSome. Requires Microsoft Agent 365 and delegated CopilotPackages.ReadWrite.All. Do not use acquireUsersAndGroups or deployedTo: those describe deployment, not availability.' The management page explicitly includes federated connectors delivered as Microsoft 365 app packages, and the Package Management overview covers plugin and MCP-server tools. Remove 'or its staged rollout' from the Automation absence claim and describe this availability update instead. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].api; controls[4].note; Governance controls table; Automation / command: POST /beta/admin/configurationManagement/configurationMonitors with applyOnce can apply microsoft.agent.allowedagenttypes publisher-category settings. | Found: These resources also support remediation and applyOnce. ... "resourceType": "microsoft.agent.allowedagenttypes" ... "areMicrosoftAppsAllowed": true, "areTenantScopedAppsAllowed": true, "areISVAppsAllowed": false | Fix: Keep the call unchanged. Append to controls[4].note and the rendered row: 'The baseline resource sets properties.valueObject.areMicrosoftAppsAllowed, properties.valueObject.areTenantScopedAppsAllowed and properties.valueObject.areISVAppsAllowed.' These deciding properties are documented in the allowedagenttypes sample baseline. | Source: https://learn.microsoft.com/graph/utcm-agent-resources
-- [supported, minor] Governance controls: What these controls do not reach / admin-path: Users review or reset write-tool approvals through Copilot Settings > Sources. | Found: Users can review or reset tool permissions in Copilot by going to **Settings** > **Sources** and selecting the connector. The **Tools** section groups the connector's **Write/Delete tools** separately from its **Read tools**. | Fix: Complete the route as 'Copilot Chat > Settings > Sources > connector > Tools > Write/Delete tools'; users expand Write/Delete tools to review individual tool approval settings. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
-- [supported, minor] Governance controls: Automation / availability: TCM is available only in the global service, not in national clouds. | Found: TCM is available only in the global service, not in national clouds. | Fix: Replace the blanket sentence with 'The remediation/applyOnce guidance says TCM is global-only; the Create configurationMonitor reference separately lists Global, US Government L4 and US Government L5 availability.' Both pages are already cited. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist tells admins to review Salesforce profiles and permission sets, but the controls table does not cover Salesforce permissions. | Found: Decide with the Salesforce administrator which Salesforce profiles and permission sets the pilot users hold. The five rows cover connector setup, enablement, staging, User access and publisher access, not Salesforce permissions. | Fix: Remove the Before rollout checklist bullet about Salesforce profiles and permission sets because it has no corresponding control row. Retain the verified Salesforce-permissions explanation in the body; do not add a row during correction.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells admins to review Salesforce and Purview audit activity, but the controls table has no audit row. | Found: Review Salesforce's audit trail for actions made through the connector, and Copilot activity in Microsoft Purview. The controls table has no audit row. | Fix: Remove the After rollout audit-review checklist bullet because it has no corresponding control row. Keep the supported audit statements and the open question about connector-specific Purview events.
-- [unsupported, minor] rationale: risk / behaviour: The connector can delete Salesforce users. | Found: Searched: 'Salesforce Copilotforce connector delete users delete triggers'; read Salesforce connector What users can do and returned excerpts. The connector page states create, deactivate or freeze users, not delete users; other results concern the separate Sales agent integration. | Fix: Replace the rationale's operation list with 'it can create, update and delete Salesforce records, create, deactivate or freeze users, and read, write and deploy Apex triggers'.
-- [unsupported, minor] rationale: risk / behaviour: The connector can delete Apex triggers. | Found: Searched: 'Salesforce Copilotforce connector delete users delete triggers'; read Salesforce connector What users can do and returned excerpts. The connector page documents reading, writing and deploying Apex triggers, but does not state trigger deletion. | Fix: Use the same corrected rationale operation list: 'it can create, update and delete Salesforce records, create, deactivate or freeze users, and read, write and deploy Apex triggers'.
+- [supported, minor] controls[0].ui / admin-path: Microsoft 365 admin center > Copilot > Connectors > connector gallery > Salesforce opens the creation setup. | Found: In the Microsoft 365 admin center, go to Copilot > Connectors and open the connector gallery. 2. Select Salesforce. | Fix: The path reaches the setup page but stops before its audience control. Extend controls[0].ui.path to 'Copilot > Connectors > connector gallery > Salesforce > audience'; retain the note about entering configuration and choosing the audience before Create. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector
+- [supported, minor] controls[4].api; controls[4].note; Governance controls: Automation / command: POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode can apply microsoft.agent.allowedagenttypes publisher-category settings. | Found: "resourceType": "microsoft.agent.allowedagenttypes", "resourceVersion": 1, "properties": { "valueObject": { "areMicrosoftAppsAllowed": true, "areTenantScopedAppsAllowed": true, "areISVAppsAllowed": false, | Fix: Append to controls[4].note: 'The baseline resource uses resourceVersion 1 and sets properties.valueObject.areMicrosoftAppsAllowed, properties.valueObject.areTenantScopedAppsAllowed and properties.valueObject.areISVAppsAllowed.' The prose already names these flags, but the row's note names only the resource type. | Source: https://learn.microsoft.com/graph/utcm-agent-resources
 -->

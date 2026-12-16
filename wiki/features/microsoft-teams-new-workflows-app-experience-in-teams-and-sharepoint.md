@@ -125,15 +125,17 @@ changes:
     note: "Corrected: Learn's Teams admin release notes do describe the new Workflows experience; Scope now states that flows created from SharePoint always use the default environment, and that open question is removed."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -95,15 +95,17 @@ changes:
     note: "Corrected the risk rationale and data exposure bullet so they no longer say existing add-in controls apply or that providers set what data is read; licensing now cites the Microsoft 365 Apps licence requirement."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
