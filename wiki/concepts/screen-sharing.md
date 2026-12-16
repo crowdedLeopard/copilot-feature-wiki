@@ -4,8 +4,8 @@ title: "Screen sharing in Teams meetings: who can share what, and who can take c
 slug: "screen-sharing"
 summary: "Screen sharing lets a Teams meeting participant show their whole desktop or one app window. Per-user meeting policy settings decide what each user may share, who presents by default, who can be handed control, and whether Teams Premium checks shared screens for sensitive data."
 created: "2026-12-04"
-updated: "2026-12-04"
-version: 2
+updated: "2026-12-16"
+version: 3
 tags: ["screen-sharing","teams","meeting-policy","teams-premium","sensitivity-labels","external-access","whiteboard","powershell","information-protection"]
 covers: []
 sources:
@@ -24,9 +24,6 @@ sources:
   - title: "Use Teams meeting templates, sensitivity labels, and admin policies together for sensitive meetings"
     url: "https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies"
     kind: "learn"
-  - title: "Supported Microsoft Teams resources for Tenant Configuration Management"
-    url: "https://learn.microsoft.com/graph/utcm-teams-resources"
-    kind: "learn"
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     kind: "learn"
@@ -38,6 +35,9 @@ sources:
     kind: "learn"
   - title: "Teams settings and policies reference"
     url: "https://learn.microsoft.com/microsoftteams/settings-policies-reference"
+    kind: "learn"
+  - title: "Manage meeting and events policies in Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/meeting-policies-overview"
     kind: "learn"
 related: ["meeting-policy","teams-premium","intelligent-recap","sensitivity-labels","external-access","microsoft-teams-annotations-on-teams-single-window-sharing-on-windows-os","m365-copilot-intelligent-meeting-recap-can-summarize-content-shared-on-screen"]
 controls:
@@ -119,7 +119,7 @@ controls:
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     note: "Teams Premium for organisers. On by default in the admin centre. Labels, templates and organisers can also set it."
 confidence: "medium"
-dependents: 6
+dependents: 14
 changes:
   - date: "2026-12-04"
     note: "New concept page: how Teams meeting policies govern screen sharing, presenting, give control, annotations and sensitive content detection."
@@ -131,18 +131,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Added the meeting policies overview as a source for policy assignment, and noted where the Set-CsTeamsMeetingPolicy reference differs on give-control scope and on the annotations parameter name."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
-  version: 2
+  date: "2026-12-16"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "2b976f73827f53335bbcde776df7b76f"
+  hash: "ff52261117593da584e5d8f34ccb25e8"
 ---
 
 ## What it is
@@ -205,6 +209,8 @@ All rows are settings in a Teams meeting policy, assigned to users or groups as 
 
 - Microsoft's articles place **Who can present** in different sections: the presenter article lists it under Content sharing, the sensitive-meetings article under Meeting join & lobby.
 - **External participants can give or request control** applies to meetings that organisers with the policy create; it does not govern what external participants do in other organisations' meetings.
+- Microsoft's presenter-management article describes **Participants can give or request control** as following the assigned user; the Set-CsTeamsMeetingPolicy reference instead describes AllowParticipantGiveRequestControl as applying during meetings scheduled by that user.
+- The content-sharing article documents -AllowCollaborativeAnnotations; the current Set-CsTeamsMeetingPolicy reference instead lists -AllowAnnotations for the Annotation feature and does not list -AllowCollaborativeAnnotations.
 - A sensitivity label can enforce sensitive content detection even where the organiser's admin policy is Off.
 
 ## What to check
@@ -222,10 +228,8 @@ All rows are settings in a Teams meeting policy, assigned to users or groups as 
 - The Set-CsTeamsMeetingPolicy reference lists an **AllowScreenContentDigitization** parameter; does it decide whether AI features such as recap read on-screen content?
 - Is there an admin setting for pausing a screen share or for the new sharing panel?
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: meeting-policy paragraph; Governance controls: policy-assignment paragraph / behaviour: These controls belong to meeting policies assigned to users, including through group assignment. | Found: You can assign a policy directly to users, either individually or at scale through a batch assignment (if supported for the policy type), or to a group that the users are members of (if supported for the policy type). | Fix: Add https://learn.microsoft.com/microsoftteams/meeting-policies-overview to sources. It supports policy assignment and supplies Meetings > Meeting policies before the policy-specific Content Protection steps in the sensitive-content article. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-overview
-- [supported, minor] controls[2].governs; What it is: Give or request control table row / applicability: Participants can give or request control follows the assigned user and governs giving, receiving or requesting control of a shared desktop or window. | Found: This setting is a per-user policy that controls whether users with this assigned policy can give, be given, or request control of the shared desktop or window. | Fix: Add this note: 'Microsoft's presenter-management article describes Participants can give or request control as following the assigned user; the Set-CsTeamsMeetingPolicy reference instead describes AllowParticipantGiveRequestControl as applying during meetings scheduled by that user.' The conflicting reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control
-- [supported, minor] controls[4].api / command: The content-sharing article documents Set-CsTeamsMeetingPolicy -AllowCollaborativeAnnotations $true to enable annotations. | Found: To enable Collaborative Annotations using PowerShell, set the -AllowCollaborativeAnnotations parameter to $true from Set-CsTeamsMeetingPolicy: | Fix: Add this note: 'The content-sharing article documents -AllowCollaborativeAnnotations; the current Set-CsTeamsMeetingPolicy reference instead lists -AllowAnnotations for the Annotation feature and does not list -AllowCollaborativeAnnotations.' The conflicting reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
+- [supported, minor] controls[3].api; Governance controls, rendered row 4 / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowExternalParticipantGiveRequestControl $False prevents external participants giving, receiving and requesting control. | Found: To prevent external participants from being given, giving, and requesting control in meetings and events organizers with this policy create, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowExternalParticipantGiveRequestControl $False | Fix: Keep the command. Add this governance note: 'Microsoft's presenter-management article documents Off ($False) to prevent external control. The sensitive-meetings article instead says to set External participants can give or request control to On to prevent it; these instructions disagree.' The conflicting instruction is at https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience under 'Teams admin policy: Participants can give or request control'. | Source: https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control
 -->

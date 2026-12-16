@@ -85,15 +85,17 @@ changes:
     note: "Status moved to Rolling out; removed the unsupported read-only claim, completed the voice applications policy path to the Real-time call queue metrics setting, noted that PowerShell uses Disabled for None, and trimmed two checklist items with no table row."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,8 +205,8 @@ cost: Low. Queues app needs Teams Phone and Teams Premium licences; no separate 
 impact: Medium. Only calling representatives and supervisor leads who use the Queues app see the change, and the help desk may field questions about it on their phones.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls table and prose / applicability: Turning off the org-wide Microsoft apps switch disables Queues for all users. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Replace the final Governance controls paragraph with: 'Manage Queues app says the org-wide Microsoft apps switch turns off Queues and also Insights and Tasks, not just mobile metrics. However, Microsoft's app-centric management guidance says org-wide settings do not override individually saved app assignments.' Add https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability to sources. Add 'Org-wide settings do not override individually saved app assignments in app-centric management.' to controls[1].note and its rendered note. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
+- [supported, minor] controls[1].governs and note; Governance controls table and final paragraph / applicability: Turning off the org-wide Microsoft apps setting turns off the Queues app for all users. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Replace the final Governance controls paragraph with: 'Manage Queues app says the org-wide Microsoft apps switch turns off Queues and also Insights and Tasks, not just mobile metrics. However, Microsoft's app-centric management guidance says org-wide settings do not override individually saved app assignments.' Add https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability to sources. Add 'Org-wide settings do not override individually saved app assignments in app-centric management.' to controls[1].note and its rendered note. The second page states that org-wide settings do not apply to apps with individually saved assignments. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
 -->

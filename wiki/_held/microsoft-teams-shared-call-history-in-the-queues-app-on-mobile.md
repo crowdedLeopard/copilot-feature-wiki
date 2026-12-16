@@ -93,18 +93,20 @@ changes:
     note: "Status moved to Rolling out; rollout window now current, history limit updated to per voice application, Queues app cloud availability added, and two Set-CsCallQueue notes dropped."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "b2781a6f20718d4d20804a17d7cdb4e1"
 ---
 
@@ -205,4 +207,10 @@ The Queues app itself can be turned off in the Teams admin center under Teams ap
 risk: Low. Microsoft's notice says mobile uses the same administrative settings as the desktop experience, so it adds a phone surface for call data users can already see, not a new audience.
 cost: Low. Learn requires a Teams Premium licence for every Queues app user, and neither the roadmap nor MC1556098 adds a licence for mobile; the new cost is staff communication.
 impact: Medium. Only representatives and supervisors in call queues with shared call history see the change, but they can edit missed-call statuses that every queue member with access then sees.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].api; Governance controls: second table row; Governance guidance: At rollout / applicability: Set-CsCallQueue -Identity <Guid> -SharedCallQueueHistoryTemplateId <String> applies the template to a queue, with conference mode the only compatibility prerequisite stated by the row. | Found: Shared call history is not availble when using a Teams channel for queue membership - `-ChannelId` and `-ChannelUserObjectId` are set. | Fix: Keep the command: its syntax, parameter types and template-assignment operation are documented. Add this qualification to controls[1].note, its rendered table note and Scope prerequisites: 'Shared call history is not available when using a Teams channel for queue membership (ChannelId and ChannelUserObjectId are set).' Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps
 -->

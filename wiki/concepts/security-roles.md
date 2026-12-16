@@ -4,8 +4,8 @@ title: "Dataverse security roles: who can read or change which data?"
 slug: "security-roles"
 summary: "Dataverse security roles are the permission sets that decide which tables and records a user, team or application user can read, change, assign or share in one environment. Use them to set least-privilege access and to see who holds what."
 created: "2026-11-19"
-updated: "2026-11-19"
-version: 3
+updated: "2026-12-16"
+version: 4
 tags: ["security-roles","dataverse","authorisation","least-privilege","power-platform-admin-center","row-level-security","filter-based-security"]
 covers: []
 sources:
@@ -69,6 +69,9 @@ sources:
   - title: "Data policies"
     url: "https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention"
     kind: "learn"
+  - title: "Licensing overview for Microsoft Power Platform"
+    url: "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus"
+    kind: "learn"
 related: ["microsoft-power-platform-governance-and-administration-secure-dataverse-record-with-column","microsoft-dataverse-build-your-low-code-hyperscale-backend-on-dataverse-build-your-agentic","power-pages-design-studio-unify-power-pages-authorization-by-merging-web-role-with-dataver","agent-identity","managed-environments"]
 controls:
   - governs: "Which privileges and access levels each security role grants"
@@ -97,7 +100,7 @@ controls:
     scope: "app"
     ui:
       surface: "Power Platform admin center"
-      path: "Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > Create a new app user > edit icon (security roles)"
+      path: "Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > Create a new app user > + Add an app > application > Add > Business Unit > business unit > edit icon (security roles)"
       docs: "https://learn.microsoft.com/power-platform/admin/manage-application-users"
     api:
       kind: "pac-cli"
@@ -135,7 +138,7 @@ controls:
       docs: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-update-entity-definitions-using-web-api"
     note: "Auditing must first be on for the environment. Set IsAuditEnabled.Value in the retrieved table definition, preserving the other properties; publish the table customizations for the change to take effect."
 confidence: "medium"
-dependents: 11
+dependents: 33
 changes:
   - date: "2026-11-19"
     note: "First page on Dataverse security roles: what a role grants, how roles are assigned, which controls exist and where Microsoft documents no API."
@@ -153,18 +156,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Corrected after the independent check: the application-user role path now includes the + Add an app, Add and Business Unit steps, and the Power Platform licensing overview is cited for the data-access statement."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
-  version: 3
+  date: "2026-12-16"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 101
+  confirmed: 101
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "c84179e9c62b0d17393fc7e3be96a8fa"
+  hash: "aad1e07f2c19bfd3d2c6aa09c0cc2512"
 ---
 
 ## What it is
@@ -216,7 +223,7 @@ Auditing role changes uses the Dataverse audit log, which stores audit logs in l
 <tbody>
 <tr><td data-label="Control"><strong>Which privileges and access levels each security role grants</strong><br><small>Environment</small><br><small class="controls__note">The Privileges request-body array supplies RolePrivilege entries, including PrivilegeId and Depth. The predefined-role reference says its listed roles can't be edited; the editing guide excludes System Administrator.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users + Permissions › Security roles › security role <a href="https://learn.microsoft.com/power-platform/admin/security-roles-privileges" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [Organization Uri]/api/data/v9.2/roles(&lt;role-id&gt;)/Microsoft.Dynamics.CRM.AddPrivilegesRole</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which Dataverse roles a user holds in an environment</strong><br><small>User</small><br><small class="controls__note">Needs System Administrator or a custom role with Read and Assign on the Security Role table; the role overview's troubleshooting table lists only System Administrator or a tenant-level admin role. Body: @odata.id of the role.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users + permissions › Users › user › Manage security roles <a href="https://learn.microsoft.com/power-platform/admin/assign-security-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=&lt;user object ID&gt;)/systemuserroles_association/$ref</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which roles an application user (a Microsoft Entra app registration) holds</strong><br><small>App</small><br><small class="controls__note">One application user per Microsoft Entra app registration in an environment. In Create a new app user, choose the application and business unit, then select the edit icon to select security roles.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users + permissions › Application users › + New app user › Create a new app user › edit icon (security roles) <a href="https://learn.microsoft.com/power-platform/admin/manage-application-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform CLI</strong><br><code>pac admin assign-user --environment &lt;environment-id&gt; --user &lt;application-id&gt; --role &lt;role&gt; --application-user</code> <a href="https://learn.microsoft.com/power-platform/developer/cli/reference/admin" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which roles an application user (a Microsoft Entra app registration) holds</strong><br><small>App</small><br><small class="controls__note">One application user per Microsoft Entra app registration in an environment. In Create a new app user, choose the application and business unit, then select the edit icon to select security roles.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users + permissions › Application users › + New app user › Create a new app user › + Add an app › application › Add › Business Unit › business unit › edit icon (security roles) <a href="https://learn.microsoft.com/power-platform/admin/manage-application-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform CLI</strong><br><code>pac admin assign-user --environment &lt;environment-id&gt; --user &lt;application-id&gt; --role &lt;role&gt; --application-user</code> <a href="https://learn.microsoft.com/power-platform/developer/cli/reference/admin" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Roles assigned automatically from a user's licence</strong><br><small>Environment</small><br><small class="controls__note">Does not apply in Dataverse for Teams, Trial or Developer environments.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Environments › environment › Settings › Users + Permissions › License To Role mapping <a href="https://learn.microsoft.com/power-platform/admin/assign-security-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a user can hold roles from business units other than their own</strong><br><small>Environment</small><br><small class="controls__note">Needs a Dynamics 365 admin or Power Platform admin. EnableOwnershipAcrossBusinessUnits stores the feature state, as documented at https://learn.microsoft.com/power-platform/admin/wp-security-cds.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Record ownership across business units <a href="https://learn.microsoft.com/power-platform/admin/wp-security-cds" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Microsoft.Crm.SE.OrgDBOrgSettingsTool.exe Update /u &lt;organization-unique-name&gt; EnableOwnershipAcrossBusinessUnits &lt;value&gt;</code> <a href="https://support.microsoft.com/help/2691237/orgdborgsettings-tool-for-microsoft-dynamics-crm" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Audit trail of security role changes</strong><br><small>Environment</small><br><small class="controls__note">Auditing must first be on for the environment. Set IsAuditEnabled.Value in the retrieved table definition, preserving the other properties; publish the table customizations for the change to take effect.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Environments › environment › Settings › Audit and logs › Entity and field audit settings › Entities › Security Role › General › Data Services › Auditing <a href="https://learn.microsoft.com/power-platform/admin/audit-security-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PUT [Organization URI]/api/data/v9.2/EntityDefinitions(LogicalName='role')</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-update-entity-definitions-using-web-api" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -245,9 +252,8 @@ Auditing role changes uses the Dataverse audit log, which stores audit logs in l
 - Is there a documented API or command for the License To Role mapping? None was found.
 - When does filtered record ownership leave preview, and is a licence or add-on needed for it?
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: Application-user role selection follows Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > Create a new app user > edit icon (security roles). | Found: Select **+ Add an app** to choose the registered Microsoft Entra application that was created for the selected user, and then select **Add**. | Fix: In the front matter and rendered row, use 'Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > Create a new app user > + Add an app > application > Add > Business Unit > business unit > edit icon (security roles)'. The omitted application and business-unit selections are target selections, not a blocker. | Source: https://learn.microsoft.com/power-platform/admin/manage-application-users
-- [supported, minor] Cost and licensing / licensing: A user's presence in an environment does not grant Dataverse data access. | Found: A user's presence in an environment doesn't grant access to Dataverse data. | Fix: Add https://learn.microsoft.com/power-platform/admin/pricing-billing-skus to front-matter sources with the title 'Licensing overview for Microsoft Power Platform'. It is already linked in the body and supports the data-access and product-licensing qualifications. | Source: https://learn.microsoft.com/power-platform/admin/pricing-billing-skus
+- [supported, minor] controls[0].ui / admin-path: Manage > Environments > environment > Settings > Users + Permissions > Security roles > security role reaches the role whose privileges are edited. | Found: Select Users + Permissions > Security roles. ... Each set of privilege types has its own tab. ... Each privilege has a menu that allows you to define its access level. | Fix: Extend controls[0].ui.path, and its rendered table path, to 'Manage > Environments > environment > Settings > Users + Permissions > Security roles > security role > Tables > table > privilege > access level'. The current route reaches the editor but stops before choosing the table privilege and its access level. | Source: https://learn.microsoft.com/power-platform/admin/security-roles-privileges
 -->

@@ -1,0 +1,1134 @@
+{
+  "slug": "microsoft-dataverse-support-customer-managed-key-cmk-in-sovereign-clouds",
+  "roadmapId": 580463,
+  "title": "Microsoft Dataverse: customer-managed encryption keys for environments in GCC and DoD",
+  "status": "held",
+  "date": "2026-12-16",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-16",
+    "reasons": [
+      "3 blocking findings (claims 40, 77, 83)"
+    ]
+  },
+  "counts": {
+    "claims": 84,
+    "confirmed": 80,
+    "unconfirmed": 0,
+    "contradicted": 4,
+    "blocker": 3,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: the Reader-role portal route skips the Role assignments tab, and the restore restriction omits restoring a backup to its original environment. The cost rating also conflicts with the documented Azure consumption charges. The roadmap dates and most configuration details are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft plans customer-managed key support for Dataverse and Power Platform environments in GCC and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"DoD\"]; Customer-managed key (CMK) for Microsoft Dataverse and Power Platform environments will be supported in sovereign clouds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The planned capability lets administrators encrypt environment data with their own key stored in Azure Key Vault.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins in these clouds can encrypt environment data with their own key, stored in Azure Key Vault",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes customer control of key lifecycle operations, including rotation and revocation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "keep control of key lifecycle operations, including rotation and revocation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The item is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "Preview is targeted for January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "General Availability is targeted for June CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope; controls[0].note",
+      "type": "availability",
+      "claim": "Microsoft Learn already documents CMK for the commercial cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Currently, all your customer data stored only in the following apps and services can be encrypted with customer-managed key: Commercial cloud",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope; controls[0].note",
+      "type": "availability",
+      "claim": "Microsoft Learn already documents CMK for GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Sovereign cloud - GCC High\nDataverse (Custom solutions and Microsoft services)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The CMK page does not list GCC or DoD support as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform CMK default GCC DoD January 2027 sovereign encryption. Read https://learn.microsoft.com/power-platform/admin/customer-managed-key in full; its cloud headings are Commercial cloud and Sovereign cloud - GCC High, not GCC or DoD.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance controls: closing paragraph",
+      "type": "absence",
+      "claim": "Differences in the GCC and DoD setup experience from the documented CMK model are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform customer managed key GCC DoD licensing supported services enterprise policy location; Power Platform CMK default GCC DoD January 2027 sovereign encryption. Read the CMK page and government-service search excerpts; no GCC/DoD CMK setup differences found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "CMK is admin-opt-in: encryption with the customer key starts when an administrator adds an environment to the enterprise policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "To enable the customer-managed key, the Power Platform admin assigns their environments to the enterprise policy. Once the environment is assigned and saved, Dataverse initiates the encryption process",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Power Platform customer data is encrypted at rest with Microsoft-managed keys by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "All customer data stored in Power Platform is encrypted at-rest with strong Microsoft-managed encryption keys by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters",
+      "type": "role",
+      "claim": "The documented setup assigns creation of the key and enterprise policy to the key vault administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "To enable customer-managed keys, first the key vault administrator creates a key in the Azure key vault and creates a Power Platform enterprise policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The enterprise policy references the encryption key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "the administrator creates a Power Platform enterprise policy, which references the encryption key and grants this enterprise policy access to read the key from your Azure Key Vault.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; controls[2].note",
+      "type": "behaviour",
+      "claim": "Creating the enterprise policy creates a Microsoft Entra managed identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "When the enterprise policy is created, a special Microsoft Entra ID managed identity is created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance controls: closing paragraph",
+      "type": "role",
+      "claim": "The key vault administrator grants the policy's managed identity access to the encryption key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Next, the key vault administrator returns to the Azure key vault and grants the enterprise policy/managed identity access to the encryption key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Removing an environment from the enterprise policy reverts its encryption to the Microsoft-managed key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "the administrator can remove the Dataverse environment from the enterprise policy to revert the data encryption back to Microsoft-managed key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Creating a new key version initiates rotation, which the service applies automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "You can change the environment's encryption key by creating a new key version. When you create a new key version, the new key version is automatically enabled. All the storage resources detect the new key version and start applying it to encrypt your data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Rotation using a new key version has no downtime.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "There's no downtime associated with rotating the key version.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Applying a new key version can take 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "It can take 24 hours for all the resource providers to apply the new key version in the background.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Change & support; controls[2].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "Environments using a key are disabled if it becomes inaccessible, including through expiry, deletion or revoked permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "The key is active and not expired. The key isn't deleted. The above key permissions aren't revoked.\nThe environments which are using this key are disabled when the encryption key isn't accessible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Nobody, including Microsoft support, can access a locked environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "When environments are locked, they can't be accessed by anyone, including Microsoft support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Connector connection settings continue to use Microsoft-managed encryption keys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "The connection settings for connectors continue to be encrypted with a Microsoft-managed key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Power Platform environment settings continue to use Microsoft-managed encryption keys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Power Platform environment settings continue to be encrypted with a Microsoft-managed key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Power Apps display names, descriptions and connection metadata continue to use Microsoft-managed encryption keys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Power Apps display names, descriptions, and connection metadata continue to be encrypted with a Microsoft-managed key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "availability",
+      "claim": "The CMK page lists fewer covered services for GCC High than for the commercial cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Commercial cloud: Power Automate; Dynamics 365 Field Service; Dynamics 365 Retail; Dynamics 365 Finance (Finance and operations).\nSovereign cloud - GCC High: Dataverse; Chat for Dynamics 365; Dynamics 365 Sales; Dynamics 365 Customer Service; Dynamics 365 Customer Insights - Data; Copilot Studio.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; Open questions",
+      "type": "absence",
+      "claim": "The detailed list of services covered by the GCC and DoD release is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform customer managed key GCC DoD licensing supported services enterprise policy location; customer-managed key GCC DoD licensing availability. Read the CMK supported-service lists and sovereign-cloud search excerpts; no GCC/DoD CMK service list found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft describes the risk of a malicious key vault administrator attaching environments and then revoking key access to lock them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "The Azure Key Vault administrator goes to Power Platform admin center, and adds environments to the enterprise policy. The malicious administrator then returns to the Azure portal and revokes key access to the enterprise policy thus locking all the environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Microsoft names soft delete and purge protection as safeguards for recovery of the key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Azure Key Vault has built-in safeguards that help restoring the key, which require the Soft Delete and Purge protection key vault settings enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Microsoft recommends separating key vault administration from access to the Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Another safeguard to be considered is to make sure that there's separation of tasks where the Azure Key Vault administrator isn't granted access to the Power Platform admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity; Scope: Roles; controls[0].note",
+      "type": "role",
+      "claim": "Adding environments requires a Power Platform or Dynamics 365 service administrator with Reader access to the enterprise policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Power Platform administrator must be assigned to either the Power Platform or Dynamics 365 Service administrator Microsoft Entra role.\nOnly Power Platform and Dynamics 365 administrators who are granted the reader role to the enterprise policy can add an environment to the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Other Power Platform or Dynamics 365 administrators get an error when they try to add an environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Other Power Platform or Dynamics 365 administrators might be able to view the enterprise policy but they get an error when they try to Add environment to the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The described encryption and new-version rotation actions follow administrator configuration rather than independently choosing actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "To enable the customer-managed key, the Power Platform admin assigns their environments to the enterprise policy.\nYou can change the environment's encryption key by creating a new key version.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; controls[0].note; rationale: impact",
+      "type": "behaviour",
+      "claim": "Adding an environment to a CMK policy disables it temporarily.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "The environment is disabled when it's added to the enterprise policy for data encryption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support; controls[0].note; rationale: impact",
+      "type": "behaviour",
+      "claim": "Removing an environment from a CMK policy disables it temporarily.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "The environment is disabled when it's removed from the enterprise policy to return data encryption using the Microsoft-managed key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Encryption downtime depends on database size, and a test run on a copy can estimate it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "The duration of the system downtime is dependent on the size of the database. We recommended that you do a test run by making a copy of the target environment into a test environment to determine the estimated system downtime.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Encryption can take up to four days to complete.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "The encryption can take up to four days to complete, but the environment might be enabled before the Add environments operation completes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Restore operations are restricted to environments encrypted with the same customer-managed key.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "The environment to overwrite (the restored to environment) is restricted to the same environment that the backup was taken from or to another environment that is encrypted with the same customer-managed key.",
+      "severity": "blocker",
+      "fix": "Replace the restore-and-copy clause with: 'A backup can be restored to the environment it came from or to another environment encrypted with the same customer-managed key; a copy destination must be another environment encrypted with the same customer-managed key.' Keep the separate reset statement."
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A copy destination must be another environment encrypted with the same customer-managed key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "The environment to overwrite (the copied to environment) is restricted to another environment that is encrypted with the same customer-managed key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Resetting a sandbox deletes encrypted environment data, including backups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Reset The environment's encrypted data is deleted including backups. After the environment is reset, the environment encryption will revert back to the Microsoft-managed key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The CMK policy is enforced only on environments activated as Managed Environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Customer-managed key policy is only enforced on environments that are activated for managed environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Managed Environments are an entitlement of standalone Power Apps, Power Automate, Copilot Studio, Power Pages and Dynamics 365 licences granting premium usage rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Managed environments are included as an entitlement in standalone Power Apps, Power Automate, Microsoft Copilot Studio, Power Pages, and Dynamics 365 licenses that give premium usage rights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 or Office 365 A5/E5/G5 is one qualifying subscription for users where the CMK policy is enforced.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "requires users in the environments where the encryption key policy is enforced to have one of these subscriptions: Microsoft 365 or Office 365 A5/E5/G5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "Microsoft 365 A5/E5/F5/G5 Compliance is another qualifying subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Microsoft 365 A5/E5/F5/G5 Compliance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 F5 Security & Compliance is another qualifying subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Microsoft 365 F5 Security & Compliance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The CMK page lists Microsoft 365 A5/E5/F5/G5 Information Protection and Governance as qualifying.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Microsoft 365 A5/E5/F5/G5 Information Protection and Governance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The CMK page lists Microsoft 365 A5/E5/F5/G5 Insider Risk Management as qualifying.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Microsoft 365 A5/E5/F5/G5 Insider Risk Management",
+      "severity": "minor",
+      "fix": "After the subscription list, add: 'Microsoft's Power Platform licensing FAQ gives a shorter CMK list: it omits Insider Risk Management and lists E5/F5/G5, not A5, for Information Protection and Governance. Confirm entitlement before purchasing.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-platform-security-and-governance-licensing-requirements."
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Azure; front matter: licensing.notes; rationale: cost",
+      "type": "cost",
+      "claim": "CMK setup requires a paid Azure subscription, pay-as-you-go or equivalent, with Key Vault or Managed HSM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "An Azure subscription that includes Azure Key Vault or Azure Key Vault managed hardware security modules.\nCreate a Pay-as-you-go or its equivalent Azure subscription. This step isn't needed if the tenant already has a subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Azure",
+      "type": "cost",
+      "claim": "Using the key vault incurs Azure charges on the subscription holding it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/reliability/reliability-key-vault",
+      "quote": "The pricing is based on the SKU, either Standard or Premium, and the number of operations performed.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/azure/reliability/reliability-key-vault#cost alongside the Azure cost sentence; the CMK page establishes the paid-subscription requirement, while this page establishes Key Vault operation-based pricing."
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Azure",
+      "type": "absence",
+      "claim": "The CMK page itself publishes no Key Vault rate.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Azure Key Vault pricing subscription billed operations customer managed key; Key Vault pricing operations billed. Read https://learn.microsoft.com/power-platform/admin/customer-managed-key in full: it requires a paid subscription but supplies no Key Vault rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Not yet published; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published whether the planned GCC and DoD release has licensing differences from the documented CMK requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform customer managed key GCC DoD licensing supported services enterprise policy location; customer-managed key GCC DoD licensing availability. Read CMK licensing and Power Platform licensing FAQ excerpts; neither states release-specific GCC/DoD differences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Environments",
+      "type": "availability",
+      "claim": "Only environments in the enterprise policy's region appear in Add environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Only environments that are in the same region as the enterprise policy are displayed in the Add environments list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Environments; controls[1].governs; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Only environments enabled as Managed Environments can be added to the encryption enterprise policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "You can only add environments that are enabled as managed environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Environments",
+      "type": "availability",
+      "claim": "Trial and Teams environment types cannot be added to the enterprise policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Trial and Teams environment types can't be added to the enterprise policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The documented key vault administrator prerequisites include Contributor permission to the subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "A Microsoft Entra ID with: Contributor permission to the Microsoft Entra subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The key vault administrator needs permission to create a key vault and key, and access to create a resource group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Permission to create an Azure Key Vault and key.\nAccess to create a resource group. This is required to set up the key vault.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Keys",
+      "type": "behaviour",
+      "claim": "The CMK setup page documents RSA keys of 2048 or 3072 bits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Key type: RSA\nRSA key size: 2048 or 3072",
+      "severity": "minor",
+      "fix": "Add to the Keys bullet: 'The About data encryption page instead lists 2048-bit or 4096-bit RSA keys.' Cite https://learn.microsoft.com/power-platform/admin/about-encryption#at-rest-data-protection, retaining the CMK setup page as the source for 2048/3072."
+    },
+    {
+      "n": 60,
+      "where": "Scope: Keys",
+      "type": "behaviour",
+      "claim": "The CMK setup page supports RSA-HSM keys created in Azure Key Vault Managed HSM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "You can use an encryption key created from the Azure Key Vault Managed HSM to encrypt your environment data.\nKey type: RSA-HSM",
+      "severity": "minor",
+      "fix": "Qualify the HSM statement with: 'The Azure sovereign access-controls page still describes Azure Key Vault Managed HSM support for Dataverse as preview.' Cite https://learn.microsoft.com/azure/azure-sovereign-clouds/public/access-controls-dataverse-power-platform#encryption-and-key-management."
+    },
+    {
+      "n": 61,
+      "where": "Scope: Keys; controls[4].note; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Soft delete and purge protection must be enabled before an environment can be encrypted using the customer's key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "the key vault must have soft-delete and purge protection enabled. You won't be able to encrypt your environment with your own key without enabling these settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The previous key version must remain enabled and undeleted for at least 28 days after rotation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "It's important that the previous key version must not be disabled or deleted for, at least, 28 days to support database restoration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The old key and key vault access must be retained for 30 days after removing an environment, to support database restoration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Do not delete or disable the key, delete or disable the key vault, or remove the enterprise policy's permissions to the key vault. The key and key vault's access is necessary to support database restoration. You can delete and remove the enterprise policy's permissions after 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Encryption status reports Encrypted when the policy key is active and the environment is encrypted with it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Encrypted - The enterprise policy encryption key is active and the environment is encrypted with your key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The environment's History contains Update Customer Managed Key entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "On the command bar, select History. Locate the history for Update Customer Managed Key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: closing paragraph",
+      "type": "admin-path",
+      "claim": "The enterprise policy is created by deploying the CMK page's JSON template through Deploy a custom template in Azure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "go back to Deploy a custom template in Azure.\nSelect the Build your own template in the editor link.\nCopy this JSON template into a text editor such as Notepad.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: closing paragraph",
+      "type": "absence",
+      "claim": "Microsoft.PowerPlatform.EnterprisePolicies lists identity and subnet injection cmdlets but no encryption-policy cmdlets.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform encryption enterprise policy add environment PowerShell API Set-AdminPowerAppEnvironmentEncryptionKey customer managed key. Opened https://learn.microsoft.com/powershell/module/microsoft.powerplatform.enterprisepolicies/; no encryption cmdlet is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Open questions: enterprise policy location",
+      "type": "absence",
+      "claim": "The CMK page's documented enterprise policy locations name no government region.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform customer managed key GCC DoD licensing supported services enterprise policy location. Read CMK Field definitions for JSON template: locations run from unitedstates to sweden and name no government region.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "Environment assignment is under Security > Settings > Data and Privacy > Customer-managed encryption key > policy > Edit policy > Add environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "select Security.\nIn the Security pane, select Data and Privacy under Settings.\nSelect Customer-managed encryption key to go to the Enterprise Policies page.\nSelect a policy and then select Edit policy.\nSelect Add environments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "absence",
+      "claim": "No documented automation operation was found for adding an environment to an encryption enterprise policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform encryption enterprise policy add environment PowerShell API; customer managed Set-AdminPowerAppEnvironment encryption key enterprise; Dataverse encryption enterprise policy table API. Read CMK, EnterprisePolicies, pac admin and Power Platform REST reference; no link call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "Enable Managed Environments is reachable through Manage > Environments > environment > Enable Managed Environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+      "quote": "select Manage, and then in the Manage pane, select Environments.\nSelect the ellipsis next to an environment, and then in the menu, select Enable Managed Environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "pac admin set-governance-config --environment <environment> --protection-level Standard enables Managed Environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin",
+      "quote": "pac admin set-governance-config\nEnable, disable, and edit managed environments.\n--environment: URL or ID of the environment\n--protection-level: Set protection level : 'Standard' to enable managed environments, 'Basic' to disable managed environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[1].note; Governance controls: second row",
+      "type": "role",
+      "claim": "Enabling or editing Managed Environments requires the Power Platform Administrator or Dynamics 365 Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+      "quote": "To enable or edit managed environments, you need the Power Platform Administrator or Dynamics 365 Administrator role in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[2].ui; Governance controls: third row",
+      "type": "admin-path",
+      "claim": "The vault permission is assigned through Key vaults > key vault > Access control (IAM) > + Add > Add role assignment > Key Vault Crypto Service Encryption User.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "go to Key vaults.\nSelect the key vault where the key was assigned to the enterprise policy.\nSelect the Access control (IAM) tab, and then select + Add.\nSelect Add role assignment from the drop-down list,\nSearch Key Vault Crypto Service Encryption User and select it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[2].api; Governance controls: third row",
+      "type": "command",
+      "claim": "New-AzRoleAssignment -ObjectId <String> -RoleDefinitionName \"Key Vault Crypto Service Encryption User\" -Scope <String> assigns the vault role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/az.resources/new-azroleassignment",
+      "quote": "Module: Az.Resources Module\nAssigns the specified RBAC role to the specified principal, at the specified scope.\nNew-AzRoleAssignment\n    -ObjectId <String>\n    -RoleDefinitionName <String>\n    [-Scope <String>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[2].note; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The Key Vault Crypto Service Encryption User assignment targets the enterprise policy's managed identity and applies to vaults using Azure RBAC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "the key vault administrator grants the enterprise policy's managed identity access to the encryption key.\nThe above permission setting is based on your key vault's Permission model of Azure role-based access control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[3].ui; Governance controls: fourth row",
+      "type": "admin-path",
+      "claim": "The Reader assignment route is enterprise policy > Access control (IAM) > Add > Add role assignment.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal",
+      "quote": "Click Access control (IAM).\nClick the Role assignments tab to view the role assignments at this scope.\nClick Add > Add role assignment.",
+      "severity": "blocker",
+      "fix": "Replace the UI path with 'Search > enterprise policy > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Job function roles > Reader > Members > User, group, or service principal > Select members'. The cited page documents searching for a resource, opening its IAM page, selecting Role assignments, and completing the role and member selections. Keep the note specifying the enterprise policy scope."
+    },
+    {
+      "n": 78,
+      "where": "controls[3].api; Governance controls: fourth row",
+      "type": "command",
+      "claim": "New-AzRoleAssignment -ObjectId <String> -RoleDefinitionName Reader -Scope <String> grants Reader on the enterprise policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/az.resources/new-azroleassignment",
+      "quote": "New-AzRoleAssignment\n    -ObjectId <String>\n    -RoleDefinitionName <String>\n    [-Scope <String>]\nName of the RBAC role that needs to be assigned to the principal i.e. Reader, Contributor, Virtual Network Administrator, etc.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[3].note; Governance guidance: At rollout",
+      "type": "role",
+      "claim": "The key vault administrator grants Reader to the Power Platform administrator, scoped to the enterprise policy resource ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "the admin with Azure key vault access is required to grant the Reader role to the Power Platform admin.\nNew-AzRoleAssignment -ObjectId { objId} -RoleDefinitionName Reader -Scope {EP Resource Id}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[4].ui; Governance controls: fifth row",
+      "type": "admin-path",
+      "claim": "Vault purge protection is under Key Vault > key vault > Settings > Properties > Purge protection > Enable purge protection (enforce a mandatory retention period for deleted vaults and vault objects).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "Azure portal > Key Vault\nSelect Properties under Settings.\nUnder Purge protection, set or verify that Enable purge protection (enforce a mandatory retention period for deleted vaults and vault objects) is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[4].api; Governance controls: fifth row",
+      "type": "command",
+      "claim": "Update-AzKeyVault -ResourceGroupName <String> -VaultName <String> -EnablePurgeProtection enables purge protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/az.keyvault/update-azkeyvault",
+      "quote": "Module: Az.KeyVault Module\nUpdate-AzKeyVault\n    -ResourceGroupName <String>\n    -VaultName <String>\n    [-EnablePurgeProtection]\nEnable the purge protection functionality for this key vault.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects the documented user-subscription requirements together with a paid Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+      "quote": "requires users in the environments where the encryption key policy is enforced to have one of these subscriptions\nCreate a Pay-as-you-go or its equivalent Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "A medium cost rating fits the documented paid Azure Key Vault consumption.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/azure/reliability/reliability-key-vault",
+      "quote": "Briefing: cost: medium; rationale: 'plus a paid Azure subscription for Key Vault.' Microsoft: 'The pricing is based on the SKU, either Standard or Premium, and the number of operations performed.' The standard defines variable as metered Azure consumption.",
+      "severity": "blocker",
+      "fix": "Set cost to 'variable'. Replace the cost rationale with: 'Variable. Adoption requires the documented user subscriptions and Azure Key Vault consumption, whose price depends on SKU and operations.' Cite https://learn.microsoft.com/azure/reliability/reliability-key-vault#cost."
+    },
+    {
+      "n": 84,
+      "where": "Governance guidance: At rollout and After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "Every control that the governance checklist tells readers to configure or inspect is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'track Encryption status'; 'Rotate by creating a new key version'; 'Review the environment History'. The five control rows cover environment assignment, Managed Environments, key access, administrator Reader access and purge protection, not these three controls.",
+      "severity": "minor",
+      "fix": "Remove the checklist instructions to track Encryption status, create a new key version and review History, which have no corresponding control rows. Their verified descriptive statements can remain in the body; do not add control rows as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-16T04:07:15.674Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.powerplatform.enterprisepolicies/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/power-platform/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580463",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/az.resources/new-azroleassignment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/az.keyvault/update-azkeyvault",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which environments are encrypted with the customer-managed key",
+        "docs": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+        "reachable": true,
+        "segments": [
+          "Security",
+          "Settings",
+          "Data and Privacy",
+          "Customer-managed encryption key",
+          "Edit policy",
+          "Add environments"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether an environment is a Managed Environment, which CMK requires",
+        "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Environments",
+          "Enable Managed Environments"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether an environment is a Managed Environment, which CMK requires",
+        "docs": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin",
+        "reachable": true,
+        "token": "pac admin set-governance-config",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether the enterprise policy can use the key in the key vault",
+        "docs": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+        "reachable": true,
+        "segments": [
+          "Key vaults",
+          "key vault",
+          "Access control",
+          "+ Add",
+          "Add role assignment",
+          "Key Vault Crypto Service Encryption User"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether the enterprise policy can use the key in the key vault",
+        "docs": "https://learn.microsoft.com/powershell/module/az.resources/new-azroleassignment",
+        "reachable": true,
+        "token": "New-AzRoleAssignment",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which Power Platform administrators can add environments to the enterprise policy",
+        "docs": "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal",
+        "reachable": true,
+        "segments": [
+          "enterprise policy",
+          "Access control",
+          "Add",
+          "Add role assignment"
+        ],
+        "missing": [
+          "enterprise policy"
+        ]
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which Power Platform administrators can add environments to the enterprise policy",
+        "docs": "https://learn.microsoft.com/powershell/module/az.resources/new-azroleassignment",
+        "reachable": true,
+        "token": "New-AzRoleAssignment",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether deleted keys and vaults are protected from purge",
+        "docs": "https://learn.microsoft.com/power-platform/admin/customer-managed-key",
+        "reachable": true,
+        "segments": [
+          "Key Vault",
+          "key vault",
+          "Settings",
+          "Properties",
+          "Purge protection",
+          "Enable purge protection"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether deleted keys and vaults are protected from purge",
+        "docs": "https://learn.microsoft.com/powershell/module/az.keyvault/update-azkeyvault",
+        "reachable": true,
+        "token": "Update-AzKeyVault",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

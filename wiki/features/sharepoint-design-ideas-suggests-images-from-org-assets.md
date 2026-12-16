@@ -80,26 +80,30 @@ changes:
     note: "Corrected: the data exposure bullet and risk rationale no longer say every organisation asset image is readable by everyone; library and file permissions can be customised."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-16"
+    note: "Corrected: What's changing no longer says Microsoft Learn does not describe Design ideas itself; the absence now covers only this organisation-asset image suggestion change."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "9179a18cd5b20450811fffe2e481ad82"
+  contradicted: 0
+  attempts: 0
+  hash: "91cd75e7e90df9f6d905038486b17814"
 ---
 
 ## What's changing
 
 The roadmap item states that SharePoint Design ideas can pull images from organisation assets. The roadmap item states that when organisation asset images are available during image suggestion, the first three ideas will show images from organisation assets and the rest will use stock images.
 
-Microsoft Learn does not describe this feature or Design ideas itself at the time of writing (December 2026), so what follows about its behaviour is the roadmap's description. The images come from what Microsoft calls an organization assets library: document libraries that a SharePoint Administrator designates with PowerShell as a central source of images such as photos and logos. The [organisation assets library page](https://learn.microsoft.com/sharepoint/organization-assets-library) already documents that authors can browse these libraries under "Your organization" in the file picker when they add a web part to a modern page. The SharePoint brand center also uses these libraries to store its assets in the background.
+Microsoft Learn does not describe this organisation-asset image suggestion change at the time of writing (December 2026), so what follows about its behaviour is the roadmap's description. The images come from what Microsoft calls an organization assets library: document libraries that a SharePoint Administrator designates with PowerShell as a central source of images such as photos and logos. The [organisation assets library page](https://learn.microsoft.com/sharepoint/organization-assets-library) already documents that authors can browse these libraries under "Your organization" in the file picker when they add a web part to a modern page. The SharePoint brand center also uses these libraries to store its assets in the background.
 
 The roadmap item is **In development** with a target of **March CY2025**, which has passed without the status changing. It lists Desktop, General Availability and Targeted Release, and the Worldwide, GCC, GCC High and DoD clouds.
 
@@ -180,10 +184,4 @@ Microsoft Learn documents no admin centre setting, Set-SPOTenant parameter or Mi
 risk: Low. Suggestions draw on administrator-designated organization asset libraries. Confirm how Design ideas handles customized library and file permissions before relying on them to limit image visibility.
 cost: Low. The SharePoint service description lists Pages and the Organization assets library among features in all plans that include SharePoint; the only cost shown is admin time to review the image libraries.
 impact: Low. Only page authors who use Design ideas in a tenant with an organisation image library notice, and only the first three ideas change.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / absence: Microsoft Learn does not describe Design ideas itself at the time of writing. | Found: Design Ideas: Color combinations are reflected in suggested layouts and visual enhancements. | Fix: Replace the sentence with: "Microsoft Learn does not describe this organisation-asset image suggestion change at the time of writing (December 2026), so what follows about its behaviour is the roadmap's description." Remove the broader words "or Design ideas itself"; https://learn.microsoft.com/sharepoint/site-theme documents an aspect of Design Ideas. | Source: https://learn.microsoft.com/sharepoint/site-theme
 -->

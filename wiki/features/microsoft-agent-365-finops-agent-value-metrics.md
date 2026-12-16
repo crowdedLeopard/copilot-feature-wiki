@@ -95,19 +95,23 @@ changes:
     note: "New briefing on planned AI value and task completion rate metrics, and a Cost tab, for agents in the Microsoft 365 admin center."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-16"
+    note: "Corrected: the Cost tab's billing scope is now stated as not yet documented, completion rate described as estimated, spending-policy scope qualified to Microsoft (1P) services, and two checklist steps without controls removed."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 63
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "dee64156ebd09058c268a4b8a1bac551"
+  claims: 72
+  confirmed: 72
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "fccb7a13df9d6e1cc3e224bd922f070a"
 ---
 
 ## What's changing
@@ -138,16 +142,16 @@ Microsoft has not stated whether the metrics appear automatically or need enabli
 - No change to what agents do. Acting on the metrics uses existing registry actions, such as **Block**, which Microsoft describes as preventing any user from using the agent across the organisation.
 
 **Change & support**
-- AI value is an estimate built from Microsoft Research time estimates, an assumed hourly rate and a model-judged completion rate. Retiring an agent on a low figure, or defending one on a high figure, without checking those inputs is the main way this view causes harm.
+- AI value is an estimate built from Microsoft Research time estimates, an assumed hourly rate and an estimated completion rate. Retiring an agent on a low figure, or defending one on a high figure, without checking those inputs is the main way this view causes harm.
 - Changing the hourly rate or time per use case changes reported value, so record any customisation and who made it.
 
 ## Cost and licensing
 
 **Licence.** Microsoft's Agent 365 service description lists "Track 1P use cases, outcomes and success rate" and "Measure spend and impact for agents built on Microsoft (1P) platforms" as core capabilities included with a Microsoft cloud subscription, and "Track 3P AI use cases, outcomes and success rate" and "Measure spend and impact for agents built on non-Microsoft (3P) services" as premium capabilities only. Agent 365 is sold as a stand-alone subscription and is included with Microsoft 365 E7. The roadmap item does not say which of these rows it delivers.
 
-**Meter.** Microsoft publishes no separate price or meter for viewing these metrics. The cost they report is AI usage already billed: the Agent 365 overview says Copilot Credits "are the units your AI usage is billed in". In the Business Analytics app, per-agent cost is shown in U.S. dollars and agents without usage-based billing show a dash; how the admin centre's Cost tab presents cost is not yet documented.
+**Meter.** Microsoft publishes no separate price or meter for viewing these metrics. Separately, the Agent 365 overview describes Cost management reporting Copilot Credits by user, group, agent and service; the billing scope of the planned Cost tab is not yet documented. In the Business Analytics app, per-agent cost is shown in U.S. dollars and agents without usage-based billing show a dash; how the admin centre's Cost tab presents cost is not yet documented.
 
-**Spend control.** The service description lists spending policies at tenant, group, user, agent and environment level as a core Agent 365 Cost Management capability; see [spending policies](/concepts/spending-policies/). Blocking an agent (row 1 of the controls table) stops its use.
+**Spend control.** The service description lists spending policies at tenant, group, user, agent and environment level, with custom usage alerts for Microsoft (1P) services, as a core Agent 365 Cost Management capability; see [spending policies](/concepts/spending-policies/). Blocking an agent (row 1 of the controls table) stops its use.
 
 **Indirect cost.** Admin time to agree how AI value is interpreted and whether to customise the hourly rate.
 
@@ -164,11 +168,9 @@ Microsoft has not stated whether the metrics appear automatically or need enabli
 ### Before rollout
 - Decide which reader roles (Reports Reader, Global Reader, AI Reader and others with registry access) should see per-agent cost figures, and review assignments in the Microsoft Entra admin center.
 - Agree with finance how AI value will be reported, using Microsoft's statement that it is an estimate and not realised savings.
-- Choose whether to keep Microsoft's default hourly rate and time per use case or customise them, and record who owns that decision.
 
 ### At rollout
 - Open **Agents > All agents > Registry** when the preview reaches your tenant and check which agents show AI value, completion rate and a Cost tab.
-- Compare one agent's figures with the Copilot Credits shown for it in Cost management before sharing them.
 
 ### After rollout
 - Review agents with high cost and low completion rate with their owners before blocking or retiring them.
@@ -199,17 +201,12 @@ Microsoft Learn documents no setting that switches the AI value or completion ra
 
 <!-- rationale
 risk: Low. The roadmap describes a read-only view for administrators; it changes nothing agents or users can do. The main risk is reading an estimated AI value as realised savings.
-cost: Low. Microsoft publishes no separate price or meter for the metrics; the costs they report are Copilot Credits already being spent. The service description lists outcome and success-rate tracking for non-Microsoft agents as a premium capability.
+cost: Low. Microsoft publishes no separate price or meter for the metrics; the billing scope of the planned Cost tab is not yet documented. The service description lists outcome and success-rate tracking for non-Microsoft agents as a premium capability.
 impact: Low. Only administrators who can open the agent registry in the Microsoft 365 admin center see the metrics; end users and makers notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: Meter; rationale: cost / cost: The planned per-agent metrics report AI usage already billed as Copilot Credits. | Found: Searched: '"Agent 365" "AI value" "Cost" "registry"' and '"agent registry" "Cost tab" "licensing"'; read overview, service description, Business Analytics Agents and roadmap. General credit reporting is documented, but this planned Cost tab's billing scope is not. | Fix: Replace 'The cost they report is AI usage already billed: the Agent 365 overview says Copilot Credits "are the units your AI usage is billed in"' with 'Separately, the Agent 365 overview describes Cost management reporting Copilot Credits by user, group, agent and service; the billing scope of the planned Cost tab is not yet documented.' In the cost rationale, replace 'the costs they report are Copilot Credits already being spent' with 'the billing scope of the planned Cost tab is not yet documented'. Keep the existing overview citation; do not infer this tab's meter from general Cost management reporting.
-- [unsupported, major] Risk assessment: Change & support / behaviour: The methodology's completion rate is model-judged. | Found: Searched: '"AI value" "completion" "model-judged"' and '"AI value" "completion rate" "judge"'; read ai-value and metrics. They state evaluation of the last conversation turn, but do not identify a model as the completion judge. | Fix: Replace 'a model-judged completion rate' with 'an estimated completion rate' in the Change & support bullet. The cited AI value methodology states that Microsoft estimates completion by evaluating the last conversation turn, without identifying the evaluator.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note; rendered table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a directory role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments {"@odata.type":"#microsoft.graph.unifiedRoleAssignment","principalId":"<Object ID of user or group>","roleDefinitionId":"<ID of role definition>","directoryScopeId":"/"} | Fix: Keep the call unchanged. Add to controls[1].note: 'The request body sets principalId, roleDefinitionId and directoryScopeId; use directoryScopeId "/" for tenant scope.' The existing cited role-assignment page documents these properties. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
-- [supported, minor] Cost and licensing: Spend control / applicability: The service description lists tenant, group, user, agent and environment spending policies as a core Cost Management capability. | Found: Configure spending policies at tenant, group, user, agent and environment level, with custom usage alerts (1P) | Agent 365 Cost Management | Yes | Yes | No | Fix: Retain the service description's scope qualifier: replace the sentence with 'The service description lists spending policies at tenant, group, user, agent and environment level, with custom usage alerts for Microsoft (1P) services, as a core Agent 365 Cost Management capability.' This is background about the listed capability, not a confirmed spending control for the planned Cost tab. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; controls / consistency: The checklist names calculator customisation and Cost management checks that have no corresponding controls-table rows. | Found: Checklist: 'Choose whether to keep Microsoft's default hourly rate and time per use case or customise them' and 'Compare one agent's figures with the Copilot Credits shown for it in Cost management'. The table contains only Block and Entra role-assignment rows. | Fix: The calculator-customisation and Cost management-comparison checklist steps have no controls-table rows. Remove those two checklist bullets to resolve the mismatch without adding unverified rows; retain the existing explanatory text about the calculator and general Cost management reporting.
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra directory role, but the note does not identify its deciding body properties. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Append to controls[1].note and the rendered row note: 'The request body sets principalId, roleDefinitionId and directoryScopeId; use directoryScopeId "/" for tenant scope.' Keep the API call unchanged. The existing cited role-assignment page documents these properties. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
 -->

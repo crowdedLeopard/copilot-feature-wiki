@@ -152,14 +152,16 @@ changes:
     note: "Corrected the Exchange admin center path for the email-signature setting, which starts at Roles > Outlook web app policies and runs through the policy's Details flyout."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -243,10 +245,10 @@ Check which policy a mailbox has (the first row) before changing any setting. Ac
 - Which parameter does the EAC's Offline access section set, and does it cover new Outlook for Windows as well as Outlook on the web?
 - Which settings apply to only one of the two clients, given Microsoft's pages say all in one place and most in another?
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The EAC path through Recipients, Mailboxes and Manage email apps settings reaches Outlook web app mailbox policy. | Found: In the Manage settings for email apps flyout that opens, delete the existing value OwaMailboxPolicy-Default from the Outlook web app mailbox policy box. | Fix: In the front matter and rendered table, use 'Recipients > Mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy', including the intermediate flyout heading documented at the cited URL. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
-- [supported, minor] controls[3].ui / admin-path: The EAC policy's Manage features route reaches Information management > Inbox Rules. | Found: Features: Select Manage features. In the Edit features flyout that opens, the available settings are visible in the following expandable sections: | Fix: In the front matter and rendered table, use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules'. The cited properties page gives the flyout; the already-cited create-policy page lists Inbox Rules under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
-- [supported, minor] controls[4].ui / admin-path: The EAC policy's Manage Features route reaches User experience > Email signature. | Found: click on the name of the policy > select Manage Features in the Features section > expand the User experience section > uncheck Email signature, and then select Save changes. | Fix: In the front matter and rendered table, use 'Roles > Outlook web app policies > policy > Details > Features > Manage Features > Edit features > User experience > Email signature'. The already-cited policy-properties page supplies the Edit features flyout, and policy-management supplies the final setting. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The EAC path through Recipients, Mailboxes, Details and Manage email apps settings reaches Outlook web app mailbox policy. | Found: In the Manage settings for email apps flyout that opens, delete the existing value OwaMailboxPolicy-Default from the Outlook web app mailbox policy box. | Fix: In the front matter and rendered table, use 'Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy', including the page and flyout headings in the cited procedure. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: EAC Roles > Outlook web app policies > policy > Details > Features > Manage features > Information management > Inbox Rules reaches the rules setting. | Found: Features: Select Manage features. In the Edit features flyout that opens, the available settings are visible in the following expandable sections: | Fix: In the front matter and rendered table, use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules'. The cited properties page supplies the flyout heading; the already-cited create-policy page supplies Inbox Rules under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: The EAC mailbox-policy Features > Manage Features > User experience > Email signature route controls custom signatures. | Found: click on the name of the policy > select Manage Features in the Features section > expand the User experience section > uncheck Email signature, and then select Save changes. | Fix: In the front matter and rendered table, use 'Roles > Outlook web app policies > policy > Details > Features > Manage Features > Edit features > User experience > Email signature'. The already-cited properties page supplies the Edit features heading, and https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management supplies the final Email signature setting. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management
 -->

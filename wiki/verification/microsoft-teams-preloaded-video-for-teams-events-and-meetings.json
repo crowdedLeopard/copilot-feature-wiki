@@ -2,33 +2,39 @@
   "slug": "microsoft-teams-preloaded-video-for-teams-events-and-meetings",
   "roadmapId": 562340,
   "title": "Microsoft Teams: organisers play OneDrive videos in events with Manage what attendees see",
-  "status": "verified",
-  "date": "2026-12-08",
+  "status": "held",
+  "date": "2026-12-16",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 59,
-    "confirmed": 59,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 0
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-16",
+    "reasons": [
+      "1 blocking finding (claim 48)"
+    ]
   },
-  "summary": "The briefing matches the roadmap and Microsoft's updated notice, including the end-December rollout target. The template control and licensing background are supported, and the page appropriately distinguishes them from the unpublished details specific to OneDrive video.",
+  "counts": {
+    "claims": 64,
+    "confirmed": 63,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The licensing guidance omits a prerequisite: advanced event features require the Microsoft Teams Events service plan to be enabled, not just an eligible licence. The rollout dates and template control are supported; the changed PowerShell reference still documents a read-only configuration.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope: Who; rationale: impact",
+      "where": "summary; What's changing; Scope; rationale: risk",
       "type": "record",
-      "claim": "Teams event organisers can select and share videos stored in OneDrive.",
+      "claim": "Organisers and producers can select videos stored in OneDrive for sharing in Teams events.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "Organizers and producers will be able to select and share videos stored in OneDrive directly within Teams events configured with Manage what attendees see",
@@ -37,20 +43,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Scope: Who; rationale: impact",
+      "where": "title; What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Event producers can also select and share these videos.",
-      "status": "supported",
-      "source": "Message Center post MC1506734",
-      "quote": "Organizers and producers will be able to select and share videos stored in OneDrive directly within Teams events configured with Manage what attendees see",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Selected OneDrive videos can be presented on stage.",
+      "claim": "Organisers and producers can present the selected OneDrive video on stage.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "Organizers and producers using Manage what attendees see can load videos from OneDrive and present them on stage",
@@ -58,8 +53,8 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing; Why it matters",
+      "n": 3,
+      "where": "What's changing",
       "type": "record",
       "claim": "Presenting a OneDrive video does not require screen sharing a local media player.",
       "status": "supported",
@@ -69,8 +64,8 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What's changing; Why it matters",
+      "n": 4,
+      "where": "What's changing",
       "type": "record",
       "claim": "Presenting a OneDrive video does not require embedding it in PowerPoint.",
       "status": "supported",
@@ -80,10 +75,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap places video upload in the Manage view options.",
+      "claim": "The roadmap describes uploading the video through the Manage view options in an event or meeting.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now upload videos directly into a Teams event or meeting from OneDrive from the \"Manage view\" options",
@@ -91,10 +86,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "summary; What's changing; Scope: Prerequisites; rationale: risk",
+      "n": 6,
+      "where": "summary; What's changing; Scope: Prerequisites",
       "type": "record",
-      "claim": "The roadmap requires the organiser to have turned on Manage what attendees see mode.",
+      "claim": "The roadmap requires the organiser to have turned on Manage what attendees see.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "when an organizer has turned on Manage What Attendees See mode.",
@@ -102,7 +97,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "What's changing; rationale: impact",
       "type": "record",
       "claim": "Microsoft describes smoother, higher-quality playback for attendees.",
@@ -113,10 +108,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "What's changing; Scope: Who; Open questions",
       "type": "record",
-      "claim": "The notice describes events optimized for scale rather than explicitly including meetings.",
+      "claim": "The notice names events optimized for scale rather than also naming meetings.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "Microsoft Teams will soon support sharing video directly from OneDrive during Teams events that are optimized for scale (previously called town halls).",
@@ -124,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice says these events were previously called town halls.",
+      "claim": "The notice says events optimized for scale were previously called town halls.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "Teams events that are optimized for scale (previously called town halls).",
@@ -135,10 +130,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Organisers and producers receive built-in controls to start video playback.",
+      "claim": "Built-in controls let organisers and producers start video playback.",
+      "status": "supported",
+      "source": "Message Center post MC1506734",
+      "quote": "will have access to built-in controls to start and pause video playback during events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Built-in controls let organisers and producers pause video playback.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "will have access to built-in controls to start and pause video playback during events.",
@@ -147,28 +153,17 @@
     },
     {
       "n": 12,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The built-in playback controls can pause the video.",
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the preloaded OneDrive video feature itself.",
       "status": "supported",
-      "source": "Message Center post MC1506734",
-      "quote": "will have access to built-in controls to start and pause video playback during events.",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/microsoftteams \"OneDrive\" \"preloaded\"; \"OneDrive\" \"Manage view\"; opened plan-events, events-licensing and manage-meeting-presentation-experience. No feature description found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific preloaded OneDrive video feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"preloaded video\"; Teams preloaded video OneDrive Manage view supported clients mobile price meter license. Opened learn.microsoft.com/microsoftteams/plan-events and events-licensing; results described other video features, not this option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -179,10 +174,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is November CY2026.",
+      "claim": "The roadmap target date is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"November CY2026\"",
@@ -190,43 +185,76 @@
       "fix": null
     },
     {
+      "n": 15,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 16,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "claim": "Targeted Release is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "front matter: platforms; What's changing; Risk assessment: Change & support; Scope: Platforms",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Mac.",
+      "claim": "The roadmap lists GCC.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -234,7 +262,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-11-11T00:52:46.",
@@ -245,10 +273,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1506734 was updated on 8 December 2026.",
+      "claim": "The supplied notice was updated on 8 December 2026.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "Updated December 8, 2026: We have updated the timeline and content.",
@@ -256,21 +284,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The notice places the start of Targeted Release in Worldwide in mid-November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1506734",
-      "quote": "Targeted Release (Worldwide): Rollout will begin in mid-November 2026 (previously early November)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The notice places the end of Targeted Release in early December 2026.",
+      "claim": "The notice gives Worldwide as the Targeted Release scope.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "Targeted Release (Worldwide): Rollout will begin in mid-November 2026 (previously early November) and end in early December 2026.",
@@ -278,21 +295,32 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 25,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "General Availability rollout for Worldwide and GCC begins in early December 2026.",
+      "claim": "The notice gives mid-November 2026 as the Targeted Release start.",
       "status": "supported",
       "source": "Message Center post MC1506734",
-      "quote": "General Availability (Worldwide, GCC): Rollout will begin in early December 2026",
+      "quote": "Targeted Release (Worldwide): Rollout will begin in mid-November 2026 (previously early November)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Scope: Rollout; front matter: changes",
+      "n": 26,
+      "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The notice expects General Availability rollout to complete by end December 2026.",
+      "claim": "The notice gives early December 2026 as the Targeted Release end.",
+      "status": "supported",
+      "source": "Message Center post MC1506734",
+      "quote": "Targeted Release (Worldwide): Rollout will begin in mid-November 2026 (previously early November) and end in early December 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The notice gives Worldwide and GCC as the General Availability scope.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "General Availability (Worldwide, GCC): Rollout will begin in early December 2026 and is expected to complete by end December 2026 (previously early December).",
@@ -300,7 +328,29 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
+      "where": "What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The notice gives early December 2026 as the General Availability start.",
+      "status": "supported",
+      "source": "Message Center post MC1506734",
+      "quote": "General Availability (Worldwide, GCC): Rollout will begin in early December 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The notice expects General Availability rollout to complete by end December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1506734",
+      "quote": "is expected to complete by end December 2026 (previously early December).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The notice says GCCH tenants are not impacted.",
@@ -311,7 +361,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 31,
       "where": "What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The notice says DoD tenants are not impacted.",
@@ -322,21 +372,21 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 32,
       "where": "summary; Why it matters; rationale: risk",
       "type": "record",
       "claim": "Microsoft's notice requires no administrator action.",
       "status": "supported",
       "source": "Message Center post MC1506734",
-      "quote": "[Action required and recommendations]\n\nNo action is required.",
+      "quote": "No action is required.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 33,
       "where": "Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends informing event organisers and producers about sharing OneDrive videos.",
+      "claim": "Microsoft recommends informing event organisers and producers about OneDrive video sharing.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "Inform Teams event organizers and producers that they can share videos directly from OneDrive in Teams events configured with Manage what attendees see.",
@@ -344,10 +394,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "Why it matters; Risk assessment: Data exposure; Cost and licensing",
       "type": "record",
-      "claim": "Microsoft recommends storing the videos in OneDrive with appropriate permissions before using them.",
+      "claim": "Microsoft recommends storing videos in OneDrive with appropriate permissions before using them.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "Ensure that organizers and producers store videos in OneDrive with the appropriate permissions before using them in events.",
@@ -355,10 +405,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends reviewing guidance that tells producers to screen share local videos or embed them in PowerPoint.",
+      "claim": "Microsoft recommends reviewing guidance that recommends screen sharing local videos or embedding them in PowerPoint.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "Review and update internal event production guidance that recommends screen sharing locally played videos or embedding videos in PowerPoint.",
@@ -366,10 +416,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "Governance guidance: At rollout",
       "type": "record",
-      "claim": "Microsoft says it will update the notice with new documentation.",
+      "claim": "Microsoft says the notice will be updated with new documentation.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "We will update this post with new documentation.",
@@ -377,32 +427,21 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 37,
       "where": "Why it matters; Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not described how file permissions are checked when the video is played to event attendees.",
+      "claim": "Microsoft has not described how OneDrive permissions are checked during this event playback or interact with attendees.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"OneDrive\" \"Manage view\" permissions attendees stage; \"OneDrive\" \"video\" \"events\" \"Manage\" permissions licensing preloaded. Opened learn.microsoft.com/sharepoint/collaboration-options and microsoftteams/plan-events; neither explains event playback permission checks.",
+      "quote": "Searched: Teams preloaded video OneDrive events admin policy permissions license price. Opened plan-events, collaboration-options and the supplied notice; no playback permission mechanism found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Data exposure; Scope: Prerequisites",
-      "type": "record",
-      "claim": "The video being presented is a selected file stored in OneDrive.",
-      "status": "supported",
-      "source": "Message Center post MC1506734",
-      "quote": "Organizers and producers will be able to select and share videos stored in OneDrive directly within Teams events",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Manage what attendees see allows organisers to control the content shared on screen.",
+      "claim": "Manage what attendees see lets organisers control the content shared on screen.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
       "quote": "When this option is enabled, meeting organizers can control what content is shared on screen and who's video is visible.",
@@ -410,10 +449,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Manage what attendees see allows organisers to control whose video is visible.",
+      "claim": "Manage what attendees see lets organisers control whose video is visible.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
       "quote": "When this option is enabled, meeting organizers can control what content is shared on screen and who's video is visible.",
@@ -421,10 +460,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Organisers must intentionally bring shared content and video on screen before attendees see it.",
+      "claim": "Organisers must intentionally bring shared content and video on screen before attendees can see it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
       "quote": "Organizers must intentionally bring shared content and video on screen before attendees can see it.",
@@ -432,21 +471,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 41,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Learn does not state whether the new OneDrive video option follows that same bring-on-screen step.",
+      "claim": "Learn does not state whether the new OneDrive video follows that same bring-on-screen step.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"OneDrive\" \"Manage view\" permissions attendees stage; \"Teams\" \"preloaded video\". Opened learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience and plan-events; neither describes staging for the new OneDrive video option.",
+      "quote": "Searched: \"OneDrive\" \"Manage view\"; site:learn.microsoft.com/microsoftteams \"OneDrive\" \"preloaded\". Opened manage-meeting-presentation-experience and plan-events; neither describes the new OneDrive video's staging steps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 42,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The notice describes human selection and playback controls, not autonomous action.",
+      "claim": "The notice describes human selection and playback controls, not autonomous actions.",
       "status": "supported",
       "source": "Message Center post MC1506734",
       "quote": "Organizers and producers will be able to select and share videos stored in OneDrive directly within Teams events configured with Manage what attendees see and will have access to built-in controls to start and pause video playback during events.",
@@ -454,76 +493,76 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Change & support; Scope: Who; Open questions",
-      "type": "record",
-      "claim": "The roadmap description includes meetings as well as events.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can now upload videos directly into a Teams event or meeting from OneDrive",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "absence",
-      "claim": "Microsoft has not stated whether the new Manage view video option appears on other clients.",
+      "claim": "Microsoft has not stated whether the new Manage view video option appears on clients beyond the roadmap's Desktop and Mac.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams preloaded video OneDrive Manage view supported clients mobile price meter license. Opened learn.microsoft.com/microsoftteams/plan-events; results discuss general video playback and VDI, not client availability for this option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no price specific to this OneDrive video feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams preloaded video OneDrive Manage view supported clients mobile price meter license; \"OneDrive\" \"video\" \"events\" \"Manage\" permissions licensing preloaded. Opened learn.microsoft.com/microsoftteams/events-licensing; no feature-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to this OneDrive video feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams preloaded video OneDrive Manage view supported clients mobile price meter license. Opened learn.microsoft.com/microsoftteams/events-licensing; search results and licensing text name no meter for this event video option.",
+      "quote": "Searched: \"Manage what attendees see\" admin policy events clients templates. Opened plan-events and read the roadmap and supplied notice; no other-client statement for this option found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Teams events licensing page lists Manage what attendees see under Advanced event features.",
+      "type": "absence",
+      "claim": "Microsoft publishes no price specific to preloaded OneDrive video in Teams events.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features.\nManage what attendees see | Organizers can decide who to spotlight during an event while others are hidden from view.",
+      "source": null,
+      "quote": "Searched: Teams preloaded video OneDrive events admin policy permissions license price. Opened events-licensing and plan-events; no feature-specific price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Access to the full Teams events feature set requires a licence from the Advanced event features category.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to this OneDrive video option.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "To access the full set of Teams events features, users must have a license from the Advanced event features category.",
+      "source": null,
+      "quote": "Searched: Teams preloaded video OneDrive events admin policy permissions license price. Opened events-licensing and plan-events; no meter for this option found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Cost and licensing; front matter: licensing.notes",
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The Advanced event features Enterprise entry lists Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7.",
+      "claim": "The licensing model is included, based on the published entitlement for the surrounding advanced event capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Manage what attendees see is listed among Advanced event features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "| Manage what attendees see | Organizers can decide who to spotlight during an event while others are hidden from view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing; front matter: licensing.notes; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "The briefing gives an Advanced event features licence as the access requirement without the service-plan qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "To use advanced event features, the Microsoft Teams Events service plan must be enabled.",
+      "severity": "blocker",
+      "fix": "After the Advanced event features licence requirement in Cost and licensing, add: 'The Microsoft Teams Events service plan must also be enabled to use advanced event features.' Add the same qualification to licensing.notes. Change the licence-check bullet to: 'Confirm which organisers hold an Advanced event features licence and have the Microsoft Teams Events service plan enabled.' Source: https://learn.microsoft.com/microsoftteams/events-licensing."
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The advanced Enterprise category lists Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "| Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 |",
@@ -531,10 +570,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing; front matter: licensing.notes",
+      "n": 50,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Advanced event features EDU entry lists Office 365 and Microsoft 365 A3 and A5 for Faculty.",
+      "claim": "The advanced EDU category lists Office 365 and Microsoft 365 A3 and A5 for Faculty.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Office 365 A3 for Faculty, A5 for FacultyMicrosoft 365 A3 for Faculty, A5 for Faculty",
@@ -542,10 +581,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing; front matter: licensing.notes",
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Teams Premium Legacy is also in the Advanced event features category.",
+      "claim": "Teams Premium Legacy is included in the advanced category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "| Other | Microsoft Teams ExploratoryMicrosoft Teams TrialMicrosoft Teams Essentials | Teams Premium Legacy |",
@@ -553,51 +592,40 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included, based on the published entitlement for the surrounding event capability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Advanced event features: These licenses provide the full Teams events feature set. They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Prerequisites; Open questions",
-      "type": "absence",
-      "claim": "A licence requirement specific to the new OneDrive video option is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams preloaded video OneDrive Manage view supported clients mobile price meter license. Opened learn.microsoft.com/microsoftteams/events-licensing and plan-events; neither names this option's licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[0].ui; Governance controls: first table row",
-      "type": "admin-path",
-      "claim": "The custom template option is at Teams admin center > Meetings > Meeting templates > Add > Meeting engagement > Manage what attendees see.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/create-custom-meeting-template",
-      "quote": "In the Teams admin center, expand Meetings and select Meeting templates.\nSelect Add.\n### Meeting engagement\nManage what attendees see | When On, meeting organizers can preview and approve content being shared on screen before other meeting participants can see it.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 52,
-      "where": "controls[0].api; Governance controls: first table row",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions",
       "type": "absence",
-      "claim": "No automation operation is documented to set or lock Manage what attendees see inside a custom meeting template.",
+      "claim": "A licence requirement specific to OneDrive video in events is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Manage what attendees see\" \"template\" PowerShell Set CsTeamsMeetingTemplateConfiguration. Opened learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmeetingtemplateconfiguration: read only; results show no option setter.",
+      "quote": "Searched: Teams preloaded video OneDrive events admin policy permissions license price. Opened events-licensing and plan-events; only surrounding event entitlements found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The template control is at Teams admin center > Meetings > Meeting templates > Add > Meeting engagement > Manage what attendees see.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/create-custom-meeting-template",
+      "quote": "In the Teams admin center, expand **Meetings** and select **Meeting templates**.\n2. Select **Add**.\n... ### Meeting engagement\n... | Manage what attendees see |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented automation sets or locks Manage what attendees see inside a custom meeting template.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"TeamsMeetingTemplateConfiguration\". Opened Get-CsTeamsMeetingTemplateConfiguration: read only; read Set-CsTeamsMeetingTemplatePermissionPolicy search results: assignment/visibility, not option editing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "controls[0].note; Governance controls; Governance guidance: Before rollout",
       "type": "licensing",
       "claim": "Custom meeting templates require Teams Premium.",
@@ -608,74 +636,107 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The documentation does not state that this custom meeting-template option applies to events optimized for scale.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"custom meeting templates\" \"events\" \"town halls\". Opened learn.microsoft.com/microsoftteams/create-custom-meeting-template, plan-events and manage-meeting-presentation-experience; no explicit event applicability found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "A template can preset the option and prevent the organiser changing it by selecting the option and then lock.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/create-custom-meeting-template",
-      "quote": "Default value - This is the value that's applied to a meeting when the template is used.\nTo prevent the meeting organizer from changing an option, select the option and then select lock.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 56,
-      "where": "controls[1]; summary; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "There is no documented admin policy on either surface for the event organiser's Manage what attendees see option.",
+      "where": "controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Custom meeting templates are tenant-stored configuration.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Manage what attendees see\" events admin policy templates town halls. Opened learn.microsoft.com/microsoftteams/plan-events: Admins: No control. Also opened manage-meeting-presentation-experience: Admin policy: No; Template: Yes.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmeetingtemplateconfiguration",
+      "quote": "This cmdlet fetches the custom meeting templates stored on the tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "front matter: defaultState; controls[1].note; rationale: risk",
-      "type": "default",
-      "claim": "The video feature is user-opt-in: organisers or producers choose to select and play a video, with no feature-specific administrator enablement documented.",
+      "where": "controls[0].note; Governance controls",
+      "type": "admin-path",
+      "claim": "Selecting the template option and then lock prevents the organiser from changing it.",
       "status": "supported",
-      "source": "Message Center post MC1506734",
-      "quote": "No action is required.\nOrganizers and producers will be able to select and share videos stored in OneDrive directly within Teams events configured with Manage what attendees see",
+      "source": "https://learn.microsoft.com/microsoftteams/create-custom-meeting-template",
+      "quote": "To prevent the meeting organizer from changing an option, select the option and then select **lock**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Governance controls: final paragraph",
-      "type": "applicability",
-      "claim": "OneDrive sharing permissions remain an existing control over the video file itself.",
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The custom meeting template page describes meetings without stating its application to events optimized for scale.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/collaboration-options",
-      "quote": "When users share a file or folder, they can choose from several types of sharing links that offer different levels of permissions.",
+      "source": null,
+      "quote": "Searched: \"custom meeting templates\" \"events\" \"town halls\". Opened create-custom-meeting-template and plan-events; no application of this custom meeting option to optimized events stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Governance controls: final paragraph; front matter: defaultState",
+      "where": "controls[1].ui; controls[1].api; summary; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "Learn documents no control specific to OneDrive video in Teams events.",
+      "claim": "Learn documents no admin policy, in the UI or automation, specifically for organisers using Manage what attendees see in events.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"OneDrive video\" \"policy\"; Teams preloaded video OneDrive events Manage view video licensing admin policy permissions. Opened learn.microsoft.com/microsoftteams/plan-events and manage-meeting-presentation-experience; no control specific to this option found.",
+      "quote": "Searched: \"Manage what attendees see\" \"PowerShell\". Opened plan-events and manage-meeting-presentation-experience: no admin control/policy; no setting found in PowerShell results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The events planning page describes Manage what attendees see as an organiser-controlled capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "| [Manage what attendees see](https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16) | No control. | Can decide who to spotlight during an event. Others are hidden from view. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "OneDrive sharing permissions remain a control over access to the file itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/collaboration-options",
+      "quote": "*Specific people* links require the user to specify a list of people who will have access to the file or folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Learn documents no control specific to preloaded OneDrive video in events.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams preloaded video OneDrive events admin policy permissions license price. Opened plan-events, create-custom-meeting-template and Get-CsTeamsMeetingTemplateConfiguration; no specific control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A custom meeting template can set Manage what attendees see on or off and enforce the value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies",
+      "quote": "Can be set to **On** or *Off* and can enforce the setting or allow the meeting organizer to change it.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies to sources; its Manage what attendees see row explicitly documents both On and Off and enforcement."
+    },
+    {
+      "n": 64,
+      "where": "front matter: defaultState; summary; rationale: risk",
+      "type": "default",
+      "claim": "The feature is user-opt-in: organisers or producers select and play a video, with no documented feature-specific admin enablement switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams preloaded video OneDrive events admin policy permissions license price. Opened plan-events and presentation-experience; read MC1506734: users select videos and start playback, no action required; no enablement switch found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-08T20:04:52.853Z",
+    "at": "2026-12-16T04:07:29.427Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -763,6 +824,12 @@
       "date": "2026-11-29",
       "status": "verified-with-gaps",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-08",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

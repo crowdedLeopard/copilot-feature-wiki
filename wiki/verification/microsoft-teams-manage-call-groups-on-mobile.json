@@ -3,7 +3,7 @@
   "roadmapId": 578860,
   "title": "Microsoft Teams: manage call groups from Teams on Mobile",
   "status": "verified-with-gaps",
-  "date": "2026-12-10",
+  "date": "2026-12-16",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,98 +22,10 @@
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its rollout information, licensing and calling-policy controls are supported. Minor corrections would complete the membership-management route and cite the reference confirming group policy assignment.",
+  "summary": "The mobile rollout, Teams Phone entitlement and existing calling controls are supported by Microsoft's notice and documentation. Two minor corrections remain: cite the calling-policy group-assignment reference and complete the membership-editing route beyond the group-management screen.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Microsoft Teams users can create their call group directly from Teams on Mobile.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can create and manage their call group directly from Teams on Mobile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing; rationale: impact",
-      "type": "record",
-      "claim": "Users can manage their existing call group from Teams on Mobile.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can create and manage their call group directly from Teams on Mobile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Mobile call group management lets users add members.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "They can add or remove members, configure how the group should ring",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Mobile call group management lets users remove members.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "They can add or remove members, configure how the group should ring",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "Users can configure how their call group rings from Mobile.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "They can add or remove members, configure how the group should ring",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Users can forward incoming calls to their call group from Mobile.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "choose to forward or simultaneously ring incoming calls to their call group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "Users can make their call group ring at the same time as their own devices.",
-      "status": "supported",
-      "source": "Message Center post MC1552390",
-      "quote": "users can forward their calls to the group or ring the group at the same time as their own devices, using the call handling options in Calling settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The planned Mobile capability removes the need to switch to desktop to manage a call group.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This makes it easier for users to manage how their calls are handled without needing to switch to the desktop experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -124,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 2,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is December CY2026.",
@@ -135,7 +47,18 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -146,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -157,208 +80,87 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android and iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Users can create and manage their call group directly from Teams on Mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can create and manage their call group directly from Teams on Mobile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Users can add call group members on Mobile.",
+      "status": "supported",
+      "source": "Message Center post MC1552390",
+      "quote": "Add or remove members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Users can remove call group members on Mobile.",
+      "status": "supported",
+      "source": "Message Center post MC1552390",
+      "quote": "Add or remove members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Users can configure how their call group rings from Mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "They can add or remove members, configure how the group should ring, and choose to forward or simultaneously ring incoming calls to their call group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users can forward incoming calls to their call group from Mobile.",
+      "status": "supported",
+      "source": "Message Center post MC1552390",
+      "quote": "Once the call group is set up, users can forward their calls to the group or ring the group at the same time as their own devices, using the call handling options in Calling settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Users can have their call group ring alongside their own devices using Mobile Calling settings.",
+      "status": "supported",
+      "source": "Message Center post MC1552390",
+      "quote": "Once the call group is set up, users can forward their calls to the group or ring the group at the same time as their own devices, using the call handling options in Calling settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 13,
-      "where": "front matter: platforms; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "Android is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: platforms; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "iOS is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: defaultState; Why it matters; Governance guidance: At rollout; rationale: impact",
-      "type": "default",
-      "claim": "The default is on: eligible users receive the Manage call group screen as rollout reaches them without administrator enablement.",
-      "status": "supported",
-      "source": "Message Center post MC1552390",
-      "quote": "Once available, eligible users will see Manage call group in the Calling settings of Teams on Mobile. ... No admin action is required before rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.model and notes; summary; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "The Mobile experience is included for users with a Teams Phone licence.",
-      "status": "supported",
-      "source": "Message Center post MC1552390",
-      "quote": "This feature is available to users with a Teams Phone license and uses the existing calling policy that controls call groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Learn requires users to be assigned a Microsoft Teams Phone licence to set up and use call sharing and group call pickup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup",
-      "quote": "Users must be assigned a Microsoft Teams Phone license to set up and use call sharing and group call pickup.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The supplied notice names no other licence, meter or charge for the Mobile experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Read supplied MC1552390 in full for licences, meters and charges. Its entitlement paragraph names Teams Phone; no additional licence, meter or charge is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The call-group calling-policy control is at Teams admin center > Voice > Calling policies > policy > Edit > Inbound calls can be routed to call groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "select Voice > Calling policies. ... Select the policy or policies that you want to modify, and then select Edit. ... Inbound calls can be routed to call groups",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AllowCallGroups $true enables call groups and routing inbound calls to them in the specified calling policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "Set-CsTeamsCallingPolicy [-Identity] <string> ... [-AllowCallGroups <boolean>]. Enables the user to configure call groups in the Microsoft Teams client and that inbound calls should be routed to call groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].note; summary; Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "record",
-      "claim": "Users whose calling policy turns off call groups cannot use call group management on Mobile.",
-      "status": "supported",
-      "source": "Message Center post MC1552390",
-      "quote": "If call groups are turned off for a user in their calling policy, they won't be able to use the feature on Mobile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].note; Governance controls table",
-      "type": "applicability",
-      "claim": "Calling policies can be assigned to users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy?view=teams-ps",
-      "quote": "Assigns a specific Teams Calling Policy to a user, a group of users, or sets the Global policy instance.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy?view=teams-ps to sources to substantiate calling-policy group assignment; the cited calling-policy overview qualifies group assignment with 'if supported for the policy type'."
-    },
-    {
-      "n": 24,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Users > Manage users > user > Voice > Call answering rules > Ring user's devices > Also allow > Group call pickup > Manage call group reaches the user's group-management screen.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup",
-      "quote": "Ring user's devices and select Group call pickup from the Also allow dropdown. ... Select Manage call group and select Add people to add the appropriate users to the call group. ... From the dropdown, select the appropriate call group order.",
-      "severity": "minor",
-      "fix": "For controls[1].ui and its rendered table row, extend the membership-editing route to 'Users > Manage users > user > Voice > Call answering rules > Ring user's devices > Also allow > Group call pickup > Manage call group > Add people'. Add to its existing note: 'In Manage call group, select the appropriate call group order from the dropdown.' The After rollout route can remain unchanged because that instruction only reviews the group."
-    },
-    {
-      "n": 25,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsUserCallingSettings -Identity <user SIP address or ObjectId> -CallGroupOrder InOrder -CallGroupTargets <array of members> sets the specified user's call group members and order.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
-      "quote": "Set-CsUserCallingSettings -Identity <String> -CallGroupOrder <String> -CallGroupTargets <Array> ... The supported values are Simultaneous and InOrder. ... A user or resource account can be specified using the ObjectId or SIP address.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[1].note; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "CallGroupTargets must contain the full membership and overwrites the current group membership.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
-      "quote": "The members of the Call Group. You need to always specify the full set of members as the parameter value. What you set here will overwrite the current call group membership.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[1].note; Governance controls table; Open questions",
-      "type": "behaviour",
-      "claim": "InOrder is supported only for call groups with five or fewer members.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
-      "quote": "You can only use InOrder, if the call group has 5 or less members.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The second control row edits the specified user's call group rather than enabling or disabling the Mobile management screen.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
-      "quote": "This cmdlet sets call forwarding, simultaneous ringing, call group, delegation, and other applicable call-handling settings for the specified user or resource account.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[2].ui and controls[2].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no separate UI or API switch specifically for call group management on Teams on Mobile as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams mobile manage call group separate policy setting enable disable mobile call groups'; 'Teams mobile call group PowerShell enable disable'. Opened call-sharing-and-group-call-pickup, teams-calling-policy, settings-policies-reference and Set-CsTeamsCallingPolicy; no separate switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[2].note; Why it matters; Governance controls; rationale: risk",
-      "type": "record",
-      "claim": "The Mobile feature uses the same controls as the desktop experience.",
-      "status": "supported",
-      "source": "Message Center post MC1552390",
-      "quote": "Manage call groups on Mobile uses the same controls as the desktop experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
       "where": "What's changing; Governance guidance: At rollout; rationale: impact",
       "type": "record",
-      "claim": "Users reach Manage call group in Teams on Mobile through Settings > Calling > Manage call group.",
+      "claim": "The Mobile route is Settings > Calling > Manage call group.",
       "status": "supported",
       "source": "Message Center post MC1552390",
       "quote": "From Settings, users can open Calling and select Manage call group to view their current call group or create a new one.",
@@ -366,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "Mobile users can view their current call group and its members.",
+      "claim": "Users can view their current call group and its members on Mobile.",
       "status": "supported",
       "source": "Message Center post MC1552390",
       "quote": "View their current call group and its members.",
@@ -377,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice names Everyone at once and In the order below as the Mobile ring-order choices.",
+      "claim": "Everyone at once is a ring choice on Mobile.",
       "status": "supported",
       "source": "Message Center post MC1552390",
       "quote": "Choose how the group rings: Everyone at once or In the order below.",
@@ -388,10 +190,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 16,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can reorder members when ring order matters.",
+      "claim": "In the order below is a ring choice on Mobile.",
+      "status": "supported",
+      "source": "Message Center post MC1552390",
+      "quote": "Choose how the group rings: Everyone at once or In the order below.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Users can reorder members on Mobile.",
       "status": "supported",
       "source": "Message Center post MC1552390",
       "quote": "Reorder members when the ring order matters.",
@@ -399,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance controls; rationale: risk",
+      "n": 18,
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "Changes made on Mobile apply to the same call group settings managed on desktop.",
+      "claim": "Mobile changes apply to the same call group settings users manage on desktop.",
       "status": "supported",
       "source": "Message Center post MC1552390",
       "quote": "Changes made on Mobile apply to the same call group settings that users manage on desktop.",
@@ -410,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 19,
       "where": "What's changing",
       "type": "record",
       "claim": "Mobile does not introduce a separate call group.",
@@ -421,7 +234,18 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 20,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The notice says changing a call group previously required going to desktop.",
+      "status": "supported",
+      "source": "Message Center post MC1552390",
+      "quote": "Call groups let colleagues answer calls on a user's behalf, but changing one today means going to the desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1552390 was published on 2026-11-13.",
@@ -432,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 22,
       "where": "What's changing; Why it matters; Scope; Governance guidance: At rollout",
       "type": "record",
-      "claim": "MC1552390 gives early December 2026 as the start of the Worldwide General Availability rollout.",
+      "claim": "The notice schedules Worldwide General Availability rollout to begin in early December 2026.",
       "status": "supported",
       "source": "Message Center post MC1552390",
       "quote": "General Availability (Worldwide): We will begin rolling out on early December 2026 and expect to complete by mid December 2026.",
@@ -443,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 23,
       "where": "What's changing; Why it matters; Scope; Governance guidance: At rollout",
       "type": "record",
-      "claim": "MC1552390 expects the rollout to finish by mid December 2026.",
+      "claim": "The notice expects rollout completion by mid December 2026.",
       "status": "supported",
       "source": "Message Center post MC1552390",
       "quote": "General Availability (Worldwide): We will begin rolling out on early December 2026 and expect to complete by mid December 2026.",
@@ -454,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 24,
       "where": "What's changing",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
@@ -465,43 +289,21 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "The Learn call-group page has no mobile-specific management steps at the time of writing in December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'call groups Mobile Settings Calling'. Read Call sharing and group call pickup in full; its configuration sections are Use Teams admin center and Use PowerShell, with no mobile management steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Call groups share incoming calls with colleagues who can answer while the user is unavailable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup",
-      "quote": "The call sharing and group call pickup features of Microsoft Teams let users share their incoming calls with colleagues so that the colleagues can answer calls that occur while the user is unavailable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Why it matters",
-      "type": "record",
-      "claim": "The notice says changing a call group previously meant going to desktop.",
+      "n": 25,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The default state is on: eligible users receive the Mobile screen as the rollout reaches them.",
       "status": "supported",
       "source": "Message Center post MC1552390",
-      "quote": "Call groups let colleagues answer calls on a user's behalf, but changing one today means going to the desktop.",
+      "quote": "Once available, eligible users will see Manage call group in the Calling settings of Teams on Mobile.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 26,
       "where": "summary; Why it matters",
       "type": "record",
-      "claim": "Microsoft says no administrator action is required before rollout.",
+      "claim": "No admin action is required before rollout.",
       "status": "supported",
       "source": "Message Center post MC1552390",
       "quote": "No admin action is required before rollout.",
@@ -509,13 +311,211 @@
       "fix": null
     },
     {
+      "n": 27,
+      "where": "front matter: licensing.model; summary; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The Mobile capability is included for users with a Teams Phone licence.",
+      "status": "supported",
+      "source": "Message Center post MC1552390",
+      "quote": "This feature is available to users with a Teams Phone license and uses the existing calling policy that controls call groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn requires a Microsoft Teams Phone licence to set up and use call sharing and group call pickup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup",
+      "quote": "Users must be assigned a Microsoft Teams Phone license to set up and use call sharing and group call pickup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The notice names no other licence for the Mobile experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Mobile call group license. Read MC1552390 in full and Learn call-sharing-and-group-call-pickup; the notice names Teams Phone and no additional Mobile licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The notice names no meter for the Mobile experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Mobile call group license. Read MC1552390 in full and Learn call-sharing-and-group-call-pickup; no meter is named in the notice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The notice names no charge for the Mobile experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Mobile call group license. Read MC1552390 in full and Learn call-sharing-and-group-call-pickup; the notice publishes no Mobile charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The Learn call group page has no mobile-specific management steps at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Mobile Manage call group separate policy setting call groups mobile Settings Calling. Read call-sharing-and-group-call-pickup in full: admin-center and PowerShell steps, but no Mobile management steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Call groups share incoming calls with colleagues so they can answer while the user is unavailable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup",
+      "quote": "The call sharing and group call pickup features of Microsoft Teams let users share their incoming calls with colleagues so that the colleagues can answer calls that occur while the user is unavailable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "summary; controls[0].note; Why it matters; Governance controls; rationale: risk",
+      "type": "record",
+      "claim": "Mobile call group management uses the existing calling policy and the same controls as desktop.",
+      "status": "supported",
+      "source": "Message Center post MC1552390",
+      "quote": "This feature is available to users with a Teams Phone license and uses the existing calling policy that controls call groups. ... Manage call groups on Mobile uses the same controls as the desktop experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Risk assessment: Security & identity; Change & support; Scope",
+      "type": "record",
+      "claim": "Users with call groups turned off in their calling policy cannot use the feature on Mobile.",
+      "status": "supported",
+      "source": "Message Center post MC1552390",
+      "quote": "If call groups are turned off for a user in their calling policy, they won't be able to use the feature on Mobile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Teams admin center > Voice > Calling policies > policy > Edit > Inbound calls can be routed to call groups reaches the policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "select Voice > Calling policies. ... Select the policy or policies that you want to modify, and then select Edit. ... Inbound calls can be routed to call groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AllowCallGroups $true enables call groups and routing to them for that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
+      "quote": "Set-CsTeamsCallingPolicy ... [-Identity] <string> ... [-AllowCallGroups <boolean>] ... Enables the user to configure call groups in the Microsoft Teams client and that inbound calls should be routed to call groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls table",
+      "type": "applicability",
+      "claim": "Calling policies can be assigned to users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy?view=teams-ps",
+      "quote": "Assigns a specific Teams Calling Policy to a user, a group of users, or sets the Global policy instance.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy?view=teams-ps to sources for the statement 'Assign the policy to users or groups.'"
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Users > Manage users > user > Voice > Call answering rules > Ring user's devices > Also allow > Group call pickup > Manage call group reaches the user's group-management screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup",
+      "quote": "Ring user's devices and select Group call pickup from the Also allow dropdown. ... Select Manage call group and select Add people to add the appropriate users to the call group. ... From the dropdown, select the appropriate call group order.",
+      "severity": "minor",
+      "fix": "Extend controls[1].ui.path and its rendered table path to 'Users > Manage users > user > Voice > Call answering rules > Ring user's devices > Also allow > Group call pickup > Manage call group > Add people'. Append to the note: 'In Manage call group, select the appropriate call group order from the dropdown.' Keep the After rollout review path unchanged."
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsUserCallingSettings -Identity <user SIP address or ObjectId> -CallGroupOrder InOrder -CallGroupTargets <array of members> sets that user's group membership and ordered ringing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
+      "quote": "Set-CsUserCallingSettings -Identity user1@contoso.com -CallGroupOrder InOrder -CallGroupTargets $cgm ... A user or resource account can be specified using the ObjectId or SIP address.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Risk assessment: Autonomy & actions; Governance controls table",
+      "type": "behaviour",
+      "claim": "CallGroupTargets overwrites current group membership with the full set supplied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
+      "quote": "The members of the Call Group. You need to always specify the full set of members as the parameter value. What you set here will overwrite the current call group membership.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance controls table; Open questions",
+      "type": "behaviour",
+      "claim": "InOrder is supported only for call groups with five or fewer members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
+      "quote": "The supported values are Simultaneous and InOrder. ... You can only use InOrder, if the call group has 5 or less members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note; Governance controls table and following prose",
+      "type": "behaviour",
+      "claim": "The second control edits a user's call group rather than enabling or disabling the Mobile management screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup",
+      "quote": "You can use the Teams admin center to configure group call pickup for your users. ... Select Manage call group and select Add people to add the appropriate users to the call group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].ui; controls[2].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate UI or API switch for Mobile call group management is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams call groups mobile admin switch; Set-CsTeamsCallingPolicy mobile CallGroups. Read teams-calling-policy, call-sharing-and-group-call-pickup and Set-CsTeamsCallingPolicy; searched that reference for Mobile/mobile/CallGroup. Only the existing AllowCallGroups control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 45,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The sources describe no new identity or permission for Mobile call group management.",
+      "claim": "No new identity or permission is described for Mobile call group management.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Manage call group mobile permissions identity'. Read MC1552390, call-sharing-and-group-call-pickup and teams-calling-policy; no new identity or permission is described for this Mobile management feature.",
+      "quote": "Searched: Manage call group mobile permissions. Read MC1552390, call-sharing-and-group-call-pickup and teams-calling-policy; no new Mobile identity or permission is described.",
       "severity": null,
       "fix": null
     },
@@ -523,7 +523,7 @@
       "n": 46,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Be immediately forwarded makes calls to the user not ring the user's devices.",
+      "claim": "Be immediately forwarded sends calls onward without ringing the user's devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
       "quote": "Be immediately forwarded so that calls to the user don't ring their devices.",
@@ -556,7 +556,7 @@
       "n": 49,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Adding more than five call-group members automatically switches ring order to Everyone at once.",
+      "claim": "Adding more than five members automatically changes ring order to Everyone at once.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup",
       "quote": "If you add more than five members to a call group, the ring order automatically switches to \"Everyone at once.\"",
@@ -567,7 +567,7 @@
       "n": 50,
       "where": "Scope: Users",
       "type": "availability",
-      "claim": "Learn requires users, the call group owner and call group members to be in Teams Only deployment mode.",
+      "claim": "Users, the call group owner and members must be in Teams Only deployment mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup",
       "quote": "Users, the call group owner, and members of the call group must be in Teams Only deployment mode.",
@@ -576,31 +576,9 @@
     },
     {
       "n": 51,
-      "where": "Scope: Admin prerequisites",
-      "type": "absence",
-      "claim": "The supplied notice lists no administrator prerequisites beyond the stated calling-policy and Teams Phone licence requirements.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Read MC1552390 in full for administrator prerequisites. It names Teams Phone licensing and the existing calling policy, says no admin action is required, and lists no further administrator prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "The Teams settings and policies reference lists Inbound calls can be routed to call groups as On by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-      "quote": "| Setting | Default | Description | Inbound calls can be routed to call groups | On | This setting controls whether incoming calls can be forwarded to a call group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft directs administrators who turn off call groups to clean up affected users' call group relationships in Teams admin center to avoid incorrect routing.",
+      "claim": "Learn directs admins disabling call groups to clean up relationships in Teams admin center to avoid incorrect routing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup",
       "quote": "When you turn off call groups for users, you must clean up the call group relationships for users in the Teams admin center to avoid incorrect call routing.",
@@ -608,10 +586,32 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 52,
       "where": "Governance controls",
+      "type": "default",
+      "claim": "Inbound calls can be routed to call groups is On by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "| Inbound calls can be routed to call groups | On | This setting controls whether incoming calls can be forwarded to a call group. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: final paragraph",
       "type": "applicability",
-      "claim": "Use unanswered settings under Routing for PSTN calls takes precedence over other call forwarding settings, including call groups.",
+      "claim": "Use unanswered settings under Routing for PSTN calls takes precedence over call forwarding settings including call groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
+      "quote": "If Use unanswered settings or Send to voicemail is used, either of these settings will have precedence over other call forwarding settings like call forwarding with simultaneous ringing to delegate, call groups, or call forwarding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: final paragraph",
+      "type": "applicability",
+      "claim": "Send to voicemail under Routing for PSTN calls takes precedence over call forwarding settings including call groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
       "quote": "If Use unanswered settings or Send to voicemail is used, either of these settings will have precedence over other call forwarding settings like call forwarding with simultaneous ringing to delegate, call groups, or call forwarding.",
@@ -620,12 +620,12 @@
     },
     {
       "n": 55,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Send to voicemail under Routing for PSTN calls takes precedence over other call forwarding settings, including call groups.",
+      "where": "Scope: Admin prerequisites",
+      "type": "record",
+      "claim": "The notice lists no admin prerequisites beyond the calling policy and Teams Phone licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
-      "quote": "If Use unanswered settings or Send to voicemail is used, either of these settings will have precedence over other call forwarding settings like call forwarding with simultaneous ringing to delegate, call groups, or call forwarding.",
+      "source": "Message Center post MC1552390",
+      "quote": "This feature is available to users with a Teams Phone license and uses the existing calling policy that controls call groups. ... No admin action is required before rollout.",
       "severity": null,
       "fix": null
     },
@@ -633,16 +633,16 @@
       "n": 56,
       "where": "front matter: cost; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The low cost rating describes policy and licence checks and user communications for an experience available under Teams Phone, not a separately documented Mobile charge.",
+      "claim": "The low cost rating reflects the documented existing Teams Phone entitlement and indirect preparation work, not a published new Mobile charge.",
       "status": "supported",
       "source": "Message Center post MC1552390",
-      "quote": "We recommend that you: ... Review the calling policy assigned to the users who should be able to manage call groups, and confirm that call groups are allowed. ... Confirm that those users have a Teams Phone license. ... Inform your users",
+      "quote": "Review the calling policy assigned to the users who should be able to manage call groups, and confirm that call groups are allowed. ... Confirm that those users have a Teams Phone license. ... Inform your users",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-10T14:14:50.382Z",
+    "at": "2026-12-16T04:07:27.956Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -787,6 +787,12 @@
     {
       "date": "2026-12-08",
       "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-10",
+      "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"
     }

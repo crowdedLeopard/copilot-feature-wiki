@@ -92,15 +92,17 @@ changes:
     note: "Corrected: Microsoft Support documents a duplicate-handling choice during .pst import, so that open question is gone; gave the full Exchange admin center path to the mailbox policy; dropped the registry check from the rollout checklist."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-10"
+  status: "verified-with-gaps"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,4 +195,10 @@ The indirect costs are admin time to choose an `OutlookDataFile` value and, wher
 risk: Low. Data moves from a local file into the user's own mailbox, and the OutlookDataFile mailbox policy can deny .pst import; the main gap is that new Outlook enforces only the primary account's policy.
 cost: Low. The feature comes with new Outlook, which needs the correct Microsoft 365 or Office 365 licence; the only cost shown is admin time to decide the .pst policy and tell users.
 impact: Medium. Users moving to new Outlook for Windows who keep calendars or contacts in .pst files will notice; others see no change.
+-->
+
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Scope / record: The same calendar and contact import feature is listed for GCC in separate roadmap item 486840. | Found: "id": 486840; "title": "Outlook: Import calendars and contacts from PST file to mailbox in new Outlook for Windows"; "clouds": ["GCC"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=486840 to sources for the GCC item, its Launched status and its July CY2026 target.
 -->

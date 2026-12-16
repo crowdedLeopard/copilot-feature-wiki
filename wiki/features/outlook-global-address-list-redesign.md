@@ -95,15 +95,17 @@ changes:
     note: "Corrected the default state to on, since Microsoft says new Outlook release-note features roll out automatically; removed an unsupported statement about recipient findability, raised impact to high and added two sources."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,8 +202,8 @@ cost: Low. Using Outlook with a work mailbox needs the correct Microsoft 365 or 
 impact: High. Noticed by anyone who picks recipients from the address book in new Outlook for Windows or Outlook on the web; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisites / availability: An Exchange Online mailbox is the organizational mailbox prerequisite for this new Outlook experience. | Found: The new Outlook for Windows supports the following account types: - **Microsoft 365 work and school accounts (Exchange Online)** | Fix: Add https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types to sources for the Exchange Online mailbox prerequisite. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types
+- [supported, minor] Scope: Prerequisites / availability: An Exchange Online mailbox is the organisational mailbox prerequisite for this new Outlook experience. | Found: The new Outlook for Windows supports the following account types: Microsoft 365 work and school accounts (Exchange Online) | Fix: Add https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types to sources for the Exchange Online mailbox prerequisite. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types
 -->

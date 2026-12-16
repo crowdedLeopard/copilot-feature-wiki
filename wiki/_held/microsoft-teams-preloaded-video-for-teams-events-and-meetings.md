@@ -77,18 +77,20 @@ changes:
     note: "Action changed to review; added how to lock the template option; cited OneDrive sharing guidance; removed a checklist step with no control; GA completion now end December 2026 per MC1506734."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 64
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "9d36fdb949935b7e2e76bdec46935b7a"
 ---
 
@@ -178,4 +180,12 @@ Nothing in Learn at the time of writing (November 2026) describes a control spec
 risk: Low. The change adds a way to present a OneDrive file inside an option organisers already choose to use; Microsoft's notice asks for no admin action and Learn documents no admin policy for that option.
 cost: Low. The only cost the sources show is admin time and communication; Learn lists Manage what attendees see under Advanced event features licences, and no separate price or meter for OneDrive video is published.
 impact: Medium. Event organisers and producers who use Manage what attendees see will notice it; attendees see the playback, and other users are not affected.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing; front matter: licensing.notes; Governance guidance: Before rollout / licensing: The briefing gives an Advanced event features licence as the access requirement without the service-plan qualification. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: After the Advanced event features licence requirement in Cost and licensing, add: 'The Microsoft Teams Events service plan must also be enabled to use advanced event features.' Add the same qualification to licensing.notes. Change the licence-check bullet to: 'Confirm which organisers hold an Advanced event features licence and have the Microsoft Teams Events service plan enabled.' Source: https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls / behaviour: A custom meeting template can set Manage what attendees see on or off and enforce the value. | Found: Can be set to **On** or *Off* and can enforce the setting or allow the meeting organizer to change it. | Fix: Add https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies to sources; its Manage what attendees see row explicitly documents both On and Off and enforcement. | Source: https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies
 -->

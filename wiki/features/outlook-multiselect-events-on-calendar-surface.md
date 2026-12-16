@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 46
+  confirmed: 45
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -179,8 +181,8 @@ cost: Low. It comes with Outlook under the Microsoft 365 or Office 365 licence a
 impact: Low. Only users who select several events at once in the new Outlook calendar notice it, and no source says the calendar's existing behaviour changes.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only users who select several events at once in the new Outlook calendar notice the change. | Found: Searched: "new Outlook" "multiselect" "cancellation"; Outlook calendar multiselect events bulk delete cancellations shared calendars policy switch licence price. Read roadmap and release notes; no passage limits effects to selecting users or rules out attendee effects. | Fix: Replace the impact rationale with: "Low. The roadmap describes user-invoked bulk actions in the new Outlook calendar; it does not describe changes to existing calendar behaviour."
+- [unsupported, minor] rationale: impact / behaviour: Only users who select several events at once in the new Outlook calendar notice the change. | Found: Searched: new Outlook calendar multi-select events licensing price meter cancellation attendees shared delegated calendars; "Outlook" "multiselect" "calendar". Read roadmap and release notes; no passage limits effects to selecting users or excludes effects on meeting attendees. | Fix: Replace the impact rationale with: "Low. The roadmap describes user-invoked bulk actions in the new Outlook calendar; it does not describe changes to existing calendar behaviour."
 -->
