@@ -5,8 +5,8 @@ roadmapId: 566695
 topic: "modern-work"
 products: ["OneDrive","SharePoint"]
 summary: "The roadmap says the OneDrive and SharePoint web PDF viewer will block screen capture in Edge for PDFs whose sensitivity label lacks Copy (EXTRACT). No default or admin switch is documented; plan user communication."
-status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+status: "launched"
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Web"]
 targetDate: "August CY2026"
@@ -81,8 +81,8 @@ controls:
     note: "No setting is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
-roadmapModified: "2026-07-16T23:08:19"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T17:17:08"
 changes:
   - date: "2026-11-24"
     note: "First briefing for this item: the record shows In development with an August CY2026 target, and Microsoft Learn has no page for the feature itself."
@@ -94,19 +94,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
-version: 2
+  - date: "2026-12-16"
+    note: "Updated the status to Launched and the release phase to General Availability to match the roadmap record; re-checked the Purview path for the Copy (EXTRACT) label-permissions control against Learn."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
-  version: 2
+  status: "held"
+  date: "2026-12-16"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 42
+  confirmed: 41
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "c2aff039c0a90c8f422440157294b3d4"
+  contradicted: 1
+  attempts: 1
+  hash: "0e188cf0e4ed244a88f2869a345d2ac0"
 ---
 
 ## What's changing
@@ -115,11 +119,11 @@ The roadmap item states that the OneDrive and SharePoint web PDF viewer will blo
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. Two Learn pages give the background. The usage rights page says the Copy right (EXTRACT in policy) "enables options to copy data (including screen captures)" from the item. The Azure Rights Management page says that not granting Copy lets Rights Management prevent screen captures from many commonly used tools on Windows, and that browsers other than Edge can't prevent screen captures, a statement it extends to Office for the web. Separately, the page on sensitivity labels in SharePoint and OneDrive says that for encrypted documents in Office for the web, screen captures aren't prevented. That statement is about Office files in Office for the web and does not describe the PDF viewer.
 
-The record shows status In development with a target of August CY2026, release phases General Availability and Targeted Release, platform Web, and the Worldwide, GCC, GCC High and DoD clouds. No preview date is given. The target month has passed in the record, which was last modified on 16 July 2026, so treat the date as a plan.
+The record now shows status Launched with a target of August CY2026, release phase General Availability, platform Web, and the Worldwide, GCC, GCC High and DoD clouds. No preview date is given. The record was last modified on 16 December 2026.
 
 ## Why it matters
 
-If this ships as described, a label that withholds Copy would also start to stop screenshots of PDFs opened in the web viewer in Edge. For data owners that narrows one way labelled PDFs leave the screen. The Rights Management page itself cautions that taking a screenshot is only one way to share displayed data, so treat the block as one layer next to the label's permissions, not as proof a document cannot be shared.
+If it works as described, a label that withholds Copy would also stop screenshots of PDFs opened in the web viewer in Edge. For data owners that narrows one way labelled PDFs leave the screen. The Rights Management page itself cautions that taking a screenshot is only one way to share displayed data, so treat the block as one layer next to the label's permissions, not as proof a document cannot be shared.
 
 For service owners the cost is support load: people who capture PDFs for tickets, training material or reports will meet a block they were not told about. The item mentions no admin step, and Microsoft has not stated whether the block is on by default or what happens on arrival, so base any plan on the item's description and confirm in a test tenant.
 
@@ -153,7 +157,7 @@ Indirect cost is admin time to review which labels withhold Copy, plus user comm
 
 ## Scope
 
-The item is about users who open PDFs in the OneDrive and SharePoint web viewer in Microsoft Edge. The record lists platform Web and the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds, with General Availability and Targeted Release phases.
+The item is about users who open PDFs in the OneDrive and SharePoint web viewer in Microsoft Edge. The record lists platform Web and the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds, with the General Availability release phase.
 
 The trigger is a sensitivity label on the PDF without the Copy (EXTRACT) permission. Microsoft Learn describes support for labels on PDFs in SharePoint and OneDrive as a tenant setting that can be enabled, and notes that sensitivity labels don't support signed PDFs. Whether the new block depends on that setting is not stated.
 
@@ -164,7 +168,7 @@ The trigger is a sensitivity label on the PDF without the Copy (EXTRACT) permiss
 - List the sensitivity labels that apply encryption and withhold Copy (EXTRACT), using the label permissions control in the table below.
 - Check whether SharePoint and OneDrive support sensitivity labels on PDFs in your tenant, using the tenant setting in the table.
 - Warn the help desk and teams that capture PDFs, such as training and support staff, that the web viewer in Edge may block capture of labelled PDFs.
-- Watch the roadmap item and Message center for a rollout date, since the August CY2026 target has passed with status In development.
+- Watch the roadmap item and Message center for rollout details, since the record now shows status Launched against the August CY2026 target.
 
 ### At rollout
 
@@ -207,8 +211,10 @@ cost: Low. The only cost the sources show is admin and help desk time; no meter 
 impact: Medium. People who open label-protected PDFs without the Copy permission in the web viewer in Edge are the ones who notice; unlabelled files are outside the item's description.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].ui; Governance controls: first row / admin-path: The printed Purview route reaches Choose permissions directly after Assign permissions now. | Found: 2. Select **Assign permissions**. 3. On the **Assign permissions** pane, select **Add specific email addresses or domains**. 4. In the text box, enter the email address of the first user (or group) to add, and then select **Add**. 5. Select **Choose permissions**. | Fix: Replace controls[0].ui.path and its rendered table path with 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Assign permissions > Add specific email addresses or domains > Choose permissions'. The existing create-sensitivity-labels source confirms the navigation and Edit label; the cited encryption page confirms the remaining route. Enter the target user or group and select Add before Choose permissions; this field-entry instruction can stay outside the path. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview route reaches the label's Choose permissions control. | Found: on the **Choose protection settings for the types of items you selected** page, make sure you select **Control access**. ... **Assign permissions now** ... ### Assign permissions to specific users or groups ... #### Choose permissions | Fix: Complete controls[0].ui.path and the rendered row as 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Assign permissions to specific users or groups > user or group > Choose permissions'. The omitted page headings and selection of users or groups are documented at https://learn.microsoft.com/purview/create-sensitivity-labels and https://learn.microsoft.com/purview/encryption-sensitivity-labels; both are already cited. The pre-check's missing Solutions and Edit label are present on the first of those pages. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing / licensing: The licensing model is included under existing sensitivity-labeling licences, with the notes referring readers to the Purview service description. | Found: Sensitivity labeling, including automatic or policy-based labeling, requires a Microsoft 365 E5 license or Microsoft 365 Information Protection and Governance (IPG). | Fix: Keep licensing.model as included, but name an included plan in licensing.notes and the licensing paragraph: 'Microsoft 365 E5 includes manual sensitivity labelling, among the plans listed in the Microsoft Purview service description. Administrators and end users need the appropriate licences. No licence or price specific to this PDF viewer behaviour is published.' The cited service description's Manual Sensitivity Labeling table includes Microsoft 365 E5. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

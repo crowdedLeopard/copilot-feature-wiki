@@ -4,8 +4,8 @@ title: "Microsoft 365 admin center usage reports: what do they show, who sees na
 slug: "usage-reports"
 summary: "The Reports > Usage dashboards in the Microsoft 365 admin center show how people use Microsoft 365 services and Copilot. One tenant setting decides whether they name users, groups and sites; a limited set of admin roles can read them."
 created: "2026-11-22"
-updated: "2026-11-22"
-version: 3
+updated: "2026-12-16"
+version: 4
 tags: ["usage-reports","m365-admin-center","analytics","monitoring","privacy","adoption","m365-copilot","microsoft-graph"]
 covers: []
 sources:
@@ -73,7 +73,7 @@ controls:
       docs: "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0"
     note: "Privileged Role Administrator is the least privileged role the Graph reference names. The body sets roleDefinitionId (the reporting role), principalId (the user) and directoryScopeId (/ for tenant-wide)."
 confidence: "high"
-dependents: 10
+dependents: 28
 changes:
   - date: "2026-11-22"
     note: "New concept page on the Microsoft 365 admin center usage reports, their name-concealing setting and the roles that read them."
@@ -91,10 +91,14 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Corrected after the independent check: the Copilot usage and Credits report routes now follow Microsoft's steps, and the deleted-users bullet notes that a single day up to 28 days back can still show their usage."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
-  version: 3
+  status: "verified"
+  date: "2026-12-16"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 81
@@ -102,7 +106,7 @@ verification:
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "b881bb4cdec8704a8add92a9610edec7"
+  hash: "62e0809a10a011276f4003260d68c095"
 ---
 
 ## What it is
@@ -113,7 +117,7 @@ Microsoft 365 admin center usage reports are the dashboards under **Reports > Us
 
 - Open **Reports**, then **Usage**, and select **View more** on a service card to reach that service's report tabs.
 - Reports cover the last 7, 30, 90 and 180 days, and typically become available within 24 to 72 hours, sometimes several days. The Copilot usage report offers 7, 28, 90 or 180 days; the Copilot Credits report offers 7 or 30 days.
-- The Copilot usage report is at **Reports > Usage > Microsoft Copilot > Copilot > Usage** and the Copilot Credits report at **Reports > Usage > Microsoft Copilot > Credits**. Microsoft's reporting-options article describes **Microsoft Copilot > Usage** instead. The usage report shows enabled users, active users and prompts submitted. The Copilot Credits report shows credits used per user, per agent, per billing policy and per agent-user pair, for pay-as-you-go billing policies.
+- The Copilot usage report is reached from **Reports > Usage**: under **Reports** on the Usage page, select **Microsoft Copilot**, then **Copilot**, then the **Usage** tab. The Copilot Credits report is reached the same way, selecting **Microsoft Copilot**, then **Credits**. Microsoft's reporting-options article describes **Microsoft Copilot > Usage** instead. The usage report shows enabled users, active users and prompts submitted. The Copilot Credits report shows credits used per user, per agent, per billing policy and per agent-user pair, for pay-as-you-go billing policies.
 - Reports are about users, groups and sites, so identifying detail is hidden unless an administrator changes one organisation setting (see Why it matters).
 
 **Other Copilot reporting sources.** Microsoft lists four sources of Copilot reports: this admin centre, Viva Insights Copilot Analytics (the Copilot Dashboard, governed through [Viva Feature Access Management](/concepts/viva-feature-access-management/)), Microsoft Purview audit logs ([auditing](/concepts/auditing/)) and Power Platform and Copilot Studio analytics. This page covers the first.
@@ -140,7 +144,7 @@ Some reports describe costs of other mechanisms. The Copilot usage report counts
 - **Alerts are report cards, not limits.** The Credits report shows an Alerts card when a user consumes more than 3,000 credits in the past 30 days, with a similar alert for 2,000 to 3,000 credits; set caps elsewhere.
 - **Not every cloud has every report.** The overview lists the Copilot Credits report as available in the public cloud only, and other reports as not yet released in some clouds.
 - **No per-user lookup.** You cannot enter a user and list their service usage; sort the report or export it.
-- **Deleted users disappear.** Microsoft deletes a deleted user's usage data within 30 days, though chart totals still count them.
+- **Deleted users disappear.** Microsoft deletes a deleted user's usage data within 30 days, though chart totals still count them. However, selecting a particular day up to 28 days from the current date can still show the user's usage for that day in the User Details table.
 - **Copilot usage by Graph excludes unlicensed users.** The Copilot usage API returns data only for users with a Microsoft 365 Copilot licence.
 
 ## Governance controls
@@ -170,11 +174,3 @@ The conceal setting is an organisation setting; Microsoft says Global administra
 
 - Is the report settings API available in US Government clouds? The v1.0 reference lists US Government L4 and L5 as not available, the beta reference lists them as available.
 - Do the 30-day history limit and the pre-3 May 2025 gap on the Copilot Credits report apply after the preview ends?
-
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: How they work / admin-path: The Copilot usage report is at Reports > Usage > Microsoft Copilot > Copilot > Usage. | Found: On the **Usage** page, under **Reports**, select **Microsoft Copilot**, and then select **Copilot**. 5. On the report page, select the **Usage** tab to view adoption and usage metrics. | Fix: Replace the route with 'Reports > Usage > Reports > Microsoft Copilot > Copilot > Usage'. The second Reports is a heading, not a choice. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage
-- [supported, minor] What it is: How they work / admin-path: The Copilot Credits report is at Reports > Usage > Microsoft Copilot > Credits. | Found: On the **Usage** page, under **Reports**, select **Microsoft Copilot**, and then select **Credits**. | Fix: Replace the route with 'Reports > Usage > Reports > Microsoft Copilot > Credits'. The second Reports is a heading, not a choice. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits
-- [supported, minor] Risks and limits: Deleted users disappear / behaviour: Deleted users disappear from usage report user details. | Found: they don't appear in the User Details table. However, when you select a particular day (up to 28 days from the current date), the report shows the user's usage for that day in the User Details table. | Fix: Add to this bullet: 'However, selecting a particular day up to 28 days from the current date can still show the user's usage for that day in the User Details table.' | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports
--->

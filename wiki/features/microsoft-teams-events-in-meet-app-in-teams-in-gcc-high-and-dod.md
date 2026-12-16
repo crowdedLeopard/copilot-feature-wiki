@@ -92,7 +92,7 @@ controls:
     note: "Default Everyone."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-05"
+updated: "2026-12-16"
 roadmapModified: "2026-11-12T01:50:56"
 changes:
   - date: "2026-12-04"
@@ -105,19 +105,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected the licensing paragraph: advanced licences allow 3,000 attendees with chat, reactions, raise hand, polls and Q&A only when the Microsoft Teams Events service plan is enabled."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a79000c27b39b5ab562bf438d014ec7a"
+  contradicted: 0
+  attempts: 0
+  hash: "6abb31c2a4f193fefe8d141fa4c3d6a5"
 ---
 
 ## What's changing
@@ -153,7 +157,7 @@ If nobody acts, the app arrives for all users, and whatever the events policies 
 
 ## Cost and licensing
 
-**Licence.** The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says all eligible Teams licences include the foundational capabilities needed to create and run events, and that capability and attendee capacity vary with the organiser's licence. Foundational licences allow up to 1,000 attendees with engagement features; advanced licences allow up to 3,000; both allow 10,000 in a view-only experience with Q&A.
+**Licence.** The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says all eligible Teams licences include the foundational capabilities needed to create and run events, and that capability and attendee capacity vary with the organiser's licence. Foundational licences allow up to 1,000 attendees with engagement features; advanced licences allow up to 3,000 with chat, reactions, raise hand, polls and Q&A, provided the Microsoft Teams Events service plan is enabled; both allow 10,000 in a view-only experience with Q&A.
 
 **Add-on.** The [Attendee Capacity Pack](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack) add-on lets organisers scale events up to 100,000 attendees, and Microsoft lists it as available in GCC High and DoD.
 
@@ -211,10 +215,4 @@ These are the existing Teams events policy settings. Learn states that the exist
 risk: Medium. Users can discover events across the organisation, and the events policy's attendance settings default to Everyone, so events can be opened to people outside the tenant unless the policy is changed.
 cost: Low. Microsoft's events licensing overview says eligible Teams licences include the foundational event features; the known cost is admin time and user communication. An Attendee Capacity Pack add-on can increase event capacity to 100,000 attendees.
 impact: High. The Events app is preinstalled for all Teams users, so everyone sees the Meet app renamed and the new discovery view.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence / licensing: An advanced-category licence allows up to 3,000 attendees with engagement features, without stating an additional service-plan condition. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Replace 'advanced licences allow up to 3,000' with 'advanced licences allow up to 3,000 with chat, reactions, raise hand, polls and Q&A, provided the Microsoft Teams Events service plan is enabled', citing https://learn.microsoft.com/microsoftteams/events-licensing. This states the required condition without implying attendee microphone and camera scale to 3,000. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

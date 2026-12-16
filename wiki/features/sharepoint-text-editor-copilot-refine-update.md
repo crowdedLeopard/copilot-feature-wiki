@@ -4,9 +4,9 @@ slug: "sharepoint-text-editor-copilot-refine-update"
 roadmapId: 497132
 topic: "modern-work"
 products: ["SharePoint"]
-summary: "Copilot in the SharePoint rich text editor is planned to keep writing, use a grounding document and take free-text refinement requests. Page authors with a Microsoft Copilot licence are affected; admins should brief authors."
-status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+summary: "The roadmap item says Copilot in the SharePoint rich text editor can now keep writing, use a grounding document and take free-text refinement requests. Page authors with a Microsoft Copilot licence are affected; admins should brief authors."
+status: "launched"
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
 targetDate: "July CY2025"
@@ -34,14 +34,17 @@ sources:
   - title: "Get started with Copilot in SharePoint"
     url: "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started"
     kind: "learn"
-  - title: "Assign or unassign licenses for users in the Microsoft 365 admin center"
+  - title: "Authoring with Copilot in SharePoint: An overview"
+    url: "https://support.microsoft.com/topic/authoring-with-copilot-in-sharepoint-an-overview-a22514c9-7bc5-4c04-a599-455d573a1800"
+    kind: "docs"
+  - title: "Which users hold the Microsoft Copilot licence that gives access to Copilot in the rich text editor (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
-    kind: "learn"
-  - title: "Disable access to Microsoft 365 services with PowerShell"
-    url: "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell"
     kind: "learn"
   - title: "Which users hold the Microsoft Copilot licence that gives access to Copilot in the rich text editor (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+    kind: "learn"
+  - title: "Whether a user has the Microsoft 365 Copilot for SharePoint service plan (agents and rich text editor) (PowerShell)"
+    url: "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
 related: ["m365-copilot-copilot-in-sharepoint","sharepoint-page-agent","sharepoint-html-pages","licensing"]
@@ -75,35 +78,39 @@ controls:
     note: "Microsoft documents access through the Microsoft Copilot licence only at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
-roadmapModified: "2025-07-09T23:00:43"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T17:17:08"
 changes:
   - date: "2026-12-09"
     note: "New briefing: Copilot Refine update for the SharePoint rich text editor, with licence and service plan controls."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
-version: 1
+  - date: "2026-12-16"
+    note: "Corrected the unsupported statement about a new Copilot pane and the impact rationale; status now Launched for General Availability per the roadmap record; added the authoring overview as a source."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-09"
-  version: 1
+  status: "verified"
+  date: "2026-12-16"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
-  unconfirmed: 1
+  claims: 51
+  confirmed: 51
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "5620622605bde517a9c657e01b76cd19"
+  hash: "186f7d171ce22ec48772396bc736f5b5"
 ---
 
 ## What's changing
 
-Microsoft plans to extend Copilot in the SharePoint rich text editor (the editor inside the Text web part used to write pages and news posts) so that it does more than rewrite selected text. According to the roadmap item, authors will also be able to ask Copilot to keep writing, add a grounding document, and answer the question "what do you want copilot to change" to refine their content as many times as they like.
+The roadmap item describes an update to Copilot in the SharePoint rich text editor (the editor inside the Text web part used to write pages and news posts) so that it does more than rewrite selected text. According to the roadmap item, authors can also ask Copilot to keep writing, add a grounding document, and answer the question "what do you want copilot to change" to refine their content as many times as they like.
 
 Microsoft Learn and Microsoft Support do not describe the Refine update yet, so what follows about its behaviour is the roadmap's description. Microsoft's FAQ describes the current editor: Copilot can rewrite text, change the tone, condense text and elaborate on it, and "When you rewrite with Copilot, only the text in the editor is considered." The FAQ also says the editor's Copilot does not have access to documents or Microsoft Graph data. The roadmap's grounding document would change that, and Microsoft has not yet said which documents an author can pick or how.
 
-The roadmap item is **In development**, targeted for **July CY2025**, for General Availability and Targeted Release, on the web, in the Worldwide (Standard Multi-Tenant) cloud. The target month has passed and the record has not been updated since it was created in July 2025, so treat the date as stale. No Message center post was supplied for this item.
+The roadmap item is **Launched**, with a target of **July CY2025**, for General Availability, on the web, in the Worldwide (Standard Multi-Tenant) cloud. No Message center post was supplied for this item.
 
 ## Why it matters
 
@@ -123,7 +130,7 @@ Microsoft has not stated whether the update reaches licensed authors automatical
 - No change: Copilot drafts text in the editor and the author decides what stays and when the page is published. The roadmap describes nothing that runs without the author.
 
 **Change & support**
-- Authors will see a different Copilot pane in the Text web part. The FAQ advises keeping each rich text editor under 3,000 words because Copilot's processing limit is lower than the editor's, which matters more once Copilot can keep writing.
+- The roadmap plans additional Copilot refinement capabilities for page authors. The FAQ advises keeping each rich text editor under 3,000 words because Copilot's processing limit is lower than the editor's, which matters more once Copilot can keep writing.
 
 ## Cost and licensing
 
@@ -140,7 +147,7 @@ Microsoft has not stated whether the update reaches licensed authors automatical
 - **Users:** authors of SharePoint pages and posts who hold a Microsoft Copilot licence, per Microsoft's FAQ for the existing editor Copilot.
 - **Where:** the Text web part's rich text editor, on the web.
 - **Cloud:** Worldwide (Standard Multi-Tenant), as listed on the roadmap item.
-- **Rollout:** General Availability and Targeted Release per the roadmap; no rollout window has been published.
+- **Rollout:** General Availability per the roadmap, which lists the item as Launched; no rollout window has been published.
 - **Limits:** keep each rich text editor under about 3,000 words for Copilot, per the FAQ.
 
 ## Governance guidance
@@ -151,7 +158,7 @@ Microsoft has not stated whether the update reaches licensed authors automatical
 - Prepare a short note for authors on reviewing Copilot-drafted text before publishing, including the 3,000-word guidance.
 
 ### At rollout
-- Test the Refine pane in a Targeted Release account and record which documents it lets an author choose as grounding.
+- Test the Refine capabilities with a licensed test account and record which documents they let an author choose as grounding.
 - Turn off the Microsoft 365 Copilot for SharePoint service plan for any group that must not use the editor's Copilot, noting that the same service plan also covers SharePoint agents.
 
 ### After rollout
@@ -178,18 +185,9 @@ Microsoft documents access to the editor's Copilot through the Microsoft Copilot
 - Which documents can an author add as grounding, and does selection respect the author's existing file permissions?
 - Will the Refine update reach licensed authors automatically, or is there an admin or site-level switch? Watch Message center and the rich text editor FAQ.
 - Does grounding change the 3,000-word guidance in the FAQ, or count the document against it?
-- When will the roadmap target, still July CY2025, be updated?
 
 <!-- rationale
 risk: Low. The update changes what an author can ask Copilot to do inside the Text web part; the author still chooses to use it and publishes the result. How a grounding document is chosen is not yet documented.
 cost: Low. Microsoft's FAQ says Copilot in the rich text editor is available to users with a Microsoft Copilot license; no separate charge for the Refine update is published, so the known cost is briefing page authors.
-impact: Medium. Page and news authors who hold a Microsoft Copilot licence see a changed Copilot pane in the Text web part; readers and other users see no change.
--->
-
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support; rationale: impact / behaviour: Authors will see a different Copilot pane in the Text web part. | Found: Searched: SharePoint rich text editor Copilot Refine grounding documents keep writing default rollout license cost; SharePoint rich text editor Copilot rewrite replace text keep publish author review. Read roadmap, FAQ and authoring overview; none describes the Refine pane's design. | Fix: Replace the first sentence under Change & support with 'The roadmap plans additional Copilot refinement capabilities for page authors.' Replace the impact rationale's sentence beginning 'Page and news authors' with 'The planned refinement capabilities concern page and news authors using Copilot in the Text web part.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions; rationale: risk / behaviour: The author reviews suggested text and decides what to retain before publishing. | Found: Review the suggested text, and then replace the existing text or insert the suggestion below it. ... Always review Copilot-generated content before publishing. You're responsible for the accuracy and appropriateness of the content. | Fix: Add the source 'Authoring with Copilot in SharePoint: An overview' at https://support.microsoft.com/topic/authoring-with-copilot-in-sharepoint-an-overview-a22514c9-7bc5-4c04-a599-455d573a1800 to support the author-review statement. | Source: https://support.microsoft.com/topic/authoring-with-copilot-in-sharepoint-an-overview-a22514c9-7bc5-4c04-a599-455d573a1800
+impact: Medium. The planned refinement capabilities concern page and news authors using Copilot in the Text web part.
 -->

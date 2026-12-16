@@ -61,6 +61,9 @@ sources:
   - title: "Set the default storage space for OneDrive users"
     url: "https://learn.microsoft.com/sharepoint/set-default-storage-space"
     kind: "learn"
+  - title: "Manage content sharing for Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/manage/microsoft-copilot-manage-content-sharing"
+    kind: "learn"
 videos: []
 related: ["onenote-multimodal-capture-in-copilot-notebooks-windows","m365-copilot-multiple-voice-styles-in-m365-copilot-voice-chats"]
 controls:
@@ -113,26 +116,30 @@ changes:
     note: "Corrected after the independent check: Record is now documented in the 15 December 2026 release notes, so the page gives how users start it, its transcript and summary, OneDrive for Business storage and retention, and sets the default to user opt-in."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-16"
+    note: "Corrected after the independent check: Copilot conversation and response sharing is now documented, so the access gap is narrowed to the permissions a recording has when Record saves it to OneDrive for Business."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
+  claims: 55
   confirmed: 55
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "b25d5730e9ab1902618ea771352b577b"
+  contradicted: 0
+  attempts: 0
+  hash: "8f013c41108d987e623652e94952a94f"
 ---
 
 ## What's changing
 
 Voice notes let a user of the Microsoft Copilot mobile app (formerly Microsoft 365 Copilot) capture an in-person discussion and have Copilot turn it into content that is, in the roadmap's words, "structured, actionable, and searchable". The roadmap item (498640) says this needs a Microsoft 365 Copilot licence and lists Android and iOS as the platforms.
 
-Microsoft's 15 December 2026 release notes document this capability as Record in the Microsoft 365 Copilot mobile app. Users start Record from the plus (+) menu in the Copilot Chat prompt box or by long-pressing the Dictate button. Stopping the recording produces an AI-generated transcript and summary in Copilot Chat. Recordings are uploaded to the user's OneDrive for Business before Copilot generates the transcript and summary. Who else can open a recording or its summary is not stated.
+Microsoft's 15 December 2026 release notes document this capability as Record in the Microsoft 365 Copilot mobile app. Users start Record from the plus (+) menu in the Copilot Chat prompt box or by long-pressing the Dictate button. Stopping the recording produces an AI-generated transcript and summary in Copilot Chat. Recordings are uploaded to the user's OneDrive for Business before Copilot generates the transcript and summary. The permissions a recording has when Record saves it to OneDrive for Business are not stated. Microsoft documents sharing Copilot conversations and individual responses through links; recipients can open the shared conversation or response. Sharing a conversation or response does not grant access to referenced Microsoft 365 files.
 
 The roadmap record shows status Launched, with a preview target of July CY2026 and a general availability target of August CY2026, and lists both General Availability and Preview as release phases. It lists Worldwide (Standard Multi-Tenant) as the only cloud. The record was last modified on 12 October 2026. Microsoft's release notes page says Copilot features are introduced gradually to a subset of users within a tenant before expanding, so some licensed users may see voice notes before others.
 
@@ -145,7 +152,7 @@ Users choose Record from the plus (+) menu in the Copilot Chat prompt box or by 
 ## Risk assessment
 
 **Data exposure**
-- The roadmap says voice notes make offline discussions "searchable". Recordings are uploaded to the user's OneDrive for Business, and Microsoft documents that all files in OneDrive sites can be retained with a retention policy or retention label (see [Learn about retention for SharePoint and OneDrive](https://learn.microsoft.com/purview/retention-policies-sharepoint)). Record generates a transcript and summary in Copilot Chat; Microsoft documents that a hidden folder in the user's mailbox stores Copilot prompts and responses, which can be searched with eDiscovery, monitored with Communication Compliance and managed with retention policies (see [Data protection and auditing for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing)). Microsoft Learn does not yet say who else can open a recording or its summary, or whether Record applies a sensitivity label to them, so confirm these before encouraging use for confidential meetings.
+- The roadmap says voice notes make offline discussions "searchable". Recordings are uploaded to the user's OneDrive for Business, and Microsoft documents that all files in OneDrive sites can be retained with a retention policy or retention label (see [Learn about retention for SharePoint and OneDrive](https://learn.microsoft.com/purview/retention-policies-sharepoint)). Record generates a transcript and summary in Copilot Chat; Microsoft documents that a hidden folder in the user's mailbox stores Copilot prompts and responses, which can be searched with eDiscovery, monitored with Communication Compliance and managed with retention policies (see [Data protection and auditing for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing)). Microsoft documents sharing Copilot conversations and individual responses through links; recipients can open the shared conversation or response. Sharing a conversation or response does not grant access to referenced Microsoft 365 files (see [Manage content sharing for Microsoft Copilot](https://learn.microsoft.com/copilot/manage/microsoft-copilot-manage-content-sharing)). Microsoft Learn does not yet say what permissions a recording has when Record saves it to OneDrive for Business, or whether Record applies a sensitivity label to the recording or its summary, so confirm these before encouraging use for confidential meetings.
 - Spoken discussions can carry other people's words and personal data. Decide your organisation's position on capturing colleagues, customers and external parties before users start.
 
 **Security & identity**
@@ -205,18 +212,12 @@ Licence assignment requires at least the License Administrator or User Administr
 
 ## Open questions
 
-- Who else can open a recording in OneDrive for Business or its transcript and summary, and does Record apply a sensitivity label to them? Watch the Microsoft 365 Copilot release notes and Message center.
+- What permissions does a recording have when Record saves it to OneDrive for Business, and does Record apply a sensitivity label to the recording or its summary? Watch the Microsoft 365 Copilot release notes and Message center.
 - Will Microsoft add an admin setting to turn voice notes off separately from Copilot as a whole?
 - How do the app's protection settings handle voice-note recordings and output?
 
 <!-- rationale
-risk: Medium. Record puts spoken offline discussions, which can include other people's words, into the user's OneDrive for Business and into summaries in Copilot Chat, and Microsoft has not documented who else can open them.
+risk: Medium. Record puts spoken offline discussions, which can include other people's words, into the user's OneDrive for Business and into summaries in Copilot Chat, and Microsoft has not documented the permissions a recording has when Record saves it.
 cost: Medium. Voice notes require the Microsoft 365 Copilot entitlement, available through an add-on or Microsoft 365 E7. Tenants that already hold the required entitlement mainly face licence-assignment and communication time; no separate voice-notes price or meter is published.
 impact: Medium. Licensed users on Android and iOS notice it, and each user chooses whether to use Record from the Copilot Chat prompt box.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Risk assessment: Data exposure; Open questions; rationale: risk / absence: Microsoft has not stated who else can open the transcript and summary in Copilot Chat. | Found: Session sharing lets users share an entire Copilot conversation, including all prompts and responses. When a recipient opens a shared session, they see a snapshot of the conversation as it existed when it was shared. | Fix: Narrow the access gap in What's changing, Risk assessment, Open questions and the risk rationale to the recording's initial permissions, removing the claim that transcript/summary sharing is wholly undocumented. Replace the summary-sharing absence with: 'Microsoft documents sharing Copilot conversations and individual responses through links; recipients can open the shared conversation or response. Sharing a conversation or response does not grant access to referenced Microsoft 365 files.' Cite https://learn.microsoft.com/copilot/manage/microsoft-copilot-manage-content-sharing. Keep the separate questions about Record's initial recording permissions and sensitivity-label application. | Source: https://learn.microsoft.com/copilot/manage/microsoft-copilot-manage-content-sharing
 -->

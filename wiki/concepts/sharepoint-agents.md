@@ -136,14 +136,16 @@ changes:
     note: "Removed the unsupported statement that SharePoint agents need no activation, and narrowed the Copilot Chat-only block limitation to legacy .agent file agents, as the access page now states."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 101 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 101
+  confirmed: 101
   unconfirmed: 0
   contradicted: 0
   attempts: 0

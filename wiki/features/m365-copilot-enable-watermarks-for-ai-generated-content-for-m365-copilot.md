@@ -86,15 +86,17 @@ changes:
     note: "Corrected the video watermark description, provenance and data-exposure wording; replaced the claim that no Cloud Policy API exists with the preview, tenant-only Graph API for the Designer setting; trimmed checklist steps without control rows."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,9 +194,9 @@ cost: Low. The only cost the sources show is admin time to set one Cloud Policy 
 impact: Low. Nothing changes for users until an admin enables the policy; after that, people who create AI video or audio overviews see or hear the watermark.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The watermark policy is reached in Microsoft 365 Apps admin center through Customization, Policy Management, a policy configuration, Choose the scope and Configure Settings. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Spell out the creation route in controls[0].ui.path and the rendered table: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Include a watermark when content from Microsoft 365 is generated or altered by AI'. The Cloud Policy overview documents the navigation and the existing watermarks docs link documents the setting; both are already cited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Designer Image Generation control is reached in Microsoft 365 Apps admin center through Customization, Policy Management, a policy configuration, Choose the scope and Configure Settings. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Spell out the creation route in controls[1].ui.path and the rendered table: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Control access to Designer Image Generation'. The Cloud Policy overview documents the navigation and the existing watermarks docs link documents the setting; both are already cited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The watermark control is in Microsoft 365 Apps admin center under Customization, Policy Management, a policy configuration, Choose the scope and Configure Settings. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: In controls[0].ui.path and the rendered table, spell out the creation route: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Include a watermark when content from Microsoft 365 is generated or altered by AI'. The Cloud Policy overview documents the navigation and https://learn.microsoft.com/copilot/manage/watermarks documents the final setting; both are already cited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Designer image generation control is in Microsoft 365 Apps admin center under Customization, Policy Management, a policy configuration, Choose the scope and Configure Settings. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: In controls[1].ui.path and the rendered table, spell out the creation route: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Control access to Designer Image Generation'. The Cloud Policy overview documents the navigation and https://learn.microsoft.com/copilot/manage/watermarks documents the final setting; both are already cited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

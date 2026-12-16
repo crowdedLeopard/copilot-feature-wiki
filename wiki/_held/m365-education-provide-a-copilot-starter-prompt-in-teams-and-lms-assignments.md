@@ -96,18 +96,20 @@ changes:
     note: "New briefing: Copilot starter prompts in Teams and LMS Assignments, with the tenant identifier, student age group and AI content recommendations controls."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-16"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "28f13835f554ba91f918867bcc12d364"
 ---
 
@@ -200,8 +202,10 @@ cost: Low. No licence or meter specific to starter prompts is published; the kno
 impact: Medium. Educators who set assignments and the students in their classes notice it; other users in the tenant do not.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: Microsoft Learn does not describe this feature yet / absence: Microsoft Learn does not describe this feature yet, so its behaviour is known only from the roadmap. | Found: What changed: Educators can now provide a Copilot starter prompt from Student AI Guidelines in Teams and Learning Management System (LMS) Assignments. When students open Copilot, the educator's prompt is already available in the chat. | Fix: Replace the sentence with: "Microsoft Learn's December 15, 2026 release notes also describe educators adding a prompt from Student AI Guidelines to an assignment and students opening Copilot with that prompt ready in chat." Add https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026 to sources and cite it for this sentence. | Source: https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / applicability: The student's conversation remains subject to the rules of the Copilot experience being used. | Found: Copilot respects your existing Microsoft 365 data permissions and policies - no new data access is granted. | Fix: Add https://learn.microsoft.com/microsoft-365/education/guide/1-reference/configure-microsoft-copilot-security-education to sources and cite it for the sentence about the student's conversation following the rules of its Copilot experience. | Source: https://learn.microsoft.com/microsoft-365/education/guide/1-reference/configure-microsoft-copilot-security-education
+- [supported, minor] Risk assessment: Data exposure / applicability: The student's conversation follows the existing rules of the Copilot experience being used. | Found: Copilot respects your existing Microsoft 365 data permissions and policies - no new data access is granted. | Fix: Add https://learn.microsoft.com/microsoft-365/education/guide/1-reference/configure-microsoft-copilot-security-education to sources and cite it for the sentence about the student's conversation following the rules of the Copilot experience. | Source: https://learn.microsoft.com/microsoft-365/education/guide/1-reference/configure-microsoft-copilot-security-education
 -->

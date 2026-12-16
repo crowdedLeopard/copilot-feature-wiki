@@ -71,15 +71,17 @@ changes:
     note: "First briefing for this item: launched in Copilot Chat per the April 2026 release notes; the web search policy is listed as the nearest documented control."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "verified-with-gaps"
+  date: "2026-12-16"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -178,4 +180,10 @@ The Graph row uses Tenant Configuration Management (preview) in Microsoft Graph 
 risk: Low. Microsoft describes a change to how Copilot Chat displays public information such as weather and stock data; no new access to organisational data is described. Whether the cards follow the web search policy is not stated.
 cost: Low. The cards appear in Copilot Chat, which Microsoft says is available to users with an eligible Microsoft 365 subscription; no licence or meter specific to the cards is published. The known cost is admin time to test and brief users.
 impact: Medium. Copilot Chat users who ask about weather, stocks or similar topics see cards in place of text-only answers on Windows and the web; other users notice nothing.
+-->
+
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost / licensing: Copilot Chat is included with eligible Microsoft 365 subscriptions, supporting the included licensing model. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources. Replace the eligible-subscription attribution in the licensing notes and Cost and licensing with: "Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences." Keep model included and retain the separate requirements-page citation for the lack of a Copilot add-on requirement. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

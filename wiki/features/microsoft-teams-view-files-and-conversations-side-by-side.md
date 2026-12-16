@@ -63,15 +63,17 @@ changes:
     note: "Licensing corrected to included: each Teams user needs a Teams licence, with no licence specific to this view published; roadmap status updated to Rolling out."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0

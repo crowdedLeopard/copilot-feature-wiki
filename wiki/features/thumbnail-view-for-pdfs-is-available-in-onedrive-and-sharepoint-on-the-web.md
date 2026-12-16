@@ -4,9 +4,9 @@ slug: "thumbnail-view-for-pdfs-is-available-in-onedrive-and-sharepoint-on-the-we
 roadmapId: 566696
 topic: "modern-work"
 products: ["OneDrive","SharePoint"]
-summary: "Microsoft plans a thumbnail panel in the OneDrive and SharePoint PDF viewer on the web for browsing pages and jumping to one. No admin setting is documented for it; the August CY2026 target has passed and the status is In development."
-status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+summary: "The roadmap item, now marked Launched, describes a thumbnail panel in the OneDrive and SharePoint PDF viewer on the web for browsing pages and jumping to one. No admin setting is documented for it."
+status: "launched"
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Web"]
 targetDate: "August CY2026"
@@ -58,41 +58,45 @@ controls:
     note: "Steps given for government cloud customers. Commercial clouds cannot enrol more users from November 2026; retirement is planned for January 2027. Needs Office Apps Admin, Security Admin or AI Admin."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
-roadmapModified: "2026-07-09T23:00:39"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T17:17:08"
 changes:
   - date: "2026-12-09"
     note: "First briefing for roadmap item 566696: a planned thumbnail panel in the OneDrive and SharePoint web PDF viewer, with no admin setting documented."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
-version: 1
+  - date: "2026-12-16"
+    note: "Corrected Why it matters and the risk rationale so they no longer say the panel leaves the people and files in reach unchanged; status updated to Launched (General Availability) per the roadmap record, removing stale target-date and Targeted Release statements."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
-  version: 1
+  date: "2026-12-16"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 49
+  confirmed: 48
   unconfirmed: 1
   contradicted: 0
   attempts: 0
-  hash: "4651733d735847fa6aa8bd882be67388"
+  hash: "f5b127d0ff1527d3211493fb11a4c72d"
 ---
 
 ## What's changing
 
-Microsoft plans to add a thumbnail view to the PDF viewer in OneDrive and SharePoint on the web. According to the roadmap item, users will be able to open a thumbnail panel to browse the pages of a PDF visually and jump directly to a selected page, which Microsoft says helps people find a section, chart, image or form page in a long PDF without scrolling page by page.
+Microsoft is adding a thumbnail view to the PDF viewer in OneDrive and SharePoint on the web. According to the roadmap item, users will be able to open a thumbnail panel to browse the pages of a PDF visually and jump directly to a selected page, which Microsoft says helps people find a section, chart, image or form page in a long PDF without scrolling page by page.
 
 Microsoft Learn does not describe this web panel yet, so what follows about its behaviour is the roadmap's description. Learn's page on PDF features in OneDrive already documents a **Thumbnail** icon in the OneDrive app for iOS and Android that shows a thumbnail view of a PDF's pages, and says that when a user extracts pages from a PDF in a web browser, the pages are displayed in "thumbnail" view. Neither the roadmap item nor that page states whether the new panel is on by default or needs admin action.
 
-The roadmap record shows the status as In development, with a target of August CY2026, for General Availability and Targeted Release. That target month has passed at the time of writing (December 2026), and the record, last modified on 9 July 2026, still shows In development. The record lists the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds and the Web platform.
+The roadmap record shows the status as Launched, with a target of August CY2026, for General Availability. The record was last modified on 16 December 2026. It lists the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds and the Web platform.
 
 ## Why it matters
 
-This is a reading aid, not a new route to data. The roadmap describes a panel inside a PDF that a user has already opened, so the people and files in reach do not change. The practical effect is on users and the help desk: a new way to move around long PDFs, and questions about where the panel is and how it differs from the thumbnail view in the OneDrive mobile apps.
+The roadmap describes a reading aid inside a PDF and does not describe new access to files. The practical effect is on users and the help desk: a new way to move around long PDFs, and questions about where the panel is and how it differs from the thumbnail view in the OneDrive mobile apps.
 
-Microsoft has not stated what happens on arrival, and no source says existing viewer behaviour changes. With no admin setting documented for the panel, the decision for a service owner is when to tell users, and whether to see it first through Targeted release in tenants that can still use it.
+Microsoft has not stated what happens on arrival, and no source says existing viewer behaviour changes. With no admin setting documented for the panel, the decision for a service owner is when to tell users.
 
 ## Risk assessment
 
@@ -110,7 +114,7 @@ Microsoft has not stated what happens on arrival, and no source says existing vi
 
 **Change & support**
 
-- Microsoft Learn documents no tenant setting for the panel at the time of writing (December 2026), so once it ships, preparation is communication rather than configuration.
+- Microsoft Learn documents no tenant setting for the panel at the time of writing (December 2026), so preparation is communication rather than configuration.
 - The thumbnail view Learn documents for the OneDrive mobile apps shows **All Pages**, **Bookmarked** and **Annotated** options. The roadmap item does not say whether the web panel offers the same options, so expect users who know the mobile view to ask.
 
 ## Cost and licensing
@@ -125,7 +129,7 @@ Microsoft has not stated what happens on arrival, and no source says existing vi
 
 - **Products and platform:** OneDrive and SharePoint, on the Web platform, as the roadmap record lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, per the record.
-- **Release phases:** General Availability and Targeted Release, per the record.
+- **Release phase:** General Availability, per the record.
 - **Targeted release:** Microsoft's release options page says that in November 2026 commercial clouds will no longer be able to enrol additional users or tenants in Targeted release, and that Targeted release will be retired in January 2027. The same page says Targeted release is available for customers with the Office 365 GCC plan or the Office 365 GCC High plan and DoD plan for services including OneDrive and SharePoint in Microsoft 365.
 - **Roles:** configuring Targeted release options needs the Office Apps Admin, Security Admin or AI Admin role in the Microsoft 365 admin center.
 - **Not covered:** the roadmap item describes the web viewer only, and does not mention the OneDrive mobile or desktop apps.
@@ -134,7 +138,7 @@ Microsoft has not stated what happens on arrival, and no source says existing vi
 
 ### Before rollout
 
-- Check roadmap item 566696 and Message center for a rollout notice, because the August CY2026 target has passed and the status is still In development.
+- Check Message center for a rollout notice for roadmap item 566696, which the roadmap now marks as Launched.
 - Review, in GCC, GCC High and DoD tenants, who is set to **Targeted release for selected users** under Release preferences, and add help desk staff, which Microsoft's release options page recommends.
 - Draft a short user note that explains the thumbnail panel and how it differs from the thumbnail view in the OneDrive mobile apps.
 
@@ -165,22 +169,20 @@ Microsoft Learn documents no tenant or site setting that turns the PDF thumbnail
 
 ## Open questions
 
-- Will the thumbnail panel be on by default for all users when it reaches General Availability, or does it need admin action? Watch Message center and roadmap item 566696.
-- What is the new target date, now that August CY2026 has passed with the status still In development?
+- Is the thumbnail panel on by default for all users now that the roadmap marks it Launched, or does it need admin action? Watch Message center and roadmap item 566696.
 - Does the web panel offer the same All Pages, Bookmarked and Annotated options as the OneDrive mobile thumbnail view? Watch the Learn page on PDF features in OneDrive.
 - Does the panel apply the same restrictions as the viewer to sensitivity-label protected PDFs?
-- Will the panel roll out to Targeted release users individually, or only per organisation?
 
 <!-- rationale
-risk: Low. The roadmap describes a navigation panel for PDFs a user has already opened, with no new data access, permission or automated action.
+risk: Low. The roadmap describes page navigation within a PDF and names no new data access, permission or automated action.
 cost: Low. Users need a licence that includes SharePoint or OneDrive; no licence, meter or price specific to the thumbnail view is published. The known cost is user communication and help desk time.
 impact: Low. People who read PDFs in OneDrive or SharePoint on the web gain a panel they choose to open; the roadmap describes no change to existing viewer behaviour.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph; rationale: risk / behaviour: The new panel is not a new route to data and does not change the people or files in reach. | Found: Searched: "PDF" "thumbnail" "permissions" OneDrive SharePoint. Read the roadmap and PDF features page; they describe page navigation, but do not state that the new panel preserves all access boundaries. | Fix: Replace the first two sentences of Why it matters with: 'The roadmap describes a reading aid inside a PDF and does not describe new access to files.' Set the risk rationale to: 'Low. The roadmap describes page navigation within a PDF and names no new data access, permission or automated action.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The panel has no automated action. | Found: Searched: "OneDrive" "thumbnail panel"; "OneDrive" "PDF" "thumbnail" "panel". Read the roadmap record and learn.microsoft.com/sharepoint/onedrive-pdf-features; neither explicitly rules out automated actions. | Fix: Replace the bullet with 'No change described: the roadmap describes navigation a person chooses to use and names no automated action.' Keep the narrower wording already used in the risk rationale.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance guidance: Before rollout; Governance controls / availability: Government cloud customers can use the documented steps to manage Targeted release and add help desk users before retirement. | Found: Government cloud customers can manage Targeted release preferences for Microsoft 365 updates by following these steps: Retirement page: In November 2026, administrators can no longer add users to, remove users from, or modify Targeted release enrollment. | Fix: Retain the government-cloud qualification and add after the Before rollout recommendation: 'Microsoft's FAQ explicitly permits government clouds to add, remove or modify Targeted release assignments until retirement, although its retirement page states the November enrolment freeze without that exception.' Cite and add to sources https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq and https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Government cloud admins select Targeted release for selected users at Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences. | Found: In the Microsoft 365 admin center, go to Settings > Org settings. Under the Organization profile tab, choose Release preferences. To enable Targeted release for some people in your organization, select Targeted release for selected users, then select Save. | Fix: For the row that governs which users receive updates early, extend controls[1].ui.path and the rendered table path to 'Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users > Select users'. Learn then says to select the users to add; the existing path stops at enabling selected-user mode. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
 -->

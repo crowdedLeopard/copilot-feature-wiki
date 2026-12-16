@@ -4,16 +4,16 @@ slug: "onedrive-anchored-comments-in-the-pdf-viewer"
 roadmapId: 569020
 topic: "modern-work"
 products: ["OneDrive","SharePoint"]
-summary: "Microsoft plans anchored comments, replies and @mentions in the OneDrive and SharePoint PDF viewer on the web. The roadmap says it is on by default and needs no admin action; plan user communication."
-status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+summary: "Anchored comments, replies and @mentions in the OneDrive and SharePoint PDF viewer on the web are listed as Launched. The roadmap says it is on by default and needs no admin action; plan user communication."
+status: "launched"
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Web"]
 targetDate: "October CY2026"
 previewDate: null
 risk: "low"
 cost: "low"
-impact: "medium"
+impact: "high"
 defaultState: "on"
 action: "prepare"
 licensing:
@@ -50,8 +50,8 @@ controls:
     note: "Disables or enables commenting functionality on files. Requires a SharePoint Online administrator."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
-roadmapModified: "2026-08-07T21:45:15"
+updated: "2026-12-16"
+roadmapModified: "2026-12-16T17:17:08"
 changes:
   - date: "2026-11-24"
     note: "First briefing for roadmap item 569020: anchored comments in the OneDrive and SharePoint PDF viewer, on by default per the roadmap."
@@ -63,19 +63,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
-version: 2
+  - date: "2026-12-16"
+    note: "Correction: impact raised to high because the feature is on by default; status and release phase updated to Launched and General Availability to match the roadmap record."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
-  version: 2
+  status: "held"
+  date: "2026-12-16"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 48
+  confirmed: 47
   unconfirmed: 0
   contradicted: 1
-  attempts: 0
-  hash: "0d20f1d64fbd4f635c4882a4e4fc68d7"
+  attempts: 1
+  hash: "acaedc4780eb1bdaaad01b6b20711242"
 ---
 
 ## What's changing
@@ -84,7 +88,7 @@ Microsoft is adding anchored comments to the PDF viewer in OneDrive and SharePoi
 
 The roadmap item states that the feature will be on by default and requires no admin action. Microsoft Learn does not yet describe anchored comments in the PDF viewer, so what follows about behaviour is the roadmap's description. Learn's page on PDF features for OneDrive already lists annotation and markup tools, including inserting sticky notes onto PDF files, as a separate capability.
 
-The roadmap record shows the status as In development with a target of October CY2026, for General Availability and Targeted Release. That target month has passed at the time of writing (November 2026) and the status has not changed in the record, which was last modified on 7 August 2026. The record lists the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds and the Web platform. No Message Center post was supplied for this item.
+The roadmap record shows the status as Launched with a target of October CY2026, for General Availability. The record lists the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds and the Web platform. No Message Center post was supplied for this item.
 
 ## Why it matters
 
@@ -122,7 +126,7 @@ The indirect costs the sources show are admin time to test the existing comment 
 
 ## Scope
 
-The roadmap item covers OneDrive and SharePoint on the Web platform. It lists the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds, with General Availability and Targeted Release as the release phases. The status is In development with a target of October CY2026.
+The roadmap item covers OneDrive and SharePoint on the Web platform. It lists the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds, with General Availability as the release phase. The status is Launched with a target of October CY2026.
 
 The roadmap says the feature is on by default and requires no admin action. The roles, licences and prerequisites for using it are not stated in the roadmap item. The roadmap describes the web viewer only; it does not mention mobile apps or the desktop sync app.
 
@@ -130,7 +134,7 @@ The roadmap says the feature is on by default and requires no admin action. The 
 
 ### Before rollout
 
-- Check the roadmap item 569020 and Message center for a rollout notice, because the October CY2026 target has passed and the status is still In development.
+- Check Message center for a rollout notice for roadmap item 569020, which the record now lists as Launched.
 - Test, in a non-production tenant or pilot site, whether `Set-SPOTenant -CommentsOnFilesDisabled` stops commenting in the PDF viewer once the feature is available there (SharePoint administrator).
 - Draft a short user note that separates anchored comments from the annotation and markup tools already documented for PDFs.
 
@@ -164,16 +168,15 @@ Microsoft Learn documents no SharePoint admin centre path for this parameter at 
 - Does `Set-SPOTenant -CommentsOnFilesDisabled` switch off anchored comments in the PDF viewer, or is there a separate control? Watch the Set-SPOTenant reference and the Microsoft Learn page on PDF features for OneDrive.
 - Where is comment text stored, and does it travel with a downloaded or shared copy of the PDF? Watch for a Learn page on PDF comments.
 - Which licence, if any, does the feature need beyond OneDrive and SharePoint plan licences, and does it apply to OneDrive for work or school only? Watch the roadmap item and the PDF features page.
-- When will the feature roll out, given the October CY2026 target has passed with the status still In development? Watch Message center and roadmap item 569020.
 
 <!-- rationale
 risk: Low. It adds commenting to a PDF viewer users already have, and the roadmap describes no new data source, connector or autonomous behaviour.
 cost: Low. The roadmap names no licence or meter, so the only cost the sources show is admin time and user communication; a licence statement specific to this feature is not yet published.
-impact: Medium. It is on by default, so users who review PDFs in OneDrive and SharePoint on the web will see commenting and @mentions without any admin step.
+impact: High. It is on by default, so users who review PDFs in OneDrive and SharePoint on the web will see commenting and @mentions without any admin step.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits a change whose deciding impact is that it is on by default. | Found: impact: "medium"; defaultState: "on"; "Medium. It is on by default". The assessment scale defines high impact as "most users, or a change to default behaviour". | Fix: Set impact to high and replace its rationale with: "High. It is on by default, so users who review PDFs in OneDrive and SharePoint on the web will see commenting and @mentions without any admin step."
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters: second paragraph / absence: No admin switch is described for this commenting feature. | Found: ### -CommentsOnFilesDisabled Disables or enables commenting functionality on the files. PARAMVALUE: True | False | Fix: Replace 'no admin switch is described for it' with 'the documented control is the tenant-wide file-commenting parameter `Set-SPOTenant -CommentsOnFilesDisabled`'. The cited reference covers commenting on files, the class this PDF feature belongs to; retain the pilot-testing advice without asserting that no admin control is described. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
 -->

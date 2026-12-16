@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-12"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -211,8 +213,9 @@ cost: Low. The only licence the sources name is Teams Rooms Pro, which the rooms
 impact: Medium. People who enrol and use Teams Rooms Pro rooms with supported cameras are named to remote attendees; other users and rooms are unaffected.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Teams Pro Management Portal exposes recognition through Rooms > Settings > Recognition > Configure with device settings > Apply > Submit. | Found: Select Rooms. 3. Select Settings followed by the Recognition tab 4. Enable Configure with device settings 5. Modify to the desired configuration 6. Select Apply 7. Choose when to apply the settings change and select Submit | Fix: Include the room-selection step: 'Rooms > room > Settings > Recognition > Configure with device settings > Apply > Submit'. Cite https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings, which says to click the device before opening its Settings tab, alongside the existing recognition source. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition
+- [supported, minor] controls[0].scope; Governance controls / applicability: The recognition meeting-policy control has user scope. | Found: The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies that can be assigned to particular users to control Teams features related to meetings. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy to sources to cite the reference supporting assignment of meeting policies to users. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
+- [supported, minor] controls[1].ui; Governance controls / admin-path / admin-path: Teams Pro Management Portal exposes recognition through Rooms > Settings > Recognition > Configure with device settings > Apply > Submit. | Found: Select Rooms. 3. Select Settings followed by the Recognition tab 4. Enable Configure with device settings 5. Modify to the desired configuration 6. Select Apply 7. Choose when to apply the settings change and select Submit | Fix: Replace the path with 'Rooms > room > Settings > Recognition > Configure with device settings > Apply > Submit'. Add https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings to sources; it says to click the device before selecting Settings. Keep the existing recognition source for the remaining steps. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition
 -->

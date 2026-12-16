@@ -67,18 +67,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 31 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-16"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
+  claims: 39
   confirmed: 38
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "1dc89c25aebbfbe4c1278c8353fdd9e5"
 ---
 
@@ -162,8 +164,11 @@ cost: Low. Microsoft publishes no separate licence or meter for the Scatter effe
 impact: Low. Only users who open the image editor in Copilot Chat or work in the Create module see the new effect, and they choose whether to use it.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].api; Governance controls: image-generation row, API and automation / absence: Microsoft has not documented automation for controlling supported Copilot image-generation experiences. | Found: Controls tenant access to Designer Image Generation in AppChat, BizChat, Copilot Visual Creator, and compliant web Copilot experiences. | Fix: Replace the automation absence with graph call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Add to the existing row's note: 'TCM automation is preview and applies only to tenant-level Office Cloud Policy Service image-generation policies in the Microsoft 365 Apps admin center, with this setting absent from group-level policies. Set mode to applyOnce and baseline.resources to resourceType microsoft.copilot.imagegeneration, resourceVersion 1, with properties.value as string 1 to block or 0 to retain access. This documents the OCPS policy, not equivalence to the Copilot-actions toggle or coverage of Scatter editing. TCM remediation/applyOnce is global-service only; the calling app requires delegated ConfigurationMonitoring.ReadWrite.All, the TCM service principal requires delegated CopilotPolicySettings.ReadWrite, and the signed-in user requires AI Administrator.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources alongside the operati… | Source: https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Scope: Users / behaviour: The app containing Create is called the Microsoft 365 Copilot app. | Found: ### Microsoft 365 Copilot app - **Scatter image effect** [Android, Windows, iOS, Mac, Web] | Fix: Use 'Microsoft Copilot app' in the summary, What's changing and Scope: Users when naming the current app. The already-cited https://learn.microsoft.com/copilot/plan/copilot-overview now states: 'The Microsoft 365 Copilot app is now called Microsoft Copilot.' Retain historical roadmap and release-note titles. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [supported, minor] summary; What's changing; Scope: Users / behaviour: The app containing Create is named the Microsoft 365 Copilot app. | Found: ### Microsoft 365 Copilot app - **Scatter image effect** [Android, Windows, iOS, Mac, Web] | Fix: Use 'Microsoft Copilot app' when naming the current app in the summary, What's changing and Scope: Users. The already-cited https://learn.microsoft.com/copilot/plan/copilot-overview says: 'The Microsoft 365 Copilot app is now called Microsoft Copilot.' Retain historical roadmap and release-note titles. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The service description says AI-powered Create features are only available with a Microsoft 365 Copilot licence. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Keep the attributed service-description statement, but append to licensing.notes and the Licence bullet: 'Microsoft's Create support guide also says work or school accounts without a Microsoft Copilot license can still use Create, although quality and performance might vary with service availability; its account table lists Edit an image as available to work or school accounts. The pages differ on general Create entitlement, and neither names a Scatter-specific licence.' Add https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app to sources. Keep the Scatter-specific question rather than resolving the conflicting guidance by inference. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

@@ -156,18 +156,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "held"
+  date: "2026-12-16"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "c1bbb07468069e2a0f28095b67149e28"
 ---
 
@@ -271,4 +273,10 @@ The meeting policy **Reactions** setting only sets the default in organisers' **
 risk: Medium. Organisers will be able to put attendees live on mic and camera before audiences of up to 100,000, and large-audience events admit anyone by default; the events policy has no documented raise-hand setting.
 cost: Medium. Events above 3,000 attendees with engagement features need an Attendee Capacity Pack add-on licence assigned to the organiser; the roadmap item names no other licence for this change.
 impact: Medium. Noticed by the organisers, producers and audiences of events above 20,000 attendees, such as all-company town halls, rather than by most users.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Licence; front matter: licensing.notes; controls[3].note / licensing: The named Advanced event features licences let organizers host engaged events up to 3,000 attendees, and assigning an attendee pack enables larger events, without stating the service-plan prerequisite. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Qualify the Licence paragraph and licensing.notes with: 'The Microsoft Teams Events service plan must be enabled to use advanced event features.' Qualify the attendee-pack guidance and controls[3].note with: 'The Microsoft Teams Events service plan must also be enabled for users assigned an attendee pack.' The latter prerequisite is stated at https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage#prerequisites. Keep the existing licence names and capacity figures. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->
