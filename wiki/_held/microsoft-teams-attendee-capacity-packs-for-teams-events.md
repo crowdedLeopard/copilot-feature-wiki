@@ -88,18 +88,20 @@ changes:
     note: "Added the Microsoft Graph assignLicense call for assigning and removing packs, corrected the Teams Premium expiry checklist step, completed the assignment path in the checklist and dropped the usage-reports step with no matching control."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 50
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "a20d8a09b1ec248294fea652fcabceb3"
 ---
 
@@ -200,8 +202,10 @@ cost: Medium. Attendee Capacity Packs are add-on licences bought per pack size a
 impact: Medium. Event organisers who run town halls or webinars above 3,000 attendees, and their audiences, notice; other users do not.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Licence; Scope: Prerequisite / licensing: The listed Advanced event features licences and purchase of an attendee pack are presented without an additional service-plan prerequisite. | Found: Your organization enabled the Microsoft Teams Events service plan for users who are assigned an attendee pack. | Fix: Keep the existing licence list and purchase prerequisite, but append to the Licence paragraph and the Scope prerequisite bullet: 'The Microsoft Teams Events service plan must also be enabled for users assigned an attendee pack.' Both https://learn.microsoft.com/microsoftteams/events-licensing and https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage now state this requirement. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to review event inventory is represented in the controls table. | Found: Checklist: "Review the event inventory before removing or reassigning a pack". The controls table has only "Which organisers hold an attendee pack, and of what size" and "Removal of an attendee pack from an organiser". | Fix: Replace the checklist bullet with "Act on the affected-events warning before confirming removal or reassignment of a pack." The event-inventory review instruction has no matching control row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist instruction to review event inventory is represented in the controls table. | Found: Checklist: "Review the event inventory before removing or reassigning a pack". Table rows: "Which organisers hold an attendee pack, and of what size" and "Removal of an attendee pack from an organiser". | Fix: Replace the checklist bullet with 'Act on the affected-events warning before confirming removal or reassignment of a pack.' The event-inventory review instruction has no matching control row.
 -->

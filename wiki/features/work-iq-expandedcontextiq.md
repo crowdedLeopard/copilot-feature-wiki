@@ -126,10 +126,12 @@ changes:
     note: "Status moved to Launched; added the Premium-only licence for Copilot Chat skills and a row for blocking plugin and skill packages."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 7
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "verified-with-gaps"
+  date: "2026-12-16"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -242,4 +244,10 @@ The Graph block operation is a beta API, requires a Microsoft Agent 365 licence 
 risk: Medium. Users can pull agents, skills and extra sources into a prompt with one selection; agent and skill blocking in the Microsoft 365 admin center applies, but Microsoft documents no switch for the menu itself.
 cost: Low. Microsoft publishes no separate charge for the menu; the known cost is admin and communication time. Agents chosen from it keep their published billing, with shared-data agents metered for Basic licences.
 impact: Medium. It changes the prompt box in Copilot Chat on the web for people who compose prompts, and which agents and skills they see depends on their licence and on admin settings.
+-->
+
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters / behaviour: Context IQ already offers file selection in Copilot Chat. | Found: **Access cloud files via Context IQ in Microsoft 365 Copilot Chat** [Web] ... Easily include relevant documents in your chats with Context IQ suggestions. Now access "Browse Cloud Files" from the "Attach Cloud Files" button. | Fix: Add https://learn.microsoft.com/copilot/improve/release-notes-archive#july,-2024 to sources to support the existing file-selection statement. | Source: https://learn.microsoft.com/copilot/improve/release-notes-archive#july,-2024
 -->

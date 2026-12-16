@@ -90,15 +90,17 @@ changes:
     note: "Corrected: replaced the open question on how AllowBreakoutRooms applies with the Teams resource reference wording (meetings created by users with the policy); status now reads Launched, matching the roadmap record."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0

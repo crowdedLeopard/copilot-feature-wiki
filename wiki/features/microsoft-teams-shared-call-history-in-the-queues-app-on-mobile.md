@@ -73,10 +73,10 @@ controls:
       kind: "powershell"
       call: "Set-CsCallQueue -Identity <Guid> -SharedCallQueueHistoryTemplateId <String>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps"
-    note: "Conference mode must be on. The setup steps say General info, but the page's August 17, 2026 change log says template assignment moved to Templates, as the call queue guide has it."
+    note: "Conference mode must be on. Not available when using a Teams channel for queue membership (ChannelId and ChannelUserObjectId are set). The setup steps say General info, but the August 17, 2026 change log says assignment moved to Templates."
 confidence: "high"
 created: "2026-11-19"
-updated: "2026-12-08"
+updated: "2026-12-16"
 roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-19"
@@ -95,19 +95,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-16"
+    note: "Corrected after the independent check: added that shared call history is not available for call queues that use a Teams channel for membership, to the Set-CsCallQueue row note and Scope."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "b2781a6f20718d4d20804a17d7cdb4e1"
+  contradicted: 0
+  attempts: 0
+  hash: "1cd6d5e68bf34e6b29831c03d7d17283"
 ---
 
 ## What's changing
@@ -158,7 +162,7 @@ Neither the roadmap record nor MC1556098 names a separate licence or charge for 
 
 **Cloud:** the roadmap record lists Worldwide (Standard Multi-Tenant) only; the notice gives a Worldwide rollout schedule. Learn says the Queues app itself is available in Commercial, GCC, GCC High and DoD environments.
 
-**Prerequisites from Learn:** conference mode must be enabled on the call queue for shared call history, and users must be in at least one call queue to use the Queues app. The planning page says shared call history shows the last 3,000 entries, or 6 months of calls, per voice application.
+**Prerequisites from Learn:** conference mode must be enabled on the call queue for shared call history, and users must be in at least one call queue to use the Queues app. Shared call history is not available when using a Teams channel for queue membership (ChannelId and ChannelUserObjectId are set), per the Set-CsCallQueue reference. The planning page says shared call history shows the last 3,000 entries, or 6 months of calls, per voice application.
 
 **Rollout:** early December 2026 to mid-December 2026 per MC1556098; the roadmap status is Rolling out with a target of December CY2026.
 
@@ -188,7 +192,7 @@ Neither the roadmap record nor MC1556098 names a separate licence or charge for 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which shared call history categories are visible, and to whom</strong><br><small class="controls__note">The template form sets the Incoming missed calls permission and Answered and outbound calls permission levels. The reference lists None, AuthorizedUsersOnly and AuthorizedUsersAndAgents.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Templates and resources › Templates › Shared call history › Add › Incoming missed calls permission <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-CsSharedCallHistoryTemplate -Name &lt;String&gt; -Description &lt;String&gt; -IncomingMissedCalls AuthorizedUsersAndAgents -AnsweredAndOutboundCalls AuthorizedUsersOnly</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which call queues have shared call history</strong><br><small class="controls__note">Conference mode must be on. The setup steps say General info, but the page's August 17, 2026 change log says template assignment moved to Templates, as the call queue guide has it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queues › call queue › General info › Shared call history template <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -SharedCallQueueHistoryTemplateId &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which call queues have shared call history</strong><br><small class="controls__note">Conference mode must be on. Not available when using a Teams channel for queue membership (ChannelId and ChannelUserObjectId are set). The setup steps say General info, but the August 17, 2026 change log says assignment moved to Templates.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queues › call queue › General info › Shared call history template <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -SharedCallQueueHistoryTemplateId &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -209,8 +213,8 @@ cost: Low. Learn requires a Teams Premium licence for every Queues app user, and
 impact: Medium. Only representatives and supervisors in call queues with shared call history see the change, but they can edit missed-call statuses that every queue member with access then sees.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; Governance controls: second table row; Governance guidance: At rollout / applicability: Set-CsCallQueue -Identity <Guid> -SharedCallQueueHistoryTemplateId <String> applies the template to a queue, with conference mode the only compatibility prerequisite stated by the row. | Found: Shared call history is not availble when using a Teams channel for queue membership - `-ChannelId` and `-ChannelUserObjectId` are set. | Fix: Keep the command: its syntax, parameter types and template-assignment operation are documented. Add this qualification to controls[1].note, its rendered table note and Scope prerequisites: 'Shared call history is not available when using a Teams channel for queue membership (ChannelId and ChannelUserObjectId are set).' Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: platforms; What's changing; Scope: Platforms / record: The mobile rollout covers Android and iOS. | Found: "platforms": ["Android", "iOS"] | Fix: Add to Scope: Platforms: 'The supported-configurations reference still marks Shared Call History as unsupported on Teams Mobile App, while MC1556098 announces the mobile rollout.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues, whose device compatibility table lists Shared Call History as N for Teams Mobile App.
 -->

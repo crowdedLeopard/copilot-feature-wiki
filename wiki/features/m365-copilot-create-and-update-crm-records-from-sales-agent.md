@@ -145,15 +145,17 @@ changes:
     note: "Corrected: custom tools already allow record deletion from chat, so only the new environment setting is undocumented; noted the preview dependency of record creation setup, custom-role option and default-table qualifier."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0

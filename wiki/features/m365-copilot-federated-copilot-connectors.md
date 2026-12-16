@@ -164,15 +164,17 @@ changes:
     note: "Corrected after verification: the submission guidance lists Word as supported, with only PowerPoint coming soon; the Salesforce preview statement now cites its own Learn page."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 114 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 113 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-16"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 114
-  confirmed: 114
+  claims: 113
+  confirmed: 113
   unconfirmed: 0
   contradicted: 0
   attempts: 0

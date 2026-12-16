@@ -123,18 +123,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 62 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 62
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "0b8a46d2c1ce9db6cd3c81857b0657c7"
 ---
 
@@ -230,8 +232,10 @@ cost: Low. Microsoft documents no meter for this choice; the cost shown by the s
 impact: Medium. People who edit Word documents with Copilot see Anthropic models as an option in the model menu; others notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters / default: Claude use in Word is user-opt-in, with each user deciding whether to pick Claude for an edit. | Found: Sonnet 5 is now available in the Copilot models menu in Word and set as the default for higher reasoning tasks. | Fix: Set defaultState to on. Replace 'Each user then decides whether to pick Claude for an edit' with 'Users can choose a model, but the August 25, 2026 release notes for Word [Web] say Sonnet 5 is the default for higher reasoning tasks.' In Why it matters, replace 'already have Claude available and can choose it in Word' with 'already have Claude available; the Word [Web] release notes also describe Sonnet 5 as the default for higher reasoning tasks'. Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes. Do not describe Claude processing as dependent on an explicit model selection. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment; Governance guidance; rationale: risk / availability: Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 with processing within the boundary. | Found: As of December 9, 2026, eligible [EU Data Boundary](/en-us/privacy/eudb/eu-data-boundary-learn) customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. | Fix: After the EU Data Boundary explanation, add: "The Copilot Studio model-availability page still says Claude models are processed outside the EU Data Boundary, whereas the updated Anthropic page documents the Opus 5.5 and Sonnet 5.5 exception for eligible customers." Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability#eu-data-boundary alongside https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] Why it matters; Risk assessment; Governance guidance; rationale: risk / availability: Since December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 with processing within the boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. | Fix: After the EU Data Boundary explanation, add: 'The Copilot Studio model-availability page still says Claude models are processed outside the EU Data Boundary, whereas the Anthropic page documents the Opus 5.5 and Sonnet 5.5 exception for eligible customers.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability#eu-data-boundary alongside https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 -->

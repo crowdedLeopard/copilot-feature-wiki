@@ -106,18 +106,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 78
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "f9de7223b28e18a980a218205cff915e"
 ---
 
@@ -207,4 +209,13 @@ The Insider Risk Management role groups decide who can configure policies and wh
 risk: Medium. Agent prompts, responses and file access become inputs to Insider Risk Management alerts, and Learn says the Risky Agents policy is present by default; role groups decide who can investigate them.
 cost: Low. Budget admin and analyst time; the service description also names future Microsoft 365 E7 and Agent365 support for Foundry and Entra-connected agent workloads; no meter specific to agent monitoring is documented, though some Insider Risk Management indicators need pay-as-you-go billing.
 impact: Low. Insider risk analysts, compliance administrators and the owners of monitored agents notice it; ordinary users and agent users see no change that the sources describe.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: how the agent score is shown; What's changing: score documentation / absence: Learn's agent pages do not describe how Insider Risk Management agent risk is shown. | Found: From the AI observability page: - Review the overview of all agents in your organization with activities in the last 30 days, prioritized with the highest risk level determined by Insider Risk Management. | Fix: Replace the agent-score Open questions bullet with: 'How is an agent-specific Insider Risk Management score calculated? Learn documents IRM-derived risk levels on the DSPM AI observability page and in an agent's activities, but does not publish an IRM-specific scoring formula.' Replace the last sentence of What's changing with: 'The monitoring page names no cloud and does not explain an IRM-specific agent scoring formula.' Add https://learn.microsoft.com/purview/ai-agent-365 to sources. Do not equate an unpublished numeric scoring formula with an undocumented risk-level display. | Source: https://learn.microsoft.com/purview/ai-agent-365
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] title; summary; front matter: clouds; What's changing; Scope / record: Roadmap item 545063 lists GCC, GCC High and DoD. | Found: "clouds": ["GCC", "GCC High", "DoD"] | Fix: Keep the roadmap cloud list. Add to Scope: 'The Microsoft Agent 365 service description separately lists GCC availability as No for extending Insider Risk Management to agents; this differs from roadmap item 545063.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365, whose Feature availability table gives that entry. Do not infer a GCC High or DoD exclusion from that table.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Purview service description describes future Microsoft 365 E7 and Agent365 support for Foundry and Entra-connected agent capabilities. | Found: Microsoft Purview security and compliance capabilities for agents on Microsoft Foundry and Entra-connected AI apps will be supported by Microsoft 365 E7 and Agent365 SKUs. | Fix: Keep the attribution to the Purview service description's future-tense statement, but add: 'The Microsoft Agent 365 service description now lists extending Insider Risk Management to agents as a premium capability and says Agent 365 is available as a stand-alone subscription or included with Microsoft 365 E7.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365. Do not describe that second source as future-tense support. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

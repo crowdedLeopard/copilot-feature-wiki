@@ -118,16 +118,18 @@ changes:
     note: "Corrected after verification: new connection and observability paths, automatic first sync with optional schedule, secretless sign-in, lifecycle-action exceptions, observability preview status and rollout wording; removed the Sync agents label and Frontier claim."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 84 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-14"
+  date: "2026-12-16"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
-  unconfirmed: 0
+  claims: 84
+  confirmed: 83
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "2391cbf5f9e9a250967f76aa91e7c432"
@@ -236,8 +238,10 @@ cost: Medium. Agent 365 is licensed per user, and the Connected platforms page n
 impact: Low. Administrators create the connections and see the synced agents in the registry; the documentation describes no change for end users.
 -->
 
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Governance controls / behaviour: The current Agent settings article lists security templates. | Found: Searched: "Agent settings" "security templates". Read the entire Agent settings article and Policy templates. The former contains no security-templates listing; the latter separately documents Agents > Settings > Templates. | Fix: Remove 'security templates,' from the sentence beginning "Learn's Agent settings page lists". The current https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings lists the other six settings, not security templates; no replacement coverage is needed.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: At rollout; rendered controls table / admin-path: Microsoft 365 admin center > Agents > All agents > Manage connected platforms > + Add connection opens connection setup. | Found: In the navigation pane, select **Agents** > **All agents**, and then select **Manage connected platforms**. Select **+ Add connection**. The **Add a connection** pane opens. | Fix: The route correctly opens setup but stops early. Extend controls[0].ui.path and its rendered route to 'Agents > All agents > Manage connected platforms > + Add connection > Connect > Platform > Platform > source platform > Access > Configuration > Review > Connect'. In the row note, say 'Choose the product if the selected platform offers more than one, and complete the platform-specific access fields.' The full procedure is at https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections#create-a-platform-connection. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections
+- [supported, minor] controls[0].ui; Governance guidance: At rollout; rendered controls table / admin-path: Microsoft 365 admin center > Agents > All agents > Manage connected platforms > + Add connection opens connection setup. | Found: In the navigation pane, select **Agents** > **All agents**, and then select **Manage connected platforms**. ... Select **+ Add connection**. The **Add a connection** pane opens. | Fix: The route correctly opens setup but stops before its configuration choices. Extend controls[0].ui.path and the rendered route to 'Agents > All agents > Manage connected platforms > + Add connection > Connect > Platform > Platform > source platform > Access > Configuration > Review > Connect'. In the note, say 'Choose the product if the selected platform offers more than one, and complete the platform-specific access fields.' The full procedure is at https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections#create-a-platform-connection. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections
 -->

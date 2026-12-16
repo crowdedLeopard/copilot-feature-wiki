@@ -105,39 +105,43 @@ changes:
     note: "New briefing on the planned built-in credential vault for desktop flows, with today's credential sharing, data policy and auditing controls."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 64 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-16"
+    note: "Corrected: qualified the Azure Key Vault prerequisites (managed identity; permissions for users who create environment variables), fixed the data policy setting path in the checklist, and narrowed the credential and auditing statements."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 59
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "6a2b09d95066e1a1ae48c043e4086534"
+  claims: 75
+  confirmed: 75
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "369edee81d9dd07ab27fafe2c467c245"
 ---
 
 ## What's changing
 
 Microsoft plans to add a built-in credential store to Power Automate for desktop flows: a first-party place to store credentials and use them directly in Power Automate, without setting up or maintaining an external vault. The roadmap item states that organisations can keep using the existing integrations with Azure Key Vault and CyberArk. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.
 
-Today the **Credentials** page in Power Automate creates, edits and shares sign-in credentials backed by Azure Key Vault or CyberArk, for use in desktop flows, desktop flow connections and network connections. For Azure Key Vault, the Learn page says the admin must first set up the vault and give the Dataverse service principal permission to use its secrets. In a desktop flow, the **Get credential** action retrieves a credential into a variable that is marked sensitive and is not stored in the logs. Microsoft has not said whether built-in credentials will appear on the same page, use the same action, or need any admin set-up.
+Today the **Credentials** page in Power Automate creates, edits and shares sign-in credentials backed by Azure Key Vault or CyberArk, for use in desktop flows, desktop flow connections and network connections. For Azure Key Vault, the Learn page says the admin must first set up the vault and give the Dataverse service principal permission to use its secrets. If the environment uses a managed identity to access Azure Data Lake, that identity is also used to access Azure Key Vault and needs appropriate permissions to the vault resource. In a desktop flow, the **Get credential** action retrieves a credential into a variable that is marked sensitive and is not stored in the logs. Microsoft has not said whether built-in credentials will appear on the same page, use the same action, or need any admin set-up.
 
 The roadmap item is **In development**, with a preview date of January CY2026 and a general availability target of March CY2027, for the Worldwide (Standard Multi-Tenant) cloud on the Desktop platform. Microsoft has not stated what happens on arrival: whether the store is available to every maker or must be enabled first.
 
 ## Why it matters
 
-The Azure Key Vault prerequisite is, today, the point where an administrator decides which secrets desktop flows may use: someone has to create the vault, grant the Dataverse service principal access and make sure the makers who create credentials have permissions on the vault. A first-party store that makers can use "without setting up or maintaining an external credential store" may move that decision to the maker who creates the credential, so the secrets used by attended and unattended runs could sit outside the vault policies, rotation and access reviews your security team runs today.
+The Azure Key Vault prerequisite is, today, the point where an administrator decides which secrets desktop flows may use: someone has to create the vault, grant the Dataverse service principal access and make sure users who create the environment variables have appropriate permissions to the Azure Key Vault resource. If the environment uses a managed identity to access Azure Data Lake, that identity is also used to access Azure Key Vault and needs appropriate permissions to the vault resource. A first-party store that makers can use "without setting up or maintaining an external credential store" may move that decision to the maker who creates the credential, so the secrets used by attended and unattended runs could sit outside the vault policies, rotation and access reviews your security team runs today.
 
 No source says existing credentials or flows change: the roadmap says Azure Key Vault and CyberArk integrations continue. The decisions are therefore about whether to allow the new store, who may share what is in it, and whether your audit trail covers it. Plan them before March CY2027, because Microsoft has not said whether an administrator will be asked first.
 
 ## Risk assessment
 
 **Data exposure**
-- Credentials in the built-in store would hold passwords for the machines and applications desktop flows sign in to. Where they are stored, how they are encrypted and who at Microsoft or in the tenant can read them is not yet documented.
+- The roadmap describes a built-in store for desktop flow credentials. Where they are stored, how they are encrypted and who at Microsoft or in the tenant can read them is not yet documented.
 - Sharing a credential today also shares every environment variable it uses, and removing permission on the credential does not remove it on those variables. Whether built-in credentials follow the same sharing model is not yet documented.
 
 **Security & identity**
@@ -170,8 +174,8 @@ Microsoft has not published any licensing, storage consumption or charge specifi
 ### Before rollout
 - Decide, with the owners of your Azure Key Vault and CyberArk vaults, whether desktop flow credentials may live in the built-in store or must stay in an external vault.
 - Review who holds the **Co-owner** and **User** roles on existing credentials (Power Automate > Credentials > credential > Share), since anyone who can use a credential can run automation as its account.
-- Turn on **Show desktop flow actions in DLP policies** (Power Platform admin center > Settings > Tenant settings) if it is off, so the **Power Automate Secret Variables** module can be classified; note it cannot be turned off again.
-- Turn on Dataverse auditing in environments that run desktop flows, and for the automation tables you want logged.
+- Turn on **Show desktop flow actions in DLP policies** (Power Platform admin center > Settings > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies) if it is off, so the **Power Automate Secret Variables** module can be classified; note it cannot be turned off again.
+- Turn on Dataverse auditing in environments that run desktop flows.
 
 ### At rollout
 - Check the Credentials page and Message center for the new store type, any admin setting that controls it, and whether it is in preview.
@@ -207,26 +211,20 @@ Microsoft Learn documents no admin setting or API that governs the built-in vaul
 - Will the built-in vault be available to every maker on arrival, or will an administrator have to enable it, and at what scope (tenant or environment)? Watch Message center and the Power Automate credentials pages on Learn.
 - Where are built-in credentials stored and encrypted, and can anyone, including administrators, read a stored password back?
 - Are built-in credentials retrieved through the **Get credential** action, so that a data policy on the **Power Automate Secret Variables** module governs them?
-- Does the built-in store support password rotation, expiry or certificate-based authentication as the Azure Key Vault option does?
+- Does the built-in store support password rotation or certificate-based authentication as the Azure Key Vault option does?
 - Which licence and how much storage does the built-in store use, and are its credential changes written to the Dataverse audit log?
 
 <!-- rationale
-risk: Medium. A new place to keep the passwords desktop flows sign in with, which the roadmap says makers can manage without an external store; credential sharing and data policies exist, but no admin switch for the vault is documented.
+risk: Medium. A new place to keep desktop flow credentials, which the roadmap says makers can manage without an external store; credential sharing and data policies exist, but no admin switch for the vault is documented.
 cost: Low. Credentials are a premium RPA feature included with Power Automate Premium; the known cost is admin time, and licensing or storage specific to the built-in vault is not yet published.
 impact: Low. Only desktop flow makers who choose the built-in store, and the administrators who govern their credentials, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Why it matters / role: The Dataverse service principal needs permission to use the Azure Key Vault secrets. | Found: If your environment uses a managed identity to access your Azure Data Lake, that identity is also used to access your Azure Key Vault. | Fix: Qualify the Dataverse-principal prerequisite in What's changing and Why it matters with: 'If the environment uses a managed identity to access Azure Data Lake, that identity is also used to access Azure Key Vault and needs appropriate permissions to the vault resource.' This exception is in https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential#limitations. | Source: https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential
-- [unsupported, blocker] Why it matters: first paragraph / role: Makers who create credentials must have permissions on the Azure Key Vault. | Found: Searched: Power Automate create credential Azure Key Vault permissions existing environment variables user access validation. Read Create an Azure Key Vault credential; the prerequisite and validation text concern environment-variable creation, not all credential creation. | Fix: Replace 'make sure the makers who create credentials have permissions on the vault' with 'make sure users who create the environment variables have appropriate permissions to the Azure Key Vault resource', as stated at https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential.
-- [contradicted, blocker] Governance guidance: Before rollout, Show desktop flow actions in DLP policies / admin-path: The checklist directs readers to the display setting through Power Platform admin center > Settings > Tenant settings without selecting Desktop flow actions in DLP. | Found: On the Tenant settings page, select Desktop flow actions in DLP. ... Turn on Show desktop flow actions in DLP policies, and then select Save. | Fix: Replace the parenthetical route in that checklist item with 'Power Platform admin center > Settings > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies'. The controls[1].ui route already gives this correctly. | Source: https://learn.microsoft.com/power-automate/prevent-data-loss
-- [unsupported, major] Risk assessment: Data exposure, first bullet; rationale: risk / behaviour: Built-in credentials will hold passwords for both machines and applications that desktop flows sign in to. | Found: Searched: Power Automate built-in credential store encryption sharing auditing Get credential prerequisites. The roadmap states credentials for desktop flows; Create an Azure Key Vault credential and Secure your data describe machine/application uses only for existing external-vault credentials. | Fix: Replace 'Credentials in the built-in store would hold passwords for the machines and applications desktop flows sign in to' with 'The roadmap describes a built-in store for desktop flow credentials'. In the risk rationale, replace 'the passwords desktop flows sign in with' with 'desktop flow credentials'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Existing credentials can be used in desktop flows, desktop flow connections and network connections. | Found: Use them in desktop flow connections, desktop flows, or network connections. | Fix: After the existing-credential usage sentence, add: 'The Azure Key Vault credential page also retains a conflicting limitation saying this feature is available only for desktop flow connections.' Both that page and Secure your data are already cited. | Source: https://learn.microsoft.com/power-automate/guidance/desktop-flow-coding-guidelines/secure-your-data
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Unattended desktop flow runs do not need a person supervising them. | Found: Unattended desktop flows are ideal for automating tasks that don't need human supervision. | Fix: Add https://learn.microsoft.com/power-automate/desktop-flows/run-unattended-desktop-flows to sources for the statement about unattended runs requiring no person present. | Source: https://learn.microsoft.com/power-automate/desktop-flows/run-unattended-desktop-flows
-- [supported, minor] controls[2].api / command: POST [organization URI]/api/data/v9.2/GrantAccess grants access to an existing credential record. | Found: Grants a security principal (user, team, or organization) access to the specified record. | Fix: Keep the call. Add to controls[2].note: 'The request body identifies the credential in Target and the recipient and rights in PrincipalAccess, including AccessMask.' The action reference documents Target and PrincipalAccess; https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/principalaccess documents AccessMask. Add that latter URL to sources. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/grantaccess
-- [supported, minor] Open questions: password rotation, expiry and certificate-based authentication / behaviour: Azure Key Vault secrets support expiry. | Found: Set the secret name, the initial password from the SQL database ... and an expiration date set to tomorrow so rotation triggers immediately. | Fix: Add https://learn.microsoft.com/azure/key-vault/secrets/tutorial-rotation to sources for the Azure Key Vault secret-expiry premise, or remove 'expiry' from that comparison. | Source: https://learn.microsoft.com/azure/key-vault/secrets/tutorial-rotation
-- [contradicted, minor] Governance guidance: Before rollout, table-level auditing / consistency: The checklist tells administrators to enable table-level auditing, but the auditing control row governs only environment auditing. | Found: Turn on Dataverse auditing in environments that run desktop flows, and for the automation tables you want logged. / Whether Dataverse auditing is on for an environment | Fix: Remove ', and for the automation tables you want logged' from the Before rollout checklist item. Keep the existing explanatory table-auditing prerequisite in controls[3].note and Governance controls; no additional control row is requested.
+- [supported, minor] What's changing / behaviour: Existing vault-backed credentials can be used in desktop flows. | Found: Use them in desktop flow connections, desktop flows, or network connections. | Fix: After the existing-credential usage sentence, add: "The Azure Key Vault article documents these uses too, although its Limitations section still says the feature is available only for desktop flow connections." The conflicting section is at https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential#limitations. | Source: https://learn.microsoft.com/power-automate/guidance/desktop-flow-coding-guidelines/secure-your-data
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Unattended runs operate without a person supervising them. | Found: Unattended desktop flows are ideal for automating tasks that don't need human supervision. | Fix: Add https://learn.microsoft.com/power-automate/desktop-flows/run-unattended-desktop-flows to sources for the unattended-run statement. | Source: https://learn.microsoft.com/power-automate/desktop-flows/run-unattended-desktop-flows
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Premium RPA features page says unattended desktop flow executions require Power Automate Process. | Found: Unattended desktop flow executions require the Power Automate Process plan (previously named Power Automate per flow). | Fix: Qualify the unattended licensing sentence in the notes and body: "The Premium RPA features page says unattended executions require Power Automate Process; the Types of Power Automate licenses page also lists pay-as-you-go as an option for running desktop flows unattended." Cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types, whose text says "subscribe to Power Automate Process licenses or enable pay-as-you-go". | Source: https://learn.microsoft.com/power-automate/desktop-flows/premium-features
+- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST [organization URI]/api/data/v9.2/GrantAccess grants access to a Credential record. | Found: Grants a security principal (user, team, or organization) access to the specified record. ... Use the GrantAccess action with these entity types: ... credential ... Credential | Fix: Keep the endpoint. Add to controls[2].note: "The request body identifies the credential in Target and the recipient in PrincipalAccess.Principal; PrincipalAccess.AccessMask sets the access rights." Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/principalaccess to sources. The cited credential reference lists GrantAccess as Not Bound, and the already-cited Use Web API actions page documents POST to unbound actions; the pre-check's literal-string miss is not an endpoint error. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/grantaccess
 -->

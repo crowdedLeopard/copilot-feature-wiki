@@ -83,18 +83,20 @@ changes:
     note: "Removed the open question asking whether attendees can hear unmuted off-screen presenters; Microsoft's support article says they can until the presenter mutes."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d5c74edd7a28c73a67d3ef3c9e27d124"
 ---
 
@@ -185,4 +187,10 @@ Microsoft documents no tenant or policy setting for Manage what attendees see or
 risk: Low. The preview mode applies only when an organiser picks On with preview for a town hall, and nothing reaches attendees until a producer selects Send live; the one caveat is that unmuted presenters in Preview can be heard while off screen.
 cost: Low. Manage what attendees see sits in Microsoft's Advanced event features licence category (Office 365 E1, E3, E5; Microsoft 365 E3, E5, E7 among others); no separate price for the preview mode is published, so the known cost is producer briefing time.
 impact: Low. Only town hall organisers, co-organisers and presenters with control of production tools notice it, and only when they choose On with preview; attendees see fewer on-screen transitions.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Licence; Scope: Licence; front matter: licensing.notes; summary / licensing: The briefing presents an Advanced event features licence as the entitlement prerequisite without qualifying it by required service-plan enablement. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Keep licensing.model as included. Add 'To use Advanced event features, including Manage what attendees see, the Microsoft Teams Events service plan must be enabled.' to licensing.notes and the Licence paragraph. Replace the Scope licence bullet with 'The organiser must hold a licence in the Advanced event features category, and the Microsoft Teams Events service plan must be enabled.' Remove 'so administrators need only brief event teams' from the summary. Source: https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

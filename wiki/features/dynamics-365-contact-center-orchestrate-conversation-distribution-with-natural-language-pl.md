@@ -82,7 +82,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-16"
     note: "Corrected the playbook deletion route to start at Customer support > Conversation Orchestration, extended the queues path to Channel and Apply to, and removed four checklist steps that had no control row."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
 version: 2
+verification:
+  status: "verified"
+  date: "2026-12-16"
+  version: 2
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 95
+  confirmed: 95
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "627167c776cc6171010c32ec78a81b76"
 ---
 
 ## What's changing

@@ -90,18 +90,20 @@ changes:
     note: "Status updated to Launched to match the roadmap record; added Microsoft's Manage what attendees see support article as the source for producers choosing by hand who appears on screen."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 58
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ac25b98da6c52a53e52330be3fb1b1de"
 ---
 
@@ -191,8 +193,10 @@ cost: None. Manage what attendees see is listed among the Advanced event feature
 impact: Low. Only the people who run event production (organisers and producers using Manage what attendees see) notice; attendees are not named as affected.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: Prerequisites; front matter: licensing.notes; Cost and licensing / licensing: No prerequisites are stated for use of the feature beyond the licences described in the briefing. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Replace the Scope prerequisites bullet with 'Prerequisites: the Microsoft Teams Events service plan must be enabled to use advanced event features, including Manage what attendees see. Microsoft says the presenter-panel change itself does not require configuration.' Append 'The Microsoft Teams Events service plan must be enabled to use these advanced event features.' to licensing.notes and the Licence paragraph. Cite https://learn.microsoft.com/microsoftteams/events-licensing. Keep defaultState on and the notice's no-configuration statement: those concern the panel update, not entitlement to the underlying feature. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: platforms; Scope; Open questions / record: The roadmap lists Android, Desktop, iOS and Mac. | Found: "platforms": ["Android", "Desktop", "iOS", "Mac"] | Fix: Keep the roadmap platform list. Add to Scope: 'The roadmap lists Android, Desktop, iOS and Mac; Microsoft's Manage what attendees see support article currently states that presenter view is supported only in Teams for desktop and web.' Cite https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams. Replace the first Open questions bullet with 'How does the roadmap mobile platform listing relate to the support article's desktop-and-web-only presenter view restriction?'
+- [supported, minor] front matter: platforms; Scope; Open questions / record: The roadmap lists Android, Desktop, iOS and Mac. | Found: "platforms": ["Android", "Desktop", "iOS", "Mac"] | Fix: Keep the roadmap platform list. Add to Scope: 'The roadmap lists Android, Desktop, iOS and Mac; Microsoft's Manage what attendees see support article currently states that presenter view is supported only in Teams for desktop and web.' Cite https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams, which says 'Presenter view is currently only supported in Teams for desktop and web.' Replace the first Open questions bullet with 'How does the roadmap mobile platform listing relate to the support article's desktop-and-web-only presenter view restriction?'
 -->

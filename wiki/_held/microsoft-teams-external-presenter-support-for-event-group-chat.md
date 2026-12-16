@@ -128,18 +128,20 @@ changes:
     note: "Reworded the data exposure bullet to say earlier internal messages may be visible to external presenters if the thread shows history; release phases and preview target now match the roadmap record (Preview, February CY2027)."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 8
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-16"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 60
-  confirmed: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "9481012f17a66acefc9e70b72fb91339"
 ---
 
@@ -247,4 +249,10 @@ Learn's events planning page lists "No control" for admins over event group chat
 risk: Medium. Federated external presenters will be able to read and post in the event group chat, including earlier messages if the thread shows history, and Learn lists no admin control for that chat itself.
 cost: Low. Teams events use the organiser's eligible Teams licence, and no licence, price or meter specific to this change is yet published; the known added cost is admin time to check settings and brief organisers.
 impact: Medium. Organisers, co-organisers and presenters in Teams events and structured meetings with the green room enabled will notice; attendees do not use this chat.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; rendered controls table / command: Set-CsTenantFederationConfiguration -AllowFederatedUsers $true is the automation equivalent of configuring which external domains are allowed in this row's admin path. | Found: Allow or prevent meetings and chat with other Teams organizations and Skype for Business | -AllowFederatedUsers Specify allowed domains | -AllowedDomains | Fix: Replace controls[0].api.call and the rendered call with 'Set-CsTenantFederationConfiguration -AllowFederatedUsers $true -AllowedDomains <domain object>'. Keep its existing reference URL. Add to the row note: 'For an allow list, supply a domain object created with New-CsEdgeAllowList; enabling federation alone does not set the allowed domains.' The existing cmdlet reference documents both parameters and the domain-object requirement. | Source: https://learn.microsoft.com/microsoftteams/manage-external-access
 -->

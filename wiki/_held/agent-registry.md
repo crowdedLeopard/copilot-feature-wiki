@@ -148,17 +148,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 114 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 117 statements contradicted, 3 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 114
-  confirmed: 114
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 117
+  confirmed: 113
+  unconfirmed: 3
+  contradicted: 1
+  attempts: 1
   hash: "a65159e573f7f76b09e8a2bcfa8a28c0"
 ---
 
@@ -258,9 +260,16 @@ Controls that apply to agents through Microsoft Entra, such as Conditional Acces
 - When will the block, unblock and reassign calls move from `/beta` to a supported version?
 - How will the Microsoft Entra and Microsoft 365 admin center views of an agent be reconciled when an agent has no Entra Agent ID?
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] controls[2].ui / admin-path: Bulk lifecycle rules are configured at Microsoft 365 admin center > Agents > Settings > Agent management rules > Add rule. | Found: Searched: Microsoft 365 Agents Settings Agent management rules Add rule Apply template one-time scheduled; "Agent management rules" "Add rule". Opened agent-settings and training/modules/agent-365-govern/exercise-use-rules; neither documents Add rule. | Fix: Replace the path in front matter and the rendered table with 'Agents > Settings > Agent management rules'. Keep the existing agent-settings link and add https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules to sources for the navigation route.
+- [contradicted, blocker] controls[2].note; Governance controls: lifecycle-rules table row / admin-path: The bulk lifecycle-rule action is named Apply template. | Found: Select the Reassign ownerless agents created with Agent Builder to manager rule. ... Select the agents you want to apply the rule to. ... Select Run. | Fix: Replace controls[2].note and the rendered table note with 'Review impacted agents before running the rule, then apply governance actions in bulk.' The documented rule-running action is Run, not Apply template. | Source: https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules
+- [unsupported, major] controls[2].note / behaviour: Apply template in the lifecycle-rules experience is a one-time bulk operation. | Found: Searched: "Agent management rules" "Apply template"; "agent management rules" "one-time". Opened agent-settings and exercise-use-rules; they document reviewed bulk rule execution but do not state this one-time Apply template mechanism. | Fix: Remove the one-time Apply template description; use 'Review impacted agents before running the rule, then apply governance actions in bulk.'
+- [unsupported, major] controls[2].note / behaviour: The lifecycle-rule operation is not a scheduled rule. | Found: Searched: Microsoft 365 Agents Settings Agent management rules Add rule Apply template one-time scheduled; "agent management rules" "scheduled". Opened agent-settings and exercise-use-rules; neither states that scheduling is unavailable. | Fix: Remove 'not a scheduled rule' from the note; the sources establish reviewed bulk execution, not a prohibition on scheduling.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls / admin-path: Platform connection setup starts at Microsoft 365 admin center > Agents > All agents > Manage connected platforms > + Add connection. | Found: In the navigation pane, select Agents > All agents, and then select Manage connected platforms. Select + Add connection. The Add a connection pane opens. | Fix: Prepend 'Preview.' to controls[3].note and the corresponding rendered table note. The connection-management article labels the whole connected-platform feature preview, not just observability collection. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections
-- [supported, minor] Risks and limits: inventory gaps / behaviour: Draft-agent visibility is currently limited to Copilot Studio. | Found: Currently, you can only view draft agents from Copilot Studio. | Fix: Replace the inventory-gaps bullet with: 'The agent-management overview says draft visibility is limited to Copilot Studio and excludes Agent Builder, Foundry and SharePoint. OpenAI connection guidance also says a synchronized OpenAI agent without a session is Draft.' Add https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms-openai to sources; it states: 'An agent with at least one session is Published, and an agent without one is Draft.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview
+- [supported, minor] controls[3].ui / admin-path: Platform connection setup starts at Microsoft 365 admin center > Agents > All agents > Manage connected platforms > + Add connection. | Found: This is a preview feature. ... select Agents > All agents, and then select Manage connected platforms. ... Select + Add connection. The Add a connection pane opens. | Fix: Prepend 'Preview.' to controls[3].note and the corresponding rendered table note; connection management itself is preview, not just observability collection. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections
+- [supported, minor] Risks and limits: inventory gaps / behaviour: Draft-agent visibility is currently limited to Copilot Studio. | Found: Currently, you can only view draft agents from Copilot Studio. | Fix: Replace the inventory-gaps bullet with 'The agent-management overview says draft visibility is limited to Copilot Studio and excludes Agent Builder, Foundry and SharePoint. OpenAI connection guidance also says a synchronized OpenAI agent without a session is Draft.' The differing guidance is at https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms-openai. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview
+- [supported, minor] Governance controls: Limits of those roles / role: AI Administrators are not authorised to configure Microsoft Entra access package policies. | Found: AI Administrators aren't authorized to configure Conditional Access policies or Microsoft Entra access package policies. | Fix: Replace the first sentence of 'Limits of those roles' with 'The agent-actions article says AI Administrators are not authorised to configure Conditional Access or Microsoft Entra access package policies; the policy-template article separately says the AI admin can create and apply access packages but lacks sufficient privileges for Conditional Access and custom security attributes.' The differing guidance is at https://learn.microsoft.com/microsoft-agent-365/admin/policy-template. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [supported, minor] sources / behaviour: The verification relies on additional Microsoft pages not included in the concept page's sources. | Found: In the navigation pane, select Agents > Settings > Agent management rules. ... Select Run. | Fix: Add these Microsoft pages to sources with the corresponding corrections: https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules; https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms-openai; https://learn.microsoft.com/microsoft-agent-365/admin/policy-template. They document the rule route and the differing draft-visibility and access-package guidance. | Source: https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules
 -->

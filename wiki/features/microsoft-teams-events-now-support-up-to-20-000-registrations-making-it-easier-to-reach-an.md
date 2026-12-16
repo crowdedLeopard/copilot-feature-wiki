@@ -144,15 +144,17 @@ changes:
     note: "Roadmap target date moved to February CY2027 and now agrees with MC1557760's early to mid-February 2027 General Availability window; Learn pages behind the controls and licensing re-checked."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
 version: 8
 verification:
   status: "verified"
-  date: "2026-12-11"
+  date: "2026-12-16"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0

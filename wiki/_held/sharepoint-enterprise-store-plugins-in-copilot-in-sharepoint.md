@@ -106,18 +106,20 @@ changes:
     note: "Status now Launched. Corrected: beta API caveat on both Graph calls, getting-started preview and GA wording, spending policy Access scope step, publisher-category and MCP-blocking qualifications; removed checklist steps without control rows."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 69
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "923ff1c62499d0123ad2728e7cee1bc4"
 ---
 
@@ -217,4 +219,10 @@ If nobody acts, the roadmap states that any plugin made available to the organis
 risk: Medium. Plugins already allowed in the tenant, including third-party ones that bundle MCP servers, are planned to work in Copilot in SharePoint without a new decision; the existing plugin availability and block controls in the Microsoft 365 admin center cover them.
 cost: Low. Copilot in SharePoint already needs a Microsoft 365 Copilot licence. Whether plugin use counts as advanced work billed in Copilot Credits is not yet published, so the known cost is admin review time.
 impact: Medium. Copilot in SharePoint users who have access to plugins see them on SharePoint sites, and administrators who manage plugins need to review which ones reach SharePoint.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe plugins in Copilot in SharePoint yet. | Found: If you've already installed a plugin in Copilot or Copilot Cowork, you can turn it on in Copilot in SharePoint from the Plugins panel. | Fix: Replace the first sentence of the second paragraph with: "Microsoft Learn's December 15, 2026 release notes also describe plugins in Copilot in SharePoint: users can turn on an installed plugin from the Plugins panel, and plugins remain governed by Microsoft 365 admin controls." Cite https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026 and add that URL to sources. | Source: https://learn.microsoft.com/copilot/improve/release-notes#december-15,-2026
 -->

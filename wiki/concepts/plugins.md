@@ -152,14 +152,16 @@ changes:
     note: "Corrected after verification: Dynamics 365 Customer Service and Sales integrations, not their Cowork plugins, are enabled by default, and installed Cowork plugins start turned off; TCM cloud availability now notes the two Learn pages differ."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 125 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 131 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "verified-with-gaps"
+  date: "2026-12-16"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 125
-  confirmed: 125
+  claims: 131
+  confirmed: 131
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -245,3 +247,9 @@ Administrator-installed plugins can't be removed by target users, who can only t
 - TCM preview documents automation for publisher categories and all-users/no-users access; its useraccess schema does not document specific-user or group assignment.
 - The Cowork page words availability as available to all users, specific users or groups, or Block, while the Agent 365 page words it as All users, No users or Specific users and groups. Which labels does the current portal show?
 - When will the Package Management block and update calls leave beta and gain application permissions?
+
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls: restricted-plugin discovery / behaviour: The Agent 365 plugin management page says plugins restricted by organisation-level or user availability settings remain discoverable. | Found: If a plugin is restricted by organization-level availability settings or by its user availability configuration, users can still discover the plugin in the Copilot channel. | Fix: After the restricted-plugin discovery sentence, add: "The Agent settings page instead says disabling a non-Microsoft publisher category hides those plugins from the Agent store." Cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#agent-and-plugin-access, which says disabled categories do not appear, with an exception for Microsoft-built items. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+-->

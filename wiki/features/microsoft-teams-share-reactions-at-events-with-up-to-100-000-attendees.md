@@ -130,15 +130,17 @@ changes:
     note: "MC1574658 updated on 15 December 2026: Worldwide rollout now mid-January to late January 2027, matching the roadmap target; re-checked controls and licensing."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -245,10 +247,11 @@ cost: Low. No licence specific to this change is published; events above 3,000 a
 impact: Medium. Only organisers able to run events above 20,000 attendees are affected, but their audiences, often the whole organisation, will see reactions they did not have before.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: Before rollout / record: Microsoft recommends updating internal documentation. | Found: We recommend updating your internal documentation to reflect this new change. | Fix: Replace the Before rollout bullet with: 'Microsoft recommends updating internal documentation in MC1574658. We recommend doing so before mid-January 2027.' The notice does not itself specify that preparation deadline.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Why it matters; Scope / licensing: Active Teams Premium licences purchased before 1 April 2026 retain capacity for up to 100,000 attendees until their current term ends. | Found: Organizers with an active Teams Premium license purchased before April 1, 2026, can continue to host events for up to 100,000 attendees until their current Teams Premium term ends. | Fix: After the Legacy Teams Premium paragraph, add: 'The older Microsoft Support overview still says town halls support up to 100,000 attendees with Teams Premium without this qualification; the Learn licensing overview specifies the pre-1 April 2026 purchase and current-term restriction.' Cite https://support.microsoft.com/office/get-started-with-town-hall-in-microsoft-teams-33baf0c6-0283-4c15-9617-3013e8d4804f, which says 'Town halls can host up to 10k attendees, or up to 100k attendees with Teams Premium.' | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: Live reactions are emoji feedback displayed during the session. | Found: Choose from a range of live reactions, including: ... Like ... Love ... Applause ... Laugh ... Surprise ... Your reaction pops up momentarily at the bottom of your meeting and over your profile picture or video feed. | Fix: Cite https://support.microsoft.com/office/express-yourself-in-microsoft-teams-meetings-with-live-reactions-a8323a40-3d07-4129-934b-305370a36e21 beside the emoji description and add it to sources. The cited Manage reactions article links to this supporting description but does not itself describe the emoji presentation. | Source: https://support.microsoft.com/office/express-yourself-in-microsoft-teams-meetings-with-live-reactions-a8323a40-3d07-4129-934b-305370a36e21
+- [supported, minor] What's changing; Governance guidance: Before rollout / record: Microsoft recommends updating internal documentation. | Found: We recommend updating your internal documentation to reflect this new change. | Fix: Replace the Before rollout bullet with: 'Microsoft recommends updating internal documentation in MC1574658. We recommend doing so before mid-January 2027.' The post does not assign that deadline to its recommendation.
+- [supported, minor] What's changing; controls[0].note; Governance controls; rationale: risk / applicability: The meeting policy controls the reactions default in organisers' Meeting options for meetings and events. | Found: As an admin, you can use the Teams admin center or PowerShell to set the default value for reactions in your organizers' Meeting options. Organizers can change the setting for each meeting and event they create. | Fix: After the explanation of the meeting-policy default, add: 'Microsoft's Manage reactions article covers meetings and events, but the Plan for Teams events table lists no admin control for attendee reactions in events optimized for large audiences; the documentation differs on that scope.' Cite https://learn.microsoft.com/microsoftteams/plan-events#reference, whose large-audience table says 'Attendee reactions | No control.' Keep the existing caveat about the future behaviour above 20,000. | Source: https://learn.microsoft.com/microsoftteams/manage-reactions-meetings
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Why it matters; Scope / licensing: Active Teams Premium licences purchased before 1 April 2026 retain 100,000-attendee capacity until their current term ends. | Found: Organizers with an active Teams Premium license purchased before April 1, 2026, can continue to host events for up to 100,000 attendees until their current Teams Premium term ends. | Fix: After the Legacy Teams Premium paragraph, add: 'The Microsoft Support town-hall overview still says town halls support up to 100,000 attendees with Teams Premium without this qualification; the Learn licensing overview specifies purchase before 1 April 2026 and the current-term restriction.' Cite https://support.microsoft.com/office/get-started-with-town-hall-in-microsoft-teams-33baf0c6-0283-4c15-9617-3013e8d4804f, which says 'Town halls can host up to 10k attendees, or up to 100k attendees with Teams Premium.' | Source: https://learn.microsoft.com/microsoftteams/events-licensing
+- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: Live reactions are emoji feedback displayed during the session. | Found: Choose from a range of live reactions, including: Like Love Applause Laugh Surprise Your reaction pops up momentarily at the bottom of your meeting and over your profile picture or video feed. | Fix: Cite https://support.microsoft.com/office/express-yourself-in-microsoft-teams-meetings-with-live-reactions-a8323a40-3d07-4129-934b-305370a36e21 beside the emoji description and add it to sources. The cited administrator article links to this user-facing explanation but does not itself describe the emoji presentation. | Source: https://support.microsoft.com/office/express-yourself-in-microsoft-teams-meetings-with-live-reactions-a8323a40-3d07-4129-934b-305370a36e21
 -->

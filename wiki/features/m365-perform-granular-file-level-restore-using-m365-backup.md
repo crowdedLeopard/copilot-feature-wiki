@@ -104,15 +104,17 @@ changes:
     note: "Corrected: Graph application access to restore sessions noted alongside the admin flow; Graph v1.0 restore operations now cited; routine restore notifications described as an admin opt-in; removed the unsupported comparison with earlier restores."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -207,9 +209,11 @@ cost: Variable. Granular restore works only on content protected by Microsoft 36
 impact: Low. The admin centre restore flow is used by backup administrators; end users notice only when files are restored into their site or OneDrive.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api / command: POST /v1.0/roleManagement/directory/roleAssignments assigns the backup administrator role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Keep the call. Append to controls[0].note: "The request body sets principalId, roleDefinitionId (the Microsoft 365 Backup Administrator role definition) and directoryScopeId ('/' for tenant scope)." | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
-- [supported, minor] controls[1].ui; What's changing / admin-path: Settings > Microsoft 365 Backup > SharePoint > Restore > Restore specific files or folders opens the granular restore flow. | Found: On the **Microsoft 365 Backup** page, in the **SharePoint** section, select **Restore**. In this flow, the **Restore specific files or folders** option gives Microsoft 365 Backup admins the capability to restore a subset of the site's files and folders from a specific restore point. | Fix: The Settings prefix is supported by the already-cited backup-setup page. Extend controls[1].ui.path beyond opening the wizard: "Settings > Microsoft 365 Backup > SharePoint > Restore > Restore specific files or folders > site > Content > document library > Select files & folders > Choose destination > Create a new folder and restore to it". In the note, give "Restore to the original location" as the alternative destination option. Retain the existing restore-data docs URL. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-restore-data
+- [supported, minor] What's changing / availability: Learn states that granular restore is generally available for SharePoint sites and OneDrive accounts. | Found: Granular restore is now generally available for SharePoint sites and OneDrive accounts. | Fix: After the general-availability sentence, add: "The Microsoft 365 Backup overview's feature-summary table still describes files restorable via versions as 'coming soon', unlike the restore instructions, which explicitly state general availability." Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview#feature-summary and add it to sources. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-restore-data
+- [supported, minor] What's changing / behaviour: File and folder restore points are roughly daily within the 14-day window. | Found: The restore points are roughly daily, but may align only to weekly restore points within that 14-day window in rare cases. | Fix: Replace the frequency clause with: "File and folder restore points are roughly daily within the 14-day window, but in rare cases may align only to weekly restore points within that window." | Source: https://learn.microsoft.com/microsoft-365/backup/backup-restore-data
+- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns the backup administrator role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Keep the call. Append to controls[0].note and the rendered note: "The request body sets principalId, roleDefinitionId (the Microsoft 365 Backup Administrator role definition) and directoryScopeId ('/' for tenant scope)." | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [supported, minor] controls[1].ui; What's changing; Governance controls table / admin-path: Settings > Microsoft 365 Backup > SharePoint > Restore > Restore specific files or folders opens the granular restore wizard. | Found: on the Microsoft 365 Backup page, in the SharePoint section, select Restore. In this flow, the Restore specific files or folders option gives Microsoft 365 Backup admins the capability to restore a subset of the site's files and folders | Fix: The Settings prefix is supported by the already-cited backup-setup page. Complete controls[1].ui.path and the rendered path as "Settings > Microsoft 365 Backup > SharePoint > Restore > Restore specific files or folders > site > Content > document library > Select files & folders > Choose destination > Create a new folder and restore to it". Add to its note: "Restore to the original location is the alternative destination option." | Source: https://learn.microsoft.com/microsoft-365/backup/backup-restore-data
 -->

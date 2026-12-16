@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Learn lists Manage what attendees see under Advanced event features, which need an Enterprise, EDU faculty or Teams Premium Legacy licence. A price or licence specific to OneDrive video is not yet published."
+  notes: "Learn lists Manage what attendees see under Advanced event features, which need an Enterprise, EDU faculty or Teams Premium Legacy licence. The Microsoft Teams Events service plan must also be enabled to use advanced event features. A price or licence specific to OneDrive video is not yet published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","teams-events","onedrive","meeting-templates","teams-premium","gcc"]
 sources:
@@ -39,6 +39,9 @@ sources:
     kind: "learn"
   - title: "IT admins - Create a custom meeting template in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/create-custom-meeting-template"
+    kind: "learn"
+  - title: "Use Teams meeting templates, sensitivity labels, and admin policies together for sensitive meetings"
+    url: "https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies"
     kind: "learn"
   - title: "Get-CsTeamsMeetingTemplateConfiguration"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmeetingtemplateconfiguration"
@@ -64,7 +67,7 @@ controls:
     note: "Learn's Plan for Teams events page lists Admins: No control. Organisers choose the option themselves."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-12-08"
+updated: "2026-12-16"
 roadmapModified: "2026-11-11T00:52:46"
 changes:
   - date: "2026-11-22"
@@ -79,19 +82,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected licensing: advanced event features also need the Microsoft Teams Events service plan enabled; added the meeting templates, labels and policies page as a source."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 64
-  confirmed: 63
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9d36fdb949935b7e2e76bdec46935b7a"
+  contradicted: 0
+  attempts: 0
+  hash: "194931a71958395fa762747af805ec31"
 ---
 
 ## What's changing
@@ -125,7 +132,7 @@ The notice states that no action is required. The wiki's view: expect questions 
 
 ## Cost and licensing
 
-Microsoft publishes no price or meter for this feature. The Teams events licensing page lists Manage what attendees see among the Advanced event features, and says users must have a licence from the Advanced event features category to access the full set of Teams events features. In its table, that category covers Office 365 E1, E3 and E5, Microsoft 365 E3, E5 and E7, Office 365 and Microsoft 365 A3 and A5 for Faculty, and Teams Premium Legacy.
+Microsoft publishes no price or meter for this feature. The Teams events licensing page lists Manage what attendees see among the Advanced event features, and says users must have a licence from the Advanced event features category to access the full set of Teams events features. The Microsoft Teams Events service plan must also be enabled to use advanced event features. In its table, that category covers Office 365 E1, E3 and E5, Microsoft 365 E3, E5 and E7, Office 365 and Microsoft 365 A3 and A5 for Faculty, and Teams Premium Legacy.
 
 The feature's own licence requirement is not yet published, so treat the Advanced event features entry as the closest published statement. Indirect costs are admin time to brief producers and, per Microsoft's notice, the work of storing videos in OneDrive with suitable permissions.
 
@@ -142,7 +149,7 @@ The feature's own licence requirement is not yet published, so treat the Advance
 ### Before rollout
 - Tell event organisers and producers that they can share OneDrive videos in events with Manage what attendees see, as MC1506734 recommends.
 - Review internal event production guidance that recommends screen sharing local videos or embedding them in PowerPoint.
-- Confirm which of your organisers hold an Advanced event features licence, using the Teams events licensing page.
+- Confirm which organisers hold an Advanced event features licence and have the Microsoft Teams Events service plan enabled.
 - Decide whether to preset Manage what attendees see in a custom meeting template (Teams Premium).
 
 ### At rollout
@@ -180,12 +187,4 @@ Nothing in Learn at the time of writing (November 2026) describes a control spec
 risk: Low. The change adds a way to present a OneDrive file inside an option organisers already choose to use; Microsoft's notice asks for no admin action and Learn documents no admin policy for that option.
 cost: Low. The only cost the sources show is admin time and communication; Learn lists Manage what attendees see under Advanced event features licences, and no separate price or meter for OneDrive video is published.
 impact: Medium. Event organisers and producers who use Manage what attendees see will notice it; attendees see the playback, and other users are not affected.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; front matter: licensing.notes; Governance guidance: Before rollout / licensing: The briefing gives an Advanced event features licence as the access requirement without the service-plan qualification. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: After the Advanced event features licence requirement in Cost and licensing, add: 'The Microsoft Teams Events service plan must also be enabled to use advanced event features.' Add the same qualification to licensing.notes. Change the licence-check bullet to: 'Confirm which organisers hold an Advanced event features licence and have the Microsoft Teams Events service plan enabled.' Source: https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / behaviour: A custom meeting template can set Manage what attendees see on or off and enforce the value. | Found: Can be set to **On** or *Off* and can enforce the setting or allow the meeting organizer to change it. | Fix: Add https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies to sources; its Manage what attendees see row explicitly documents both On and Off and enforcement. | Source: https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies
 -->
