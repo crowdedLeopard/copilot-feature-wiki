@@ -78,16 +78,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 41 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 43 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 43 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-16"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 43
-  confirmed: 42
-  unconfirmed: 1
+  confirmed: 41
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "8129548b5904062c9753513d17d0d8b9"
@@ -181,8 +183,9 @@ cost: Low. The Teams service description says all supported Teams plans can use 
 impact: Low. Only Teams users on iOS notice it, and mainly those who connect an external camera; it adds a choice rather than changing how video behaves.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only when the user picks a camera or keeps it off. | Found: Searched: "Teams" "iOS" "camera selection"; "Teams" "camera" "selection" "persist" "iOS". Read roadmap, video policy and December 2024 iPad external-camera blog. None establishes that the new selector has no automatic camera behaviour. | Fix: Replace 'No change: the feature acts only when the user picks a camera or keeps it off.' with 'The roadmap describes users choosing an internal or external camera, or keeping it turned off.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only when the user picks a camera or keeps it off. | Found: Searched: "Teams" "iOS" "camera" "persist"; Teams iOS camera selection licence pricing meter automatic camera selection persist. Read roadmap and meeting audio/video policy; neither establishes that all camera behaviour requires a new user choice. | Fix: Replace 'No change: the feature acts only when the user picks a camera or keeps it off.' with 'The roadmap describes users choosing an internal or external camera, or keeping it turned off.'
+- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: Choosing a camera does not change video exposure beyond what the user already chooses to share. | Found: Searched: "Teams" "iOS" "camera" "data" "permissions"; Teams iOS select internal external camera pre join camera selection admin policy supported cameras requirements. Read roadmap and video policy; neither documents this selector's exposure or automatic-source behaviour. | Fix: Replace the Data exposure bullet with 'The roadmap describes a choice of camera source; the Mode for IP video policy controls outgoing and incoming meeting video.' Replace the risk rationale with 'Low. The roadmap describes a camera-source choice, and the Mode for IP video meeting policy controls whether users can turn on or view meeting video.'
 -->

@@ -101,19 +101,23 @@ changes:
     note: "Corrected: the licensing notes, the Licence paragraph and the licence-category checklist step now state that the Microsoft Teams Events service plan must be enabled for advanced event features."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-16"
+    note: "Corrected: the Licence paragraph now notes that the Advanced event features category includes Manage what attendees see, in place of the statement that no licence was named; removed the related open question and the licence-check checklist step."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "11fbda51d41c837e08e8b422f2c49f9a"
+  contradicted: 0
+  attempts: 0
+  hash: "f5d799107405efcbc38465f7af161b55"
 ---
 
 ## What's changing
@@ -148,7 +152,7 @@ If nobody acts, organisers whose town halls are covered by the feature get the o
 
 ## Cost and licensing
 
-**Licence.** The roadmap item and the November 2025 release note tie the feature to town halls organised by users with Teams Premium. Microsoft has since changed events licensing: the [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says that as of 1 April 2026 event features previously part of Teams Premium moved to Teams Enterprise, and that Teams Premium licences purchased after April 2026 don't directly provide access to them. The same page lists raise hand among the event features of both licence categories. The Advanced event features category includes Office 365 E1, E3, E5, Microsoft 365 E3, E5, E7, the faculty A3 and A5 plans and Teams Premium Legacy. The Microsoft Teams Events service plan must be enabled to use advanced event features. Teams Premium licences bought before 1 April 2026 keep the previously included features until they expire. The page does not name the licence needed to bring an attendee on screen in a town hall.
+**Licence.** The roadmap item and the November 2025 release note tie the feature to town halls organised by users with Teams Premium. Microsoft has since changed events licensing: the [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says that as of 1 April 2026 event features previously part of Teams Premium moved to Teams Enterprise, and that Teams Premium licences purchased after April 2026 don't directly provide access to them. The same page lists raise hand among the event features of both licence categories. The Advanced event features category includes Office 365 E1, E3, E5, Microsoft 365 E3, E5, E7, the faculty A3 and A5 plans and Teams Premium Legacy. The Microsoft Teams Events service plan must be enabled to use advanced event features. Teams Premium licences bought before 1 April 2026 keep the previously included features until they expire. The Advanced event features list on the same page includes **Manage what attendees see**: "Organizers can decide who to spotlight during an event while others are hidden from view."
 
 **Add-on.** To host events with more than 3,000 attendees with engagement capabilities, including raise hand, "organizations must purchase Attendee Capacity Pack add-on licenses and assign them to organizers" (same page). The exception is organisers with an active Teams Premium licence purchased before 1 April 2026, who "can continue to host events for up to 100,000 attendees until their current Teams Premium term ends". See [Teams Attendee Capacity Pack](/concepts/attendee-capacity-pack/).
 
@@ -169,8 +173,7 @@ If nobody acts, organisers whose town halls are covered by the feature get the o
 
 ### Before rollout
 - Check **Who can attend events optimized for a large audience** in each Teams events policy, and set it to **Everyone in my organization including guests** for organisers whose town halls should not be open to anyone with the link.
-- Identify the organisers who run all-company or executive town halls and confirm which events licence category their licences fall in, and that the Microsoft Teams Events service plan is enabled for advanced event features.
-- Brief those organisers and presenters that attendees can now raise a hand and be brought on screen with camera and microphone.
+- Brief the organisers and presenters who run all-company or executive town halls that attendees can now raise a hand and be brought on screen with camera and microphone.
 
 ### At rollout
 - Agree with producers how an attendee is vetted before being brought on screen, and who in the production team does it.
@@ -200,7 +203,6 @@ If **Events optimized for a large audience** is turned off after a user schedule
 ## Open questions
 
 - Is raise hand on or off by default in the town hall scheduling form, and can an admin set that default? Watch the Plan for Teams events page.
-- Which licence does an organiser need to bring attendees on screen after the April 2026 licensing change: Teams Premium, or a licence in the Advanced event features category? Watch the Teams events licensing overview.
 - Can anonymous or external attendees be brought on screen, or only signed-in users and guests?
 - Do the **Mode for IP audio** and **Mode for IP video** meeting policies apply to an attendee brought on screen in a town hall?
 - Will Microsoft add an events policy setting for attendee raise hand or audio and video in town halls? Watch Message center.
@@ -209,12 +211,4 @@ If **Events optimized for a large audience** is turned off after a user schedule
 risk: Low. An attendee is heard and seen only after an organiser or presenter brings them on screen, so exposure stays inside events the organiser already runs; the risk is a producer's judgement during a live broadcast.
 cost: Medium. Costs include producer briefing time and Attendee Capacity Pack add-on licences for organisers needing engagement above 3,000 attendees, unless an active qualifying legacy Teams Premium term still covers that capacity.
 impact: Medium. Town hall organisers, presenters and producers get a new way to run audience participation, and attendees of their town halls see the raise hand option.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence, last sentence; Open questions: licensing / absence: The current licensing overview does not identify a licence covering bringing an attendee on screen in a town hall. | Found: These licenses provide the full Teams events feature set. | Manage what attendees see | Organizers can decide who to spotlight during an event while others are hidden from view. | Fix: Replace the final Licence sentence with: 'The Advanced event features category includes Manage what attendees see, which Microsoft documents as allowing organisers to bring attendees on screen in meetings and events.' Cite https://learn.microsoft.com/microsoftteams/events-licensing and https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16, whose All meetings and events section includes Bring attendees on or off screen and says organisers can bring an attendee on-screen manually. Remove the Open questions bullet asking whether Teams Premium or an Advanced event features licence covers this. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist asks readers to check licences and an enabled service plan without corresponding control rows. | Found: confirm which events licence category their licences fall in, and that the Microsoft Teams Events service plan is enabled for advanced event features. Whether organisers can create events optimised for a large audience (town halls) Who can attend events optimised for a large audience | Fix: Remove the second Before rollout bullet, which asks for licence and service-plan checks that have no controls-table row. Keep the verified licence and service-plan requirements in Cost and licensing.
 -->

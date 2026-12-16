@@ -2,42 +2,125 @@
   "slug": "microsoft-teams-sharepoint-app-in-teams",
   "roadmapId": 567314,
   "title": "Microsoft Teams: SharePoint page and news links open in the SharePoint app in Teams on mobile",
-  "status": "verified-with-gaps",
-  "date": "2026-12-07",
+  "status": "held",
+  "date": "2026-12-16",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-16",
+    "reasons": [
+      "1 blocking finding (claim 44)"
+    ]
+  },
   "counts": {
-    "claims": 46,
-    "confirmed": 45,
+    "claims": 49,
+    "confirmed": 47,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 0,
+    "contradicted": 2,
+    "blocker": 1,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its rollout facts, licensing and app-access controls are supported. Minor corrections remain to the impact rating and the citation for Intune browser protection.",
+  "summary": "The briefing must not say there is no documented policy for opening mobile links in a browser: the updated Teams mobility-policy reference documents LinksInTeams with UseUserDefaults for that purpose. The roadmap details, app-access controls and licensing statements are supported; the impact rating and an uncited Intune premise also need minor corrections.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap item is Rolling out.",
+      "claim": "SharePoint page links will open inside the SharePoint app in Teams instead of the mobile browser.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\"",
+      "quote": "clicks a SharePoint page or news link in Teams chat or channels, the link will open inside the SharePoint app in Teams (if available) instead of the mobile browser",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: targetDate; What's changing; Scope; changes",
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The routing change also covers SharePoint news links.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "clicks a SharePoint page or news link",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The routing change covers links in Teams chats.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "clicks a SharePoint page or news link in Teams chat or channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The routing change covers links in Teams channels.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "clicks a SharePoint page or news link in Teams chat or channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Why it matters; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes the change for users who have access to the SharePoint app in Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When a user who has access to the SharePoint app in Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Opening the link inside the SharePoint app is conditional on the app being available.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the link will open inside the SharePoint app in Teams (if available)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android and iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap item is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
       "status": "supported",
@@ -47,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -58,29 +141,7 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "title; summary; front matter: platforms; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The change concerns Teams on Android and iOS.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -91,21 +152,21 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products",
+      "n": 12,
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap products are Microsoft Teams and SharePoint.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\", \"SharePoint\"]",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 13,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-11-03T00:14:11.",
+      "claim": "The roadmap record was modified on 2026-11-03T00:14:11.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-11-03T00:14:11\"",
@@ -113,65 +174,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Why it matters; Scope; Governance guidance",
-      "type": "record",
-      "claim": "The described link-opening behaviour is for users who have access to the SharePoint app in Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When a user who has access to the SharePoint app in Teams clicks a SharePoint page or news link in Teams chat or channels",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "title; summary; What's changing; Scope; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "The links covered are SharePoint page and news links in Teams chats and channels.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "clicks a SharePoint page or news link in Teams chat or channels",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: impact",
-      "type": "record",
-      "claim": "Those links open inside the SharePoint app in Teams, if available, instead of the mobile browser.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "the link will open inside the SharePoint app in Teams (if available) instead of the mobile browser",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The change replaces opening these links in the mobile browser.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "the link will open inside the SharePoint app in Teams (if available) instead of the mobile browser",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: defaultState; summary; Why it matters; Risk assessment: Change & support",
-      "type": "default",
-      "claim": "The link-opening change is on for its intended users without an administrator enabling it.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When a user who has access to the SharePoint app in Teams clicks a SharePoint page or news link in Teams chat or channels, the link will open inside the SharePoint app in Teams (if available) instead of the mobile browser",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap description names no setting to turn this behaviour on.",
+      "where": "front matter: defaultState; summary; Why it matters; Risk assessment",
+      "type": "default",
+      "claim": "The routing change is on for its intended users without an administrator enabling it.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When a user who has access to the SharePoint app in Teams clicks a SharePoint page or news link in Teams chat or channels, the link will open inside the SharePoint app in Teams (if available) instead of the mobile browser",
@@ -180,9 +186,9 @@
     },
     {
       "n": 15,
-      "where": "What's changing; Open questions",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The record does not describe the outcome for users without app access or for links to files and lists.",
+      "claim": "The roadmap description names no setting that an administrator must enable.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When a user who has access to the SharePoint app in Teams clicks a SharePoint page or news link in Teams chat or channels, the link will open inside the SharePoint app in Teams (if available) instead of the mobile browser",
@@ -192,16 +198,27 @@
     {
       "n": 16,
       "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific chat-and-channel mobile link-handling change.",
+      "type": "record",
+      "claim": "The record does not describe the behaviour for users without access to the app.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint app Teams mobile page news links open browser disable LinksInTeams tenant policy; SharePoint Teams links browser policy mobile news pages. Read app overview, configuration, setup and mobility reference; results describe app layouts or notifications, not this change.",
+      "source": "roadmap record",
+      "quote": "When a user who has access to the SharePoint app in Teams",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The record does not specify what happens to other SharePoint link types such as files and lists.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "clicks a SharePoint page or news link in Teams chat or channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The SharePoint app in Teams was formerly called Viva Connections.",
@@ -212,7 +229,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The app brings SharePoint capabilities into Teams.",
@@ -223,7 +240,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "What's changing; Cost and licensing",
       "type": "behaviour",
       "claim": "The SharePoint app in Teams is built on SharePoint home site technology.",
@@ -234,9 +251,31 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft Teams and SharePoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"SharePoint\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
+      "type": "record",
+      "claim": "The change opens the same linked SharePoint page in a different place rather than describing access to additional content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the link will open inside the SharePoint app in Teams (if available) instead of the mobile browser",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
       "claim": "Security for the app is largely inherited from Microsoft 365, SharePoint and Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/viva-security",
@@ -245,10 +284,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "applicability",
-      "claim": "Opening the page in the app does not grant access beyond the site's permissions.",
+      "claim": "SharePoint site permissions still determine access to the site's content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "Assigning an audience doesn't grant access to a home site. Site permissions control who can access the site.",
@@ -256,19 +295,19 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The described feature changes where a user-clicked link opens rather than introducing an autonomous action.",
+      "claim": "The described change is triggered by the user tapping a link, not an autonomous action.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When a user who has access to the SharePoint app in Teams clicks a SharePoint page or news link in Teams chat or channels, the link will open inside the SharePoint app in Teams (if available) instead of the mobile browser",
+      "quote": "When a user who has access to the SharePoint app in Teams clicks a SharePoint page or news link",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Risk assessment: Change & support",
+      "n": 26,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "Frontline users who receive the tailored apps experience have the app pinned first in the Teams app bar.",
       "status": "supported",
@@ -278,10 +317,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "n": 27,
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "One app experience is included for users with Microsoft 365 Enterprise, Frontline or Academic licensing.",
+      "claim": "The included licensing model covers one experience for users with Microsoft 365 Enterprise, Frontline or Academic licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "An Enterprise (E), Frontline (F), or Academic (A) license type to create a Viva Connections experience. Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience.",
@@ -289,21 +328,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The E, F or A subscription entitlement is limited to creating and using one experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Creating or using two or more experiences requires Viva Suite or Viva Communications and Communities licensing for every user in the tenant.",
+      "claim": "Creating or using two or more experiences requires every tenant user to have Microsoft Viva Suite or Viva Communications and Communities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "If you want to create or use two or more experiences (up to 50), then every user in your tenant must have a Microsoft Viva Suite or Viva Communications and Communities license.",
@@ -311,21 +339,21 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The documented multiple-experience limit is 50.",
+      "claim": "The documented maximum number of experiences is 50.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "If you want to create or use two or more experiences (up to 50), then every user in your tenant must have a Microsoft Viva Suite or Viva Communications and Communities license.",
+      "quote": "Organizations are limited to creating a maximum of 50 Viva Connections experiences overall per tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "The roadmap item names no separate licence or charge for the link change.",
+      "claim": "The roadmap item names no separate licence or charge for the link-routing change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When a user who has access to the SharePoint app in Teams clicks a SharePoint page or news link in Teams chat or channels, the link will open inside the SharePoint app in Teams (if available) instead of the mobile browser",
@@ -333,21 +361,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has published no price specific to this link-opening change.",
+      "claim": "No price specific to this link-routing change is published in the Microsoft documentation checked.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint app Teams mobile page news links pricing license charge. Read setup prerequisites, app overview licensing, and microsoft.com/microsoft-viva/pricing. These describe included experiences and premium multiple experiences, not a price for link opening.",
+      "quote": "Searched: SharePoint app Teams mobile page news links pricing license separate charge. Read the app overview and setup prerequisites; reviewed Learn results for setup overview and planning. Found product licensing, not a separate link-routing price.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "Teams administrator permissions are required to pin the app in Teams admin center.",
+      "claim": "The setup page requires Teams administrator permissions to pin the app in Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "Teams administrator permissions to pin the Viva Connections app in the Teams admin center.",
@@ -355,7 +383,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "The setup page requires SharePoint administrator permissions to manage home sites and experiences.",
@@ -366,10 +394,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 34,
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls app availability for the organisation.",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls the app's organisation-wide availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. ... Select the app on the Manage apps page and select Allow or Block option.",
@@ -377,21 +405,21 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].api; Governance controls table",
+      "n": 35,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "MicrosoftTeams PowerShell provides Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> to change the app's tenant state.",
+      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> sets the app's tenant state.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]\n... -IsBlocked\n\nThe state of the app in the tenant.",
+      "quote": "Update-M365TeamsApp -Id <String> [-IsBlocked <Boolean>] ... -IsBlocked: The state of the app in the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "n": 36,
+      "where": "controls[1].ui; Governance guidance; Governance controls",
       "type": "admin-path",
-      "claim": "The Users and groups > Availability > Edit availability > Available to route on the app's Manage apps details page sets Everyone, Specific users or groups, or No one.",
+      "claim": "The stated Users and groups > Availability > Edit availability > Available to route controls which users or groups can use the app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Select the Users and groups tab. ... Under Select to manage who this app is installed for or available to in your organization, select Availability. ... Select Edit availability. ... Select the required option from Available to menu.",
@@ -399,32 +427,32 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].api; Governance controls table",
+      "n": 37,
+      "where": "controls[1].api; Governance controls",
       "type": "command",
       "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets app availability to Everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\n... Updates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone ... Updates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[2].ui; controls[2].api; Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "No UI or API setting specific to sending these SharePoint page and news links back to the browser while retaining app access is documented.",
+      "n": 38,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "AppAssignmentType also accepts UsersandGroups and Noone.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint app Teams mobile page news links open browser disable LinksInTeams tenant policy; \"LinksInTeams\" \"SharePoint\"; SharePoint Teams links browser policy mobile news pages. Read app configuration and Set-CsTeamsMobilityPolicy; no setting specific to this routing is stated.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "-AppAssignmentType ... App availability type. ... Parameter sets ... Everyone ... UsersandGroups ... Noone",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "controls[0].note; controls[1].note; Why it matters; Governance guidance",
       "type": "applicability",
-      "claim": "Before unified app management migration, allowing an app requires allowing it in both Teams admin center and Integrated apps in Microsoft 365 admin center.",
+      "claim": "Before unified app management migration, the app must be allowed in both Teams admin center and Microsoft 365 admin center's Integrated apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center.",
@@ -432,21 +460,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 40,
       "where": "controls[0].note; Why it matters",
       "type": "applicability",
-      "claim": "After unified app management migration, either admin center can manage app availability.",
+      "claim": "After unified app management migration, either admin centre can manage app availability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "If your organization is migrated to unified app management, allow apps and Copilot agents in Teams admin center or under the Integrated apps page in Microsoft 365 admin center.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "If your organization is migrated to unified app management, allow or block the agent or app in Teams admin center or under the Integrated apps page in Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 41,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Availability changes take up to 24 hours to take effect.",
+      "claim": "App availability changes take up to 24 hours to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "It takes up to 24 hours for the availability changes to take effect.",
@@ -454,10 +482,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "In rare cases availability changes take up to six days to appear in the client.",
+      "claim": "In rare cases, availability changes take up to six days to appear in the client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "In rare cases, it might take up to six days for the changes to reflect in the client.",
@@ -465,74 +493,85 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "Blocking or narrowing app availability removes access to the whole app for affected users, rather than only changing link handling.",
+      "claim": "Blocking or narrowing app availability removes access to the whole app for affected users, rather than changing just link routing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Specific users or groups | Only the users and groups that you select can use the app. ... No one | Not available to any user | Same as a blocked app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "AppAssignmentType also accepts UsersandGroups and Noone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "-AppAssignmentType\n\nApp availability type. ... Parameter sets\n\n (Everyone ... UsersandGroups ... Noone)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Governance controls; Open questions",
-      "type": "command",
-      "claim": "Set-CsTeamsMobilityPolicy has a LinksInTeams parameter controlling browser choice options in Teams Mobile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy",
-      "quote": "-LinksInTeams\n\nControls the availability of browser choice options in Teams Mobile.",
+      "quote": "Specific users or groups | Only the users and groups that you select can use the app. ... No one | Not available to any user",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Governance controls",
+      "where": "controls[2]; Risk assessment: Change & support; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The Set-CsTeamsMobilityPolicy reference does not mention the SharePoint app in Teams.",
+      "claim": "Microsoft documents no policy control for keeping these Teams mobile links opening in the browser while the app remains available.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy",
+      "quote": "When set to UseUserDefaults, links open using the user's system default browser settings. Possible values are: OfferBrowserOptions, UseUserDefaults.",
+      "severity": "blocker",
+      "fix": "Replace the no-control assertions and the claim that LinksInTeams is not a documented control with: \"The Teams mobility policy's LinksInTeams parameter controls browser choice in Teams Mobile. Microsoft documents that UseUserDefaults opens links using the user's system default browser settings.\" In the existing controls[2] row, set api to {\"kind\":\"powershell\",\"call\":\"Set-CsTeamsMobilityPolicy -Identity <policy> -LinksInTeams UseUserDefaults\",\"docs\":\"https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy\"}, set governs to \"Browser choice for links in Teams Mobile\", set scope to \"user\", and replace its note with \"UseUserDefaults opens links using the user's system default browser settings; OfferBrowserOptions offers browser choices in Teams Mobile settings and when tapping links.\" Keep ui null. Replace the first two Open questions bullets with the advice \"Test the documented LinksInTeams browser policy with SharePoint page and news links during rollout.\" The reference describes links generally and does not exclude SharePoint links; lack of the app's name is not evidence that the general control is inapplicable."
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: Teams mobility policy paragraph",
+      "type": "behaviour",
+      "claim": "Set-CsTeamsMobilityPolicy has a LinksInTeams parameter controlling browser choice options in Teams Mobile.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"LinksInTeams\" \"SharePoint\". Read the full Set-CsTeamsMobilityPolicy reference, including LinksInTeams: it discusses browser choice and system defaults without mentioning SharePoint or Viva Connections.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy",
+      "quote": "-LinksInTeams ... Controls the availability of browser choice options in Teams Mobile.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 46,
+      "where": "Governance controls: Teams mobility policy paragraph",
+      "type": "absence",
+      "claim": "The mobility-policy reference does not explicitly mention the SharePoint app in Teams.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint and Viva Connections in the complete Set-CsTeamsMobilityPolicy reference read this run. Neither app name appears; LinksInTeams nevertheless describes links in Teams Mobile generally.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The Learn product pages checked do not yet describe the specific chat-and-channel SharePoint page/news routing change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint app Teams links browser; Teams mobile SharePoint page news links open browser mobility policy LinksInTeams disable. Read app overview, configuration, setup and mobility reference; results describe app layout, notifications and general browser choice, not this specific rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Open questions: Intune app protection policies",
       "type": "applicability",
       "claim": "Intune app protection policies can steer web links from managed apps to a protected browser.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/protection/overview#app-protection-features",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/overview",
       "quote": "The IT administrator can require all web links in Intune-managed apps to be opened using Microsoft Edge.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/intune/app-management/protection/overview to sources for the Intune browser-protection premise; keep the effect on this new in-Teams routing as an open question."
+      "fix": "Add https://learn.microsoft.com/intune/app-management/protection/overview to sources for the protected-browser premise; retain the question about interaction with the new in-Teams routing."
     },
     {
-      "n": 46,
+      "n": 49,
       "where": "front matter: impact; rationale: impact",
       "type": "consistency",
-      "claim": "The medium impact rating fits a change to the default opening behaviour for Teams mobile SharePoint links.",
+      "claim": "The medium impact rating fits the standard for this change in default link-opening behaviour.",
       "status": "contradicted",
       "source": "page",
-      "quote": "impact: \"medium\"; rationale: \"see them open inside Teams rather than in their browser.\" The standard defines high impact as \"most users, or a change to default behaviour\" and medium as \"specific roles such as makers, analysts or one business unit\".",
+      "quote": "impact: \"medium\"; rationale: \"see them open inside Teams rather than in their browser.\" The standard defines high as \"most users, or a change to default behaviour\" and medium as \"specific roles such as makers, analysts or one business unit\".",
       "severity": "minor",
-      "fix": "Set impact to \"high\" and replace the impact rationale with \"High. The default opening behaviour for SharePoint page and news links changes for Teams mobile users who have access to the SharePoint app in Teams.\""
+      "fix": "Set impact to \"high\" and replace its rationale with \"High. The default opening behaviour for SharePoint page and news links changes for Teams mobile users who have access to the SharePoint app in Teams.\""
     }
   ],
   "precheck": {
-    "at": "2026-12-07T14:13:30.921Z",
+    "at": "2026-12-16T08:39:56.497Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -646,6 +685,12 @@
       "date": "2026-12-07",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

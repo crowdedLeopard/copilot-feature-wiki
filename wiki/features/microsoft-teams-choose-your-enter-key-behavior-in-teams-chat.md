@@ -61,15 +61,17 @@ changes:
     note: "Corrected after the independent check: removed unsupported statements about data, sharing, permissions, identity and autonomy from the risk assessment and risk rationale; the meter statement now says no meter is documented; added the Send and read messages support page as a source."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 29 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-07"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 29
-  confirmed: 29
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0

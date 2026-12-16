@@ -83,15 +83,17 @@ changes:
     note: "First briefing for this roadmap item, covering the Shared Call History template, its permission levels, call queue assignment and Queues app licensing."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-16"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 59
+  confirmed: 58
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -198,12 +200,12 @@ cost: Low. Shared call history needs the Queues app, which Microsoft Learn says 
 impact: Medium. Call queue representatives and supervisors who use the Queues app notice it, and only in queues where an admin has assigned a template.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Shared call history has no automated actions. | Found: Searched: "shared call history" "automated actions"; "shared call history" "status" "automatically". Read shared-history planning and setup pages and Microsoft Support's View call history page; none states this blanket exclusion. | Fix: Remove "No automated actions." Keep the documented description of users updating call status and calling customers back.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Shared call history has no automated actions. | Found: Searched: "shared call history" "automated actions"; "shared call history" "automatically" status actions. Opened the shared-history planning and setup pages and Microsoft's View call history support page; none states this blanket exclusion. | Fix: Remove "No automated actions." Keep the documented statements about users updating call status and representatives calling customers back.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Risk assessment; Scope; Governance guidance; Open questions / applicability: Shared call history is unavailable when a Teams channel is used for queue membership. | Found: Shared call history is not availble when using a Teams channel for queue membership - `-ChannelId` and `-ChannelUserObjectId` are set. | Fix: After the channel-membership restriction, add: "Microsoft's supported configurations table lists Shared Call History as supported for channel-based call queues, whereas the Set-CsCallQueue reference says it is unavailable; the documentation disagrees." Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues and add it to sources. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Users can update call log status. | Found: You can update call status to track your progress: - Missed calls start as Unresolved. - Update the status to In progress when you are working on a follow-up. - Change the status to Resolved when the issue is handled. | Fix: Cite https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams for the statement that users can update call status and add the page to sources. | Source: https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams
-- [supported, minor] What's changing: instead of only their own; Why it matters: today's behaviour / default: Personal call history is the default and shows only a user's own calls until shared history is enabled. | Found: Personal call history (default) Personal call history shows only your own calls. | Fix: Cite https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams for the personal-history default and add that page to sources. | Source: https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Users can update call log status. | Found: You can update call status to track your progress: - Missed calls start as Unresolved. - Update the status to In progress when you are working on a follow-up. - Change the status to Resolved when the issue is handled. | Fix: Cite https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams for the statement that users can update call status and add that page to sources. | Source: https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams
+- [supported, minor] controls[1].note; Risk assessment: Change & support; Scope; Governance guidance; Open questions / applicability: Shared call history is unavailable when a Teams channel is used for queue membership. | Found: Shared call history is not availble when using a Teams channel for queue membership - `-ChannelId` and `-ChannelUserObjectId` are set. | Fix: After the restriction, add: "Microsoft's supported configurations table lists Shared Call History as supported for channel-based call queues, whereas the Set-CsCallQueue reference says it is unavailable; the documentation disagrees." Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues and add it to sources. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps
+- [supported, minor] What's changing: instead of only their own; Why it matters: today's behaviour / default: Personal history is the default and shows only a user's own calls until shared history is enabled. | Found: Personal call history (default) Personal call history shows only your own calls. Shared call history (optional) A Teams admin must turn on shared call history. | Fix: Cite https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams for the personal-history default and add that page to sources. | Source: https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams
 -->

@@ -99,18 +99,20 @@ changes:
     note: "New briefing: the Meet app becomes the Events app in GCC, with the events policy settings that govern who can create and attend events."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-16"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 50
-  confirmed: 50
+  confirmed: 49
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "073376c586b537a2fa9f4e4adca12ac5"
 ---
 
@@ -205,4 +207,13 @@ These are the existing Teams events policy settings, which Learn says continue t
 risk: Medium. The app reaches every Teams user, and an events policy left at its defaults lets anyone, anonymous users included, attend events organisers create from it; the events policies cover this but need checking.
 cost: Low. Microsoft's events licensing overview says all eligible Teams licences include the foundational event features; the cost shown is admin time and communication. Attendee Capacity Packs are an optional add-on for larger events.
 impact: High. Learn says the Events app is preinstalled for all Teams users, so every user sees the rename and organisers meet a new creation flow.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Licence / licensing: Advanced licences support events with engagement capabilities for up to 3,000 attendees. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Replace 'advanced licences raise events with engagement capabilities to 3,000 attendees' with 'advanced licences support events with engagement capabilities for up to 3,000 attendees when the Microsoft Teams Events service plan is enabled'. Keep the existing citation to https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; Open questions / absence: Microsoft Learn does not describe which events appear in discovery or to whom. | Found: Searched: site:learn.microsoft.com/microsoftteams "Events app" "discovery"; opened plan-events. Learn gives no detailed discovery rules, but Microsoft's linked Support articles events-app-discover-events and publicize-events-teams-app do. | Fix: Replace the discovery-documentation gap in Why it matters and Data exposure with: 'Microsoft documents Discover as showing events users are invited to or registered for, and new or promoted events they are eligible to attend.' Cite https://support.microsoft.com/teams/meetings-events/events-app-discover-events. Remove the corresponding claim of missing documentation from Open questions; GCC-specific differences can remain an open question.
+- [supported, minor] Risk assessment: Data exposure; Open questions / absence: Microsoft Learn does not describe whether an organiser can keep an event out of discovery. | Found: Searched: "Events app" "discover" visibility hide; site:learn.microsoft.com/microsoftteams "Events app" "discovery". Opened plan-events and Support's publicize-events-teams-app; the latter documents Allow attendees to discover the event and its exceptions. | Fix: Replace the organiser-control gap with: 'The Events app provides an Allow attendees to discover the event toggle. Organizers, co-organizers, presenters and invited attendees always see event details in Discover regardless of that toggle; events restricted to specific people or groups are visible only to invitees.' Cite https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app. Remove the corresponding unanswered question. Do not add a control row.
 -->

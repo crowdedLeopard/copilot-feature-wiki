@@ -4,8 +4,8 @@ title: "Agent skills: which reusable instructions can Copilot load, and who cont
 slug: "skills"
 summary: "A skill is a SKILL.md package of task instructions, with optional files and scripts, that Copilot or an agent loads when a request matches. Administrators decide which skill packages users can reach, and site owners decide which site skills run."
 created: "2026-12-10"
-updated: "2026-12-10"
-version: 2
+updated: "2026-12-16"
+version: 3
 tags: ["skills","copilot-in-sharepoint","copilot-chat","cowork","declarative-agents","plugins","agent-governance","admin-controls","agent-365"]
 covers: []
 sources:
@@ -100,7 +100,7 @@ controls:
     api: null
     note: "Site owner control. New and uploaded site skills are enabled by default."
 confidence: "medium"
-dependents: 17
+dependents: 18
 changes:
   - date: "2026-12-10"
     note: "New page: what an agent skill is, where each kind of skill is stored, and the package and site controls that govern skills."
@@ -112,25 +112,29 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-16"
+    note: "Stated that skills in Copilot Chat need Microsoft Copilot (Premium) and are not available to Copilot Chat (Basic) users; narrowed the Cowork row to custom skills; removed the Information Barriers checklist item."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 82
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "0e89432414daa5839264c3f048964023"
+  contradicted: 0
+  attempts: 0
+  hash: "9dff4025e99e6d6cec6d9b1cece9fd65"
 ---
 
 ## What it is
 
 A skill is a reusable set of written instructions that tells Copilot, or an agent, how to carry out one task the same way each time. Microsoft describes it as a file directory with a required `SKILL.md` file, plus optional resource files and scripts; `SKILL.md` holds the instructions that direct the model.
 
-Copilot loads a skill when a request matches it, or when the user names it. In Copilot Chat, users can pick an installed skill or let Copilot choose it, and they control automatic invocation for each skill.
+Copilot loads a skill when a request matches it, or when the user names it. In Copilot Chat, users can pick an installed skill or let Copilot choose it, and they control automatic invocation for each skill. Skills in Copilot Chat are available only to users with Microsoft Copilot (Premium); they are not available to Copilot Chat (Basic) users.
 
 ### Where skills live
 
@@ -139,7 +143,7 @@ Copilot loads a skill when a request matches it, or when the user names it. In C
 | Copilot in SharePoint personal skill | Owner's OneDrive | The user, under OneDrive policies |
 | Copilot in SharePoint site skill | Site's Agent Assets library, `/Agent Assets/Skills/<skill-name>/SKILL.md` | Site admin, under SharePoint permissions |
 | Copilot Chat uploaded skill | Tenant-scoped SharePoint Embedded containers | User; sensitivity labels honoured |
-| Copilot Cowork skill | User's OneDrive `/Documents/Cowork/skills/` | User |
+| Copilot Cowork custom skill | User's OneDrive `/Documents/Cowork/skills/` | User |
 | Standalone or plugin skill package | Microsoft 365 admin center, Agents > Tools | Administrator, under Agents > Tools |
 | Declarative agent skill | Attached to the agent | Agent author and agent controls |
 
@@ -156,6 +160,7 @@ Controls sit in two places. Packaged skills (standalone skill packages, and skil
 ## Cost and licensing
 
 - A separate licence or meter for skills themselves: Not yet documented. Check the licence of each host that runs skills: Copilot Chat, Copilot in SharePoint, Cowork and agents.
+- Skills in Copilot Chat are available only to users with Microsoft Copilot (Premium); they are not available to Copilot Chat (Basic) users.
 - Copilot Cowork, one host that runs skills, is reached through a spending policy that selects Cowork; see [/concepts/spending-policies/](/concepts/spending-policies/) and [/concepts/copilot-credits/](/concepts/copilot-credits/).
 - Managing skill packages through the Package Management API in Microsoft Graph requires a Microsoft Agent 365 licence.
 
@@ -196,7 +201,6 @@ Controls sit in two places. Packaged skills (standalone skill packages, and skil
 - Set user availability on each skill package to the users or groups who need it.
 - Block any skill package you do not want agents or users to reach.
 - Review Settings > Site skills on sites with many Edit members, and disable skills the site owner has not approved.
-- Check whether your tenant uses Information Barriers before planning Copilot Chat skills.
 
 ## Open questions
 
@@ -204,12 +208,3 @@ Controls sit in two places. Packaged skills (standalone skill packages, and skil
 - Which audit events record the creation, editing and running of a skill, and under which activity names?
 - Does the Agent and plugin access publisher setting apply to standalone skill packages as well as plugins?
 - Is there an admin control for skills that users upload to Copilot Chat or save in Cowork?
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What it is, second paragraph; Cost and licensing / licensing: In Copilot Chat, users can pick an installed skill, without a stated restriction to Premium users. | Found: Skills in Copilot Chat are currently available only to users with Microsoft Copilot (Premium). They aren't available to Copilot Chat (Basic) users. | Fix: Qualify the Copilot Chat description with: 'Skills in Copilot Chat are available only to users with Microsoft Copilot (Premium); they are not available to Copilot Chat (Basic) users.' Cite https://learn.microsoft.com/plugins/build-copilot-chat-skills. Retain the separate statement about checking each host's licence. | Source: https://learn.microsoft.com/plugins/build-copilot-chat-skills
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Where skills live, Copilot Cowork skill / behaviour: Copilot Cowork skills live in the user's OneDrive /Documents/Cowork/skills/ folder. | Found: Cowork saves the skill to your OneDrive `/Documents/Cowork/skills/` folder, where it becomes available in your next session. | Fix: Change the table's Kind cell from 'Copilot Cowork skill' to 'Copilot Cowork custom skill'. The cited storage instructions describe custom skills, not every built-in or plugin skill. | Source: https://learn.microsoft.com/copilot/cowork/use-cowork
-- [contradicted, minor] What to check, Information Barriers bullet / consistency: The checklist tells readers to check their tenant's Information Barriers configuration, but the controls table has no Information Barriers row. | Found: Checklist: 'Check whether your tenant uses Information Barriers before planning Copilot Chat skills.' The five controls rows cover package blocking, availability, installation, inventory and site skill enablement only. | Fix: Remove the final What to check bullet about checking Information Barriers. Keep the documented Information Barriers restriction in Risks and limits; no additional control row is requested.
--->

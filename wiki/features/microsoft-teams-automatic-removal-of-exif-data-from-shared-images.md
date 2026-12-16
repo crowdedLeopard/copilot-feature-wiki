@@ -54,15 +54,17 @@ changes:
     note: "New briefing: Teams desktop removes EXIF metadata from shared images; no admin setting is documented."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 31 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 29 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-16"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 30
+  claims: 29
+  confirmed: 28
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -154,11 +156,11 @@ cost: Low. The roadmap item names no separate licence or charge; the known cost 
 impact: Medium. Every desktop user who shares a photo in a conversation is affected, but mainly teams that rely on location or device details in received photos will notice.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: EXIF removal happens without warning to users. | Found: Searched: 'Microsoft Teams automatic removal hidden metadata images conversations EXIF prerequisites notification warning'; read roadmap and messaging policies. 'Without your knowledge' describes sensitive information being shared, not whether removal presents a warning. | Fix: Remove 'without warning' from the Change & support bullet.
+- [unsupported, major] Risk assessment: Change & support, first bullet / behaviour: Processes that use location or camera details lose them without warning. | Found: Searched: '"Teams" "EXIF" "original" "notification" "prerequisites"'. Read roadmap and messaging policies. No passage states that removal occurs without a warning; the roadmap's 'without your knowledge' concerns disclosure, not removal. | Fix: Remove 'without warning' from the first Change & support bullet. The roadmap's 'without your knowledge' concerns sharing sensitive information, not whether removal displays a warning.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: EXIF definition; Why it matters: photo taken on a phone / behaviour: A camera or phone can write hidden photographic metadata into an image. | Found: Windows Camera pipeline uses the Windows WIC JPEG encoder to consume EXIF metadata obtained from MF_CAPTURE_METADATA_EXIF and muxes this with image pixel data into a JPEG file | Fix: Narrow the parenthetical definition to 'the hidden photo metadata that the roadmap says can include photo location and device details', so it rests on the cited roadmap rather than an uncited account of how cameras write it. | Source: https://learn.microsoft.com/windows-hardware/drivers/stream/mf-capture-metadata
-- [supported, minor] Governance guidance: Before rollout, Targeted Release test / availability: A Teams desktop client in Targeted Release can be used to test eligible changes ahead of broader release. | Found: If your organization is using Targeted release for Microsoft 365 services, you can continue to do so until its retirement | Fix: Replace 'Test on a desktop client in the Targeted Release ring: share a photo with known location data in a chat and inspect the copy the recipient downloads.' with 'Test on a desktop client: share a photo with known location data in a chat and inspect the copy the recipient downloads.' Targeted Release is not a universally available testing route: commercial enrollment closed in November 2026, and the supporting release-options page is not cited. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
+- [supported, minor] What's changing: EXIF definition; Why it matters: photo taken on a phone / behaviour: A camera or phone can write photographic metadata into an image. | Found: Windows Camera pipeline uses the Windows WIC JPEG encoder to consume EXIF metadata obtained from MF_CAPTURE_METADATA_EXIF and muxes this with image pixel data into a JPEG file | Fix: Replace '(the hidden metadata a camera or phone writes into a photo)' with '(the hidden photo metadata that the roadmap says can include photo location and device details)'. This keeps the definition within the cited roadmap evidence rather than relying on an uncited camera reference. | Source: https://learn.microsoft.com/windows-hardware/drivers/stream/mf-capture-metadata
+- [supported, minor] Governance guidance: Before rollout, Targeted Release test / availability: A Teams desktop client in Targeted Release can be used to test eligible changes before broader release. | Found: Test and validate new updates before they're released to all users in the organization. In November 2026, commercial clouds will no longer have the ability to enroll additional users or tenants in Targeted release. | Fix: Replace 'Test on a desktop client in the Targeted Release ring: share a photo with known location data in a chat and inspect the copy the recipient downloads.' with 'Test on a desktop client: share a photo with known location data in a chat and inspect the copy the recipient downloads.' Existing enrollment can continue until retirement, but this is not a generally available enrollment route on the run date and the release-options page is not cited. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
 -->

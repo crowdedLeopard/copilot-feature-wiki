@@ -159,14 +159,16 @@ changes:
     note: "Corrected the audit note: meeting-policy changes are covered by the TeamsAdminAction audit activity, and Teams audit logs are retrieved in the Microsoft Purview portal; the open question on audit events is removed."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-15"
+  date: "2026-12-16"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
   contradicted: 0
   attempts: 0

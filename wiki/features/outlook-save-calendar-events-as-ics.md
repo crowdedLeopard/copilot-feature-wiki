@@ -43,6 +43,15 @@ sources:
   - title: "[RFC5546] Section 6.1.4 Eavesdropping and Data Integrity"
     url: "https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/d644eeec-f590-47a8-8401-90c8b6a5c42c"
     kind: "docs"
+  - title: "[RFC5545] Section 3.8.4.1 Attendee"
+    url: "https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/b8c8be8f-df32-460c-9f90-580857a51c6e"
+    kind: "docs"
+  - title: "[RFC5545] Section 3.8.1.1, Attachment"
+    url: "https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/242285ff-e1a2-46c4-ae02-7bb5dfcfbd17"
+    kind: "docs"
+  - title: "[RFC5545] Section 3.8.1.5, Description"
+    url: "https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/efd19294-8045-4859-9760-f6706cb8c77c"
+    kind: "docs"
   - title: "Save a calendar to disk"
     url: "https://learn.microsoft.com/office/client-developer/outlook/pia/how-to-save-a-calendar-to-disk"
     kind: "learn"
@@ -56,7 +65,7 @@ controls:
     note: "The attachment and .pst settings on Outlook on the web mailbox policies are described for attachments and .pst files, not for saved events."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-16"
 roadmapModified: "2026-04-17T22:15:50"
 changes:
   - date: "2026-12-09"
@@ -71,39 +80,43 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected: replaced the statements that Microsoft had not said whether attendees, attachments or the event body are exported with what Microsoft's Open Specifications document for Outlook's iCalendar export."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 51
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "88814802492a47d020efaef6bb2b8c0e"
+  contradicted: 0
+  attempts: 0
+  hash: "fcc76d6ba23b1933cbbc7dcdb901fde5"
 ---
 
 ## What's changing
 
 Microsoft plans to let users save a calendar event as an .ics file (an iCalendar calendar file) from new Outlook for Windows. The roadmap item states: "Users can now save calendar events as .ics in #newoutlookforwindows".
 
-Microsoft Learn has no feature-specific guide to this option at the time of writing (December 2026). Microsoft's [Open Specifications](https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/d644eeec-f590-47a8-8401-90c8b6a5c42c) include new Outlook and state that a user can save a meeting as .ics and that Outlook exports iCalendar data in clear text; the roadmap nevertheless still lists this item as In development. Microsoft has not said where the option appears, whether it saves one event or a series, or whether attendees, attachments or private details are written into the file.
+Microsoft Learn has no feature-specific guide to this option at the time of writing (December 2026). Microsoft's [Open Specifications](https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/d644eeec-f590-47a8-8401-90c8b6a5c42c) include new Outlook and state that a user can save a meeting as .ics and that Outlook exports iCalendar data in clear text; the roadmap nevertheless still lists this item as In development. Microsoft has not said where the option appears, whether it saves one event or a series, or whether private details are written into the file. Microsoft's Open Specifications, which include new Outlook, say Outlook [exports the ATTENDEE property for participants and non-participants](https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/b8c8be8f-df32-460c-9f90-580857a51c6e); the feature-specific save workflow is not documented. They also [document ATTACH export within VEVENT components](https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/242285ff-e1a2-46c4-ae02-7bb5dfcfbd17); which attachments this particular save option includes remains unconfirmed.
 
 The roadmap record lists the item as **In development** with a target of **May CY2026**, for General Availability in Worldwide (Standard Multi-Tenant), on the **Web** platform. That target has passed and the record has not been updated since 17 April 2026. The release notes for new Outlook for Windows, for both Standard and Targeted Release, do not list the feature up to their 4 December 2026 entries. The record names the Web platform while its description names new Outlook for Windows; Microsoft's policy management page notes that most mailbox policies apply to both Outlook on the web and new Outlook for Windows.
 
 ## Why it matters
 
-A saved .ics file is a copy of a meeting that sits on the user's device, outside the mailbox, and can be passed on like any other local file. What it carries depends on which event details Microsoft writes into it, which is not yet documented. For most organisations this is a small extension of what users can already do, since new Outlook already lets them export a mailbox, calendars included, to a .pst file.
+A saved .ics file is a copy of a meeting that sits on the user's device, outside the mailbox, and can be passed on like any other local file. Microsoft's Open Specifications, which include new Outlook, [document export of at most one DESCRIPTION property per VEVENT](https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/efd19294-8045-4859-9760-f6706cb8c77c); exactly which body details this save option preserves remains unconfirmed. For most organisations this is a small extension of what users can already do, since new Outlook already lets them export a mailbox, calendars included, to a .pst file.
 
 The roadmap describes this as something users can do, and Microsoft Learn documents no admin setting for it, so expect each user to decide whether to use it. If your organisation restricts local copies of mailbox content, plan for this as another route out and decide whether the existing .pst and attachment restrictions are enough.
 
 ## Risk assessment
 
 **Data exposure**
-- A saved .ics file holds whatever event details Microsoft writes into it; Microsoft has not said whether the body, attendees or attachments are included.
+- A saved .ics file holds the event details Outlook writes into it. Microsoft's Open Specifications, which include new Outlook, say Outlook exports the ATTENDEE property for participants and non-participants, document ATTACH export within VEVENT components, and document export of at most one DESCRIPTION property per VEVENT; the feature-specific save workflow is not documented, and which attachments and body details this particular save option includes remains unconfirmed.
 - Users can already export a whole mailbox, calendars included, to .pst in new Outlook; the `OutlookDataFile` mailbox policy setting governs that route, not .ics saving.
 
 **Security & identity**
@@ -157,7 +170,7 @@ Microsoft Learn documents no admin setting or Exchange Online PowerShell paramet
 
 ## Open questions
 
-- Which details does the saved .ics file contain: body, attendee list, attachments, private-event details? Watch the new Outlook release notes.
+- Microsoft's Open Specifications, which include new Outlook, say Outlook exports the ATTENDEE property for participants and non-participants, document ATTACH export within VEVENT components and document export of at most one DESCRIPTION property per VEVENT. Which attachments and body details does this particular save option include, and does it write private-event details? Watch the new Outlook release notes.
 - Will saving an event as .ics be governed by an Outlook on the web mailbox policy setting, such as `AllowedFileTypes`, `BlockedFileTypes` or `ConditionalAccessPolicy`? Watch the Set-OwaMailboxPolicy reference.
 - Does the feature also reach Outlook on the web, as the roadmap's Web platform suggests, or only new Outlook for Windows?
 - Is saving an event recorded in the unified audit log? Watch Message center and the audit activities documentation.
@@ -167,12 +180,4 @@ Microsoft Learn documents no admin setting or Exchange Online PowerShell paramet
 risk: Low. A user saves a copy of an event they can already see; new Outlook already lets users export whole mailboxes, calendars included, to .pst files.
 cost: Low. The feature sits inside new Outlook for Windows, which needs a plan with the desktop apps; no separate charge is published, so the only cost is communication and support time.
 impact: Low. Users meet the option only when they choose to save an event; the roadmap describes no change to existing events or calendars.
--->
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Risk assessment: Data exposure; Open questions / absence: Microsoft has not said whether attendee details are written into the exported file. | Found: Outlook exports the ATTENDEE property for participants and non-participants. On import, Outlook treats all ATTENDEE properties as participants or non-participants. | Fix: Replace the attendee-documentation absence in What's changing, Data exposure and Open questions with: "Microsoft's Open Specifications, which include new Outlook, say Outlook exports the ATTENDEE property for participants and non-participants; the feature-specific save workflow is not documented." Cite https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/b8c8be8f-df32-460c-9f90-580857a51c6e. | Source: https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/b8c8be8f-df32-460c-9f90-580857a51c6e
-- [contradicted, blocker] What's changing; Risk assessment: Data exposure; Open questions / absence: Microsoft has not said whether attachments are written into the exported file. | Found: On export, Outlook exports the VALUE, ENCODING, and X-FILENAME parameters on the ATTACH property. | Fix: Replace the blanket attachment-documentation absence with: "Microsoft's Open Specifications, which include new Outlook, document ATTACH export within VEVENT components; which attachments this particular save option includes remains unconfirmed." Apply in What's changing, Data exposure and Open questions, and cite https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/242285ff-e1a2-46c4-ae02-7bb5dfcfbd17. | Source: https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/242285ff-e1a2-46c4-ae02-7bb5dfcfbd17
-- [contradicted, blocker] Risk assessment: Data exposure; Why it matters; Open questions / absence: Microsoft has not documented whether event body information is exported. | Found: Outlook can export at most one DESCRIPTION property on a VEVENT component. | Fix: Narrow the body/documentation absence in Data exposure, Why it matters and Open questions to: "Microsoft's Open Specifications, which include new Outlook, document export of at most one DESCRIPTION property per VEVENT; exactly which body details this save option preserves remains unconfirmed." Cite https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/efd19294-8045-4859-9760-f6706cb8c77c. | Source: https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/efd19294-8045-4859-9760-f6706cb8c77c
 -->

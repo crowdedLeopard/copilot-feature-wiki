@@ -98,18 +98,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-15"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 78
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "31d2cd7f5ec332b035cec59bfb474bce"
 ---
 
@@ -206,4 +208,10 @@ Configuration needs the Teams Administrator, Teams Communications Administrator 
 risk: Medium. Mobile users gain outbound calls on alternate lines, and those lines follow their own number-level policies (caller ID, dial-out restriction, voice routing), which do not fall back to the user's policies.
 cost: Low. Alternate lines carry the same Teams Phone licensing as the user's primary number and no mobile-specific charge is published. Expect admin time to review per-number policies.
 impact: Low. Only users an administrator has given alternate phone numbers notice the change, in the Teams iOS and Android apps.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; controls[0].note; Governance controls table / command: Set-CsPhoneNumberAssignment -Identity <user> -TelephoneNumber <number> -NumberType <type> -AssignmentCategory Alternate is usable with the row's stated module minimum of 7.6.0. | Found: Version 7.9.0 (and 7.8.1-preview) introduced the newer names and kept the earlier names as aliases. | Fix: Keep the 7.6.0 alternate-assignment minimum, but replace controls[0].api.call and its rendered table call with 'Set-CsPhoneNumberAssignment -Identity <user> -PhoneNumber <number> -PhoneNumberType <type> -AssignmentCategory Alternate'. The cited reference identifies -PhoneNumber and -PhoneNumberType as the earlier names retained as aliases; -TelephoneNumber and -NumberType were introduced in 7.9.0 (7.8.1-preview). | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment
 -->

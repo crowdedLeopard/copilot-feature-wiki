@@ -83,18 +83,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-09"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "abc3d38c3e88206dae0f6cabd23caaa1"
 ---
 
@@ -185,8 +187,10 @@ cost: Low. RTMP-In is listed as an Advanced event feature of licences such as Of
 impact: Low. Organisers and producers who run town halls from an external RTMP encoder notice it; MC1261595 says there is no change to the attendee experience.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: Advanced event features such as RTMP-In come with the listed Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 licences, without stating the required service-plan qualification. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Keep the licence names and included model. Append to licensing.notes and the Licence paragraph in Cost and licensing: 'To use advanced event features, the Microsoft Teams Events service plan must be enabled.' The requirement is stated at https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Risk assessment: Autonomy & actions / record: MC1261595 says Teams automatically fails over to the backup stream if the primary stream fails, without manual intervention. | Found: If the primary RTMP stream fails, Teams will automatically fail over to the backup stream with no manual intervention. | Fix: Keep the attribution to MC1261595 and add: 'Microsoft Support clarifies that failover occurs only when the primary RTMP-In source completely drops from the meeting or event, not for streaming quality issues.' Cite https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f in sources. The page states: 'An additional RTMP-In source will only failover when the primary RTMP-In source completely drops from the meeting or event. It will not failover in the event of streaming quality issues.'
+- [supported, minor] summary; What's changing; Risk assessment: Autonomy & actions / record: MC1261595 says Teams automatically fails over to the backup stream if the primary stream fails, without manual intervention. | Found: If the primary RTMP stream fails, Teams will automatically fail over to the backup stream with no manual intervention. | Fix: Keep the notice attribution and add: 'Microsoft Support clarifies that failover occurs only when the primary RTMP-In source completely drops from the meeting or event, not for streaming quality issues.' Add https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f to sources; it states: 'An additional RTMP-In source will only failover when the primary RTMP-In source completely drops from the meeting or event. It will not failover in the event of streaming quality issues.'
 -->

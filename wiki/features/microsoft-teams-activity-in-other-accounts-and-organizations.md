@@ -90,10 +90,12 @@ changes:
     note: "Corrected the default state to Not stated (Microsoft has not given the general-availability default) and noted that the documented Public Preview is available according to Teams Update policies."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -201,8 +203,8 @@ cost: Low. Each Teams user already needs a Teams licence; Microsoft publishes no
 impact: Low. Learn says the panel appears only for users signed in to multiple accounts or organisations, so consultants and staff who work across tenants notice it; most users do not.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Governance controls / role: Configuring outbound defaults requires at least Security Administrator. | Found: Sign in to the Microsoft Entra admin center as at least a Security Administrator. | Fix: Replace 'At least Security Administrator.' in controls[2].note with 'In the Microsoft Entra admin center, at least Security Administrator.' Qualify the same role statement in Governance controls with 'In the Microsoft Entra admin center'. The cited Graph update reference also supports Teams Administrator, excluding identity synchronization settings. | Source: https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration
+- [supported, minor] controls[2].note; Governance controls / role / role: Configuring outbound defaults requires at least Security Administrator. | Found: Sign in to the Microsoft Entra admin center as at least a Security Administrator. | Fix: Replace 'At least Security Administrator.' in controls[2].note with 'In the Microsoft Entra admin center, at least Security Administrator.' Replace 'The Entra outbound setting needs at least the Security Administrator role' in Governance controls with 'In the Microsoft Entra admin center, the outbound setting needs at least the Security Administrator role'. The cited Graph update reference also permits Teams Administrator, excluding identity synchronization settings. | Source: https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration
 -->

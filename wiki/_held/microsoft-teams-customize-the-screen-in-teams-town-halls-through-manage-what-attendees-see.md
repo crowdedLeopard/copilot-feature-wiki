@@ -124,18 +124,20 @@ changes:
     note: "Corrected the licensing: Teams Premium bought before April 1, 2026 keeps its event features until it expires, and newer Teams Premium does not provide them; action set to review; removed the On with preview checklist step."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "0b058953f8db54a071797077a4b6a16a"
 ---
 
@@ -244,8 +246,10 @@ cost: Medium. The roadmap ties the feature to a Teams Premium licence for organi
 impact: Low. Town hall organisers, co-organisers and presenters with production tools see new options; attendees see a different stage only when a producer chooses a customisation.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: advanced event features paragraph / licensing: Advanced event features licences provide the full Teams events feature set, without stating the required service-plan qualification. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Add 'To use advanced event features, the Microsoft Teams Events service plan must be enabled.' to licensing.notes and to the Cost and licensing paragraph describing the advanced event features licences. Keep the existing licence list and legacy Teams Premium qualifications. Source: https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: On with preview parenthesis / behaviour: On with preview lets producers queue changes before attendees see them. | Found: Use Preview to arrange presenter videos and shared content without showing attendees each change as you make it. | Fix: Replace the parenthesis with '(which lets producers queue presenter videos and shared content before sending the arrangement live)'. The cited support article describes preview for those arrangements; screen customisations apply automatically when selected. | Source: https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16
+- [supported, minor] What's changing: On with preview parenthesis / behaviour: On with preview lets producers queue changes before attendees see them. | Found: Use Preview to arrange presenter videos and shared content without showing attendees each change as you make it. | Fix: Replace '(which lets producers queue changes before attendees see them)' with '(which lets producers queue presenter videos and shared content before sending the arrangement live)'. Preview describes those arrangements, not the screen customisations that apply automatically when selected. | Source: https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16
 -->

@@ -55,6 +55,12 @@ sources:
   - title: "Create configurationMonitor"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
     kind: "learn"
+  - title: "copilotPackage: block"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
+    kind: "learn"
+  - title: "Update Copilot package"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update"
+    kind: "learn"
 videos: []
 related: ["copilot-connectors","m365-copilot-integrate-the-sales-development-agent-with-salesforce","mcp","m365-copilot-enable-semantic-model-in-sales-agent"]
 controls:
@@ -72,16 +78,22 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Copilot > Connectors > Your connections > connector > Enable / Disable"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors"
-    api: null
-    note: "Pauses the connector without removing its configuration."
+    api:
+      kind: "graph"
+      call: "POST /beta/copilot/admin/catalog/packages/{id}/block"
+      docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
+    note: "UI pauses the connector without removing its configuration. Graph blocks the package to prevent its usage (package block status, not the Your connections flag); needs Microsoft Agent 365 and delegated CopilotPackages.ReadWrite.All."
   - governs: "Which users and groups get the Salesforce connection"
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
       path: "Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout"
-    api: null
-    note: "AI administrator. Up to 100 users and 15 Microsoft 365 groups. Cannot widen beyond User access."
+    api:
+      kind: "graph"
+      call: "PATCH /beta/copilot/admin/catalog/packages/{id}"
+      docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update"
+    note: "UI: AI administrator; up to 100 users and 15 Microsoft 365 groups; cannot widen beyond User access. Graph: body sets allowedUsersAndGroups and availableTo (allowedForSome); Microsoft Agent 365, CopilotPackages.ReadWrite.All."
   - governs: "Which users can use any agent or plugin, connectors included (tenant ceiling)"
     scope: "tenant"
     ui:
@@ -123,19 +135,23 @@ changes:
     note: "Corrected the user prerequisites (Salesforce in Microsoft Copilot User permission set and Microsoft 365 Copilot licences), the Salesforce Go set-up of the External Client App, the MCP server's name and the risk rationale; removed two checklist steps."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 102 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-16"
+    note: "Added the Microsoft Graph beta Package Management operations that block the connector package and update its available users and groups; narrowed the Automation absence to creating the connector."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 100
+  claims: 105
+  confirmed: 105
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "e3c236aefbdc2e75a34bcb6086a43209"
+  contradicted: 0
+  attempts: 0
+  hash: "d775a7095594edc862c2b7d62f8df45a"
 ---
 
 ## What's changing
@@ -212,8 +228,8 @@ Nothing reaches users until an admin creates the connector, so a tenant that doe
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Salesforce connector exists in the tenant, and its initial audience</strong><br><small>Tenant</small><br><small class="controls__note">The audience (selected users or groups, or the whole organisation) is chosen later in the same setup, before Create. Needs the client ID and secret of the Salesforce External Client App.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › connector gallery › Salesforce <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the published Salesforce connection is on or paused</strong><br><small>App</small><br><small class="controls__note">Pauses the connector without removing its configuration.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your connections › connector › Enable / Disable <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups get the Salesforce connection</strong><br><small>Group</small><br><small class="controls__note">AI administrator. Up to 100 users and 15 Microsoft 365 groups. Cannot widen beyond User access.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Staged Rollout › Edit <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether the published Salesforce connection is on or paused</strong><br><small>App</small><br><small class="controls__note">UI pauses the connector without removing its configuration. Graph blocks the package to prevent its usage (package block status, not the Your connections flag); needs Microsoft Agent 365 and delegated CopilotPackages.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your connections › connector › Enable / Disable <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups get the Salesforce connection</strong><br><small>Group</small><br><small class="controls__note">UI: AI administrator; up to 100 users and 15 Microsoft 365 groups; cannot widen beyond User access. Graph: body sets allowedUsersAndGroups and availableTo (allowedForSome); Microsoft Agent 365, CopilotPackages.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Staged Rollout › Edit <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users can use any agent or plugin, connectors included (tenant ceiling)</strong><br><small>Tenant</small><br><small class="controls__note">All users is the default. Options: All users, Specific users or groups, No users. Graph (preview): mode applyOnce, microsoft.agent.useraccess, userAssignmentCategory everyone or noOne only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which publisher types of agents and plugins, connectors included, are allowed in bulk</strong><br><small>Tenant</small><br><small class="controls__note">A setting on an individual connector takes precedence. Learn does not state which publisher type the Salesforce connector is listed under. Graph (preview): mode applyOnce, microsoft.agent.allowedagenttypes.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › Agent and plugin access <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -225,7 +241,7 @@ Nothing reaches users until an admin creates the connector, so a tenant that doe
 
 **What these controls do not reach.** The settings in the table decide who gets the connector. What a user can do once connected is limited by that user's Salesforce permissions, and users review or reset write-tool approvals themselves in Copilot **Settings > Sources**.
 
-**Automation.** Microsoft Learn documents no Microsoft Graph or PowerShell operation for creating this connector, enabling it or its staged rollout at the time of writing (December 2026). Microsoft Graph beta TCM (Tenant Configuration Management) applyOnce supports the everyone and noOne **User access** values, and the publisher-category settings through microsoft.agent.allowedagenttypes (areMicrosoftAppsAllowed, areTenantScopedAppsAllowed, areISVAppsAllowed). The call creates a configurationMonitor with mode `applyOnce` whose baseline holds the resource, with resourceVersion 1. The useraccess schema documents only the everyone and noOne values, not specific users or groups. TCM remediation and applyOnce are in preview through Microsoft Graph beta, and TCM is available only in the global service, not in national clouds. The calling app needs the delegated ConfigurationMonitoring.ReadWrite.All permission, the TCM service principal the delegated CopilotPolicySettings.ReadWrite permission, and the signed-in user the AI Administrator role. The Agent 365 Package Management API (Microsoft Graph beta, Agent 365 licence required) blocks and unblocks packages, which it describes as agents or tools such as plugins, MCP servers and skills.
+**Automation.** Microsoft Learn documents no Microsoft Graph or PowerShell operation for creating this Salesforce connector at the time of writing (December 2026). The Package Management API's update operation sets the users and groups for whom a package is available (allowedUsersAndGroups with availableTo), and its block operation blocks a package to prevent its usage; both are Microsoft Graph beta and need a Microsoft Agent 365 licence and the delegated CopilotPackages.ReadWrite.All permission. Microsoft Graph beta TCM (Tenant Configuration Management) applyOnce supports the everyone and noOne **User access** values, and the publisher-category settings through microsoft.agent.allowedagenttypes (areMicrosoftAppsAllowed, areTenantScopedAppsAllowed, areISVAppsAllowed). The call creates a configurationMonitor with mode `applyOnce` whose baseline holds the resource, with resourceVersion 1. The useraccess schema documents only the everyone and noOne values, not specific users or groups. TCM remediation and applyOnce are in preview through Microsoft Graph beta, and TCM is available only in the global service, not in national clouds. The calling app needs the delegated ConfigurationMonitoring.ReadWrite.All permission, the TCM service principal the delegated CopilotPolicySettings.ReadWrite permission, and the signed-in user the AI Administrator role. The Agent 365 Package Management API (Microsoft Graph beta, Agent 365 licence required) blocks and unblocks packages, which it describes as agents or tools such as plugins, MCP servers and skills.
 
 ## Open questions
 
@@ -241,12 +257,8 @@ cost: Low. Users need Salesforce licences, the Salesforce in Microsoft Copilot U
 impact: Medium. Only users an admin places in the connector's audience see it, typically sales and account teams who already hold Salesforce and Microsoft 365 Copilot licences.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; Governance controls: Automation / absence: No Microsoft Graph operation is documented for pausing or allowing use of the published Salesforce connector. | Found: Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block | Fix: Replace controls[1].api with kind 'graph', call 'POST /beta/copilot/admin/catalog/packages/{id}/block', docs 'https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block'. Add to its note: 'Equivalent usage blocking through the Package Management API; unblock uses POST /beta/copilot/admin/catalog/packages/{id}/unblock. Requires Microsoft Agent 365 and delegated CopilotPackages.ReadWrite.All; this is package block status, not the Your connections enable flag.' The Package Management overview covers MCP servers and plugins, the management page includes federated connectors delivered as app packages, and the custom federated connector FAQ explicitly says Block has the same effect as Disable. In Automation, replace the absence sentence with 'Microsoft Learn documents no Microsoft Graph or PowerShell operation for creating this Salesforce connector at the time of writing (December 2026).' Retain the existing package-blocking explanation. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block
-- [contradicted, blocker] controls[2].api; Governance controls: Automation / absence: No Microsoft Graph operation is documented for changing the published connector's user and group availability audience. | Found: allowedUsersAndGroups | packageAccessEntity collection | Users/groups for whom the package is available. availableTo | packageAllowStatus | Enum value specifying which users or groups within the tenant can access this package. Required if updating allowedUsersAndGroups. | Fix: Replace controls[2].api with kind 'graph', call 'PATCH /beta/copilot/admin/catalog/packages/{id}', docs 'https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update'. Append to its note: 'For the connector package, set allowedUsersAndGroups and availableTo; the documented selected-audience value is allowedForSome. Requires Microsoft Agent 365 and delegated CopilotPackages.ReadWrite.All. Do not use acquireUsersAndGroups or deployedTo: those describe deployment, not availability.' The management page explicitly includes federated connectors delivered as Microsoft 365 app packages, and the Package Management overview covers plugin and MCP-server tools. Remove 'or its staged rollout' from the Automation absence claim and describe this availability update instead. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Microsoft 365 admin center > Copilot > Connectors > connector gallery > Salesforce opens the creation setup. | Found: In the Microsoft 365 admin center, go to Copilot > Connectors and open the connector gallery. 2. Select Salesforce. | Fix: The path reaches the setup page but stops before its audience control. Extend controls[0].ui.path to 'Copilot > Connectors > connector gallery > Salesforce > audience'; retain the note about entering configuration and choosing the audience before Create. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector
-- [supported, minor] controls[4].api; controls[4].note; Governance controls: Automation / command: POST /beta/admin/configurationManagement/configurationMonitors in applyOnce mode can apply microsoft.agent.allowedagenttypes publisher-category settings. | Found: "resourceType": "microsoft.agent.allowedagenttypes", "resourceVersion": 1, "properties": { "valueObject": { "areMicrosoftAppsAllowed": true, "areTenantScopedAppsAllowed": true, "areISVAppsAllowed": false, | Fix: Append to controls[4].note: 'The baseline resource uses resourceVersion 1 and sets properties.valueObject.areMicrosoftAppsAllowed, properties.valueObject.areTenantScopedAppsAllowed and properties.valueObject.areISVAppsAllowed.' The prose already names these flags, but the row's note names only the resource type. | Source: https://learn.microsoft.com/graph/utcm-agent-resources
+- [supported, minor] Governance controls: Automation / availability: TCM is available only in the global service, not in national clouds. | Found: TCM is available only in the global service, not in national clouds. | Fix: Replace the categorical cloud sentence with: 'The remediation and applyOnce support page says TCM is available only in the global service, not in national clouds; the Create configurationMonitor reference separately lists US Government L4 and L5 availability for that API.' Both pages are already cited: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources and https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
 -->

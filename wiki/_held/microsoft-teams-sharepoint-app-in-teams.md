@@ -92,18 +92,20 @@ changes:
     note: "Corrected: app access now notes that, before migration to unified app management, the app must also be allowed under Integrated apps in the Microsoft 365 admin center; availability timing adds the rare six-day delay."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 49
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "1d60fa29b53c4a71c65f271004a0de9e"
 ---
 
@@ -198,9 +200,11 @@ cost: Low. The SharePoint app in Teams comes with Enterprise, Frontline or Acade
 impact: Medium. Teams mobile users who tap SharePoint page or news links in chats and channels see them open inside Teams rather than in their browser.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2]; Risk assessment: Change & support; Governance controls; Open questions / absence: Microsoft documents no policy control for keeping these Teams mobile links opening in the browser while the app remains available. | Found: When set to UseUserDefaults, links open using the user's system default browser settings. Possible values are: OfferBrowserOptions, UseUserDefaults. | Fix: Replace the no-control assertions and the claim that LinksInTeams is not a documented control with: "The Teams mobility policy's LinksInTeams parameter controls browser choice in Teams Mobile. Microsoft documents that UseUserDefaults opens links using the user's system default browser settings." In the existing controls[2] row, set api to {"kind":"powershell","call":"Set-CsTeamsMobilityPolicy -Identity <policy> -LinksInTeams UseUserDefaults","docs":"https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy"}, set governs to "Browser choice for links in Teams Mobile", set scope to "user", and replace its note with "UseUserDefaults opens links using the user's system default browser settings; OfferBrowserOptions offers browser choices in Teams Mobile settings and when tapping links." Keep ui null. Replace the first two Open questions bullets with the advice "Test the documented LinksInTeams browser policy with SharePoint page and news links during rollout." The reference describes links generally and does not exclude SharePoint links; lack of the app's name is not evidence that the general control is inapplicable. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: Intune app protection policies / applicability: Intune app protection policies can steer web links from managed apps to a protected browser. | Found: The IT administrator can require all web links in Intune-managed apps to be opened using Microsoft Edge. | Fix: Add https://learn.microsoft.com/intune/app-management/protection/overview to sources for the Intune browser-protection premise; keep the effect on this new in-Teams routing as an open question. | Source: https://learn.microsoft.com/intune/app-management/protection/overview#app-protection-features
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits a change to the default opening behaviour for Teams mobile SharePoint links. | Found: impact: "medium"; rationale: "see them open inside Teams rather than in their browser." The standard defines high impact as "most users, or a change to default behaviour" and medium as "specific roles such as makers, analysts or one business unit". | Fix: Set impact to "high" and replace the impact rationale with "High. The default opening behaviour for SharePoint page and news links changes for Teams mobile users who have access to the SharePoint app in Teams."
+- [supported, minor] Open questions: Intune app protection policies / applicability: Intune app protection policies can steer web links from managed apps to a protected browser. | Found: The IT administrator can require all web links in Intune-managed apps to be opened using Microsoft Edge. | Fix: Add https://learn.microsoft.com/intune/app-management/protection/overview to sources for the protected-browser premise; retain the question about interaction with the new in-Teams routing. | Source: https://learn.microsoft.com/intune/app-management/protection/overview
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits the standard for this change in default link-opening behaviour. | Found: impact: "medium"; rationale: "see them open inside Teams rather than in their browser." The standard defines high as "most users, or a change to default behaviour" and medium as "specific roles such as makers, analysts or one business unit". | Fix: Set impact to "high" and replace its rationale with "High. The default opening behaviour for SharePoint page and news links changes for Teams mobile users who have access to the SharePoint app in Teams."
 -->

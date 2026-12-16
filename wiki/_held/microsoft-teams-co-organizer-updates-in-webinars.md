@@ -100,18 +100,20 @@ changes:
     note: "Corrected: the webinar attendance setting is now described as applying to webinars created by organisers with the policy, and custom event emails are noted as needing an Advanced event features licence."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 48
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "c29a1f44b251597f0c99c15e4ad83bff"
 ---
 
@@ -201,9 +203,11 @@ cost: Low. Microsoft's events licensing overview says eligible Teams licences in
 impact: Low. Webinar organisers and the co-organisers they name notice the change; attendees notice only when a co-organiser edits or cancels an event.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[3].note; Risk assessment: Autonomy & actions; Governance controls table / licensing: The custom-email prerequisite is an organiser licence in the Advanced event features category, without mentioning service-plan enablement. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. ... | Custom emails | Organizers and co-organizers can customize the email templates sent to attendees. | Fix: Replace the custom-email licensing sentence in controls[3].note, its rendered table note and Risk assessment with: 'Custom emails require an organiser licence in the Advanced event features category, and the Microsoft Teams Events service plan must be enabled.' Retain the existing https://learn.microsoft.com/microsoftteams/events-licensing citation. This qualification concerns custom emails, not the launched co-organiser permissions update. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Learn coverage and roadmap-only framing; Open questions: town halls / absence: Learn has no standalone page for this change, so the briefing relies on the roadmap for the in-app behaviour. | Found: Searched: Teams webinar co-organizer edit publish cancel permissions admin policy automatic default rollout 168524. Read officeupdates/teams-admin: "Coorganizer can edit event details, publish, and cancel the event, similar to the organizer." No standalone page found. | Fix: Replace the roadmap-only framing with: 'The roadmap describes these webinar rights, and Microsoft's February 13, 2025 Teams admin release notes also document co-organisers editing details, publishing and cancelling events under "Co-organizer experience updates in webinars and town halls".' Cite https://learn.microsoft.com/officeupdates/teams-admin#february-13,-2025 in sources. Remove the town-hall parity open question, which those release notes answer; retain the Graph documentation discrepancy.
-- [supported, minor] controls[1].api; Governance controls / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents assigned organisers from creating webinars. | Found: To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled | Fix: Add to the Governance controls prose: 'The Set-CsTeamsEventsPolicy reference labels the events policy as still in preview.' The already-cited reference at https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy states: 'Note that this policy is currently still in preview.' This qualification covers the three policy commands; do not relabel the launched roadmap change as preview. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
+- [supported, minor] What's changing: roadmap-only framing; Open questions: town halls / behaviour: The roadmap documents these in-app rights, which the briefing frames as relying on the roadmap alone. | Found: Co-organizer experience updates in webinars and town halls: Coorganizer can edit event details, publish, and cancel the event, similar to the organizer. | Fix: Replace the roadmap-only framing in the first and third paragraphs with: 'The roadmap describes these webinar rights, and Microsoft's February 13, 2025 Teams admin release notes also document co-organisers editing details, publishing and cancelling events under "Co-organizer experience updates in webinars and town halls".' Add https://learn.microsoft.com/officeupdates/teams-admin#february-13,-2025 to sources. Remove the town-hall parity open question, which those notes answer. Retain the discrepancy with the Graph documentation. | Source: https://learn.microsoft.com/officeupdates/teams-admin#february-13,-2025
+- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents assigned organisers from creating webinars. | Found: To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled | Fix: Add to Governance controls: 'The Set-CsTeamsEventsPolicy reference labels the events policy as still in preview.' The already-cited https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy states: 'Note that this policy is currently still in preview.' This qualification covers the three policy commands; the roadmap permissions update remains Launched. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
 -->

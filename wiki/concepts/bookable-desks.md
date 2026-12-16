@@ -146,14 +146,16 @@ changes:
     note: "Corrected: Places needs an Exchange Online mailbox in hybrid tenants; Pro Management portal roles and licence prerequisite now stated instead of left open; licence assignment path and differing Single Space wording clarified."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 113
-  confirmed: 113
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -248,9 +250,9 @@ Teams desk hub devices carry their own licensing; see [/features/microsoft-teams
 - What happens to existing reservations on an individual desk when a Teams Premium subscription renews and the desk has no space licence?
 - Will automatic peripheral association be extended to desk pools?
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Space licence for individual desks / licensing: Each desk needs exactly one licence to unlock reservation, auto-release/check-in and analytics. | Found: each desk needs exactly one license to unlock three capabilities: reservation, auto-release/check-in, and analytics. | Fix: Replace this sentence with: 'Each desk needs exactly one space licence to unlock reservation, autorelease and analytics. Although the purchase guide groups autorelease and check-in together, the Places FAQ says check-in itself needs no additional licence; a space licence enables the autorelease policy.' Cite https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions#licensing, which states 'Checking in to a building, a room, or a desk doesn't require any additional license.' | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
-- [supported, minor] Governance controls: Peripheral mapping / admin-path: Manual association uses Pro Management portal > Planning > Inventory > Devices > device tagged Needs action > Add device to a room or desk. | Found: Navigate to Planning > Inventory > Devices > select an unassociated device (one with a Needs action tag). Select Add device to a room or desk | Fix: Keep the documented path, but add: 'The BYOD inventory guide labels the association button Add room or desk on the selected device group's Configuration tab.' Cite https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device, whose Device detailed view section uses that alternative label. | Source: https://learn.microsoft.com/microsoftteams/rooms/bookable-desks
+- [supported, minor] Cost and licensing: Space licence for individual desks / licensing: The desk licence unlocks reservation, auto-release/check-in and analytics. | Found: each desk needs exactly one license to unlock three capabilities: reservation, auto-release/check-in, and analytics. | Fix: Replace the sentence with: 'Each desk needs exactly one space licence to unlock reservation, autorelease and analytics. Although the purchase guide groups autorelease and check-in together, the Places FAQ says check-in itself needs no additional licence; a space licence enables the autorelease policy.' Add https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions#licensing to sources; it states: 'Checking in to a building, a room, or a desk doesn't require any additional license.' | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
+- [supported, minor] Governance controls: Peripheral mapping / admin-path: Manual association uses Pro Management portal > Planning > Inventory > Devices > device tagged Needs action > Add device to a room or desk. | Found: Navigate to Planning > Inventory > Devices > select an unassociated device (one with a Needs action tag). Select Add device to a room or desk | Fix: Keep the documented path and add: 'The BYOD inventory guide labels the association button Add room or desk on the selected device group's Configuration tab.' The already-cited https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device uses that alternative label in Device detailed view. | Source: https://learn.microsoft.com/microsoftteams/rooms/bookable-desks
 -->

@@ -98,15 +98,17 @@ changes:
     note: "Status updated to Launched; narrowed the Copilot Chat-only blocking note to .agent file agents, qualified pay-as-you-go usage billing and re-sourced the labels and DLP question."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -221,9 +223,9 @@ cost: Variable. Microsoft Learn says agents grounded in SharePoint data need a M
 impact: Medium. Agent builders and site owners notice first, followed by anyone who uses an agent grounded in a list; most users see no change until such an agent is shared with them.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: SharePoint lists commonly hold structured operational records such as requests and trackers. | Found: Many organizations store important operational and business data in SharePoint lists, such as help desk tickets, course catalogs, backlogs, and more. | Fix: Remove the introductory clause 'Lists often hold structured records such as registers, requests and trackers, so' and begin the paragraph 'An agent that can read a list gives people a new route to that data in conversation.' This removes the uncited background assertion without adding a neighbouring feature as a source. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The checklist asks readers to review permissions, Restricted SharePoint Search and licensing or billing controls without corresponding control rows. | Found: Checklist: 'check who can open each'; 'Check that Restricted SharePoint Search is not enabled'; 'Confirm which users hold a Microsoft 365 Copilot licence, and whether pay-as-you-go billing is set up'. Table rows: Restricted Content Discovery, agent blocking, list-specific switch absence. | Fix: Remove the Before rollout bullet beginning 'Identify the SharePoint sites and OneDrive lists', and the At rollout bullets beginning 'Check that Restricted SharePoint Search' and 'Confirm which users hold'. These checklist controls have no table rows; retain their verified factual explanations elsewhere and do not add control rows in this correction.
+- [supported, minor] Why it matters / behaviour: SharePoint lists commonly hold structured operational records such as requests and trackers. | Found: Many organizations store important operational and business data in SharePoint lists, such as help desk tickets, course catalogs, backlogs, and more. | Fix: Remove the uncited introductory clause 'Lists often hold structured records such as registers, requests and trackers, so' and begin the paragraph 'An agent that can read a list gives people a new route to that data in conversation.' | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists
+- [contradicted, minor] Governance guidance; Governance controls / consistency: The governance checklist asks readers to check permissions, Restricted SharePoint Search and licensing or billing controls without corresponding control rows. | Found: 'check who can open each'; 'Check that Restricted SharePoint Search is not enabled'; 'Confirm which users hold a Microsoft 365 Copilot licence'. Table: Restricted Content Discovery, agent blocking, list-specific switch absence. | Fix: Remove the Before rollout bullet beginning 'Identify the SharePoint sites and OneDrive lists', and the At rollout bullets beginning 'Check that Restricted SharePoint Search' and 'Confirm which users hold'. These checklist controls have no table rows; retain their factual explanations elsewhere and do not add rows.
 -->
