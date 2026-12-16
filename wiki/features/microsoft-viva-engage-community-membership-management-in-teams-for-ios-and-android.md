@@ -37,6 +37,12 @@ sources:
   - title: "Use the Microsoft Graph API to work with Viva Engage"
     url: "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0"
     kind: "learn"
+  - title: "Add members"
+    url: "https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "Add owners"
+    url: "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0"
+    kind: "learn"
   - title: "Add or remove members from Microsoft 365 groups using the admin center"
     url: "https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups"
     kind: "learn"
@@ -76,7 +82,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/groups/{groupId}/members/$ref"
       docs: "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0"
-    note: "Exchange, Groups or user administrator in the admin center. Remove with DELETE /v1.0/groups/{groupId}/members/{userId}/$ref. The Graph API needs native mode."
+    note: "Exchange, Groups or user administrator in the admin center. Remove with DELETE /v1.0/groups/{groupId}/members/{userId}/$ref. The Graph API needs native mode. The request body sets @odata.id to the user reference."
   - governs: "Who is a community admin, through ownership of the connected group"
     scope: "group"
     ui:
@@ -87,7 +93,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/groups/{groupId}/owners/$ref"
       docs: "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0"
-    note: "Graph says a user added as group owner becomes an admin of the community. Community admins are who can add and remove members."
+    note: "Graph says a user added as group owner becomes an admin of the community. Community admins are who can add and remove members. The request body sets @odata.id to the user reference."
   - governs: "Separate switch for community membership management in Teams"
     scope: "tenant"
     ui: null
@@ -95,7 +101,7 @@ controls:
     note: "Not documented at the time of writing (December 2026). The communities in Teams setting turns off the whole experience."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-16"
 roadmapModified: "2026-04-10T21:45:06"
 changes:
   - date: "2026-12-07"
@@ -108,19 +114,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 62 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected: removed the claim that the Teams page calls communities in Teams a public preview, said the communities setting is documented under global settings only, and named the Graph request body property."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
+  claims: 60
   confirmed: 60
-  unconfirmed: 2
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "5e398b8b713ac28f78c6d4afe1ec53a3"
+  attempts: 0
+  hash: "d0f0c1e71e3dd1928c6c02e2230870a5"
 ---
 
 ## What's changing
@@ -129,13 +139,13 @@ Viva Engage community admins can now add and remove members of their communities
 
 On Microsoft Learn, the Teams page on Viva Engage experiences lists "Manage community settings, membership, admin, and expert roles" as part of the communities experience in Teams, for community admins only. The page does not mention iOS or Android. It says communities in Teams is enabled by default across the organisation. Learn's Graph overview says a community's membership follows its connected Microsoft 365 group.
 
-The roadmap item lists the feature as Launched and General Availability, with a target of April CY2026, for the Worldwide (Standard Multi-Tenant) cloud. The two Learn pages disagree with that. At the time of writing (December 2026), the Teams page says the Engage communities experience in Teams is in public preview. The PowerShell reference for the communities setting says the feature has not been fully released yet.
+The roadmap item lists the feature as Launched and General Availability, with a target of April CY2026, for the Worldwide (Standard Multi-Tenant) cloud. The PowerShell reference still says its communities setting has no effect because the feature has not been fully released.
 
 ## Why it matters
 
 Community admins can manage membership from Teams on iOS and Android. That helps frontline and mobile-first organisations whose community admins work mainly from phones. The permission belongs to the existing community admin role. Learn already lists it among that role's rights.
 
-The communities experience in Teams is on by default, so community admins who use Teams on iOS or Android will see these options without any admin action. For most tenants the only work is to tell community admins and to know where to check membership centrally. Expect a few support questions where the Learn pages and the roadmap item describe the release differently.
+The communities experience in Teams is on by default, so community admins who use Teams on iOS or Android will see these options without any admin action. For most tenants the only work is to tell community admins and to know where to check membership centrally. Expect a few support questions where the PowerShell reference and the roadmap item describe the release differently.
 
 ## Risk assessment
 
@@ -150,7 +160,7 @@ The communities experience in Teams is on by default, so community admins who us
 - This change adds a manual membership-management surface for community admins.
 
 **Change & support**
-- The Learn pages and the roadmap item disagree about whether communities in Teams is generally available. That can confuse helpdesk staff who check the documentation.
+- The PowerShell reference for the communities setting says the feature has not been fully released, while the roadmap item lists it as generally available. That can confuse helpdesk staff who check the documentation.
 - Learn says communities can be created only in the Viva Engage app or on the web, not in Teams.
 
 ## Cost and licensing
@@ -191,20 +201,19 @@ The communities experience in Teams is on by default, so community admins who us
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Viva Engage communities, including membership management, appear in Teams</strong><br><small>Tenant</small><br><small class="controls__note">On by default. The cmdlet reference says the feature is not fully released, so -Communities has no effect yet. Turns off all of communities in Teams.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Settings &amp; policies › Global (Org-wide default) settings › Messaging › Messaging settings › Viva Engage › communities in Teams <a href="https://learn.microsoft.com/microsoftteams/teams-viva-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingConfiguration -Communities Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who is a member of a community, through its connected Microsoft 365 group</strong><br><small>Group</small><br><small class="controls__note">Exchange, Groups or user administrator in the admin center. Remove with DELETE /v1.0/groups/{groupId}/members/{userId}/$ref. The Graph API needs native mode.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Active groups › group › Membership › Members › Add members <a href="https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{groupId}/members/$ref</code> <a href="https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who is a community admin, through ownership of the connected group</strong><br><small>Group</small><br><small class="controls__note">Graph says a user added as group owner becomes an admin of the community. Community admins are who can add and remove members.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Active groups › group › Membership › Owners › Add owners <a href="https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{groupId}/owners/$ref</code> <a href="https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who is a member of a community, through its connected Microsoft 365 group</strong><br><small>Group</small><br><small class="controls__note">Exchange, Groups or user administrator in the admin center. Remove with DELETE /v1.0/groups/{groupId}/members/{userId}/$ref. The Graph API needs native mode. The request body sets @odata.id to the user reference.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Active groups › group › Membership › Members › Add members <a href="https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{groupId}/members/$ref</code> <a href="https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who is a community admin, through ownership of the connected group</strong><br><small>Group</small><br><small class="controls__note">Graph says a user added as group owner becomes an admin of the community. Community admins are who can add and remove members. The request body sets @odata.id to the user reference.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Active groups › group › Membership › Owners › Add owners <a href="https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{groupId}/owners/$ref</code> <a href="https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for community membership management in Teams</strong><br><small>Tenant</small><br><small class="controls__note">Not documented at the time of writing (December 2026). The communities in Teams setting turns off the whole experience.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-At the time of writing (December 2026), the only Teams-side control documented on Microsoft Learn is the **communities in Teams** setting. It turns off the whole communities experience in Teams, not membership management alone. The Teams page offers this setting under the global settings and under custom policies for users and groups. The PowerShell reference describes it as tenant-wide.
+At the time of writing (December 2026), the only Teams-side control documented on Microsoft Learn is the **communities in Teams** setting. It turns off the whole communities experience in Teams, not membership management alone. The Teams page documents this setting under Global (Org-wide default) settings. The PowerShell reference describes it as tenant-wide.
 
 Community membership and community admins follow the connected Microsoft 365 group. The Graph overview says that adding a user as a group owner makes them an admin of the community. It also says the Viva Engage API in Graph is supported only for networks in native mode. In the Microsoft 365 admin center, only an Exchange administrator, Groups administrator or user administrator can change group membership. Community admins can also assign other community admins from the community page in Viva Engage (community page > Settings > Manage Members and Admins > user > Make Admin).
 
 ## Open questions
 
 - Can community admins invite Microsoft Entra B2B guests from Teams on iOS and Android? The Viva Engage guest page says guests must accept invitations on the desktop app or in a web browser. Watch the Teams page on Viva Engage experiences.
-- When will the Teams page drop its public preview note for Engage communities in Teams, which the roadmap item lists as generally available?
 - When will the **-Communities** parameter of Set-CsTeamsMessagingConfiguration take effect? Its reference says the setting currently has no effect.
 - Will Microsoft offer a setting that turns off membership management in Teams without turning off communities in Teams? Watch Message center and the Teams page.
 
@@ -214,12 +223,8 @@ cost: None. Microsoft Learn lists a Microsoft 365 licence, a Teams licence and a
 impact: Low. Only community admins see the new options. Members notice only when an admin adds or removes them.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing; Risk assessment: Change & support; Open questions / availability: At the time of writing in December 2026, the Teams article says the Engage communities experience in Teams is in public preview. | Found: Searched: "teams-viva-experiences" "public preview"; read the current Teams article and its linked Getting started with Viva Engage Communities in Microsoft Teams page. Neither states that communities in Teams is in public preview. | Fix: Remove the sentence saying the Teams page calls communities a public preview and the open question about dropping that note. Replace 'The two Learn pages disagree with that' with 'The PowerShell reference still says its communities setting has no effect because the feature has not been fully released.' In the release-disagreement sentences in Why it matters and Change & support, name the PowerShell reference rather than the Learn pages collectively.
-- [unsupported, blocker] Governance controls prose / applicability: The Teams article offers the communities setting under custom policies for users and groups as well as global settings. | Found: Searched: "Viva Engage" "communities" "custom policies"; "Communities" "CsTeamsMessagingPolicy". Read teams-viva-experiences and Set-CsTeamsMessagingConfiguration: global UI settings and whole-tenant automation, with no custom-policy route found. | Fix: Replace 'The Teams page offers this setting under the global settings and under custom policies for users and groups' with 'The Teams page documents this setting under Global (Org-wide default) settings.' Keep the following sentence that the PowerShell reference describes it as tenant-wide. Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/groups/{groupId}/members/$ref adds a member to the connected Microsoft 365 group and its community. | Found: POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref; When using the POST /groups/{group-id}/members/$ref syntax, supply a JSON object that contains an @odata.id property with a reference by ID to a supported group member object type. | Fix: Keep the call and its existing overview docs link. Add 'The request body sets @odata.id to the user reference.' to controls[1].note and the rendered note, and add https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0 to sources. | Source: https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0
-- [supported, minor] controls[2].api; Governance controls table / command: POST /v1.0/groups/{groupId}/owners/$ref adds a user as an owner of the connected group and an admin of its community. | Found: POST https://graph.microsoft.com/v1.0/groups/{id}/owners/$ref; In the request body, supply a JSON representation with the @odata.id of a user or servicePrincipal object to be added | Fix: Keep the call and its existing overview docs link. Add 'The request body sets @odata.id to the user reference.' to controls[2].note and the rendered note, and add https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0 to sources. | Source: https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0
+- [supported, minor] Risk assessment: Data exposure / behaviour: The Microsoft 365 admin center documentation says a removed member is blocked from a private group after five minutes. | Found: When you remove a member from a private group, it takes 5 minutes for the person to be blocked from the group. | Fix: After this sentence, add: 'For Viva Engage, Microsoft also says changes to connected communities, including membership and permissions, can take up to 24 hours to take effect throughout the network.' Cite https://learn.microsoft.com/viva/engage/engage-microsoft-365-groups#how-long-before-changes-to-a-viva-engage-community-connected-to-microsoft-365-groups-take-effect-in-viva-engage. | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups
 -->

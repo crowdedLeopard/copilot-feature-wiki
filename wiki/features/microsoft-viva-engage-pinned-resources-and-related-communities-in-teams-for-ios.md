@@ -37,6 +37,9 @@ sources:
   - title: "Use the Microsoft Graph API to work with Viva Engage"
     url: "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0"
     kind: "learn"
+  - title: "Add owners"
+    url: "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0"
+    kind: "learn"
   - title: "community resource type"
     url: "https://learn.microsoft.com/graph/api/resources/community?view=graph-rest-1.0"
     kind: "learn"
@@ -53,16 +56,16 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=559107"
     kind: "roadmap"
 videos: []
-related: ["microsoft-viva-engage-community-membership-management-in-teams-for-ios-and-android","microsoft-viva-experts-and-verified-answers-in-communities-in-engage-and-teams-for-ios-and","microsoft-viva-campaigns-hub-in-engage-and-engage-in-teams-mobile","microsoft-viva-engage-community-feed-improvements"]
+related: ["microsoft-viva-experts-and-verified-answers-in-communities-in-engage-and-teams-for-ios-and","microsoft-viva-campaigns-hub-in-engage-and-engage-in-teams-mobile","microsoft-viva-engage-community-feed-improvements"]
 controls:
   - governs: "Whether the Viva Engage communities experience appears in Teams"
     scope: "tenant"
     ui:
       surface: "Teams admin center"
-      path: "Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage > communities in Teams"
+      path: "Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams"
       docs: "https://learn.microsoft.com/microsoftteams/teams-viva-experiences"
     api: null
-    note: "Custom policies for users & groups hold the same toggle. The cmdlet reference says the Communities parameter has no effect yet."
+    note: "The cmdlet reference says the Communities parameter has no effect yet."
   - governs: "Who administers a community and its settings"
     scope: "group"
     ui:
@@ -73,7 +76,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/groups/{groupId}/owners/$ref"
       docs: "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0"
-    note: "An owner of the community's Microsoft 365 group becomes a community admin. Learn lists adding pinned files or links and related groups among community settings."
+    note: "An owner of the community's Microsoft 365 group becomes a community admin. Learn lists adding pinned files or links and related groups among community settings. The request body sets @odata.id to the user to add."
   - governs: "Separate switch for pinned resources and related communities in Teams for iOS"
     scope: "tenant"
     ui: null
@@ -81,7 +84,7 @@ controls:
     note: "Only the communities in Teams setting, which covers the whole communities experience, is documented."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-16"
 roadmapModified: "2026-10-19T23:15:15"
 changes:
   - date: "2026-12-07"
@@ -94,19 +97,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-16"
+    note: "Corrected: removed the unsupported custom messaging policy toggle and public preview claims, replaced the one-tap wording with the roadmap's, added Messaging settings to the admin path, qualified the events limitation and noted the Graph request body."
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-16"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 44
-  unconfirmed: 3
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "cc5ccb80299b914b354a25ffa28e6be0"
+  attempts: 0
+  hash: "a540ae750710aea4c50d79c280d7d419"
 ---
 
 ## What's changing
@@ -115,11 +122,11 @@ Microsoft's roadmap item states that users will be able to see a community's pin
 
 Microsoft Learn does not describe this item yet, so what follows about its behaviour is the roadmap's description. The roadmap describes displaying a community's pinned resources and related communities in Teams for iOS. It is part of the Engage communities experience in Teams, which the Teams Learn page says is enabled by default across the organisation and has its own setting in the Teams admin center.
 
-The roadmap record lists the item as Launched, General Availability, with a target of June CY2026, for Worldwide (Standard Multi-Tenant) and the iOS platform. The sources differ on status: at the time of writing (December 2026), the Teams Learn page still says the Engage communities experience in Teams is in public preview, and that several right rail features, such as community campaigns and events, aren't currently supported in Teams.
+The roadmap record lists the item as Launched, General Availability, with a target of June CY2026, for Worldwide (Standard Multi-Tenant) and the iOS platform. The Teams Learn page lists several right-rail features, such as community campaigns and events, as unsupported, but its supported-features section also lists joining and engaging with community events in Teams.
 
 ## Why it matters
 
-This is a small change in reach. A link or file pinned to a community for desktop readers now sits one tap away for mobile Teams users, so stale links, links to retired sites and related communities that no longer fit become more visible. Expect the questions to land with community admins rather than with IT.
+This is a small change in reach. The roadmap says Teams for iOS users can see a community's pinned resources, so stale links, links to retired sites and related communities that no longer fit become more visible. Expect the questions to land with community admins rather than with IT.
 
 If nobody acts, Teams for iOS users who open a community see its pinned resources and related communities, because the communities in Teams setting is on by default and the roadmap item describes no admin step. The tenant-level control Microsoft documents is the communities in Teams setting, which turns off the whole communities experience from Teams rather than these two parts of it.
 
@@ -137,7 +144,7 @@ If nobody acts, Teams for iOS users who open a community see its pinned resource
 
 **Change & support**
 - Users who see pinned resources on the web will now see them in Teams for iOS too, so community admins become the people who keep them current.
-- The Teams Learn page labels communities in Teams as public preview while the roadmap item says General Availability; helpdesk staff should not promise every Engage right-panel feature in Teams, since the page lists community campaigns and events as unsupported there.
+- The Teams Learn page lists several right-rail features, such as community campaigns and events, as unsupported, but its supported-features section also lists joining and engaging with community events in Teams; helpdesk staff should not promise every Engage right-panel feature in Teams.
 
 ## Cost and licensing
 
@@ -157,11 +164,11 @@ If nobody acts, Teams for iOS users who open a community see its pinned resource
 ## Governance guidance
 
 ### Before rollout
-- Check whether communities in Teams is on for your users in the Teams admin center (Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage), and for any custom messaging policies for users and groups.
+- Check whether communities in Teams is on for your users in the Teams admin center (Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage).
 
 ### At rollout
 - Tell community admins that their pinned resources and related communities now appear to Teams for iOS users.
-- Brief the helpdesk that Microsoft Learn still lists communities in Teams as public preview and lists community campaigns and events as unsupported in Teams.
+- Brief the helpdesk that the Teams Learn page lists several right-rail features, such as community campaigns and events, as unsupported in Teams, while its supported-features section lists joining and engaging with community events.
 
 ### After rollout
 - Review who holds the community admin role in communities with wide membership (community page > Settings > Manage Members and Admins), since community settings include pinned files or links and related groups.
@@ -173,8 +180,8 @@ If nobody acts, Teams for iOS users who open a community see its pinned resource
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Viva Engage communities experience appears in Teams</strong><br><small>Tenant</small><br><small class="controls__note">Custom policies for users &amp; groups hold the same toggle. The cmdlet reference says the Communities parameter has no effect yet.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Settings &amp; policies › Global (Org-wide default) settings › Messaging › Viva Engage › communities in Teams <a href="https://learn.microsoft.com/microsoftteams/teams-viva-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who administers a community and its settings</strong><br><small>Group</small><br><small class="controls__note">An owner of the community's Microsoft 365 group becomes a community admin. Learn lists adding pinned files or links and related groups among community settings.</small></td><td data-label="Admin UI"><strong>Viva Engage (community page)</strong><br>community › Settings › Manage Members and Admins › user › Make Admin <a href="https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{groupId}/owners/$ref</code> <a href="https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Viva Engage communities experience appears in Teams</strong><br><small>Tenant</small><br><small class="controls__note">The cmdlet reference says the Communities parameter has no effect yet.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Settings &amp; policies › Global (Org-wide default) settings › Messaging › Messaging settings › Viva Engage › communities in Teams <a href="https://learn.microsoft.com/microsoftteams/teams-viva-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who administers a community and its settings</strong><br><small>Group</small><br><small class="controls__note">An owner of the community's Microsoft 365 group becomes a community admin. Learn lists adding pinned files or links and related groups among community settings. The request body sets @odata.id to the user to add.</small></td><td data-label="Admin UI"><strong>Viva Engage (community page)</strong><br>community › Settings › Manage Members and Admins › user › Make Admin <a href="https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{groupId}/owners/$ref</code> <a href="https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for pinned resources and related communities in Teams for iOS</strong><br><small>Tenant</small><br><small class="controls__note">Only the communities in Teams setting, which covers the whole communities experience, is documented.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -186,9 +193,8 @@ If nobody acts, Teams for iOS users who open a community see its pinned resource
 ## Open questions
 
 - Does the same view reach Teams for Android, which this roadmap item does not list? Watch the Microsoft 365 Roadmap and Message center.
-- When will the Teams Learn page move the Engage communities experience in Teams from public preview to general availability and list pinned resources and related communities as supported?
+- When will Microsoft Learn specifically document pinned resources and related communities in Teams for iOS?
 - When will the Communities parameter of Set-CsTeamsMessagingConfiguration take effect, so the setting can be scripted? Watch the cmdlet reference.
-- Does a custom Teams messaging policy that turns off communities in Teams also hide pinned resources and related communities on iOS for the users it covers? The Teams Learn page does not say per platform.
 
 <!-- rationale
 risk: Low. The roadmap describes a display capability: it shows content already pinned or linked on a community page, on one more surface.
@@ -196,14 +202,8 @@ cost: None. Communities are part of the Viva Engage Core service plan, which Mic
 impact: Low. Only people who open Engage communities in Teams on iOS notice an extra part of the community page; community admins may get questions about what is pinned.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].note; rendered controls table; Governance guidance: Before rollout; Open questions / applicability: Custom messaging policies for users and groups contain the same communities in Teams toggle. | Found: Searched: 'Viva Engage communities Teams custom messaging policies users groups Communities setting'; '"Set-CsTeamsMessagingPolicy" "Communities"'. Opened teams-viva-experiences and Set-CsTeamsMessagingPolicy; neither documents this policy control. | Fix: Remove 'Custom policies for users & groups hold the same toggle' from controls[0].note and the rendered table. Remove 'and for any custom messaging policies for users and groups' from Before rollout. Remove the Open questions bullet about a custom Teams messaging policy hiding these resources. Retain the documented tenant-level setting.
-- [unsupported, blocker] What's changing; Risk assessment: Change & support; Governance guidance: At rollout; Open questions / availability: As of December 2026, the Teams Learn page still says the Engage communities experience in Teams is in public preview. | Found: Searched: 'Viva Engage communities Teams public preview generally available'. Read teams-viva-experiences and its linked Getting started with Viva Engage Communities in Microsoft Teams article; neither states that communities in Teams is in public preview. | Fix: Remove the assertion that the Teams Learn page labels communities in Teams public preview from What's changing, Change & support and At rollout. Remove the claimed status disagreement with the roadmap. Replace the Open questions bullet beginning 'When will the Teams Learn page move' with 'When will Microsoft Learn specifically document pinned resources and related communities in Teams for iOS?' Retain the roadmap's Launched and General Availability facts.
-- [unsupported, major] Why it matters / behaviour: A pinned link or file is one tap away for mobile Teams users. | Found: Searched: '"pinned" "related" "iOS" "Engage"'. Read the roadmap, teams-viva-experiences and its linked getting-started article; none describes the tap count or the iOS navigation to pinned resources. | Fix: Replace 'A link or file pinned to a community for desktop readers now sits one tap away for mobile Teams users' with 'The roadmap says Teams for iOS users can see a community's pinned resources'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout; rendered controls table / admin-path: The communities toggle is in Teams admin center under Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage > communities in Teams. | Found: select Settings & policies. Select Global (Org-wide default) settings. Scroll to the Messaging section and select Messaging. On the Messaging settings page, find the Viva Engage section. To enable communities in Teams, switch on the toggle. | Fix: The pre-check's missing Global settings words are a false alarm. Add the omitted page heading: 'Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams'. Use the same path in the table and checklist. | Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences
-- [supported, minor] controls[1].api; rendered controls table / command: POST /v1.0/groups/{groupId}/owners/$ref adds a community administrator through its associated Microsoft 365 group. | Found: POST https://graph.microsoft.com/v1.0/groups/{id}/owners/$ref In the request body, supply a JSON representation with the @odata.id of a user or servicePrincipal object to be added | Fix: Keep the endpoint and existing overview link: the overview explicitly lists it under Add a community admin. Add to controls[1].note: 'For Viva Engage networks in native mode, the request body sets @odata.id to the user to add.' Add https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0 to sources; it verifies the version and request-body property. | Source: https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0
-- [supported, minor] What's changing; Risk assessment: Change & support; Governance guidance: At rollout / behaviour: The Teams Learn page lists several right-rail features, such as community campaigns and events, as unsupported in Teams. | Found: Several right rail features, such as community campaigns and events, aren't currently supported. ... Join and engage with events in communities: ask questions, upvote, view live, or rewatch events. | Fix: Avoid turning the right-rail limitation into a blanket events exclusion. Use: 'The Teams Learn page lists several right-rail features, such as community campaigns and events, as unsupported, but its supported-features section also lists joining and engaging with community events in Teams.' Apply this qualification to the helpdesk advice. | Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences
+- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/groups/{groupId}/owners/$ref adds a community admin through the associated Microsoft 365 group. | Found: Add a community admin | POST /groups/{groupId}/owners/$ref ... The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. | Fix: Append to controls[1].note and its rendered counterpart: 'Microsoft documents this Viva Engage API use case for networks in native mode, not legacy or external networks.' The existing method, version and path are correct; keep them. | Source: https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0
 -->

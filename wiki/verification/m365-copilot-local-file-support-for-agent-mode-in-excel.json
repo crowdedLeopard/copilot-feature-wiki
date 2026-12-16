@@ -3,7 +3,7 @@
   "roadmapId": 557564,
   "title": "Excel: Copilot Agent Mode editing for workbooks stored on the device",
   "status": "verified-with-gaps",
-  "date": "2026-12-10",
+  "date": "2026-12-16",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 63,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: its roadmap facts, release-note references and documented controls are supported. Microsoft's service description and Excel FAQ give different licensing guidance; the briefing should acknowledge that disagreement rather than imply that only add-on license holders can use Copilot in Excel.",
+  "summary": "Pass with a licensing clarification. The controls and release details are supported, but Microsoft's Excel FAQ describes standard access without the Copilot add-on while the service description labels workbook editing Premium; administrators should not treat add-on assignment as identifying everyone with Copilot access.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The item extends Agent Mode in Excel to modern workbooks stored on the user's device.",
+      "claim": "Microsoft plans Agent Mode support for modern Excel workbooks stored on the user's device.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Extending support for modern Excel workbooks stored on your device to Agent Mode in Excel",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "where": "What's changing; Why it matters; Autonomy & actions",
       "type": "record",
-      "claim": "The extension makes Copilot's multi-step Excel editing available for files stored locally or in the cloud.",
+      "claim": "The planned change extends Copilot's multi-step editing to local as well as cloud workbooks.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "giving users the flexibility to use multi-step editing capabilities with Copilot in Excel no matter whether files are stored locally or in the cloud.",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "front matter: status; summary; What's changing; Risk assessment",
+      "where": "front matter: status; summary; What's changing; Change & support",
       "type": "record",
-      "claim": "The roadmap status remains In development.",
+      "claim": "The supplied roadmap record still says In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -59,7 +59,7 @@
     },
     {
       "n": 4,
-      "where": "front matter: targetDate; What's changing; Risk assessment",
+      "where": "front matter: targetDate; What's changing; Change & support; Open questions",
       "type": "record",
       "claim": "The roadmap target is March CY2026.",
       "status": "supported",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The listed release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: platforms; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Mac as the platforms.",
+      "claim": "The roadmap lists Desktop and Mac.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record provides no preview date.",
+      "claim": "The roadmap publishes no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -127,7 +127,7 @@
       "n": 10,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The record's last-modified date is 20 February 2026.",
+      "claim": "The roadmap record was last modified on 20 February 2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-02-20T00:00:24\"",
@@ -136,9 +136,9 @@
     },
     {
       "n": 11,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "where": "What's changing; Change & support; Open questions",
       "type": "record",
-      "claim": "The target month has passed as of the run date while the supplied record still says In development.",
+      "claim": "The roadmap target month has passed while the supplied status remains In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"targetDate\": \"March CY2026\"",
@@ -147,31 +147,20 @@
     },
     {
       "n": 12,
-      "where": "summary; What's changing; Scope; Open questions",
-      "type": "availability",
-      "claim": "The Current Channel release notes document local file support for Excel Agent Mode.",
+      "where": "summary; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Current Channel notes list local file support for Excel Agent Mode in Version 2601.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/current-channel",
-      "quote": "Local file support for Excel Agent Mode: Added support for Excel Agent Mode in modern Excel workbooks stored on your device",
+      "quote": "Version 2601: February 17\nLocal file support for Excel Agent Mode: Added support for Excel Agent Mode in modern Excel workbooks stored on your device",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "summary; What's changing; Scope",
-      "type": "availability",
-      "claim": "Those Current Channel notes place local file support in Version 2601.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/current-channel",
-      "quote": "Version 2601: February 17\nVersion 2601 (Build 19628.20214)\nFeature updates\nExcel\nLocal file support for Excel Agent Mode",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "The relevant Current Channel build is 19628.20214.",
+      "claim": "The local file support entry is under Build 19628.20214.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/current-channel",
       "quote": "Version 2601 (Build 19628.20214)",
@@ -179,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What's changing; Scope",
       "type": "date",
-      "claim": "The local-file Current Channel entry is dated 17 February 2026.",
+      "claim": "The Current Channel entry for local file support is dated 17 February 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/current-channel",
       "quote": "Version 2601: February 17\nVersion 2601 (Build 19628.20214)",
@@ -190,13 +179,24 @@
       "fix": null
     },
     {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Copilot release notes call the editing capability Edit with Copilot in Excel, formerly Agent Mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Edit with Copilot in Excel to enhance your productivity (formerly Agent Mode)",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 16,
       "where": "What's changing",
       "type": "date",
-      "claim": "The 10 March 2026 Copilot release notes identify Edit with Copilot in Excel as formerly Agent Mode.",
+      "claim": "That Edit with Copilot entry appears in the 10 March 2026 release notes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Updates released between February 24, 2026, March 10, 2026\nExcel\nEdit with Copilot in Excel to enhance your productivity (formerly Agent Mode)",
+      "quote": "March 10, 2026\nUpdates released between February 24, 2026, March 10, 2026",
       "severity": null,
       "fix": null
     },
@@ -204,7 +204,7 @@
       "n": 17,
       "where": "What's changing",
       "type": "availability",
-      "claim": "That Edit with Copilot release-note entry lists Windows, Web and Mac.",
+      "claim": "The Edit with Copilot release-note entry lists Windows, Web and Mac.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Edit with Copilot in Excel to enhance your productivity (formerly Agent Mode) [Windows, Web, Mac]",
@@ -213,9 +213,9 @@
     },
     {
       "n": 18,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "What's changing; Autonomy & actions",
       "type": "behaviour",
-      "claim": "Edit with Copilot can build and change workbooks using tables.",
+      "claim": "Copilot builds and changes workbooks using tables, charts, PivotTables and formulas.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Edit with Copilot in Excel to build and change workbooks, using Excel tools like tables, charts, PivotTables, and formulas to complete complex data tasks faster.",
@@ -224,42 +224,9 @@
     },
     {
       "n": 19,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Edit with Copilot can build and change workbooks using charts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "using Excel tools like tables, charts, PivotTables, and formulas",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Edit with Copilot can build and change workbooks using PivotTables.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "using Excel tools like tables, charts, PivotTables, and formulas",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Edit with Copilot can build and change workbooks using formulas.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "using Excel tools like tables, charts, PivotTables, and formulas",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Business Central page says the workbook-editing capabilities formerly called Agent Mode are now part of regular Copilot in Excel.",
+      "claim": "The Business Central documentation says workbook editing previously called Agent Mode is part of regular Copilot in Excel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/business-central/across-work-with-excel",
       "quote": "The workbook-editing capabilities previously called Agent Mode are now part of the regular Copilot in Excel experience.",
@@ -267,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 20,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap does not specify a particular folder or location in which local workbooks must be saved.",
+      "claim": "The roadmap does not specify a particular save location for local workbooks.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Extending support for modern Excel workbooks stored on your device to Agent Mode in Excel",
@@ -278,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap does not explain how local files reach Copilot.",
@@ -289,76 +256,32 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap does not describe any first-use prompt.",
+      "claim": "The roadmap does not specify a first-use prompt.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Extending support for modern Excel workbooks stored on your device to Agent Mode in Excel",
+      "quote": "Extending support for modern Excel workbooks stored on your device to Agent Mode in Excel, giving users the flexibility to use multi-step editing capabilities with Copilot in Excel no matter whether files are stored locally or in the cloud.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "summary; rationale: impact",
-      "type": "absence",
-      "claim": "No administrator action specific to enabling this local-file extension is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Excel Agent Mode local files admin policy enable disable default local workbook processing. Opened Current Channel notes, Copilot admin-center settings, Excel FAQ and Get started with Copilot in Excel; no local-file rollout action found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 23,
       "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated this local-file extension's default state on arrival.",
+      "type": "default",
+      "claim": "Microsoft has not stated the local-file extension's default on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Excel local files default Copilot; Excel Agent Mode local files admin policy enable disable default. Opened roadmap, Current Channel notes, Excel FAQ and Get started; no local-file activation default stated. The general edit-mode default is a different setting.",
+      "quote": "Searched: Copilot local file support default; Excel Agent Mode local file support admin disable tenant switch Graph policy local workbooks default. Read roadmap, Current Channel notes, Copilot requirements, Excel FAQ and Get started; no local-file rollout default stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[2].ui; controls[2].api; Why it matters; Governance controls; rationale: impact",
-      "type": "absence",
-      "claim": "No dedicated tenant UI or automation switch for local file support in Agent Mode in Excel is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Excel local file Copilot admin switch registry Graph enable disable; Agent Mode policy Excel. Opened Copilot admin-center settings, privacy policy reference and Excel FAQ; only general Copilot controls found, not a local-file-only switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Group Policy Management exposes the analyze-content policy under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "If you're using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Registry value UserContentDisabled set to 2 disables Allow the use of connected experiences in Office that analyze content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "n": 24,
+      "where": "controls[0].note; Why it matters; Risk assessment; Governance guidance; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Turning off connected experiences that analyze content makes Copilot features unavailable in Excel.",
+      "claim": "Disabling connected experiences that analyse content makes Copilot features unavailable in Excel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel",
@@ -366,208 +289,32 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Microsoft qualifies that privacy-control statement as applying to current app versions on Windows, Mac, iOS and Android.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The existing analyze-content privacy policy can also be implemented through Cloud Policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The Mac analyze-content preference belongs to the com.microsoft.office domain.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
-      "quote": "Preference setting for connected experiences that analyze your content\nPreference Domain | com.microsoft.office",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The Mac preference key is OfficeExperiencesAnalyzingContentPreference.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
-      "quote": "Key | OfficeExperiencesAnalyzingContentPreference\nData Type | Boolean\nPossible values | TRUE (enabled) FALSE (disabled)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "Setting that Mac preference to FALSE makes Copilot features unavailable in certain apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
-      "quote": "If you set this preference to FALSE, Microsoft Copilot features won't be available to your users in certain apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "Licenses can be assigned through Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page.\nSelect a product.\nOn the product details page, select Assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product license through Microsoft Graph PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "Assigning licenses requires at least License Administrator or User Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You must be at least a License or User Administrator to assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "n": 25,
+      "where": "licensing.notes; controls[1].note; Why it matters; Cost and licensing; Governance controls",
       "type": "licensing",
-      "claim": "Microsoft's service description describes Microsoft 365 Copilot as an add-on plan with licensing prerequisites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft's license-options page says Microsoft Copilot is available with Microsoft 365 E7.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Users still need licenses for the Microsoft 365 apps and services where they intend to use Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft describes a Microsoft 365 Copilot (Basic) experience with in-app capabilities for users without the add-on license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Change & support; Cost and licensing",
-      "type": "availability",
-      "claim": "Copilot experience availability can depend on the app, user license and tenant configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "The availability of a specific experience can also depend on the app, license, and tenant configuration.\nChat experiences in Word, Excel, and PowerPoint vary depending on the user's license and tenant configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.notes; controls[1].note; Why it matters; Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description lists Edit with Copilot in Excel as Premium requiring a Microsoft 365 Copilot license, and license assignment determines who holds that entitlement.",
+      "claim": "The service description identifies Edit with Copilot in Excel as Premium requiring the Copilot licence, underpinning the briefing's entitlement guidance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote [footnote 2]\nMicrosoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
       "severity": "minor",
-      "fix": "Keep the service-description attribution. Append to licensing.notes, controls[1].note and the licensing paragraph: 'Microsoft's Excel FAQ also says M365 Copilot (Basic) users without the add-on have standard access to Copilot in Excel; these pages disagree on entitlement, so confirm the experience available in your tenant.' In Why it matters, replace 'the licence assignment decides who has Copilot' with 'licence assignment decides who holds the Copilot add-on, not everyone who can access Copilot in Excel'. Add https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel to sources; it states: 'M365 Copilot (Basic) indicates that a user does not have the Microsoft Copilot add-on license but does have standard access to Copilot in Excel.'"
+      "fix": "Keep the service-description attribution. Add to licensing.notes, controls[1].note and the licensing paragraph: 'Microsoft's Excel FAQ also says M365 Copilot (Basic) users without the add-on have standard access to Copilot in Excel; these pages differ on entitlement, so confirm the experience available in your tenant.' In Why it matters replace 'the licence assignment decides who has Copilot' with 'licence assignment identifies holders of the Copilot add-on, not everyone who can access Copilot in Excel'. Cite https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel, which states: 'M365 Copilot (Basic) indicates that a user does not have the Microsoft Copilot add-on license but does have standard access to Copilot in Excel.'"
     },
     {
-      "n": 47,
-      "where": "front matter: licensing.notes; controls[1].note; Cost and licensing; Open questions; rationale: cost",
+      "n": 26,
+      "where": "controls[2]; Why it matters; Governance controls; rationale: impact",
       "type": "absence",
-      "claim": "No licensing terms or separate license specific to the local-file extension are published.",
+      "claim": "No tenant UI or automation switch specific to local file support in Excel Agent Mode is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Excel local file support Agent Mode licensing price meter capacity; Copilot Excel local workbook additional licensing price consumption charges. Opened service description, license options, requirements and Excel FAQ; no local-file-specific entitlement found.",
+      "quote": "Searched: Excel Agent Mode local file support admin disable tenant switch Graph policy local workbooks default; Graph Excel Copilot disable; Copilot Excel local policy. Read privacy controls, Copilot overview, requirements and Excel FAQ; none documents a local-file-only switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No consumption rate, meter or capacity requirement specific to this local-file extension is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Excel local file support Agent Mode licensing price meter capacity; Copilot Excel local workbook additional licensing price consumption charges. Opened service description, license options, requirements, Copilot overview and Excel FAQ; no local-file-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a separate price for local file support in Excel Agent Mode.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Excel local workbook additional licensing price consumption charges; Excel local file support Agent Mode licensing price meter capacity. Opened license options, service description and Excel FAQ; no separate local-file price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 27,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Copilot honors user usage rights for data encrypted by Microsoft Purview Information Protection.",
+      "type": "behaviour",
+      "claim": "Copilot honours the user's usage rights for data encrypted by Microsoft Purview Information Protection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "When you have data that's encrypted by Microsoft Purview Information Protection, Microsoft Copilot honors the usage rights granted to the user.",
@@ -575,32 +322,32 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "That encryption can be applied through sensitivity labels.",
+      "claim": "Sensitivity labels can apply that encryption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "This encryption can be applied by sensitivity labels or by restricted permissions in apps in Microsoft 365 by using Information Rights Management (IRM).",
+      "quote": "This encryption can be applied by sensitivity labels",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "That encryption can also be applied through Information Rights Management.",
+      "claim": "Information Rights Management can apply that encryption through restricted permissions in Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "This encryption can be applied by sensitivity labels or by restricted permissions in apps in Microsoft 365 by using Information Rights Management (IRM).",
+      "quote": "or by restricted permissions in apps in Microsoft 365 by using Information Rights Management (IRM).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Copilot honors the same protection settings for a labeled or encrypted local file open in an Office app.",
+      "claim": "Copilot honours the same protection settings for labelled or encrypted files on local storage while open in an Office app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "When a labeled or encrypted file stored outside Microsoft 365 (for example, on local storage, a network share, or another cloud service) is open in an Office app, Copilot honors the same protection settings.",
@@ -608,10 +355,32 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The documented connected-experiences restriction applies to current app versions on Windows, Mac, iOS and Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Risk assessment: Security & identity",
-      "type": "licensing",
-      "claim": "The requirements page requires a Microsoft Entra ID work or school account.",
+      "type": "absence",
+      "claim": "No security or identity change specific to this roadmap item is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Excel local processing; Copilot Excel local policy; Excel Agent Mode local file support admin disable tenant switch Graph policy local workbooks default. Read roadmap, Current Channel, requirements, privacy, data protection and Excel FAQ; no item-specific identity change stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The organisational Copilot requirements specify a Microsoft Entra ID work or school account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Users must have a work or school account in Microsoft Entra ID.",
@@ -619,21 +388,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No identity or sign-in requirement change specific to this local-file item is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Excel local file support Copilot identity security sign-in changes. Opened Copilot requirements, privacy, Current Channel notes and Excel FAQ; no local-file-specific identity change found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 34,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The Excel Show Changes pane shows on-card attribution when Copilot made edits or suggestions.",
+      "claim": "Excel's Show Changes pane displays on-card attribution for Copilot edits or suggestions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Now, the pane includes on-card attribution showing when Copilot made edits or suggestions. This transparency helps users track AI contributions alongside manual changes.",
@@ -641,10 +399,21 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "date",
+      "claim": "Copilot attribution in Show Changes is described in the September 2026 release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "September 23, 2026\nUpdates released between August 26, 2026, and September 22, 2026.\nSee Copilot usage in show changes pane",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Risk assessment: Autonomy & actions",
       "type": "availability",
-      "claim": "The Show Changes Copilot attribution entry lists Windows, Mac and Web.",
+      "claim": "The Show Changes attribution release-note entry lists Windows, Mac and Web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "See Copilot usage in show changes pane [Windows, Mac, Web]",
@@ -652,21 +421,98 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "date",
-      "claim": "Microsoft documented the Show Changes attribution in its September 2026 release notes.",
+      "n": 37,
+      "where": "Risk assessment: Change & support; Cost and licensing",
+      "type": "availability",
+      "claim": "Copilot experiences can vary with the app, licence and tenant configuration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "September 23, 2026\nUpdates released between August 26, 2026, and September 22, 2026.\nExcel\nSee Copilot usage in show changes pane",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "The availability of a specific experience can also depend on the app, license, and tenant configuration.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 38,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description describes Microsoft 365 Copilot as an add-on plan with licensing prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft's licensing-options page says Microsoft Copilot is available with Microsoft 365 E7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The current requirements page allows purchasing a Microsoft Copilot licence without a qualifying Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users still need licences for the Microsoft 365 apps and services in which they use Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft describes a Basic experience giving users without the Copilot add-on capabilities inside Word or Excel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "licensing.notes; controls[1].note; Cost and licensing; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "No licensing terms specific to the local-file extension are published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Excel local licensing; Excel Copilot local file support licensing meter processing upload prompt save location. Read service description, licence options, requirements, overview, Current Channel and Excel FAQ; terms cover Copilot in Excel, not a local-file-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "No rate or meter specific to this local-file feature is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Excel local meter; Excel Copilot local file support licensing meter processing upload prompt save location. Read service description, licence options, Copilot overview and Excel FAQ; no local-file-specific meter or rate stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "Microsoft 365 Apps must be deployed to users who need Copilot in desktop apps.",
+      "claim": "Users who need Copilot in desktop apps need Microsoft 365 Apps deployed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Deploy Microsoft 365 Apps to users who need Copilot in desktop apps.",
@@ -674,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 46,
       "where": "Scope",
       "type": "behaviour",
       "claim": "The Office Feature Updates task must run on its regular schedule for core Copilot experiences in Excel.",
@@ -685,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 47,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The Office Feature Updates task must reach the required network resources for core Copilot experiences in Excel.",
+      "claim": "The Office Feature Updates task must reach the required network resources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "The Office Feature Updates task must run on its regular schedule and reach the required network resources for core Copilot experiences in apps such as Word, Excel, PowerPoint, and OneNote.",
@@ -696,35 +542,156 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "What's changing; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not described the local-file-specific reading and processing mechanism.",
+      "n": 48,
+      "where": "controls[1].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Assigning licences requires at least License Administrator or User Administrator.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Excel local workbook Copilot processing first use prompt. Opened Copilot privacy, data protection and auditing, Current Channel notes, Excel FAQ and Get started; no local-file-specific transport mechanism found.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "On local files, the editing capability changes the workbook stored on the user's device.",
+      "n": 49,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy Management exposes the analyse-content policy under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Extending support for modern Excel workbooks stored on your device to Agent Mode in Excel, giving users the flexibility to use multi-step editing capabilities with Copilot in Excel",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you're using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Setting the registry value UserContentDisabled to 2 disables the analyse-content connected experiences policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "| Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].scope; controls[0].ui",
+      "type": "applicability",
+      "claim": "The documented Group Policy control is user-scoped.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center path for assigning a product licence is Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\nSelect a product.\nOn the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Microsoft Graph PowerShell assigns a user licence with the exact Set-MgUserLicense call printed in the briefing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The privacy policies can also be implemented through Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The Mac analyse-content preference is in the com.microsoft.office domain.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "Preference setting for connected experiences that analyze your content\nPreference Domain | com.microsoft.office",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The Mac preference key is OfficeExperiencesAnalyzingContentPreference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "| Key | OfficeExperiencesAnalyzingContentPreference |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Setting the Mac analyse-content preference to FALSE makes Copilot features unavailable in certain apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "If you set this preference to FALSE, Microsoft Copilot features won't be available to your users in certain apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "summary; rationale: impact",
+      "type": "absence",
+      "claim": "Microsoft documents no required administrator action for this local-file extension.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Excel Agent Mode local file support admin disable tenant switch Graph policy local workbooks default; Copilot Excel local policy. Read roadmap, Current Channel, requirements and Excel FAQ; no admin action specific to enabling local file support stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "rationale: risk; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described the transfer and processing mechanics specific to local workbook support.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Excel local processing; Excel Copilot local file support licensing meter processing upload prompt save location. Read privacy, data protection, Current Channel, Excel FAQ, Get started, tips and data sources; no local-workbook transfer mechanism specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for this local-file extension.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Excel local licensing; Copilot Excel local meter; Excel Copilot local file support licensing meter processing upload prompt save location. Read service description, licence options, requirements, overview and Excel FAQ; no price specific to local file support stated.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-10T07:53:43.002Z",
+    "at": "2026-12-16T13:48:35.642Z",
     "summary": {
       "links": 14,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -742,28 +709,28 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/business-central/across-work-with-excel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
@@ -777,13 +744,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
@@ -797,8 +764,8 @@
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/current-channel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -807,7 +774,7 @@
         "side": "ui",
         "governs": "Whether Copilot features are available in Excel (connected experiences that analyse content)",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "User Configuration",
           "Policies",
@@ -817,22 +784,14 @@
           "Trust Center",
           "Allow the use of connected experiences in Office that analyze content"
         ],
-        "missing": [
-          "User Configuration",
-          "Policies",
-          "Administrative Templates",
-          "Microsoft Office 2016",
-          "Privacy",
-          "Trust Center",
-          "Allow the use of connected experiences in Office that analyze content"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether Copilot features are available in Excel (connected experiences that analyse content)",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry value",
         "found": false
       },
@@ -913,6 +872,12 @@
     },
     {
       "date": "2026-12-09",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-10",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

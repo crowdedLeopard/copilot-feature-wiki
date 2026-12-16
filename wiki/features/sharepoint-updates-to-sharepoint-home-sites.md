@@ -136,15 +136,17 @@ changes:
     note: "Corrected: removed the unsupported \"no automated actions\" line, said no per-user configuration is required, qualified lock-screen notifications, extended two admin paths and moved the action to prepare."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -253,9 +255,9 @@ cost: Low. Microsoft removed the extra Viva licence requirement for Announcement
 impact: Medium. Users of noncustomised Viva Connections experiences see SharePoint branding in Teams desktop and mobile, and home site authors get new web parts and a new configuration flow.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] front matter: clouds; Scope / record: The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High. | Found: "clouds": ["Worldwide (Standard Multi-Tenant)", "GCC", "GCC High"] | Fix: Keep the roadmap cloud list. Add to Scope: 'The roadmap lists GCC and GCC High, but the Office 365 Government service description excludes Announcements from Viva Connections on mobile and tablet in GCC, GCC High and DoD; Microsoft's cloud guidance differs.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/office-365-us-government#platform-features, whose footnote 24 says 'with the exception of Announcements and Analytics features'.
-- [supported, minor] controls[1].note / behaviour: Add-SPOUser can add an existing user or security group to a SharePoint group. | Found: Adds an existing Office 365 user or an Office 365 security group to a SharePoint group. | Fix: Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser to sources; it explicitly supports the security-group statement, which the cited migration walkthrough does not state. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser
+- [supported, minor] controls[1].note; Governance controls / behaviour: Add-SPOUser can add an existing user or security group to a SharePoint group. | Found: Adds an existing Office 365 user or an Office 365 security group to a SharePoint group. | Fix: Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser to sources; it explicitly supports the security-group statement, which the cited migration walkthrough does not state. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser
 -->

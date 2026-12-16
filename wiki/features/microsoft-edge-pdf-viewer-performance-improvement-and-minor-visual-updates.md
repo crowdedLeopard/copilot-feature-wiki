@@ -106,10 +106,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-12"
+  status: "verified-with-gaps"
+  date: "2026-12-16"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -211,4 +213,11 @@ All three are Edge browser policies set through Group Policy (MSEdge.admx) or th
 risk: Low. The roadmap describes performance and visual changes to the existing PDF viewer that alter no workflow and name no new data the viewer reads or sends.
 cost: Low. The only cost the sources show is time to refresh user guidance and answer helpdesk questions. The roadmap names no licence or meter, and licensing for the update is not yet published.
 impact: Medium. People who open PDFs in Edge will see a refreshed viewer, but the roadmap says their existing workflows do not change.
+-->
+
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].governs; Why it matters; Governance controls / behaviour: NewPDFReaderEnabled selects the Adobe-powered reader or the existing reader. | Found: If you enable this policy, Microsoft Edge will use the new Adobe Acrobat powered built-in PDF reader to open all PDF files. If you disable or don't configure this policy, Microsoft Edge will use the existing PDF reader to open all PDF files. | Fix: Keep the policy-reference description, but append to the paragraph about retaining the older viewer: "Microsoft's PDF partnership FAQ separately schedules legacy-engine removal for Edge 156, whereas the policy reference retains the opt-out policy until planned obsolescence in Edge 162; those timelines differ." Cite https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481, whose legacy-engine-removal answer says "scheduled to be removed in Edge version 156". | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled
+- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because no licence specific to this update is published. | Found: The built-in Microsoft Edge PDF solution will continue to be free. | Fix: Set licensing.model to "included" and replace its notes with: "Included with the Microsoft Edge built-in PDF reader, which Microsoft says will continue to be free. No licensing specific to this performance and visual update is published. A licence is required for MIP protected files." Cite https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481 alongside the existing PDF reader page. In Cost and licensing and the cost rationale, replace the model's blanket unknown wording with the same distinction between the free built-in reader and unpublished update-specific terms; retain cost low for communication and support time. | Source: https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481
 -->

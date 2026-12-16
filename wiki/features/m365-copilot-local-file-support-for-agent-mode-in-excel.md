@@ -127,15 +127,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-16"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -230,8 +232,8 @@ cost: Low. No separate licence, meter or price for this feature is published; Mi
 impact: Medium. Aimed at Excel users on Desktop and Mac who keep workbooks on their device and use Copilot; no admin setting is documented for it and admins are not asked to act.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; controls[1].note; Why it matters; Cost and licensing / licensing: The service description lists Edit with Copilot in Excel as Premium requiring a Microsoft 365 Copilot license, and license assignment determines who holds that entitlement. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote [footnote 2] Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Keep the service-description attribution. Append to licensing.notes, controls[1].note and the licensing paragraph: 'Microsoft's Excel FAQ also says M365 Copilot (Basic) users without the add-on have standard access to Copilot in Excel; these pages disagree on entitlement, so confirm the experience available in your tenant.' In Why it matters, replace 'the licence assignment decides who has Copilot' with 'licence assignment decides who holds the Copilot add-on, not everyone who can access Copilot in Excel'. Add https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel to sources; it states: 'M365 Copilot (Basic) indicates that a user does not have the Microsoft Copilot add-on license but does have standard access to Copilot in Excel.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] licensing.notes; controls[1].note; Why it matters; Cost and licensing; Governance controls / licensing: The service description identifies Edit with Copilot in Excel as Premium requiring the Copilot licence, underpinning the briefing's entitlement guidance. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote [footnote 2] Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Keep the service-description attribution. Add to licensing.notes, controls[1].note and the licensing paragraph: 'Microsoft's Excel FAQ also says M365 Copilot (Basic) users without the add-on have standard access to Copilot in Excel; these pages differ on entitlement, so confirm the experience available in your tenant.' In Why it matters replace 'the licence assignment decides who has Copilot' with 'licence assignment identifies holders of the Copilot add-on, not everyone who can access Copilot in Excel'. Cite https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel, which states: 'M365 Copilot (Basic) indicates that a user does not have the Microsoft Copilot add-on license but does have standard access to Copilot in Excel.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

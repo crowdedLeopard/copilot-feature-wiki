@@ -161,15 +161,17 @@ changes:
     note: "Corrected: creating an agent now cites a Copilot licence and User access to agents and plugins; the blocking caveat now separates legacy .agent-file agents from Agent Builder agents; cited the Agent Builder sharing page."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0

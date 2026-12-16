@@ -103,18 +103,20 @@ changes:
     note: "Corrected the cost rationale: an Attendee Capacity Pack can raise event capacity to 100,000 attendees, rather than being required; removed an unsupported claim that the app does nothing on its own; added the Manage apps page as a source."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a79000c27b39b5ab562bf438d014ec7a"
 ---
 
@@ -209,4 +211,10 @@ These are the existing Teams events policy settings. Learn states that the exist
 risk: Medium. Users can discover events across the organisation, and the events policy's attendance settings default to Everyone, so events can be opened to people outside the tenant unless the policy is changed.
 cost: Low. Microsoft's events licensing overview says eligible Teams licences include the foundational event features; the known cost is admin time and user communication. An Attendee Capacity Pack add-on can increase event capacity to 100,000 attendees.
 impact: High. The Events app is preinstalled for all Teams users, so everyone sees the Meet app renamed and the new discovery view.
+-->
+
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Licence / licensing: An advanced-category licence allows up to 3,000 attendees with engagement features, without stating an additional service-plan condition. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Replace 'advanced licences allow up to 3,000' with 'advanced licences allow up to 3,000 with chat, reactions, raise hand, polls and Q&A, provided the Microsoft Teams Events service plan is enabled', citing https://learn.microsoft.com/microsoftteams/events-licensing. This states the required condition without implying attendee microphone and camera scale to 3,000. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

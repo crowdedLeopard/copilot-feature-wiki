@@ -90,15 +90,17 @@ changes:
     note: "Corrected licensing: Microsoft 365 Copilot can be bought without a qualifying Microsoft 365 subscription; gave the full Screen and camera sharing path; removed the camera and screen sharing checklist step."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 57
+  confirmed: 56
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -199,10 +201,10 @@ cost: Low. Microsoft's voice FAQ says voice currently requires a Microsoft Copil
 impact: Medium. Copilot users on desktop, web and mobile gain a voice option without admin action; those who use it, and colleagues around them, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; Why it matters; rationale: impact / default: Voice becomes available to its intended licensed users without an administrator enabling a voice-specific setting. | Found: Voice chat in Microsoft Copilot is now available on the web and in the Microsoft 365 app on mobile (iOS and Android) and desktop (Windows and Mac). ... There is no feature-specific toggle for admins to turn off voice features in Copilot | Fix: Keep the availability-without-admin-enablement statement, but add: 'The voice FAQ notes that features are released gradually and may not yet be available to all users.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64 alongside the launched roadmap status. | Source: https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64
-- [supported, minor] Why it matters; Risk assessment: Change & support; Governance controls: Optional connected experiences / applicability: Turning off optional connected experiences disables web grounding in voice and other Copilot experiences, including typed chat. | Found: turning off optional connected experiences will disable web grounding for not only voice, but other Copilot experiences (including text Copilot) as well. | Fix: Qualify each occurrence: 'The Windows voice page says disabling optional connected experiences removes web grounding from voice and typed Copilot. The web-search policy guidance qualifies this: the restriction applies when Allow web search in Copilot is not configured; web search can be enabled independently.' Cite https://learn.microsoft.com/copilot/plan/manage-public-web-access and the already-cited https://learn.microsoft.com/graph/utcm-copilot-resources, whose web-search parameter explicitly permits independent enablement. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks owners to check existing retention and eDiscovery practice, but those controls have no table row. | Found: confirm their current retention and eDiscovery practice for Copilot covers it ... [Table rows:] Admin switch to turn voice chat in Microsoft 365 Copilot on or off; Which app the Windows Copilot key opens | Fix: The Before rollout instruction to confirm current retention and eDiscovery practice has no corresponding governance-control row. Remove that configuration-check clause from the checklist, retaining the supported notice to records and compliance owners about transcript and feedback-audio handling.
+- [supported, minor] front matter: defaultState; Why it matters; rationale: impact / default: Voice is available to its intended licensed users without an administrator enabling a voice-specific setting. | Found: Voice chat in Microsoft Copilot is now available on the web and in the Microsoft 365 app on mobile (iOS and Android) and desktop (Windows and Mac). | Fix: Keep defaultState on, but qualify the availability statement: 'The voice FAQ notes that the features are being released gradually and may not yet be available to all users.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. | Source: https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64
+- [supported, minor] Why it matters; Risk assessment: Change & support; Governance controls: Optional connected experiences / applicability: Turning off optional connected experiences disables web grounding in voice and typed Copilot. | Found: turning off optional connected experiences will disable web grounding for not only voice, but other Copilot experiences (including text Copilot) as well. | Fix: Qualify each occurrence: 'The Windows voice page says disabling optional connected experiences removes web grounding from voice and typed Copilot. The web-search guidance qualifies this: the restriction applies when Allow web search in Copilot is not configured; web search can be enabled independently of optional connected experiences.' Cite https://learn.microsoft.com/copilot/plan/manage-public-web-access and the already-cited https://learn.microsoft.com/graph/utcm-copilot-resources. The former gives the unconfigured-policy condition; the latter explicitly states independent enablement. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to check retention and eDiscovery practice without corresponding controls-table rows. | Found: confirm their current retention and eDiscovery practice for Copilot covers it ... [Table controls:] Admin switch to turn voice chat in Microsoft 365 Copilot on or off; Which app the Windows Copilot key opens | Fix: Remove 'so they can confirm their current retention and eDiscovery practice for Copilot covers it' from the first Before rollout checklist item. Retain the supported notice to records and compliance owners about transcript storage and the 48-hour feedback-audio exception; do not add control rows.
 -->

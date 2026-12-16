@@ -110,15 +110,17 @@ changes:
     note: "Corrected: default state now Not stated; removed 'commercial' from the release-notes reference; added the storage page's OneDrive storage and quota, Notebook sharing access and the E7 licensing route; dropped the SharePoint quota check."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "verified"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,10 +219,4 @@ Nothing in the roadmap text changes where Notebook content is stored or who can 
 risk: Low. The design reorganises Copilot Notebooks, which are already listed as available in GCC, GCC High and DoD; Notebook files stay in the same user-owned storage and the existing Cloud Policy setting still governs them.
 cost: Low. Microsoft publishes no separate price for the redesign; the service description already requires a Microsoft 365 Copilot licence for Copilot Notebooks, so the new cost is user communication and support time.
 impact: Medium. Users who already work in Copilot Notebooks in the Microsoft Copilot app will see a different layout; users without Notebooks access notice nothing.
--->
-
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The permissions page says recipients gain access to all referenced files, subject to the paragraph's 'where possible' qualification. | Found: Anyone you share with gains access to all the files referenced in the notebook. Access to linked files is granted automatically where possible. Some linked files might remain restricted if permissions can't be updated. | Fix: After the sentence ending 'all the files referenced in it', add: 'Some linked files might remain restricted if permissions cannot be updated.' This preserves the explicit exception on https://learn.microsoft.com/microsoft-365/loop/cpcn-permission. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-permission
 -->

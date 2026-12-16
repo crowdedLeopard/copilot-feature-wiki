@@ -130,15 +130,17 @@ changes:
     note: "Corrected the Restricted Content Discovery scope (it does not affect content already in use, such as an open document) and worded the chat capabilities as the release notes give them."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-16"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0

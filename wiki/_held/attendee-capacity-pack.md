@@ -87,17 +87,19 @@ changes:
     note: "Corrected: Ultra-Low Latency and 1080p are no longer described as turned off in the scheduling form; pack assignment and removal now show the Microsoft Graph assignLicense call; added the events policy preview note; removed an unsupported checklist item."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-16"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-16"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "40ae339e8d39dc54d9bbb2f140b6e314"
 ---
 
@@ -184,9 +186,11 @@ Usage is watched on the Usage reports tab of the Teams Events page (Add-on Licen
 - Does a pack raise view-only events above 10,000 attendees? The licensing overview says such events need a pack, while the capacity comparison lists 10,000 view-only participants for events.
 - Can an organiser with a foundational events licence, such as Microsoft 365 Business, use a pack?
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What it is: How it works; Cost and licensing / licensing: An organiser with Teams Enterprise can host engagement-enabled events for up to 3,000 attendees without a pack, with no service-plan prerequisite stated. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Qualify the How it works opening with 'Without a pack, an organiser with Teams Enterprise and the Microsoft Teams Events service plan enabled can host events with engagement capabilities (reactions, raise hand, polls and Q&A) for up to 3,000 attendees, or view-only events with Q&A for up to 10,000.' In Cost and licensing, add to the first bullet: 'The Microsoft Teams Events service plan must be enabled for users assigned a pack.' The pack-management guide explicitly lists this prerequisite: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage#prerequisites. Do not add a control row. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Packs are assigned through Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > Attendee pack. | Found: In the Assign Add-on licenses pane: In the Search for a user field, search for and select the organizer or organizers you want to assign the pack to. | Fix: Use 'Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > Search for a user > organiser > Attendee pack' in controls[0].ui.path and its rendered row; the omitted step selects the assignment target. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
-- [supported, minor] Risks and limits: Features stop before capacity / behaviour: Registration is documented for events with up to 1,000 attendees. | Found: Registration | Up to 1,000 attendees | Fix: Replace the registration sentence with: 'The capacity comparison lists registration up to 1,000 attendees, while the Teams events licensing overview lists up to 3,000 attendees for advanced-licensed events with registration and engagement capabilities.' Cite https://learn.microsoft.com/microsoftteams/events-licensing#teams-events-limits-by-license alongside the comparison. | Source: https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison
+- [supported, minor] Risks and limits: Features stop before capacity / behaviour: Registration is documented up to 1,000 attendees. | Found: | [Registration](manage-registration-form-events) | Up to 1,000 attendees | | Fix: Replace the registration sentence with: 'The capacity comparison lists registration up to 1,000 attendees, while the Teams events licensing overview lists up to 3,000 attendees for advanced-licensed events with registration and engagement capabilities.' Cite https://learn.microsoft.com/microsoftteams/events-licensing#teams-events-limits-by-license alongside the comparison; that table gives 3,000 for this advanced-licensed registration case. | Source: https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison
+- [supported, minor] controls[0].ui / admin-path: Assignment is under Teams admin center > Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > Attendee pack. | Found: In the **Search for a user** field, search for and select the organizer or organizers you want to assign the pack to. | Fix: Include the target organiser selection in controls[0].ui.path and the rendered row: 'Add-on Licenses > Teams Events > Licenses > Assign to new users > Assign Add-on licenses > organiser > Attendee pack'. The source's route first selects Assign to new users on Licenses, opens Assign Add-on licenses, selects the organiser using Search for a user, then chooses the Attendee pack value. The existing labels and order are correct; the omitted assignment-target selection is a minor, not a blocker. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
 -->
