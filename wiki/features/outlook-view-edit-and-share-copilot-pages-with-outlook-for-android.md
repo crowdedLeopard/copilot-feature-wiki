@@ -5,7 +5,7 @@ roadmapId: 559389
 topic: "modern-work"
 products: ["Outlook"]
 summary: "Microsoft plans to let Outlook for Android users open, edit and share Copilot Pages from the app. Pages already have a Cloud Policy switch; Microsoft has not said whether the Android app honours it, so check it before the rollout."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android"]
@@ -96,7 +96,7 @@ controls:
     note: "The Outlook for iOS and Android app configuration reference lists no Copilot, Pages or Loop key at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-17"
 roadmapModified: "2026-03-26T23:15:28"
 changes:
   - date: "2026-12-09"
@@ -111,6 +111,12 @@ changes:
     note: "Corrected the automation for the Copilot Pages Cloud Policy setting: replaced the claim that no Graph operation exists with Microsoft's preview Graph TCM applyOnce call, which works for tenant-level policies only."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-17"
+  lastSeen: "2026-12-17"
 version: 3
 verification:
   status: "verified-with-gaps"

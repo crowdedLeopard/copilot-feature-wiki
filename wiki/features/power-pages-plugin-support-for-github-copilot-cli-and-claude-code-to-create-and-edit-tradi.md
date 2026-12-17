@@ -107,15 +107,17 @@ changes:
     note: "General availability target moved to January CY2027; noted Learn's non-SPA preview, licensing now cites Power Pages subscriptions, and the code-site commands are named."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
 version: 6
 verification:
   status: "verified"
-  date: "2026-12-12"
+  date: "2026-12-17"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0

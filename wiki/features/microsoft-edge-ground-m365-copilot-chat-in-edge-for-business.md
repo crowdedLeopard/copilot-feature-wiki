@@ -107,16 +107,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 72 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 75 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
-  unconfirmed: 1
+  claims: 75
+  confirmed: 73
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "a54bfa90fd3a2cd80fc241a7a04c6213"
@@ -217,10 +219,9 @@ cost: None. Microsoft describes Copilot Chat, including Copilot Chat in Edge, as
 impact: High. Page-content access is enabled by default outside the EU when the policy is unconfigured, while existing user settings continue to be respected.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Setting the page-context policy as mandatory removes the user toggle. | Found: Searched: 'EdgeEntraCopilotPageContext mandatory policy user toggle disabled removed settings'; read EdgeEntraCopilotPageContext and Configure Microsoft Edge policy settings on Windows devices. Mandatory enforcement is documented, but removal of the toggle is not. | Fix: Replace 'setting the policy as mandatory removes the user toggle' with 'setting the policy as mandatory prevents users from changing the setting', as documented at https://learn.microsoft.com/deployedge/configure-microsoft-edge.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Group Policy Editor exposes the printed page-context control under Administrative Templates > Microsoft Edge. | Found: GP name: Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane; GP path (Mandatory): Administrative Templates/Microsoft Edge | Fix: Move the scope-selection prefix already in the note into controls[0].ui.path and the matching table: 'Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane'. The starting route is documented at https://learn.microsoft.com/deployedge/configure-microsoft-edge. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext
+- [unsupported, major] Why it matters: first paragraph; Risk assessment: Data exposure / behaviour: One prompt can combine an intranet page, an Outlook Web App message and a PDF open in separate tabs. | Found: Searched: Copilot Chat Edge multiple tabs SharePoint Outlook PDF single prompt. Read Stable release notes, page-content support guide and Using Microsoft Copilot in Edge at work; none confirms this specific combination in one prompt. | Fix: Replace the first two sentences of Why it matters with 'This extends contextual questions beyond the currently viewed page to multiple open tabs.' In Risk assessment, replace 'including SharePoint intranet pages, Outlook Web App and PDFs' with 'where page-content access is supported'. The support guide lists individual types but does not confirm the specific combined-prompt example.
+- [unsupported, major] Risk assessment: Change & support / behaviour: Setting the page-context policy as mandatory removes the user toggle. | Found: Searched: EdgeEntraCopilotPageContext mandatory user toggle removed disabled settings; EdgeEntraCopilotPageContext toggle hidden. Read its policy reference and Configure Microsoft Edge policy settings on Windows devices; they establish enforcement, not removal of the toggle. | Fix: Replace 'setting the policy as mandatory removes the user toggle' with 'setting the policy as mandatory prevents users from changing the setting'. The cited https://learn.microsoft.com/deployedge/configure-microsoft-edge states that mandatory policies override user preferences and prevent users from changing policy settings.
 -->

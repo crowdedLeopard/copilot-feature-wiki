@@ -87,7 +87,7 @@ controls:
     note: "Neither the Copilot settings page nor the Outlook for iOS and Android app configuration keys document such a switch at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-17"
 roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-12-04"
@@ -100,19 +100,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
-version: 2
+  - date: "2026-12-17"
+    note: "Removed the Before rollout step asking SharePoint site owners to review access, which had no matching control row; the oversharing guidance in Risk assessment is unchanged."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-11"
-  version: 2
+  status: "held"
+  date: "2026-12-17"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 54
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
-  hash: "6233b89eace4c6bf47e16c5e3dd34e21"
+  contradicted: 3
+  attempts: 1
+  hash: "f56cf71222e99be20e26c8bf71dfb805"
 ---
 
 ## What's changing
@@ -165,7 +169,6 @@ Microsoft has not stated what happens on arrival, and no source says behaviour c
 ### Before rollout
 - Check which users hold a Microsoft 365 Copilot licence (Microsoft 365 admin center > Users > Active users), since Microsoft ties Copilot meeting preparation in Outlook to that licence.
 - Decide whether any group must not have Copilot in Outlook on phones or Mac; if so, scope a Cloud Policy configuration that sets **Allow the use of connected experiences in Office that analyze content** to that group, knowing it also turns off Copilot in Word, Excel, PowerPoint and OneNote. See [/concepts/cloud-policy/](/concepts/cloud-policy/).
-- Ask SharePoint owners of sites that hold meeting pre-reads to review who has access, because the roadmap says the brief can draw on related documents the attendee can access.
 
 ### At rollout
 - Tell licensed users on Outlook for iOS, Android and Mac what the card is, that it summarises emails, documents and chats they can access, and that they should check its points.
@@ -206,8 +209,13 @@ cost: Low. Microsoft's release notes say Copilot meeting preparation in Outlook 
 impact: Medium. Users of Outlook for iOS, Android and Mac who open meeting invitations are the ones who notice; Microsoft has not stated whether the card appears without admin action.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters; Open questions; rationale: impact / default: Microsoft has not stated whether the invitation card appears without admin action, so its default state is unknown. | Found: A Copilot card will appear at the top of an email containing an invitation to an upcoming meeting. ... Copilot will not generate the brief until the user taps the card. ... No admin action is required. | Fix: Set defaultState to "on". Replace the repeated default-state uncertainty, including the first Open question and the impact rationale's last clause, with: "Microsoft's notice MC1596388 says the card appears without admin action; Copilot generates the brief only after the user taps it."
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Open questions / licensing: Microsoft has published nothing about licensing specific to the invitation card or its licensed audience. | Found: Who is affected - Users with a Microsoft 365 Copilot license who receive invitations to upcoming meetings in Outlook for iOS, Android, or Mac. | Fix: Replace "Nothing specific to the invitation card is published" and the invitation-card licensing uncertainty in Cost and licensing with: "Microsoft's notice MC1596388 identifies users with a Microsoft 365 Copilot license who receive invitations to upcoming meetings in Outlook for iOS, Android, or Mac as the affected audience." Remove the Open question asking whether Microsoft has identified a licensed audience; do not infer a separate price or an explicit exclusion of every other licence.
+- [contradicted, blocker] Scope: Rollout; Governance guidance: At rollout; Open questions / date: The rollout window remains something to obtain from a future Message Center post, with only the roadmap's January target reported. | Found: General Availability (Worldwide, GCC, GCC High): Rollout will begin in mid-January 2027 and is expected to complete by early February 2027. | Fix: Retain the roadmap status and January CY2027 target, then add: "Microsoft's notice MC1596388 says General Availability rollout for Worldwide, GCC and GCC High will begin in mid-January 2027 and is expected to complete by early February 2027." Replace advice to await the first rollout/default notice with advice to monitor MC1596388 for updates. Cite https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1596388 as a message-center source titled MC1596388.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, SharePoint access review / consistency: Every control the governance checklist asks readers to review is represented in the controls table. | Found: Ask SharePoint owners of sites that hold meeting pre-reads to review who has access ... [The controls table contains licence assignment, Cloud Policy and the card-only switch gap, but no SharePoint access-control row.] | Fix: Remove the Before rollout bullet asking SharePoint owners of sites holding meeting pre-reads to review access. Retain the oversharing discussion and concept link in Risk assessment.
+- [supported, minor] controls[1].note; Why it matters; Risk assessment: Change & support; Governance guidance / applicability: The same control also turns off Copilot in Excel, OneNote, PowerPoint and Word. | Found: Microsoft Copilot features won't be available to your users in the following apps: ... Excel ... OneNote ... Outlook ... PowerPoint ... Word ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add the qualification to controls[1].note: "Microsoft documents this behaviour for the most current versions of these apps on Windows, Mac, iOS and Android." | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
+- [supported, minor] controls[1].ui / admin-path: The printed Cloud Policy wizard route reaches Allow the use of connected experiences in Office that analyze content. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Start with the basics page ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: The automatic pre-check's missing words are documented on the already-cited Cloud Policy overview; the iOS reference documents the final setting. Include the omitted page heading: "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content". Retain the iOS docs link, which shows the control's own setting. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

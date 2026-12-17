@@ -85,18 +85,20 @@ changes:
     note: "Corrected: Microsoft states retention policy is not currently supported for Planner, and plan access follows the plan's container membership; eDiscovery support narrowed to plans shared with groups."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "held"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 61
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "2e898ce142617126bec12985ac75f6dc"
 ---
 
@@ -189,4 +191,12 @@ Microsoft Learn documents no setting that turns task chat off on its own at the 
 risk: Medium. Task chat adds a new place for work conversation, and Microsoft's Planner eDiscovery page names tasks, comments and attachments but not task chat messages, so compliance coverage needs confirming.
 cost: None. Microsoft's Planner service description lists task chat with @mentions as included with Planner in Microsoft 365, Planner Plan 1, Planner and Project Plan 3 and Microsoft 365 Copilot.
 impact: Medium. People who work in shared Planner plans on the web and in Teams see a chat on each task and can be notified through @mentions.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: existing comments; Governance guidance: At rollout / absence: What happens to comments already posted on basic-plan tasks remains an unanswered Microsoft documentation question. | Found: If a task already has legacy task comments, you’ll see a link to open the comment thread in Outlook. New messages are added only through task chat. Existing threads remain accessible so you don’t lose past context. | Fix: Remove the Open questions bullet 'What happens to comments already posted on basic-plan tasks? Watch Message center.' Microsoft documents that legacy comments remain accessible through an Outlook link at https://support.microsoft.com/planner/comment-on-tasks-in-microsoft-planner. The tenant pilot recommendation can remain as advice. | Source: https://support.microsoft.com/planner/comment-on-tasks-in-microsoft-planner
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; What's changing; Risk assessment: Data exposure; rationale: impact / behaviour: Task chat provides a conversation thread attached to each task. | Found: Each task has a single chat thread. | Fix: Add https://support.microsoft.com/planner/comment-on-tasks-in-microsoft-planner, titled 'Comment on tasks in Microsoft Planner', to sources for the per-task chat behaviour. | Source: https://support.microsoft.com/planner/comment-on-tasks-in-microsoft-planner
 -->

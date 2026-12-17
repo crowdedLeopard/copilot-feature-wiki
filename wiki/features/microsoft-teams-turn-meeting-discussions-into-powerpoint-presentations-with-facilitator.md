@@ -4,23 +4,23 @@ slug: "microsoft-teams-turn-meeting-discussions-into-powerpoint-presentations-wi
 roadmapId: 571296
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Facilitator, the Copilot-licensed Teams meeting agent, will build PowerPoint decks from what was said, chats and shared files in a meeting. Admins should decide who can use Facilitator before the January CY2027 target, as no deck-only switch is documented."
+summary: "Facilitator, the Copilot-licensed Teams meeting agent, will build PowerPoint decks from what was said, chats and shared files in a meeting. Admins should decide who can use Facilitator before the March CY2027 target, as no deck-only switch is documented."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Mac"]
-targetDate: "January CY2027"
+targetDate: "March CY2027"
 previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "user-opt-in"
-action: "act-now"
+action: "prepare"
 licensing:
   model: "included"
   notes: "The Facilitator setup page says Facilitator is included with a Microsoft Copilot license and subject to available capacity; users also need an eligible Microsoft 365 base licence and a Teams licence. No price specific to deck creation is published."
 audiences: ["m365-admin","compliance","service-owner","change-adoption"]
-tags: ["teams","facilitator","powerpoint","m365-copilot","app-management","document-generation","retention"]
+tags: ["teams","facilitator","powerpoint","m365-copilot","app-management","document-generation","retention","sensitivity-labels","dlp"]
 sources:
   - title: "Microsoft 365 Roadmap item 571296"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=571296"
@@ -31,7 +31,7 @@ sources:
   - title: "Use Microsoft Purview to manage data security & compliance for Microsoft Facilitator"
     url: "https://learn.microsoft.com/purview/ai-teams-facilitator"
     kind: "learn"
-  - title: "License options for Microsoft Copilot"
+  - title: "What you need to use Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
     kind: "learn"
   - title: "Overview of agent and app management and governance in Teams admin center"
@@ -40,11 +40,8 @@ sources:
   - title: "Update-M365TeamsApp"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
-  - title: "App centric management to manage user access to Teams apps"
-    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
-    kind: "learn"
 videos: []
-related: ["app-management","microsoft-teams-meeting-shared-files","m365-copilot-reference-a-teams-meeting-or-chat-when-creating-a-presentation-with-ag-555884","sensitivity-labels"]
+related: ["app-management","microsoft-teams-facilitator-can-help-manage-tasks-and-create-documents","microsoft-teams-meeting-shared-files","m365-copilot-reference-a-teams-meeting-or-chat-when-creating-a-presentation-with-ag-555884","sensitivity-labels"]
 controls:
   - governs: "Who can use Facilitator, including deck creation (everyone, specific users or groups, or no one)"
     scope: "user"
@@ -72,8 +69,8 @@ controls:
     note: "The setup page's per-skill control covers AI-generated notes only."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-12-06"
-roadmapModified: "2026-11-17T18:36:41"
+updated: "2026-12-17"
+roadmapModified: "2026-12-17T00:04:06"
 changes:
   - date: "2026-11-27"
     note: "New briefing: Facilitator PowerPoint deck creation, in preview on Learn and targeted for general availability in January CY2027."
@@ -85,36 +82,40 @@ changes:
     note: "Corrected: removed the unsupported -IsBlocked PowerShell call for blocking Facilitator, reworded the autonomy bullet to the roadmap's wording, aligned the availability path and dropped the Audit checklist step."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
-version: 2
+  - date: "2026-12-17"
+    note: "Target date moved from January to March CY2027, so the action is now prepare rather than act-now; added the documented storage location for Facilitator meeting data and the Teams Administrator role."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 3
 verification:
   status: "verified"
-  date: "2026-12-06"
-  version: 2
+  date: "2026-12-17"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "e4daf20f3dd142fd5ff9ae21502e47f1"
+  hash: "56ed7df9a2bb94309ba4e2c007b94c99"
 ---
 
 ## What's changing
 
-Facilitator, the AI agent that sits in Teams meetings, will be able to create a PowerPoint presentation from the meeting. The roadmap item states that a user can ask Facilitator to build the deck "from what was said, chats, and shared files in the meeting", for example a project update, a proposal or a readout for leadership. Facilitator can already draft Word documents the same way.
+Facilitator, the AI agent that sits in Teams meetings, will be able to create a PowerPoint presentation from the meeting. The roadmap item states that a user can ask Facilitator to build the deck "from what was said, chats, and shared files in the meeting", for example a project update, a proposal or a readout for leadership. Facilitator can already draft Word documents: the setup page lists Word document creation in meeting or post meeting as generally available.
 
 Microsoft Learn already lists "PowerPoint deck creation in meeting or post meeting" among Facilitator capabilities in **public preview**, with the example prompt "@Facilitator, Create a product planning PowerPoint deck based on last two meetings for executive review". Preview behaviour may change before general availability. Facilitator is allowed by default, and the setup page documents no setting that turns deck creation off on its own, so each licensed user decides whether to ask for a deck.
 
-Facilitator is a shared participant, not a private assistant: when a user prompts it, everyone in the meeting sees the prompt, and Facilitator posts its response in the meeting conversation for everyone to see. Microsoft has not stated where the generated deck is saved or who it is shared with.
+Facilitator is a shared participant, not a private assistant: when a user prompts it, everyone in the meeting sees the prompt, and Facilitator posts its response in the meeting conversation for everyone to see. The setup page says Facilitator data in meetings is stored as a .loop file in the Meetings folder of the OneDrive of the user who started Facilitator; it does not say where a generated deck is saved or who it is shared with.
 
-The roadmap record lists the item as **In development**, targeted for **January CY2027**, release phase General Availability, for the Worldwide (Standard Multi-Tenant) cloud on Desktop and Mac. Learn describes the same capability as already in public preview; both are reported here.
+The roadmap record lists the item as **In development**, targeted for **March CY2027**, release phase General Availability, for the Worldwide (Standard Multi-Tenant) cloud on Desktop and Mac. Learn describes the same capability as already in public preview; both are reported here.
 
 ## Why it matters
 
-This turns meeting content into a polished, portable file with one prompt. A deck that summarises a confidential discussion is easier to forward than a transcript, and the Facilitator setup page says meeting settings such as **Prevent copy and paste** and **Watermarks** are not applied to Facilitator's responses or AI-generated notes. Microsoft Purview's Facilitator page lists sensitivity labels and data loss prevention (DLP) as not supported for Facilitator AI interactions, so the controls many tenants rely on for sensitive meetings may not follow the content into the deck.
+This turns meeting content into a portable file with one prompt. A deck that summarises a confidential discussion is easier to forward than a transcript, and the Facilitator setup page says meeting settings such as **Prevent copy and paste** and **Watermarks** are not applied to Facilitator's responses or AI-generated notes. Microsoft Purview's Facilitator page lists sensitivity labels and data loss prevention (DLP) as not supported for Facilitator AI interactions, so the controls many tenants rely on for sensitive meetings may not follow the content into the deck.
 
-If nobody acts, any user who can already use Facilitator will be able to ask for decks once the capability reaches them. The decisions to take now are who keeps Facilitator, and how sensitive meetings and the resulting files are handled.
+If nobody acts, any user who can already use Facilitator will be able to ask for decks once the capability reaches them. The decisions to take before the March CY2027 target are who keeps Facilitator, and how sensitive meetings and the resulting files are handled.
 
 ## Risk assessment
 
@@ -129,12 +130,12 @@ If nobody acts, any user who can already use Facilitator will be able to ask for
 - A user can ask Facilitator to create a deck from meeting discussions, chats and shared files.
 
 **Change & support**
-- Expect questions about where decks are saved and who can open them, and about accuracy of AI-written slides used for leadership readouts. The capability is in preview on Learn, so details may change before the January CY2027 target.
+- Expect questions about where decks are saved and who can open them, and about accuracy of AI-written slides used for leadership readouts. The capability is in preview on Learn, so details may change before the March CY2027 target.
 
 ## Cost and licensing
 
-- **Licence:** the [Facilitator setup page](https://learn.microsoft.com/microsoftteams/facilitator-teams) says "Facilitator is included with a Microsoft Copilot license and subject to available capacity". Users also need an eligible Microsoft 365 base licence and an eligible Teams licence. The [Copilot licence options page](https://learn.microsoft.com/copilot/plan/copilot-license-options) says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible plans.
-- **Meter:** no meter or separate price for Facilitator deck creation is published at the time of writing (November 2026).
+- **Licence:** the [Facilitator setup page](https://learn.microsoft.com/microsoftteams/facilitator-teams) says "Facilitator is included with a Microsoft Copilot license and subject to available capacity". Users also need an eligible Microsoft 365 base licence and an eligible Teams licence. The [Microsoft Copilot licence page](https://learn.microsoft.com/copilot/plan/copilot-license-options) says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education Microsoft 365 subscription plans.
+- **Meter:** no meter or separate price for Facilitator deck creation is published at the time of writing (December 2026).
 - **Indirect costs:** admin time to review Facilitator availability and Purview coverage, and communication to meeting organisers. Microsoft has not stated whether decks count against a user's OneDrive storage.
 
 ## Scope
@@ -144,7 +145,7 @@ If nobody acts, any user who can already use Facilitator will be able to ask for
 - **Prerequisite:** Loop experiences in Teams must be turned on for Facilitator in meetings ([setup page](https://learn.microsoft.com/microsoftteams/facilitator-teams)).
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
 - **Platforms:** Desktop and Mac, as the roadmap record lists.
-- **Rollout:** In development, targeted for January CY2027 (General Availability).
+- **Rollout:** In development, targeted for March CY2027 (General Availability).
 
 ## Governance guidance
 
@@ -173,8 +174,8 @@ If nobody acts, any user who can already use Facilitator will be able to ask for
 </tbody>
 </table>
 
-- Facilitator's own controls govern every Facilitator skill, not decks alone. The setup page documents a per-skill control only for AI-generated notes (`IsCollabMeetingNotesFluidEnabled`, tenant-wide); it documents no setting for PowerPoint deck creation at the time of writing (November 2026).
-- Microsoft's pages describe two places to manage Facilitator: the Facilitator setup page uses **Teams apps > Manage apps**, while the Manage apps page says built-in agents such as Facilitator are managed from the **Built-in Teams agents** page, not the Manage apps page. Check which your tenant shows.
+- Facilitator's own controls govern every Facilitator skill, not decks alone. The setup page documents a per-skill control only for AI-generated notes (`IsCollabMeetingNotesFluidEnabled`, tenant-wide); it documents no setting for PowerPoint deck creation at the time of writing (December 2026).
+- Microsoft's pages describe two places to manage Facilitator: the Facilitator setup page uses **Teams apps > Manage apps**, while the Manage apps page says built-in agents such as Facilitator are managed from the **Built-in Teams agents** page, not the Manage apps page. Check which your tenant shows. The Manage apps page says the Teams admin center needs the Teams Administrator role.
 - The setup page says that if all apps are blocked for the organisation, Facilitator is also blocked.
 - For retention, the Purview Facilitator page says to use a retention policy with the **Teams chats** option for Facilitator AI interactions in meetings, and **OneDrive accounts** for AI-generated notes. It does not name deck files.
 - The `Update-M365TeamsApp` reference describes the cmdlet for Microsoft Teams apps and does not mention built-in agents.
@@ -185,7 +186,7 @@ If nobody acts, any user who can already use Facilitator will be able to ask for
 - Will decks inherit the meeting's sensitivity label, or can a label be required on them?
 - Will Microsoft add a setting to turn off deck creation separately from Facilitator as a whole?
 - Does Purview Audit record deck creation as its own event, alongside the notes, moderation and Q&A activity it lists for Facilitator?
-- Will general availability in January CY2027 change the preview behaviour described on Learn, such as drawing on more than one meeting?
+- Will general availability in March CY2027 change the preview behaviour described on Learn, such as drawing on more than one meeting?
 
 <!-- rationale
 risk: Medium. Decks are new files built from meeting talk, chat and shared files, and Microsoft Purview lists sensitivity labels and data loss prevention as not supported for Facilitator AI interactions.

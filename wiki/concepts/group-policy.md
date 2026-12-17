@@ -147,14 +147,16 @@ changes:
     note: "Noted the Group Policy scope page's conflicting GPLink precedence example, qualified SYSVOL replication timing as within a site, and removed the GPO edit-permission sentence and two checklist items with no matching control row."
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-14"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
   contradicted: 0
   attempts: 0

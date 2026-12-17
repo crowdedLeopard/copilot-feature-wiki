@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 64
+  confirmed: 63
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -197,8 +199,8 @@ cost: Low. The only cost the sources show is admin time to test sites and brief 
 impact: Low. Admins configure it, so users notice only where an admin turns on restrictions on WebGL, hardware-access web APIs, network protocols or external protocol launches.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / default: Users notice Lockdown Mode restrictions only where an administrator turns them on. | Found: Searched: "Lockdown Mode" "Edge" "default" "policy"; "Microsoft Edge" "Lockdown Mode". Read roadmap, ESM article and Edge policy index; none states that an administrator must enable Lockdown Mode before users are affected. | Fix: Replace the impact rationale with: "Low. The roadmap describes admin-configurable protections; Microsoft has not stated what happens on arrival." This removes the unsupported activation assumption without changing the impact judgement.
+- [unsupported, minor] rationale: impact / default: Users notice Lockdown Mode restrictions only where an administrator turns them on. | Found: Searched: "Lockdown Mode" "Edge" "default" "policy"; "Microsoft Edge" "Lockdown Mode" policy preset custom default enabled Enhanced Security Mode. Read roadmap, ESM article and policy index; searched Stable release notes. No source states admin activation is required. | Fix: Replace the impact rationale with: "Low. The roadmap describes admin-configurable protections; Microsoft has not stated what happens on arrival." Keep defaultState as unknown; optional and admin-configurable do not establish an admin-opt-in default.
 -->

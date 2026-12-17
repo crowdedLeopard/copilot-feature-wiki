@@ -2,27 +2,33 @@
   "slug": "microsoft-teams-event-chat-now-available-for-events-optimized-for-a-large-audience-in-gcc",
   "roadmapId": 573625,
   "title": "Microsoft Teams: attendee chat in town halls for GCC, GCC High and DoD",
-  "status": "verified",
-  "date": "2026-12-04",
-  "version": 3,
+  "status": "held",
+  "date": "2026-12-17",
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-17",
+    "reasons": [
+      "1 blocking finding (claim 6)"
+    ]
+  },
   "counts": {
-    "claims": 67,
-    "confirmed": 67,
-    "unconfirmed": 0,
+    "claims": 65,
+    "confirmed": 64,
+    "unconfirmed": 1,
     "contradicted": 0,
-    "blocker": 0,
+    "blocker": 1,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts, controls, licensing and commercial-service limitations are supported. The updated Government Channel release notes still list town hall event chat for GCC, and the briefing correctly reports the conflicting availability statements and policy defaults rather than assuming a government-release default.",
+  "summary": "Hold: the claimed move from a January 2027 target is not established by the supplied roadmap record or the Microsoft sources checked. The current February 2027 target, policy controls, licensing conditions and commercial-service limitations are supported; remove the unverified earlier target.",
   "claims": [
     {
       "n": 1,
@@ -37,7 +43,7 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing",
+      "where": "What's changing; summary; Risk assessment: Data exposure",
       "type": "record",
       "claim": "The roadmap describes public event chat between all users in events larger than 1,000 users or any event optimized for a large audience.",
       "status": "supported",
@@ -50,7 +56,7 @@
       "n": 3,
       "where": "front matter: clouds; title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists GCC, GCC High and DoD.",
+      "claim": "The roadmap lists GCC, GCC High and DoD for the planned release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
@@ -70,20 +76,31 @@
     },
     {
       "n": 5,
-      "where": "front matter: targetDate; summary; What's changing; Scope",
+      "where": "front matter: targetDate; summary; What's changing; Scope; Governance guidance",
       "type": "record",
-      "claim": "The roadmap target is January CY2027.",
+      "claim": "The current roadmap target is February CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
+      "quote": "\"targetDate\": \"February CY2027\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
+      "where": "What's changing; changes: December 17",
+      "type": "date",
+      "claim": "The roadmap target moved from January CY2027 to February CY2027.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Learn queries '\"573625\" \"January\"' and '\"573625\" \"Teams\"'; opened the cited Microsoft roadmap URL and supplied record. The record gives February CY2027 but no prior target; raw/roadmap contains only current items.",
+      "severity": "blocker",
+      "fix": "Remove '(moved from January CY2027)' from What's changing. In the December 17 change note, replace 'Roadmap target moved from January to February CY2027' with 'Roadmap target is February CY2027'."
+    },
+    {
+      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -91,10 +108,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The listed platforms are Android, Desktop, iOS, Mac and Web.",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
@@ -102,7 +119,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -113,10 +130,32 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on December 17, 2026 at 00:03:57.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-17T00:03:57\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No Message center post was supplied for this item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: the supplied task, pre-check file and roadmap record for a Message Center post or notice. No message_center_post content or Message Center notice was supplied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "What's changing",
       "type": "availability",
-      "claim": "Manage chat for Teams events says chat is not currently available in GCC, GCCH or DoD.",
+      "claim": "Manage chat for Teams events currently says chat is unavailable in GCC, GCCH and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "Chat isn't available on the GCC, GCCH, and DoD government clouds at this time.",
@@ -124,10 +163,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "availability",
-      "claim": "Government Channel release notes separately list town hall Event chat under GCC Customers, conflicting with the chat documentation.",
+      "claim": "Government Channel release notes separately announce Event chat for town halls for GCC customers, conflicting with the chat management page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/governmentchannel#teams-admin-and-teams-app-july-24",
       "quote": "## Teams Admin and Teams App: July 24\n### GCC Customers\n- **Event chat for town halls:** With this new update, everyone in a town hall will be able to chat using Event chat.",
@@ -135,10 +174,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 14,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Attendee chat is available only during the event.",
+      "claim": "In the documented commercial design, attendee chat is available only during the event.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "Meeting chat for attendees is available only during the event.",
@@ -146,21 +185,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; controls[0].note; Scope; Governance guidance",
+      "n": 15,
+      "where": "What's changing; Scope; Governance guidance; rationale: impact",
       "type": "admin-path",
-      "claim": "Organizers turn on Meeting chat in Meeting options to let attendees send and view messages.",
+      "claim": "Organizers enable Meeting chat in Meeting options to let attendees send and view messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "Organizers can turn on **Meeting chat** in their **Meeting options** to allow attendees to send and view chat messages.",
+      "quote": "Organizers can turn on Meeting chat in their Meeting options to allow attendees to send and view chat messages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "controls[0].governs; What's changing; Governance controls",
+      "n": 16,
+      "where": "What's changing; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The events policy chat setting determines whether organizers can enable attendee chat in events optimized for large audiences.",
+      "claim": "The events policy chat setting governs whether organizers can enable attendee chat in events optimized for large audiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "You can use the Teams admin center or PowerShell to manage whether organizers can turn on chat for their attendees in events optimized for large audiences.",
@@ -168,31 +207,53 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[0].note; What's changing; Why it matters; rationale: risk",
+      "n": 17,
+      "where": "What's changing; controls[0].note; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "Manage chat for Teams events gives Optimized as the default, allowing organizers to turn on attendee chat.",
+      "claim": "Manage chat for Teams events gives Optimized as the default and says it lets organizers turn chat on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "| Optimized | **This is the default value.** Organizers with this policy can turn on chat for their attendees. |",
+      "quote": "Optimized | This is the default value. Organizers with this policy can turn on chat for their attendees.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "controls[0].note; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "None prevents organizers with the policy from turning on attendee chat.",
+      "claim": "Setting the chat experience to None prevents organizers with the policy from enabling attendee chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "| None | Organizers with this policy can't turn on chat for their attendees. |",
+      "quote": "None | Organizers with this policy can't turn on chat for their attendees.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
+      "where": "What's changing; controls[0].note; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The Set-CsTeamsEventsPolicy reference instead lists None as the default value for TownhallChatExperience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy",
+      "quote": "### -TownhallChatExperience\nThis setting governs whether the user can enable the Comment Stream chat experience for an event optimized for a large audience.\nPossible values are: Optimized, None.\nDefault value: | None",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated which arrival default applies to this government-cloud release.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams town hall chat GCC GCC High DoD default TownhallChatExperience'. Opened manage-event-chat, Set-CsTeamsEventsPolicy and governmentchannel; read the supplied roadmap. None specifies the arrival default for this government release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing",
-      "type": "role",
+      "type": "behaviour",
       "claim": "Organizers, co-organizers and presenters can chat with each other in the event group chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
@@ -201,10 +262,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The event group chat is separate from attendee chat and is available before, during and after the event.",
+      "claim": "Event group chat is separate from attendee chat and is available before, during and after the event.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "The event group chat is available before, during, and after an event, and is a separate experience from the chat with attendees.",
@@ -212,10 +273,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 23,
       "where": "What's changing; Governance guidance: At rollout; Open questions",
       "type": "behaviour",
-      "claim": "Attendees can send up to 200 characters of text and emojis.",
+      "claim": "Attendees can send up to 200 characters of text and emojis per chat message.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "Attendees can only send up to 200 characters of text and emojis into the chat.",
@@ -223,40 +284,40 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Attendees cannot use @ to mention others.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "Attendees can't use `@` to mention others, reply to other chat messages using the \"reply\" function, or \"react\" to messages.",
+      "quote": "Attendees can't use @ to mention others, reply to other chat messages using the \"reply\" function, or \"react\" to messages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Attendees cannot reply to chat messages using the reply function.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "Attendees can't use `@` to mention others, reply to other chat messages using the \"reply\" function, or \"react\" to messages.",
+      "quote": "Attendees can't use @ to mention others, reply to other chat messages using the \"reply\" function, or \"react\" to messages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Attendees cannot react to chat messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "Attendees can't use `@` to mention others, reply to other chat messages using the \"reply\" function, or \"react\" to messages.",
+      "quote": "Attendees can't use @ to mention others, reply to other chat messages using the \"reply\" function, or \"react\" to messages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 27,
       "where": "What's changing; Open questions",
       "type": "behaviour",
       "claim": "Attendees can see only the last 200 messages during the event.",
@@ -267,10 +328,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Attendee messages might experience 15-30 seconds of latency.",
+      "claim": "Attendee messages may experience 15-30 seconds of latency relative to presenters and organizers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "Attendees sending chat messages might experience a 15-30 second latency from the presenters and organizers.",
@@ -278,10 +339,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "licensing.notes; What's changing; Cost and licensing; Scope; Open questions",
+      "n": 29,
+      "where": "What's changing; Cost and licensing; Scope; Open questions",
       "type": "behaviour",
-      "claim": "Attendee chat is supported only in events with up to 20,000 attendees.",
+      "claim": "The documented attendee chat capacity limit is 20,000 attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "Attendee meeting chat is supported in events with up to 20,000 attendees.\nChat isn't supported for events with more than 20,000 attendees.",
@@ -289,10 +350,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 30,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "If an event restarts, chat is not available in the new event.",
+      "claim": "If an event restarts, chat is unavailable in the new event.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "If an event restarts, chat isn't available in the new event.",
@@ -300,65 +361,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "front matter: defaultState; What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated the arrival default specifically for this government-cloud release.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams event chat GCC GCC High DoD TownhallChatExperience default enabled January 2027. Read roadmap, manage-event-chat, Set-CsTeamsEventsPolicy and Government Channel notes; none states this release's arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The Set-CsTeamsEventsPolicy reference instead lists None as the default for TownhallChatExperience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy",
-      "quote": "### -TownhallChatExperience\nPossible values are: Optimized, None.\n| Default value: | None |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance",
-      "type": "default",
-      "claim": "Who can attend events optimized for a large audience defaults to Everyone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "By default, both settings are set to **Everyone**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].governs; Why it matters; Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The attendance policy determines the possible chat audience, and Everyone permits users outside the organization to attend.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
+      "n": 31,
       "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Attendee chat messages are stored only in the organizer's mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "Meeting chat messages in events optimized for large audiences, excluding the event group chat, are stored only in an organizer's mailbox for up to 30 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "behaviour",
-      "claim": "The documented storage period is up to 30 days, subject to the stated legal-hold exception.",
+      "claim": "Attendee chat messages, unlike event group chat, are stored only in the organizer's mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "Meeting chat messages in events optimized for large audiences, excluding the event group chat, are stored only in an organizer's mailbox for up to 30 days.",
@@ -367,6 +373,28 @@
     },
     {
       "n": 32,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "The documented mailbox storage period for attendee chat is up to 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "Meeting chat messages in events optimized for large audiences, excluding the event group chat, are stored only in an organizer's mailbox for up to 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft's chat page says placing the organizer's mailbox on legal hold keeps chat messages longer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "However, if you place the organizer’s mailbox on legal hold, the mailbox keeps the chat messages for longer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Chat messages cannot be searched in an attendee's mailbox.",
@@ -377,43 +405,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Chat might be unavailable during the event if the organizer leaves.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "When an organizer leaves the company anytime from when the event is scheduled to 30 days after the event ends, the following details apply:\n- Chat might be unavailable during the event.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Chat might be available but not reach the organizer's mailbox if the organizer leaves.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "Chat might be available during the event, but might not get sent to the organizer's mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 35,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Messages may be missing from the discoverable record when the organizer leaves.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "Some messages aren't e-discoverable in the organizer's mailbox depending on when the organizer leaves the company.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
       "where": "Risk assessment: Change & support",
-      "type": "date",
-      "claim": "The organizer-departure warning covers the interval from scheduling until 30 days after the event ends.",
+      "type": "behaviour",
+      "claim": "The organizer-departure warnings apply from event scheduling until 30 days after the event ends.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "When an organizer leaves the company anytime from when the event is scheduled to 30 days after the event ends, the following details apply:",
@@ -421,10 +416,32 @@
       "fix": null
     },
     {
+      "n": 36,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "If the organizer leaves in that period, chat might be unavailable during the event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "Chat might be unavailable during the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 37,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "If the organizer leaves, chat might not reach the organizer's mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "Chat might be available during the event, but might not get sent to the organizer’s mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises rescheduling the event if its organizer leaves the company.",
+      "claim": "Microsoft advises rescheduling the event if the organizer leaves the company.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "If an organizer leaves the company, reschedule the event.",
@@ -432,21 +449,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "The event-chat page says legal hold on the organizer's mailbox keeps chat messages longer.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "However, if you place the organizer’s mailbox on legal hold, the mailbox keeps the chat messages for longer.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
       "where": "Why it matters; Risk assessment: Security & identity; Governance guidance; rationale: risk",
       "type": "applicability",
-      "claim": "The documented chat experience does not support Information Barriers.",
+      "claim": "The documented large-audience event chat does not support Information Barriers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
       "quote": "Chat doesn't support Information Barriers.",
@@ -455,39 +461,6 @@
     },
     {
       "n": 40,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Meeting chat policy, including options excluding anonymous users, is documented for meetings and events with up to 1,000 attendees.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-      "quote": "**On for everyone but anonymous users** | EnabledExceptAnonymous\nOrganizers can also manage when chat is available during their meetings and their events with up to 1,000 attendees.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Attendee chat in events optimized for large audiences uses the events policy control rather than the meeting-chat policy described for smaller events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "To manage whether organizers can turn on chat for their attendees, use the **`-TownhallChatExperience`** parameter within the **CsTeamsEventsPolicy** PowerShell cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The roadmap describes person-to-person chat, not a change introducing automated actions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "All users in Events larger than 1,000 users or in any Event optimized for a large audience can now chat with one another in a public event chat in GCC, GCC High and DoD.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Microsoft Teams Rooms on Windows with a Pro license cannot use chat when joining events as a presenter.",
@@ -498,150 +471,150 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
-      "type": "licensing",
-      "claim": "Attendee chat is included in eligible Teams event licenses, with capacity governed separately by organizer licensing.",
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The chat management page directs administrators to meeting chat controls for events with up to 1,000 attendees.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.\nEvent capabilities and attendee capacity vary based on the organizer's license.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "As an admin, you can control whether participants in your organizers' events with up to 1,000 attendees can read and send chat messages. For more information, see Manage chat in Microsoft Teams meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The supplied roadmap and chat documentation describe person-to-person chat rather than automated actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams town hall event attendee chat automated actions'. Read the supplied roadmap and manage-event-chat; they describe users exchanging messages and organizer chat controls, not an automated action introduced by this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The chat control is in Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience chat experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Events policies.\nSelect the policy you want to edit or create a new one.\nIn the Events optimized for a large audience chat experience dropdown list, select Optimized (the default value) or None.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallChatExperience None disables organizers' ability to enable attendee chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
+      "quote": "To turn off chat for attendees in events optimized for large audiences, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -TownhallChatExperience None",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing overview lists Chat for attendees in both foundational and advanced event features.",
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The attendance control is in Teams admin center > Meetings > Events policies > policy > Who can attend events optimized for a large audience.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "| Chat for attendees | Organizers can allow attendees to use chat during events. |",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Events policies.\nSelect an existing policy or create a new one.\nFor events optimized for large audiences, such as town halls, in the Who can attend events optimized for a large audience dropdown list",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Teams Enterprise supports events with audience-engagement capabilities for up to 3,000 attendees.",
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests restricts attendance to the organization and guests.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
-      "quote": "With Teams Enterprise, event organizers can:\n- Host events with capabilities to engage with audiences (including reactions, raise hand, polls, and Q&A) for up to 3,000 attendees.",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To only allow users in your organization and guests to attend events optimized for large audiences created by organizers with this policy, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Larger interactive events require an appropriately sized Attendee Capacity Pack, subject to the stated legacy Teams Premium exception.",
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The event creation control is in Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "To host events with more than 3,000 attendees with engagement capabilities (chat, reactions, raise hand, polls, Q&A), organizations must purchase Attendee Capacity Pack add-on licenses and assign them to organizers.",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Events policies.\nSelect an existing policy or create a new one.\nFor events optimized for large audiences, such as town halls, turn the Events optimized for a large audience toggle On or Off.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Attendee Capacity Pack licenses are assigned to event organizers.",
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organizers with that policy from creating large-audience events.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "organizations must purchase Attendee Capacity Pack add-on licenses and assign them to organizers.",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "An active Teams Premium license purchased before April 1, 2026 preserves the previous event capacity until its current term ends.",
+      "where": "controls: scope; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Teams events policy is user-level and configures the organizer's capabilities.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
-      "quote": "Organizers with an active Teams Premium license purchased before April 1, 2026, can continue to host events for up to 100,000 attendees until their current Teams Premium term ends.",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy",
+      "quote": "User-level policy for tenant admin to configure options for customizing Teams events experiences.\nThis setting governs whether the user can enable the Comment Stream chat experience for an event optimized for a large audience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "availability",
-      "claim": "Attendee packs are available in GCC, GCC High and DoD.",
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance",
+      "type": "default",
+      "claim": "The large-audience event attendance setting defaults to Everyone.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
-      "quote": "Attendee packs are available in commercial, worldwide public sector, EDU, GCC, GCC High, DoD, and nonprofit environments.",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "By default, both settings are set to Everyone.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Cost and licensing",
-      "type": "availability",
-      "claim": "The Teams service description lists Town halls (Teams events) as available in GCC, GCC High and DoD.",
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "applicability",
+      "claim": "The Everyone attendance value permits any user, rather than only internal users, to attend events created under the policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Town halls (Teams events) | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "By default, both settings are set to Everyone. When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The feature comparison labels large-audience chat Comment stream without marking it Premium and footnotes its 20,000-attendee limit.",
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "TownhallEventAttendeeAccess also accepts EveryoneInOrganization and EveryoneInOrganizationAndGuests.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
-      "quote": "| [Chat](manage-meeting-chat) | ![Image of a checkmark for yes.](/en-us/office/media/icons/success-teams.png) | ![Image of a checkmark for yes.](/en-us/office/media/icons/success-teams.png) | [Comment stream](manage-event-chat)^2^ |",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "-TownhallEventAttendeeAccess(Everyone,EveryoneInOrganization,EveryoneInOrganizationAndGuests)",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Neither the service description nor the feature comparison documents an event-chat meter.",
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off event creation after an event has been scheduled stops its organizer from running or starting it.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams event attendee chat separate price metered charge licensing. Read Teams service description and searched the full feature comparison for meter and price; neither documents an event-chat meter.",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No separate event-chat price is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams event attendee chat separate price metered charge licensing. Read manage-event-chat, events-licensing, attendee-capacity-pack, service description and feature comparison; found licensing and capacity packs but no separate event-chat price.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[].scope; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "Teams events policy is a user-level policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy",
-      "quote": "User-level policy for tenant admin to configure options for customizing Teams events experiences. Use this cmdlet to update an existing policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The chat setting controls whether the organizer can enable attendee chat, not which individual attendees may type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "As an admin, you can manage whether organizers can turn on meeting chat for their attendees in events optimized for large audiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "The Set-CsTeamsEventsPolicy reference describes the policy as currently still in preview.",
@@ -652,125 +625,136 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The chat control is in Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience chat experience.",
+      "n": 55,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Attendee chat is included within eligible Teams event licenses, with separate capacity conditions stated in the briefing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Events policies**.\nSelect the policy you want to edit or create a new one.\nIn the **Events optimized for a large audience chat experience** dropdown list, select **Optimized** (the default value) or **None**.",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.\nChat for attendees | Organizers can allow attendees to use chat during events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing overview lists Chat for attendees among foundational event features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Foundational event features\nOrganizers can create and host events with up to 1,000 attendees using the following foundational event capabilities.\nChat for attendees | Organizers can allow attendees to use chat during events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing overview also lists Chat for attendees among advanced event features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Advanced event features\nOrganizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features.\nChat for attendees | Organizers can allow attendees to use chat during events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Event capabilities and attendee capacity depend on the organizer's license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Event capabilities and attendee capacity vary based on the organizer's license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallChatExperience None prevents organizers under that policy from enabling attendee chat.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Enterprise allows organizers to host engagement events for up to 3,000 attendees.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "To turn off chat for attendees in events optimized for large audiences, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -TownhallChatExperience None",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
+      "quote": "With Teams Enterprise, event organizers can:\n- Host events with capabilities to engage with audiences (including reactions, raise hand, polls, and Q&A) for up to 3,000 attendees.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The attendance control is in Teams admin center > Meetings > Events policies > policy > Who can attend events optimized for a large audience.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Except for the stated legacy Teams Premium entitlement, engagement events above 3,000 attendees require Attendee Capacity Pack add-on licenses assigned to organizers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Events policies**.\nSelect an existing policy or create a new one.\nFor events optimized for large audiences, such as town halls, in the **Who can attend events optimized for a large audience** dropdown list",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "To host events with more than 3,000 attendees with engagement capabilities (chat, reactions, raise hand, polls, Q&A), organizations must purchase Attendee Capacity Pack add-on licenses and assign them to organizers.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests restricts attendance to the organization and guests.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "An active Teams Premium license purchased before April 1, 2026 retains event capacity up to 100,000 attendees until its current term ends.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "`-TownhallEventAttendeeAccess`(Everyone,EveryoneInOrganization,EveryoneInOrganizationAndGuests)\nSet-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Organizers with an active Teams Premium license purchased before April 1, 2026, can continue to host events for up to 100,000 attendees until their current Teams Premium term ends.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The event-creation control is in Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "availability",
+      "claim": "Attendee Capacity Packs are available in GCC, GCC High and DoD.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "go to **Meetings** > **Events policies**.\nSelect an existing policy or create a new one.\nturn the **Events optimized for a large audience** toggle **On** or **Off**.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
+      "quote": "Attendee packs are available in commercial, worldwide public sector, EDU, GCC, GCC High, DoD, and nonprofit environments.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organizers with the policy from creating events optimized for large audiences.",
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The view-only event experience for up to 10,000 attendees does not offer chat.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
+      "quote": "An event with up to 10,000 attendees where participants can watch the event live and participate in Q&A. Participants in these events can't use capabilities such as reactions, chat, raise hand, or polls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Message Center post was supplied for this item.",
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The feature comparison identifies Comment stream as chat for events optimized for large audiences.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: supplied pre-check file for a Message Center posts section or message_center_post evidence. Read the entire supplied pre-check and roadmap record; neither supplies a Message Center post.",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
+      "quote": "| [Chat](manage-meeting-chat) | ![Image of a checkmark for yes.](/en-us/office/media/icons/success-teams.png) | ![Image of a checkmark for yes.](/en-us/office/media/icons/success-teams.png) | [Comment stream](manage-event-chat)^2^ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning Events optimized for a large audience off after scheduling prevents the organizer from running or starting the event.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The events licensing overview publishes no separate price or meter for event chat.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "If you change the value to **Off** after a user schedules an event, they can't run or start the event.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The documented TownhallEventAttendeeAccess values are Everyone, EveryoneInOrganization and EveryoneInOrganizationAndGuests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "`-TownhallEventAttendeeAccess`(Everyone,EveryoneInOrganization,EveryoneInOrganizationAndGuests)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "title; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Town halls are examples of events optimized for large audiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-      "quote": "In events optimized for large audiences, such as town halls, the chat experience differs depending on the event role.",
+      "source": null,
+      "quote": "Searched: 'Teams events licensing chat price meter'. Read events-licensing in full, plus attendee-capacity-pack and manage-event-chat. The overview lists chat entitlements and capacity add-ons, not a separate chat price or meter.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T06:08:52.469Z",
+    "at": "2026-12-17T02:12:25.008Z",
     "summary": {
-      "links": 11,
-      "unreachable": 9,
+      "links": 9,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -781,53 +765,43 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "ok": false,
-        "status": 429
-      },
-      {
-        "url": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-        "ok": false,
-        "status": 429
-      },
-      {
-        "url": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
-        "ok": false,
-        "status": 429
-      },
-      {
-        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
         "ok": true,
         "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/governmentchannel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/governmentchannel#teams-admin-and-teams-app-july-24",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -836,78 +810,66 @@
         "side": "ui",
         "governs": "Whether organisers can turn on attendee chat in events optimised for a large audience",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Events policies",
           "Events optimized for a large audience chat experience"
         ],
-        "missing": [
-          "Meetings",
-          "Events policies",
-          "Events optimized for a large audience chat experience"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether organisers can turn on attendee chat in events optimised for a large audience",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-event-chat",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Who can attend town halls created under a policy, and so who can join the chat",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Events policies",
           "Who can attend events optimized for a large audience"
         ],
-        "missing": [
-          "Meetings",
-          "Events policies",
-          "Who can attend events optimized for a large audience"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who can attend town halls created under a policy, and so who can join the chat",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether organisers can create events optimised for a large audience (town halls)",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Events policies",
           "Events optimized for a large audience"
         ],
-        "missing": [
-          "Meetings",
-          "Events policies",
-          "Events optimized for a large audience"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether organisers can create events optimised for a large audience (town halls)",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -927,6 +889,12 @@
     },
     {
       "date": "2026-11-27",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

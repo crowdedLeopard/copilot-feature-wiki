@@ -4,13 +4,13 @@ slug: "microsoft-teams-voice-phishing-detection-for-external-calls"
 roadmapId: 580443
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams plans AI warnings for suspected social engineering on inbound one-to-one calls from outside your organisation. Microsoft says it is off by default, so admins decide whether to enable it in the calling policy; preview now starts mid-January 2027."
+summary: "Teams plans AI warnings for suspected social engineering on inbound one-to-one VoIP calls from outside your organisation. MC1584670 says it is off by default and admins enable it in the calling policy; preview starts mid-January 2027."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Mobile"]
 targetDate: "February CY2027"
-previewDate: "December CY2026"
+previewDate: "January CY2027"
 risk: "low"
 cost: "low"
 impact: "medium"
@@ -49,9 +49,6 @@ sources:
   - title: "User reported settings in Microsoft Teams"
     url: "https://learn.microsoft.com/defender-office-365/submissions-teams"
     kind: "learn"
-  - title: "Teams settings and policies reference"
-    url: "https://learn.microsoft.com/microsoftteams/settings-policies-reference"
-    kind: "learn"
 videos: []
 related: ["calling-policy","microsoft-teams-report-a-suspicious-call-in-microsoft-teams","microsoft-teams-brand-impersonation-protection-for-teams-calling","microsoft-teams-phishing-detection-in-teams-messaging","microsoft-teams-third-party-synthetic-audio-and-video-detection-in-microsoft-teams"]
 controls:
@@ -65,8 +62,8 @@ controls:
     note: "Values: BannerAndAudio, Banner, Audio, None; default None. Learn says the setting has no effect until the feature is fully released. MC1584670 says it is set in the Teams admin center; no path is documented."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-16"
-roadmapModified: "2026-12-09T00:12:07"
+updated: "2026-12-17"
+roadmapModified: "2026-12-17T00:01:25"
 changes:
   - date: "2026-11-20"
     note: "First briefing for this item: December CY2026 target, plus the VoicePhishingDetection calling policy parameter, which Learn says has no effect until release."
@@ -112,19 +109,23 @@ changes:
     note: "Corrected the audit-record checklist step to MC1584670's own wording; added the Plan 1 requirement and Calling settings route from User reported settings, and cited Grant-CsTeamsCallingPolicy for group assignment."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
-version: 9
+  - date: "2026-12-17"
+    note: "Roadmap preview target is now January CY2027, matching MC1584670; re-checked the calling policy references and added that the ReportCall parameter is also marked not fully released."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 10
 verification:
   status: "verified"
-  date: "2026-12-16"
-  version: 9
+  date: "2026-12-17"
+  version: 10
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "49cb0d8d4df21cc824787c101cd01955"
+  hash: "83da964c90c3feb7774cbdea849c4d3b"
 ---
 
 ## What's changing
@@ -135,7 +136,7 @@ MC1584670 says the feature is off by default and is enabled by configuring the V
 
 The notice also says audit records between November 9 and November 13, 2026 may show VoicePhishingDetection changing from BannerAndAudio to None even if no admin changed it, a change Microsoft made to prepare for the opt-in experience.
 
-The roadmap item is In development, targeted for February CY2027, with release phases General Availability and Preview (preview target December CY2026), for Worldwide (Standard Multi-Tenant), on Android, Desktop, iOS, Mac and Mobile. MC1584670, updated on 16 December 2026, now gives Public Preview (Worldwide) from mid-January 2027 to late January 2027 (previously mid-December 2026 to late December 2026), and General Availability (Worldwide) from early February 2027 to mid February 2027. The roadmap's December CY2026 preview target is therefore later in the notice. The notice sets no act-by date. These are Microsoft's targets.
+The roadmap item is In development, targeted for February CY2027, with release phases General Availability and Preview (preview target January CY2027), for Worldwide (Standard Multi-Tenant), on Android, Desktop, iOS, Mac and Mobile. MC1584670, updated on 16 December 2026, gives Public Preview (Worldwide) from mid-January 2027 to late January 2027 (previously mid-December 2026 to late December 2026), and General Availability (Worldwide) from early February 2027 to mid February 2027. The notice sets no act-by date. These are Microsoft's targets.
 
 ## Why it matters
 
@@ -152,7 +153,7 @@ For a security team the value is a warning at the moment of the call, aimed at t
 **Security & identity**
 
 - This is a detection and alerting feature, and MC1584670 says the warning does not end or restrict the call. Detection can miss an attack or flag a legitimate caller, so it supports rather than replaces user training.
-- Separate user reporting of calls exists. The [End user reporting for Teams Calling (Preview)](https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling) page says that in organisations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report suspicious calls, using **Report call** in a calling policy (Voice > Calling policies), and that reporting must also be on in the Microsoft Defender portal for reported calls to show up correctly. The [User reported settings in Microsoft Teams](https://learn.microsoft.com/defender-office-365/submissions-teams) page also lists Microsoft Defender for Office 365 Plan 1 for call reporting, and instead documents Calling settings > General > Report a call in the Teams admin center, at https://admin.teams.microsoft.com/one-policy/settings/calling. The End user reporting page says users can report a call incorrectly flagged as "Scam Suspected" as not a security concern. Microsoft has not stated whether voice phishing detection produces that flag.
+- Separate user reporting of calls exists. The [End user reporting for Teams Calling (Preview)](https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling) page says that in organisations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report suspicious calls, using **Report call** in a calling policy (Voice > Calling policies), and that reporting must also be on in the Microsoft Defender portal for reported calls to show up correctly. The [User reported settings in Microsoft Teams](https://learn.microsoft.com/defender-office-365/submissions-teams) page also lists Microsoft Defender for Office 365 Plan 1 for call reporting, and instead documents Calling settings > General > Report a call in the Teams admin center. The Set-CsTeamsCallingPolicy reference notes that its ReportCall parameter has not been fully released yet, so that setting has no effect. The End user reporting page says users can report a call incorrectly flagged as "Scam Suspected" as not a security concern; Microsoft has not stated whether voice phishing detection produces that flag.
 
 **Autonomy & actions**
 
@@ -190,7 +191,7 @@ The cost the sources show is indirect: admin time to set calling policies and us
 
 - Set VoicePhishingDetection to BannerAndAudio, Banner or Audio with Set-CsTeamsCallingPolicy in the calling policies assigned to the users who should get warnings.
 - Tell staff who take external calls that Teams may show or play a warning during a call, and that the warning is advice, not a block.
-- Where Report call is on, remind users how to report a suspicious call and a wrongly flagged "Scam Suspected" call, as the End user reporting for Teams Calling page describes.
+- Explain to users how to report a suspicious call and a wrongly flagged "Scam Suspected" call, as the End user reporting for Teams Calling page describes, where your organisation has call reporting.
 
 ### After rollout
 
@@ -208,9 +209,9 @@ The cost the sources show is indirect: admin time to set calling policies and us
 </tbody>
 </table>
 
-The documented control is the VoicePhishingDetection parameter of the Teams calling policy; New-CsTeamsCallingPolicy takes the same parameter, also with default None. MC1584670 says the setting is configured in the Teams admin center, but Microsoft Learn gives no admin centre path for it at the time of writing (December 2026), and the Calling policies section of the Teams settings and policies reference does not list it. The Learn reference says the setting has no effect until the feature is fully released, so changing it today changes nothing users see.
+The documented control is the VoicePhishingDetection parameter of the Teams calling policy; New-CsTeamsCallingPolicy takes the same parameter, also with default None. MC1584670 says the setting is configured in the Teams admin center, but Microsoft Learn gives no admin centre path for it at the time of writing (December 2026), and the calling policy settings listed on the Calling policies in Teams page do not include it. The Learn reference says the setting has no effect until the feature is fully released, so changing it today changes nothing users see.
 
-Microsoft Learn describes no tenant-wide switch for the feature apart from the calling policy. Report call, in the same policy, governs user reporting of calls, not detection.
+Calling policies are assigned to users, to members of a group or as the Global policy with Grant-CsTeamsCallingPolicy. Report call governs user reporting of calls, not detection.
 
 ## Open questions
 

@@ -113,15 +113,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,9 +219,9 @@ cost: None. Microsoft's Copilot overview says Copilot Chat (Basic) is included w
 impact: High. Page context widens for Edge for Business users with Copilot Chat in the side pane where page access is enabled.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Rollout / availability: The feature is described as a controlled feature rollout from Edge 146. | Found: Version 146.0.3856.59: March 13, 2026 (Stable) Microsoft 365 Copilot Chat support for multiple open tabs Note: This is a controlled feature rollout. | Fix: Replace the rollout bullet with 'A controlled feature rollout, documented in the Edge 146 release notes.' Edge 146 documents it, but https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel already announces it under 143.0.3650.7 on November 6, 2025; do not imply that 146 was its first documented release. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The named Group Policy control is under Administrative Templates > Microsoft Edge. | Found: GP name: Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane GP path (Mandatory): Administrative Templates/Microsoft Edge | Fix: For the row's user scope, use 'User Configuration > Policies > Administrative Templates > Microsoft Edge > Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane' in the front matter and rendered table. The scope prefix is documented at the already cited https://learn.microsoft.com/deployedge/configure-microsoft-edge. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext
+- [supported, minor] Scope: Rollout / availability: The multi-tab controlled feature rollout is described as being from Edge 146. | Found: Version 146.0.3856.59: March 13, 2026 (Stable) Microsoft 365 Copilot Chat support for multiple open tabs **Note:** This is a controlled feature rollout. | Fix: Replace the rollout bullet with 'A controlled feature rollout, documented in the Edge 146 release notes.' The archived Beta notes already announce multi-tab access under 143.0.3650.7 on November 6, 2025 at https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel; avoid implying Edge 146 was its first announcement. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
+- [supported, minor] controls[0].ui / admin-path: The named Copilot page-content Group Policy control is under Administrative Templates > Microsoft Edge. | Found: GP name: Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane GP path (Mandatory): Administrative Templates/Microsoft Edge | Fix: For the row's user scope, use 'User Configuration > Policies > Administrative Templates > Microsoft Edge > Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane' in the front matter and rendered table. The scope prefix is documented at the already cited https://learn.microsoft.com/deployedge/configure-microsoft-edge. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext
 -->

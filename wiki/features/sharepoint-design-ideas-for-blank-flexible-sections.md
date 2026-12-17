@@ -4,9 +4,9 @@ slug: "sharepoint-design-ideas-for-blank-flexible-sections"
 roadmapId: 484054
 topic: "modern-work"
 products: ["SharePoint"]
-summary: "Page authors will be able to open the Design Ideas panel for a blank flexible section, as for standard sections. Microsoft documents no admin switch for Design Ideas; tell intranet authors what to expect."
-status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+summary: "Page authors can open the Design Ideas panel for a blank flexible section, as for standard sections. The roadmap lists it as Launched. Microsoft documents no admin switch for Design Ideas; tell intranet authors what to expect."
+status: "launched"
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Desktop"]
 targetDate: "March CY2025"
@@ -20,8 +20,11 @@ licensing:
   model: "included"
   notes: "The SharePoint service description lists Pages and Web parts among the features available across all plans that include SharePoint and all SharePoint standalone plans. Nothing specific to Design Ideas is published."
 audiences: ["service-owner","change-adoption","m365-admin"]
-tags: ["sharepoint","sharepoint-pages","user-experience","adoption","gcc","gcc-high","dod"]
+tags: ["sharepoint","sharepoint-pages","design-ideas","adoption","gcc","gcc-high","dod"]
 sources:
+  - title: "SharePoint: Design Ideas for Blank Flexible Sections"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=484054"
+    kind: "roadmap"
   - title: "SharePoint service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description"
     kind: "learn"
@@ -34,11 +37,8 @@ sources:
   - title: "Set-SPOTenant"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
     kind: "learn"
-  - title: "SharePoint: Design Ideas for Blank Flexible Sections"
-    url: "https://www.microsoft.com/microsoft-365/roadmap?id=484054"
-    kind: "roadmap"
 videos: []
-related: ["sharepoint-flexible-section-authoring-improvements"]
+related: ["sharepoint-flexible-section-authoring-improvements","sharepoint-design-ideas-for-quick-links-webpart","sharepoint-design-ideas-suggests-images-from-org-assets"]
 controls:
   - governs: "Tenant-wide or site switch for Design Ideas"
     scope: "tenant"
@@ -58,41 +58,45 @@ controls:
     note: "Today's nearest control, not a control over Design Ideas. The request body sets isSitePagesCreationEnabled. Requires at least SharePoint Administrator."
 confidence: "low"
 created: "2026-12-09"
-updated: "2026-12-09"
-roadmapModified: "2025-03-06T22:45:53"
+updated: "2026-12-17"
+roadmapModified: "2026-12-17T00:06:38"
 changes:
   - date: "2026-12-09"
     note: "New briefing: Design Ideas suggestions for blank flexible sections, with the nearest page creation control and the passed March CY2025 target."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 34 statements confirmed"
-version: 1
+  - date: "2026-12-17"
+    note: "Status moved from In development to Launched and release phase is now General Availability only; removed the advice about the missed March CY2025 target and re-checked the page creation control."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 2
 verification:
   status: "verified"
-  date: "2026-12-09"
-  version: 1
+  date: "2026-12-17"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 34
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "cbabaff1e588d139a04ffd1c7fd43999"
+  hash: "c54c85313c6027bd20dd0dc6c3636abf"
 ---
 
 ## What's changing
 
-SharePoint page authors who add a blank flexible section to a page will be able to open the Design Ideas panel and get suggestions for that blank section, just as they can for standard sections, according to the roadmap item. Microsoft Learn does not describe Design Ideas or flexible sections at the time of writing (December 2026), so what follows about the feature's behaviour is the roadmap's description.
+SharePoint page authors who add a blank flexible section to a page can open the Design Ideas panel and get suggestions for that blank section, just as they can for standard sections, according to the roadmap item. Microsoft Learn does not describe Design Ideas at the time of writing (December 2026), so what follows about the feature's behaviour is the roadmap's description.
 
 The roadmap describes the panel as something the author opens. It does not say what the suggestions contain, what they are based on, or what happens to the section when an author picks one. Microsoft Learn documents no admin setting for Design Ideas at the time of writing, so this briefing treats it as a choice each author makes in the page editor.
 
-The roadmap record lists the item as In development, targeted for March CY2025, for General Availability and Targeted Release, on Desktop, in the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds. The target month has passed while the status still reads In development, and the record was last modified on 6 March 2025, so check your own tenant's page editor to see whether the option has arrived.
+The roadmap record now lists the item as Launched, for General Availability, with a target of March CY2025, on Desktop, in the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds. No Message Center post was supplied for this item.
 
 ## Why it matters
 
 This is a page-authoring convenience. Its effect is on how intranet pages are laid out: authors who start from a blank flexible section get suggested designs to pick from, as the roadmap says they already can for standard sections. Expect pages built this way to follow Microsoft's suggested layouts rather than your own templates unless your author guidance says otherwise.
 
-If nobody acts, authors who use flexible sections will be able to open Design Ideas for a blank one; the roadmap describes no change to existing pages. Intranet owners who keep page design standards will want to say whether suggested layouts are welcome on key pages.
+If nobody acts, authors who use flexible sections can open Design Ideas for a blank one; the roadmap describes no change to existing pages. Intranet owners who keep page design standards will want to say whether suggested layouts are welcome on key pages.
 
 ## Risk assessment
 
@@ -107,11 +111,11 @@ If nobody acts, authors who use flexible sections will be able to open Design Id
 
 **Change & support**
 - Authors may apply suggested layouts that depart from the organisation's page templates or design standards on intranet pages.
-- Because the March CY2025 target has passed while the status reads In development, authors may ask why the option is missing; confirm its arrival on a test site before announcing it.
+- With the item now listed as Launched, authors may find the option before any guidance reaches them; brief them first on sites with strict page standards.
 
 ## Cost and licensing
 
-The [SharePoint service description](https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description) lists Pages and Web parts among the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High and DOD plans) that include SharePoint, and all SharePoint standalone plans. Design Ideas is an option in the page editor. Microsoft publishes no licence, price or meter specific to Design Ideas at the time of writing (December 2026).
+The [SharePoint service description](https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description) lists Pages and Web parts among the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High and DOD Plans) that include SharePoint, and all SharePoint standalone plans. Design Ideas is an option in the page editor. Microsoft publishes no licence, price or meter specific to Design Ideas at the time of writing (December 2026).
 
 The indirect cost is the time to update author guidance and any page design standards.
 
@@ -120,13 +124,13 @@ The indirect cost is the time to update author guidance and any page design stan
 - **Who:** SharePoint page authors who add a blank flexible section to a page.
 - **Platforms:** Desktop, as the roadmap record lists it.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
-- **Release phase:** General Availability and Targeted Release, per the roadmap record.
+- **Release phase:** General Availability, per the roadmap record.
 - **Admin role:** at least SharePoint Administrator is needed to change the organisation-level page creation setting in the controls table.
 
 ## Governance guidance
 
 ### Before rollout
-- Check the page editor on a test site for the Design Ideas option on a blank flexible section, since the roadmap's March CY2025 target has passed while the status reads In development.
+- Check the page editor on a test site for the Design Ideas option on a blank flexible section, now that the roadmap lists the item as Launched.
 - Decide with intranet owners whether suggested layouts are acceptable on high-traffic pages such as the home site, and write it into author guidance.
 
 ### At rollout
@@ -135,7 +139,7 @@ The indirect cost is the time to update author guidance and any page design stan
 
 ### After rollout
 - Review key intranet pages for layouts that depart from your design standards.
-- Watch the roadmap item and Message center for a status change or a notice that names an admin setting for Design Ideas.
+- Watch the roadmap item and Message center for a notice that names an admin setting for Design Ideas.
 
 ## Governance controls
 
@@ -153,10 +157,9 @@ Microsoft Learn documents no tenant or site setting that turns Design Ideas on o
 
 ## Open questions
 
-- Has the option reached tenants, given that the March CY2025 target has passed while the roadmap still shows In development? Watch the roadmap item and Message center.
 - What does Design Ideas base its suggestions for a blank flexible section on, and does it read content from the page or site?
 - What happens to the blank flexible section when an author picks a suggestion, and can the author undo it?
-- Will Microsoft document an admin or site setting to turn Design Ideas off on key pages such as the home site?
+- Will Microsoft document an admin or site setting to turn Design Ideas off on key pages such as the home site? Watch the roadmap item and Message center.
 
 <!-- rationale
 risk: Low. The roadmap describes layout suggestions that an author opens for an empty section in the page editor; it names no new data source or permission.

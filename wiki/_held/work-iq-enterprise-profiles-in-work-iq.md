@@ -9,13 +9,13 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "January CY2027"
 previewDate: null
 risk: "medium"
 cost: "variable"
 impact: "medium"
 defaultState: "unknown"
-action: "prepare"
+action: "review"
 licensing:
   model: "consumption"
   notes: "The Work IQ overview says Work IQ API endpoints, including the remote MCP server, are independent of Microsoft 365 Copilot licensing and available through usage-based billing that consumes Copilot Credits."
@@ -99,8 +99,8 @@ controls:
     note: "Microsoft has not documented a UI setting or API operation specifically for blocking these three new people paths."
 confidence: "medium"
 created: "2026-12-12"
-updated: "2026-12-12"
-roadmapModified: "2026-12-11T23:02:19"
+updated: "2026-12-17"
+roadmapModified: "2026-12-17T00:01:35"
 changes:
   - date: "2026-12-12"
     note: "New briefing on the planned Work IQ MCP people paths for reading full Microsoft 365 enterprise profiles."
@@ -114,19 +114,23 @@ changes:
     note: "Corrected: the Work IQ MCP policy is no longer described as on/off only; the gap is narrowed to blocking the three people paths. The spending-limit path now edits an existing policy; noted Copilot Studio's write-operations default."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
-version: 3
+  - date: "2026-12-17"
+    note: "Corrected: action is now Review, as no source says existing behaviour changes; the spending-policy checklist step now covers limits for users already in a Work IQ API policy; target date updated to January CY2027 to match the roadmap."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
-  version: 3
+  status: "held"
+  date: "2026-12-17"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 60
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 0
-  hash: "32ee196a1bfb6495ecd336cb89cb20c5"
+  claims: 65
+  confirmed: 64
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 1
+  hash: "36665645850d94266fb9830d308fd4ab"
 ---
 
 ## What's changing
@@ -135,7 +139,7 @@ Microsoft plans to add three resource paths to Work IQ, `/people/me`, `/people/b
 
 Work IQ MCP exposes a small set of generic tools, such as `fetch`, that act on resource paths, and its entity model already lists "People and profile data" as an entity category. Learn says agents discover supported paths and schemas at runtime, and that new resources are added as paths rather than as separate tools. That suggests agents already connected to Work IQ MCP could reach the new paths without being rebuilt, but Microsoft has not stated whether the paths are available on arrival or need an administrator to allow them.
 
-The roadmap record lists the item as In development, targeted for December CY2026, for General Availability in the Worldwide (Standard Multi-Tenant) cloud on the Web platform.
+The roadmap record lists the item as In development, targeted for January CY2027, for General Availability in the Worldwide (Standard Multi-Tenant) cloud on the Web platform.
 
 ## Why it matters
 
@@ -173,13 +177,13 @@ Microsoft has not stated what happens on arrival. Plan on the basis that agents 
 - **Cloud and platform:** Worldwide (Standard Multi-Tenant), Web, as the roadmap record lists them.
 - **Prerequisites:** Work IQ enabled in the tenant (the Work IQ service principal, created automatically on first use), an app with admin consent for WorkIQ.Read or WorkIQ.Act, and users covered by a spending policy that includes Work IQ API.
 - **Roles:** Global Administrator for the one-time Work IQ setup; the Work IQ MCP policy page asks for an account with permission to manage tenant-level Work IQ or Copilot settings and names no specific role.
-- **Rollout:** In development, targeted for December CY2026.
+- **Rollout:** In development, targeted for January CY2027.
 
 ## Governance guidance
 
 ### Before rollout
 - Check the Work IQ MCP policy state in the Microsoft 365 admin center (Agents > Tools > Work IQ MCP > Policy) and decide whether the tenant-wide policy should be on.
-- Review which security groups are covered by spending policies that include Work IQ API, and set monthly and per-user Copilot Credit limits for them.
+- Set monthly and per-user Copilot Credit limits for users already covered by a Work IQ API spending policy.
 - Ask the owners of people data connectors which HR attributes they write into Microsoft 365 profiles, since agents may now read them in full.
 
 ### At rollout
@@ -222,9 +226,11 @@ cost: Variable. Work IQ API usage, including the remote MCP server, is billed in
 impact: Medium. Makers and users of agents and coding assistants connected to Work IQ MCP notice richer people answers; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Scope: Prerequisites / role: Using the new people paths requires an app with administrator consent for WorkIQ.Read or WorkIQ.Act. | Found: Searched: Work IQ people WorkIQ.Read permissions; Work IQ fetch WorkIQ.Read; Work IQ MCP quickstart required delegated permissions entity tools. Read permissions reference, MCP overview and tool reference; none assigns required scopes to these new people paths. | Fix: Remove 'an app with admin consent for WorkIQ.Read or WorkIQ.Act' from Scope prerequisites. Retain the general, documented statements about administrator consent in Security & identity and Governance controls; do not present them as confirmed prerequisites for the three new paths.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits a capability whose arrival behavior is unknown and whose existing-user behavior is not stated to change. | Found: action: "prepare"; "Microsoft has not stated what happens on arrival." The standard assigns review to a new capability with an unstated default when no source says existing behaviour will change. | Fix: Set action to "review": the documented facts do not establish that the new paths change existing behavior without an administrator or maker choosing to use them.
-- [contradicted, minor] Governance guidance: Before rollout, spending-policy bullet / consistency: The controls table covers the checklist instruction to review which security groups are covered by Work IQ API spending policies. | Found: "Review which security groups are covered by spending policies that include Work IQ API"; the spending-control row covers limits for "users already covered" and says its operation "does not select users or services." | Fix: Narrow that checklist bullet to: "Set monthly and per-user Copilot Credit limits for users already covered by a Work IQ API spending policy." The existing controls row covers that instruction; do not add a row.
+- [supported, minor] Risk assessment: Autonomy & actions / default: The separate Copilot Studio Work IQ page says write operations are on by default, subject to organizational permissions and policies. | Found: [This article is prerelease documentation and is subject to change.] ... Write operations are on by default, subject to those permissions and policies. | Fix: Replace the final sentence of Autonomy & actions with: 'The prerelease Copilot Studio Work IQ documentation separately says write operations are on by default, subject to organisational permissions and policies.' Keep its existing link. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
+- [supported, minor] Scope: Prerequisites / licensing: Users need coverage under a spending policy that includes Work IQ API. | Found: Set up usage-based billing for Copilot Credits and assign the migration users to a spending policy that includes Work IQ API. | Fix: Narrow the final Scope prerequisite to 'for direct Work IQ API callers, users covered by a spending policy that includes Work IQ API.' The already cited https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq separately states 'A separate spending policy isn't required for Work IQ.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/migrate-retrieval-api
 -->

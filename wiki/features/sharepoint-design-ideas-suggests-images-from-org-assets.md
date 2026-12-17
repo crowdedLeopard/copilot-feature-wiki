@@ -4,9 +4,9 @@ slug: "sharepoint-design-ideas-suggests-images-from-org-assets"
 roadmapId: 484053
 topic: "modern-work"
 products: ["SharePoint"]
-summary: "Design ideas on SharePoint pages will put images from your organisation assets library into the first three suggestions. No admin switch is documented; check what your image libraries hold and tell page authors."
-status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+summary: "Design ideas on SharePoint pages now puts images from your organisation assets library into the first three suggestions. No admin switch is documented; check what your image libraries hold and tell page authors."
+status: "launched"
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Desktop"]
 targetDate: "March CY2025"
@@ -18,9 +18,9 @@ defaultState: "user-opt-in"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "The SharePoint service description lists Pages and the Organization assets library among the features available across all plans that include SharePoint and all SharePoint standalone plans. Nothing specific to Design ideas is published."
+  notes: "Users need a licence that includes SharePoint. The SharePoint service description lists Pages and the Organization assets library among features available across all plans that include SharePoint and all SharePoint standalone plans. Nothing specific to Design ideas is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
-tags: ["sharepoint","sharepoint-pages","design-ideas","brand-center","organisation-assets-library","gcc","gcc-high","dod"]
+tags: ["sharepoint","sharepoint-pages","design-ideas","organisation-assets-library","gcc","gcc-high","dod"]
 sources:
   - title: "SharePoint: Design Ideas Suggests Images from Org Assets"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=484053"
@@ -31,14 +31,11 @@ sources:
   - title: "Add-SPOOrgAssetsLibrary"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spoorgassetslibrary"
     kind: "learn"
-  - title: "SharePoint brand center"
-    url: "https://learn.microsoft.com/sharepoint/brand-center-overview"
-    kind: "learn"
   - title: "SharePoint service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description"
     kind: "learn"
 videos: []
-related: ["sharepoint-design-ideas-for-blank-flexible-sections","brand-kits"]
+related: ["sharepoint-design-ideas-for-blank-flexible-sections","sharepoint-design-ideas-for-quick-links-webpart"]
 controls:
   - governs: "Tenant-wide or site switch for Design ideas or its organisation image suggestions"
     scope: "tenant"
@@ -63,8 +60,8 @@ controls:
     note: "At least SharePoint Administrator. Listed on the organisation assets library page under related commands."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-16"
-roadmapModified: "2025-03-06T22:45:53"
+updated: "2026-12-17"
+roadmapModified: "2026-12-17T00:07:57"
 changes:
   - date: "2026-12-10"
     note: "New briefing: Design ideas will suggest organisation asset images first; covers the PowerShell controls over the image libraries and the passed March CY2025 target."
@@ -84,40 +81,44 @@ changes:
     note: "Corrected: What's changing no longer says Microsoft Learn does not describe Design ideas itself; the absence now covers only this organisation-asset image suggestion change."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
-version: 4
+  - date: "2026-12-17"
+    note: "Status moved from In development to Launched with General Availability as the only release phase; wording updated to describe the change as shipped, the stale status question removed and the brand center mention dropped."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
+version: 5
 verification:
-  status: "verified"
-  date: "2026-12-16"
-  version: 4
+  status: "verified-with-gaps"
+  date: "2026-12-17"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 43
-  confirmed: 43
+  confirmed: 42
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
-  hash: "91cd75e7e90df9f6d905038486b17814"
+  hash: "b7cce3d5e4c8afa810ea07ed5188005d"
 ---
 
 ## What's changing
 
-The roadmap item states that SharePoint Design ideas can pull images from organisation assets. The roadmap item states that when organisation asset images are available during image suggestion, the first three ideas will show images from organisation assets and the rest will use stock images.
+The roadmap item states that SharePoint Design ideas can now pull images from organisation assets. When organisation asset images are available during image suggestion, the first three ideas show images from organisation assets and the rest use stock images.
 
-Microsoft Learn does not describe this organisation-asset image suggestion change at the time of writing (December 2026), so what follows about its behaviour is the roadmap's description. The images come from what Microsoft calls an organization assets library: document libraries that a SharePoint Administrator designates with PowerShell as a central source of images such as photos and logos. The [organisation assets library page](https://learn.microsoft.com/sharepoint/organization-assets-library) already documents that authors can browse these libraries under "Your organization" in the file picker when they add a web part to a modern page. The SharePoint brand center also uses these libraries to store its assets in the background.
+Microsoft Learn does not describe this organisation-asset image suggestion change at the time of writing (December 2026), so what follows about its behaviour is the roadmap's description. The roadmap describes the images appearing when an author performs image suggestion in Design ideas, so the change reaches authors who choose to use it. The images come from what Microsoft calls an [organization assets library](https://learn.microsoft.com/sharepoint/organization-assets-library): document libraries that an administrator with at least the SharePoint Administrator role designates with PowerShell as a central source of images such as photos and logos. Microsoft already documents that authors can browse these libraries under "Your organization" in the file picker when they add a web part to a modern page.
 
-The roadmap item is **In development** with a target of **March CY2025**, which has passed without the status changing. It lists Desktop, General Availability and Targeted Release, and the Worldwide, GCC, GCC High and DoD clouds.
+The roadmap item now reads **Launched**, with a target of **March CY2025** and General Availability as its release phase. It lists Desktop, and the Worldwide, GCC, GCC High and DoD clouds.
 
 ## Why it matters
 
-The roadmap says the first three ideas will use organisation asset images when available. If libraries hold old logos, unapproved photos or pictures of identifiable staff, review them before they might appear in suggestions or be used on intranet pages. Tenants that use the libraries for curated brand imagery get pages closer to brand with no extra work.
+Design ideas now puts organisation images in front of authors ahead of stock images, according to the roadmap. If the libraries hold old logos, unapproved photos or pictures of identifiable staff, those can now be proposed for intranet pages. Tenants that use the libraries for curated brand imagery get pages closer to brand with no extra work.
 
-The roadmap does not describe an admin switch, and Microsoft documents none for Design ideas. The roadmap ties the behaviour to organisation images being available, and describes no change for tenants without them. Where a library exists, expect the change to reach authors without an administrator acting, so the useful work is checking what the libraries contain before then.
+Microsoft documents no admin switch for Design ideas at the time of writing (December 2026). The roadmap ties the behaviour to organisation images being available and describes no change for tenants without them. Where an image library exists, the useful work is checking what it contains and telling authors where the suggested images come from.
 
 ## Risk assessment
 
 **Data exposure**
-- Microsoft requires adding "Everyone except external users" as visitors to the organisation assets site, but allows customised library permissions and customised permissions for up to 100 files and folders. Do not assume every image is organisation-wide readable.
-- Confirm whether an organisation image placed through Design ideas is visible to all page readers, including guests on externally shared sites. Confirm how Design ideas places an organisation image on a page before relying on library permissions to limit who sees it.
+- Microsoft requires adding "Everyone except external users" as visitors to the organisation assets site, but allows customised library permissions and customised permissions for up to 100 files and folders. Do not assume every image is readable organisation-wide.
+- Microsoft has not described how Design ideas places an organisation image on a page. Confirm whether a placed image is visible to every page reader, including guests on externally shared sites, before relying on library permissions to limit who sees it.
 
 **Security & identity**
 - No change: the roadmap describes no new sign-in, permission or connection.
@@ -126,36 +127,37 @@ The roadmap does not describe an admin switch, and Microsoft documents none for 
 - The roadmap describes image suggestions; it does not say an image is applied without the author choosing an idea.
 
 **Change & support**
-- Review old or unapproved images before they might appear in suggestions.
+- Old or unapproved images in an image library can now be suggested to authors; review them.
 - Expect questions from intranet authors about where the suggested images come from and who maintains them.
 
 ## Cost and licensing
 
-The [SharePoint service description](https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description) lists Pages and the Organization assets library among the major features available across all plans that include SharePoint, and all SharePoint standalone plans, unless otherwise noted. Microsoft publishes nothing specific to Design ideas or this change, and no meter is documented for it.
+To access SharePoint, users need a licence that includes SharePoint, according to the [SharePoint service description](https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description). The same page lists Pages and the Organization assets library among the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High and DOD) that include SharePoint, and all SharePoint standalone plans, unless otherwise noted. Microsoft publishes no licence, price or meter specific to Design ideas or this change at the time of writing (December 2026).
 
-The cost that is visible is admin and content-owner time: reviewing what each organisation image library holds and briefing page authors. Adding an organisation assets library enables a content delivery network (CDN) for the organisation, according to the [organisation assets library page](https://learn.microsoft.com/sharepoint/organization-assets-library); that applies to the library, not to this change.
+The visible cost is admin and content-owner time: reviewing what each organisation image library holds and briefing page authors. Adding an organisation assets library enables a content delivery network (CDN) for the organisation, according to the [organisation assets library page](https://learn.microsoft.com/sharepoint/organization-assets-library); that comes with the library, not with this change.
 
 ## Scope
 
 - **Who sees it:** page authors using Design ideas on SharePoint pages, in tenants with an organisation image library.
 - **Who configures the image source:** at least a SharePoint Administrator, through SharePoint Online Management Shell. Up to 30 organisation asset libraries are allowed per organisation, all on the same site.
-- **Clouds:** the roadmap lists Worldwide, GCC, GCC High and DoD. Microsoft's sources disagree on government clouds: the organisation assets library page says the feature is not available for Microsoft 365 US Government plans, while the SharePoint service description lists the Organization assets library among features available across all plans including GCC, GCC-High and DoD unless otherwise noted.
-- **Platforms and rollout:** Desktop; General Availability and Targeted Release, as the record gives them.
-- **Prerequisite:** an organisation assets library designated as an image library; the roadmap ties the behaviour to such images being available.
+- **Clouds:** the roadmap lists Worldwide, GCC, GCC High and DoD. Microsoft's pages disagree on government clouds: the organisation assets library page says the feature is not available for Microsoft 365 US Government plans, while the SharePoint service description lists the Organization assets library among features available across all plans including GCC, GCC-High and DOD unless otherwise noted.
+- **Platforms and release:** Desktop; General Availability, as the record gives them.
+- **Prerequisite:** a library designated as an organisation assets library for images; the roadmap ties the behaviour to such images being available.
 
 ## Governance guidance
 
 ### Before rollout
+- Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images.
 - Review the images in each image library with its site owners and remove outdated logos, unapproved photos and pictures of identifiable people.
 - Decide whether any library should stop being an organisation asset library, and remove it with Remove-SPOOrgAssetsLibrary if so.
 
 ### At rollout
 - Tell intranet authors that the first three Design ideas may use organisation images and who to contact about them.
-- Check Message center for a post about this item, since the March CY2025 target has passed with the status still In development.
+- Test Design ideas on a test page to see whether your organisation images appear in the first three ideas.
 
 ### After rollout
 - Ask the brand or communications owner to sample new pages for organisation images used out of context.
-- Keep the image libraries current to keep the potential image source curated.
+- Keep the image libraries current, and allow a couple of hours to a day for a newly designated library to take effect.
 
 ## Governance controls
 
@@ -170,18 +172,24 @@ The cost that is visible is admin and content-owner time: reviewing what each or
 </tbody>
 </table>
 
-Microsoft Learn documents no admin centre setting, Set-SPOTenant parameter or Microsoft Graph SharePoint setting for Design ideas at the time of writing (December 2026), so the controls available are over the image source, not the suggestions. Designating and removing organisation asset libraries is documented in PowerShell only, and needs at least the SharePoint Administrator role. Get-SPOOrgAssetsLibrary lists the libraries. A newly designated library can take from a couple of hours to a day to be reflected. Who can add images is set by the permissions on the organisation assets site, not by these cmdlets. The SharePoint brand center uses the same libraries in the background.
+Microsoft Learn documents no SharePoint admin centre setting, Set-SPOTenant parameter or Microsoft Graph SharePoint setting for Design ideas at the time of writing (December 2026), so the documented controls are over the image source, not the suggestions. Designating and removing organisation asset libraries is documented in PowerShell, and needs at least the SharePoint Administrator role. If no -OrgAssetType is given, Add-SPOOrgAssetsLibrary designates the library as an image library by default. Changes may take from a couple of hours to a day to be reflected. Who can add images is set by the site's members and owners, not by these cmdlets.
 
 ## Open questions
 
 - Is there, or will there be, a tenant or site setting that stops Design ideas using organisation asset images while leaving the libraries in place? Watch Message center and the organisation assets library page.
 - Does Design ideas use every organisation image library, or only some, when a tenant has several?
 - When an author applies an idea with an organisation image, is the image copied into the page's site or referenced from the library?
-- Will the feature reach GCC, GCC High and DoD tenants, given that the organisation assets library page says the libraries are not available for Microsoft 365 US Government plans?
-- When will the roadmap status move on from In development, now that the March CY2025 target has passed?
+- Does the feature work in GCC, GCC High and DoD tenants, given that the organisation assets library page says the libraries are not available for Microsoft 365 US Government plans?
 
 <!-- rationale
-risk: Low. Suggestions draw on administrator-designated organization asset libraries. Confirm how Design ideas handles customized library and file permissions before relying on them to limit image visibility.
+risk: Low. Suggestions draw on organisation asset libraries that a SharePoint Administrator designates, and an author chooses whether to use an idea. Library and file permissions can be customised, so confirm how placed images behave before relying on them.
 cost: Low. The SharePoint service description lists Pages and the Organization assets library among features in all plans that include SharePoint; the only cost shown is admin time to review the image libraries.
 impact: Low. Only page authors who use Design ideas in a tenant with an organisation image library notice, and only the first three ideas change.
+-->
+
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout / command: Get-SPOOrgAssetsLibrary lists designated libraries and identifies which hold images. | Found: it will display the name and URL of the site where assets are originally stored, as well as the display name, server relative library URL, list ID, OrgAssetType and thumbnail URL for any associated libraries. | Fix: Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary for the checklist instruction to identify image libraries; this reference explicitly documents the OrgAssetType output. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to inventory designated libraries using Get-SPOOrgAssetsLibrary has no corresponding controls-table row. | Found: Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images. ... Controls cover the Design ideas switch, library designation and library removal, but not inventory. | Fix: Remove the checklist bullet 'Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images.' This inventory step has no controls-table row; do not add a row in this correction.
 -->

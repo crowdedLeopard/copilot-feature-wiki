@@ -28,6 +28,12 @@ sources:
   - title: "Agent settings in Microsoft 365 admin center"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings"
     kind: "learn"
+  - title: "Exercise – Use rules and automate agent management"
+    url: "https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules"
+    kind: "learn"
+  - title: "Policy templates"
+    url: "https://learn.microsoft.com/microsoft-agent-365/admin/policy-template"
+    kind: "learn"
   - title: "Governance and lifecycle actions for agents available in Microsoft 365 admin center"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions"
     kind: "learn"
@@ -76,9 +82,6 @@ sources:
   - title: "Understand Agents in Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/manage/copilot-agent-store"
     kind: "learn"
-  - title: "Automated lifecycle rules for agents (Microsoft 365 admin center)"
-    url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#agent-management-rules"
-    kind: "learn"
   - title: "Manual block or unblock for an agent (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents"
     kind: "learn"
@@ -95,10 +98,10 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Agents > Settings > Agent management rules > Add rule"
-      docs: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#agent-management-rules"
+      path: "Agents > Settings > Agent management rules"
+      docs: "https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules"
     api: null
-    note: "Rules include installing Microsoft agents, reassigning ownerless Agent Builder agents to the manager, blocking ownerless agents without usage, applying a template (one-time) and rejecting stale publish requests."
+    note: "Rules include installing Microsoft agents, reassigning ownerless Agent Builder agents to the manager, blocking ownerless agents without usage and rejecting stale publish requests."
   - governs: "Manual block or unblock for an agent"
     scope: "agent"
     ui:
@@ -134,7 +137,7 @@ controls:
     note: "Beta, rejection only; production use unsupported. Needs Agent 365 and CopilotPackages.ReadWrite.All. Rejects a pending title submission, not an individual user request; supply the matching version."
 confidence: "high"
 created: "2026-11-13"
-updated: "2026-12-03"
+updated: "2026-12-17"
 roadmapModified: "2026-05-12T23:00:33"
 changes:
   - date: "2026-11-13"
@@ -187,30 +190,34 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 98 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 9
+  - date: "2026-12-17"
+    note: "Corrected the rule list to the four actions Agent settings documents (apply template removed), ended the rules path at Agent management rules, marked Dynamic agent risk as preview, and noted the applyOnce mode the user-access API needs."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+version: 10
 verification:
-  status: "held"
-  date: "2026-12-16"
-  version: 9
+  status: "verified-with-gaps"
+  date: "2026-12-17"
+  version: 10
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 95
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "d3bf0b76bff2c57d9f713a4801bae39f"
+  claims: 97
+  confirmed: 97
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "2f86444a9ebc576e7667030f61a331ce"
 ---
 
 ## What's changing
 
 The **Agent settings** page in the Microsoft 365 admin center (**Agents** > **Settings**) includes **Agent management rules**: conditions that identify agents in your tenant and actions applied to them in bulk. Administrators review the affected agents before running a rule. The roadmap item names three scenarios: block risky agents, delete inactive agents and reassign ownerless agents to a manager.
 
-The Agent settings page currently lists five rule-based bulk actions: install Microsoft agents, reassign ownerless agents created with Agent Builder to the manager, block ownerless agents without usage, apply a template to agents, and reject agent publish requests older than a specified number of days. It lists no rule for deleting inactive agents. Microsoft's Agent 365 overview describes rules-based management that can block risky agents, but the settings page does not specify a risky-agent condition or its signals. Apply template is a one-time bulk operation, not a scheduled rule.
+The Agent settings page currently lists four rule-based bulk actions: install Microsoft agents, reassign ownerless agents created with Agent Builder to the manager, block ownerless agents without usage, and reject agent publish requests older than a specified number of days. It lists no rule for deleting inactive agents. Microsoft's Agent 365 overview describes rules-based management that can block risky agents, but the settings page does not specify a risky-agent condition or its signals.
 
 Rules complement the manual actions available for eligible agents in the registry, depending on platform and deployment state (Install, Block, Unblock, Uninstall, Pin for users) and the **Agents without owners** card in **All agents**. Pinning requires an agent that is already deployed to some or all users. Blocking an agent built with Agent Builder or Copilot Studio removes it from Copilot and from host apps such as Teams and Outlook; blocking a SharePoint or Foundry agent affects only its availability in Copilot Chat. Microsoft's Researcher and Analyst agents can be blocked tenant-wide but not scoped to users. The [agents admin guide](https://learn.microsoft.com/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide) separately says Researcher and Analyst are part of the core Copilot chat experience and will not fall under any agent-related settings.
 
-The roadmap marks the feature Launched, with a target of May CY2026; conditions-based lifecycle rules are a premium Microsoft Agent 365 capability, and the same page carries the Agent 365 controls (security templates, agent and plugin access by publisher, sharing, user access, tags).
+The roadmap marks the feature Launched, with a target of May CY2026; conditions-based lifecycle rules are a premium Microsoft Agent 365 capability, and the same page carries the Agent 365 controls ([security templates](https://learn.microsoft.com/microsoft-agent-365/admin/policy-template), agent and plugin access by publisher, sharing, user access, tags).
 
 ## Why it matters
 
@@ -224,7 +231,7 @@ Rules let you apply a written lifecycle policy in bulk after you have reviewed t
 - Positive: blocking risky and ownerless agents reduces the number of agents with access to data and nobody watching.
 
 **Security & identity**
-- The roadmap item names blocking of risky agents, and Microsoft's Agent 365 overview describes rules-based management that can block risky agents. The Agent settings page instead lists 'Block ownerless agents without usage' and does not specify a risky-agent condition or its signals, so confirm what a rule can act on before relying on it. For tenants with an E7 or A365 licence, the agent registry shows risk signals from Microsoft security platforms such as Microsoft Purview, Microsoft Entra and Microsoft Defender; whether a rule uses them is not specified.
+- The roadmap item names blocking of risky agents, and Microsoft's Agent 365 overview describes rules-based management that can block risky agents. The Agent settings page instead lists 'Block ownerless agents without usage' and does not specify a risky-agent condition or its signals, so confirm what a rule can act on before relying on it. For tenants with an E7 or A365 licence, the agent registry shows risk signals (Dynamic agent risk, preview) from Microsoft security platforms such as Microsoft Purview, Microsoft Entra and Microsoft Defender; whether a rule uses them is not specified.
 - Reassignment gives a manager owner rights over an agent they did not build, and applies only to Agent Builder agents; the manager may not know what it does.
 
 **Autonomy & actions**
@@ -265,7 +272,7 @@ Rules let you apply a written lifecycle policy in bulk after you have reviewed t
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Automated lifecycle rules for agents</strong><br><small>Tenant</small><br><small class="controls__note">Rules include installing Microsoft agents, reassigning ownerless Agent Builder agents to the manager, blocking ownerless agents without usage, applying a template (one-time) and rejecting stale publish requests.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › Agent management rules › Add rule <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#agent-management-rules" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Automated lifecycle rules for agents</strong><br><small>Tenant</small><br><small class="controls__note">Rules include installing Microsoft agents, reassigning ownerless Agent Builder agents to the manager, blocking ownerless agents without usage and rejecting stale publish requests.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › Agent management rules <a href="https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Manual block or unblock for an agent</strong><br><small>Agent</small><br><small class="controls__note">Graph side is beta and block only; production use is unsupported. Needs delegated CopilotPackages.ReadWrite.All (no application permission) and an Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block / Unblock <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who may use agents</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator for the signed-in user, delegated ConfigurationMonitoring.ReadWrite.All for the calling app, delegated CopilotPolicySettings.ReadWrite on the TCM service principal with tenant-wide consent (consentType AllPrincipals).</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Approving or rejecting agent publish requests</strong><br><small>Tenant</small><br><small class="controls__note">Beta, rejection only; production use unsupported. Needs Agent 365 and CopilotPackages.ReadWrite.All. Rejects a pending title submission, not an individual user request; supply the matching version.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › Requests › agent › Publish to store / Reject submission <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests#actions-for-requested-agents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{packageId}/reject</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-reject" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -275,6 +282,8 @@ Rules let you apply a written lifecycle policy in bulk after you have reviewed t
 As of November 2026, Microsoft documents no API for configuring these admin-center rules, so keep a record of rule definitions and changes by hand. The Package Management API supports block, unblock and ownership reassignment for individual packages; its mutation endpoints are preview. It requires a Microsoft Agent 365 licence, and its calls act on one package, not on a rule.
 
 The block call is beta and Microsoft states that use of beta APIs in production applications is not supported. It requires the delegated permission CopilotPackages.ReadWrite.All; application permissions are not available. Roles are set out in [Agent 365 roles and permissions](https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms).
+
+The configurationMonitors call for user access is preview, and production use is unsupported. It changes the setting only with mode set to applyOnce (the default is monitorOnly) and a baseline resource of type microsoft.agent.useraccess, resourceVersion 1, whose userAssignmentCategory is everyone or noOne ([Supported Agent resources for Tenant Configuration Management](https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type)).
 
 Agents built in Copilot Studio can also be governed by sharing limits, which you configure as a Managed Environments control in the Power Platform admin center. Sharing limits apply only to agents that require authentication, are enforced when users try to share, and do not affect users who already had access before the rules were applied. See [Control how agents are shared](https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits).
 
@@ -290,15 +299,10 @@ cost: Medium. Conditions-based lifecycle rules are a premium Agent 365 capabilit
 impact: Medium. Users can lose agents; managers inherit ownership.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; controls[0].note; Governance controls table / behaviour: The current Agent settings page lists five rule-based bulk actions, including applying a template. | Found: - Install Microsoft agents - Reassign ownerless agents created with Agent Builder to manager - Block ownerless agents without usage - Reject agent publish requests older than a specified number of days | Fix: Change 'five rule-based bulk actions' to 'four rule-based bulk actions' and remove 'apply a template to agents' from that list. Remove 'applying a template (one-time)' from controls[0].note and the corresponding rendered table note. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings
-- [unsupported, major] What's changing / behaviour: Apply template is a one-time bulk operation rather than a scheduled rule. | Found: Searched: "Agent management rules" "template" notifications scope; site:learn.microsoft.com/microsoft-agent-365 "Apply template" "one-time". Opened agent-settings and policy-template; neither documents this one-time bulk operation. | Fix: Remove 'Apply template is a one-time bulk operation, not a scheduled rule.' Current documentation does not establish that operation.
-- [unsupported, blocker] controls[0].ui; Governance controls table / admin-path: The lifecycle-rule route is Agents > Settings > Agent management rules > Add rule. | Found: Searched: "Agent management rules" "Add rule"; site:learn.microsoft.com/microsoft-agent-365/admin/agent-settings "rule". Read agent-settings and exercise-use-rules. Neither documents an Add rule step. | Fix: Replace the UI path and rendered path with 'Agents > Settings > Agent management rules', ending on the documented control page. Cite https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules for that route; do not retain the unsupported Add rule label.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: Agent management rules are under Agents > Settings > Agent management rules in the Microsoft 365 admin center. | Found: In the navigation pane, select **Agents** > **Settings** > **Agent management rules**. | Fix: Add https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules to sources for the documented route to Agent management rules. | Source: https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules
-- [supported, minor] What's changing: final paragraph / admin-path: Agent settings also provides security templates. | Found: In the navigation pane, expand **Agents**. 3. Select **Settings** > **Templates** > **Add a New Template**. | Fix: Cite https://learn.microsoft.com/microsoft-agent-365/admin/policy-template for security templates, which the current Agent settings article no longer lists in its overview. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/policy-template
-- [supported, minor] Risk assessment: Security & identity / behaviour: The registry surfaces risk signals from Microsoft Purview, Microsoft Entra and Microsoft Defender. | Found: Dynamic agent risk (preview) combines correlated signals from Microsoft Entra ID Protection, Microsoft Defender, and Microsoft Purview | Fix: Add '(Dynamic agent risk, preview)' after 'the agent registry shows risk signals' so the briefing preserves the source's preview qualification. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
-- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can configure agent user access. | Found: applies a desired-state baseline once in `applyOnce` mode. ... mode ... defaults to `monitorOnly`. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call. Append to controls[2].note and its rendered note: 'Preview; production use unsupported. Set mode to applyOnce and supply baseline.resources with resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne.' The setting schema is at the already cited https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].ui; Governance guidance; What's changing / admin-path: Agent management rules are at Microsoft 365 admin center > Agents > Settings > Agent management rules. | Found: In the navigation pane, select Agents > Settings > Agent management rules. ... Select the Reassign ownerless agents created with Agent Builder to manager rule. ... Select Run. | Fix: Keep the correct path to the rules page; add to controls[0].note: 'For reassignment, select Reassign ownerless agents created with Agent Builder to manager, select the agents, and select Run.' | Source: https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules
+- [supported, minor] controls[2].api; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can change agent user access using an applyOnce baseline. | Found: applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Add to controls[2].note: 'Set mode to applyOnce and baseline.resources to microsoft.agent.useraccess, resourceVersion 1, with properties.valueObject.userAssignmentCategory set to everyone or noOne; this resource governs agents built by Microsoft and the organization.' The prose and https://learn.microsoft.com/graph/utcm-agent-resources already support these properties. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] What's changing; Risk assessment; Open questions / absence: The Agent settings article does not specify a risky-agent condition. | Found: Searched: "Agent management rules" "risk" "signals". Read Agent settings and exercise-use-rules. Settings lists ownerless agents without usage; the training exercise separately lists Block agents that are confirmed compromised. | Fix: After the settings-article caveat, add: 'The cited training exercise separately lists Block agents that are confirmed compromised among the default available rules, so Microsoft's documented rule lists differ.' Cite https://learn.microsoft.com/training/modules/agent-365-govern/exercise-use-rules.
 -->

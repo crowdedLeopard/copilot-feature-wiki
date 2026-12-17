@@ -4,12 +4,12 @@ slug: "microsoft-teams-expanded-markdown-support-in-microsoft-teams"
 roadmapId: 576199
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams adds a Markdown compose mode to chats and channels, with general availability now planned from early February 2027. Users choose it from the compose box; Microsoft's notice says no admin action is required. No admin setting for it is documented."
+summary: "Teams adds a Markdown compose mode to chats and channels, with public preview planned from early January 2027 and general availability from early February 2027. Users choose it themselves; Microsoft's notice says no admin action is required."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Desktop","Mac","Web"]
-targetDate: "January CY2027"
+targetDate: "February CY2027"
 previewDate: "January CY2027"
 risk: "low"
 cost: "low"
@@ -20,7 +20,7 @@ licensing:
   model: "included"
   notes: "Each user in the organisation must have a Teams licence before they can use Teams, except for joining meetings anonymously. No licence requirement specific to Markdown compose mode is published as of December 2026."
 audiences: ["m365-admin","service-owner","change-adoption"]
-tags: ["teams","user-experience","markdown","gcc","gcc-high","dod"]
+tags: ["teams","user-experience","markdown","messaging-policy","gcc","gcc-high","dod"]
 sources:
   - title: "Microsoft 365 Roadmap 576199"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=576199"
@@ -44,7 +44,7 @@ sources:
     url: "https://learn.microsoft.com/purview/retention-policies-teams"
     kind: "learn"
 videos: []
-related: []
+related: ["messaging-policy"]
 controls:
   - governs: "Whether users can use the Markdown compose mode"
     scope: "tenant"
@@ -53,8 +53,8 @@ controls:
     note: "No admin setting for Markdown compose mode is documented at the time of writing (December 2026). MC1562278 says users choose the mode from the compose box."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-12-16"
-roadmapModified: "2026-11-30T23:56:15"
+updated: "2026-12-17"
+roadmapModified: "2026-12-17T00:02:14"
 changes:
   - date: "2026-11-21"
     note: "First briefing for this item, based on Message Center post MC1562278 and the roadmap record."
@@ -84,28 +84,32 @@ changes:
     note: "MC1562278 was updated on 16 December 2026: general availability now runs from early February 2027 to late March 2027 (previously mid-January to late February); the roadmap still gives January CY2027. Controls and licensing re-checked."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
-version: 7
+  - date: "2026-12-17"
+    note: "The roadmap's general availability target moved to February CY2027 and now matches MC1562278's early February 2027 start; controls and licensing re-checked in December 2026."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 8
 verification:
   status: "verified"
-  date: "2026-12-16"
-  version: 7
+  date: "2026-12-17"
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "a72d4a2c3820b73a9607b07e04872409"
+  hash: "06f73cd36eabe226faca87e8b86d0634"
 ---
 
 ## What's changing
 
-Microsoft Teams is adding an updated Markdown compose experience to chats and channels. Users select **Format in Markdown** from the compose box's **Actions and apps (+)** menu. In that mode the Markdown syntax stays visible and editable as they write, instead of formatting rendering automatically as they type.
+Microsoft Teams is adding an updated Markdown compose experience to chats and channels. According to Microsoft's notice MC1562278, users will select **Format in Markdown** from the compose box's **Actions and apps (+)** menu. In that mode the Markdown syntax stays visible and editable as they write, instead of formatting rendering automatically as they type.
 
-Microsoft's notice MC1562278 lists what the updated experience includes: a dedicated Markdown toolbar for inserting formatting syntax, a **Preview message** option to see the rendered formatting before sending, and **Format in rich text** in the same menu to return to rich text authoring. Teams remembers the selected compose mode and applies it across chats and channels until the user switches modes.
+The notice lists what the updated experience includes: a dedicated Markdown toolbar for inserting formatting syntax, a **Preview message** option to see the rendered formatting before sending, and **Format in rich text** in the same menu to return to rich text authoring. Teams remembers the selected compose mode and applies it across chats and channels until the user switches modes.
 
-The notice, updated on 16 December 2026, gives a public preview beginning in early January 2027 (previously mid-December 2026) and expected to complete by mid-January 2027 (previously late December 2026), and general availability for Worldwide, GCC, GCC High and DoD beginning in early February 2027 (previously mid-January) and expected to complete by late March 2027 (previously late February), on Teams for Windows, Mac and web. The roadmap record still lists the item as In development, with a preview target of January CY2027 and a general availability target of January CY2027, so the notice and the record now disagree on general availability. Microsoft Learn does not describe this compose-box feature at the time of writing (December 2026), so the behaviour above is the notice's and the roadmap's description.
+The notice, updated on 16 December 2026, gives a public preview beginning in early January 2027 and expected to complete by mid-January 2027, and general availability for Worldwide, GCC, GCC High and DoD beginning in early February 2027 and expected to complete by late March 2027, on Teams for Windows, Mac and web. The roadmap record lists the item as In development, with a preview target of January CY2027 and a general availability target of February CY2027, which now agrees with the notice. Microsoft Learn does not describe this compose-box feature at the time of writing (December 2026), so the behaviour above is the notice's and the roadmap's description.
 
 ## Why it matters
 
@@ -116,7 +120,7 @@ The practical effects are on support and training: a user who switches to Markdo
 ## Risk assessment
 
 **Data exposure**
-- No new data source is described: the feature changes how users compose messages in chats and channels they already use. Teams chats and channel messages are covered by retention policies configured for the **Teams channel messages** and **Teams chats** locations, which is where these messages are sent. Whether compliance copies hold the Markdown source or the rendered text is not documented; see Open questions.
+- No new data source is described: the feature changes how users compose messages in chats and channels they already use. Teams chats and channel messages are covered by retention policies configured for the **Teams channel messages** and **Teams chats** locations. Whether compliance copies hold the Markdown source or the rendered text is not documented; see Open questions.
 
 **Security & identity**
 - No change to identity or sign-in is described. The notice identifies no compliance considerations and asks organisations to review as appropriate.
@@ -126,7 +130,7 @@ The practical effects are on support and training: a user who switches to Markdo
 
 **Change & support**
 - The compose mode is remembered across chats and channels until the user switches modes, so a user can leave Markdown mode on and see syntax everywhere. Prepare a one-line answer for the service desk: select **Format in rich text** from the same menu to switch back.
-- The general availability window has moved again, to early February 2027 through late March 2027 (previously mid-January to late February), so time user communications to the notice rather than to the roadmap's January CY2027 target.
+- The rollout has moved several times; the notice now gives general availability from early February 2027 to late March 2027, so time user communications to the notice.
 
 ## Cost and licensing
 
@@ -140,7 +144,7 @@ The cost the sources show is indirect: communicating the change, updating user h
 
 **Clouds.** The roadmap record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, and the notice gives general availability for the same four.
 
-**Rollout.** Public preview from early January 2027 to mid-January 2027, then general availability from early February 2027 to late March 2027, per the notice as updated on 16 December 2026. The roadmap record lists the release phases General Availability and Preview, status In development, and a preview target and general availability target both of January CY2027.
+**Rollout.** Public preview from early January 2027 to mid-January 2027, then general availability from early February 2027 to late March 2027, per the notice as updated on 16 December 2026. The roadmap record lists the release phases General Availability and Preview, status In development, a preview target of January CY2027 and a general availability target of February CY2027.
 
 **Prerequisites.** None are stated in the notice or the roadmap record beyond the Teams licence every Teams user needs.
 
@@ -148,7 +152,7 @@ The cost the sources show is indirect: communicating the change, updating user h
 
 ### Before rollout
 - Brief the service desk and Teams champions on selecting **Format in Markdown** and **Format in rich text** from the compose box's **Actions and apps (+)** menu, and on turning on **Preview message** before sending, as MC1562278 describes.
-- Reschedule user communications for the notice's public preview from early January 2027 and general availability from early February 2027 to late March 2027.
+- Schedule user communications for the notice's public preview from early January 2027 and general availability from early February 2027 to late March 2027.
 - Assign someone to send test messages in both modes from a pilot account and compare how they look to recipients on Windows, Mac and web.
 
 ### At rollout
@@ -170,7 +174,7 @@ The cost the sources show is indirect: communicating the change, updating user h
 </tbody>
 </table>
 
-The table has one row because Microsoft Learn documents no setting for this feature at the time of writing (December 2026). The messaging policy settings list in the Teams admin center covers chat features such as **Edit sent messages**, **Use Giphy in conversations**, **URL previews** and **Text predictions**, but no Markdown or compose-mode setting, and neither Set-CsTeamsMessagingPolicy nor Set-CsTeamsMessagingConfiguration has a parameter for it. The -AllowSmartCompose parameter of Set-CsTeamsMessagingPolicy governs text predictions for chat messages, not this compose mode.
+The table has one row because Microsoft Learn documents no setting for this feature at the time of writing (December 2026). The messaging policy settings list in the Teams admin center (see [Teams messaging policy](/concepts/messaging-policy/)) covers chat features such as **Edit sent messages**, **Use Giphy in conversations**, **URL previews** and **Text predictions**, but no Markdown or compose-mode setting, and neither Set-CsTeamsMessagingPolicy nor Set-CsTeamsMessagingConfiguration has a parameter for it.
 
 Because the notice describes the mode as a user's choice from the compose box, the practical control is communication and support readiness.
 
@@ -179,10 +183,10 @@ Because the notice describes the mode as a user's choice from the compose box, t
 - Will Microsoft add a messaging policy setting or tenant control for the Markdown compose mode? Watch Message center and the Teams messaging policies page on Microsoft Learn.
 - Do compliance copies of messages composed in Markdown mode, as searched in eDiscovery and reviewed in communication compliance, hold the Markdown source or the rendered text? Watch the Microsoft Purview retention for Teams page.
 - How will recipients on Teams mobile clients, which the notice does not list, see messages composed in Markdown mode?
-- Will the roadmap item's January CY2027 general availability target move to match the notice's early February 2027 start? Watch the roadmap item and MC1562278.
+- Will the late March 2027 completion of general availability hold, given the notice's dates have moved several times? Watch MC1562278 and the roadmap item.
 
 <!-- rationale
-risk: Low. Users choose the mode themselves in the compose box, Microsoft's notice MC1562278 identifies no compliance considerations, and the notice describes user-selected message authoring and identifies no new data source.
+risk: Low. Users choose the mode themselves in the compose box, and Microsoft's notice MC1562278 describes user-selected message authoring, identifies no new data source and identifies no compliance considerations.
 cost: Low. The only cost the sources show is admin and service desk time; Teams already needs a Teams licence per user, and no licence or meter specific to this feature is published.
 impact: Low. Nothing changes for a user until they select Format in Markdown, so mainly people who choose to write in Markdown will notice; the choice is then remembered across chats and channels.
 -->

@@ -4,8 +4,8 @@ title: "Viva Feature Access Management (VFAM): who gets which Viva feature?"
 slug: "viva-feature-access-management"
 summary: "VFAM is the policy system that switches individual Viva and Microsoft 365 features, or types of data processing, on or off for the whole tenant, for groups or for named users. Administrators use it to decide who reaches Insights, Pulse, Skills and Copilot features in Viva."
 created: "2026-11-21"
-updated: "2026-12-16"
-version: 4
+updated: "2026-12-17"
+version: 5
 tags: ["viva-feature-access-management","admin-controls","m365-admin-center","powershell","policy","governance","analytics","viva-insights","viva-pulse"]
 covers: []
 sources:
@@ -26,6 +26,12 @@ sources:
     kind: "learn"
   - title: "Control access to Microsoft Copilot in Viva"
     url: "https://learn.microsoft.com/viva/copilot/copilot-access-management"
+    kind: "learn"
+  - title: "Microsoft Copilot in Viva Goals"
+    url: "https://learn.microsoft.com/viva/goals/copilot-intro"
+    kind: "learn"
+  - title: "Set up roles and access in Agent 365 Business Analytics (Frontier)"
+    url: "https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access"
     kind: "learn"
 related: ["microsoft-viva-new-overview-experience-in-agent-dashboard","m365-copilot-export-copilot-metrics-in-the-copilot-dashboard","auditing","frontier-program"]
 controls:
@@ -98,7 +104,10 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Copilot > app > Org-wide setting > Manage > On or Off"
       docs: "https://learn.microsoft.com/viva/copilot/copilot-access-management"
-    api: null
+    api:
+      kind: "powershell"
+      call: "Add-VivaModuleFeaturePolicy -ModuleId <module ID> -FeatureId <feature ID> -Name <policy name> -IsFeatureEnabled $false -Everyone"
+      docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy"
     note: "Stays in sync with VFAM policies; custom policies for people or groups can override it."
   - governs: "Whether the Agent Dashboard is available (an example of a feature-specific VFAM path)"
     scope: "tenant"
@@ -134,18 +143,22 @@ changes:
     note: "Rewritten after re-checking Microsoft Learn: adds the two-layer precedence order, a soft-disable row, the Copilot settings org-wide control, the 256-character name limit and the conflicting People Skills admin center guidance."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 95 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-17"
+    note: "Corrected the Copilot org-wide row: the tenant-wide setting can also be scripted with Add-VivaModuleFeaturePolicy -Everyone, as Microsoft documents for Copilot in Viva Goals."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
 verification:
-  status: "held"
-  date: "2026-12-16"
-  version: 4
+  status: "verified"
+  date: "2026-12-17"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 94
+  claims: 100
+  confirmed: 100
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "891dca5608e8f8db556d04d898ce9279"
+  contradicted: 0
+  attempts: 0
+  hash: "93e32b91c3ec8b815651af6dfe52db69"
 ---
 
 ## What it is
@@ -200,7 +213,7 @@ Policy creation requires a supported version of Microsoft 365 or a Viva Suite li
 <tr><td data-label="Control"><strong>Whether users start opted out but can opt in (soft disable)</strong><br><small>User</small><br><small class="controls__note">Needs module 3.8.0-Preview2 or later; IsUserOptedInByDefault can be set only when IsUserControlEnabled is $true.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId &lt;module ID&gt; -FeatureId &lt;feature ID&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Changing an existing policy's setting or audience</strong><br><small>Tenant</small><br><small class="controls__note">Values for -UserIds, -GroupIds or -Everyone overwrite existing members.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › More actions › Edit policy <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-VivaModuleFeaturePolicy -ModuleId &lt;module ID&gt; -FeatureId &lt;feature ID&gt; -PolicyId &lt;policy ID&gt; -GroupIds &lt;groups&gt;</code> <a href="https://learn.microsoft.com/viva/manage-access-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Removing a policy</strong><br><small>Tenant</small><br><small class="controls__note">Get the policy ID with Get-VivaModuleFeaturePolicy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › policy › Delete policy <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Remove-VivaModuleFeaturePolicy -ModuleId &lt;module ID&gt; -FeatureId &lt;feature ID&gt; -PolicyId &lt;policy ID&gt;</code> <a href="https://learn.microsoft.com/viva/manage-access-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Org-wide default for Copilot features in a Viva app</strong><br><small>Tenant</small><br><small class="controls__note">Stays in sync with VFAM policies; custom policies for people or groups can override it.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › app › Org-wide setting › Manage › On or Off <a href="https://learn.microsoft.com/viva/copilot/copilot-access-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Org-wide default for Copilot features in a Viva app</strong><br><small>Tenant</small><br><small class="controls__note">Stays in sync with VFAM policies; custom policies for people or groups can override it.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › app › Org-wide setting › Manage › On or Off <a href="https://learn.microsoft.com/viva/copilot/copilot-access-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId &lt;module ID&gt; -FeatureId &lt;feature ID&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Agent Dashboard is available (an example of a feature-specific VFAM path)</strong><br><small>Tenant</small><br><small class="controls__note">Public preview. The AI admin can set it at tenant, group or user level; the Viva Insights web app control must also be on.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Access Management › Turn Advanced Insights on or off › Feature access management › Agent Dashboard › Add policy <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AgentDashboard -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -227,11 +240,3 @@ Policy creation requires a supported version of Microsoft 365 or a Viva Suite li
 - What default state applies to each feature? The feature table does not list it.
 - Which operation names do VFAM policy changes record in the Microsoft Purview audit log? The VFAM pages point to the change logs without naming events.
 - Can the admin center set soft disable, and can it create People Skills policies? The two Microsoft pages disagree on People Skills, and soft disable is documented only through PowerShell (`IsUserOptedInByDefault`).
-
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[6].api; Governance controls, Copilot org-wide row / absence: Automation for the org-wide default of Copilot features in a Viva app is not documented. | Found: Update tenant policy to disable access to Copilot in Viva Goals for everyone. | Add-VivaModuleFeaturePolicy -ModuleId VivaGoals -FeatureId CopilotInVivaGoals -Name <PolicyName> -IsFeatureEnabled $false -Everyone | Fix: Replace controls[6].api null with kind powershell, call 'Add-VivaModuleFeaturePolicy -ModuleId <module ID> -FeatureId <feature ID> -Name <policy name> -IsFeatureEnabled $false -Everyone', and docs https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy. This is the documented tenant-wide VFAM operation; https://learn.microsoft.com/viva/goals/copilot-intro explicitly maps it to the Copilot org-wide setting. Update the matching rendered table cell. | Source: https://learn.microsoft.com/viva/goals/copilot-intro
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: How it works, management surfaces / behaviour: The Microsoft 365 admin center and Exchange Online PowerShell manage the same policies. | Found: the Microsoft 365 admin center or Exchange Online PowerShell. Both use the same policies, so a policy created in one place can be seen and edited in the other. | Fix: Add https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access to sources; its VFAM controls section explicitly states that the two surfaces use the same policies. | Source: https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access
--->

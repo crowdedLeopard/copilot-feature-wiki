@@ -5,7 +5,7 @@ roadmapId: 581866
 topic: "modern-work"
 products: ["Microsoft Teams","Planner"]
 summary: "Microsoft plans to let users add Planner as a tab in Teams shared and private channels in GCC, GCC High and DoD, targeted for January CY2027. Admins should check who could see plans in these channels before it lands."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Desktop","Mac","Web"]
@@ -107,7 +107,7 @@ controls:
     note: "External members or teams already added keep access even when set to FALSE, per the cmdlet reference."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-26"
+updated: "2026-12-17"
 roadmapModified: "2026-11-20T23:20:27"
 changes:
   - date: "2026-11-26"
@@ -126,6 +126,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-17"
+  lastSeen: "2026-12-17"
 version: 3
 verification:
   status: "verified-with-gaps"

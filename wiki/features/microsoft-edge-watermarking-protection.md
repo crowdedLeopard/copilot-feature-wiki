@@ -4,12 +4,12 @@ slug: "microsoft-edge-watermarking-protection"
 roadmapId: 547827
 topic: "modern-work"
 products: ["Microsoft Edge"]
-summary: "Edge for Business will overlay a fixed watermark on content that a DLP policy restricts. Admins turn it on per user group in the Edge management service. Learn documents it as a preview; the roadmap targets December CY2026."
+summary: "Edge for Business will overlay a fixed watermark on content that a DLP policy restricts. Admins turn it on per user group in the Edge management service. Learn documents it as a preview; the roadmap targets March CY2027."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "March CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -50,8 +50,8 @@ controls:
     note: "Requires the Microsoft Edge Administrator role. The preview page says to scope the profile to user identity, not device. Preview feature; labels may change."
 confidence: "high"
 created: "2026-11-22"
-updated: "2026-11-22"
-roadmapModified: "2026-10-15T22:47:30"
+updated: "2026-12-17"
+roadmapModified: "2026-12-17T00:06:28"
 changes:
   - date: "2026-11-22"
     note: "First briefing on Edge watermarking: documented as a preview, enforcement-triggered, with an Edge management service toggle and no documented API."
@@ -65,19 +65,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-14"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
-version: 2
+  - date: "2026-12-17"
+    note: "Roadmap target moved from December CY2026 to March CY2027; removed checklist steps on inventorying Purview and Intune policies, Targeted Release and edge://policy that had no row in the controls table."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-14"
-  version: 2
+  status: "verified"
+  date: "2026-12-17"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "93d304f5183dae013d8279bc282ec181"
+  hash: "4dd426864c3002e25bbb2dd1f8507720"
 ---
 
 ## What's changing
@@ -88,7 +92,7 @@ The Learn page is marked "In Preview" and describes the preview, not a final des
 
 The watermark follows enforcement, not classification. The page says a watermark appears only when a policy applies an actual restriction action (for example block copy, block upload or block print) from a DLP provider: a Purview label policy, a Purview session policy, an eDLP Purview policy or Intune. It is not rendered when a sensitivity label applies no restriction, or when the matching DLP policy is set to Audit only.
 
-The roadmap record shows the item as In development, targeted for December CY2026, General Availability, Worldwide (Standard Multi-Tenant), platform Web. Microsoft's dates are targets.
+The roadmap record shows the item as In development, targeted for March CY2027, General Availability, Worldwide (Standard Multi-Tenant), platform Web. Microsoft's dates are targets.
 
 ## Why it matters
 
@@ -122,7 +126,7 @@ A separate Learn page on DLP features in Edge says its guidance applies to Micro
 
 ## Scope
 
-The roadmap lists Worldwide (Standard Multi-Tenant), platform Web and the General Availability phase. Microsoft's roadmap target is December CY2026, and the Learn page already documents a preview.
+The roadmap lists Worldwide (Standard Multi-Tenant), platform Web and the General Availability phase. Microsoft's roadmap target is March CY2027, and the Learn page already documents a preview.
 
 Prerequisites from the preview page are Edge 142 or later, E5 (preferred) or E3, Targeted Release and access to the Edge management service. The Edge management service page says you must be a Microsoft Edge Administrator to use it in the Microsoft 365 admin center. The profile must be assigned to a user group and scoped to user identity, not device.
 
@@ -131,8 +135,7 @@ The DLP features page describes a second route: a configuration policy of type C
 ## Governance guidance
 
 ### Before rollout
-- Inventory which Purview label, session and eDLP policies and which Intune app protection policies carry a block action, since the page says audit-only policies draw no watermark.
-- Check that pilot devices run Edge 142 or later, and that Targeted Release is enabled for the tenant.
+- Check that pilot devices run Edge 142 or later.
 - Pick a pilot Microsoft Entra group and confirm the profile will be scoped to user identity, not device.
 - Draft a user notice explaining that the user name and a timestamp appear on screen, in print and in screenshots.
 
@@ -142,7 +145,6 @@ The DLP features page describes a second route: a configuration policy of type C
 - Test one block-action policy and one audit-only policy to see the difference users will see.
 
 ### After rollout
-- Open `edge://policy` on a pilot device to confirm the watermarking policy is applied and the user is in scope.
 - Review support tickets for "no watermark" and check each one for an audit-only action first.
 - Re-read the Learn page at general availability, because the preview limits and text options may change.
 
@@ -173,10 +175,4 @@ By default, conflicting device GPO or MDM policies override Edge management serv
 risk: Low. The watermark is a visible deterrent, and the Learn page says it appears only where a policy applies a restriction action, so it does not replace blocking or auditing. The default at general availability is not stated.
 cost: Low. The Learn preview page lists Microsoft 365 E5 (preferred) or E3 licensing and Edge 142 or later as requirements and names no separate price or meter, so the known cost is admin time and user communication.
 impact: Low. Only users in the groups an admin assigns the setting to will see the watermark, on content that a policy restricts; the default at general availability is not stated.
--->
-
-<!-- verifier-findings (2026-12-14, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, After rollout; Governance controls table / consistency: The governance checklist names controls to inventory or check that do not appear in the controls table. | Found: Checklist: 'Inventory which Purview label, session and eDLP policies and which Intune app protection policies carry a block action'; 'Targeted Release is enabled'; 'Open edge://policy'. Table: only 'Whether Watermarking is turned on for a group of users'. | Fix: Remove the first Before rollout bullet about inventorying Purview and Intune policies. In its second bullet, remove ', and that Targeted Release is enabled for the tenant'. Remove the first After rollout bullet about edge://policy. Do not add controls-table rows.
 -->

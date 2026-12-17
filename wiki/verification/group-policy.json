@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Group Policy: which settings reach Windows users and computers in Active Directory, and who sets them",
   "status": "verified",
-  "date": "2026-12-14",
+  "date": "2026-12-17",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,19 +15,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 92,
-    "confirmed": 92,
+    "claims": 93,
+    "confirmed": 93,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The page passes verification against Microsoft documentation. Its control paths, commands, licensing statements and published limits are supported, and it explicitly identifies Microsoft's conflicting link-order example.",
+  "summary": "The documented controls, commands, permissions and limits are supported. The updated Microsoft Edge article still gives the stated template installation locations and policy path; the flagged GPO-link path is also documented.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What it is",
+      "where": "What it is",
       "type": "behaviour",
       "claim": "Group Policy is a Windows feature for centralized management of operating systems, applications and user settings.",
       "status": "supported",
@@ -38,61 +38,50 @@
     },
     {
       "n": 2,
-      "where": "summary; What it is: Administrative Templates",
+      "where": "summary",
       "type": "behaviour",
-      "claim": "Group Policy Administrative Templates configure registry-based policy settings.",
+      "claim": "Group Policy applies registry-based settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
-      "quote": "This article discusses how to use the new .admx and .adml files to create and administer registry-based policy settings in Windows.",
+      "source": "https://learn.microsoft.com/powershell/module/grouppolicy/set-gpregistryvalue?view=windowsserver2025-ps",
+      "quote": "The policy setting configures keys or values in the registry on the client computer when the GPO is applied.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What it is",
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Administrators link GPOs to Active Directory sites, domains and OUs to scope settings to users and computers.",
+      "claim": "Administrators store Group Policy settings in GPOs when using Active Directory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview",
-      "quote": "You can link GPOs to various levels within the AD hierarchy, such as sites, domains, and organizational units (OUs), which define their scope of application.",
+      "quote": "When you use Group Policy with Active Directory (AD), you store Group Policy settings in a Group Policy Object (GPO).",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; controls[2].governs",
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Security filtering refines which users and computers receive and apply a GPO.",
+      "claim": "Linking GPOs to Active Directory sites, domains or OUs determines which users and computers receive their settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
-      "quote": "Security filtering enables you to refine which users and computers receive and apply the policy settings in a GPO.",
+      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope",
+      "quote": "By linking a GPO to a site, domain, or OU, you control which users and computers within those containers receive the policy settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "summary; Risks and limits: Precedence surprises",
+      "where": "What it is: The GPO",
       "type": "behaviour",
-      "claim": "GPO precedence determines which conflicting setting applies.",
+      "claim": "The Group Policy container is stored in the domain partition of Active Directory.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
-      "quote": "The sequence of GPO processing is crucial because each subsequent policy application can override settings applied by earlier policies.",
+      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview",
+      "quote": "The Group Policy container is stored in the domain partition of Active Directory",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What it is: The GPO",
-      "type": "behaviour",
-      "claim": "Each domain GPO has a Group Policy container stored in the domain partition of Active Directory.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview",
-      "quote": "A GPO consists of two main components: the Group Policy container and the Group Policy template. The Group Policy container is stored in the domain partition of Active Directory",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "What it is: The GPO",
       "type": "behaviour",
       "claim": "The Group Policy template is stored in SYSVOL on each domain controller.",
@@ -103,10 +92,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "What it is: The GPO",
       "type": "behaviour",
-      "claim": "GPO settings are split into computer settings and user settings.",
+      "claim": "GPO settings are split between computer and user settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview",
       "quote": "Policy settings are categorized into those that apply to a computer and those that apply to a user.",
@@ -114,10 +103,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "What it is: The GPO",
       "type": "behaviour",
-      "claim": "Client-side extensions apply GPO settings, including registry updates.",
+      "claim": "Client-side extensions apply settings on devices, including registry updates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview",
       "quote": "A Client-side extension (CSE) applies the specific settings dictated by the GPOs, managing tasks like registry updates and security configurations.",
@@ -125,7 +114,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "What it is: Links and precedence",
       "type": "behaviour",
       "claim": "A GPO cannot be linked directly to a user object.",
@@ -136,13 +125,24 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "What it is: Links and precedence",
+      "type": "behaviour",
+      "claim": "The local GPO is processed first.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
+      "quote": "1. The local GPO is applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
       "where": "What it is: Links and precedence",
       "type": "behaviour",
-      "claim": "Processing proceeds from the local GPO through site, domain and OU GPOs.",
+      "claim": "Site GPOs are processed before domain GPOs, followed by OU GPOs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
-      "quote": "1. The local GPO is applied.\n2. GPOs linked to sites are applied.\n3. GPOs linked to domains are applied.\n4. GPOs linked to organizational units (OUs) are applied.",
+      "quote": "2. GPOs linked to sites are applied.\n3. GPOs linked to domains are applied.\n4. GPOs linked to organizational units (OUs) are applied.",
       "severity": null,
       "fix": null
     },
@@ -163,8 +163,8 @@
       "type": "behaviour",
       "claim": "Within a container, the lowest link-order number has precedence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
-      "quote": "The GPO link with the lowest link order in the Group Policy Object Links list has precedence by default.",
+      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console",
+      "quote": "Links with the lowest number have higher precedence for a given site, domain, or OU.",
       "severity": null,
       "fix": null
     },
@@ -172,16 +172,16 @@
       "n": 14,
       "where": "What it is: Links and precedence",
       "type": "behaviour",
-      "claim": "The scope page's example instead calls GPO1, third in its GPLink list, highest precedence, conflicting with the processing and GPMC descriptions.",
+      "claim": "The scope page's example labels GPO1, third in its GPLink-order list, highest precedence, unlike the processing and GPMC descriptions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope",
+      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope#gplink-attribute",
       "quote": "The GPLink order might look like this: ... 3rd (GPO1): ... The application order might look like this: ... 1st (GPO1): ... (applied last, highest precedence)",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What it is: Links and precedence; Governance controls: Enforced and Block Inheritance",
+      "where": "What it is: Links and precedence; Governance controls",
       "type": "behaviour",
       "claim": "An enforced GPO link takes precedence over Block Inheritance on a lower container.",
       "status": "supported",
@@ -194,7 +194,7 @@
       "n": 16,
       "where": "What it is: Security filtering; controls[2].note",
       "type": "default",
-      "claim": "Authenticated Users has Read and Apply group policy permissions on every domain GPO by default.",
+      "claim": "Authenticated Users has Read permission on all GPOs in the domain by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/windows-server/group-policy/cannot-apply-user-gpo-when-computer-objects-dont-have-read-permissions",
       "quote": "By default, the Authenticated Users group has Read and Apply group policy permissions for all GPOs in the domain.",
@@ -203,20 +203,42 @@
     },
     {
       "n": 17,
-      "where": "What it is: Security filtering",
+      "where": "What it is: Security filtering; controls[2].note",
       "type": "default",
-      "claim": "A linked setting applies to all user and computer objects in its container by default, unless its scope is narrowed.",
+      "claim": "Authenticated Users has Apply group policy permission on all GPOs in the domain by default.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "By default, a setting is applied to all user and computer objects within the container to which it's linked, but you can use security filtering to narrow the scope of the policy's application to a subset of users or computers.",
+      "source": "https://learn.microsoft.com/troubleshoot/windows-server/group-policy/cannot-apply-user-gpo-when-computer-objects-dont-have-read-permissions",
+      "quote": "By default, the Authenticated Users group has Read and Apply group policy permissions for all GPOs in the domain.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "What it is: Security filtering; summary",
+      "type": "behaviour",
+      "claim": "A linked GPO reaches users and computers in its container by default, with security filtering able to narrow application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
+      "quote": "By default, Group Policy is inherited and cumulative, and it affects all computers and users in an Active Directory (AD) container and its children.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What it is: Administrative Templates",
       "type": "behaviour",
-      "claim": "Administrative Templates consist of ADMX files and language-specific ADML files.",
+      "claim": "Administrative Templates use ADMX files to describe registry-based policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
+      "quote": "This article discusses how to use the new .admx and .adml files to create and administer registry-based policy settings in Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is: Administrative Templates",
+      "type": "behaviour",
+      "claim": "ADML files are language-specific companions to ADMX files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
       "quote": "Administrative Templates files are divided into .admx files and language-specific .adml files for use by Group Policy administrators.",
@@ -224,10 +246,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What it is: Administrative Templates",
       "type": "availability",
-      "claim": "Microsoft publishes Windows Administrative Templates.",
+      "claim": "Microsoft publishes Administrative Templates for Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
       "quote": "Administrative Templates (.admx) for Windows 11 2025 Update (25H2)",
@@ -235,10 +257,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What it is: Administrative Templates",
+      "n": 22,
+      "where": "What it is: Administrative Templates; summary",
       "type": "availability",
-      "claim": "Microsoft Office has a separate template set for each release.",
+      "claim": "Microsoft Office has separate Administrative Templates for each release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
       "quote": "Microsoft Office has a separate set of ADMX/L files for each release.",
@@ -246,8 +268,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What it is: Administrative Templates",
+      "n": 23,
+      "where": "What it is: Administrative Templates; summary",
       "type": "availability",
       "claim": "Microsoft publishes separate Administrative Templates for Microsoft Edge.",
       "status": "supported",
@@ -257,18 +279,29 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What it is: Administrative Templates",
-      "type": "behaviour",
-      "claim": "The domain Central Store is created in SYSVOL on a domain controller.",
+      "n": 24,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "OneDrive policies can be configured through Group Policy Administrative Templates.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
-      "quote": "you must create a Central Store in the sysvol folder on a Windows domain controller.",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "This article describes the OneDrive Group Policy objects (GPOs) that administrators can configure by using Group Policy or by using administrative templates in Microsoft Intune.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
+      "where": "What it is: Administrative Templates; controls[1].note",
+      "type": "behaviour",
+      "claim": "Domain administrators can store Administrative Templates in a Central Store in SYSVOL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
+      "quote": "To take advantage of the benefits of .admx files, you must create a Central Store in the sysvol folder on a Windows domain controller.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "What it is: Administrative Templates",
       "type": "behaviour",
       "claim": "Central Store files replicate to all domain controllers in the domain.",
@@ -279,10 +312,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 27,
       "where": "What it is: Administrative Templates",
       "type": "behaviour",
-      "claim": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge is a documented registry location for Edge policy settings.",
+      "claim": "Edge policy settings are stored under HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
       "quote": "These policy settings are located at this registry path: HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge.",
@@ -290,51 +323,51 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What it is: Timing",
-      "type": "behaviour",
-      "claim": "Computer settings apply at computer startup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview",
-      "quote": "Policy settings are applied to computers when they start up and to users when they sign in.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What it is: Timing",
-      "type": "behaviour",
-      "claim": "User settings apply at user sign-in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview",
-      "quote": "Policy settings are applied to computers when they start up and to users when they sign in.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What it is: Timing",
-      "type": "default",
-      "claim": "Clients and servers have a 90-minute background policy-check interval.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
-      "quote": "By default, clients and servers check for changes to GPOs every 90 minutes using a randomized offset of up to 30 minutes.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
       "where": "What it is: Timing",
-      "type": "default",
-      "claim": "The client and server background interval includes a random offset of up to 30 minutes.",
+      "type": "behaviour",
+      "claim": "Computer settings apply at startup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
-      "quote": "By default, clients and servers check for changes to GPOs every 90 minutes using a randomized offset of up to 30 minutes.",
+      "quote": "Group Policy for computer settings is applied when the computer starts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "What it is: Timing",
+      "type": "behaviour",
+      "claim": "User settings apply at sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
+      "quote": "Group Policy is applied at log on for users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What it is: Timing",
+      "type": "default",
+      "claim": "Clients and servers check for Group Policy changes every 90 minutes by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
+      "quote": "By default, clients and servers check for changes to GPOs every 90 minutes using a randomized offset of up to 30 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What it is: Timing",
+      "type": "default",
+      "claim": "The background refresh interval includes a random offset of up to 30 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
+      "quote": "The system might add a random time of up to 30 minutes to the refresh interval.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "What it is: Timing",
       "type": "default",
       "claim": "Domain controllers check for policy changes every five minutes.",
@@ -345,8 +378,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What it is: mechanism comparison table",
+      "n": 33,
+      "where": "What it is: mechanism table",
       "type": "applicability",
       "claim": "Cloud Policy service reaches Microsoft 365 Apps users.",
       "status": "supported",
@@ -356,76 +389,65 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What it is: mechanism comparison table",
+      "n": 34,
+      "where": "What it is: mechanism table; controls[4]",
       "type": "applicability",
-      "claim": "Imported Intune ADMX settings can be assigned to managed Windows devices.",
+      "claim": "Intune imported ADMX settings can be assigned to managed Windows devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates",
-      "quote": "After you import them, you can create a device configuration policy that uses these settings, and then assign the policy to your managed devices.\nThis feature applies to:\n- Windows",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Copilot's access to Edge page content is configurable through an Administrative Templates policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "GP unique name: EdgeEntraCopilotPageContext\nGP name: Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Edge tab organization is configurable through an Administrative Templates policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/tabservicesenabled",
-      "quote": "GP unique name: TabServicesEnabled\nGP name: Enable tab organization suggestions\nGP path (Mandatory): Administrative Templates/Microsoft Edge\nGP ADMX file name: MSEdge.admx",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "OneDrive folder exclusions are published as Group Policy Administrative Templates settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
-      "quote": "Under Computer Configuration\\Policies\\Administrative Templates\\OneDrive, navigate to Computer Configuration > Policies.\n### Exclude specific kinds of folders from being uploaded\nApplies to: Group Policy",
+      "quote": "After you import them, you can create a device configuration policy that uses these settings, and then assign the policy to your managed devices.\n\nThis feature applies to:\n\n- Windows",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Why it matters; Risks and limits: Out-of-date Central Store; What to check",
-      "type": "behaviour",
-      "claim": "Administrators using a Central Store must manually copy updated template files into it to expose new settings.",
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Copilot access to Edge page content has an Administrative Templates policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
-      "quote": "To make this change, manually copy the updated .admx or .adml files from the PolicyDefinitions file on the local computer to the share sysvol folder",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "GP name: Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
       "where": "Why it matters",
-      "type": "default",
-      "claim": "Group Policy is inherited and cumulative by default.",
+      "type": "applicability",
+      "claim": "Edge tab organization has an Administrative Templates policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
-      "quote": "By default, Group Policy is inherited and cumulative, and it affects all computers and users in an Active Directory (AD) container and its children.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/tabservicesenabled",
+      "quote": "GP name: Enable tab organization suggestions\n- GP path (Mandatory): Administrative Templates/Microsoft Edge\n- GP path (Recommended): N/A\n- GP ADMX file name: MSEdge.admx",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
       "where": "Why it matters",
+      "type": "applicability",
+      "claim": "OneDrive folder exclusions have a Group Policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "### Exclude specific kinds of folders from being uploaded\n\n*Applies to: Group Policy*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters",
       "type": "default",
-      "claim": "By default, domain-linked policy settings reach users and computers in the domain's child containers.",
+      "claim": "Group Policy is inherited and cumulative by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
+      "quote": "By default, Group Policy is inherited and cumulative",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Domain-linked settings reach users and computers in child containers by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
       "quote": "Policy settings linked to a domain typically apply to all computers and users within the domain, regardless of their parent OU.",
@@ -433,21 +455,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Why it matters",
+      "n": 40,
+      "where": "Why it matters; Risks and limits: Precedence surprises",
       "type": "behaviour",
-      "claim": "A higher-precedence GPO can override a Copilot privacy setting configured by another GPO.",
+      "claim": "A higher-precedence GPO can replace a setting from another GPO.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope",
-      "quote": "Each GPO contains various policy settings, and it's common for multiple GPOs to define the same setting, leading to potential conflicts.",
+      "quote": "This method resolves conflicts based on the order of application, where the most recently applied GPO takes precedence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Why it matters; Risks and limits: Cloud Policy wins for Microsoft 365 Apps",
+      "n": 41,
+      "where": "Why it matters; Risks and limits: Cloud Policy wins",
       "type": "behaviour",
-      "claim": "Cloud Policy takes precedence over Group Policy for the same Office policy setting.",
+      "claim": "Cloud Policy settings take precedence over conflicting Group Policy settings for Microsoft 365 Apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "policy settings implemented by using Cloud Policy take precedence over policy settings implemented by using Group Policy on Windows Server",
@@ -455,20 +477,20 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft's Group Policy documentation publishes no separate Group Policy licence, price or meter.",
+      "claim": "The Group Policy documentation does not publish a separate Group Policy licence, price or meter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Group Policy separate license price licensing Windows Server Group Policy feature'; opened https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview and the cited GPMC page; no separate licence, price or meter stated.",
+      "quote": "Searched: 'Group Policy separate license price licensing cost Windows feature'; '\"Group Policy\" \"separate\" \"license\" site:learn.microsoft.com/windows-server/identity/ad-ds'. Opened Group Policy overview, processing, scope and GPMC; none names a separate licence, price or meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "Cost and licensing",
-      "type": "availability",
+      "type": "licensing",
       "claim": "GPMC is included with Windows Server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console",
@@ -477,10 +499,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "Cost and licensing",
-      "type": "availability",
-      "claim": "GPMC is included with the Remote Server Administration Tools.",
+      "type": "licensing",
+      "claim": "GPMC is included with Remote Server Administration Tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console",
       "quote": "The GPMC is included with Windows Server and the Remote Server Administration Tools.",
@@ -488,10 +510,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "Domain-based Group Policy depends on domain controllers storing GPOs in Active Directory and SYSVOL.",
+      "claim": "Domain-based Group Policy depends on domain controllers storing GPO components in Active Directory and SYSVOL.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview",
       "quote": "GPOs are stored in both AD and the SYSVOL folder on each DC, facilitating centralized administration and policy enforcement.",
@@ -499,10 +521,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Intune Graph API, including ADMX upload, requires an active Intune tenant licence.",
+      "claim": "The Microsoft Graph API for Intune, including the upload call, requires an active Intune licence for the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-grouppolicy-grouppolicyuploadeddefinitionfile-create?view=graph-rest-beta",
       "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
@@ -510,10 +532,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 47,
       "where": "Risks and limits: Out-of-date Central Store",
       "type": "behaviour",
-      "claim": "SYSVOL does not automatically acquire updated ADMX or ADML files.",
+      "claim": "SYSVOL is not automatically updated with new ADMX or ADML files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
       "quote": "the sysvol folder isn't automatically updated to include the new .admx or .adml files.",
@@ -521,10 +543,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 48,
+      "where": "Why it matters; Risks and limits; What to check",
+      "type": "behaviour",
+      "claim": "Administrators manually copy updated template files into a Central Store to make their new policy definitions available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
+      "quote": "manually copy the updated .admx or .adml files from the PolicyDefinitions file on the local computer to the share sysvol folder",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Risks and limits: Out-of-date Central Store",
       "type": "behaviour",
-      "claim": "Microsoft supports the Windows ADMX download packages only for the Central Store scenario.",
+      "claim": "Microsoft supports Windows ADMX download packages only in the Central Store scenario.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
       "quote": "Use the ADMX download packages in only the Central Store scenario.",
@@ -532,10 +565,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 50,
       "where": "Risks and limits: Out-of-date Central Store",
       "type": "behaviour",
-      "claim": "Replacing C:\\Windows\\PolicyDefinitions files with the Windows ADMX download packages is unsupported.",
+      "claim": "Replacing C:\\Windows\\PolicyDefinitions files with Windows ADMX download packages is unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store",
       "quote": "Replacing files in c:\\Windows\\PolicyDefinitions isn't supported.",
@@ -543,10 +576,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 51,
       "where": "Risks and limits: Changes are not immediate",
       "type": "behaviour",
-      "claim": "GPO changes must first replicate to the appropriate domain controller.",
+      "claim": "GPO changes must replicate to the appropriate domain controller before a client refresh can retrieve them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
       "quote": "Changes to Group Policy settings might not be immediately available on users’ desktops because changes to the GPO must first replicate to the appropriate domain controller.",
@@ -554,21 +587,21 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 52,
       "where": "Risks and limits: Changes are not immediate",
       "type": "behaviour",
       "claim": "Active Directory replication typically takes less than a minute within a site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
-      "quote": "By default, replication typically takes less than a minute between domain controllers within the same site. This process can be slower if your network is slower than a LAN.",
+      "quote": "By default, replication typically takes less than a minute between domain controllers within the same site.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 53,
       "where": "Risks and limits: Changes are not immediate",
       "type": "behaviour",
-      "claim": "The processing documentation describes SYSVOL replication within a site as occurring every 15 minutes.",
+      "claim": "The cited processing documentation states that SYSVOL replication within a site occurs every 15 minutes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
       "quote": "Distributed File System Replication (DFSR) controls the replication of the SYSVOL folder. Within sites, replication occurs every 15 minutes.",
@@ -576,21 +609,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 54,
       "where": "Risks and limits: Changes are not immediate",
       "type": "behaviour",
-      "claim": "After replication, normal client refresh timing affects when changed settings arrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
-      "quote": "The policy refresh interval affects how quickly changes to GPOs are applied.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risks and limits: Changes are not immediate",
-      "type": "behaviour",
-      "claim": "Office policy changes generally require restarting the Office app.",
+      "claim": "Office policy changes generally require an application restart.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "Policies from Cloud Policy are applied only when the Office app is restarted. The behavior is the same as with Group Policy.",
@@ -598,7 +620,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 55,
       "where": "Risks and limits: Changes are not immediate",
       "type": "behaviour",
       "claim": "Some Office privacy-control policies apply without restarting Office apps.",
@@ -609,8 +631,8 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[2].note; Risks and limits: Narrowing security filtering; What to check",
+      "n": 56,
+      "where": "controls[2].note; Risks and limits; What to check",
       "type": "behaviour",
       "claim": "Computer accounts need Read permission on GPOs applying to signed-in users.",
       "status": "supported",
@@ -620,7 +642,7 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 57,
       "where": "Risks and limits: Narrowing security filtering",
       "type": "behaviour",
       "claim": "Removing Authenticated Users from Security Filtering removes both Read and Apply group policy permissions.",
@@ -631,10 +653,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risks and limits: Edge recommended policies are not enforced",
+      "n": 58,
+      "where": "Risks and limits: Edge recommended policies",
       "type": "behaviour",
-      "claim": "Mandatory Edge policies prevent users from changing the policy settings.",
+      "claim": "Mandatory Edge policies prevent users from changing the configured setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
       "quote": "Mandatory policies override user preferences and prevent the user from changing the policy settings.",
@@ -642,10 +664,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risks and limits: Edge recommended policies are not enforced",
+      "n": 59,
+      "where": "Risks and limits: Edge recommended policies",
       "type": "behaviour",
-      "claim": "Recommended Edge policies provide a default that users can override.",
+      "claim": "Recommended Edge policies provide defaults that users can override.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
       "quote": "Recommended policies provide a default setting that the user can override.",
@@ -653,8 +675,8 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[4].note; Risks and limits: Intune import limits; Open questions",
+      "n": 60,
+      "where": "controls[4].note; Risks and limits; Open questions",
       "type": "availability",
       "claim": "Custom ADMX import into Intune is in public preview.",
       "status": "supported",
@@ -664,54 +686,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[4].note; Risks and limits: Intune import limits; Open questions",
-      "type": "behaviour",
-      "claim": "Intune accepts up to 20 uploaded ADMX files.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates",
-      "quote": "You can upload up to 20 ADMX files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[4].note; Risks and limits: Intune import limits",
-      "type": "behaviour",
-      "claim": "Each uploaded Intune ADMX file must be 1 MB or smaller.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates",
-      "quote": "Each file must be 1 MB or smaller.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 61,
-      "where": "controls[4].note; Risks and limits: Intune import limits; Open questions",
-      "type": "behaviour",
-      "claim": "Intune custom ADMX import supports only en-us ADML files.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates",
-      "quote": "Only en-us ADML files are supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[0].note; Governance controls: Roles; What to check",
-      "type": "role",
-      "claim": "By default, only Domain Administrators and Enterprise Administrators can link GPOs to domains and OUs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps",
-      "quote": "To link a GPO to a site, domain, or OU, you must have Link GPOs permission on that site, domain, or OU. By default, only domain administrators and enterprise administrators have this privilege for domains and OUs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
       "where": "controls[4].note; Governance controls: Roles",
       "type": "role",
-      "claim": "The Intune ADMX import instructions require an account with the Policy and Profile Manager built-in role.",
+      "claim": "Microsoft documents the Policy and Profile Manager built-in role for importing templates into Intune.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates",
       "quote": "Sign in to the Microsoft Intune admin center with an account that has the Policy and Profile Manager built-in role.",
@@ -719,32 +697,76 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[0].ui; Governance controls: first table row",
-      "type": "admin-path",
-      "claim": "In GPMC, select a site, domain or OU and use Link an Existing GPO to link a policy.",
+      "n": 62,
+      "where": "controls[4].note; Risks and limits; Open questions",
+      "type": "behaviour",
+      "claim": "Intune permits uploading up to 20 ADMX files.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console",
-      "quote": "Right-click a site, domain, or OU item, and then select Link an Existing GPO. This procedure requires that the GPO already exist in the domain.",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates",
+      "quote": "You can upload up to 20 ADMX files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[4].note; Risks and limits",
+      "type": "behaviour",
+      "claim": "Each imported ADMX file must be 1 MB or smaller.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates",
+      "quote": "Each file must be 1 MB or smaller.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[4].note; Risks and limits; Open questions",
+      "type": "behaviour",
+      "claim": "Intune custom template import supports only en-us ADML files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates",
+      "quote": "Only en-us ADML files are supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "controls[0].api; Governance controls: first table row",
-      "type": "command",
-      "claim": "New-GPO -Name <GPO name> | New-GPLink -Target <distinguished name of site, domain or OU> -LinkEnabled Yes creates and links a GPO.",
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "In GPMC, Site, domain or OU > Link an Existing GPO reaches the linking control.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps",
-      "quote": "New-GPO -Name \"MyGPO\" | New-GPLink -Target \"ou=MyOU,dc=contoso,dc=com\" -LinkEnabled Yes\nSpecifies the LDAP distinguished name of the site, domain, or OU to which to link the GPO.",
+      "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console",
+      "quote": "Right-click a site, domain, or OU item, and then select Link an Existing GPO.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "controls[1].ui; Governance controls: second table row",
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "New-GPO -Name <GPO name> | New-GPLink -Target <distinguished name of site, domain or OU> -LinkEnabled Yes creates and links a GPO.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps",
+      "quote": "New-GPO -Name \"MyGPO\" | New-GPLink -Target \"ou=MyOU,dc=contoso,dc=com\" -LinkEnabled Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[0].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Only domain administrators and enterprise administrators can link GPOs to domains and OUs by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps",
+      "quote": "By default, only domain administrators and enterprise administrators have this privilege for domains and OUs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "The Group Policy Management Editor exposes Edge policies under Computer Configuration > Policies > Administrative Templates > Microsoft Edge > policy.",
+      "claim": "Group Policy Management Editor > Computer Configuration > Policies > Administrative Templates > Microsoft Edge > policy reaches an Edge policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
       "quote": "open the Group Policy Management Editor from Windows Administrative Tools and expand Computer Configuration > Policies > Administrative Templates > Microsoft Edge.",
@@ -752,32 +774,32 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[1].api; Governance controls: second table row",
+      "n": 69,
+      "where": "controls[1].api",
       "type": "command",
-      "claim": "Set-GPRegistryValue -Name <GPO name> -Key <registry key> -ValueName <value name> -Value <value> -Type <type> configures registry-based GPO policy settings.",
+      "claim": "Set-GPRegistryValue -Name <GPO name> -Key <registry key> -ValueName <value name> -Value <value> -Type <type> configures a registry-based GPO setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/grouppolicy/set-gpregistryvalue?view=windowsserver2025-ps",
-      "quote": "The Set-GPRegistryValue cmdlet configures a registry-based policy setting under either Computer Configuration or User Configuration in a Group Policy Object (GPO).\nOne or more registry values by passing the Key, ValueName, Value, and Type parameters.",
+      "quote": "One or more registry values by passing the Key, ValueName, Value, and Type parameters.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[1].note; Governance controls: second table row",
+      "n": 70,
+      "where": "controls[1].note",
       "type": "behaviour",
-      "claim": "Edge templates can be installed in the domain Central Store or an individual computer's Policy Definition template folder.",
+      "claim": "Edge templates can alternatively be installed in an individual computer's Policy Definition template folder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
-      "quote": "install administrative templates that add rules and settings for Microsoft Edge to the group policy Central Store in your Active Directory domain. Alternatively, add these rules and settings to the Policy Definition template folder on individual computers",
+      "quote": "Alternatively, add these rules and settings to the Policy Definition template folder on individual computers and then configure the specific policies you want to set.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[2].ui; Governance controls: third table row",
+      "n": 71,
+      "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Security filtering is reached in GPMC through Group Policy Objects > GPO > Scope > Security Filtering.",
+      "claim": "GPMC > Group Policy Objects > GPO > Scope > Security Filtering reaches the security filtering list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/windows-server/group-policy/cannot-apply-user-gpo-when-computer-objects-dont-have-read-permissions",
       "quote": "In GPMC, on the Scope tab for the GPO, you add contoso_user_group to the Security Filtering list.",
@@ -785,21 +807,21 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[2].api; Governance controls: third table row",
+      "n": 72,
+      "where": "controls[2].api",
       "type": "command",
-      "claim": "Set-GPPermission -Name <GPO name> -PermissionLevel GpoApply -TargetName <group name> -TargetType Group grants a group permission to apply a GPO.",
+      "claim": "Set-GPPermission -Name <GPO name> -PermissionLevel GpoApply -TargetName <group name> -TargetType Group sets a group's GPO application permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/grouppolicy/set-gppermission?view=windowsserver2025-ps",
-      "quote": "Set-GPPermission\n    [-Name] <String>\n    -PermissionLevel <GPPermissionType>\n    -TargetName <String>\n    -TargetType <PermissionTrusteeType>\nThe acceptable values for this parameter are:\n- GpoRead\n- GpoApply",
+      "quote": "This command replaces the current permission level of the Marketing Admins security group with GpoApply for all GPOs on which the Group has permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "controls[3].ui; Governance controls: fourth table row",
+      "n": 73,
+      "where": "controls[3].ui",
       "type": "admin-path",
-      "claim": "The computer refresh control is Computer Configuration > Policies > Administrative Templates > System > Group Policy > Set Group Policy refresh interval for computers.",
+      "claim": "The editor path Computer Configuration > Policies > Administrative Templates > System > Group Policy > Set Group Policy refresh interval for computers reaches the computer refresh setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-grouppolicy",
       "quote": "| Friendly Name | Set Group Policy refresh interval for computers |\n| Location | Computer Configuration |\n| Path | System > Group Policy |",
@@ -807,21 +829,21 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "controls[3].api; Governance controls: fourth table row",
+      "n": 74,
+      "where": "controls[3].api",
       "type": "command",
-      "claim": "./Device/Vendor/MSFT/Policy/Config/ADMX_GroupPolicy/GroupPolicyRefreshRate exposes the computer background-refresh control through MDM.",
+      "claim": "./Device/Vendor/MSFT/Policy/Config/ADMX_GroupPolicy/GroupPolicyRefreshRate is the MDM CSP setting for computer background Group Policy refresh.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-grouppolicy",
-      "quote": "./Device/Vendor/MSFT/Policy/Config/ADMX_GroupPolicy/GroupPolicyRefreshRate\nThis policy setting specifies how often Group Policy for computers is updated while the computer is in use (in the background).",
+      "quote": "./Device/Vendor/MSFT/Policy/Config/ADMX_GroupPolicy/GroupPolicyRefreshRate",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[3].note; Governance controls: fourth table row",
+      "n": 75,
+      "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "The configurable computer refresh interval ranges from 0 to 64,800 minutes.",
+      "claim": "The refresh setting accepts 0 to 64,800 minutes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-grouppolicy",
       "quote": "If you enable this setting, you can specify an update rate from 0 to 64,800 minutes (45 days).",
@@ -829,10 +851,10 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[4].ui; Governance controls: fifth table row",
+      "n": 76,
+      "where": "controls[4].ui",
       "type": "admin-path",
-      "claim": "Intune ADMX import is at Devices > Manage devices > Configuration > Import ADMX > Import.",
+      "claim": "Intune admin center > Devices > Manage devices > Configuration > Import ADMX > Import reaches template import.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates",
       "quote": "Select Devices > Manage devices > Configuration > Import ADMX tab > Import:",
@@ -840,21 +862,21 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[4].api; Governance controls: fifth table row",
+      "n": 77,
+      "where": "controls[4].api",
       "type": "command",
-      "claim": "POST /beta/deviceManagement/groupPolicyUploadedDefinitionFiles uploads an ADMX definition file through Microsoft Graph.",
+      "claim": "POST /beta/deviceManagement/groupPolicyUploadedDefinitionFiles creates an uploaded ADMX definition file in Intune.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-grouppolicy-grouppolicyuploadeddefinitionfile-create?view=graph-rest-beta",
-      "quote": "Create a new groupPolicyUploadedDefinitionFile object.\nPOST https://graph.microsoft.com/beta/deviceManagement/groupPolicyUploadedDefinitionFiles",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/groupPolicyUploadedDefinitionFiles",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[4].note; Governance controls: fifth table row",
+      "n": 78,
+      "where": "controls[4].note",
       "type": "command",
-      "claim": "The Graph upload request body's content property contains the ADMX file contents.",
+      "claim": "The upload request body's content property contains the ADMX file contents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-grouppolicy-grouppolicyuploadeddefinitionfile-create?view=graph-rest-beta",
       "quote": "| content | Binary | The contents of the uploaded ADMX file. |",
@@ -862,32 +884,32 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[4].note; Governance controls: fifth table row",
+      "n": 79,
+      "where": "controls[4].note",
       "type": "command",
-      "claim": "The Graph upload request body's groupPolicyUploadedLanguageFiles property supplies the associated ADML files.",
+      "claim": "The upload request body's groupPolicyUploadedLanguageFiles property supplies associated ADML files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-grouppolicy-grouppolicyuploadeddefinitionfile-create?view=graph-rest-beta",
-      "quote": "groupPolicyUploadedLanguageFiles\nThe list of ADML files associated with the uploaded ADMX file.",
+      "quote": "The list of ADML files associated with the uploaded ADMX file.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
+      "n": 80,
       "where": "Governance controls: Enforced and Block Inheritance",
       "type": "behaviour",
-      "claim": "Enforced is a property of a GPO link.",
+      "claim": "Enforced is a GPO link property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
-      "quote": "Enforced is a link property and takes precedence over block policy inheritance, a container property.",
+      "quote": "Enforced is a link property",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
+      "n": 81,
       "where": "Governance controls: Enforced and Block Inheritance",
       "type": "behaviour",
-      "claim": "GPMC displays an enforced link with a padlock icon.",
+      "claim": "GPMC identifies enforced links with a padlock icon.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope",
       "quote": "In the GPMC, an enforced link is indicated by a padlock icon on the linked policy.",
@@ -895,21 +917,21 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 82,
       "where": "Governance controls: Enforced and Block Inheritance",
       "type": "command",
-      "claim": "Set-GPLink supports -Enforced Yes to enforce a GPO link.",
+      "claim": "Set-GPLink's -Enforced Yes parameter enforces a GPO link.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/grouppolicy/set-gplink?view=windowsserver2025-ps",
-      "quote": "Set-GPLink -Guid 77c5285d-952e-4559-94ef-a02f5c107799 -Target \"Test-Site\" -Enforced Yes\nThis command sets the enforced property of the link",
+      "quote": "Set-GPLink -Guid 77c5285d-952e-4559-94ef-a02f5c107799 -Target \"Test-Site\" -Enforced Yes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
+      "n": 83,
       "where": "Governance controls: Enforced and Block Inheritance",
       "type": "command",
-      "claim": "Set-GPInheritance can set Block Inheritance for a domain or OU.",
+      "claim": "Set-GPInheritance sets blocked inheritance on a domain or OU.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/grouppolicy/set-gpinheritance?view=windowsserver2025-ps",
       "quote": "The Set-GPInheritance cmdlet blocks or unblocks inheritance for a specified domain or organizational unit (OU).",
@@ -917,10 +939,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 84,
       "where": "Governance controls: Refreshing and checking",
       "type": "command",
-      "claim": "gpupdate.exe triggers a policy refresh on the local computer.",
+      "claim": "gpupdate.exe refreshes Group Policy on the local computer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
       "quote": "Running gpupdate.exe triggers a policy refresh for the computer on which the command is run.",
@@ -928,7 +950,7 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 85,
       "where": "Governance controls: Refreshing and checking",
       "type": "command",
       "claim": "Invoke-GPUpdate triggers a Group Policy refresh from PowerShell.",
@@ -939,10 +961,10 @@
       "fix": null
     },
     {
-      "n": 84,
+      "n": 86,
       "where": "Governance controls: Refreshing and checking",
       "type": "admin-path",
-      "claim": "In GPMC, right-clicking an OU and selecting Group Policy Update triggers a refresh.",
+      "claim": "Right-clicking an OU in GPMC exposes Group Policy Update.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
       "quote": "Use the GPMC to trigger a group policy refresh at the OU level by right clicking on the OU and selecting Group Policy Update.",
@@ -950,10 +972,10 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 87,
       "where": "Governance controls: Refreshing and checking",
       "type": "command",
-      "claim": "gpresult reports the resulting policy settings that were enforced.",
+      "claim": "gpresult reports the Resultant Set of Policy, showing settings that actually applied.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-server/administration/windows-commands/gpresult",
       "quote": "The gpresult command displays the resulting set of policy settings that were enforced on the computer for the specified user when the user signed in.",
@@ -961,10 +983,10 @@
       "fix": null
     },
     {
-      "n": 86,
+      "n": 88,
       "where": "Governance controls: Refreshing and checking",
       "type": "command",
-      "claim": "Get-GPResultantSetOfPolicy reports RSoP information for a user, computer or both.",
+      "claim": "Get-GPResultantSetOfPolicy reports RSoP information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/grouppolicy/get-gpresultantsetofpolicy?view=windowsserver2025-ps",
       "quote": "The Get-GPResultantSetOfPolicy cmdlet gets and writes the Resultant Set of Policy (RSoP) information for a user, a computer, or both to a file.",
@@ -972,10 +994,10 @@
       "fix": null
     },
     {
-      "n": 87,
+      "n": 89,
       "where": "Governance controls: Refreshing and checking",
       "type": "behaviour",
-      "claim": "RSoP modeling requires GPMC rather than Get-GPResultantSetOfPolicy.",
+      "claim": "RSoP modelling requires GPMC rather than Get-GPResultantSetOfPolicy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/grouppolicy/get-gpresultantsetofpolicy?view=windowsserver2025-ps",
       "quote": "This cmdlet provides only the logging results for a specified computer and user. You must use the GPMC to generate RSoP modeling information.",
@@ -983,10 +1005,10 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 90,
       "where": "Governance controls: Refreshing and checking",
       "type": "command",
-      "claim": "Get-GPOReport reports a GPO's links, security filtering, WMI filtering, delegation and settings.",
+      "claim": "Get-GPOReport reports GPO links, security filtering, WMI filtering, delegation and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/grouppolicy/get-gporeport?view=windowsserver2025-ps",
       "quote": "The information that is reported for each GPO includes: details, links, security filtering, Windows Management Instrumentation (WMI) filtering, delegation, and computer and user configurations.",
@@ -994,7 +1016,7 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 91,
       "where": "Governance controls: Refreshing and checking",
       "type": "admin-path",
       "claim": "edge://policy shows the Edge policies applied on a device.",
@@ -1005,41 +1027,30 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 92,
       "where": "Open questions: Administrative Templates release index",
       "type": "absence",
-      "claim": "No single Microsoft index was found mapping every Copilot-related Edge, Office and OneDrive policy to its first Administrative Templates release.",
+      "claim": "Microsoft does not publish a single index identifying the first Administrative Templates release for each Copilot-related Edge, Office and OneDrive policy.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Edge Office OneDrive Administrative Templates first release policy index ADMX'; opened https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store and cited Edge/OneDrive policy pages; no cross-product index found.",
+      "quote": "Searched: 'Administrative Templates release index first version Copilot Edge Office OneDrive policy ADMX'. Read Central Store, Edge configuration, EdgeEntraCopilotPageContext, TabServicesEnabled and OneDrive policies; found no combined template-release index.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
-      "where": "Open questions: Intune preview",
-      "type": "absence",
-      "claim": "The Intune import documentation does not announce when public preview will end or whether the published file and language limits will change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Intune import custom ADMX templates general availability public preview release date 20 files en-us'; opened https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates; preview and current limits stated, no such announcement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
+      "n": 93,
       "where": "Open questions: Intune and GPO Edge precedence",
       "type": "absence",
       "claim": "The cited pages do not establish which value wins when Intune and a GPO configure the same Edge policy on a hybrid-joined device.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Edge Intune Group Policy same policy precedence hybrid joined MDM GPO' and '\"Microsoft Edge\" \"MDMWinsOverGP\" group policy conflict'; opened Edge configuration, configure-edge-with-intune and Policy CSP ControlPolicyConflict; no unconditional Edge-specific winner established.",
+      "quote": "Searched: 'Microsoft Edge same policy Intune MDM Group Policy precedence hybrid joined device'. Read Edge configuration, configure-edge-with-intune and ControlPolicyConflict; no Edge-specific hybrid precedence rule found. Cloud-service precedence is a different conflict.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-14T13:45:39.240Z",
+    "at": "2026-12-17T02:12:36.666Z",
     "summary": {
       "links": 23,
       "unreachable": 0,
@@ -1299,6 +1310,12 @@
       "date": "2026-11-28",
       "status": "verified-with-gaps",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -5,7 +5,7 @@ roadmapId: 569431
 topic: "modern-work"
 products: ["Microsoft 365","Outlook"]
 summary: "Microsoft plans to let users hand a meeting or recurring series to a colleague, who must accept. No admin switch for the user option is documented; admins can already transfer meetings with Invoke-ChangeMeetingOrganizer."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Web"]
@@ -55,26 +55,30 @@ controls:
     note: "Existing admin alternative, not a control over the user option. Cloud-only; default calendar only; not for Group or Shared mailboxes. Optional -TransferSeriesStartDate sets a future effective date."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
-roadmapModified: "2026-08-17T22:52:47"
+updated: "2026-12-17"
+roadmapModified: "2026-12-17T00:04:13"
 changes:
   - date: "2026-12-06"
     note: "New briefing: planned user transfer of meeting ownership, with the existing Invoke-ChangeMeetingOrganizer admin cmdlet as today's alternative."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 51 statements not yet confirmed"
-version: 1
+  - date: "2026-12-17"
+    note: "Corrected two held statements: removed the claim that the new organiser gets the meeting's content through the user option, and restated Autonomy & actions from the roadmap. Status now Rolling out, as the record lists."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
+version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
-  version: 1
+  date: "2026-12-17"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 49
-  unconfirmed: 2
+  claims: 65
+  confirmed: 64
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
-  hash: "e70a4ea9957c955ab5b44ea9a4612783"
+  hash: "d640f121a16d61a831fe2018c7c95a87"
 ---
 
 ## What's changing
@@ -85,7 +89,7 @@ The roadmap description names Outlook for Windows, Outlook on the web and the Te
 
 Administrators can already change an organiser from Exchange Online PowerShell. The [Invoke-ChangeMeetingOrganizer](https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps) cmdlet "changes the organizer of a meeting or meeting series", effective from the next instance or a future date. Instances before that date stay on the original organiser's calendar. Microsoft has not said whether the user option works the same way.
 
-The roadmap record lists the item as In development, for General Availability, with a target of September CY2026. That month has passed and the status has not changed. The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. No Message center post was supplied for this item.
+The roadmap record lists the item as Rolling out, for General Availability, with a target of September CY2026. The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. No Message center post was supplied for this item.
 
 ## Why it matters
 
@@ -97,7 +101,7 @@ Microsoft has not said what happens when the option arrives or whether an admini
 
 **Data exposure**
 
-- The new organiser gets the meeting's existing content. For the admin cmdlet, Microsoft says the meeting's properties transfer "as-is" and that the new organiser might not have access to OneDrive attachments and links. Microsoft has not said whether the user option behaves the same way. Ask organisers to check attachments before they transfer a meeting.
+- For the admin cmdlet, Microsoft says the meeting's properties transfer "as-is" and that the new organiser might not have access to OneDrive attachments and links. Microsoft has not said whether the user option behaves the same way. Ask organisers to check attachments before they transfer a meeting.
 
 **Security & identity**
 
@@ -105,7 +109,7 @@ Microsoft has not said what happens when the option arrives or whether an admini
 
 **Autonomy & actions**
 
-- No automation is involved: a person starts the transfer and another person accepts it.
+- The roadmap describes a user transferring ownership and requires the new organiser to accept before the transfer completes.
 
 **Change & support**
 
@@ -124,7 +128,7 @@ The indirect costs are admin time to update the leaver process and helpdesk guid
 - **Clients:** the roadmap description names Outlook for Windows, Outlook on the web and the Teams calendar. The record's platform field lists Web.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the record lists them.
 - **Admin alternative:** Invoke-ChangeMeetingOrganizer is available only in the cloud-based service. It can transfer only meetings on the user's default calendar and cannot transfer meetings in Group or Shared mailboxes. Its page says that if it isn't yet available in your organisation, it returns "Transfer meeting action is disabled".
-- **Rollout:** In development, with a target of September CY2026. No rollout mechanics or default state are published.
+- **Rollout:** Rolling out, with a target of September CY2026. No rollout mechanics or default state are published.
 
 ## Governance guidance
 
@@ -166,7 +170,7 @@ Invoke-ChangeMeetingOrganizer is an admin action, not a switch for the user opti
 - Does the user option handle external attendees the same way as Invoke-ChangeMeetingOrganizer, with a cancellation and a new invitation that they must accept again?
 - What happens to the Teams online meeting, its recordings and its chat when a series is transferred from the Teams calendar?
 - Is a transfer recorded in the Microsoft Purview audit log, and under which operation name?
-- With the September CY2026 target passed, when will the item move to Rolling out, and will it come on by default?
+- Now that the item is Rolling out, will it come on by default?
 
 <!-- rationale
 risk: Low. The roadmap item limits transfers to people in your organisation and requires the new organiser to accept, so control of a meeting moves only between two consenting internal users.
@@ -174,9 +178,8 @@ cost: Low. The only cost the sources show is admin and helpdesk time; the featur
 impact: Medium. Meeting organisers, assistants and the helpdesk staff who deal with leavers' recurring meetings will notice; attendees see a new organiser on meetings that are transferred.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The new organiser gets the meeting's existing content through the planned user-facing transfer. | Found: Searched: meeting organizer transfer content; Outlook user transfer existing content attachments. Read roadmap and Invoke-ChangeMeetingOrganizer. The roadmap promises ownership transfer and event preservation, while only the admin cmdlet documents transferring properties as-is. | Fix: Remove 'The new organiser gets the meeting's existing content.' Keep the following sentence explicitly scoped to the admin cmdlet.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: No automation is involved in the planned user transfer. | Found: Searched: Outlook meeting transfer organizer accept; Outlook transfer organizer user behaviour. Read roadmap and Invoke-ChangeMeetingOrganizer. The roadmap requires acceptance but does not state that the user transfer excludes automation. | Fix: Replace the bullet with: 'The roadmap describes a user transferring ownership and requires the new organiser to accept before the transfer completes.'
+- [unsupported, major] Risk assessment: Change & support / behaviour: For the cmdlet, on-premises hybrid attendees have to respond again. | Found: Searched: '"Invoke-ChangeMeetingOrganizer" "hybrid" "re-RSVP"'; opened https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps. It documents hybrid replacement invitations but explicitly requires re-RSVP only for external attendees. | Fix: Replace the first sentence of the Change & support bullet with: "If the user option follows the cmdlet's documented behaviour, external attendees and on-premises (hybrid) attendees receive a cancellation and a new invitation; external attendees have to respond again." Keep the following caveat that this is unconfirmed for the user option.
 -->

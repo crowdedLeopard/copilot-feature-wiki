@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "March CY2027"
 previewDate: null
 risk: "low"
 cost: "medium"
@@ -40,17 +40,17 @@ sources:
   - title: "Configuring DLP Features in Microsoft Edge"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features"
     kind: "learn"
-  - title: "Which users and apps are sent through Conditional Access App Control session controls (Microsoft Graph)"
-    url: "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0"
-    kind: "learn"
   - title: "conditionalAccessSessionControls resource type"
     url: "https://learn.microsoft.com/graph/api/resources/conditionalaccesssessioncontrols?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "Which users and apps are sent through Conditional Access App Control session controls (Microsoft Graph)"
+    url: "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0"
     kind: "learn"
   - title: "Clipboard boundary of the Edge work profile on the E3 Intune MAM path (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/intune-mam-windowsmanagedappprotection-update?view=graph-rest-beta"
     kind: "learn"
 videos: []
-related: ["microsoft-edge-expanded-enforcement-controls-for-data-loss-prevention-connectors","microsoft-purview-data-loss-prevention-upgraded-inline-protection-for-microsoft-entra-mana","microsoft-edge-watermarking-protection","microsoft-edge-cross-tenant-support-using-intune-mam","conditional-access"]
+related: ["microsoft-edge-expanded-enforcement-controls-for-data-loss-prevention-connectors","microsoft-edge-cross-tenant-support-using-intune-mam","conditional-access","endpoint-dlp","microsoft-edge-intune-mam-protected-downloads"]
 controls:
   - governs: "Whether Protected Clipboard is on and which enforcement mode applies"
     scope: "group"
@@ -100,8 +100,8 @@ controls:
     note: "Body sets allowedOutboundClipboardSharingLevel (orgDestinationOrgSource or orgDestinationAnySource). Allow cut/copy/paste between org destinations and any sources lets users paste in from unprotected locations."
 confidence: "high"
 created: "2026-12-03"
-updated: "2026-12-03"
-roadmapModified: "2026-01-17T01:15:10"
+updated: "2026-12-17"
+roadmapModified: "2026-12-17T00:05:36"
 changes:
   - date: "2026-12-03"
     note: "New briefing: Protected Clipboard modes, the four-portal setup chain, licensing by path and the Screen Capture protection side effect."
@@ -111,19 +111,23 @@ changes:
     note: "Corrected: inbound paste now attributed to the Purview path; Developer Tools Protection noted under Autonomy; full Purview DLP and Intune admin paths; Graph session-control property named; two Defender checklist steps without table rows removed."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
-version: 2
+  - date: "2026-12-17"
+    note: "Roadmap target moved from December CY2026 to March CY2027; Learn pages re-checked and the controls, licensing and preview status are unchanged."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 3
 verification:
-  status: "verified"
-  date: "2026-12-03"
-  version: 2
+  status: "held"
+  date: "2026-12-17"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "dfd6d78c75257f94d01b27b2f00c879f"
+  claims: 71
+  confirmed: 69
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
+  hash: "f1c9324cba72bdecfc7fc7ea103e6450"
 ---
 
 ## What's changing
@@ -134,13 +138,13 @@ There are two ways to draw the boundary. On the **Microsoft 365 E5 path**, a Mic
 
 Turning the toggle on also turns on **Screen Capture protection** by default. On the E5 path it restricts screenshots and recordings, and is active only on pages where a Copy:Block rule is active; on the E3 path it applies to every tab in the Edge work profile.
 
-The roadmap record lists the item as In development, targeted for December CY2026, for General Availability and Targeted Release in the Worldwide cloud. The Learn page is already published and marked as Preview, and says functionality and availability may change.
+The roadmap record lists the item as In development, now targeted for March CY2027, for General Availability and Targeted Release in the Worldwide cloud. The Learn page is already published and marked as Preview, and says functionality and availability may change.
 
 ## Why it matters
 
 The roadmap item frames this as a way out of choosing between locking down copy and paste and risking leaks. Once configured, data copied from Outlook on the web or SharePoint can be pasted into another approved app but not into a personal tab or a public AI chat. For a security team that is a real reduction in leakage from bring-your-own-device sessions, at the cost of a four-portal setup chain (Entra, Defender, Purview, Edge management service) that fails quietly if one link is missing.
 
-Microsoft documents the Not configured mode as enforcing no boundary, so if nobody acts nothing changes. Once it is on, expect support calls: blocks are silent on the Purview path, screenshots stop working on protected pages, and Microsoft's DLP page says Edge disables developer tools and blocks apps opening in native clients when managed-app policies apply.
+Microsoft documents the Not configured mode as enforcing no trusted boundary, so if nobody acts the clipboard behaves as it does today; existing Purview policy rules still apply. Once it is on, expect support calls: blocks are silent on the Purview path, screenshots stop working on protected pages, and Microsoft's DLP page says Edge disables developer tools and blocks apps opening in native clients when managed-app policies apply.
 
 ## Risk assessment
 
@@ -175,7 +179,7 @@ Microsoft publishes no separate licence, price or meter for Protected Clipboard 
 - **Users:** those targeted by the Purview DLP policy (and the Conditional Access policy) on the E5 path, or by the Intune app protection policy on the E3 path, signed in to the Edge for Business work profile.
 - **Platforms:** the roadmap lists Web. Microsoft's DLP page says managed-app policies apply to Edge for Business on Windows 10/11 and macOS desktop devices.
 - **Clouds:** the roadmap lists Worldwide (Standard Multi-Tenant). Defender for Cloud Apps in-browser protection is documented as available only to commercial tenants.
-- **Status:** roadmap In development, target December CY2026; Learn page marked Preview.
+- **Status:** roadmap In development, target March CY2027 (previously December CY2026); Learn page marked Preview.
 - **Propagation:** browser policies typically apply within about an hour and can take up to a day.
 - **Prerequisite:** at least one targeted user must sign in through the Conditional Access policy before apps appear in Defender's Conditional Access App Control list; until then the Purview policy does not enforce.
 
@@ -217,13 +221,22 @@ The Graph call for Conditional Access needs the Security Administrator or Condit
 
 ## Open questions
 
-- Will the three modes, and the automatic coupling of Screen Capture protection to the toggle, stay the same when the roadmap item reaches general availability? Watch the Protected Clipboard Learn page.
+- Will the three modes, and the automatic coupling of Screen Capture protection to the toggle, stay the same when the roadmap item reaches general availability, now targeted for March CY2027? Watch the Protected Clipboard Learn page.
 - Will Microsoft publish an Edge browser policy or API for the Protected Clipboard toggle and mode, so it can be set outside the Edge management service?
 - Will the licensing in the preview requirements table change at general availability, for example a separate entitlement for Protected Clipboard?
 - How will blocked pastes appear in Purview activity reporting and Defender, so a helpdesk can tell a policy block from a fault?
 
 <!-- rationale
-risk: Low. Left in its Not configured mode, Microsoft documents that data moves freely and no boundary is enforced, so today's behaviour continues; the exposure only changes once an admin turns it on.
+risk: Low. Left in its Not configured mode, Microsoft documents that data moves freely and no trusted boundary is enforced, so today's behaviour continues; the exposure only changes once an admin turns it on.
 cost: Medium. The Purview path needs Microsoft 365 E5 (or the E5 Compliance / E5 Security add-on), Defender for Cloud Apps and Entra ID P1+; the E3 path needs Microsoft 365 E3 with Intune MAM. No separate price is published.
 impact: Medium. Only the users and apps an admin puts in scope notice it: copy and paste outside the boundary fails, and screenshots are blocked where a Copy:Block rule applies.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Scope: Status; front matter: changes / date: The roadmap target was previously December CY2026. | Found: Searched: Microsoft Edge Protected Clipboard March 2027 December 2026 roadmap 547828. Read the supplied current roadmap record and Learn search results including archived Edge release notes; none establishes the previous December CY2026 roadmap target. | Fix: Remove '(previously December CY2026)' from Scope. In the latest change note, replace the target-history clause with 'Roadmap target is March CY2027'; the supplied record verifies only the current target.
+- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The cited Purview procedure documents the printed route through Create rule to Activity > Copy > Enforcement. | Found: Under Actions, add an action with these values: 1. Restrict browser and network activities 2. File download > Block | Fix: Set controls[1].ui.docs to https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard, whose Step 4 explicitly documents Activity = Copy > Enforcement = Block. Keep the existing Purview source for the wizard's opening steps; both pages were read and together support the route. | Source: https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Change & support; Governance guidance / behaviour: Unsupported in-browser policy actions cause fallback to *.mcas.ms proxy URLs. | Found: Edge tabs redirecting to `*.mcas.ms` URLs | Hybrid fallback engaged because the policy includes actions Edge can't enforce in-browser | Fix: Retain the feature page's troubleshooting statement, but note that https://learn.microsoft.com/defender-cloud-apps/in-browser-protection says 'Purview policies are always served by in-browser protection.' Present the two statements as differing documentation rather than an unqualified fallback rule. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-protected-clipboard
 -->

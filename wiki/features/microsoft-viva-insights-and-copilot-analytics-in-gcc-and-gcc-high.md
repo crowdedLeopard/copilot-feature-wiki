@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Copilot plans include manager, leader and advanced analysis for users with an assigned Copilot licence; otherwise advanced analysis is an add-on. GCC High also needs a G5 licence for now. No price is cited here."
+  notes: "Copilot plans include manager, leader and advanced analysis for users with an assigned Copilot licence; otherwise advanced analysis is an add-on. Microsoft dates removal of the additional GCC High G5 requirement to mid-November through early December 2026. No price is cited here."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["viva-insights","analytics","adoption","m365-copilot","viva-feature-access-management","privacy","gcc","gcc-high"]
 sources:
@@ -87,7 +87,7 @@ controls:
     note: "For tenants without a Viva Insights licence; AI Administrator or Viva Insights Administrator. Default 10, minimum five."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-12-04"
+updated: "2026-12-17"
 roadmapModified: "2026-11-05T23:59:28"
 changes:
   - date: "2026-11-19"
@@ -110,19 +110,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-17"
+    note: "Corrected the GCC High G5 statements: Microsoft dates removal of the extra G5 requirement to mid-November through early December 2026, so the page no longer says G5 is still needed."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-16"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-17"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
+  claims: 87
   confirmed: 87
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bd0a2aa37b90cfb74866cedd11286775"
+  contradicted: 0
+  attempts: 0
+  hash: "cd61fe2e8ed010df7698e6e72df062ea"
 ---
 
 ## What's changing
@@ -151,7 +155,7 @@ Expect questions from leaders about which Copilot metrics they can see and from 
 **Security & identity**
 
 - The Viva Insights web app is controlled by a Viva Feature Access Management policy that the AI Administrator sets; turning it off disables the whole app. Microsoft's PowerShell policy page says feature access management features are not yet available in GCC High, so confirm the control works in your cloud before relying on it.
-- GCC High tenants need a Microsoft 365 G5 licence as well as a Microsoft 365 Copilot licence for Copilot Analytics features, until the change Microsoft dates to mid-November through early December 2026.
+- Microsoft dates removal of the additional GCC High G5 requirement to mid-November through early December 2026.
 
 **Autonomy & actions**
 
@@ -173,14 +177,13 @@ The pages cited name no meter for these features. Indirect cost is admin and ana
 
 The roadmap lists GCC and GCC High, the Web platform, release phase General Availability, status In development and a target of November CY2026. Per-cloud differences are in What's changing. Learn's per-cloud table also shows the Insights Admin center as available in GCC-M and in GCC-H except analyst usage.
 
-The settings page says the web app, Agent Dashboard and related settings are managed by the AI Administrator, that the minimum group size can also be set by a Viva Insights Administrator, and that Microsoft 365 Global Administrators can manage all settings. GCC High tenants need the G5 and Copilot licences described under Cost and licensing.
+The settings page says the web app, Agent Dashboard and related settings are managed by the AI Administrator, that the minimum group size can also be set by a Viva Insights Administrator, and that Microsoft 365 Global Administrators can manage all settings.
 
 ## Governance guidance
 
 ### Before rollout
 
 - Count assigned licences against the environment requirements page for advanced analysis, and check the Copilot Dashboard page separately for dashboard access and feature eligibility.
-- Confirm in GCC High that the tenant holds Microsoft 365 G5 and Microsoft 365 Copilot licences, and note the mid-November through early December 2026 date after which Microsoft says G5 is no longer needed.
 - Review the minimum group size, which is 10 employees by default, and decide whether a higher value suits your leaders and analysts.
 - Compare the roadmap's cloud differences with Learn's supported environments table for your cloud and record the gaps.
 
@@ -223,12 +226,13 @@ The minimum group size path is the one Microsoft gives for tenants without a Viv
 
 <!-- rationale
 risk: Medium. Group-level and analyst-level data on Copilot usage and impact reaches government tenants, and existing privacy thresholds and feature access policies mostly cover it but need checking per cloud.
-cost: Medium. Access rests on Microsoft 365 Copilot or Viva Insights licences, and GCC High tenants also need a Microsoft 365 G5 licence until the date Microsoft's page gives.
+cost: Medium. Access rests on Microsoft 365 Copilot or Viva Insights licences.
 impact: Medium. Analysts, leaders and Insights admins in GCC and GCC High tenants with eligible licences notice most; the roadmap also says eligible users see updated Insights app features.
 -->
 
-<!-- verifier-findings (2026-12-16, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Scope; Governance guidance: Before rollout; rationale: cost / licensing: GCC High still needs an additional Microsoft 365 G5 licence for Copilot Analytics for now, so administrators should confirm it is held. | Found: After mid-November through early December 2026, your tenant won't need a G5 license and will only need standalone Copilot functionality. | Fix: As of 2026-12-16, Microsoft's stated removal window has passed. Replace 'GCC High also needs a G5 licence for now.' in licensing.notes with 'Microsoft dates removal of the additional GCC High G5 requirement to mid-November through early December 2026.' Use that same replacement sentence for the G5 bullet under Security & identity. Remove the Before rollout bullet requiring administrators to confirm G5 is held and the final Scope sentence asserting G5 is needed. In the cost rationale remove ', and GCC High tenants also need a Microsoft 365 G5 licence until the date Microsoft's page gives'. Keep the attributed description of the former requirement and its transition window in Cost and licensing. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing / availability: The Copilot service description says a limited set of core Copilot Analytics metrics is currently available in GCC. | Found: Copilot Analytics in Viva Insights: A limited set of core metrics is currently available in GCC. | Fix: After the availability comparison, add: 'The Copilot in Viva overview still says the Copilot Dashboard is unavailable in national/regional deployments including US Government clouds, another discrepancy with the supported-environments table.' Cite https://learn.microsoft.com/viva/copilot/viva-copilot-overview#microsoft-copilot-dashboard-in-viva-insights, which states: 'The Microsoft Copilot Dashboard is currently not available for national/regional cloud deployments including but not limited to Microsoft’s U.S. Government clouds and Office 365 operated by 21Vianet.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] controls[0].api; Governance controls table / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId "Viva Insights web app" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone creates the tenant-wide disabling policy. | Found: Example: Turn off the Viva Insights web app for all users in your tenant ModuleId : VivaInsights FeatureId : Viva Insights web app Name : DisableFeatureForAll IsFeatureEnabled : false Everyone | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources as 'Add-VivaModuleFeaturePolicy'. That reference confirms the Exchange Online module, the printed parameters, the Everyone switch and the false value used by both command rows; the settings page supplies this feature's values. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

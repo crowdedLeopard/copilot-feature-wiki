@@ -98,15 +98,17 @@ changes:
     note: "Corrected: removed the statement that Microsoft has not said whether libraries are permission-trimmed (its search guidance says results are security trimmed); the after-rollout step no longer relies on a report cmdlet outside the controls table."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "verified-with-gaps"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -202,4 +204,10 @@ Restricted Content Discovery does not change permissions or remove content from 
 risk: Low. The roadmap describes a shortcut back to shared team content, and Microsoft's SharePoint search documentation says results are security trimmed; the exposure is that broadly permissioned libraries become easier to find.
 cost: Low. The feature is part of OneDrive on the web and no separate licence or meter is published for it; the known cost is admin time to review search exclusions and brief users.
 impact: Medium. Users who search in OneDrive on the web will see library results mixed with files and folders; administrators and site owners notice only if a library they expected to stay hidden appears.
+-->
+
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[3].governs; Why it matters; Governance controls / applicability: Restricted Content Discovery restricts site-content discovery in organization-wide search and Copilot, including the named SharePoint home, Office.com and Bing experiences. | Found: Restricted Content Discovery affects organization-wide search experiences (SharePoint home, Office.com, Bing) and Microsoft Copilot discovery scenarios, including experiences that rely on tenant-wide content discovery. | Fix: After the general scope statement, add: 'Microsoft guidance differs on recently accessed content: the Restricted Content Discovery page includes recently interacted files, while https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites describes an exception for content a user owns or has recently interacted with.' Add that URL to sources. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->
