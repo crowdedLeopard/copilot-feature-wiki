@@ -113,15 +113,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-17"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -215,9 +217,9 @@ cost: Medium. The Forms FAQ requires a valid Microsoft Copilot licence, offered 
 impact: Medium. Form owners, such as survey owners, HR and communications teams, are the potential audience for the new options; Microsoft has not stated the government-cloud eligibility or arrival default.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: service-description sentence; Scope: prerequisite plans / licensing: The Copilot service description describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: After this sentence add: 'License options for Microsoft Copilot also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they use Copilot.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. In Scope, replace the prerequisite-plan-list sentence with: 'License options describes Copilot as an add-on for eligible US Government subscription plans and also permits purchase without a qualifying Microsoft 365 subscription; the government-cloud Forms feature-by-feature licence split is not specified.' The listed plans are supported by indexed Learn excerpts, but the fetched licensing page now gives the standalone purchase qualification instead of that table. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] Risk assessment: Autonomy & actions; Cost and licensing: separate Forms item / record: The separate Forms item 553136 is scoped to the commercial cloud rather than this Government-cloud rollout. | Found: "id": 553136; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=553136 to sources to support the separate item's commercial-cloud scope. Its roadmap record was read in this run.
+- [supported, minor] Risk assessment: Autonomy & actions; Cost and licensing / record: The separate Forms item 553136 concerns the commercial cloud rather than this government-cloud rollout. | Found: "id": 553136; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=553136 to sources for the commercial-cloud scope of the separate item; its roadmap record was read in this run.
+- [supported, minor] Cost and licensing: service-description sentence; Scope: prerequisite plans / licensing: The service description describes Microsoft 365 Copilot as an add-on with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: After this sentence add: 'The current License options page also permits purchase of Microsoft 365 Copilot without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they use Copilot.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. In Scope, replace the prerequisite-plan-list sentence with: 'License options describes Copilot as an add-on for eligible US Government plans and also permits purchase without a qualifying Microsoft 365 subscription; the government-cloud Forms feature-by-feature licence split is not specified.' Indexed Learn excerpts support the listed plans, but the currently fetched page supplies the standalone-purchase qualification instead. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

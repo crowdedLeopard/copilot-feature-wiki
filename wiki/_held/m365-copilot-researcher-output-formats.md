@@ -91,18 +91,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
+  claims: 64
   confirmed: 62
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "48e82410c5ad5d0ebc0d4f3cedd270fa"
 ---
 
@@ -201,11 +203,14 @@ cost: None. Researcher is part of the core default experience for Microsoft Copi
 impact: Medium. Researcher users notice new export options and a redesigned Word and Pages flow; people without Researcher see nothing.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe these output formats yet. | Found: Researcher now supports exporting generated reports to PowerPoint, PDF, Infographic, and Audio Overview formats. Previously available Word and Pages outputs remain available and receive user experience updates. | Fix: Replace the first sentence of the second paragraph with: 'Microsoft Learn's December 15, 2026 release notes now describe exports to PowerPoint, PDF, Infographic and Audio Overview, plus user experience updates to Word and Pages.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [contradicted, blocker] controls[0].api; controls[0].note; Governance controls: first table row / absence: Automation for the Researcher tenant-wide Block action is not yet documented. | Found: Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block | Fix: Set controls[0].api to kind graph, call 'POST /beta/copilot/admin/catalog/packages/{id}/block', docs 'https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block'. Replace the automation-absence sentence in the note with: 'Preview Graph API; requires a Microsoft Agent 365 license and delegated CopilotPackages.ReadWrite.All permission; application permissions are unavailable.' Mirror this in the rendered table and cite the reference. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Copilot Pages are stored in the user-owned SharePoint Embedded container used by Loop My workspace. | Found: Copilot Pages (.page files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Replace the storage clause with: 'The admin-policy page says Copilot Pages use a user-owned SharePoint Embedded container, but the storage page says Pages and Notebooks now use OneDrive for Business; only items created before November 2025 remain in the legacy container.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage alongside the existing citation. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [supported, minor] Cost and licensing: Indirect costs / cost: Copilot Pages storage counts toward the organisation's overall SharePoint quota. | Found: Storage counts toward your organization's overall SharePoint quota. | Fix: Replace with: 'The admin-policy page says storage counts toward the organisation's SharePoint quota, but the storage page says current Pages and Notebooks count against the user's OneDrive limit; the SharePoint quota applies to legacy items created before November 2025.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage alongside the existing citation. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] Risk assessment: Data exposure, second bullet / behaviour: Copilot Pages use the user-owned SharePoint Embedded container that Loop My workspace uses. | Found: Copilot Pages (.page files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Replace the storage clause with: 'The admin-policy page says Copilot Pages use a user-owned SharePoint Embedded container, but the storage page says Pages and Notebooks now use OneDrive for Business; only items created before November 2025 remain in the legacy container.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage alongside the existing source. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] Cost and licensing: Indirect costs / cost: Copilot Pages storage counts toward the organisation's overall SharePoint quota. | Found: Storage counts toward your organization's overall SharePoint quota. | Fix: Replace the quota sentence with: 'The admin-policy page says storage counts toward the organisation's SharePoint quota, but the storage page says current Pages and Notebooks count against the user's OneDrive limit; the SharePoint quota applies to legacy items created before November 2025.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage alongside the existing source. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 - [supported, minor] Scope: Cloud / availability: The Researcher FAQ answers the sovereign-cloud availability question with 'To be released soon'. | Found: Is Researcher agent available in Sovereign Clouds? To be released soon. | Fix: Append: 'The Microsoft Copilot service description instead lists Researcher as available in GCC and GCCH, but not currently available in DoD; this is Researcher availability, not confirmation of these export formats.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
-- [supported, minor] Governance controls: agent-wide switches / applicability: The FAQ says Researcher remains accessible under Tools even when Copilot agents are disabled for some or all users. | Found: This tool will remain accessible in Microsoft Copilot Chat under Tools, even when Copilot agents are disabled for some or all users in Microsoft 365 admin center. | Fix: Append: 'The Agent installation page gives a conflicting statement: disabling or restricting Copilot extensibility applies to both non-Microsoft-deployed and Microsoft-deployed agents.' Cite https://learn.microsoft.com/copilot/manage/copilot-agent-install and retain the independently documented Researcher-specific Block action. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
+- [supported, minor] Governance controls: agent-wide switches / applicability: The FAQ says Researcher remains accessible under Tools even when Copilot agents are disabled for some or all users. | Found: This tool will remain accessible in Microsoft Copilot Chat under Tools, even when Copilot agents are disabled for some or all users in Microsoft 365 admin center. | Fix: Append: 'The Agent installation page gives a conflicting statement: disabling or restricting Copilot extensibility applies to both non-Microsoft-deployed and Microsoft-deployed agents.' Retain the independently documented Researcher-specific Block action and cite https://learn.microsoft.com/copilot/manage/copilot-agent-install. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
 -->

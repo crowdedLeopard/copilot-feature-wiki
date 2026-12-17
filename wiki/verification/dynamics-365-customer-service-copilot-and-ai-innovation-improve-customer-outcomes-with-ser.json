@@ -3,7 +3,7 @@
   "roadmapId": 576818,
   "title": "Dynamics 365 Customer Service: Service Agent in Microsoft 365 Copilot Chat",
   "status": "verified-with-gaps",
-  "date": "2026-12-13",
+  "date": "2026-12-17",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,40 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 97,
-    "confirmed": 97,
+    "claims": 105,
+    "confirmed": 105,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The briefing's rollout facts, Service Agent capabilities, licensing and documented controls are supported. Microsoft pages give different names and navigation for the tenant Dataverse setting; the briefing should acknowledge the alternative Work IQ path.",
+  "summary": "The roadmap facts, licensing statements and documented controls are supported, including the two beta Graph operations. Minor corrections should acknowledge Microsoft's alternative tenant-setting path and the preview label on its separate Service Agent overview.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: roadmapId; sources",
+      "type": "record",
+      "claim": "This briefing describes roadmap item 576818, Service Agent in Microsoft 365 Copilot for Dynamics 365 Customer Service.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 576818; \"title\": \"Dynamics 365 Customer Service: Copilot and AI innovation - Improve customer outcomes with Service Agent in Microsoft 365 Copilot\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The listed products are Microsoft Copilot (Microsoft 365) and Dynamics 365 Customer Service.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Customer Service\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -36,32 +58,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target date is June CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"June CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: previewDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap preview date is March CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"March CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
       "where": "front matter: releasePhase; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "General Availability is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -70,6 +70,17 @@
     },
     {
       "n": 5,
+      "where": "front matter: releasePhase; What's changing; Open questions",
+      "type": "record",
+      "claim": "Preview is also a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists the Web platform.",
@@ -91,32 +102,54 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft Copilot (Microsoft 365) and Dynamics 365 Customer Service.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Customer Service\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "What's changing",
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap describes Microsoft 365 Copilot Chat arriving in Customer Service with service-aware grounding and workflows.",
+      "claim": "The roadmap target date is June CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "that same chat experience is available in Dynamics 365 Customer Service, with service-aware grounding and workflows.",
+      "quote": "\"targetDate\": \"June CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing; Scope: Users and licences; rationale: impact",
+      "where": "front matter: previewDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap identifies supervisors, leads and customer service representatives as users.",
+      "claim": "The roadmap preview date is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-10-16T19:09:27.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-16T19:09:27\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes Microsoft 365 Copilot Chat coming into Customer Service with service-aware grounding and workflows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this update, that same chat experience is available in Dynamics 365 Customer Service, with service-aware grounding and workflows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap audience includes supervisors, leads and customer service representatives.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "so supervisors, leads, and customer service representatives can get answers, summarize work, and take next steps",
@@ -124,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes seeing and prioritising work.",
@@ -135,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes drafting customer communications with Microsoft 365 context when relevant.",
@@ -146,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 15,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap mentions cross-case trends and operational signals for supervisors and leads.",
+      "claim": "The roadmap describes trends and operational signals across cases for supervisors and leads.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Identify trends and operational signals across cases to help supervisors and leads intervene earlier.",
@@ -157,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes discovering answers from support knowledge.",
@@ -168,52 +201,52 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "title; summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Service Agent integrates Microsoft Copilot with Dynamics 365 Customer Service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-service-agent",
-      "quote": "Service Agent integrates Microsoft Copilot with Dynamics 365 Customer Service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Service Agent is a Microsoft 365 Copilot agent for finding customer service information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "Service Agent is a Microsoft 365 Copilot agent that helps customer service representatives (service representatives, representatives) find, summarize, and update customer service information",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Service Agent summarises customer service information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "find, summarize, and update customer service information by using data from Dynamics 365 Customer Service and connected knowledge sources.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Service Agent updates customer service information.",
+      "claim": "Service Agent is a Microsoft 365 Copilot agent for customer service representatives.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "It supports assisted Copilot scenarios, such as reviewing cases, retrieving knowledge, and performing case actions.",
+      "quote": "Service Agent is a Microsoft 365 Copilot agent that helps customer service representatives",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Service Agent helps representatives find customer service information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
+      "quote": "find, summarize, and update customer service information",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Service Agent helps representatives summarise customer service information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
+      "quote": "find, summarize, and update customer service information",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Service Agent supports updating customer service information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
+      "quote": "find, summarize, and update customer service information",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Service Agent uses Customer Service data and connected knowledge sources.",
       "status": "supported",
@@ -223,21 +256,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Learn states that Service Agent is generally available as a Microsoft 365 Copilot agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "Service Agent is generally available as a Microsoft 365 Copilot agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "summary; What's changing",
+      "n": 22,
+      "where": "What's changing; summary",
       "type": "behaviour",
-      "claim": "Representatives can review and prioritise cases.",
+      "claim": "Representatives can ask Service Agent to review and prioritise cases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
       "quote": "You can use Service Agent to review and prioritize cases based on relevant case information.",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Representatives can summarise existing cases.",
+      "claim": "Service Agent can summarise an existing case.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
       "quote": "You can use Service Agent to summarize information from an existing case.",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Service Agent summarises recent customer interactions using Teams, Outlook and Customer Service data.",
+      "claim": "Service Agent can summarise recent customer interactions using data across Teams, Outlook and Customer Service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
       "quote": "Use Service Agent to summarize recent customer interactions. Service Agent discovers data across Teams, Outlook, and Customer Service.",
@@ -267,8 +289,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "n": 25,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Service Agent retrieves answers from Dynamics 365 knowledge.",
       "status": "supported",
@@ -278,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Service Agent retrieves answers from SharePoint.",
@@ -289,51 +311,40 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Service Agent drafts knowledge articles.",
+      "claim": "Service Agent can draft knowledge articles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "Use Service Agent to draft a knowledge article or a customer-ready response based on how you resolved a case.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "Service Agent drafts customer emails and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "Use Service Agent to draft an email to the customer and send it after you review it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "behaviour",
-      "claim": "Service Agent can send a drafted customer email after the representative reviews it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "Use Service Agent to draft an email to the customer and send it after you review it.",
+      "quote": "Draft a knowledge article from the resolution of this case.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "What's changing; summary",
       "type": "behaviour",
-      "claim": "Service Agent can add case notes.",
+      "claim": "Service Agent can draft customer emails and responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "You can also take actions on cases, such as adding notes, updating status, and creating child cases.",
+      "quote": "Use Service Agent to draft an email to the customer and send it after you review it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Service Agent can add case notes when asked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
+      "quote": "For example, you can ask Service Agent to: ... Add notes to this case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Service Agent can update case status.",
@@ -344,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Service Agent can update case priority.",
+      "claim": "Service Agent can update case priority when asked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
       "quote": "Update the case priority.",
@@ -355,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Service Agent can create child cases.",
+      "claim": "Service Agent can create child cases when asked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
       "quote": "Create a new child case associated with this case.",
@@ -366,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 33,
       "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "Service Agent can resolve cases.",
+      "claim": "Service Agent can resolve a case and record its resolution when asked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
       "quote": "Resolve this case and record the resolution details.",
@@ -377,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The environment selected under Sources determines the customer service records accessible during the session.",
+      "claim": "The environment selected under Sources determines the customer service records Service Agent accesses in a session.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
       "quote": "The selected source determines which customer service records Service Agent can access during your session.",
@@ -388,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "In Copilot Service workspace, Service Agent can use the active case or work item as context.",
+      "claim": "Service Agent can use the active case or work item as context in Copilot Service workspace.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
       "quote": "In Copilot Service workspace, Service Agent can automatically use the active case or work item as context.",
@@ -399,29 +410,29 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The usage page describes case intelligence and next best actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "Explain why this case is at risk of missing its service-level agreement (SLA).\nRecommend the next best action for this case.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 36,
       "where": "What's changing",
-      "type": "absence",
-      "claim": "The Service Agent usage page does not describe the roadmap's cross-case trend analysis for supervisors.",
+      "type": "behaviour",
+      "claim": "The use page documents case intelligence and next best actions.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Service Agent trends supervisors Customer Service. Read use/use-service-agent in full: case review, summaries, knowledge, write actions and case-level intelligence; no supervisor cross-case trend analysis.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
+      "quote": "Explain why this case is at risk of missing its service-level agreement (SLA). ... Recommend the next best action for this case.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The cited use-service-agent page does not describe the roadmap's supervisor cross-case trend analysis.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Service Agent' 'cross-case' 'trends' Customer Service; read use-service-agent in full. Its tasks describe cases and next best actions, not supervisor cross-case trend analysis. Other chart documentation does not change this page-scoped statement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "What's changing; Scope: Roles",
       "type": "role",
       "claim": "A Microsoft 365 administrator manages Service app installation and assignment.",
@@ -432,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 39,
       "where": "What's changing; Scope: Roles",
       "type": "role",
       "claim": "A Dynamics 365 administrator adds Microsoft Copilot to the Customer Service environment for the in-app experience.",
@@ -443,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 40,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Installing the Service app and configuring the Customer Service environment are separate tasks.",
@@ -454,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 41,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "default",
-      "claim": "The Service app is automatically installed if a Customer Service licence is assigned in the tenant.",
+      "claim": "The Service app is installed automatically if a Customer Service licence is assigned in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-service-agent",
       "quote": "The app is automatically installed if a license for Customer Service is assigned in your tenant.",
@@ -465,32 +476,54 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "Service Agent is admin-opt-in: Microsoft describes administrator enablement before representatives use it.",
+      "n": 42,
+      "where": "What's changing: final paragraph",
+      "type": "availability",
+      "claim": "The cited use page calls Service Agent generally available as a Microsoft 365 Copilot agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "After an administrator enables Service Agent, you can use Copilot to retrieve case and customer interaction summaries, view workload details, and get responses from knowledge sources across Dynamics 365 and SharePoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Connecting other services can send data outside the Dynamics 365 compliance boundary, which the customer is responsible for managing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-service-agent",
-      "quote": "data might be sent outside the Dynamics 365 compliance boundary and processed according to the applicable service terms and data handling policies. It's your responsibility to manage whether your data flows outside of your organization’s compliance and geographic boundaries",
-      "severity": null,
-      "fix": null
+      "quote": "Service Agent is generally available as a Microsoft 365 Copilot agent.",
+      "severity": "minor",
+      "fix": "Keep this statement, but add: 'Microsoft's separate Service Agent overview is marked preview, whereas the use page calls the Microsoft 365 Copilot agent generally available.' Add https://learn.microsoft.com/dynamics365/customer-service/use/service-agent-overview to sources; its overview says 'This is a preview feature.'"
     },
     {
       "n": 43,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "Service Agent requires administrator enablement, so admin-opt-in describes the feature rather than automatic app installation alone.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled for:\n\nEnabled by admins/makers/marketers for end users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Connecting to other services can send data outside the Dynamics 365 compliance boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-service-agent",
+      "quote": "When you connect to other services, you might incur costs and data might be sent outside the Dynamics 365 compliance boundary",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft makes customers responsible for managing data flows outside their compliance and geographic boundaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-service-agent",
+      "quote": "It's your responsibility to manage whether your data flows outside of your organization’s compliance and geographic boundaries and any related implications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Risk assessment: Data exposure; Scope: Prerequisites; controls[3].note",
       "type": "applicability",
-      "claim": "Microsoft Copilot for model-driven apps requires the tenant to allow Dataverse data available in Microsoft Copilot.",
+      "claim": "Microsoft Copilot in model-driven apps requires the tenant to allow Dataverse data in Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
       "quote": "Your tenant must be set to allow Dataverse data available in Microsoft Copilot.",
@@ -498,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 47,
       "where": "Risk assessment: Data exposure; Scope: Prerequisites",
       "type": "applicability",
       "claim": "Dataverse Search must be Default or On for the environment.",
@@ -509,18 +542,29 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Service app assignment does not grant Dynamics 365 data rights.",
+      "n": 48,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Enabling the Dataverse prerequisites makes app data available for Copilot's conversational search.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "Service app assignment and Microsoft Entra groups | Determines who receives the app and who is allowed to install or use it. Deployment and availability scopes are independent. | A Microsoft 365 administrator role, host entitlement, or Dynamics 365 data rights.",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
+      "quote": "Users can ask questions about their Microsoft Dataverse table data in plain language and receive immediate, relevant responses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 49,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Assigning the Service app does not grant Dynamics 365 data rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Service app assignment and Microsoft Entra groups ... What it doesn't grant: A Microsoft 365 administrator role, host entitlement, or Dynamics 365 data rights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
       "claim": "Dynamics 365 security roles and data access determine the environments, tools, records and actions a user can access.",
@@ -531,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 51,
       "where": "Risk assessment: Security & identity; Cost and licensing",
       "type": "role",
-      "claim": "Marketplace installation requires permissions equivalent to the tenant administrator.",
+      "claim": "Installing the Service app from Marketplace requires permissions equivalent to the tenant administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "To install the Service app from Microsoft Marketplace, you need permissions equivalent to the tenant administrator and a paid license for using its capabilities.",
@@ -542,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 52,
       "where": "Risk assessment: Security & identity; Cost and licensing",
       "type": "licensing",
-      "claim": "Marketplace installation requires a paid licence for using the Service app's capabilities.",
+      "claim": "The Marketplace installation prerequisites include a paid licence for using the Service app's capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "To install the Service app from Microsoft Marketplace, you need permissions equivalent to the tenant administrator and a paid license for using its capabilities.",
@@ -553,21 +597,32 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "applicability",
-      "claim": "Dataverse security privileges required by Service Agent tools govern access to their actions.",
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Service Agent can send a drafted customer email after the representative reviews it.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/customer-service-tool-privilege-reference",
-      "quote": "Customer Service Copilot uses Microsoft Dataverse privileges to control which tools a user can discover and run. This article lists the privileges that each tool requires so that administrators can configure role-based access.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
+      "quote": "Use Service Agent to draft an email to the customer and send it after you review it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 54,
       "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The Service app package provides no separate administrator targeting of individual Service components.",
+      "type": "applicability",
+      "claim": "The Dataverse privileges required by Customer Service Copilot tools govern the cited Service Agent write actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/customer-service-tool-privilege-reference",
+      "quote": "The tools are provided by the Dynamics 365 Customer Service MCP Server and power Service Agent scenarios in Microsoft 365 Copilot. ... update_case | prvWriteIncident",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "type": "absence",
+      "claim": "The Service package does not provide separate administrator targeting for individual Service components.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "Manage deployment at the app level. The package doesn't provide separate administrator targeting for individual Service components.",
@@ -575,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 56,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The Service app packages Service Agent and Customer Service plugins for multiple Copilot experiences.",
+      "claim": "The Service app packages Service Agent and Customer Service plugins for supported Copilot experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "The Service app packages Service Agent and Customer Service plugins for supported Copilot experiences.",
@@ -586,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 57,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Removing Service can affect more than one experience.",
+      "claim": "Removing the Service app can affect more than one experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "If you remove Service, it can affect more than one experience.",
@@ -597,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 58,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Installing Service does not establish that Chat or Cowork is enabled or available to every assigned user.",
+      "claim": "Service app installation does not establish that Chat or Cowork is enabled or available to every assigned user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "The Service app installation doesn't confirm that Chat or Cowork is enabled or available to every assigned user.",
@@ -608,7 +663,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 59,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Microsoft Copilot is gradually replacing Copilot chat in model-driven apps.",
@@ -619,21 +674,32 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 60,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Makers can enable either or both chat experiences during the transition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
-      "quote": "During the transition period, makers can enable either one or both chat experiences. When both options are available, the Copilot dropdown menu shows the following options:",
+      "quote": "During the transition period, makers can enable either one or both chat experiences.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 61,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "When both are available, the Copilot menu shows two chat entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
+      "quote": "When both options are available, the Copilot dropdown menu shows the following options: ... Chat ... App Skills",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft Copilot in a Dynamics 365 app requires a Dynamics 365 Enterprise or Premium licence.",
+      "claim": "Using Microsoft Copilot in a Dynamics 365 app requires a Dynamics 365 Enterprise or Premium licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
       "quote": "To use the Microsoft Copilot feature in a Dynamics 365 app, users must have a Dynamics 365 Enterprise or Premium license.",
@@ -641,7 +707,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 63,
       "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
       "claim": "Full Work IQ capabilities beyond Dataverse grounding require a Microsoft 365 Copilot licence.",
@@ -652,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 64,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The mixed licensing model reflects the Dynamics 365 entitlement and the additional Microsoft 365 Copilot entitlement for full Work IQ.",
+      "claim": "The mixed licensing model reflects the Dynamics 365 entitlement and the additional Microsoft 365 Copilot requirement for full Work IQ capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
       "quote": "users must have a Dynamics 365 Enterprise or Premium license. However, to get the full capabilities of Work IQ, beyond Dataverse grounding, a Microsoft 365 Copilot license is required.",
@@ -663,18 +729,51 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Model-driven Microsoft Copilot relies on Dataverse Search indexes and may increase Dataverse capacity consumption.",
+      "n": 65,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Service Agent's available capabilities vary with organisational licensing and tenant configuration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
-      "quote": "Microsoft Copilot for model-driven apps relies on Dataverse Search indexes. Enabling this feature might increase your environment’s Dataverse capacity consumption.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
+      "quote": "Specific licensing requirements apply when you use Service Agent. The capabilities available to you can vary based on your organization's licensing and tenant configuration.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 66,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Service Agent use page refers readers to the Dynamics 365 Licensing Guide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
+      "quote": "Learn more in the Dynamics 365 Licensing Guide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft Copilot for model-driven apps relies on Dataverse Search indexes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
+      "quote": "Microsoft Copilot for model‑driven apps relies on Dataverse Search indexes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Enabling Microsoft Copilot for model-driven apps might increase environment Dataverse capacity consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
+      "quote": "Enabling this feature might increase your environment’s Dataverse capacity consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Sufficient Dataverse database capacity is required for indexing, semantic search and Copilot operations.",
@@ -685,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 70,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Connections to other services may incur costs.",
+      "claim": "Connecting Service Agent to other services might incur costs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-service-agent",
       "quote": "When you connect to other services, you might incur costs",
@@ -696,184 +795,41 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "No separate price, meter or credit rate is published for the assisted Customer Service Copilot Chat Service Agent described here.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Service Agent licensing credits customer service. Read configure-service-agent, use-service-agent and model-driven Copilot prerequisites. Credit results concern the separately documented preview agent with its own identity, mailbox and hiring manager, not this assisted chat experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Service Agent usage page says capabilities vary by organisational licensing and tenant configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "Specific licensing requirements apply when you use Service Agent. The capabilities available to you can vary based on your organization's licensing and tenant configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Service Agent usage page directs readers to the Dynamics 365 Licensing Guide.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "Learn more in the Dynamics 365 Licensing Guide.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Scope: Clouds and platforms",
-      "type": "availability",
-      "claim": "Microsoft Copilot for model-driven apps is unavailable in the Power Apps mobile app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
-      "quote": "Microsoft Copilot for model-driven apps isn't available in the Power Apps mobile app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[0].ui; Governance controls; Governance guidance",
-      "type": "admin-path",
-      "claim": "Service app availability is managed at Microsoft 365 admin center > Agents > All agents > Registry > Service > Users > Available to.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "Open the Service app details in Agents > All agents > Registry, and then select Users.\nEdit Available to. Select No users in the organization can install, All users, or Specific users or groups, as appropriate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "The beta package PATCH endpoint updates availability and deployment using availableTo and deployedTo.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
-      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}\navailableTo | packageAllowStatus | Enum value specifying which users or groups within the tenant can access this package.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[1].ui; Governance controls; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "The Service app Block control is at Microsoft 365 admin center > Agents > All agents > Registry > Service > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "In the Microsoft 365 admin center, go to Agents > All agents > Registry. Locate Service\nTo prevent organization-wide use, open the Service app details, select Block, and then review and confirm the action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a package.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[2].ui; Governance controls; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The environment control is at Power Platform admin center > Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting > On.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
-      "quote": "go to Copilot > Settings. Under Power Apps, expand Chat Agent and choose Microsoft Copilot.\nSelect an environment group or an environment name, then select Edit Setting.\nSelect On and then select Save",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 71,
-      "where": "controls[2].api; Governance controls",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "No automation operation is documented for the specific environment Microsoft Copilot control shown in this row.",
+      "claim": "The Service Agent pages publish no separate price for this assisted Copilot agent.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot environment enable Power Platform API pac admin PowerShell; Microsoft Copilot environment Set-TenantSettings; Microsoft Copilot Chat Agent API pac admin. Read maker enablement and returned CLI, tenant-settings and API excerpts; no matching call.",
+      "quote": "Searched: 'Service Agent' 'Customer Service' pricing meter credits licensing. Opened configure-service-agent, use-service-agent and model-driven Copilot prerequisites. No separate price was stated; spending-policy results concerned the distinct manager-created Microsoft 365 preview agent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "controls[3].ui; Governance controls; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The tenant Dataverse control is at Microsoft 365 admin center > Copilot > Settings > Dataverse data available in Microsoft Copilot.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The Service Agent pages publish no separate meter for this assisted Copilot agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Navigate to Copilot > Settings.\nEnable Dataverse data available in Microsoft Copilot.",
-      "severity": "minor",
-      "fix": "Keep the cited path, but append to controls[3].note: 'Microsoft also documents this tenant control at Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot, with No users, All users or Specific groups.' Add https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings#tenant-level-setting to sources. That page gives this alternative path and says All users is the default."
+      "source": null,
+      "quote": "Searched: 'Service Agent' 'Customer Service' pricing meter credits licensing. Read configure-service-agent and use-service-agent. Neither names a separate meter; the spend-policy result bills manager-created agent instances, not the assisted agent documented here.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 73,
-      "where": "controls[3].api; Governance controls",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "No API operation is documented for the tenant Dataverse data availability setting.",
+      "claim": "No credit rate specific to this assisted Service Agent is published in its cited documentation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Dataverse data available Graph setting API Copilot; Dataverse Copilot tenant Graph settings API enable. Read tenant instructions in data-platform-intelligence, Work IQ default-settings and ERP enablement, plus returned Copilot API excerpts; no operation for this setting.",
+      "quote": "Searched: 'Service Agent' 'Customer Service' pricing meter credits licensing. Read configure-service-agent, use-service-agent and model-driven Copilot prerequisites. No feature-specific credit rate appeared; general Copilot meters do not supply a separate rate for this feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "controls[0].note; controls[1].note; Governance controls",
-      "type": "licensing",
-      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "controls[0].note; controls[1].note; Governance controls",
-      "type": "availability",
-      "claim": "The listed package update and block calls are beta APIs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "controls[0].note; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Installed to is edited on the Service app's Users tab.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "Open the Service app details in Agents > All agents > Registry, and then select Users.\nFor preinstallation, edit Installed to",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "controls[1].note; Governance controls; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Blocking prevents installation and use and removes Service from users who already installed it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "Blocking prevents installation and use and removes the app from users who already installed it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[2].note; Scope: Roles",
+      "where": "Scope: Roles; controls[2].note",
       "type": "role",
       "claim": "Power Platform administrators can configure Microsoft Copilot at environment level.",
       "status": "supported",
@@ -883,8 +839,8 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "controls[2].note; Scope: Roles",
+      "n": 75,
+      "where": "Scope: Roles; controls[2].note",
       "type": "role",
       "claim": "Makers can enable Microsoft Copilot for a single model-driven app.",
       "status": "supported",
@@ -894,95 +850,62 @@
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[2].note",
-      "type": "behaviour",
+      "n": 76,
+      "where": "controls[2].note; Governance controls table",
+      "type": "role",
       "claim": "Makers can use an environment setting value to enable Microsoft Copilot by default for all model-driven apps in an environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
-      "quote": "Makers can enable Microsoft Copilot as the default for all model-driven apps in an environment.\nUnder Setting environment values, select Add existing value, if a value doesn't already exist, and then set the value to 2.",
+      "quote": "Makers can enable Microsoft Copilot as the default for all model-driven apps in an environment. ... Under Setting environment values, select Add existing value ... set the value to 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Scope: Clouds and platforms",
+      "type": "availability",
+      "claim": "Microsoft Copilot for model-driven apps is not available in the Power Apps mobile app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
+      "quote": "Microsoft Copilot for model-driven apps isn't available in the Power Apps mobile app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[0].note; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Installed to is edited on the Service app's Users tab and determines preinstallation targets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Open the Service app details in Agents > All agents > Registry, and then select Users. ... For preinstallation, edit Installed to",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Available to controls who can install or use the Service app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Available to controls who can install or use the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Installed to and Available to are independent scopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "These scopes are independent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 81,
-      "where": "Governance controls; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Installation and availability scopes are independent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "These scopes are independent. Preinstallation can include users outside the availability scope, and organization-wide installation can override a limited scope.\nChanging only Available to isn't sufficient to narrow a broader deployment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Microsoft recommends checking overlapping memberships and previous or organisation-wide installations when access is unexpected.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "If access is unexpected, inspect overlapping groups and previous or organization-wide installations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft recommends testing with the user's regular account rather than an administrator account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "Test with the user's regular account instead of an administrator account.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Uninstallation is a separate action from blocking.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "Use Block as a separate policy control when you also need to prevent installation and use. Uninstalling Service doesn't delete Dynamics 365 records",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Package Management API represents agents and tools as packages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog. The Package Management API enables IT administrators to view and manage agents and tools across your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The configuration page says administrators can configure the tools representatives use after installation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-service-agent",
-      "quote": "After installation, you can configure the tools that representatives can use. Tool availability can depend on the Service Agent configuration and the Dataverse security privileges assigned to representatives.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "When both chat experiences are enabled, the Copilot menu has entries for both.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
-      "quote": "Chat button opens Microsoft Copilot.\nApp Skills button opens Copilot chat in model-driven apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Preinstallation can include users outside the availability scope.",
@@ -993,10 +916,10 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 82,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Organisation-wide installation can override a limited availability scope.",
+      "claim": "Organisation-wide installation can override a limited scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "organization-wide installation can override a limited scope.",
@@ -1004,10 +927,10 @@
       "fix": null
     },
     {
-      "n": 90,
-      "where": "Governance controls; Governance guidance: At rollout",
+      "n": 83,
+      "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Changing only Available to is insufficient to narrow a broader deployment.",
+      "claim": "Changing only Available to does not narrow an existing broader deployment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "Changing only Available to isn't sufficient to narrow a broader deployment.",
@@ -1015,7 +938,62 @@
       "fix": null
     },
     {
-      "n": 91,
+      "n": 84,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends testing with the user's regular account instead of an administrator account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Test with the user's regular account instead of an administrator account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft identifies overlapping groups and organisation-wide installations as causes to inspect when excluded users retain access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "If access is unexpected, inspect overlapping groups and previous or organization-wide installations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Blocking the Service app prevents organisation-wide installation and use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "To prevent organization-wide use, open the Service app details, select Block ... Blocking prevents installation and use",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "controls[1].note; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Blocking removes the Service app from users who already installed it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Blocking prevents installation and use and removes the app from users who already installed it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Uninstallation is separate from blocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Use Block as a separate policy control when you also need to prevent installation and use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Uninstalling Service does not delete Dynamics 365 records.",
@@ -1026,74 +1004,184 @@
       "fix": null
     },
     {
-      "n": 92,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The cited Service Agent enablement page gives no steps for post-installation tool configuration.",
+      "n": 90,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Service app availability is managed at Microsoft 365 admin center > Agents > All agents > Registry > Service > Users > Available to.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Service Agent configure tools tool selection. Read configure-service-agent in full: tool configuration is mentioned without steps. The separate configure-service-agent-experiences page provides maker-mode instructions; the briefing's absence is limited to the enablement page.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Open the Service app details in Agents > All agents > Registry, and then select Users. ... Edit Available to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} updates package availability and deployment using availableTo and deployedTo.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} ... availableTo ... which users or groups within the tenant can access this package. ... deployedTo ... deployment scope of the package.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "controls[0].note; controls[1].note; Governance controls",
+      "type": "licensing",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 93,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The listed deployment and host-enablement controls do not select individual Service Agent write actions.",
+      "where": "controls[0].note; controls[1].note; Governance controls",
+      "type": "availability",
+      "claim": "The printed package-update operation uses the beta API.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "Manage deployment at the app level. The package doesn't provide separate administrator targeting for individual Service components.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 94,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Service Agent reads cases, customer records and recent interactions.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Service app can be blocked at Microsoft 365 admin center > Agents > All agents > Registry > Service > Block.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-service-agent",
-      "quote": "It retrieves, summarizes, and works with customer service information, such as cases, customer records, and recent interactions",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "In the Microsoft 365 admin center, go to Agents > All agents > Registry. Locate Service ... To prevent organization-wide use, open the Service app details, select Block",
       "severity": null,
       "fix": null
     },
     {
       "n": 95,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Service Agent retrieves and updates data in the Customer Service environment selected under Sources.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its use.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent",
-      "quote": "Service Agent retrieves and updates customer service data from the Dynamics 365 Customer Service environment selected under Sources.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
       "severity": null,
       "fix": null
     },
     {
       "n": 96,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The package update operation documents deployedTo as the request-body deployment-scope property.",
+      "where": "controls[2].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The environment control is at Power Platform admin center > Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting > On.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
-      "quote": "deployedTo | packageAcquireStatus | Enum value indicating the deployment scope of the package. Required if updating acquireUsersAndGroups.",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
+      "quote": "go to Copilot > Settings. Under Power Apps, expand Chat Agent and choose Microsoft Copilot. ... Select an environment group or an environment name, then select Edit Setting. ... Select On",
       "severity": null,
       "fix": null
     },
     {
       "n": 97,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or automation operation is documented for the printed environment Microsoft Copilot switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: model-driven Microsoft Copilot enable environment Power Platform API, programmability, PowerShell and pac admin; 'Microsoft Copilot' 'Chat Agent' 'Power Platform API'. Read the enablement page and searched pac admin reference for Copilot/settings. No matching setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "controls[3].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The tenant Dataverse control is documented at Microsoft 365 admin center > Copilot > Settings > Dataverse data available in Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "Navigate to Copilot > Settings. ... Enable Dataverse data available in Microsoft Copilot.",
+      "severity": "minor",
+      "fix": "Keep the cited path, but append to controls[3].note: 'Microsoft also documents this tenant control at Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot, with No users, All users or Specific groups; All users is the default.' Add https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings#tenant-level-setting to sources and carry this note into the rendered table."
+    },
+    {
+      "n": 99,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API operation is documented for the tenant Dataverse data availability setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Dataverse data available in Microsoft Copilot' Graph API setting; 'Business Applications data' Graph settings; 'Dataverse data available' PowerShell Set-TenantSettings. Read ERP enablement and Work IQ default settings. No operation setting this control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Agent 365 Package Management API represents agents and tools as packages in the organisation catalog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 101,
+      "where": "controls[0].note; controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The briefing does not establish that the specific Service app is returned as a package by the API in a given tenant.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Service in the opened Package Management API overview, update reference and block reference; read manage-service-app. The API pages describe packages generically and do not identify the Service app. The briefing correctly makes this a tenant check, not a confirmed mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Service Agent configuration and Dataverse security privileges can narrow tool availability.",
+      "claim": "The listed deployment, blocking and Copilot enablement controls are not individual Service component or individual write-action controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Manage deployment at the app level. The package doesn't provide separate administrator targeting for individual Service components. ... Dynamics 365 security roles and data access | Environments, tools, records, and actions a user can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The configuration page says administrators can configure the tools representatives use after installation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-service-agent",
-      "quote": "Tool availability can depend on the Service Agent configuration and the Dataverse security privileges assigned to representatives.",
+      "quote": "After installation, you can configure the tools that representatives can use. Tool availability can depend on the Service Agent configuration and the Dataverse security privileges assigned to representatives.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 104,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The cited configuration page itself gives no procedure for configuring individual tools.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: tools and configure in the fully opened configure-service-agent page. It states that tools can be configured after installation, but its instructions cover Service app installation and adding Microsoft Copilot, not the individual-tool configuration procedure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 105,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The medium cost rating reflects the documented additional Microsoft 365 Copilot licence for users needing full Work IQ capabilities, with possible Dataverse capacity growth.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
+      "quote": "to get the full capabilities of Work IQ, beyond Dataverse grounding, a Microsoft 365 Copilot license is required. ... Enabling this feature might increase your environment’s Dataverse capacity consumption.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T06:09:56.233Z",
+    "at": "2026-12-17T13:39:54.201Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -1258,6 +1346,12 @@
     },
     {
       "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

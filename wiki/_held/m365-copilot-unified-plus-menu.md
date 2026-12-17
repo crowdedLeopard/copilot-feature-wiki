@@ -106,18 +106,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 60
-  confirmed: 59
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  confirmed: 57
+  unconfirmed: 2
+  contradicted: 1
+  attempts: 1
   hash: "7f5338f08e59690d4e1479b93a8de7e0"
 ---
 
@@ -211,10 +213,13 @@ cost: Low. The menu is part of Copilot Chat, which Learn says is available with 
 impact: High. The roadmap describes a change to the Copilot Chat input box itself, where every Copilot Chat user on desktop and web types prompts.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Existing agent, web search and upload settings decide what users find behind the Plus menu. | Found: Searched: Copilot Chat Plus menu grounding sources agent User access file upload settings visibility; Copilot Chat Plus menu grounding. Read agent settings, web search guidance and TCM resources; they govern use but do not specify unified-menu rendering. | Fix: Replace the clause beginning 'so the settings' through 'whether files can be uploaded' with: 'Microsoft documents existing controls over who can use agents and plugins, whether web search is allowed, and whether files can be uploaded.' Do not assert which menu items those settings show or hide.
+- [unsupported, major] Why it matters / behaviour: Existing agent, web search and upload settings decide what users find behind the Plus menu. | Found: Searched: Copilot Chat Plus menu grounding sources User access file upload settings visibility. Read agent settings, web search guidance and TCM resources; they govern use but do not describe unified-menu rendering. | Fix: Replace the clause beginning 'so the settings' through 'whether files can be uploaded' with 'Microsoft documents existing controls over who can use agents and plugins, whether web search is allowed, and whether files can be uploaded.'
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot also requires a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and the Licence bullet, replace the prerequisite-licence requirement with: 'Microsoft Copilot needs a Microsoft Copilot licence; it can be purchased without a qualifying Microsoft 365 subscription, and users need licences for the Microsoft 365 apps and services where they use it.' The current fetched requirements page explicitly supersedes the older prerequisite wording still returned in some search excerpts. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [unsupported, major] Governance guidance: Before rollout / behaviour: Web grounding is specifically one of the sources users manage from the prompt box. | Found: Searched: Copilot Chat Plus menu grounding sources User access file upload settings visibility. Read roadmap and web search guidance: the roadmap doesn't identify the sources, and the general user route is Settings > Personalization > Advanced > Web search. | Fix: Remove 'since web grounding is one of the sources users manage from the prompt box' from the Before rollout bullet. Retain the advice to decide the Allow web search in Copilot policy.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The web search policy route runs through Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next. | Fix: Use 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot'. Keep the existing web search docs URL: it gives the setting, and the already-cited Cloud Policy overview supplies the route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Copilot Chat is available with an eligible Microsoft 365 subscription. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Cite https://learn.microsoft.com/copilot/plan/copilot-overview alongside the eligible-subscription statement and add it to sources; the currently fetched requirements page no longer states that entitlement explicitly. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] controls[2].ui / admin-path: The web search route is Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot, as repeated in the table. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next. | Fix: Use 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot' in front matter and the rendered table. The omitted item is a page heading, not a missing choice. Keep the existing web search docs URL: it supplies the policy name and Cloud Policy applicability; the already-cited Cloud Policy overview supplies the wizard route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

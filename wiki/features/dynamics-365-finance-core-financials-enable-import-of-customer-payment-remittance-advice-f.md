@@ -56,15 +56,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -159,8 +161,8 @@ cost: Low. The only cost the sources show is admin and finance-team time; the li
 impact: Medium. The roadmap says admins, makers or marketers enable it for end users; in practice the accounts receivable team that handles customer payments is the group that would notice.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; summary; Cost and licensing / licensing: The licensing model is unknown because no feature-specific licence has been published. | Found: Customers must acquire and assign appropriate subscription licenses for their users in the Microsoft 365 admin center, following Microsoft's product terms. | Fix: Set licensing.model to included. Replace licensing.notes and the first sentence of Cost and licensing with: 'Dynamics 365 Finance users need appropriate subscription licences based on their assigned security roles. Licence requirements, meters and prices specific to this feature are not yet published.' Cite https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement. Replace the summary's last sentence with: 'Feature-specific controls, default and additional licensing requirements are not yet documented.' Do not imply that AI processing has no additional charge. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement
+- [supported, minor] front matter: licensing.model; licensing.notes; summary; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because no feature-specific licence has been published. | Found: Customers must acquire and assign appropriate subscription licenses for their users in the Microsoft 365 admin center, following Microsoft's product terms. | Fix: Set licensing.model to included. Replace licensing.notes and the first sentence of Cost and licensing with: 'Dynamics 365 Finance users need appropriate subscription licences based on their assigned security roles. Licence requirements, meters and prices specific to this feature are not yet published.' Cite https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement. Replace the summary's last sentence with: 'Feature-specific controls, default and additional licensing requirements are not yet documented.' Retain the uncertainty about additional AI charges. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement
 -->

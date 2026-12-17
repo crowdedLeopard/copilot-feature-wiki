@@ -90,18 +90,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 66 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-13"
+  status: "held"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
+  claims: 66
   confirmed: 65
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "aa7fd7f3d19de82868c90c6759c541c7"
 ---
 
@@ -194,8 +196,10 @@ cost: Low. Microsoft lists email drafting in Outlook among the Microsoft 365 Cop
 impact: Medium. Outlook for Mac users in Worldwide tenants who use Copilot notice a new way of composing mail; Windows, web and government-cloud users are not covered by this item.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: licensing.model / licensing: The conversational drafting feature's licensing model is included. | Found: Searched: "Outlook" "conversational" "Copilot" "license"; Outlook conversational draft edit format emails Copilot pricing meter credits license. Read overview, service description and requirements; general Outlook drafting does not establish this feature's inclusion. | Fix: Set licensing.model to "unknown". Keep the notes distinguishing general Basic email drafting from the unpublished tier for this conversational feature; do not infer its entitlement from general drafting or the absence of a Premium marker on the broad Outlook row.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The content-analysis policy is reached in Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content. | Found: You can also use Cloud Policy and these five policy settings: Allow the use of connected experiences in Office that analyze content | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration to sources: its Settings management in Cloud Policy section gives Customization > Policy Management > edit an existing policy configuration > Choose the scope > Configure Settings. Keep the existing path and Mac privacy docs URL, which documents the control's own policy label. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences
+- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The content-analysis policy is reached in Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content. | Found: Select **Customization** from the left pane. 3. Select **Policy Management**. 4. Create a new policy configuration or edit an existing one. | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration to sources: its Settings management in Cloud Policy section explicitly gives the existing-policy route through Choose the scope and Configure Settings. Keep the path and its Mac privacy docs URL, which documents the policy label. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 -->

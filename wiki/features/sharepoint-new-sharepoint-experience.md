@@ -116,15 +116,17 @@ changes:
     note: "Corrected: creating sites with AI from Build needs a Copilot licence and creating entire sites consumes Copilot Credits; removed the claim that Discover's content selection is undocumented; softened the Build wording; dropped two checklist steps that had no control row."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -230,9 +232,9 @@ cost: Low. Users need a licence that includes SharePoint, and Microsoft publishe
 impact: High. SharePoint users see it as soon as it arrives: the SharePoint home page is replaced with Discover and the app bar is redesigned.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance guidance / admin-path: Site creation is controlled in SharePoint admin center > Settings > Site creation > Control site creation from tools. | Found: Go to Settings in the SharePoint admin center ... Select Site creation. ... To allow users to create sites, select Allow under Control site creation from tools. | Fix: Extend controls[2].ui.path to 'Settings > Site creation > Control site creation from tools > Allow', as documented at https://learn.microsoft.com/sharepoint/manage-site-creation. Keep the note describing the setting's scope. | Source: https://learn.microsoft.com/sharepoint/manage-site-creation
-- [supported, minor] controls[4].ui; Governance guidance / admin-path: Home sites can be managed at SharePoint admin center > Settings > Home sites > Add. | Found: Select Settings, and then select Home sites. ... Option 2: Use an existing communication site ... Select Add, and then select Use an existing communication site. | Fix: Extend controls[4].ui.path to 'Settings > Home sites > Add > Use an existing communication site', as documented at https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center. This preserves the row's purpose of designating an existing communication site. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
+- [supported, minor] controls[2].ui; Governance guidance / admin-path: Site creation is controlled at SharePoint admin center > Settings > Site creation > Control site creation from tools. | Found: Go to Settings in the SharePoint admin center ... Select Site creation. ... To allow users to create sites, select Allow under Control site creation from tools. | Fix: Extend controls[2].ui.path to 'Settings > Site creation > Control site creation from tools > Allow', as documented at https://learn.microsoft.com/sharepoint/manage-site-creation. Carry that final option into the rendered table. | Source: https://learn.microsoft.com/sharepoint/manage-site-creation
+- [supported, minor] controls[4].ui; Governance guidance / admin-path: A home site can be designated through SharePoint admin center > Settings > Home sites > Add. | Found: Select Settings, and then select Home sites. ... Option 2: Use an existing communication site ... Select Add, and then select Use an existing communication site. | Fix: Extend controls[4].ui.path to 'Settings > Home sites > Add > Use an existing communication site', as documented at https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center. Carry that final option into the rendered table. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
 -->

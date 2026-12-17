@@ -116,18 +116,20 @@ changes:
     note: "Added the Graph beta applyOnce call (preview) that sets the Notebooks policy, tenant-level only, and agent user access, replacing the statements that no API was documented for either."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 69
-  confirmed: 69
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "5ebc3ace200cf040f8980f44472f38ec"
 ---
 
@@ -219,4 +221,12 @@ For applyOnce, the calling app needs the delegated ConfigurationMonitoring.ReadW
 risk: Low. The redesign changes where things sit in the app; the Notebook and agent features its shortcuts lead to are already governed by existing Cloud Policy and agent access settings.
 cost: Low. The only cost the sources show is admin and helpdesk time for a layout change; no licence or meter specific to the redesign is published.
 impact: High. The navigation redesign changes the default app experience on Desktop, Mac and Web.
+-->
+
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Licence / licensing: The Microsoft Copilot requirements page says licensed Copilot capabilities need a qualifying prerequisite licence. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace 'licensed Microsoft Copilot capabilities need a Microsoft Copilot licence and a qualifying prerequisite licence' with 'licensed Microsoft Copilot capabilities need a Microsoft Copilot licence. Microsoft says Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it.' Keep the requirements citation. The directly fetched current requirements and https://learn.microsoft.com/copilot/plan/copilot-license-options both explicitly allow purchase without a qualifying subscription; some search excerpts still return the older prerequisite wording. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Scope: Users / licensing: Which app features users see depends on their licence. | Found: The app features available for work or school experiences depend on the Microsoft 365 license(s) assigned to the user. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-app-overview to sources for the app-feature licensing statement. | Source: https://learn.microsoft.com/copilot/plan/copilot-app-overview
 -->

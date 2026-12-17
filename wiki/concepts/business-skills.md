@@ -112,15 +112,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 118 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 112 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 112 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 112
-  confirmed: 111
-  unconfirmed: 0
+  confirmed: 110
+  unconfirmed: 1
   contradicted: 1
   attempts: 0
   hash: "09fc96a8170d948063bb242d504e32d8"
@@ -208,8 +210,12 @@ Microsoft tracks this cost by the experience used, not by a business application
 - Which audit events, if any, record an agent retrieving and following a skill?
 - Will Microsoft publish a consumption rate for following a skill, separate from the experience that uses it?
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What it is: ownership paragraph; Open questions: general availability / behaviour: The Work IQ overview lists Dataverse business skills as preview. | Found: Searched: '"Dataverse" "business skills" "preview"'; '"business skills" "generally available"'. Opened the cited Work IQ overview and both business-skills pages; none now contains that listing. Found preview labels for skill learning and ERP, not that overview listing. | Fix: Remove 'The Work IQ overview lists business skills as preview.' In the first Open questions bullet, remove ', which the Work IQ overview lists as preview'. This does not establish that Dataverse business skills are generally available.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] What to check: list the active skills, their owners and who has access / consistency: Every control the checklist asks administrators to review appears in the controls table. | Found: Checklist: "list the active skills, their owners and who has access". Table: environment availability, skill activation, Copilot audience, Work IQ MCP availability and allowed Dataverse MCP clients; no skill-sharing control. | Fix: Replace the checklist bullet with: 'Open Business skills in Power Apps for each Work IQ environment and list the active skills.'
+- [supported, minor] controls[1].ui; Governance controls: row 2; What it is: Power Apps navigation / admin-path: A maker reaches skill deactivation through Power Apps > More > Business skills > skill > Deactivate. | Found: Go to [Power Apps](https://make.powerapps.com) and select your environment. ... select **More**, and then select **Business skills**. ... Select a skill, and then select **Deactivate** from the command bar or the three-dot menu | Fix: Use 'environment > More > Business skills > skill > Deactivate' for controls[1].ui.path and the matching rendered path. Before the body navigation, say 'Select the environment in Power Apps, then go to More > Business skills.' The omitted environment selection is a target-selection step, not a wrong route. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills
+- [supported, minor] Governance controls: Each owner shares a skill from Business skills > Share / admin-path: Owners share a skill from Business skills > Share. | Found: Go to [Power Apps](https://make.powerapps.com) and select your environment. ... select **More**, and then select **Business skills**. ... Select a skill, and then select **Share** from the command bar or the three-dot menu | Fix: Replace 'Each owner shares a skill from Business skills > Share' with 'In Power Apps, select the environment, then go to More > Business skills > skill > Share.' This supplies the navigation and target-selection steps without changing the control. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills
+- [contradicted, minor] What to check: list the active skills, their owners and who has access / consistency: Every control the checklist asks administrators to review has a controls-table row. | Found: Checklist: 'list the active skills, their owners and who has access'. Table: environment Work IQ, skill activation, Copilot audience, Work IQ MCP availability and allowed MCP clients; no skill-sharing/access-review row. | Fix: Replace the checklist bullet with 'Open Business skills in Power Apps for each Work IQ environment and list the active skills.' Do not add a controls row.
 -->

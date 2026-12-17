@@ -85,18 +85,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "66dc96ec4cb28f2222ec4868c00b94f4"
 ---
 
@@ -194,9 +196,12 @@ cost: Low. The only cost the sources show is admin and help desk time; which lic
 impact: Medium. Meeting organisers who use Copilot Chat notice it, and so do the colleagues and room mailboxes that receive the invitations it sends.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: The requirements page says Microsoft Copilot also requires a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and Cost and licensing, replace the claim that a qualifying prerequisite licence is required with: 'Microsoft’s current requirements page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Retain https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements as the source. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Microsoft's government-cloud overview says Copilot operates entirely within the customer's US government cloud tenant. | Found: Microsoft Copilot is available in GCC, GCC High, and DoD, and operates entirely within the customer's U.S. government cloud tenant. | Fix: Attribute the assurance explicitly to the government-cloud overview and add: 'Microsoft separately documents an optional exception for non-federal GCC customers: enabling Anthropic models processes Customer Data outside the government cloud.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which says: 'When enabled, these Anthropic AI models process Customer Data outside Microsoft’s FedRAMP-authorized U.S. Government cloud.' | Source: https://learn.microsoft.com/copilot/plan/gov-overview
-- [supported, minor] Why it matters / behaviour: Microsoft's government-cloud overview says prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: Keep this statement attributed to the government-cloud overview alongside the optional non-federal GCC Anthropic exception, rather than as an unconditional guarantee. Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which states: 'If you choose to enable Anthropic models, Customer Data will be processed in commercial environments.' | Source: https://learn.microsoft.com/copilot/plan/gov-overview
+- [supported, minor] Why it matters / behaviour: Microsoft's government overview says Copilot operates entirely within the customer's US government cloud tenant. | Found: Microsoft Copilot is available in GCC, GCC High, and DoD, and operates entirely within the customer's U.S. government cloud tenant. | Fix: Keep the assurance explicitly attributed to the government-cloud overview and add: 'Microsoft separately documents an optional exception for non-federal GCC customers: enabling Anthropic models processes Customer Data outside the government cloud.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which says: 'When enabled, these Anthropic AI models process Customer Data outside Microsoft’s FedRAMP-authorized U.S. Government cloud.' | Source: https://learn.microsoft.com/copilot/plan/gov-overview
+- [supported, minor] Why it matters / behaviour: Microsoft's government overview says prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: Keep this statement attributed to the government-cloud overview alongside the optional non-federal GCC Anthropic exception, not as an unconditional guarantee. Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which says: 'If you choose to enable Anthropic models, Customer Data will be processed in commercial environments.' | Source: https://learn.microsoft.com/copilot/plan/gov-overview
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Open questions / licensing: Eligible Microsoft 365 subscriptions provide access to Copilot Chat. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Cite https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps for the eligible-subscription statement. Attribute that statement to the overview rather than the current requirements table, which now says: 'A Microsoft Copilot license isn't required for Copilot Chat.' | Source: https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps
 -->

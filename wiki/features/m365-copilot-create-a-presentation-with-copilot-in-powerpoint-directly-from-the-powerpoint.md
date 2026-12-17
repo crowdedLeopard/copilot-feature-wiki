@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-13"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -214,12 +216,12 @@ cost: Low. Microsoft's notice scopes the option to users assigned a Microsoft Co
 impact: Medium. Users of PowerPoint for Windows who hold a Microsoft Copilot licence see a new option on PowerPoint Home.
 -->
 
-<!-- verifier-findings (2026-12-13, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Platform / record: Roadmap item 560536 separately covers the PowerPoint Home feature for Mac. | Found: "id": 560536; "description": "You can now create a presentation with Copilot in PowerPoint straight from the PowerPoint Home in file menu."; "platforms": ["Mac"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=560536 to sources for the existing Mac comparison. | Source: https://www.microsoft.com/microsoft-365/roadmap?id=560536
-- [supported, minor] What's changing; Scope: Platform / record: Roadmap item 560537 separately covers creating a presentation when opening the PowerPoint web app. | Found: "id": 560537; "description": "You can now create a presentation with Copilot in PowerPoint just as you open the PowerPoint web app."; "platforms": ["Web"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=560537 to sources for the existing web comparison. | Source: https://www.microsoft.com/microsoft-365/roadmap?id=560537
+- [supported, minor] What's changing; Scope: Platform / record: Roadmap item 560536 separately covers the PowerPoint Home feature for Mac. | Found: "id": 560536; "description": "You can now create a presentation with Copilot in PowerPoint straight from the PowerPoint Home in file menu."; "platforms": ["Mac"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=560536 to sources for the existing Mac comparison.
+- [supported, minor] What's changing; Scope: Platform / record: Roadmap item 560537 separately covers creating a presentation when opening the PowerPoint web app. | Found: "id": 560537; "description": "You can now create a presentation with Copilot in PowerPoint just as you open the PowerPoint web app."; "platforms": ["Web"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=560537 to sources for the existing web comparison.
 - [supported, minor] Risk assessment: Autonomy & actions / behaviour: Copilot produces a presentation draft for the user to review and refine. | Found: A well-structured first draft is a starting point, not a finished product. In this unit, you'll move from draft to delivery-ready by refining your text | Fix: Cite https://learn.microsoft.com/training/modules/present-copilot-microsoft-powerpoint/3-refine-enhance-presentation for the existing draft-and-review sentence. | Source: https://learn.microsoft.com/training/modules/present-copilot-microsoft-powerpoint/3-refine-enhance-presentation
 - [supported, minor] Scope: Prerequisite; Why it matters; Risk assessment: Change & support; controls[0].governs / applicability: Turning off connected experiences that analyze content makes Copilot unavailable in PowerPoint on Windows, Mac, iOS and Android. | Found: If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: ... PowerPoint ... This applies to when you're running the most current version | Fix: Replace the prerequisite sentence with: "Microsoft's privacy page says that if connected experiences that analyze content are turned off, Copilot features are not available in the most current version of PowerPoint on Windows, Mac, iOS or Android." | Source: https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The stated Microsoft 365 Apps admin center Create route reaches Allow the use of connected experiences in Office that analyze content. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Start with the basics page, enter a name ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Expand the existing UI path to "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content". Retain the current docs link, which documents the setting; the already-cited Cloud Policy overview supplies the route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The stated Microsoft 365 Apps admin center Create route reaches Allow the use of connected experiences in Office that analyze content. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Start with the basics page, enter a name ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Expand the UI path to "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content". Retain the current docs link, which documents the setting; the already-cited Cloud Policy overview supplies the route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->
