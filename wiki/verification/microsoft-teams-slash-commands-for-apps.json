@@ -3,7 +3,7 @@
   "roadmapId": 495002,
   "title": "Microsoft Teams: slash commands for apps and agents in the compose box",
   "status": "verified-with-gaps",
-  "date": "2026-12-13",
+  "date": "2026-12-17",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, slash-command behaviour, private-message expiry, licensing basis and listed controls are supported. One minor qualification is needed because Microsoft's app-management overview moves built-in Teams agents to a separate page while their setup guides still describe Manage apps. Directions in the historical verifier comment were ignored.",
+  "summary": "The briefing passes: the roadmap facts, slash command behaviour, licensing basis and documented app controls are supported. Add a qualification about built-in Teams agents: Microsoft's management overview places them on a separate page, while its individual agent setup guides still describe Manage apps.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "This roadmap feature belongs to Microsoft Teams.",
+      "claim": "This Teams change exposes slash commands for apps and agents from chat and channel compose boxes.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "quote": "You can now interact with your favorite apps directly from Teams chat and channels compose box using slash commands.  Type / and start interacting with Apps and Agents, invoke workflows and more.",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -136,42 +136,20 @@
     },
     {
       "n": 11,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "where": "summary; What's changing; rationale: impact",
       "type": "behaviour",
-      "claim": "Typing / in an empty Teams conversation compose box opens the command autocomplete menu.",
+      "claim": "Typing / in an empty compose box displays an autocomplete menu of commands in the current context.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
-      "quote": "When a user enters a / in an empty compose box, Teams displays an autocomplete menu",
+      "quote": "When a user enters a / in an empty compose box, Teams displays an autocomplete menu containing built-in commands for common tasks exposed by agents or apps in the current context.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "summary; What's changing; Risk assessment: Security & identity; Scope",
+      "where": "What's changing: Agent slash commands; Scope: Users",
       "type": "behaviour",
-      "claim": "The app and agent commands shown belong to the current conversation context.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
-      "quote": "exposed by agents or apps in the current context.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Why it matters; Scope; rationale: impact",
-      "type": "behaviour",
-      "claim": "Agent slash commands work in channels, group chats and meeting chats.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
-      "quote": "Agent slash commands enable agents to surface named commands that users can privately invoke in channels, group chats, and meeting chats.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "In those group conversations the menu includes all commands registered by agents in the conversation.",
+      "claim": "In channels, group chats and meeting chats the menu includes all commands registered by agents in that conversation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
       "quote": "In channels, group chats, and meeting chats, the slash command autocomplete menu includes all commands registered by agents in the current conversation.",
@@ -179,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
+      "n": 13,
+      "where": "What's changing: Agent slash commands",
       "type": "behaviour",
       "claim": "Each agent command displays its description and the agent's name and icon.",
       "status": "supported",
@@ -190,32 +168,32 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "n": 14,
+      "where": "summary; What's changing: Agent slash commands",
       "type": "behaviour",
-      "claim": "Selecting an agent command switches the compose box to targeted-message mode.",
+      "claim": "Choosing an agent command switches the compose box to targeted message mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
-      "quote": "Selecting an agent command switches the compose box to targeted message mode.",
+      "quote": "Invoking a command from the menu switches the compose box to targeted messaging mode for the agent and inserts the name of the command as the message text.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 15,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The user's targeted message is delivered only to the selected agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
+      "quote": "A user-initiated targeted message is delivered only to the selected agent, and the agent can respond privately to the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "The user's targeted request goes only to the selected agent and is not visible to other conversation participants.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
-      "quote": "After the user composes a message and selects Send, the resulting message will be targeted to the agent and can't be seen by other participants in the conversation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "The agent can reply privately to the requesting user within the group conversation.",
+      "claim": "An agent can reply privately to a user in a group conversation without other participants seeing the exchange.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
       "quote": "A user can ask an agent to generate a summary of the discussion without the other participants seeing the request or the response.",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Targeted messages are labelled Only you can see this message.",
+      "claim": "Targeted messages carry the label Only you can see this message.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
       "quote": "Targeted messages sent or received by a user are presented in the flow of the conversation with an indicator stating Only you can see this message.",
@@ -234,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
       "claim": "Targeted messages expire 24 hours after being sent.",
@@ -245,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 19,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "When a targeted message expires, Teams deletes it from all clients.",
+      "claim": "Teams deletes expired targeted messages from all clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
       "quote": "When a targeted message expires, Teams deletes it from all clients, although it might be retained in secure storage based on organizational policy.",
@@ -256,8 +234,8 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Scope",
+      "n": 20,
+      "where": "What's changing: Message extension slash commands; Scope",
       "type": "behaviour",
       "claim": "Apps with action-type message extensions can expose those actions as slash commands.",
       "status": "supported",
@@ -267,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 21,
+      "where": "What's changing: Message extension slash commands; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Selecting a message-extension slash command opens the associated app dialog.",
+      "claim": "Selecting a message extension slash command opens its task module or dialog.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
       "quote": "When a user selects one from the autocomplete menu, Teams opens the associated task module or dialog.",
@@ -278,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 22,
+      "where": "What's changing: Message extension slash commands; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Activating a message-extension slash command does not itself send a message.",
+      "claim": "Activating a message extension slash command does not itself send a message.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
       "quote": "Activating a message extension slash command opens the module or dialog only; it does not send a message.",
@@ -289,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing",
+      "n": 23,
+      "where": "What's changing: Message extension slash commands",
       "type": "behaviour",
       "claim": "Search-type message extensions cannot be exposed as slash commands.",
       "status": "supported",
@@ -300,19 +278,19 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Why it matters; Scope; controls[2].note; Governance controls",
+      "n": 24,
+      "where": "What's changing; Why it matters; controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Developers declare the offered slash commands in each app or agent manifest.",
+      "claim": "App and agent slash commands are configured by developers in the manifest.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
-      "quote": "Slash commands and targeted messaging are configured in the app or agent manifest. Declaring commands in the manifest makes commands visible in Teams",
+      "quote": "Slash commands and targeted messaging are configured in the app or agent manifest. Declaring commands in the manifest makes commands visible in Teams, while the app or agent implementation determines how each command is handled after the user sends it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Scope",
+      "n": 25,
+      "where": "What's changing; Scope: Apps and agents",
       "type": "behaviour",
       "claim": "Agent slash commands require the agent to opt in to receiving targeted messages.",
       "status": "supported",
@@ -322,32 +300,32 @@
       "fix": null
     },
     {
+      "n": 26,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The manifest property supportsTargetedMessages set to true enables receipt of targeted messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
+      "quote": "To opt in to receive targeted messages, set supportsTargetedMessages property to true in your agent’s bots entry in the app manifest.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The agent receives the command as message text and its own handler decides how to interpret and implement it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
+      "quote": "The agent's message handler is responsible for using the contents of the message to determine whether it should be interpreted as a command invocation and handling it appropriately.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 28,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "An agent command is delivered as message text rather than implemented by the command declaration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
-      "quote": "Invoking a command from the menu switches the compose box to targeted messaging mode for the agent and inserts the name of the command as the message text. Selecting Send sends the targeted message to the agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The agent's implementation determines how the command is handled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
-      "quote": "the app or agent implementation determines how each command is handled after the user sends it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Scope",
+      "where": "What's changing; Scope: Platforms",
       "type": "availability",
-      "claim": "Learn documents both slash-command types across all client platforms, including mobile.",
+      "claim": "Learn says both kinds of slash commands support all client platforms, including mobile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
       "quote": "These types of slash commands are supported across all client platforms, including mobile.",
@@ -355,43 +333,21 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The command menu is on for its intended users without a separate administrator enabling it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
-      "quote": "When a user enters a / in an empty compose box, Teams displays an autocomplete menu",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].governs; controls[1].governs; summary; Why it matters; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "Existing per-app allow/block and availability controls govern access to the apps and agents offering these commands.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "This functionality lets you specify which users and groups can use each app or a copilot agent and you can control it on a per-app basis.",
-      "severity": "minor",
-      "fix": "Add this qualification to the governance explanation and the first two control notes: 'These rows cover apps and agents managed on Manage apps. The app management overview places built-in Teams agents on Teams apps > Built-in Teams agents, although the Channel Agent and Facilitator setup guides still describe Manage apps.' Cite https://learn.microsoft.com/microsoftteams/manage-apps#manage-built-in-teams-agents, https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams#allow-channel-agents and https://learn.microsoft.com/microsoftteams/facilitator-teams#allow-facilitator-for-meetings. Do not add a control row."
-    },
-    {
-      "n": 33,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft illustrates an agent command with /create-task turning the current conversation into a tracked task.",
+      "claim": "Microsoft illustrates an agent command with /create-task to turn the current conversation into a tracked task.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
-      "quote": "a project management agent or bot app might expose commands such as /create-task to turn the current conversation into a tracked task based on context",
+      "quote": "For example, a project management agent or bot app might expose commands such as /create-task to turn the current conversation into a tracked task based on context",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "An app's data access is governed by its permissions rather than granted by declaring a slash command.",
+      "claim": "An app's permissions govern its access to data rather than the slash command providing a separate grant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/graph-api/app-permissions/teams-app-permissions",
       "quote": "For your app to access data in Microsoft Graph, the user or administrator must grant it the correct permissions via a consent process.",
@@ -399,21 +355,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "admin-path",
-      "claim": "Administrators can review an app's requested permissions on its Permissions tab.",
+      "claim": "App permissions can be reviewed on the Permissions tab of the app details page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions",
-      "quote": "In Teams admin center, access Teams apps > Manage apps. ... Select the app name to go to the app details page and select the Permissions tab.",
+      "quote": "Select the app name to go to the app details page and select the Permissions tab.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Targeted messages might remain in secure storage based on organizational policy after client expiry.",
+      "claim": "Targeted messages might be retained in secure storage according to organizational policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
       "quote": "When a targeted message expires, Teams deletes it from all clients, although it might be retained in secure storage based on organizational policy.",
@@ -421,21 +377,54 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 33,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "The targeted-messages page does not identify which retention or eDiscovery settings govern retained targeted exchanges.",
+      "claim": "The targeted messages page does not identify the particular retention or eDiscovery settings that apply.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams targeted messages retention eDiscovery policy'; read targeted-messages in full and Teams/Purview retention search excerpts. The feature page names organizational policy but no retention or eDiscovery setting.",
+      "quote": "Searched: \"targeted messages\" retention eDiscovery audit Teams; opened targeted-messages and searched its full text for retention, eDiscovery, audit and policy. It mentions organizational policy but names no retention or eDiscovery setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Targeted messages do not support reactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
+      "quote": "Support all the capabilities of standard messages like buttons, images, Adaptive Cards, and files, but don't support reactions, replies, or forwarding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The targeted messages page lists replies among the unsupported capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
+      "quote": "but don't support reactions, replies, or forwarding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Targeted messages do not support forwarding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
+      "quote": "but don't support reactions, replies, or forwarding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Interactions with Adaptive Cards inside targeted messages can generate unexpected public activity.",
+      "claim": "Microsoft warns that interactions with Adaptive Cards in targeted messages can generate unexpected public activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
       "quote": "Take care when using Adaptive Cards in targeted messages. Although the message itself is targeted, interactions with a card can still generate public activity that users might not expect.",
@@ -443,142 +432,21 @@
       "fix": null
     },
     {
+      "n": 38,
+      "where": "controls[0].governs; controls[1].governs; summary; Why it matters; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Existing per-app allow/block and availability controls govern access to the apps and agents offering slash commands.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "This functionality lets you specify which users and groups can use each app or a copilot agent and you can control it on a per-app basis.",
+      "severity": "minor",
+      "fix": "Add to the governance explanation and the first two control notes: 'These rows cover apps and agents managed on Manage apps. The app management overview places built-in Teams agents on Teams apps > Built-in Teams agents, although the Channel Agent and Facilitator setup guides still describe Manage apps.' Cite https://learn.microsoft.com/microsoftteams/manage-apps#manage-built-in-teams-agents, https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams#allow-channel-agents and https://learn.microsoft.com/microsoftteams/facilitator-teams#allow-facilitator-for-meetings. Do not add a control row."
+    },
+    {
       "n": 39,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Targeted messages do not support reactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
-      "quote": "don't support reactions, replies, or forwarding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Targeted messages do not support replies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
-      "quote": "don't support reactions, replies, or forwarding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Targeted messages do not support forwarding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
-      "quote": "don't support reactions, replies, or forwarding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The slash-command entry point is included as part of Teams apps under the product-level Teams entitlement, with separate app charges qualified.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| --- | --- | --- | --- | --- | --- | --- |\n| Teams Apps | Yes | Yes | Yes | Yes^1^ | Yes^1^ | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Teams service description lists Teams Apps as available in Teams Business plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| --- | --- | --- | --- | --- | --- | --- |\n| Teams Apps | Yes | Yes | Yes | Yes^1^ | Yes^1^ | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Teams service description lists Teams Apps as available in Teams Enterprise plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| --- | --- | --- | --- | --- | --- | --- |\n| Teams Apps | Yes | Yes | Yes | Yes^1^ | Yes^1^ | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to the slash-command entry point.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams slash commands separate license pricing billing' and 'slash commands licensing'; opened agent-slash-commands, targeted-messages, teams-service-description and purchase-third-party-apps. No slash-command-specific licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to slash commands is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams slash commands separate license pricing billing' and 'Teams slash commands license meter'; opened agent-slash-commands, teams-service-description and pay-as-you-go-meters. No slash-command meter found; agent consumption is separately qualified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Some third-party Teams apps require a paid subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
-      "quote": "Some Teams apps require purchasing a service subscription to use app functionality. These service subscriptions are called Software as a Service (SaaS) offers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "cost",
-      "claim": "App developers can share pricing details for paid apps through their Teams admin-center contact information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Examples include compliance information, certifications, data handling practices, pricing details for paid apps, and setup instructions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "cost",
-      "claim": "An agent reached through slash commands may have its own consumption charges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
-      "quote": "The Copilot Studio pay-as-you-go meter counts the total number of Copilot Credits consumed by agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].note; Scope: Admin role; Governance controls",
-      "type": "role",
-      "claim": "The Teams Administrator role supports managing apps through Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[0].ui; Governance guidance: Before rollout, At rollout; Governance controls",
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block sets the app's organization-wide status.",
+      "claim": "An app can be allowed or blocked in Teams admin center at Teams apps > Manage apps > app > Allow or Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. ... Select the app on the Manage apps page and select Allow or Block option.",
@@ -586,21 +454,43 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].api; Governance guidance: At rollout; Governance controls",
+      "n": 40,
+      "where": "controls[0].api; Governance controls table; Governance guidance: At rollout",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes the app's tenant state.",
+      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> updates the app's tenant state.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]\n\n-IsBlocked\nThe state of the app in the tenant.",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true ... -Id: Application ID of Microsoft Teams app. ... -IsBlocked: The state of the app in the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls",
+      "n": 41,
+      "where": "controls[0].note; Scope: Admin role; Governance controls",
+      "type": "role",
+      "claim": "The Teams Administrator role supports managing apps in Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].note; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Blocking at the app level blocks the app as a whole rather than only its slash commands.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "App status: It applies at an app-level as allow or block and controls if it's available to any user or not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to is the availability path.",
+      "claim": "App availability is set at Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Select the Users and groups tab. ... Under Select to manage who this app is installed for or available to in your organization, select Availability. ... Select Edit availability. ... Select the required option from Available to menu.",
@@ -608,29 +498,29 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[1].api; Governance controls",
+      "n": 44,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets app availability to Everyone.",
+      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone makes the app available to everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\n\nUpdates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone ... Updates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].governs; Governance guidance: At rollout; Governance controls",
+      "n": 45,
+      "where": "controls[1].governs; Governance controls table",
       "type": "behaviour",
-      "claim": "App-centric availability supports Everyone, Specific users or groups, and No one.",
+      "claim": "The available app assignments are Everyone, Specific users or groups, and No one.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "When using this functionality, you determine access to apps using one of the following options for each app: ... Everyone ... Specific users or groups ... No one",
+      "quote": "Everyone | Available to all org users, new users, and guests. ... Specific users or groups | Only the users and groups that you select can use the app. ... No one | Not available to any user",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 46,
       "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
       "type": "behaviour",
       "claim": "App availability changes take up to 24 hours to take effect.",
@@ -641,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 47,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "In rare cases availability changes take up to six days to reach the client.",
+      "claim": "In rare cases availability changes take up to six days to reach clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "In rare cases, it might take up to six days for the changes to reflect in the client.",
@@ -652,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[1].note; Governance controls",
+      "n": 48,
+      "where": "controls[1].note; Governance controls table",
       "type": "availability",
-      "claim": "Guests cannot use an app whose availability is Specific users or groups, even if assigned.",
+      "claim": "Guests cannot use an app assigned to Specific users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Guests can't use the app if this option is selected and even if guests are assigned to the app.",
@@ -663,32 +553,109 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance guidance: Before rollout; Scope",
-      "type": "behaviour",
-      "claim": "Setting supportsTargetedMessages to true in the agent manifest opts it in to receiving targeted messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
-      "quote": "To opt in to receive targeted messages, set supportsTargetedMessages property to true in your agent’s bots entry in the app manifest.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[2]; summary; Why it matters; Risk assessment: Change & support; Governance controls; Open questions",
+      "n": 49,
+      "where": "controls[2].ui; controls[2].api; summary; Why it matters; Risk assessment; Governance controls",
       "type": "absence",
-      "claim": "No separate tenant or policy switch for the slash-command menu or targeted messages to agents is documented.",
+      "claim": "Microsoft documents no separate tenant or policy switch for the slash command menu and targeted messages to agents.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams slash commands disable policy', 'targeted messages Teams admin policy', 'Teams targeted messages disable Set-CsTeamsMessagingPolicy slash'; read agent-slash-commands, targeted-messages, manage-apps and Set-CsTeamsMessagingPolicy parameters. No separate switch found.",
+      "quote": "Searched: \"slash commands\" \"disable\" Teams; \"targeted messages\" \"policy\" disable admin Teams. Opened agent-slash-commands, targeted-messages, manage-apps, messaging-policies-in-teams and Set-CsTeamsMessagingPolicy; none documents a dedicated switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 50,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The slash command experience is available to its intended users without a separate administrator opt-in.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now interact with your favorite apps directly from Teams chat and channels compose box using slash commands.  Type / and start interacting with Apps and Agents, invoke workflows and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description includes Teams Apps in Teams Business and Teams Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Teams Apps | Yes | Yes | Yes | Yes^1^ | Yes^1^ | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The included licensing model uses the existing Teams Apps entitlement for this option inside Teams apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Teams Apps | Yes | Yes | Yes | Yes^1^ | Yes^1^ | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to slash commands.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"slash commands\" license pricing meter Teams. Opened agent-slash-commands and teams-service-description; read returned Teams message-handling excerpts. No slash-command-specific licence was identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing: Indirect costs; rationale: cost",
+      "type": "licensing",
+      "claim": "Some third-party Teams apps require their own paid subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
+      "quote": "Some Teams apps require purchasing a service subscription to use app functionality. These service subscriptions are called Software as a Service (SaaS) offers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "App developers can share pricing details for paid apps through app management information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Examples include compliance information, certifications, data handling practices, pricing details for paid apps, and setup instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "An agent used through a slash command may have its own licensing or consumption charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
+      "quote": "The Copilot Studio pay-as-you-go meter counts the total number of Copilot Credits consumed by agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to slash commands is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"slash commands\" license pricing meter Teams. Opened agent-slash-commands, teams-service-description and pay-as-you-go-meters; searched the meters page for slash and targeted. No slash-command meter was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "Tenants migrated to unified app management can also allow or block apps under Integrated apps in Microsoft 365 admin center.",
+      "claim": "Tenants migrated to unified app management can also allow or block apps on Integrated apps in Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "If your organization is migrated to unified app management, allow or block the agent or app in Teams admin center or under the Integrated apps page in Microsoft 365 admin center.",
@@ -696,22 +663,33 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 59,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "Set-CsTeamsMessagingPolicy lists no slash-command or targeted-message parameter.",
+      "claim": "The Set-CsTeamsMessagingPolicy reference lists no slash command or targeted message parameter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams targeted messages disable Set-CsTeamsMessagingPolicy slash'; opened Set-CsTeamsMessagingPolicy and searched its complete reference for 'slash', 'targeted' and every parameter heading. No matching parameter is listed.",
+      "quote": "Searched: slash|targeted, case-insensitively, across the fetched Set-CsTeamsMessagingPolicy reference; no matches. Read both syntax parameter sets. Also opened messaging-policies-in-teams; no dedicated setting is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Users can request access to unavailable apps and agents through the Teams client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "From within the Teams client, your users can request you to allow the agents and apps that aren't available for them. You receive notifications and can allow it.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-13T06:09:53.788Z",
+    "at": "2026-12-17T10:08:18.743Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
@@ -721,13 +699,13 @@
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/agent-slash-commands",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/platform/agents-in-teams/targeted-messages",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
@@ -756,18 +734,18 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/purchase-third-party-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/platform/graph-api/app-permissions/teams-app-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-consent-app-permissions",
@@ -847,6 +825,12 @@
     },
     {
       "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

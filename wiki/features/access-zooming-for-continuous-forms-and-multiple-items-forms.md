@@ -69,15 +69,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "verified-with-gaps"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -170,4 +172,10 @@ Microsoft Learn documents no administrator policy, admin centre setting or scrip
 risk: Low. Microsoft describes a display change inside the Access desktop app that each user applies when they choose to; the sources describe no new data access, permissions or automated actions.
 cost: Low. Access comes with Microsoft 365 Apps, which needs an assigned licence; nothing separate is published for this feature. The only cost the sources show is time to test custom forms and brief users.
 impact: Low. Only Access desktop users who open continuous or pop-up forms and choose to zoom notice it, plus the owners of Access databases whose VBA code reacts to the mouse.
+-->
+
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The cited Microsoft Learn page says a user needs a Microsoft 365 account to use Microsoft 365 Apps. | Found: To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license. | Fix: Qualify the account and assigned-user-licence requirement in licensing.notes and Cost and licensing as 'Under subscription user-based licensing, Microsoft 365 Apps requires user-level activation and sign-in with a Microsoft Entra account.' Cite https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps#licensing-modes, which also states that device-based licensing does not require user-level activation or a Microsoft Entra account. Keep licensing.model as included. | Source: https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps
 -->

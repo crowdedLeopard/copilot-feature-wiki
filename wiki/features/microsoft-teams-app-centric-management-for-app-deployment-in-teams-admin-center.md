@@ -104,19 +104,23 @@ changes:
     note: "Corrected the default state to Not stated: Microsoft documents automatic migration to app centric management but not the initial state of the per-app deployment control."
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 46 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-17"
+    note: "Corrected: the Autonomy & actions bullet now says Microsoft does not state the initial state of the per-app deployment control, and the impact rationale no longer says users see a change only when an administrator acts."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
+  claims: 45
   confirmed: 45
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "e3869773d206ee0b046361204ca1516c"
+  attempts: 0
+  hash: "e56ae5eb23daa78e70e21a90ef05631b"
 ---
 
 ## What's changing
@@ -145,7 +149,7 @@ The disagreement between the roadmap and Learn about migrating install settings 
 - The install and availability lists use the tenant's users and groups.
 
 **Autonomy & actions**
-- No change: the feature installs apps only when an administrator selects them.
+- Microsoft does not state the initial state of the per-app deployment control.
 
 **Change & support**
 - Installs listed in app setup policies become read only after migration, and Learn says they are not automatically migrated, while the roadmap says they are. Expect helpdesk questions if an app that new joiners used to receive stops appearing.
@@ -202,11 +206,5 @@ Installation and availability are set on the same **Users and groups** tab, and 
 <!-- rationale
 risk: Medium. Installing an app also makes it available to the users chosen, and installs set in app setup policies become read only, so existing install plans need re-checking.
 cost: Low. Teams apps are part of the Teams Business and Enterprise plans; the only cost the sources show is admin time to move and review installs.
-impact: Low. Teams administrators notice the new screens; users see a change only when an administrator installs or removes an app for them.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Autonomy & actions; rationale: impact / default: The feature installs apps only when an administrator selects them, and users see a change only when an administrator installs or removes an app. | Found: Searched: "app centric management" apps automatically installed administrator; "app centric management" "install" "default". Opened install-teams-apps and app-centric-management; admin installation steps do not state an exclusive trigger or initial deployment state. | Fix: Replace the Autonomy & actions bullet with 'Microsoft does not state the initial state of the per-app deployment control.' In the impact rationale, remove '; users see a change only when an administrator installs or removes an app for them', leaving 'Low. Teams administrators notice the new screens.' Keep defaultState as unknown.
+impact: Low. Teams administrators notice the new screens.
 -->

@@ -87,16 +87,18 @@ changes:
     note: "Corrected: the external-chat row now covers attaching files and notes that existing file links can still be pasted when it is disabled; the Get-CsTeamsFilesPolicy step now describes policies rather than users."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-30"
+  status: "verified-with-gaps"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
-  unconfirmed: 0
+  claims: 54
+  confirmed: 53
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "f632d1d78a137894eca95c9dd0c1d172"
@@ -188,4 +190,10 @@ Microsoft states that the Teams Files policy can't currently be changed in the T
 risk: Low. The roadmap describes a search box for finding cloud files while attaching them; it describes no new sharing permission, storage location or automated action.
 cost: Low. The only cost the sources show is communication and help-desk time; Teams is licensed through qualifying Microsoft 365 offerings or a standalone SKU, and no separate licence or meter for this search is published.
 impact: Medium. Users notice it when they attach cloud files in chats and channels on Teams desktop, Mac and web; it adds to an existing step rather than changing what is shared.
+-->
+
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing / behaviour: Users no longer have to browse to a file before sharing it, implying that browsing was previously required. | Found: Searched: Teams quick sharing search previously browse files before sharing cloud files. Read the roadmap record and https://learn.microsoft.com/sharepoint/intro-to-file-collaboration; neither establishes that earlier requirement. | Fix: Remove 'so they no longer have to browse to a file before sharing it' from the second sentence of What's changing; retain the statement that the roadmap says users can locate cloud-based files while attaching content.
 -->

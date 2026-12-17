@@ -106,15 +106,17 @@ changes:
     note: "Corrected after the independent check: removed the unsupported PowerShell call for the Defender monitoring switch, added the Android version, and removed unsupported statements about notification and automatic actions."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
+  claims: 96
+  confirmed: 95
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -218,9 +220,8 @@ cost: Low. Teams comes with qualifying Microsoft 365 offerings or a standalone S
 impact: Low. Only administrators with a Teams admin center reporting role open the report; it lists what users have already reported.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout / admin-path: Report a security concern is reached through Teams admin center > Messaging policies > policy > Report a security concern. | Found: In the left navigation, select Messaging policies. Select a policy. Turn on the setting: Report a security concern. | Fix: Keep the documented legacy path. Replace the new-experience sentence in controls[1].note with: 'In the new experience: Settings & policies > Global (Org-wide) default settings or Custom policies for users & groups > Messaging > policy > Report a security concern.' The alternative route is documented at https://learn.microsoft.com/defender-office-365/submissions-teams; that page is already cited. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-security
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist asks readers to check the Defender Submissions view, but the controls table contains no row for that view. | Found: compare it with the User reported tab on the Defender portal's Submissions page ... Controls rows cover the TAC report, two Teams reporting switches and the Defender monitoring switch, not the Defender Submissions view. | Fix: The At rollout comparison against Actions & submissions > Submissions > User reported has no corresponding controls row. Remove the clause beginning 'and compare it with' from that checklist bullet; retain the instruction to run the Teams report.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks the reader to check the Defender Submissions view, but that view has no corresponding controls-table row. | Found: compare it with the User reported tab on the Defender portal's Submissions page ... The table covers the TAC report, two Teams reporting settings and the Defender monitoring toggle, not the Submissions view. | Fix: The At rollout comparison against Actions & submissions > Submissions > User reported has no controls-table row. Remove the clause beginning 'and compare it with' from that bullet, including its Defender link; retain the instruction to run the Teams report.
 -->

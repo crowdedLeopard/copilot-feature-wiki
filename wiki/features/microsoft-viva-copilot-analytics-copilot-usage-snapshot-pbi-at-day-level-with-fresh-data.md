@@ -118,15 +118,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 69 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 67 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 69 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 65
+  claims: 69
+  confirmed: 67
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -221,11 +223,11 @@ cost: Low. The report measures employees who already hold Microsoft Copilot or V
 impact: Low. Insights Analysts create the report; its audience depends on how they share it. Anyone receiving the Power BI Desktop file can access its underlying dataset.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The report takes no action. | Found: Searched: "Copilot latest usage snapshot" "actions" "automatically". Read the template and Power BI FAQ; they describe query execution, refresh and charts but do not state a categorical no-action guarantee. | Fix: Replace 'No change: the report reads metrics and takes no action' with 'The report analyses Copilot adoption through queries and Power BI charts', as described at https://learn.microsoft.com/viva/insights/advanced/analyst/templates/copilot-latest-usage.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The report reads metrics and takes no action. | Found: Searched: "Copilot latest usage snapshot" "takes no action"; "Copilot latest usage snapshot" "automatically" "data source". Read template and Power BI FAQ; neither establishes a categorical no-action guarantee. | Fix: Replace 'No change: the report reads metrics and takes no action' with 'The report analyses Copilot adoption through queries and Power BI charts', as documented at https://learn.microsoft.com/viva/insights/advanced/analyst/templates/copilot-latest-usage.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Scope: Who configures it / role: The AI admin can disable advanced analysis for the tenant with PowerShell. | Found: Applies to: AI admin ... this feature access control allows AI admins to enable or disable advanced analysis for Viva Insights using PowerShell cmdlets. | Fix: Replace 'AI admin' in controls[0].note with 'The advanced-analysis guide names AI admin; the feature-access table names Global admin.' Give the same qualification in Scope and cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management, whose Advanced insights row names Global admin. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-advanced-insights-powershell
-- [unsupported, minor] rationale: risk / behaviour: The report adds no new data source. | Found: Searched: "Copilot latest usage snapshot" "data source". Read template, Copilot Analytics introduction, advanced analysis introduction and privacy-guide passages; they describe Copilot metrics and organizational attributes but do not establish that no new source is introduced. | Fix: Replace 'The report adds no new data source' with 'The report analyses Copilot usage metrics and organisational attributes', supported by https://learn.microsoft.com/viva/insights/advanced/analyst/templates/copilot-latest-usage.
+- [supported, minor] controls[0].note; Scope: Who configures it / role: The AI admin can disable advanced analysis with PowerShell. | Found: Once roles are assigned, this feature access control allows AI admins to enable or disable advanced analysis for Viva Insights using PowerShell cmdlets. | Fix: Replace 'AI admin' in controls[0].note with 'The advanced-analysis guide names AI admin; the feature-access table names Global admin.' Replace the corresponding Scope clause with 'Microsoft’s advanced-analysis guide names AI admin for the PowerShell control, while its feature-access table names Global admin.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management, whose 'Viva Insights web app - Advanced insights' row names Global admin. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-advanced-insights-powershell
+- [unsupported, minor] rationale: risk / behaviour: The report adds no new data source. | Found: Searched: "Copilot latest usage snapshot" "new data source"; "Copilot latest usage snapshot" "automatically" "data source". Read the template, advanced-analysis introduction, Copilot Analytics introduction and privacy passages; none establishes this historical comparison. | Fix: Replace 'The report adds no new data source' with 'The report analyses Copilot usage metrics and organisational attributes', supported by https://learn.microsoft.com/viva/insights/advanced/analyst/templates/copilot-latest-usage.
 -->

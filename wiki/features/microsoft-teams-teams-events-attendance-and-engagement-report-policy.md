@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Learn's events licensing page lists attendance and engagement reports for events under the advanced event features licence category. The setting is an option inside licensed Teams events; Microsoft has not published a separate licence or meter specific to this policy setting."
+  notes: "Learn's events licensing page lists attendance and engagement reports for events under the advanced event features licence category. To use advanced event features, the Microsoft Teams Events service plan must be enabled. Microsoft has not published a separate licence or meter specific to this policy setting."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","meeting-policy","teams-events","powershell","policy","admin-controls","gcc"]
 sources:
@@ -84,7 +84,7 @@ controls:
     note: "Learn says it covers meetings and events today; per Microsoft's notice MC1455014 events will stop inheriting from it once the new events setting applies."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-01"
+updated: "2026-12-17"
 roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-16"
@@ -111,19 +111,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-17"
+    note: "Corrected after verification: added that the Microsoft Teams Events service plan must be enabled to use advanced event features (licensing notes and Cost and licensing), and removed the open question this answers."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
+  claims: 74
   confirmed: 74
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3a329156a09a4dcffa1df8bec648930d"
+  contradicted: 0
+  attempts: 0
+  hash: "7e4f05e9040c490d0814f7738a9a64a3"
 ---
 
 ## What's changing
@@ -165,7 +169,7 @@ Public preview is due from mid-December 2026 and General Availability rollout fr
 
 ## Cost and licensing
 
-The notice and the roadmap item name no licence or meter for the new setting. Learn's Teams events licensing page says all eligible Teams licences include the foundational capabilities to review attendance reports, and lists "Attendance and engagement reports" among the advanced event features. In its enterprise row the advanced category includes Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7; the Business and frontline licences it lists are in the foundational category. The page also says that to access the full set of Teams events features, users must have a licence from the advanced category.
+The notice and the roadmap item name no licence or meter for the new setting. Learn's Teams events licensing page says all eligible Teams licences include the foundational capabilities to review attendance reports, and lists "Attendance and engagement reports" among the advanced event features. In its enterprise row the advanced category includes Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7; the Business and frontline licences it lists are in the foundational category. To use advanced event features, the Microsoft Teams Events service plan must be enabled. The page also says that to access the full set of Teams events features, users must have a licence from the advanced category.
 
 The setting is an option inside licensed Teams events; Microsoft has not published a separate licence or meter specific to this policy setting. The cost evident today is administrator time to choose a value, assign policies and update guidance.
 
@@ -214,16 +218,9 @@ The meeting policy row is the current alternative. Its Learn page says it covers
 - Will an existing meeting policy value of Off be copied to the events policy at rollout, or will every tenant start at On, organizers can turn it off? Watch MC1455014 and the Learn attendance report page.
 - Where will the setting appear in the Teams admin center for events policies? Learn documents no path for it at the time of writing (November 2026).
 - Will the attendee-inclusion setting also separate for events? The Set-CsTeamsEventsPolicy syntax lists -InfoShownInReportMode alongside -AllowEngagementReport but no attendee-inclusion parameter.
-- Does the new events setting carry any licence condition beyond the advanced event features category that Learn lists for event reports? Watch the Teams events licensing page.
 
 <!-- rationale
 risk: Medium. Under the notice's default (On, organizers can turn it off) event organisers can view and download reports, and Microsoft has not said whether a meeting policy set to Off carries over to events.
 cost: Low. The only cost shown is admin time to choose and communicate a value; Learn's events licensing page puts attendance and engagement reports under the advanced event features licences, and no separate licence for the new setting is published.
 impact: Medium. Teams events organisers notice if reports appear or disappear; organisers of ordinary meetings are not affected by the new events setting, per Microsoft's notice MC1455014.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; front matter: licensing.notes; Open questions / licensing: The licensing guidance gives an advanced-category licence as the requirement for the full event feature set but omits the service-plan qualification. | Found: To use advanced event features, the Microsoft Teams Events service plan must be enabled. | Fix: Keep licensing.model as included. Add 'To use advanced event features, the Microsoft Teams Events service plan must be enabled.' to licensing.notes and the Cost and licensing paragraph describing the advanced category. Replace the final Open questions bullet with 'Microsoft states that the Microsoft Teams Events service plan must be enabled to use advanced event features.' Cite https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 -->

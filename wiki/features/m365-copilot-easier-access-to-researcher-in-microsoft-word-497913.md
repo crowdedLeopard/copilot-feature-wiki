@@ -115,15 +115,17 @@ changes:
     note: "Corrected the web search row: added its Graph automation (preview applyOnce configuration monitor, tenant-level only) in place of 'Not yet documented', and narrowed the FAQ statement on website controls."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -222,8 +224,9 @@ cost: None. Microsoft says Researcher is available to everyone with a Microsoft 
 impact: Medium. Noticed by Microsoft 365 Copilot licence holders who write in Word on the web; other users and platforms are not covered by this item.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The web search UI route is Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Select Customization from the left pane. ... Select Policy Management. ... Create a new policy configuration or edit an existing one. ... From the Choose the scope dropdown list ... In Configure Settings | Fix: Keep the existing path and docs link, and add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources. Its 'Settings management in Cloud Policy' steps explicitly confirm the edit-existing-policy route through Choose the scope and Configure Settings; the already-cited overview supplies Policy configurations and the web search page supplies the final policy label. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide
+- [supported, minor] title; summary; What's changing; rationale: risk / record: This change adds easier Researcher entry points on the Word canvas. | Found: The Researcher agent now has easier entry points on the Word canvas —making it faster to go from idea to polished research report without breaking your flow. | Fix: Add a roadmap source titled 'Microsoft 365 Roadmap item 497913' with URL https://www.microsoft.com/microsoft-365/roadmap?id=497913. Keep the existing 497914 source for the separate Mac comparison.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The web-search policy is reached through Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Select Customization from the left pane. ... Select Policy Management. ... Create a new policy configuration or edit an existing one. ... From the Choose the scope dropdown list ... In Configure Settings | Fix: Keep the path and docs link, and add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources. It documents the edit-existing-policy navigation through Choose the scope and Configure Settings; the cited Cloud Policy overview and web-search page supply the remaining labels. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide
 -->

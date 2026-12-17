@@ -3,7 +3,7 @@
   "roadmapId": 560547,
   "title": "Microsoft Teams: users can report suspicious external users while blocking them",
   "status": "verified-with-gaps",
-  "date": "2026-12-01",
+  "date": "2026-12-17",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,161 +14,18 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 64,
-    "confirmed": 64,
+    "claims": 54,
+    "confirmed": 54,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing's controls, default state, licensing qualifications and privacy statements are supported by the current Microsoft documentation. The previously rate-limited sources opened successfully, including the updated privacy page. One minor correction is to cite the separate government-cloud roadmap record directly.",
+  "summary": "The briefing passes: Microsoft documents the reporting experience, on-by-default setting, administrative paths and PowerShell controls as described. The separate government-cloud roadmap item needs a source citation; no blocking inaccuracies were found.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "This feature belongs to Microsoft Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing; rationale: risk and impact",
-      "type": "behaviour",
-      "claim": "Users can report suspicious external users while blocking them in Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "User can report suspicious external users while blocking them in Teams, from external chat requests and user profile cards.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing: external chat request route",
-      "type": "admin-path",
-      "claim": "From an external chat request, users select Block, Delete or Leave, follow the block prompt, then select Report this person.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "Select **Block, Delete or Leave**, depending on the chat type and your organization's settings, and follow the prompt to block the user.\n3. Click **Report this person** checkbox and confirm.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing: profile card route; Scope: Entry points",
-      "type": "admin-path",
-      "claim": "From a user's profile card, users select Block contact and then Report this person.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "Open the user's profile card.\n2. Open the menu option and select **Block contact**\n3. Click **Report this person** checkbox and confirm.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing: first paragraph",
-      "type": "behaviour",
-      "claim": "Learn says to use Report user for the sender rather than a specific message.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "Use **Report user** when you want to report the sender rather than a specific message.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note",
-      "type": "default",
-      "claim": "Report a security concern is on by default in the Teams admin center, making the option available without administrator action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "**In the Teams admin center**: 'On' by default and controls whether users are able to report messages and user from Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Governance controls: closing paragraph",
-      "type": "applicability",
-      "claim": "The Report a security concern messaging policy setting governs chat and channel message reporting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "For chat and channel messages and external users, the **Report a security concern** setting must be turned on in the user's messaging policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Governance controls: closing paragraph",
-      "type": "applicability",
-      "claim": "The same Report a security concern messaging policy setting governs external-user reporting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "For chat and channel messages and external users, the **Report a security concern** setting must be turned on in the user's messaging policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "controls[0].scope; Scope: Users",
-      "type": "applicability",
-      "claim": "Reporting availability is determined by the user's assigned messaging policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "For chat and channel messages and external users, the **Report a security concern** setting must be turned on in the user's messaging policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing; Risk assessment; controls[2].scope; rationale: risk",
-      "type": "behaviour",
-      "claim": "Organization administrators review user-submitted security reports in the Teams admin center's User reported security submissions report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "The User reported security submissions report in the Microsoft Teams admin center helps you review security-related reports submitted by users in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; controls[2].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "The report's User category contains external-user reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "**User**: External users that users [reported for a security concern](end-user-reporting-security).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Administrators can export the report to CSV.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "You can export these reports to a CSV file for further analysis.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Change & support; Governance controls; Open questions",
-      "type": "applicability",
-      "claim": "Microsoft Defender does not yet support external-user reports, so these do not appear on its Submissions page or depend on its Teams-reporting toggle.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "Only user reporting of messages is supported in Microsoft Defender as of now. User reporting of external users is not yet supported in Microsoft Defender.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -179,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -190,10 +47,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "General Availability is a listed release phase.",
+      "claim": "The release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -201,19 +69,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "Targeted Release is a listed release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -223,8 +80,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platforms are Android, Desktop, iOS and Mac.",
       "status": "supported",
@@ -234,46 +91,189 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "n": 7,
+      "where": "title; summary; What's changing; Risk assessment: Autonomy; rationale: risk and impact",
+      "type": "behaviour",
+      "claim": "Users initiate reports of suspicious external users while blocking them in Teams.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "User can report suspicious external users while blocking them in Teams, from external chat requests and user profile cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Report user reports the sender rather than a specific message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "Use Report user when you want to report the sender rather than a specific message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope: Entry points; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "From an external chat request, users select Block, Delete or Leave, follow the block prompt, then tick Report this person.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "Open the external chat request. ... Select Block, Delete or Leave, depending on the chat type and your organization's settings, and follow the prompt to block the user. ... Click Report this person checkbox and confirm.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope: Entry points",
+      "type": "admin-path",
+      "claim": "From a user's profile card, users select Block contact and tick Report this person.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "Open the user's profile card. ... Open the menu option and select Block contact ... Click Report this person checkbox and confirm.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Why it matters; Scope",
+      "type": "default",
+      "claim": "Report a security concern is on by default in Teams admin center, making reporting available without an administrator enabling it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "In the Teams admin center: 'On' by default and controls whether users are able to report messages and user from Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].governs; What's changing; Governance controls",
+      "type": "applicability",
+      "claim": "The same messaging policy setting controls reporting of external users and chat or channel messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "For chat and channel messages and external users, the Report a security concern setting must be turned on in the user's messaging policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Governance guidance; rationale: risk and impact",
+      "type": "behaviour",
+      "claim": "External-user reports appear in the Teams admin center's User reported security submissions report under the User category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "The User reported security submissions report in the Microsoft Teams admin center helps you review security-related reports submitted by users in your organization. ... User: External users that users reported for a security concern.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; controls[2].governs; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can export these reports to CSV.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "You can export these reports to a CSV file for further analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "Microsoft Defender does not yet support external-user reports, so they do not appear on its Submissions page and its reporting toggle does not govern them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "Only user reporting of messages is supported in Microsoft Defender as of now. User reporting of external users is not yet supported in Microsoft Defender.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters; Risk assessment: Data exposure; controls[2].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Reported user ID is the reported user's Microsoft Resource Identifier (MRI), available only in the exported CSV.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reported user ID¹ | Microsoft Resource Identifier (MRI) of the reported user. ... ¹Available only in the exported CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The User-category export includes a reported user tenant ID field.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reported user tenant ID¹ | Unique identifier of the tenant where the reported user belongs to. This field might be blank if the reported user uses a consumer account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The User-category export includes a reported user domain field.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reported user domain name¹ | Domain of the reported user. This field might be blank if the reported user uses a consumer account, depending on their privacy setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Security & identity and Autonomy; Governance controls",
+      "type": "applicability",
+      "claim": "Administrators can use the reported user's MRI to block that user on the Teams admin center External Access page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reported user ID¹ | Microsoft Resource Identifier (MRI) of the reported user. Admins can use this identifier when blocking the user on the External Access page of the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The User report includes the reported user's display name and email address if available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reported user name | Reported user's display name and email address, if available. If the reported user uses a consumer account, their email address might not be available depending on their privacy setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The export includes the reported user's Microsoft Resource Identifier.",
+      "claim": "The User-category CSV includes a conversation ID field.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reported user ID^1^ | Microsoft Resource Identifier (MRI) of the reported user.",
+      "quote": "Conversation ID¹ | Unique identifier of the conversation thread where the user was reported from. This field might be blank if the user was reported from their profile card and not from a conversation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The export includes a reported-user tenant ID field.",
+      "claim": "The User-category CSV includes a conversation name field.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reported user tenant ID^1^ | Unique identifier of the tenant where the reported user belongs to. This field might be blank if the reported user uses a consumer account.",
+      "quote": "Conversation name¹ | Name of the conversation thread where the user was reported from, if any.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The export includes a reported-user domain field.",
+      "claim": "The User-category CSV contains reporter identity fields.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reported user domain name^1^ | Domain of the reported user. This field might be blank if the reported user uses a consumer account, depending on their privacy setting.",
+      "quote": "Reporter user ID¹ | User ID of the user who submitted the report. ... Reporter email address¹ | Email address of the user who submitted the report.",
       "severity": null,
       "fix": null
     },
@@ -281,81 +281,15 @@
       "n": 24,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The User report includes the reported user's display name if available.",
+      "claim": "The User-category CSV contains any optional reporter comments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reported user name | Reported user's display name and email address, if available.",
+      "quote": "Reporter comments¹ | Optional comments that the reporter user sent along with the report, if any.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The User report includes the reported user's email address if available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reported user's display name and email address, if available. If the reported user uses a consumer account, their email address might not be available depending on their privacy setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The export contains a conversation ID field.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Conversation ID^1^ | Unique identifier of the conversation thread where the user was reported from. This field might be blank if the user was reported from their profile card and not from a conversation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The export contains a conversation name field.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Conversation name^1^ | Name of the conversation thread where the user was reported from, if any.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The export includes the reporter's identity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reporter user ID^1^ | User ID of the user who submitted the report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The export includes optional reporter comments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reporter comments^1^ | Optional comments that the reporter user sent along with the report, if any.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Why it matters; Risk assessment: Security & identity and Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "Administrators can use the reported user's MRI to block the user on the Teams admin center External Access page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Microsoft Resource Identifier (MRI) of the reported user. Admins can use this identifier when blocking the user on the External Access page of the Teams admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
       "where": "Risk assessment: Data exposure; Governance guidance: At rollout; rationale: risk",
       "type": "behaviour",
       "claim": "Report data is shared with Microsoft for threat analysis and service protection.",
@@ -366,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure",
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Authorized administrators may access report information including the reporter's identity.",
+      "claim": "Authorised administrators may access report information including the reporter's identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/security-report-privacy",
       "quote": "If your organization enables reporting, authorized administrators in your organization might access report information, including the reporter's identity, to support security investigation and remediation.",
@@ -377,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 27,
       "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "The reported person is not informed that a report was submitted.",
@@ -388,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[1].governs and scope; Risk assessment: Security & identity",
+      "n": 28,
+      "where": "controls[1].governs; Risk assessment: Security & identity; Governance guidance",
       "type": "applicability",
-      "claim": "The administrator-managed external-user blocklist prevents listed users from participating in one-to-one and group chats with the organization.",
+      "claim": "The administrator-managed blocked users list prevents listed external users from participating in one-to-one and group chats with the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "You can block specific external users from collaborating with your organization. If a user is added to the blocklist, your organization can't have 1:1 and group chats with these users.",
@@ -399,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 29,
       "where": "controls[1].note; Risk assessment: Security & identity; rationale: risk",
       "type": "default",
-      "claim": "The administrator-managed external-user blocklist is turned off by default.",
+      "claim": "Administrator blocking of specific external users is off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "This feature is turned off by default.",
+      "quote": "If chats already exist before a user is added to the blocklist, the blocked user is removed from the chat. This feature is turned off by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 30,
       "where": "controls[1].note; Risk assessment: Security & identity; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The external-user blocklist accepts a maximum of 200 users.",
+      "claim": "The blocked users list has a maximum of 200 users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "A maximum of 200 users can be entered in this list.",
@@ -421,21 +355,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 31,
       "where": "Risk assessment: Change & support",
       "type": "absence",
-      "claim": "Learn does not document feedback to the reporter for external-user reports.",
+      "claim": "Learn documents no feedback to the person reporting an external user.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams \"report this person\" \"feedback\"; \"external users\" \"security concern\" \"reporter\" notification. Read end-user-reporting-security, end-user-reported-security-signal, security-report-privacy and submissions-teams; notification settings found concern other reported items.",
+      "quote": "Searched: Teams \"Report this person\" feedback reporter notification. Opened end-user-reporting-security, end-user-reported-security-signal, security-report-privacy and submissions-teams; no external-user reporter feedback mechanism was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.model",
+      "n": 32,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is included under the Teams product licence, with feature-specific licensing left explicitly unconfirmed.",
+      "claim": "The licensing model is included under the general Teams requirement: each organisational user needs a Teams licence except for joining meetings anonymously.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
       "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
@@ -443,32 +377,21 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Each organizational user needs a Teams licence to use Teams, except for joining meetings anonymously.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
+      "n": 33,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "A licence requirement specific to reporting external users has not been published.",
+      "claim": "A licence requirement specific to external-user reporting has not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"report external users\" \"license\" Teams; \"Teams\" \"external users\" \"report\" \"license\". Read user-access, end-user-reporting-security, end-user-reported-security-signal, submissions-teams and mdo-about; none specifies an external-user-reporting entitlement.",
+      "quote": "Searched: Teams report suspicious external users licensing; Teams external users reporting license meter. Opened user-access, end-user-reporting-security, end-user-reported-security-signal and submissions-teams; requirements for this external-user feature were not specified.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing: background; front matter: licensing.notes",
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The End user reporting for Security page introduces message reporting in organizations with Defender for Office 365 Plan 2 or Defender XDR.",
+      "claim": "The End user reporting for Security page introduces message reporting in organisations with Defender for Office 365 Plan 2 or Defender XDR.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
       "quote": "In organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report malicious messages in Microsoft Teams.",
@@ -476,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Cost and licensing: background",
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Defender reporting page lists Plan 1 or Plan 2, or Defender XDR, for reporting messages, calls and meetings.",
+      "claim": "The Defender reporting page lists Defender for Office 365 Plan 1 or Plan 2, or Defender XDR, for reporting messages, calls and meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "In organizations with Microsoft Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR, admins can decide whether users can report messages, calls, meetings, or meeting participants in Microsoft Teams.",
@@ -487,30 +410,30 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Cost and licensing: report prerequisites; Open questions",
+      "n": 36,
+      "where": "Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "The report page's prerequisites name the messaging policy reporting setting, not a licence, for external-user reporting.",
+      "claim": "The admin report's prerequisites name the enabled messaging policy setting for external-user reporting and no licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "For chat and channel messages and external users, the **Report a security concern** setting must be turned on in the user's messaging policy.",
+      "quote": "For chat and channel messages and external users, the Report a security concern setting must be turned on in the user's messaging policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing: Defender overview",
+      "n": 37,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Defender for Office 365 Plan 2 is included in some enterprise subscriptions, including Microsoft 365 A5/E5/G5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/mdo-about",
-      "quote": "**Defender for Office 365 Plan 2**: Included in some Microsoft 365 subscriptions that cater to enterprise organizations (for example, Microsoft 365 A5/E5/G5).",
+      "quote": "Defender for Office 365 Plan 2: Included in some Microsoft 365 subscriptions that cater to enterprise organizations (for example, Microsoft 365 A5/E5/G5).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Cost and licensing: Defender overview",
+      "n": 38,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Defender for Office 365 is also available as an add-on subscription.",
       "status": "supported",
@@ -520,40 +443,40 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Cost and licensing: final paragraph; rationale: cost",
+      "n": 39,
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No feature-specific reporting meter or separate charge is documented.",
+      "claim": "Microsoft documents no feature-specific reporting meter or separate charge.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"external user\" \"reporting\" \"pricing\"; \"report external users\" \"meter\". Read user-access, end-user-reporting-security, end-user-reported-security-signal, submissions-teams and mdo-about; no reporting meter or separate price found.",
+      "quote": "Searched: Teams external user security reporting pricing billing; Teams external users reporting license meter. Opened user-access, end-user-reporting-security, end-user-reported-security-signal, submissions-teams and mdo-about; none documents a meter or separate charge for this feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope: Who configures; controls[0].note",
+      "n": 40,
+      "where": "Scope: Users; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "External-user reporting requires Report a security concern to be enabled in the user's messaging policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Users can submit reports only when the required reporting settings are enabled in the Teams admin center. ... For chat and channel messages and external users, the Report a security concern setting must be turned on in the user's messaging policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Scope: Who configures",
       "type": "role",
-      "claim": "Global Administrator is one of the roles authorized to view or configure user reporting in the Teams admin center.",
+      "claim": "The Defender documentation names Global Administrator or Teams Administrator for viewing or configuring user reporting in Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "To view or configure user reporting in the Teams admin center, you need to be a member of the **Global Administrator** or **Teams Administrator** roles.",
+      "quote": "To view or configure user reporting in the Teams admin center, you need to be a member of the Global Administrator* or Teams Administrator roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Scope: Who configures; controls[0].note",
-      "type": "role",
-      "claim": "Teams Administrator is one of the roles authorized to view or configure user reporting in the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "To view or configure user reporting in the Teams admin center, you need to be a member of the **Global Administrator** or **Teams Administrator** roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
+      "n": 42,
       "where": "Scope: Clouds",
       "type": "record",
       "claim": "Security-concern reporting for government clouds has a separate roadmap item.",
@@ -564,10 +487,10 @@
       "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=569609 to sources for the statement that government clouds have a separate roadmap item."
     },
     {
-      "n": 50,
+      "n": 43,
       "where": "Scope: Platforms; Open questions",
       "type": "availability",
-      "claim": "The Defender page describes reporting on iOS as messages only.",
+      "claim": "The Defender reporting page describes iOS reporting as messages only and does not describe external-user reporting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "The Microsoft Teams app for iOS/iPadOS: Version 7.15 or later (messages only).",
@@ -575,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 44,
       "where": "Scope: Platforms; Open questions",
       "type": "availability",
-      "claim": "The Defender page describes reporting on Android as messages only.",
+      "claim": "The Defender reporting page describes Android reporting as messages only and does not describe external-user reporting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "The Microsoft Teams app for Android: Version 1416/1.0.0.2025153104 or later (messages only).",
@@ -586,158 +509,125 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Scope: Platforms",
-      "type": "absence",
-      "claim": "The Defender reporting page does not mention external-user reporting.",
+      "n": 45,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Teams admin center > Messaging policies > policy > Report a security concern reaches the reporting control.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: external user and external in the fetched submissions-teams page; no occurrence. Its introduction covers messages, calls, meetings and meeting participants; end-user-reporting-security explicitly says Defender does not yet support external-user reporting.",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "In the left navigation, select Messaging policies. ... Select a policy. ... Turn on the setting: Report a security concern.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsMessagingPolicy -Identity <policy name> -AllowSecurityEndUserReporting $false.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps",
+      "quote": "-AllowSecurityEndUserReporting: This setting determines if users can report any security concern posted in message to their admin. Possible values: True, False ... -Identity: Identity for the teams messaging policy you're modifying.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note; Governance controls",
+      "type": "admin-path",
+      "claim": "The new Teams admin center route is Settings & policies > Custom policies for users & groups > Messaging > policy > Report a security concern.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Settings & policies ... Custom policies for users & groups ... go to the Messaging section and select Messaging ... Click on the policy name ... In the policy details page that opens, find the Report a security concern toggle",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Teams admin center > Users > External access > Block specific users from communicating with people in my organization > Block a user reaches the blocked users control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "In the Teams admin center, go to Users > External access. ... Turn Block specific users from communicating with people in my organization setting on. ... Add users to the blocklist by selecting the Block a user button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].api; Governance controls table; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(\"<email or MRI>\") for the blocked users list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps",
+      "quote": "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(\"user1@malicious.com\", \"user2@malicious.com\") ... You can specify blocked users using a List object that contains either the user email or the MRI",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Governance controls; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "The blocked users list takes effect when BlockExternalAccessUserAccess is set to $true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps",
+      "quote": "-BlockExternalAccessUserAccess: Designates whether BlockedUsers list is taking effect or not. $true means BlockedUsers are blocked and can't communicate with internal users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].api; Governance controls",
+      "type": "behaviour",
+      "claim": "The blocked users list accepts an email address or an MRI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "You must type in a valid individual email or a messaging resource identifier (MRI).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The report route is Analytics & reports > Protection reports > View reports > Report > User reported security submissions > Report category > User > Date range > Run report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "go to Analytics & reports > Protection reports. ... On the View reports tab, under Report, select User reported security submissions. ... Under Report category ... User ... Under Date range, select a predefined time range. ... Select Run report.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "The cited Teams admin center path is Messaging policies > policy > Report a security concern.",
+      "where": "controls[2].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented automation for reviewing or exporting these external-user security submissions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "In the left navigation, select **Messaging policies**.\n3. Select a policy.\n4. Turn on the setting: **Report a security concern**.",
+      "source": null,
+      "quote": "Searched: Teams \"User reported security submissions\" API PowerShell export; Microsoft Graph user reported security submissions Teams report API. Opened end-user-reported-security-signal, submissions-teams and utcm-teams-resources; no matching report retrieval/export operation was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "command",
-      "claim": "Set-CsTeamsMessagingPolicy -Identity <policy name> -AllowSecurityEndUserReporting $false changes the reporting setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps",
-      "quote": "### -AllowSecurityEndUserReporting\n\nThis setting determines if users can report any security concern posted in message to their admin. Possible values: True, False",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note; Governance controls: closing paragraph",
-      "type": "admin-path",
-      "claim": "The new experience path is Settings & policies > Custom policies for users & groups > Messaging > policy > Report a security concern.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "**Settings & policies** ... **Custom policies for users & groups** ... go to the **Messaging** section and select **Messaging**. ... Click on the policy name in the **Name** column. ... find the **Report a security concern** toggle",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].ui; Governance controls: second row; Governance guidance",
-      "type": "admin-path",
-      "claim": "The blocklist path is Users > External access > Block specific users from communicating with people in my organization > Block a user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "go to **Users** > **External access**. ... Turn **Block specific users from communicating with people in my organization setting** on. ... Add users to the blocklist by selecting the **Block a user** button.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[1].api; Governance controls: second row; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(\"<email or MRI>\") configures the organization-wide blocked-user list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps",
-      "quote": "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(\"user1@malicious.com\", \"user2@malicious.com\")",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[1].note; Governance controls: closing paragraph; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "The blocked-user list takes effect when BlockExternalAccessUserAccess is true.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps",
-      "quote": "### -BlockExternalAccessUserAccess\n\nDesignates whether BlockedUsers list is taking effect or not. $true means BlockedUsers are blocked and can't communicate with internal users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[1].api; Governance controls: closing paragraph",
-      "type": "command",
-      "claim": "The blocked-user list accepts either an external user's email address or MRI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps",
-      "quote": "You can specify blocked users using a List object that contains either the user email or the MRI from the external user you want to block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[2].ui; Governance controls: third row",
-      "type": "admin-path",
-      "claim": "The report route is Analytics & reports > Protection reports > View reports > Report > User reported security submissions > Report category > User > Date range > Run report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "go to **Analytics & reports** > **Protection reports**.\n2. On the **View reports** tab, under **Report**, select **User reported security submissions**.\n3. Under **Report category**, choose one of the following categories:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[2].api; Governance controls: third row; Open questions",
-      "type": "absence",
-      "claim": "No documented API or automation equivalent exports the external-user security submissions report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"User reported security submissions\" API; site:learn.microsoft.com/graph Teams \"user reported\"; Teams PowerShell security report export. Read the report page and searched MicrosoftTeams module, Graph reportRoot beta and utcm-teams-resources; no matching operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[2].note; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Several report fields, including Reported user ID (MRI), are available only in the exported CSV.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-      "quote": "Reported user ID^1^ | Microsoft Resource Identifier (MRI) of the reported user.\n^1^Available only in the exported CSV file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
       "where": "Open questions: retention",
       "type": "behaviour",
-      "claim": "The privacy page describes retention as only as long as necessary rather than specifying a fixed duration.",
+      "claim": "The privacy page gives retention as only as long as necessary rather than a numeric retention period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/security-report-privacy",
       "quote": "Microsoft retains report data only as long as necessary for the purposes described in this article and in accordance with applicable policies.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Open questions: retention",
-      "type": "absence",
-      "claim": "A precise external-user-report retention period for Microsoft or the Teams admin center report remains unpublished.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams \"external users\" \"report data\" retention. Read security-report-privacy and end-user-reported-security-signal; results concerning Teams message retention do not establish security-report retention. No fixed duration for these reports found.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-01T05:53:40.392Z",
+    "at": "2026-12-17T10:08:07.716Z",
     "summary": {
       "links": 11,
-      "unreachable": 10,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -748,53 +638,53 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/security-report-privacy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/mdo-about",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-teams-resources",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -803,59 +693,51 @@
         "side": "ui",
         "governs": "Whether users can report external users (and messages) as a security concern",
         "docs": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Messaging policies",
           "Report a security concern"
         ],
-        "missing": [
-          "Messaging policies",
-          "Report a security concern"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether users can report external users (and messages) as a security concern",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMessagingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which external users are blocked from chatting with anyone in the organisation",
         "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Users",
           "External access",
           "Block specific users from communicating with people in my organization",
           "Block a user"
         ],
-        "missing": [
-          "Users",
-          "External access",
-          "Block specific users from communicating with people in my organization",
-          "Block a user"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which external users are blocked from chatting with anyone in the organisation",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsExternalAccessConfiguration",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Where admins review and export reports of external users",
         "docs": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Analytics & reports",
           "Protection reports",
@@ -866,16 +748,7 @@
           "Date range",
           "Run report"
         ],
-        "missing": [
-          "Analytics & reports",
-          "Protection reports",
-          "View reports",
-          "Report",
-          "User reported security submissions",
-          "Report category",
-          "Date range",
-          "Run report"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -896,6 +769,12 @@
     {
       "date": "2026-11-30",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-01",
+      "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

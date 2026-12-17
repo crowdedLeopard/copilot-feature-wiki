@@ -4,8 +4,8 @@ title: "Agent identity: whose permissions does an agent use?"
 slug: "agent-identity"
 summary: "The identity patterns an agent can run under (end user, maker, service identity, Entra agent identity), what each exposes, and the Power Platform and Microsoft Entra controls that steer makers toward the right one."
 created: "2026-11-13"
-updated: "2026-12-01"
-version: 7
+updated: "2026-12-17"
+version: 8
 tags: ["agent-identity","entra-agent-id","end-user-authentication","maker-credentials","service-principal","least-privilege","auditing"]
 covers: ["entra-agent-id","end-user-authentication","maker-credentials"]
 sources:
@@ -87,13 +87,13 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Manage > Environments (or Environment groups) > environment > Settings > Product > Features > Copilot Studio agents > Control maker credential options"
+      path: "Manage > Environments > environment > Settings > Product > Features > Copilot Studio agents > Control maker credential options"
       docs: "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication"
     api:
       kind: "rest"
       call: "PATCH [Organization Uri]/api/data/v9.2/organizations({organizationid})"
       docs: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization"
-    note: "Environment Admin for one environment; Power Platform Administrator or Global Admin for groups. API body sets blockcopilotauthorauthentication to true to prevent maker-provided authentication; group option set not documented."
+    note: "Environment Admin for one environment; Power Platform Administrator or Global Admin for groups. The environment-group rule is in preview. API body sets blockcopilotauthorauthentication to true to prevent maker-provided authentication."
   - governs: "Whether agents sharing or publishing with embedded maker credentials is detected only or blocked"
     scope: "environment"
     ui:
@@ -155,7 +155,7 @@ controls:
       docs: "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents"
     note: "At least Reports Reader. Filter by Agent type or Is Agent. This Graph query returns only service-principal sign-in events for agent identities, not every agent-related sign-in type."
 confidence: "medium"
-dependents: 30
+dependents: 28
 changes:
   - date: "2026-11-16"
     note: "Taken offline until a corrected version passes its check: a failed check no longer keeps a page online with a notice."
@@ -197,18 +197,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 127 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 110 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-17"
+    note: "Corrected the maker-credential admin path: it runs through the environment's settings only; environment groups use the Control maker credential options (preview) rule under the group's Rules tab."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 123 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 7
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 109
+  claims: 123
+  confirmed: 123
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bc4705a932cb41260bce974194fa6844"
+  contradicted: 0
+  attempts: 0
+  hash: "be569e8dc1881725c971e086ce69c27f"
 ---
 
 ## What it is
@@ -268,7 +272,7 @@ Usage billing for agents is covered in [Copilot Credits](/concepts/copilot-credi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether makers may use maker-provided credentials, end-user credentials or both for tools</strong><br><small>Environment</small><br><small class="controls__note">Environment Admin for one environment; Power Platform Administrator or Global Admin for groups. API body sets blockcopilotauthorauthentication to true to prevent maker-provided authentication; group option set not documented.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments (or Environment groups) › environment › Settings › Product › Features › Copilot Studio agents › Control maker credential options <a href="https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH [Organization Uri]/api/data/v9.2/organizations({organizationid})</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether makers may use maker-provided credentials, end-user credentials or both for tools</strong><br><small>Environment</small><br><small class="controls__note">Environment Admin for one environment; Power Platform Administrator or Global Admin for groups. The environment-group rule is in preview. API body sets blockcopilotauthorauthentication to true to prevent maker-provided authentication.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Copilot Studio agents › Control maker credential options <a href="https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH [Organization Uri]/api/data/v9.2/organizations({organizationid})</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether agents sharing or publishing with embedded maker credentials is detected only or blocked</strong><br><small>Environment</small><br><small class="controls__note">Preview. Modes: All sharing allowed or Safe sharing enforced. Does not unshare existing agents.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Features › Sharing agents with embedded maker credentials <a href="https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which credentials each connector tool uses</strong><br><small>Agent</small><br><small class="controls__note">Maker-side. Maker-provided credentials need an authenticated channel; the default is user credentials.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>Agents › agent › Tools › tool › Overview › Details › Additional details › Credentials to use <a href="https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Dataverse access for an agent user linked to an Entra agent identity</strong><br><small>Environment</small><br><small class="controls__note">For an existing Dataverse user record, the request body sets @odata.id to the absolute Dataverse roles({roleid}) URL to assign its security role; this operation does not create the Entra user account.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users + permissions › Agents › + Add agent › agent user › Add › Manage security roles › security role <a href="https://learn.microsoft.com/power-platform/admin/create-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [Organization Uri]/api/data/v9.2/systemusers({systemuserid})/systemuserroles_association/$ref</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -278,7 +282,7 @@ Usage billing for agents is covered in [Copilot Credits](/concepts/copilot-credi
 </tbody>
 </table>
 
-Environment Admin can configure the maker-credential option for a single environment; Power Platform Administrator or Global Admin is needed for environment groups, and the group's settings override any environment setting. In Entra, managing agent identities needs Agent ID Administrator or Cloud Application Administrator, although agent identity owners can manage their own agents without these roles. Conditional Access policies need Conditional Access Administrator, and sign-in logs need at least Reports Reader.
+Environment Admin can configure the maker-credential option for a single environment; Power Platform Administrator or Global Admin is needed for environment groups, where it is set through the group's Rules tab as the Control maker credential options (preview) rule, and the group's settings override any environment setting. In Entra, managing agent identities needs Agent ID Administrator or Cloud Application Administrator, although agent identity owners can manage their own agents without these roles. Conditional Access policies need Conditional Access Administrator, and sign-in logs need at least Reports Reader.
 
 The embedded-credentials setting is documented on two Learn pages with different paths (one under Security > Threat detection, one under the environment's Features); the row follows the configuration page. The security scan has no setting: it warns makers automatically.
 
@@ -297,11 +301,3 @@ The embedded-credentials setting is documented on two Learn pages with different
 - When will Conditional Access on Copilot Studio agent identities be evaluated outside Microsoft Teams?
 - Will the embedded-maker-credentials control leave preview, and will dependency-based enforcement change which agents are blocked?
 - Microsoft documents the Dataverse organization property blockcopilotauthorauthentication for preventing maker-provided authentication. Microsoft documents general on-demand Dataverse user provisioning through Add-AdminPowerAppsSyncUser; a dedicated agent-user provisioning example is not stated on the agent-user page.
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui / admin-path: The maker-credential path through Settings > Product > Features works for both Environments and Environment groups. | Found: On the environment groups details page, select the Rules tab and select the Add rules button. The Add rules to this group side pane appears. | Fix: Remove '(or Environment groups)' from controls[0].ui.path and its rendered counterpart, leaving 'Manage > Environments > environment > Settings > Product > Features > Copilot Studio agents > Control maker credential options'. The group uses Rules > Add rules > Control maker credential options (preview), not the environment settings route. | Source: https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls: environment groups / applicability: The maker-credential policy can be configured at environment-group level. | Found: From the Add rules to this group side pane list, select the Control maker credential options (preview) rule. | Fix: Add 'The environment-group rule is in preview.' to controls[0].note and the corresponding rendered note; the page currently presents group-level configuration without this qualification. | Source: https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication
--->

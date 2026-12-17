@@ -3,7 +3,7 @@
   "roadmapId": 500701,
   "title": "Microsoft Teams: Facilitator manages Planner tasks and drafts documents from meetings",
   "status": "verified-with-gaps",
-  "date": "2026-11-29",
+  "date": "2026-12-17",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 74,
-    "confirmed": 74,
+    "claims": 79,
+    "confirmed": 79,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: its licensing, controls and distinction between launched roadmap status and preview Planner integration are supported. The retention path reaches the right page but should include the remaining steps to configure the policy.",
+  "summary": "The briefing passes: the roadmap facts, licensing, availability controls and commands are supported by the sources checked. The retention UI path reaches the right policy page but should include the remaining configuration steps; this is a minor correction.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing; Open questions",
+      "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap publishes no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -61,10 +61,10 @@
       "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "General Availability is a listed release phase.",
+      "claim": "The roadmap lists General Availability as a release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
       "severity": null,
       "fix": null
     },
@@ -72,10 +72,10 @@
       "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "Targeted Release is a listed release phase.",
+      "claim": "The roadmap lists Targeted Release as a release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
       "severity": null,
       "fix": null
     },
@@ -86,7 +86,7 @@
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
@@ -94,10 +94,10 @@
       "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop.",
+      "claim": "The roadmap lists Desktop as the platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
       "severity": null,
       "fix": null
     },
@@ -105,18 +105,40 @@
       "n": 8,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap associates this change with Microsoft Teams and Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap associates the feature with Microsoft Teams.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "\"products\": [ \"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap associates the feature with Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-04T00:15:25.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-04T00:15:25\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes Facilitator automatically capturing tasks during the meeting.",
+      "claim": "Facilitator automatically captures tasks during meetings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "In addition to the tasks that the agent is automatically capturing during the meeting",
@@ -124,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "title; summary; What's changing; Risk assessment",
       "type": "record",
       "claim": "Users can ask Facilitator through meeting chat to create tasks.",
@@ -135,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "summary; What's changing; Risk assessment",
       "type": "record",
       "claim": "Users can ask Facilitator through meeting chat to edit tasks.",
@@ -146,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
       "claim": "Users can ask Facilitator through meeting chat to assign tasks.",
@@ -157,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "title; summary; What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "Tasks managed through these requests sync to Planner.",
+      "claim": "Tasks managed through Facilitator sync to Planner.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "create, edit, and assign tasks, which sync to Planner.",
@@ -168,21 +190,32 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "n": 16,
+      "where": "What's changing",
       "type": "record",
-      "claim": "Users can assign a document-creation task to Facilitator for a draft based on the meeting discussion.",
+      "claim": "Users can assign document-creation tasks to Facilitator.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "For tasks related to document creation, users can assign to Facilitator and it will draft the document based on the meeting discussion.",
+      "quote": "For tasks related to document creation, users can assign to Facilitator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "summary; What's changing",
+      "n": 17,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Users can ask Facilitator to draft a document on a topic discussed in the meeting.",
+      "claim": "Facilitator drafts documents based on the meeting discussion.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "it will draft the document based on the meeting discussion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Users can directly request a draft document on a topic discussed in the meeting.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can also ask the agent to create a draft document on a topic discussed in the meeting.",
@@ -190,43 +223,32 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Facilitator is an AI-powered agent in Teams meetings that captures notes and responds conversationally.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Facilitator is an AI-powered agent that helps keep meetings focused, organized, and action-oriented by surfacing agendas, tracking progress, and capturing key highlights in real time. It supports collaboration through a conversational interface",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
+      "n": 19,
       "where": "What's changing",
       "type": "availability",
-      "claim": "Learn lists Word document creation in or after meetings as generally available.",
+      "claim": "Learn lists Word document creation during or after meetings as generally available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "The following Facilitator capabilities are currently generally available: ... Word document creation in meeting or post meeting",
+      "quote": "The following Facilitator capabilities are currently generally available:\n- Word document creation in meeting or post meeting",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment; Scope; Open questions",
+      "n": 20,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Open questions",
       "type": "availability",
-      "claim": "Learn lists task tracking integration with Planner as public preview, unlike the roadmap's launched status.",
+      "claim": "Learn still lists the Planner integration as public preview despite the launched roadmap item.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "The following Facilitator capabilities are currently in public preview: ... Task tracking integration with Planner",
+      "quote": "The following Facilitator capabilities are currently in public preview:\n- Task tracking integration with Planner.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Why it matters; Scope; Governance guidance; controls[3]",
+      "n": 21,
+      "where": "What's changing; Why it matters; Scope; controls[3]",
       "type": "availability",
-      "claim": "Users need Teams Public preview participation for Facilitator preview experiences, including Planner integration.",
+      "claim": "Using Facilitator preview experiences requires Microsoft Teams Public preview participation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "To use preview experiences, be a Microsoft Teams Public preview participant.",
@@ -234,8 +256,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "summary; What's changing; Why it matters; controls[0].note; Governance guidance",
+      "n": 22,
+      "where": "summary; What's changing; Why it matters; controls[0].note",
       "type": "default",
       "claim": "Facilitator is allowed by default.",
       "status": "supported",
@@ -245,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Scope; controls[2].note",
+      "n": 23,
+      "where": "What's changing; Scope; controls[2].note; Governance guidance",
       "type": "licensing",
       "claim": "Only licensed users can initiate Facilitator.",
       "status": "supported",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "summary; Risk assessment; Cost and licensing; Governance guidance; controls[2]",
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
       "type": "licensing",
-      "claim": "Unlicensed participants cannot prompt Facilitator.",
+      "claim": "Unlicensed users cannot prompt Facilitator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Unlicensed users can't prompt Facilitator, but they can see others' prompts to Facilitator and Facilitator's responses.",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "What's changing; Risk assessment; Governance guidance; rationale: impact",
       "type": "behaviour",
-      "claim": "Everyone in the meeting, including unlicensed participants, can see requests to Facilitator.",
+      "claim": "Everyone in the meeting can see users' prompts to Facilitator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "If a user prompts Facilitator, all users can view that communication, just like if the user was talking with another person in the meeting chat.",
@@ -278,43 +300,21 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance; controls[2].note; rationale: impact",
+      "n": 26,
+      "where": "What's changing; Risk assessment; Scope; controls[2].note; rationale: impact",
       "type": "behaviour",
       "claim": "Everyone in the meeting, including unlicensed participants, can see Facilitator's responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Facilitator then displays its response within the meeting's conversation for everyone to see.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "The capability is user-opt-in: a user turns on Facilitator and requests these actions, while administrators can block availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "When a user turns on Facilitator during a meeting, they're prompted to select the language participants are speaking during the meeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Facilitator is included with a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Facilitator is included with a Microsoft Copilot license and subject to available capacity.",
+      "quote": "Unlicensed users can't prompt Facilitator, but they can see others' prompts to Facilitator and Facilitator's responses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Facilitator inclusion is subject to available capacity.",
+      "claim": "Facilitator is included with a Microsoft Copilot license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Facilitator is included with a Microsoft Copilot license and subject to available capacity.",
@@ -323,12 +323,12 @@
     },
     {
       "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The Facilitator setup page requires an eligible Microsoft 365 base licence.",
+      "claim": "Facilitator access is subject to available capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Users must meet all of the following requirements: ... An eligible Microsoft 365 base license.",
+      "quote": "Facilitator is included with a Microsoft Copilot license and subject to available capacity.",
       "severity": null,
       "fix": null
     },
@@ -336,43 +336,43 @@
       "n": 29,
       "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "Facilitator requires an eligible Teams licence.",
+      "claim": "Users need an eligible Microsoft 365 base license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Have an eligible Microsoft Teams license.",
+      "quote": "Users must meet all of the following requirements:\n### Licensing requirements\n- An eligible *Microsoft 365*base license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "Microsoft 365 (no Teams) licensees need to buy separate Teams licences.",
+      "claim": "Users need an eligible Microsoft Teams license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "If you have Microsoft 365 (no Teams) licenses, you need to purchase separate Teams licenses.",
+      "quote": "Have an eligible *Microsoft Teams*license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Loop experiences in Teams must be turned on for Facilitator in meetings.",
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 (no Teams) subscriptions require a separate Teams license purchase.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Loop experiences in Teams need to be turned on in order for Facilitator to be used in meetings.",
+      "quote": "If you have *Microsoft 365 (no Teams)* licenses, you need to purchase separate Teams licenses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Scope: Admin role",
-      "type": "role",
-      "claim": "The setup procedure uses Teams admin credentials to allow or block Facilitator.",
+      "where": "Scope: Prerequisite",
+      "type": "applicability",
+      "claim": "Loop experiences in Teams must be turned on for Facilitator in meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Sign in to the Teams admin center with your Teams admin credentials.",
+      "quote": "*Loop experiences in Teams* need to be turned on in order for Facilitator to be used in meetings.",
       "severity": null,
       "fix": null
     },
@@ -402,7 +402,7 @@
       "n": 35,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "availability",
-      "claim": "Learn says Facilitator is not supported in external chats and meetings with other organisations.",
+      "claim": "Facilitator is not supported in external chats and meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Currently, Facilitator isn't supported in 1:1 chats, group chats, or external chats and meetings.",
@@ -411,183 +411,62 @@
     },
     {
       "n": 36,
-      "where": "Why it matters; Risk assessment; rationale: risk",
-      "type": "applicability",
-      "claim": "Purview lists sensitivity labels as unsupported for Facilitator AI interactions.",
+      "where": "Scope: Admin role",
+      "type": "role",
+      "claim": "The setup instructions use Teams admin credentials to allow or block Facilitator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "| Sensitivity labels | ✕ |",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Sign in to the Teams admin center with your Teams admin credentials.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Why it matters; Risk assessment; rationale: risk",
+      "where": "Governance controls: closing prose",
       "type": "applicability",
-      "claim": "Purview lists data loss prevention as unsupported for Facilitator AI interactions.",
+      "claim": "An organization-wide block of all apps also blocks Facilitator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "| Data loss prevention | ✕ |",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "However, if all apps are blocked for your organization, Facilitator is also blocked.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "where": "Governance controls: closing prose",
       "type": "applicability",
-      "claim": "Prevent copy and paste meeting settings are not applied to Facilitator responses.",
+      "claim": "App-centric management can control which users can access Facilitator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Meeting settings like Prevent copy and paste and Watermarks aren't applied to Facilitator's responses or AI-generated notes in meetings.",
+      "quote": "You can also use app centric management to allow and block, create policies, and assign users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "where": "Governance controls: closing prose",
       "type": "applicability",
-      "claim": "Meeting watermarks are not applied to Facilitator responses.",
+      "claim": "The setup page describes app permission policies for controlling access to Facilitator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Meeting settings like Prevent copy and paste and Watermarks aren't applied to Facilitator's responses or AI-generated notes in meetings.",
+      "quote": "Follow the instructions at Use app permission policies to control user access to apps to create a new app policy for Facilitator.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document where Facilitator's drafted Word documents are saved.",
+      "where": "controls[0].note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking the Facilitator app blocks the agent as a whole rather than only its task or document skills.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator Word documents saved storage shared permissions label Planner tasks plan approval confirmation; \"Facilitator\" \"documents\" \"OneDrive\". Opened facilitator-teams; its .loop storage statement and discontinued Loop generation do not specify Word draft storage.",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "As an admin, you control whether Facilitator is available to your entire organization or to a certain group of users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented who can open or receives sharing access to the drafted documents.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator Word documents saved storage shared permissions label Planner tasks plan approval confirmation; \"Facilitator\" \"documents\" \"OneDrive\". Opened facilitator-teams and ai-teams-facilitator; neither specifies Word draft sharing or access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Whether a drafted document inherits or picks up a sensitivity label is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Facilitator\" \"document\" \"label\"; \"Facilitator\" \"sensitivity\" \"Word\" \"inherit\". Opened facilitator-teams and ai-teams-facilitator. The explicit non-inheritance statement is about AI-generated notes, not drafted Word documents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Learn does not specify which Planner plan receives Facilitator-created tasks.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator Word documents saved storage shared permissions label Planner tasks plan approval confirmation; \"Facilitator\" \"tasks\" \"plan\". Opened facilitator-teams and turn-off-planner-agent; no destination plan is specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not document an approval or confirmation step for assigning tasks through Facilitator.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator Word documents saved storage shared permissions label Planner tasks plan approval confirmation; \"Facilitator\" \"Planner\" \"approval\". Opened facilitator-teams and turn-off-planner-agent. Approval results concern other products, not Facilitator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The setup page publishes no meter or per-use charge for these task and document skills.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator task document creation pricing meter capacity limit spending control; \"Facilitator\" \"billing\" \"capacity\". Opened facilitator-teams and microsoft-365-copilot-licensing; the setup page states licence inclusion but no skill-specific meter or per-use charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate price specific to Facilitator task or document creation is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator task document creation pricing meter capacity limit spending control; \"Facilitator\" \"billing\" \"capacity\". Opened facilitator-teams and microsoft-365-copilot-licensing; found inclusion with Copilot, not separate task/document prices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "A capacity limit specific to task and document creation is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator task document creation pricing meter capacity limit spending control; \"Facilitator\" \"billing\" \"capacity\". Opened facilitator-teams and microsoft-365-copilot-licensing; available capacity is mentioned without a skill-specific limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing: Cap",
-      "type": "absence",
-      "claim": "Microsoft documents no spending control specific to these Facilitator skills.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator task document creation pricing meter capacity limit spending control; \"Facilitator\" \"billing\" \"capacity\". Opened facilitator-teams, turn-off-planner-agent and microsoft-365-copilot-licensing; found access controls but no skill spending control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[0].ui; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > Facilitator > actions menu > Allow or Block controls organisation availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "In the left rail navigation, select Teams apps > Manage apps. ... Select Facilitator from the app list. ... In the actions menu, select Allow or Block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes a Teams app's tenant state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true ... -Id: Application ID of Microsoft Teams app. ... -IsBlocked: The state of the app in the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[0].governs; controls[0].note; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking the Facilitator app blocks the agent as a whole rather than only task and document skills.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "As an admin, you control whether Facilitator is available to your entire organization or to a certain group of users. ... To allow or block Facilitator for users, complete the following steps:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[0].note; controls[1]; Why it matters; Risk assessment",
+      "where": "controls[0].note; controls[1].note; Why it matters; Risk assessment",
       "type": "applicability",
       "claim": "Turning off Planner Agent also disables Facilitator document authoring.",
       "status": "supported",
@@ -597,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 42,
       "where": "controls[0].note; controls[1].note; Why it matters; Risk assessment",
       "type": "applicability",
       "claim": "Turning off Planner Agent leaves all other Facilitator skills unaffected.",
@@ -608,134 +487,255 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "absence",
-      "claim": "No admin UI path is documented for turning off Planner Agent to disable Facilitator document authoring.",
+      "n": 43,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Purview lists sensitivity labels as unsupported for Facilitator AI interactions.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator document authoring turn off Planner Agent admin center setting; \"Facilitator\" \"document authoring\" admin UI. Opened turn-off-planner-agent and facilitator-teams; the applicable Planner control is PowerShell, not the separate Copilot agent inventory.",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "| Capability or solution in Microsoft Purview | Supported for AI interactions |\n| Sensitivity labels | **✕** |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Purview lists data loss prevention as unsupported for Facilitator AI interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "| Capability or solution in Microsoft Purview | Supported for AI interactions |\n| Data loss prevention | **✕** |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The Prevent copy and paste meeting setting does not apply to Facilitator responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Meeting settings like Prevent copy and paste and Watermarks aren't applied to Facilitator's responses or AI-generated notes in meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Meeting watermarks do not apply to Facilitator responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Meeting settings like Prevent copy and paste and Watermarks aren't applied to Facilitator's responses or AI-generated notes in meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: closing prose; Open questions",
+      "type": "applicability",
+      "claim": "Purview auditing supports Facilitator AI-generated notes in meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "### Auditing and AI interactions\n###### AI app-specific information:\n- Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: closing prose",
+      "type": "applicability",
+      "claim": "Purview auditing supports Facilitator moderation in meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "### Auditing and AI interactions\n###### AI app-specific information:\n- Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: closing prose; Open questions",
+      "type": "applicability",
+      "claim": "Purview auditing supports Facilitator questions and answers in meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "### Auditing and AI interactions\n###### AI app-specific information:\n- Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: closing prose; Open questions",
+      "type": "applicability",
+      "claim": "Purview eDiscovery supports Facilitator AI-generated notes in meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "### eDiscovery and AI interactions\n- Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported with a KeyQL query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls: closing prose",
+      "type": "applicability",
+      "claim": "Purview eDiscovery supports Facilitator moderation in meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "### eDiscovery and AI interactions\n- Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported with a KeyQL query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: closing prose; Open questions",
+      "type": "applicability",
+      "claim": "Purview eDiscovery supports Facilitator questions and answers in meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "### eDiscovery and AI interactions\n- Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported with a KeyQL query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[4]; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Retention of Facilitator AI interactions in meetings uses the Teams chats policy location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "For Facilitator AI interactions in meetings, use a retention policy with the **Teams chats** option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: closing prose",
+      "type": "default",
+      "claim": "Show Teams preview features defaults to On for users in Current Channel (Preview).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/public-preview-doc-updates",
+      "quote": "**On for users in Current Channel (Preview)** (default)",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-PlannerConfiguration -AllowPlannerCopilot $false turns off Planner Agent organisation-wide and thereby Facilitator document authoring.",
+      "where": "controls[3].note; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Teams update policies control per-user access to Teams public preview features generally, not only Facilitator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "To turn off Planner Agent and Planner Agent chat for all users: Set-PlannerConfiguration -AllowPlannerCopilot $false",
+      "source": "https://learn.microsoft.com/microsoftteams/public-preview-doc-updates",
+      "quote": "Public preview is enabled on a per-user basis, and the option to turn on Public preview is controlled in an admin policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "controls[2].ui; Governance controls table",
+      "where": "controls[0].ui; Governance guidance; Governance controls table",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses is the per-user licence assignment path.",
+      "claim": "Teams admin center > Teams apps > Manage apps > Facilitator > actions menu > Allow or Block controls app availability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "In the left rail navigation, select **Teams apps** > **Manage apps**.\nSelect **Facilitator** from the app list.\nIn the actions menu, select **Allow** or **Block**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "controls[2].api; Governance controls table",
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Microsoft Graph PowerShell's Set-MgUserLicense call shown assigns the specified SKU to a user.",
+      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes the app's tenant state.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]\n### -IsBlocked\nThe state of the app in the tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "controls[3].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams > Teams Update policies > policy > Show Teams preview features controls public preview access.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "An admin UI for turning off Facilitator document authoring through the Planner Agent setting is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/public-preview-doc-updates",
-      "quote": "Select Teams > Teams Update policies. ... Select an existing policy or select Add to create a new one. ... Select the setting for Show Teams preview features:",
+      "source": null,
+      "quote": "Searched: Facilitator document authoring admin center; Facilitator task document creation pricing capacity limits spending control turn off document authoring admin UI. Read facilitator-teams and planner/turn-off-planner-agent; found PowerShell, not a document-authoring UI.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[3].api; Governance controls table",
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-CsTeamsUpdateManagementPolicy -Identity <String> -AllowPublicPreview <String> changes public preview policy in MicrosoftTeams PowerShell.",
+      "claim": "Set-PlannerConfiguration -AllowPlannerCopilot $false disables document authoring without disabling the other Facilitator skills.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsupdatemanagementpolicy",
-      "quote": "[-AllowPublicPreview <String>] ... [-Identity] <String> ... If it is Disabled, then users will not be able to opt in ... If it is Enabled, then users will be able to opt in",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "Set-PlannerConfiguration -AllowPlannerCopilot $false\nTurning off Planner Agent will also disable document authoring skill of Facilitator. All other Facilitator skills remain unaffected.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "controls[3].governs; controls[3].note; Governance controls; Scope",
-      "type": "applicability",
-      "claim": "The update policy controls Teams public preview features generally, not just Facilitator's Planner integration.",
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses is the license assignment path.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/public-preview-doc-updates",
-      "quote": "Public preview is enabled on a per-user basis, and the option to turn on Public preview is controlled in an admin policy. Update policies are used to manage Teams and Office Preview users who see pre-release or preview features in the Teams app.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the **Users** > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select **Licenses and Apps**.\nExpand the **Licenses** section",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "Show Teams preview features defaults to On for users in Current Channel (Preview).",
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and empty RemoveLicenses assigns a product license.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/public-preview-doc-updates",
-      "quote": "On for users in Current Channel (Preview) (default) ... This default option turns on Teams Public preview features for any user enrolled in Office Current Channel (Preview).",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "controls[4].ui; Governance controls table",
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Data Lifecycle Management > Policies > Retention Policies reaches the policy page for retaining Facilitator interactions.",
+      "claim": "Teams admin center > Teams > Teams Update policies > policy > Show Teams preview features controls preview access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "In the Microsoft Purview portal, navigate to Data Lifecycle Management > Policies > Retention Policies and create a retention policy with the following policy locations: - Teams chats for Facilitator interactions in meetings",
-      "severity": "minor",
-      "fix": "Extend controls[4].ui.path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats > Decide if you want to retain content, delete it, or both' for a static policy. Add https://learn.microsoft.com/purview/create-retention-policies to sources; it documents these remaining steps. Keep the Facilitator-specific docs link."
+      "source": "https://learn.microsoft.com/microsoftteams/public-preview-doc-updates",
+      "quote": "Select **Teams** > **Teams Update policies**.\nSelect an existing policy or select **Add** to create a new one.\nSelect the setting for **Show Teams preview features**",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 63,
-      "where": "controls[4].api; Governance controls table",
+      "where": "controls[3].api; Governance controls table",
       "type": "command",
-      "claim": "New-RetentionComplianceRule with Policy, RetentionDuration in days or Unlimited, and action Keep, Delete or KeepAndDelete sets retention on an existing policy.",
+      "claim": "Set-CsTeamsUpdateManagementPolicy -Identity <String> -AllowPublicPreview <String> changes public preview policy access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule",
-      "quote": "The retention rule must be added to an existing retention policy using the Policy parameter. ... An integer: The hold duration in days. ... Unlimited: The content is held indefinitely. ... Valid values are: Delete Keep KeepAndDelete",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsupdatemanagementpolicy",
+      "quote": "[-AllowPublicPreview <String>]\n[-Identity] <String>\nThis setting will allow admins to allow users in their tenant to opt in to Public Preview.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "controls[4].governs; Governance guidance",
-      "type": "applicability",
-      "claim": "A retention policy using Teams chats governs Facilitator interactions in meetings.",
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Data Lifecycle Management > Policies > Retention Policies reaches the page for configuring Facilitator retention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "For Facilitator AI interactions in meetings, use a retention policy with the Teams chats option.",
-      "severity": null,
-      "fix": null
+      "quote": "In the Microsoft Purview portal, navigate to **Data Lifecycle Management** > **Policies** > **Retention Policies** and create a retention policy with the following policy locations: - **Teams chats** for Facilitator interactions in meetings",
+      "severity": "minor",
+      "fix": "For a static policy, extend controls[4].ui.path and the matching table path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats > Decide if you want to retain content, delete it, or both'. Add https://learn.microsoft.com/purview/create-retention-policies to sources for these remaining steps, retaining the Facilitator-specific docs link."
     },
     {
       "n": 65,
-      "where": "controls[4].note; Governance controls table",
+      "where": "controls[4].api; Governance controls table",
       "type": "command",
-      "claim": "The retention cmdlets shown run in Security & Compliance PowerShell.",
+      "claim": "New-RetentionComplianceRule with Policy, RetentionDuration in days or Unlimited, and RetentionComplianceAction Keep, Delete or KeepAndDelete configures retention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule",
-      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "quote": "The RetentionComplianceAction parameter specifies the retention action for the rule. Valid values are:\n- Delete\n- Keep\n- KeepAndDelete\nThe RetentionDuration parameter specifies the hold duration for the retention rule. Valid values are:\n- An integer: The hold duration in days.\n- Unlimited",
       "severity": null,
       "fix": null
     },
@@ -743,111 +743,166 @@
       "n": 66,
       "where": "controls[4].note; Governance controls table",
       "type": "command",
-      "claim": "New-RetentionCompliancePolicy -Name <String> -TeamsChatLocation <MultiValuedProperty> creates the Teams chat retention policy to which a rule is added.",
+      "claim": "Security & Compliance PowerShell uses New-RetentionCompliancePolicy -Name <String> -TeamsChatLocation <MultiValuedProperty> to create the Teams chat policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
-      "quote": "New-RetentionCompliancePolicy [-Name] <String> ... [-TeamsChatLocation <MultiValuedProperty>] ... The TeamsChatLocation parameter specifies the Teams users to include in the policy.",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.\n[-Name] <String>\nThe TeamsChatLocation parameter specifies the Teams users to include in the policy.\n| Type: | MultiValuedProperty |",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "controls[4].note; Governance controls",
+      "where": "controls[4].note; Governance controls: closing prose",
       "type": "command",
-      "claim": "Creating a retention policy also requires a rule from New-RetentionComplianceRule.",
+      "claim": "Creating the retention policy also requires a New-RetentionComplianceRule rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
-      "quote": "Creating a new policy also requires use of the New-RetentionComplianceRule cmdlet. ... Policies are not valid until a rule is added (for retention policies)",
+      "quote": "Creating a new policy also requires use of the New-RetentionComplianceRule cmdlet.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The setup page describes app-centric management for allowing or blocking Facilitator and assigning users.",
+      "where": "front matter: defaultState; summary; What's changing",
+      "type": "default",
+      "claim": "The task and document capabilities are user-opt-in: users request their use through meeting chat.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "You can also use app centric management to allow and block, create policies, and assign users.",
+      "source": "roadmap record",
+      "quote": "users can ask Facilitator directly through the meeting chat to create, edit, and assign tasks, which sync to Planner.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The setup page describes app permission policies for allowing Facilitator to a group of users.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a price specific to Facilitator task or document creation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "To allow Facilitator for users, a new app policy needs to be created and then assigned to users. Follow the instructions at Use app permission policies to control user access to apps to create a new app policy for Facilitator.",
+      "source": null,
+      "quote": "Searched: Facilitator task document creation pricing capacity limits spending control; Facilitator price capacity; Teams Facilitator pricing licensing usage limits billing spending. Read facilitator-teams licensing and turn-off-planner-agent; no skill-specific price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "Facilitator is blocked when all apps are blocked for the organisation.",
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The Facilitator setup page publishes no task- or document-skill meter or per-use charge.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "However, if all apps are blocked for your organization, Facilitator is also blocked.",
+      "source": null,
+      "quote": "Searched: Teams Facilitator pricing licensing usage limits billing spending; Facilitator task document creation pricing capacity limits spending control. Read the full facilitator-teams page, including licensing and permission requirements; no meter or per-use charge is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
-      "where": "Governance controls; Open questions",
-      "type": "applicability",
-      "claim": "Purview auditing supports Facilitator AI-generated notes, moderation, and questions and answers in meetings.",
+      "where": "Cost and licensing: Cap",
+      "type": "absence",
+      "claim": "A spending control for these Facilitator skills is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "Auditing and AI interactions ... AI app-specific information: Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported.",
+      "source": null,
+      "quote": "Searched: Facilitator task document creation pricing capacity limits spending control turn off document authoring admin UI; Teams Facilitator pricing licensing usage limits billing spending. Read facilitator-teams and turn-off-planner-agent; found access controls, not a spending control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Governance controls; Open questions",
-      "type": "applicability",
-      "claim": "Purview eDiscovery supports Facilitator AI-generated notes, moderation, and questions and answers in meetings.",
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "A capacity limit specific to task and document creation is not published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "eDiscovery and AI interactions ... AI app-specific information: Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported with a KeyQL query.",
+      "source": null,
+      "quote": "Searched: Facilitator price capacity; Facilitator task document creation pricing capacity limits spending control; Teams Facilitator pricing licensing usage limits billing spending. Read facilitator-teams; it says subject to available capacity without a skill-specific numerical limit.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "Governance controls; Open questions",
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Learn does not explicitly confirm that task and document requests receive the same auditing coverage as notes, moderation and questions and answers.",
+      "claim": "Where Facilitator's drafted Word documents are saved is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Facilitator task document requests auditing eDiscovery supported. Opened ai-teams-facilitator and facilitator-teams. The auditing section specifically lists notes, moderation and questions and answers; task and document requests are not specified.",
+      "quote": "Searched: Facilitator documents saved Word OneDrive shared Planner tasks plan approval sensitivity label; Facilitator documents saved; Teams Facilitator generated Word documents shared storage. Read facilitator-teams: its storage passage describes .loop meeting data, not drafted Word files.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "Governance controls; Open questions",
+      "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Learn does not explicitly confirm that task and document requests receive the same eDiscovery coverage as notes, moderation and questions and answers.",
+      "claim": "Who can open or is automatically shared Facilitator's drafted Word documents is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Facilitator task document requests auditing eDiscovery supported. Opened ai-teams-facilitator and facilitator-teams. The eDiscovery section specifically lists notes, moderation and questions and answers; task and document requests are not specified.",
+      "quote": "Searched: Facilitator documents saved Word OneDrive shared Planner tasks plan approval sensitivity label; Teams Facilitator generated Word documents shared storage. Read facilitator-teams; visibility of chat prompts and responses is stated, but drafted Word file permissions are not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Whether a Facilitator-drafted file inherits a sensitivity label is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator document sensitivity; Teams Facilitator document creation sensitivity label inheritance. Read facilitator-teams and ai-teams-facilitator; the explicit non-inheritance statement concerns AI-generated meeting notes, not drafted Word documents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Which Planner plan receives tasks created through Facilitator is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator documents saved Word OneDrive shared Planner tasks plan approval sensitivity label; Teams Facilitator tasks Planner destination plan. Read facilitator-teams and turn-off-planner-agent; no destination-plan rule was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented an approval or confirmation step for Facilitator task assignment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator tasks approval; Facilitator documents saved Word OneDrive shared Planner tasks plan approval sensitivity label. Read facilitator-teams and turn-off-planner-agent; no task-assignment approval step found. Unrelated Project and Fabric approvals do not establish one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls: closing prose; Open questions",
+      "type": "absence",
+      "claim": "Learn does not specifically confirm auditing coverage for Facilitator task and document requests.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator audit tasks documents. Read ai-teams-facilitator and the audit-copilot search excerpt: app-specific coverage names notes, moderation, Q&A and message interactions, without specifying task or document requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls: closing prose; Open questions",
+      "type": "absence",
+      "claim": "Learn does not specifically confirm eDiscovery coverage for Facilitator task and document requests.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator audit tasks documents. Read ai-teams-facilitator, including eDiscovery and AI app-specific information; it identifies AI-generated notes, moderation, and questions and answers, without explicitly identifying task or document requests.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T14:19:25.626Z",
+    "at": "2026-12-17T10:08:18.398Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 9,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 4,
       "apiCalls": 5,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 4,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -858,33 +913,33 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/public-preview-doc-updates",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
@@ -893,18 +948,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsupdatemanagementpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -913,7 +968,7 @@
         "side": "ui",
         "governs": "Whether Facilitator, with its task and document skills, is allowed or blocked for the organisation",
         "docs": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams apps",
           "Manage apps",
@@ -921,7 +976,13 @@
           "actions menu",
           "Allow or Block"
         ],
-        "missing": []
+        "missing": [
+          "Teams apps",
+          "Manage apps",
+          "Facilitator",
+          "actions menu",
+          "Allow or Block"
+        ]
       },
       {
         "index": 0,
@@ -937,76 +998,89 @@
         "side": "api",
         "governs": "Turning off Facilitator document authoring while keeping its other skills",
         "docs": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-PlannerConfiguration",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which users hold a Microsoft Copilot licence and so can prompt Facilitator",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Users",
           "Active users",
           "Licenses and Apps",
           "Licenses"
         ],
-        "missing": []
+        "missing": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which users hold a Microsoft Copilot licence and so can prompt Facilitator",
         "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-MgUserLicense",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Which users get Teams public preview features, including the Planner integration",
         "docs": "https://learn.microsoft.com/microsoftteams/public-preview-doc-updates",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams",
           "Teams Update policies",
           "Show Teams preview features"
         ],
-        "missing": []
+        "missing": [
+          "Teams",
+          "Teams Update policies",
+          "Show Teams preview features"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Which users get Teams public preview features, including the Planner integration",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsupdatemanagementpolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsUpdateManagementPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Retention of Facilitator interactions in meetings",
         "docs": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Data Lifecycle Management",
           "Policies",
           "Retention Policies"
         ],
-        "missing": []
+        "missing": [
+          "Data Lifecycle Management",
+          "Policies",
+          "Retention Policies"
+        ]
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Retention of Facilitator interactions in meetings",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule",
-        "reachable": true,
+        "reachable": false,
         "token": "New-RetentionComplianceRule",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1016,6 +1090,12 @@
       "date": "2026-11-29",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

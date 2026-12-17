@@ -90,10 +90,12 @@ changes:
     note: "Corrected after review: stated Universal Print's data residency, added the Student Use Benefit and print-volume compliance qualifications, narrowed claims about job reach, badge lifecycle and API actions, and added the Job release settings tab to the secure release path."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-30"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
