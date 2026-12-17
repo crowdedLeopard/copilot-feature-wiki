@@ -111,15 +111,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-17"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 86
+  confirmed: 85
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -225,11 +227,10 @@ cost: Variable. Public Preview uses Copilot Credits, including 100 Copilot Credi
 impact: Low. The roadmap describes a manager-run agent, so the people who notice are service managers and administrators, not most users. For Public Preview, administrators select the users or security groups that can create instances.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Risk assessment: Autonomy; rationale: risk / record: The roadmap says the manager can choose semi-autonomous or fully autonomous mode. | Found: Manager can choose the semi or full autonomous mode. | Fix: Keep the roadmap attribution and add: 'The Public Preview transparency note says Service Agent is not intended for fully autonomous operation without human oversight; its default semiautonomous mode requires manager approval for all customer-facing responses.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/service-agent-microsoft-365-apps-transparency-note.
-- [supported, minor] What's changing, third and fourth paragraphs / availability: Microsoft Learn documents Public Preview resources, billing and prerequisites while the roadmap remains In development. | Found: | Public Preview availability³ | November 30, 2026 | December 7, 2026 | December 7, 2026 | | Fix: Add: 'The Microsoft 365 Resources for Agents page lists Service Agent Public Preview availability as December 7, 2026, for Frontier customers; the roadmap still records In development and a December CY2026 preview target.' Retain the existing Resources for Agents citation. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
-- [supported, minor] Risk assessment: Data exposure, second bullet / absence: What data leaves the tenant for connected CRM systems is not yet documented. | Found: Searched: Service Agent Microsoft 365 third-party CRM data transfer permissions. Read integration, use, overview and transparency pages: handoff contents are documented, but third-party CRM-specific tenant-egress details are not. | Fix: Replace the sentence with: 'Third-party CRM-specific data-transfer details are not yet documented as of December 2026.' The use page documents handoff contents as customer details, a conversation summary and a source-email link: https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent-microsoft-365-apps.
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The checklist's MCP approval, autonomy-mode, registry-ownership and escalation-test controls are represented in the controls table. | Found: Decide who will approve connecting any MCP tools. ... Start any preview with the semi-autonomous mode ... Check the agent appears ... record who owns it. ... Test escalation to a person ... Table: Whether an agent is blocked for the whole organisation. | Fix: The MCP approval, autonomy-mode, registry-ownership and escalation-test checklist steps have no corresponding controls-table rows. Remove those four checklist bullets to reconcile the checklist with the existing table; do not add control rows during this correction.
+- [supported, minor] summary; What's changing; Why it matters; Risk assessment: Autonomy; rationale: risk / record: The roadmap says the manager can choose semi-autonomous or fully autonomous mode. | Found: Manager can choose the semi or full autonomous mode. | Fix: Retain the roadmap attribution, but add: 'For Public Preview, Microsoft's transparency note says Service Agent is not intended for fully autonomous operation without human oversight; its default semiautonomous mode requires manager approval for all customer-facing responses.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/service-agent-microsoft-365-apps-transparency-note, which states both qualifications.
+- [supported, minor] Risk assessment: Data exposure, second bullet / absence: What data leaves the tenant for connected CRM systems is not yet documented. | Found: Searched: Service Agent Microsoft 365 CRM data transfer tenant third-party. Read overview, integration, use and transparency pages; generic handoff contents are stated, but no third-party CRM-specific tenant-egress specification was found. | Fix: Narrow the sentence to: 'Third-party CRM-specific data-transfer details are not yet documented as of December 2026.' The current wording obscures the documented generic handoff contents: customer details, a conversation summary and a source-email link, at https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent-microsoft-365-apps.
+- [contradicted, minor] Governance guidance: Before rollout, At rollout; Governance controls table / consistency: Every control the governance checklist asks the reader to approve, select, check or test has a corresponding controls-table row. | Found: Checklist: approve connecting any MCP tools; semi-autonomous mode; check the agent appears and record who owns it; test escalation. Table: Whether an agent is blocked for the whole organisation. | Fix: Remove the four checklist bullets beginning 'Decide who will approve connecting any MCP tools', 'Start any preview with the semi-autonomous mode', 'Check the agent appears in the Agents area', and 'Test escalation to a person'. These steps lack corresponding controls-table rows; do not add rows during this correction.
 -->

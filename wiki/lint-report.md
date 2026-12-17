@@ -1,26 +1,27 @@
 # Lint report
 
-Generated 2026-12-17T04:29:24.098Z. 1949 briefings, 110 concepts, 0 quarantined.
-Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 15 held and not published.
+Generated 2026-12-17T05:44:55.042Z. 1949 briefings, 109 concepts, 0 quarantined.
+Independent check: 700 verified, 1358 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 16 held and not published.
 
 ## Errors (0)
 
-## Warnings (29)
+## Warnings (30)
 - _held/agent-365-control-plane-for-agents.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 30, 71, 73, 75)
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
 - _held/dataverse-agent-users-entra-agent-identity.md: held (parked since 2026-11-16, 6 attempts): 2 blocking findings (claims 33, 49)
 - _held/facilitator.md: held (parked since 2026-11-22, 4 attempts): 1 blocking finding (claim 14)
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
+- _held/m365-enhancements-to-the-room-booking-experience-in-the-places-app.md: held (failed since 2026-12-17, 1 attempt): 1 blocking finding (claim 23)
+- _held/m365-new-map-based-room-booking-experience-in-places-finder.md: held (failed since 2026-12-17, 1 attempt): 1 blocking finding (claim 43)
+- _held/m365-new-profile-cards-for-buildings-rooms-and-desks.md: held (failed since 2026-12-17, 1 attempt): 2 blocking findings (claims 72, 75)
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
-- _held/microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs.md: held (failed since 2026-12-17, 1 attempt): 1 blocking finding (claim 36)
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
-- _held/sharepoint-optimizing-version-history-for-lists-and-libraries.md: held (failed since 2026-12-17, 1 attempt): 1 blocking finding (claim 32)
-- _held/sharepoint-site-attestation.md: held (failed since 2026-12-17, 1 attempt): 1 blocking finding (claim 51)
 - _held/table-permissions.md: held (parked since 2026-12-01, 4 attempts): 1 blocking finding (claim 90)
+- _held/teams-shared-space.md: held (failed since 2026-12-17, 1 attempt): 3 blocking findings (claims 11, 12, 72)
 - features/m365-copilot-copilot-in-sharepoint.md: status drift. Briefing says cancelled, roadmap says launched (queued for refresh)
 - concepts/app-management.md: body link to missing concepts/facilitator
 - concepts/archive-mailboxes.md: body link to missing concepts/retention
@@ -36,7 +37,7 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2955)
+## Info (2950)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -69,7 +70,6 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/dynamics-365-customer-insights-journeys-improve-engagement-and-message-timing-with-outreac.md: last checked 9 days ago (re-check due)
 - features/dynamics-365-customer-service-copilot-and-ai-innovation-classify-emails-by-category-and-su.md: last checked 19 days ago (re-check due)
 - features/dynamics-365-customer-service-copilot-and-ai-innovation-resolve-customer-emails-autonomous.md: last checked 19 days ago (re-check due)
-- features/dynamics-365-customer-service-copilot-and-ai-innovation-use-copilot-cowork-to-orchestrate.md: last checked 8 days ago (re-check due)
 - features/dynamics-365-customer-service-manage-intraday-operations-with-ai-agent.md: last checked 11 days ago (re-check due)
 - features/dynamics-365-customer-service-manage-intraday-operations-with-ai-agent.md: control "Whether the Intraday Agent is available and which of its actions are allowed" has neither an admin UI nor an API documented
 - features/dynamics-365-customer-service-workforce-engagement-management-enforce-governance-policy.md: last checked 13 days ago (re-check due)
@@ -100,7 +100,6 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/exchange-enable-high-volume-email-hve-for-external-recipients.md: control "Whether an HVE account may send to external recipients" has neither an admin UI nor an API documented
 - features/exchange-exchange-online-moderation-approval-requests-via-actionable-messages.md: last checked 7 days ago (re-check due)
 - features/exchange-message-trace-custom-retention.md: control "Message trace retention period" has neither an admin UI nor an API documented
-- features/m365-admin-center-agent-level-pay-as-you-go-controls.md: last checked 10 days ago (re-check due)
 - features/m365-admin-center-authoritative-content-management-for-m365-copilot-search.md: last checked 15 days ago (re-check due)
 - features/m365-admin-center-copilot-billing-and-usage-high-usage-users.md: last checked 18 days ago (re-check due)
 - features/m365-admin-center-copilot-billing-and-usage-high-usage-users.md: control "Tenant switch for the high-usage users page" has neither an admin UI nor an API documented
@@ -135,6 +134,7 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/m365-app-microsoft-loop-require-existing-m365-group-for-new-loop-workspaces.md: last checked 10 days ago (re-check due)
 - features/m365-app-microsoft-loop-require-existing-m365-group-for-new-loop-workspaces.md: control "Whether new shared Loop workspaces must connect to an existing Teams-enabled Microsoft 365 group" has neither an admin UI nor an API documented
 - features/m365-app-microsoft-loop-require-existing-m365-group-for-new-loop-workspaces.md: low confidence, roadmap text only
+- features/m365-app-microsoft-places-onboard-to-the-places-directory-with-ai.md: related "m365-new-profile-cards-for-buildings-rooms-and-desks" is held and not published (the link is dropped from the page until it returns)
 - features/m365-app-microsoft-places-onboard-to-the-places-directory-with-ai.md: last checked 14 days ago (re-check due)
 - features/m365-app-new-copilot-notebooks-design-in-the-m365-copilot-app-android.md: last checked 15 days ago (re-check due)
 - features/m365-app-new-copilot-notebooks-design-in-the-m365-copilot-app-android.md: control "Separate switch for the new Notebooks design, apart from Notebooks as a whole" has neither an admin UI nor an API documented
@@ -499,7 +499,6 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-semantic-goodbye-word-for-voice-in-m365-copilot.md: last checked 12 days ago (re-check due)
 - features/m365-copilot-semantic-goodbye-word-for-voice-in-m365-copilot.md: control "Admin switch for voice chat in Microsoft Copilot on Windows, which the goodbye word closes" has neither an admin UI nor an API documented
 - features/m365-copilot-semantic-goodbye-word-for-voice-in-m365-copilot.md: low confidence, roadmap text only
-- features/m365-copilot-service-agent-in-m365-your-dedicated-service-specialist.md: last checked 8 days ago (re-check due)
 - features/m365-copilot-session-and-response-sharing-in-m365-copilot.md: last checked 10 days ago (re-check due)
 - features/m365-copilot-session-and-response-sharing-in-m365-copilot.md: control "Sharing for specific users or groups only" has neither an admin UI nor an API documented
 - features/m365-copilot-share-agents-to-teams.md: last checked 14 days ago (re-check due)
@@ -584,7 +583,6 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/m365-education-microsoft-learning-zone-minecraft-connected-lessons.md: control "Separate switch for Minecraft connected lessons inside Learning Zone" has neither an admin UI nor an API documented
 - features/m365-education-practice-presentations-with-speaker-coach-in-learning-activities.md: control "Separate switch for Speaker Coach practice in Learning Activities" has neither an admin UI nor an API documented
 - features/m365-education-provide-a-copilot-starter-prompt-in-teams-and-lms-assignments.md: control "Tenant-wide switch for Copilot starter prompts and Student AI Guidelines in Assignments" has neither an admin UI nor an API documented
-- features/m365-enhancements-to-the-room-booking-experience-in-the-places-app.md: control "Separate switch to keep the previous room booking flow in the Places app" has neither an admin UI nor an API documented
 - features/m365-esignature-smart-tagging-for-electronically-signed-documents.md: last checked 14 days ago (re-check due)
 - features/m365-esignature-smart-tagging-for-electronically-signed-documents.md: control "Switch for automatic 'Signed' tagging and the retroactive update of existing files" has neither an admin UI nor an API documented
 - features/m365-frontier-expands-to-public-previews-in-teams-outlook-onedrive-and-sharepoint.md: last checked 18 days ago (re-check due)
@@ -599,8 +597,6 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/m365-microsoft-copilot-copilot-chat-loop-notebooks-in-contextiq.md: low confidence, roadmap text only
 - features/m365-modernized-access-denied-web-experience.md: control "Tenant-wide switch for the redesigned Access Denied page" has neither an admin UI nor an API documented
 - features/m365-modernized-access-denied-web-experience.md: low confidence, roadmap text only
-- features/m365-new-map-based-room-booking-experience-in-places-finder.md: control "Whether users get the map view or keep the side panel within Places finder" has neither an admin UI nor an API documented
-- features/m365-new-profile-cards-for-buildings-rooms-and-desks.md: control "Switch for place profile cards in Copilot Chat on their own" has neither an admin UI nor an API documented
 - features/m365-organizational-data-service-is-now-available-in-gcc-high.md: last checked 11 days ago (re-check due)
 - features/m365-paygo-consumption-based-meter-for-your-extra-sharepoint-storage-needs.md: last checked 10 days ago (re-check due)
 - features/m365-paygo-consumption-based-meter-for-your-extra-sharepoint-storage-needs.md: control "Hard spending cap that stops SharePoint storage billing" has neither an admin UI nor an API documented
@@ -1154,7 +1150,6 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-ai-workflows-in-workflows-app.md: last checked 10 days ago (re-check due)
 - features/microsoft-teams-ai-workflows-in-workflows-app.md: control "Switch for AI workflows separate from the rest of the Workflows app" has neither an admin UI nor an API documented
 - features/microsoft-teams-ai-workflows-in-workflows-app.md: control "Customer data policy over the connectors AI workflows use in the Microsoft 365 environment" has neither an admin UI nor an API documented
-- features/microsoft-teams-analytics-for-desk-utilization-on-teams-pro-management-portal.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-analytics-for-desk-utilization-on-teams-pro-management-portal.md: control "Dedicated switch to turn the new desk analytics on or off" has neither an admin UI nor an API documented
 - features/microsoft-teams-annotations-on-teams-single-window-sharing-on-macos.md: control "Setting specific to annotation on single-window shares or on macOS" has neither an admin UI nor an API documented
 - features/microsoft-teams-annotations-on-teams-single-window-sharing-on-windows-os.md: last checked 8 days ago (re-check due)
@@ -2225,6 +2220,8 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/sharepoint-new-sharepoint-experience.md: control "Whether the new SharePoint experience is turned on or deferred for the tenant" has neither an admin UI nor an API documented
 - features/sharepoint-new-sharepoint-experience.md: control "Whether individual app bar destinations such as Publish and Build can be hidden" has neither an admin UI nor an API documented
 - features/sharepoint-onenote-usage-inclusion-in-sharepoint-site-analytics.md: control "Whether OneNote file usage is counted in a site's usage analytics" has neither an admin UI nor an API documented
+- features/sharepoint-optimizing-version-history-for-lists-and-libraries.md: control "Whether grid view edits are consolidated into one version (opt-out switch)" has neither an admin UI nor an API documented
+- features/sharepoint-optimizing-version-history-for-lists-and-libraries.md: low confidence, roadmap text only
 - features/sharepoint-organization-wide-page-templates.md: control "A separate switch or setting for organisation-wide page templates" has neither an admin UI nor an API documented
 - features/sharepoint-page-agent.md: control "A switch specific to the SharePoint Page Agent" has neither an admin UI nor an API documented
 - features/sharepoint-page-agent.md: low confidence, roadmap text only
@@ -2333,6 +2330,7 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/m365-app-catch-up-improvements-on-web.md: orphan (no inbound related links)
 - features/m365-app-graph-api-support-for-working-hours-and-location.md: orphan (no inbound related links)
 - features/m365-app-microsoft-loop-require-existing-m365-group-for-new-loop-workspaces.md: orphan (no inbound related links)
+- features/m365-app-microsoft-places-onboard-to-the-places-directory-with-ai.md: orphan (no inbound related links)
 - features/m365-app-new-copilot-notebooks-design-in-the-m365-copilot-app.md: orphan (no inbound related links)
 - features/m365-app-overview-page-in-copilot-notebooks.md: orphan (no inbound related links)
 - features/m365-change-meeting-organizer-via-powershell-cmdlet-in-exchange-online.md: orphan (no inbound related links)
@@ -2476,7 +2474,6 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/m365-m365-companion-apps-a-suite-of-apps-designed-to-enhance-productivity.md: orphan (no inbound related links)
 - features/m365-microsoft-copilot-copilot-chat-loop-notebooks-in-contextiq.md: orphan (no inbound related links)
 - features/m365-modernized-access-denied-web-experience.md: orphan (no inbound related links)
-- features/m365-new-map-based-room-booking-experience-in-places-finder.md: orphan (no inbound related links)
 - features/m365-organizational-data-service-is-now-available-in-gcc-high.md: orphan (no inbound related links)
 - features/m365-people-skills-profile-editing-improvements.md: orphan (no inbound related links)
 - features/m365-perform-granular-file-level-restore-using-m365-backup.md: orphan (no inbound related links)
@@ -2684,6 +2681,7 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-enhancements-to-channel-agents.md: orphan (no inbound related links)
 - features/microsoft-teams-enhancements-to-interpreter-quality-and-support-for-traditional-chinese.md: orphan (no inbound related links)
 - features/microsoft-teams-explicit-consent-now-covers-copilot-for-phone-participants-pstn.md: orphan (no inbound related links)
+- features/microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs.md: orphan (no inbound related links)
 - features/microsoft-teams-facilitator-follow-up-mode.md: orphan (no inbound related links)
 - features/microsoft-teams-forward-messages-with-app-cards.md: orphan (no inbound related links)
 - features/microsoft-teams-front-of-room-view-control-for-town-hall-in-teams-rooms-on-android.md: orphan (no inbound related links)
@@ -2739,7 +2737,6 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-shared-tab-in-channel.md: orphan (no inbound related links)
 - features/microsoft-teams-sharing-recap-access.md: orphan (no inbound related links)
 - features/microsoft-teams-short-meeting-url.md: orphan (no inbound related links)
-- features/microsoft-teams-simplified-controls-to-manage-external-collaboration.md: orphan (no inbound related links)
 - features/microsoft-teams-simplified-teams-app-bar-to-create-a-cleaner-and-more-focused-experience.md: orphan (no inbound related links)
 - features/microsoft-teams-spoken-language-detection-is-now-automatic.md: orphan (no inbound related links)
 - features/microsoft-teams-sql-like-commands-in-the-search-bar.md: orphan (no inbound related links)
@@ -2936,7 +2933,6 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/sharepoint-document-libraries-a-new-forms-experience-for-streamlined-document-collection.md: orphan (no inbound related links)
 - features/sharepoint-enterprise-store-plugins-in-copilot-in-sharepoint.md: orphan (no inbound related links)
 - features/sharepoint-file-actions-in-sharepoint.md: orphan (no inbound related links)
-- features/sharepoint-governance-reviews-dashboard-for-site-owners.md: orphan (no inbound related links)
 - features/sharepoint-inline-comments-and-notifications-for-markdown-files.md: orphan (no inbound related links)
 - features/sharepoint-m365-agent-access-insights-for-sharepoint-and-onedrive-sites.md: orphan (no inbound related links)
 - features/sharepoint-m365-archive-file-level-archiving.md: orphan (no inbound related links)
@@ -2945,10 +2941,12 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - features/sharepoint-neutral-themed-sharepoint-ui-in-page-editing-and-property-panes.md: orphan (no inbound related links)
 - features/sharepoint-new-file-format-support-for-document-translation.md: orphan (no inbound related links)
 - features/sharepoint-onenote-usage-inclusion-in-sharepoint-site-analytics.md: orphan (no inbound related links)
+- features/sharepoint-optimizing-version-history-for-lists-and-libraries.md: orphan (no inbound related links)
 - features/sharepoint-pages-heading-levels-for-web-parts.md: orphan (no inbound related links)
 - features/sharepoint-personal-skills-in-copilot-in-sharepoint.md: orphan (no inbound related links)
 - features/sharepoint-prompt-gallery-in-copilot.md: orphan (no inbound related links)
 - features/sharepoint-sharepoint-setting-modernization.md: orphan (no inbound related links)
+- features/sharepoint-site-attestation.md: orphan (no inbound related links)
 - features/sharepoint-text-editor-copilot-refine-update.md: orphan (no inbound related links)
 - features/sharepoint-updated-document-library-user-experience.md: orphan (no inbound related links)
 - features/thumbnail-view-for-pdfs-is-available-in-onedrive-and-sharepoint-on-the-web.md: orphan (no inbound related links)
@@ -2975,20 +2973,18 @@ Independent check: 699 verified, 1360 verified with gaps, 0 awaiting correction 
 - concepts/archive-mailboxes.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/auditing.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/backup-and-recovery.md: related "retention" is held and not published (the link is dropped from the page until it returns)
+- concepts/bookable-desks.md: related "m365-new-profile-cards-for-buildings-rooms-and-desks" is held and not published (the link is dropped from the page until it returns)
 - concepts/copilot-notebooks.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/data-subject-requests.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/ediscovery.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/enterprise-data-protection.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/external-access.md: related "microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs" is held and not published (the link is dropped from the page until it returns)
 - concepts/file-upload.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/insider-risk-management.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/intelligent-recap.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/m365-archive.md: related "sharepoint-site-attestation" is held and not published (the link is dropped from the page until it returns)
 - concepts/m365-archive.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/meeting-transcripts.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/memory.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/outlook-data-files.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/sensitivity-labels.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/version-history.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/version-history.md: related "sharepoint-optimizing-version-history-for-lists-and-libraries" is held and not published (the link is dropped from the page until it returns)
 - concepts/web-search.md: related "facilitator" is held and not published (the link is dropped from the page until it returns)

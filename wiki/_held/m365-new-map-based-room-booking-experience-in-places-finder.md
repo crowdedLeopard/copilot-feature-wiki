@@ -81,18 +81,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-17"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 72
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "6817f51f7ec2bd5fab605375f5dd7daf"
 ---
 
@@ -191,8 +193,12 @@ cost: Low. Places finder is a core Microsoft Places feature with the Microsoft 3
 impact: Medium. People who book rooms through Places finder in the new Outlook and Teams calendars see a different screen; Room finder remains the default for users not enabled for Places finder.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Meter / licensing: Occupancy reports belong in the same space-licence requirement list as individual desk booking and autorelease. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: In Cost and licensing, replace 'Space licences (Microsoft Teams Rooms or Microsoft Teams Shared Space) apply to individual desk booking, autorelease and occupancy reports, not to booking rooms.' with 'Space licences apply to individual desk booking and autorelease, not to booking rooms.' This removes the incorrect occupancy-report licensing implication without adding unrelated analytics guidance. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; controls / consistency: The checklist instructs administrators to check and correct room hierarchy with Set-PlaceV3, but the controls table has no room-hierarchy row. | Found: Check that every bookable room is associated with a floor and building with Set-PlaceV3. / The table covers Places finder access, map-versus-side-panel choice and floorplan uploads, not room hierarchy. | Fix: Remove the Before rollout bullet beginning 'Check that every bookable room is associated'. Replace the After rollout bullet beginning 'Track helpdesk tickets' with 'Track helpdesk tickets about missing or misplaced rooms.' Do not add a control row.
+- [supported, minor] Why it matters / behaviour: The Places finder setup page says Microsoft is evaluating deprecation of Room finder. | Found: We are evaluating deprecation of the Room finder experiences, so we highly recommend that you start with Places finder to reduce future migration costs. | Fix: After the sentence about evaluating deprecation, add: 'The Places FAQ, however, says Room finder is not going away and remains available as the default experience.' Link that sentence to https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions#licensing, which answers 'Is Room finder going away?' with 'No.' | Source: https://learn.microsoft.com/microsoft-365/places/enable-places-finder
+- [supported, minor] controls[2].note; Scope: Roles; Governance controls / role: The floorplan configuration page requires Exchange Administrator or Places Administrator for map setup. | Found: Setting up floor plans in Places is only available via PowerShell and requires the Exchange Administrator role or Places Administrator role. | Fix: Retain the cited floorplan page's role requirement but qualify its occurrences with: 'The Places administrator roles page also lists map creation, updates and deletion for Places Building Administrators.' Cite and add https://learn.microsoft.com/microsoft-365/places/day-to-day-admin/enable-others-as-places-admins to sources; its role table lists 'Create, read, update, and delete maps' for Places Building Administrator. | Source: https://learn.microsoft.com/microsoft-365/places/end-user/configure-floorplans-maps
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist instructs readers to check and correct room hierarchy with Set-PlaceV3, but the controls table has no room-hierarchy row. | Found: Check that every bookable room is associated with a floor and building with Set-PlaceV3. / The table covers Places finder access, map-versus-side-panel choice and floorplan uploads, not room hierarchy. | Fix: Remove the Before rollout bullet beginning 'Check that every bookable room is associated'. Replace the After rollout bullet beginning 'Track helpdesk tickets' with 'Track helpdesk tickets about missing or misplaced rooms.' Do not add a control row.
 -->

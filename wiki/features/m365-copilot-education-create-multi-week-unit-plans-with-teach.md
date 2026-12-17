@@ -82,15 +82,17 @@ changes:
     note: "Corrected: Microsoft Learn now documents unit plans in Teach, including attaching OneDrive, SharePoint or Teams files, and quizzes are created in Microsoft Forms; the related open questions were removed."
   - date: "2026-12-15"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-15"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -185,9 +187,9 @@ cost: None. Microsoft's education guide lists Teach as available to users with M
 impact: Medium. Educators with eligible faculty and staff licences notice it; Teach is not available to students.
 -->
 
-<!-- verifier-findings (2026-12-15, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Integrated Apps and Teams / applicability: Integrated Apps changes apply to the Copilot app and Outlook, with Teams managed separately in the Teams admin center. | Found: Any changes made on the integrated apps portal on the Microsoft 365 admin center only impact whether and how a cross application app is surfaced on Outlook and the Microsoft Copilot application. To manage how these apps show up on Teams, use the Teams admin center. | Fix: After this sentence add: 'Microsoft's pages disagree on blocking in Teams: the Integrated Apps article says Teams is managed separately, while Manage Copilot Chat says Integrated Apps blocking also blocks Copilot in Teams.' Cite https://learn.microsoft.com/copilot/manage, section 'Block users from using Copilot Chat', which states: 'This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
-- [supported, minor] Governance controls: Package Management API / behaviour: The Agent 365 Package Management API provides a package-blocking operation. | Found: Block (preview) | POST /copilot/admin/catalog/packages/{id}/block | Block a package to prevent its usage. | Fix: Replace 'The Agent 365 Package Management API in Microsoft Graph blocks packages' with 'The Agent 365 Package Management API in Microsoft Graph has a preview operation to block packages'. Keep the existing definition and the qualification that its overview does not list the Copilot app itself. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview
+- [supported, minor] Governance controls: Integrated Apps and Teams / applicability: Integrated Apps changes apply to the Copilot app and Outlook, with Teams managed separately in the Teams admin center. | Found: Any changes made on the integrated apps portal on the Microsoft 365 admin center only impact whether and how a cross application app is surfaced on Outlook and the Microsoft Copilot application. To manage how these apps show up on Teams, use the Teams admin center. | Fix: After this sentence add: 'Microsoft's pages disagree on blocking in Teams: the Integrated Apps article says Teams is managed separately, while Manage Copilot Chat says Integrated Apps blocking also blocks Copilot in Teams.' Cite https://learn.microsoft.com/copilot/manage, which states: 'This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
+- [supported, minor] Governance controls: Package Management API / behaviour: The Agent 365 Package Management API in Microsoft Graph blocks packages. | Found: Block (preview) | POST /copilot/admin/catalog/packages/{id}/block | Block a package to prevent its usage. | Fix: Replace 'The Agent 365 Package Management API in Microsoft Graph blocks packages' with 'The Agent 365 Package Management API in Microsoft Graph has a preview operation to block packages'. Keep the package definition and the qualification that its overview does not list the Copilot app itself. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview
 -->

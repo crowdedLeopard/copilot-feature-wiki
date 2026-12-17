@@ -2400,3 +2400,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-17 lint: 1949 briefings ok, 0 errors (0 quarantined), 29 warnings, 2955 notes; 2059 checked, 0 awaiting correction, 15 held
 - 2026-12-17 index: 1930 briefings, 19 archived, 110 concepts indexed
 - 2026-12-17 digest: 2026-w51 written (398 updated briefings)
+- 2026-12-17 message-center: 840 posts read (federated credential (GitHub Actions OIDC)), 570 in scope and published, 0 new, 0 changed, 245 outside the topics, 25 withheld by the tenant screen (13 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 6 guid); 773 in the ledger, 23 with an act-by date ahead (4s)
+- 2026-12-17 ingest: 2449 roadmap items fetched, 1888 in scope, 0 new, 0 changed, 11 queued for compile (copilot-studio 4, power-platform 2, governance 2, m365-copilot 0, modern-work 3; 0 review due; 0 refresh after a Message Center post), 267 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 55 briefed item(s) missing from the feed (1s)
+- 2026-12-17 source watch: 800 of 4561 Microsoft pages cited by 2040 live pages re-read in 182s (1596 read earlier today), 11 read for the first time, 15 changed (66 briefings queued for a re-check), 2165 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-17 compile: 3 briefings written, 0 rejected by schema, 0 not reached, 3 attempted (copilot, claude-opus-5.5, 276 AI credits)
+- 2026-12-17 verify: 27 checked (10 verified, 13 verified with gaps, 4 held, 0 not reached, 4 live page(s) held on re-check (source-changed 4; blockers: licensing 5, absence 2)) on copilot gpt-6.1-sol; 16 page(s) held in total
+- 2026-12-17 spend: 1,793 AI credits this run (276 writing, 1,517 checking); 8,545 of 15,000 today over 3 runs; next run starts when this one finishes
+- 2026-12-17 lint: 1949 briefings ok, 0 errors (0 quarantined), 30 warnings, 2950 notes; 2058 checked, 0 awaiting correction, 16 held
+- 2026-12-17 index: 1930 briefings, 19 archived, 109 concepts indexed
+- 2026-12-17 digest: 2026-w51 written (400 updated briefings)

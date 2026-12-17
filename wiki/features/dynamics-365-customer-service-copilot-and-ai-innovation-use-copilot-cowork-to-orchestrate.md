@@ -129,15 +129,17 @@ changes:
     note: "Correction: the default is now user opt-in, as Microsoft documents deployed Cowork plugins as off until each user turns them on; the roadmap's feature scope is quoted as Users (enabled by admins or makers)."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-17"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -95,15 +95,17 @@ changes:
     note: "Corrected Accounting for Cowork availability to the plugin catalog's Microsoft 365 Copilot commercial licence statement, and narrowed the Excel control gap to an on/off switch, citing the Excel accounting audit trail."
   - date: "2026-12-13"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-13"
+  date: "2026-12-17"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0

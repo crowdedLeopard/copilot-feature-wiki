@@ -116,14 +116,16 @@ changes:
     note: "Stated that skills in Copilot Chat need Microsoft Copilot (Premium) and are not available to Copilot Chat (Basic) users; narrowed the Cowork row to custom skills; removed the Information Barriers checklist item."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-16"
+  date: "2026-12-17"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0

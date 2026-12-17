@@ -167,15 +167,17 @@ changes:
     note: "Corrected after verification: agent blocking path is now Agents > All agents > agent > Block; narrowed the blocking scope note to legacy .agent file agents; completed the billing-policy and credit-policy paths; removed checklist items with no matching control."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-17"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 102
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -287,10 +289,10 @@ cost: Variable. The meter is Copilot Credits, billed to an Azure subscription fo
 impact: Medium. Users without a Microsoft Copilot licence, SharePoint and Copilot administrators and the finance owner of the Azure subscription notice it; licensed users are not metered for interactive SharePoint agent use.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: A service is connected at Copilot > Billing & usage > Pay-as-you-go services > service > billing policy. | Found: go to Copilot > Billing & usage. On the Billing & usage page, select the Pay-as-you-go services tab. Select Microsoft Copilot Chat or SharePoint agents and select the billing policy you created. | Fix: Complete the path as 'Copilot > Billing & usage > Pay-as-you-go services > service > Manage billing policy connections > billing policy > Connection status', and say to set Connection status to Connected. The final setting is documented at https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot; that page is already cited. | Source: https://learn.microsoft.com/copilot/implement/setup-pay-as-you-go
-- [supported, minor] controls[3].ui; What's changing; Governance controls table / admin-path: Resource spending policies are configured at Copilot > Cost Management > Configuration > Add spending policy > Resources > Specific resources. | Found: go to Copilot > Cost Management. Select Configuration, and then select Add spending policy. Enter a name for the policy, then select Resources as its scope. Specific resources: Choose Specific resources when particular agents need their own policy or billing method. | Fix: Add the documented heading to the path: 'Copilot > Cost Management > Configuration > Add spending policy > Policy scope > Resources > Specific resources'. Retain the existing note explaining agent selection, monthly and per-agent limits, and the billing method. Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
-- [supported, minor] controls[6].ui; Governance controls table / admin-path: Azure budget configuration is reached in Microsoft Cost Management at scope > Monitoring > Budgets. | Found: If needed, change the scope to select the subscription that is being used for agents in SharePoint. ... You can quickly create a budget under Monitoring > Budgets for your selected scope. | Fix: Complete the route into budget creation as 'scope > Monitoring > Budgets > Add'. The Add step is documented at the already-cited https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets. Keep the existing subscription scope and alert note. | Source: https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: At rollout / admin-path: A service's billing connection is reached at Copilot > Billing & usage > Pay-as-you-go services > service > billing policy. | Found: go to Copilot > Billing & usage. ... select the Pay-as-you-go services tab. ... Select Microsoft Copilot Chat or SharePoint agents and select the billing policy you created. | Fix: Complete the path as 'Copilot > Billing & usage > Pay-as-you-go services > service > Manage billing policy connections > billing policy > Connection status'; set Connection status to Connected. The final control is documented at the already-cited https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot. | Source: https://learn.microsoft.com/copilot/implement/setup-pay-as-you-go
+- [supported, minor] controls[3].ui; Governance controls table; What's changing / admin-path: Resource spending policies are reached at Copilot > Cost Management > Configuration > Add spending policy > Resources > Specific resources. | Found: go to Copilot > Cost Management. ... Select Configuration, and then select Add spending policy. ... select Resources as its scope. ... Specific resources: Choose Specific resources when particular agents need their own policy or billing method. | Fix: Include the documented scope heading: 'Copilot > Cost Management > Configuration > Add spending policy > Policy scope > Resources > Specific resources'. Retain the note describing agent selection, monthly and per-agent limits, and billing method. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
+- [supported, minor] controls[6].ui; Governance controls table / admin-path: Azure subscription budgets are reached in Microsoft Cost Management at scope > Monitoring > Budgets. | Found: If needed, change the scope to select the subscription that is being used for agents in SharePoint. ... You can quickly create a budget under Monitoring > Budgets for your selected scope. | Fix: Complete the budget-creation path as 'scope > Monitoring > Budgets > Add'. The Add step is documented at the already-cited https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets; retain the subscription scope and alert note. | Source: https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing
 -->

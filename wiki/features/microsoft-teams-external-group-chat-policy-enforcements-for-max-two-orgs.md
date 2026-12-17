@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "admin-opt-in"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "The bilateral chat policy page names external access as its only prerequisite and names no licence. Microsoft's Teams deployment guidance says Teams is provided as part of many Microsoft 365 licences; nothing specific to this setting is published."
+  model: "included"
+  notes: "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. No licence, add-on or meter specific to the bilateral chat setting is published at the time of writing (December 2026)."
 audiences: ["m365-admin","security","compliance","service-owner"]
 tags: ["teams","external-access","policy","gcc","gcc-high","dod"]
 sources:
@@ -36,6 +36,9 @@ sources:
     kind: "learn"
   - title: "Chat, teams, channels, & apps in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/deploy-chat-teams-channels-microsoft-teams-landing-page"
+    kind: "learn"
+  - title: "Microsoft Teams service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 490566"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=490566"
@@ -69,7 +72,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Teams admin center"
-      path: "Users > External access > Teams and Skype for Business users in external organizations"
+      path: "Users > External access > Teams and Skype for Business users in external organizations > Allow only specific external domains > Add external domains"
       docs: "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat"
     api:
       kind: "powershell"
@@ -78,7 +81,7 @@ controls:
     note: "Organisation-wide external access setting. The bilateral chat policy requires external access to be set up and turned on."
 confidence: "high"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-17"
 roadmapModified: "2025-06-03T23:15:26"
 changes:
   - date: "2026-12-03"
@@ -87,19 +90,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 38 statements not yet confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-17"
+    note: "Corrected how domain settings apply (a custom policy's domain list takes precedence over organisation settings), removed an unsupported data statement, completed the domain allow-list path and set licensing to included with Teams."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 34
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "aa68e59f3153479954eab2fd14e081c8"
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "454bcd763806eca620cb8c6e58e8b458"
 ---
 
 ## What's changing
@@ -119,10 +126,10 @@ If nobody acts, nothing is enforced: the policy applies only to users assigned i
 ## Risk assessment
 
 **Data exposure**
-- No new data is read or shared. The setting narrows which external group chats assigned users can be in; it does not touch meetings, meeting chats or channels, which stay governed by their own settings.
+- The setting narrows which external group chats assigned users can be in; it does not touch meetings, meeting chats or channels, which stay governed by their own settings.
 
 **Security & identity**
-- The policy rests on external access: it only works once external access is set up and turned on, and the domains your organisation trusts are still decided by the tenant's external access settings (row 3 of the controls table).
+- The policy rests on external access: it only works once external access is set up and turned on (row 3 of the controls table). Tenant-wide external access must be enabled. For domain lists, a custom policy's Allow or block external domains setting takes precedence over organisation settings; without a custom policy, the user inherits organisation settings.
 
 **Autonomy & actions**
 - Enforcement removes assigned users from existing external group chats with more than two organisations. Microsoft Learn does not describe what those users or the other chat members see when this happens.
@@ -132,7 +139,7 @@ If nobody acts, nothing is enforced: the policy applies only to users assigned i
 
 ## Cost and licensing
 
-The bilateral chat policy page lists external access as the only prerequisite and names no licence. Microsoft's Teams deployment guidance says Teams is provided as part of many Microsoft 365 licences and points to the Microsoft Teams service description for licensing requirements. No licence, add-on or meter specific to this setting is published at the time of writing (December 2026).
+The bilateral chat policy page lists external access as the only prerequisite and names no licence. The Microsoft Teams service description says Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. Microsoft's Teams deployment guidance says Teams is provided as part of many Microsoft 365 licences and points to the Microsoft Teams service description for licensing requirements. No licence, add-on or meter specific to this setting is published at the time of writing (December 2026).
 
 The cost is admin time: deciding which users need the restriction, creating an external access policy with the setting turned on, assigning it, and handling the support load from users removed from existing chats.
 
@@ -149,7 +156,7 @@ The cost is admin time: deciding which users need the restriction, creating an e
 
 ### Before rollout
 - Identify the users or distribution lists who must only chat with one external organisation, and the partner organisation each works with.
-- Confirm external access is turned on and the partner's domain is allowed under Users > External access in the Teams admin center.
+- Confirm tenant-wide external access is turned on and the effective domain settings allow the partner: check the custom policy when assigned, otherwise the organisation settings.
 - Tell the users concerned that they will be removed from existing external group chats that include more than two organisations.
 
 ### At rollout
@@ -170,11 +177,11 @@ The cost is admin time: deciding which users need the restriction, creating an e
 <tbody>
 <tr><td data-label="Control"><strong>Whether users under an external access policy are limited to external group chats with at most two organisations</strong><br><small>User</small><br><small class="controls__note">Applies only to users assigned the policy. Does not apply to meetings, meeting chats or channels. Default value of -FederatedBilateralChats is False.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>External access › Policies › Add › Communication with Teams and Skype for Business users from trusted organizations in group chats is limited to two orgs max <a href="https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-CsExternalAccessPolicy -Identity &lt;policy name&gt; -FederatedBilateralChats $True</code> <a href="https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users the bilateral chat policy applies to</strong><br><small>User</small><br><small class="controls__note">The PowerShell steps assign the policy to a user or distribution list. Assigned users are removed from existing external group chats with more than two organisations.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>External access › Policies › policy › Assign users <a href="https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Grant-CsExternalAccessPolicy -PolicyName &lt;policy name&gt; -Identity &lt;email address&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can chat and meet with other Teams organisations, and which domains (external access, the prerequisite)</strong><br><small>Tenant</small><br><small class="controls__note">Organisation-wide external access setting. The bilateral chat policy requires external access to be set up and turned on.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowFederatedUsers $true</code> <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can chat and meet with other Teams organisations, and which domains (external access, the prerequisite)</strong><br><small>Tenant</small><br><small class="controls__note">Organisation-wide external access setting. The bilateral chat policy requires external access to be set up and turned on.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Allow only specific external domains › Add external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowFederatedUsers $true</code> <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The bilateral setting is one property of an external access policy, and it is enforced per user: a user is restricted only while assigned a policy with it turned on. The tenant's external access settings (row 3) must allow the external organisation as well; Microsoft's external access page says that for a user to use external access, both the organisation setting and a user policy must allow it.
+The bilateral setting is one property of an external access policy, and it is enforced per user: a user is restricted only while assigned a policy with it turned on. Tenant-wide external access must be enabled (row 3). For domain lists, a custom policy's Allow or block external domains setting takes precedence over organisation settings; without a custom policy, the user inherits organisation settings. Microsoft's external access page says that for a user to use external access, both the organisation setting and a user policy must allow it.
 
 The bilateral chat page reaches the policies under External access > Policies, while Microsoft's external access page reaches the organisation settings under Users > External access; use the route your Teams admin center shows. To change an existing policy, Set-CsExternalAccessPolicy also takes -FederatedBilateralChats.
 
@@ -189,15 +196,4 @@ The bilateral chat page reaches the policies under External access > Policies, w
 risk: Low. This is a new restriction that applies only to users an administrator assigns a policy with it turned on; the PowerShell setting defaults to False, so external group chats carry on as today if nobody acts.
 cost: Low. The only cost the sources show is admin time to create and assign external access policies; Microsoft publishes no licence statement specific to the bilateral chat policy.
 impact: Low. Only users assigned the policy notice it, but they are removed from existing external group chats that span more than two organisations.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is read. | Found: Searched: "bilateral" "chat" "data" "read" "shared"; Teams bilateral chat FederatedBilateralChats license pricing meter default False removed users notification data read shared. Opened bilateral-chat-enforcement and New-/Set-CsExternalAccessPolicy; none states this assurance. | Fix: Delete 'No new data is read or shared.' Retain the documented description of the external group chat restriction.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is shared. | Found: Searched: "bilateral" "chat" "data" "read" "shared"; Teams bilateral chat FederatedBilateralChats license pricing meter default False removed users notification data read shared. Opened bilateral-chat-enforcement and New-/Set-CsExternalAccessPolicy; none states this assurance. | Fix: Delete 'No new data is read or shared.' Retain the documented description of the external group chat restriction.
-- [contradicted, blocker] Risk assessment: Security & identity; Governance controls; Governance guidance: Before rollout / applicability: The tenant's domain settings always decide which organisations assigned users can contact, so the tenant domain list must allow the external organisation as well. | Found: Custom policy assigned to user: The value for Allow or block external domains setting in the custom policy takes precedence over organization settings. No custom policy assigned: The user inherits the organization settings | Fix: Replace the claim that tenant domain settings always decide trusted domains, and the sentence 'The tenant's external access settings (row 3) must allow the external organisation as well', with 'Tenant-wide external access must be enabled. For domain lists, a custom policy's Allow or block external domains setting takes precedence over organisation settings; without a custom policy, the user inherits organisation settings.' Change the Before rollout domain check to 'Confirm tenant-wide external access is turned on and the effective domain settings allow the partner: check the custom policy when assigned, otherwise the organisation settings.' Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance guidance; rendered controls table / admin-path: Organisation-level external domain controls are reached through Users > External access > Teams and Skype for Business users in external organizations. | Found: In the Teams admin center, go to Users > External access. 2. Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains. 3. Select Add external domains. | Fix: The path stops in the correct section. Set controls[2].ui.path and its rendered counterpart to 'Users > External access > Teams and Skype for Business users in external organizations > Allow only specific external domains > Add external domains', as documented at https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no feature-specific entitlement is published. | Found: Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. | Fix: Set licensing.model to 'included'. Set licensing.notes to 'Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. No licence, add-on or meter specific to the bilateral chat setting is published at the time of writing (December 2026).' Add https://learn.microsoft.com/office365/servicedescriptions/teams-service-description to sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/teams-service-description
 -->

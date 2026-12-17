@@ -139,15 +139,17 @@ changes:
     note: "Added the Microsoft Graph beta Package Management operations that block the connector package and update its available users and groups; narrowed the Automation absence to creating the connector."
   - date: "2026-12-16"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-16"
+  date: "2026-12-17"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 105
-  confirmed: 105
+  claims: 111
+  confirmed: 111
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -257,8 +259,12 @@ cost: Low. Users need Salesforce licences, the Salesforce in Microsoft Copilot U
 impact: Medium. Only users an admin places in the connector's audience see it, typically sales and account teams who already hold Salesforce and Microsoft 365 Copilot licences.
 -->
 
-<!-- verifier-findings (2026-12-16, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Automation / availability: TCM is available only in the global service, not in national clouds. | Found: TCM is available only in the global service, not in national clouds. | Fix: Replace the categorical cloud sentence with: 'The remediation and applyOnce support page says TCM is available only in the global service, not in national clouds; the Create configurationMonitor reference separately lists US Government L4 and L5 availability for that API.' Both pages are already cited: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources and https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
+- [supported, minor] controls[0].ui; Governance controls: first row; Governance guidance: At rollout / admin-path: The Salesforce setup is reached in Microsoft 365 admin center through Copilot > Connectors > connector gallery > Salesforce. | Found: In the Microsoft 365 admin center, go to Copilot > Connectors and open the connector gallery. ... Select Salesforce. ... Choose the audience: selected users or groups, or your whole organization. ... Select Create. | Fix: Complete the first row's path to 'Copilot > Connectors > connector gallery > Salesforce > Create'. Keep the note that the audience is chosen during setup before Create; the current path correctly reaches setup but stops before the creation control. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector
+- [supported, minor] controls[1].note; Governance controls: second row / behaviour: Package blocking is the block-status control rather than the Your connections enable/staging control. | Found: Each page shows a different control: Your connections shows the connector-level enable and staging state; Agents > Tools shows block status; Sources shows only what the signed-in user can use after all controls are applied. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors to sources for the distinction between connector enable/staging state and block status. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors
+- [supported, minor] controls[4].api; Governance controls: fifth row / command: POST /beta/admin/configurationManagement/configurationMonitors can apply microsoft.agent.allowedagenttypes through an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. | Fix: Append to controls[4].note: 'The baseline resource sets properties.valueObject.areMicrosoftAppsAllowed, properties.valueObject.areTenantScopedAppsAllowed and properties.valueObject.areISVAppsAllowed.' These deciding properties are documented at the already-cited https://learn.microsoft.com/graph/utcm-agent-resources; currently they appear only in the prose. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] Governance controls: What these controls do not reach / admin-path: Users can review or reset write-tool approvals through Copilot Settings > Sources. | Found: Users can review or reset tool permissions in Copilot by going to Settings > Sources and selecting the connector. The Tools section groups the connector's Write/Delete tools separately from its Read tools. | Fix: Complete the prose path to 'Copilot Settings > Sources > connector > Tools > Write/Delete tools'; users can expand that group to review individual tool approval settings. The current path reaches the list but omits selecting the connector and its tool group. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
+- [supported, minor] Governance controls: Automation / cloud availability / availability: TCM is available only in the global service, not in national clouds. | Found: TCM is available only in the global service, not in national clouds. | Fix: Replace the categorical cloud sentence with: 'The remediation and applyOnce support page says TCM is available only in the global service, not in national clouds; the Create configurationMonitor reference separately lists US Government L4 and L5 availability for that API.' Both pages are already cited: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources and https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
 -->

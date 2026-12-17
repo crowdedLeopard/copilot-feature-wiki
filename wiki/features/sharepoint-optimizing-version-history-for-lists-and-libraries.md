@@ -43,7 +43,10 @@ sources:
   - title: "Set-SPOListVersionPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spolistversionpolicy"
     kind: "learn"
-  - title: "Whether a list or library keeps versions and how many it retains (PowerShell)"
+  - title: "Microsoft SharePoint Connector in Power Automate"
+    url: "https://learn.microsoft.com/sharepoint/dev/business-apps/power-automate/sharepoint-connector-actions-triggers"
+    kind: "learn"
+  - title: "Versioning settings for a list or library, including how many versions it retains (PowerShell)"
     url: "https://learn.microsoft.com/sharepoint/library-version-limits"
     kind: "learn"
   - title: "Default version history limits for new document libraries in the organisation (SharePoint admin center)"
@@ -57,7 +60,7 @@ controls:
     ui: null
     api: null
     note: "No setting documented at the time of writing (December 2026). Behaviour known only from the roadmap item."
-  - governs: "Whether a list or library keeps versions and how many it retains"
+  - governs: "Versioning settings for a list or library, including how many versions it retains"
     scope: "other"
     ui:
       surface: "SharePoint (list or library settings)"
@@ -81,7 +84,7 @@ controls:
     note: "Global and SharePoint admins. Configures libraries only; lists are configured individually."
 confidence: "low"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-17"
 roadmapModified: "2025-10-10T22:00:01"
 changes:
   - date: "2026-12-03"
@@ -90,19 +93,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
   - date: "2026-12-17"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-17"
+    note: "Corrected: the versioning settings row and notes no longer say these settings decide whether a library keeps versions at all; cited the SharePoint connector trigger reference for flow triggers."
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-17"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "365a9a66b6001dac0dcbc5db58f87ca3"
+  contradicted: 0
+  attempts: 0
+  hash: "207cef34843bbc6af86c552e9dcde75c"
 ---
 
 ## What's changing
@@ -117,7 +124,7 @@ The roadmap item is **In development** with a target of **November CY2025**, for
 
 Version history on a list item is what people use to see who changed a value and when, and to restore an earlier one ([Version history overview](https://learn.microsoft.com/sharepoint/version-overview)). If several grid edits collapse into one version, intermediate values may no longer appear as separate versions. For lists used as trackers or registers, that is a change in the trail users rely on, and it needs communicating before people notice it during a restore.
 
-The second effect is on automation. Flows that start when an item is created or modified may run a different number of times once edits are consolidated. Flows that send one notification per change or compare before-and-after values are the ones to test. Microsoft has not stated what happens on arrival, and no source describes a way to opt out, so plan as if the change could reach every grid view user.
+The second effect is on automation. Flows that start when an item is created or modified ([SharePoint connector triggers](https://learn.microsoft.com/sharepoint/dev/business-apps/power-automate/sharepoint-connector-actions-triggers)) may run a different number of times once edits are consolidated. Flows that send one notification per change or compare before-and-after values are the ones to test. Microsoft has not stated what happens on arrival, and no source describes a way to opt out, so plan as if the change could reach every grid view user.
 
 ## Risk assessment
 
@@ -144,7 +151,7 @@ The second effect is on automation. Flows that start when an item is created or 
 - **Who:** anyone who edits SharePoint lists or document libraries in grid view, and owners of flows or rules configured with item-level edits.
 - **Where:** web, Worldwide (Standard Multi-Tenant) cloud, per the roadmap record; General Availability and Targeted Release.
 - **Roles:** global and SharePoint admins set organisation-level version history limits; site owners can override organisation or site settings by configuring version settings for libraries and lists they own ([version history limits overview](https://learn.microsoft.com/sharepoint/document-library-version-history-limits)).
-- **Prerequisites:** none published for this change. Version settings, including whether a version is created on each edit, are set per list and library.
+- **Prerequisites:** none published for this change. Version settings are set per list and library.
 
 ## Governance guidance
 
@@ -170,12 +177,12 @@ The second effect is on automation. Flows that start when an item is created or 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether grid view edits are consolidated into one version (opt-out switch)</strong><br><small>Tenant</small><br><small class="controls__note">No setting documented at the time of writing (December 2026). Behaviour known only from the roadmap item.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a list or library keeps versions and how many it retains</strong><br><small class="controls__note">Set by site owners per list or library. The PowerShell side sets the version policy on a document library, not a list.</small></td><td data-label="Admin UI"><strong>SharePoint (list or library settings)</strong><br>list or library › Settings › List Settings or Library Settings › Versioning settings <a href="https://support.microsoft.com/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOListVersionPolicy -Site $siteUrl -List $libName -EnableAutoExpirationVersionTrim $true</code> <a href="https://learn.microsoft.com/sharepoint/library-version-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Versioning settings for a list or library, including how many versions it retains</strong><br><small class="controls__note">Set by site owners per list or library. The PowerShell side sets the version policy on a document library, not a list.</small></td><td data-label="Admin UI"><strong>SharePoint (list or library settings)</strong><br>list or library › Settings › List Settings or Library Settings › Versioning settings <a href="https://support.microsoft.com/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOListVersionPolicy -Site $siteUrl -List $libName -EnableAutoExpirationVersionTrim $true</code> <a href="https://learn.microsoft.com/sharepoint/library-version-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Default version history limits for new document libraries in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Global and SharePoint admins. Configures libraries only; lists are configured individually.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Version history limits <a href="https://learn.microsoft.com/sharepoint/set-default-org-version-limits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableAutoExpirationVersionTrim $true</code> <a href="https://learn.microsoft.com/sharepoint/set-default-org-version-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns consolidation off or keeps one version per grid edit at the time of writing (December 2026); the first row records that gap. The other rows are existing version history controls: they decide whether versions are kept and how many, not how grid edits are grouped.
+Microsoft Learn documents no setting that turns consolidation off or keeps one version per grid edit at the time of writing (December 2026); the first row records that gap. The other rows are existing version history controls: they govern versioning settings and how many versions are kept, not how grid edits are grouped.
 
 Organisation-level limits can configure version settings on libraries only; list version settings are configured on each list. Organisation-level changes apply to new libraries, and do not update existing libraries or trim existing versions. Set-SPOListVersionPolicy is documented as setting the version policy on a document library. The version storage usage report (New-SPOSiteFileVersionExpirationReportJob) lists every file version on a site and is run after connecting as a SharePoint Administrator.
 
@@ -191,12 +198,4 @@ Organisation-level limits can configure version settings on libraries only; list
 risk: Low. The change alters how many versions grid view edits create, not who can see or reach the content; the exposure is a coarser edit trail and flows that may run differently.
 cost: Low. Lists and document libraries come with plans that include SharePoint, and Microsoft publishes no separate licence or charge for this change; the cost is time spent checking flows and telling users.
 impact: Medium. People who edit lists and libraries in grid view, and owners of flows triggered by item edits, are the ones who notice.
--->
-
-<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls; Scope: Prerequisites / admin-path: The list or library > Settings > List Settings or Library Settings > Versioning settings UI decides whether a list or library keeps versions as well as how many it retains. | Found: SharePoint in Microsoft 365 requires versioning for Libraries; SharePoint Server allows you to select No Versioning as an option. | Fix: Keep the documented path and its working docs URL, but change controls[1].governs to 'Versioning for lists and version history limits for lists and libraries'. Add to its note: 'In SharePoint in Microsoft 365, Library Settings does not offer No Versioning; that UI option is for SharePoint Server.' Cite https://support.microsoft.com/office/how-versioning-works-in-lists-and-libraries-0f6cd105-974f-44a4-aadb-43ac5bdfd247. Replace the Scope prerequisite sentence with 'Version history settings are configured per list or library; list settings also control whether versions are created.' Narrow the sentence below the table to 'The other rows are existing version history controls: they govern list versioning and version history limits, not how grid edits are grouped.' | Source: https://support.microsoft.com/office/how-versioning-works-in-lists-and-libraries-0f6cd105-974f-44a4-aadb-43ac5bdfd247
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Governance guidance: Before rollout / behaviour: SharePoint flows can start when a list item is created. | Found: When an item is created Triggers the flow when you create an item in a SharePoint list. | Fix: Cite https://learn.microsoft.com/sharepoint/dev/business-apps/power-automate/sharepoint-connector-actions-triggers for the existing item-created and item-modified trigger background in Why it matters, and add that page to sources. | Source: https://learn.microsoft.com/sharepoint/dev/business-apps/power-automate/sharepoint-connector-actions-triggers
 -->

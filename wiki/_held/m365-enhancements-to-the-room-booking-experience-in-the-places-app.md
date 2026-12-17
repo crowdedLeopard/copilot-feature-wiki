@@ -85,18 +85,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-17"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-12"
+  status: "held"
+  date: "2026-12-17"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 70
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "1af59ea97241c28c4affeb903b7c859a"
 ---
 
@@ -195,9 +197,11 @@ cost: None. Microsoft's Places licensing FAQ says users can book rooms without a
 impact: Medium. Staff who book meeting rooms through the Places app notice a different flow; booking from the Outlook or Teams calendar is not the subject of this item.
 -->
 
-<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-17, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Related paid features; rationale: cost / licensing: Under the new licensing model, occupancy reports require each room to have an MTR, MTSS or MTSS-SS space licence. | Found: When a building meets these requirements, occupancy reports work for all rooms, desk pools, and desks in that building. Rooms and desks don't need their own space license for occupancy reports. | Fix: In licensing.notes, replace 'room autorelease and occupancy reports need' with 'room autorelease needs'. In the cost rationale, replace 'room autorelease and occupancy reports' with 'room autorelease'. In the first Related paid features sentence, replace 'autorelease and occupancy reports for rooms need' with 'autorelease for rooms needs'. Preserve the existing Teams Premium renewal qualification. These removals resolve the contradiction without introducing new analytics guidance. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].scope; Governance controls: Row 1 / applicability: EnablePlacesWebApp is tenant-wide because the cmdlet reference supports OID-based scoping only for PlacesFinderEnabled. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: Append to the Row 1 bullet: "The 'How to turn off Microsoft Places' guide also says to turn off EnablePlacesWebApp and EnableBuildings for specific users, which conflicts with the cmdlet reference's scoping restriction." Add https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places to sources. Its specific-users section states: "Follow the instructions in Set-PlacesSettings to turn off EnablePlacesWebApp and EnableBuildings for specific users." | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist directs administrators to add rooms to the Places hierarchy without a controls-table row for that operation. | Found: Track tickets about rooms missing from the Places app and add those rooms to the Places hierarchy. ... The controls available are access to the Places app as a whole and per-room booking rules. | Fix: Replace the After rollout bullet with: "Track tickets about rooms missing from the Places app." This removes the configuration instruction with no corresponding controls-table row.
+- [supported, minor] controls[0].scope; Governance controls: Row 1 / applicability: The app-access control is tenant-wide because the cmdlet reference supports OID scoping only for PlacesFinderEnabled. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: Append to the Row 1 bullet: 'The How to turn off Microsoft Places guide also says to turn off EnablePlacesWebApp and EnableBuildings for specific users, which conflicts with the cmdlet reference's scoping restriction.' Add https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places to sources; its specific-users section says: 'Follow the instructions in Set-PlacesSettings to turn off EnablePlacesWebApp and EnableBuildings for specific users.' | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs administrators to add rooms to the Places hierarchy without a corresponding controls-table row. | Found: Track tickets about rooms missing from the Places app and add those rooms to the Places hierarchy. ... The controls available are access to the Places app as a whole and per-room booking rules. | Fix: Replace the After rollout bullet with: 'Track tickets about rooms missing from the Places app.' This removes the configuration instruction that has no corresponding controls-table row.
 -->
